@@ -1,0 +1,49 @@
+{
+  "retrievedAt": null,
+  "sourceName": "LDA.gov, U.S. Senate Office of Public Records",
+  "sourceUrl": "https://lda.gov/",
+  "citation": "Senate Office of Public Records cannot vouch for the data or analyses derived from these data after the data have been retrieved from LDA.gov.",
+  "periods": [],
+  "latestPeriodId": "2026-q3",
+  "categories": [
+    {
+      "id": "ai",
+      "name": "Artificial intelligence",
+      "summary": "Filings that discuss artificial intelligence, machine learning, or generative models."
+    },
+    {
+      "id": "semiconductors",
+      "name": "Semiconductors",
+      "summary": "Filings about chips, semiconductor manufacturing, and the CHIPS Act."
+    },
+    {
+      "id": "cloud",
+      "name": "Cloud and data centers",
+      "summary": "Filings about cloud computing, hyperscale infrastructure, and data centers."
+    },
+    {
+      "id": "cybersecurity",
+      "name": "Cybersecurity",
+      "summary": "Filings about cybersecurity, ransomware, and cyber defense."
+    },
+    {
+      "id": "telecom",
+      "name": "Telecommunications",
+      "summary": "Filings about broadband, spectrum, wireless networks, and telecom policy."
+    },
+    {
+      "id": "crypto",
+      "name": "Crypto and digital assets",
+      "summary": "Filings about cryptocurrency, stablecoins, blockchain, and digital assets."
+    },
+    {
+      "id": "autonomous-vehicles",
+      "name": "Autonomous vehicles",
+      "summary": "Filings about self-driving cars, robotaxis, and automated driving."
+    }
+  ],
+  "totals": [],
+  "clients": [],
+  "filings": [],
+  "filingCount": 0
+}
