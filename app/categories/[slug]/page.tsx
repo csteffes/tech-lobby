@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { FilingSearch } from "@/components/filing-search";
 import { PeriodNav } from "@/components/period-nav";
@@ -26,7 +27,27 @@ import {
   totalFor,
 } from "@/lib/snapshot";
 
-export default async function CategoryPage({
+export default function CategoryPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ slug: string }>;
+  searchParams: Promise<{ period?: string }>;
+}) {
+  return (
+    <Suspense
+      fallback={
+        <main className="mx-auto w-full max-w-6xl px-4 py-8 text-sm text-muted-foreground sm:px-6">
+          Loading category totals…
+        </main>
+      }
+    >
+      <CategoryContent params={params} searchParams={searchParams} />
+    </Suspense>
+  );
+}
+
+async function CategoryContent({
   params,
   searchParams,
 }: {
@@ -119,7 +140,7 @@ export default async function CategoryPage({
               <TableBody>
                 {clients.map((client, index) => (
                   <TableRow key={`${client.clientName}-${index}`}>
-                    <TableCell className="font-medium">{client.clientName}</TableCell>
+                    <TableCell className="whitespace-normal font-medium">{client.clientName}</TableCell>
                     <TableCell>{formatMoney(client.amount)}</TableCell>
                     <TableCell className="hidden sm:table-cell text-muted-foreground">
                       {client.basis === "expenses" ? "In-house expenses" : "Outside-firm income"}

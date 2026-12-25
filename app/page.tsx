@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { PeriodNav } from "@/components/period-nav";
 import { TrendBars } from "@/components/trend-bars";
 import { Badge } from "@/components/ui/badge";
@@ -17,7 +18,27 @@ import {
   totalFor,
 } from "@/lib/snapshot";
 
-export default async function HomePage({
+export default function HomePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ period?: string }>;
+}) {
+  return (
+    <Suspense fallback={<HomeFallback />}>
+      <HomeContent searchParams={searchParams} />
+    </Suspense>
+  );
+}
+
+function HomeFallback() {
+  return (
+    <main className="mx-auto w-full max-w-6xl px-4 py-8 text-sm text-muted-foreground sm:px-6">
+      Loading quarterly totals…
+    </main>
+  );
+}
+
+async function HomeContent({
   searchParams,
 }: {
   searchParams: Promise<{ period?: string }>;
@@ -32,13 +53,14 @@ export default async function HomePage({
       <section className="max-w-3xl space-y-3">
         <Badge variant="outline">LDA quarterly reports</Badge>
         <h1 className="font-heading text-4xl leading-tight tracking-tight sm:text-5xl">
-          Lobbying dollars behind seven technology fights
+          Quarterly lobbying totals for seven technology categories
         </h1>
         <p className="text-base leading-7 text-muted-foreground">
           Congress Tracker follows federal lobbying reports for artificial intelligence,
           semiconductors, cloud and data centers, cybersecurity, telecommunications,
-          crypto, and autonomous vehicles. Totals use the full quarterly amount on
-          filings whose issue text matches a category.
+          crypto, and autonomous vehicles. A filing reports one quarterly amount, so a
+          client is counted at its full quarterly total whenever its issue text mentions
+          the category.
         </p>
       </section>
 
@@ -82,6 +104,9 @@ export default async function HomePage({
                         <p className="text-sm text-muted-foreground">
                           {total?.clientCount ?? 0} clients · {total?.filingCount ?? 0} filings
                         </p>
+                        <p className="mt-1 text-xs text-muted-foreground">
+                          Full quarterly client totals, not an issue-level split
+                        </p>
                       </div>
                       {delta != null ? (
                         <p className="text-sm text-muted-foreground">
@@ -97,7 +122,7 @@ export default async function HomePage({
             })}
           </section>
           <p className="text-sm text-muted-foreground">
-            Latest snapshot covers {snapshot.filingCount.toLocaleString()} matched filings.
+            Latest snapshot covers {snapshot.periods.map((period) => period.label).join(", ")} and {snapshot.filingCount.toLocaleString()} matched filings.
             Category totals overlap when one filing discusses more than one technology.
             Retrieved {snapshot.retrievedAt ?? "date unavailable"} from{" "}
             <a className="underline" href={snapshot.sourceUrl}>

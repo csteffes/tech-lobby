@@ -62,7 +62,7 @@ export function FilingSearch({
           <TableBody>
             {filtered.slice(0, 40).map((filing) => (
               <TableRow key={filing.uuid}>
-                <TableCell className="align-top">
+                <TableCell className="align-top whitespace-normal">
                   <a
                     href={filing.documentUrl}
                     className="font-medium text-foreground underline-offset-2 hover:underline"
@@ -82,8 +82,11 @@ export function FilingSearch({
                   <p className="mt-2 text-xs text-muted-foreground md:hidden">
                     {filing.registrantName}
                   </p>
+                  <p className="mt-2 text-xs leading-5 text-muted-foreground lg:hidden">
+                    {filing.excerpt || "No specific-issue text on this filing."}
+                  </p>
                 </TableCell>
-                <TableCell className="hidden align-top text-muted-foreground md:table-cell">
+                <TableCell className="hidden align-top whitespace-normal text-muted-foreground md:table-cell">
                   {filing.registrantName}
                 </TableCell>
                 <TableCell className="align-top whitespace-nowrap">
@@ -96,7 +99,7 @@ export function FilingSearch({
                         : "No amount"}
                   </div>
                 </TableCell>
-                <TableCell className="hidden max-w-md align-top text-muted-foreground lg:table-cell">
+                <TableCell className="hidden max-w-md align-top whitespace-normal text-muted-foreground lg:table-cell">
                   {filing.excerpt || "No specific-issue text on this filing."}
                 </TableCell>
               </TableRow>

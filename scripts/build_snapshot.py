@@ -11,6 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 RAW_PATH = Path("/tmp/lda-ingest/filings.jsonl")
 META_PATH = Path("/tmp/lda-ingest/meta.json")
+STATE_PATH = Path("/tmp/lda-ingest/state.json")
 OUT_PATH = ROOT / "data" / "snapshot.json"
 
 PERIODS = [
@@ -203,11 +204,19 @@ def main() -> None:
     if not retrieved_at and filings:
         retrieved_at = filings[0].get("retrieved_at")
 
+    completed_periods = None
+    if STATE_PATH.exists() and not META_PATH.exists():
+        completed_periods = set(json.loads(STATE_PATH.read_text()).get("done") or [])
+
     classified = []
     for filing in filings:
         pid = period_id(int(filing["filing_year"]), filing["filing_period"])
         if not pid:
             continue
+        if completed_periods is not None:
+            key = f"{filing['filing_year']}:{filing['filing_period']}"
+            if key not in completed_periods:
+                continue
         categories = match_categories(filing_text(filing))
         if not categories:
             continue
