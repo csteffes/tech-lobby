@@ -110,7 +110,7 @@ async function CategoryContent({
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <TrendBars categoryId={category.id} />
+          <TrendBars categoryId={category.id} selectedPeriodId={periodId} />
         </CardContent>
       </Card>
 

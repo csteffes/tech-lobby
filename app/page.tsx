@@ -96,7 +96,7 @@ async function HomeContent({
                     <CardDescription>{category.summary}</CardDescription>
                   </CardHeader>
                   <CardContent className="space-y-4">
-                    <div className="flex items-end justify-between gap-4">
+                    <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
                       <div>
                         <p className="text-3xl font-semibold tracking-tight">
                           {formatMoney(total?.amount ?? 0)}
@@ -115,7 +115,7 @@ async function HomeContent({
                         </p>
                       ) : null}
                     </div>
-                    <TrendBars categoryId={category.id} />
+                    <TrendBars categoryId={category.id} selectedPeriodId={periodId} />
                   </CardContent>
                 </Card>
               );

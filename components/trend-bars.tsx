@@ -1,6 +1,12 @@
 import { formatCompactMoney, snapshot, totalFor } from "@/lib/snapshot";
 
-export function TrendBars({ categoryId }: { categoryId: string }) {
+export function TrendBars({
+  categoryId,
+  selectedPeriodId,
+}: {
+  categoryId: string;
+  selectedPeriodId?: string;
+}) {
   const values = snapshot.periods.map((period) => ({
     period,
     amount: totalFor(categoryId, period.id)?.amount ?? 0,
@@ -17,7 +23,11 @@ export function TrendBars({ categoryId }: { categoryId: string }) {
         <div key={period.id} className="flex min-w-0 flex-1 flex-col items-center gap-2">
           <div className="flex h-28 w-full items-end">
             <div
-              className="w-full rounded-t-md bg-primary/80"
+              className={
+                period.id === selectedPeriodId
+                  ? "w-full rounded-t-md bg-primary"
+                  : "w-full rounded-t-md bg-primary/45"
+              }
               style={{ height: `${Math.max(4, (amount / max) * 100)}%` }}
               title={`${period.label}: ${formatCompactMoney(amount)}`}
             />
