@@ -7,7 +7,7 @@ import { ChevronDown, Search } from "lucide-react";
 import { PartyMark } from "@/components/party-mark";
 import { BillTieMarks, BillTiePanel } from "@/components/bill-ties";
 import type { TiePreview } from "@/lib/bill-ties";
-import { visibleTies } from "@/lib/bill-tie-preview";
+import { compareBillCompanies, visibleTies } from "@/lib/bill-tie-preview";
 import { billMatchesQuery, billSearchKey, billSearchText } from "@/lib/bill-search";
 import type { Bill } from "@/lib/congress";
 import { withQuery } from "@/lib/query";
@@ -172,13 +172,15 @@ export function BillExplorer({ rows, stages, names }: Props) {
           <details className="max-w-2xl">
             <summary className="w-fit py-1 font-medium hover:text-foreground">How we rank ties</summary>
             <p className="pb-1">
-              We show up to four firms whose lobbying reports name the bill or whose public endorsements we verified.
-              We prioritize firms with financial ties to a sponsor or documented co-lead. If we find only indirect records, we label them separately.
+              We show up to four logos for firms whose lobbying reports name the bill or whose public endorsements we verified.
+              When we find only indirect ties, we label them separately. Within each group, we list NVIDIA, OpenAI and Anthropic first
+              as an editorial choice. Logo order doesn’t measure influence.
               An exact company search highlights that firm. Select a logo for sources or the + count for all matches.
             </p>
             <p className="py-1">
               “Bill + financial ties” requires both bill activity and a lawmaker’s financial disclosure or campaign contributions from an affiliated PAC, executive or employees.
-              We rank financial disclosures first, then the number of evidence types, endorsements, quarters reported and the largest single PAC or executive total. Remaining ties sort alphabetically.
+              For other firms, we prioritize financial ties to the sponsor or a documented co-lead. We then rank by financial disclosures,
+              number of evidence types, endorsements, quarters reported and the largest single PAC or executive total. Remaining ties sort alphabetically.
             </p>
             <p className="py-1">
               Clients count once per bill. We match 2025–26 campaigns by FEC candidate ID. Employee, household, nonprofit, position and co-lead coverage is selective.
@@ -228,7 +230,7 @@ function BillItem({ row, ties, larger, names, stage, returned, term }: {
   const count = row.clients.length;
   const clients = open ? [...row.clients].sort((a, b) => {
     const hit = (id: string) => Number(billSearchText(names[id] ?? id).includes(term));
-    return hit(b) - hit(a) || (names[a] ?? a).localeCompare(names[b] ?? b);
+    return hit(b) - hit(a) || compareBillCompanies(a, b) || (names[a] ?? a).localeCompare(names[b] ?? b);
   }) : [];
   return (
     <li className="py-3 md:px-3 md:py-3.5">

@@ -35,8 +35,26 @@ test("logos are unique, limited to four and backed by cited, correctly scoped re
         assert.ok(!r.text.includes("$"));
       }
     }
-    assert.deepEqual(visibleTies(preview, true).slugs, overlaps);
+    assert.deepEqual(preview.slugs.slice(0, preview.overlaps), overlaps);
+    assert.deepEqual(visibleTies(preview, true).slugs.toSorted(), overlaps.toSorted());
   }
+});
+
+test("priority logos precede the four-logo cutoff without changing filters or evidence groups", () => {
+  const preview = {
+    slugs: ["google", "amazon", "anthropic", "amd", "openai", "nvidia", "intel"],
+    overlaps: 3, direct: 6, nonprofit: 0,
+  };
+  assert.deepEqual(visibleTies(preview, false).shown, ["nvidia", "openai", "anthropic", "google"]);
+  assert.deepEqual(visibleTies(preview, true).shown, ["anthropic", "google", "amazon"]);
+  assert.deepEqual(visibleTies(preview, false, "amd").shown, ["amd"]);
+
+  const mixed = { slugs: ["google", "amazon", "openai", "amd", "anthropic"], overlaps: 0, direct: 1, nonprofit: 2 };
+  const { shown, slugs } = visibleTies(mixed, false);
+  assert.deepEqual(shown, ["google"]);
+  assert.deepEqual(slugs, ["google", "openai", "amazon", "anthropic", "amd"]);
+  assert.equal(visibleTies(mixed, false, "openai").group, "Nonprofit");
+  assert.equal(visibleTies(mixed, false, "anthropic").group, "Lawmakers");
 });
 
 test("co-leads and public records refer to actual members and exact measures", () => {

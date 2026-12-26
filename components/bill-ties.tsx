@@ -114,7 +114,8 @@ export function BillTiePanel({ bill, ties, names, selection, choose }: Props) {
       .catch(() => { if (!controller.signal.aborted) setError(true); });
     return () => controller.abort();
   }, [bill.slug, attempt]);
-  const visibleRows = rows?.filter(row => ties.slugs.includes(row.slug));
+  const bySlug = new Map(rows?.map(row => [row.slug, row]));
+  const visibleRows = rows && ties.slugs.flatMap(slug => bySlug.get(slug) ?? []);
   const active = visibleRows?.find(row => row.slug === selection);
   const all = selection === "all";
   const count = ties.slugs.length;
