@@ -1,12 +1,15 @@
 import Link from "next/link";
-import { snapshot } from "@/lib/snapshot";
+import type { ScopeId } from "@/lib/format";
+import { buildHref, snapshot } from "@/lib/snapshot";
 
 export function PeriodNav({
   periodId,
   basePath,
+  scope = "tech-company",
 }: {
   periodId: string;
   basePath: string;
+  scope?: ScopeId;
 }) {
   if (snapshot.periods.length === 0) return null;
 
@@ -14,7 +17,7 @@ export function PeriodNav({
     <div className="flex flex-wrap gap-2">
       {snapshot.periods.map((period) => {
         const active = period.id === periodId;
-        const href = `${basePath}?period=${period.id}`;
+        const href = buildHref(basePath, { period: period.id, scope });
         return (
           <Link
             key={period.id}

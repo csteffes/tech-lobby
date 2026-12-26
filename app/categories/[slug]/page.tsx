@@ -3,7 +3,9 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { FilingSearch } from "@/components/filing-search";
 import { PeriodNav } from "@/components/period-nav";
+import { ScopeNav } from "@/components/scope-nav";
 import { TrendBars } from "@/components/trend-bars";
+import { Badge } from "@/components/ui/badge";
 import {
   Card,
   CardContent,
@@ -20,10 +22,22 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import {
+  CATEGORY_COLORS,
   formatMoney,
+  formatSignedPct,
+  orgTypeLabel,
+  scopeLabel,
+} from "@/lib/format";
+import {
+  buildHref,
+  categoryNameMap,
+  categoryTrendSummary,
+  filingsForCategory,
   periodLabel,
   resolvePeriod,
+  resolveScope,
   snapshot,
+  topCompaniesForCategory,
   totalFor,
 } from "@/lib/snapshot";
 
@@ -32,7 +46,7 @@ export default function CategoryPage({
   searchParams,
 }: {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<{ period?: string }>;
+  searchParams: Promise<{ period?: string; scope?: string }>;
 }) {
   return (
     <Suspense
@@ -52,7 +66,7 @@ async function CategoryContent({
   searchParams,
 }: {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<{ period?: string }>;
+  searchParams: Promise<{ period?: string; scope?: string }>;
 }) {
   const { slug } = await params;
   const query = await searchParams;
@@ -60,92 +74,204 @@ async function CategoryContent({
   if (!category) notFound();
 
   const periodId = resolvePeriod(query.period);
-  const total = totalFor(category.id, periodId);
-  const clients = snapshot.clients
-    .filter((client) => client.categoryId === category.id && client.periodId === periodId)
-    .slice(0, 15);
-  const filings = snapshot.filings.filter(
-    (filing) => filing.periodId === periodId && filing.categories.includes(category.id),
-  );
+  const scope = resolveScope(query.scope);
+  const metrics = categoryTrendSummary(category.id, periodId, scope);
+  const clients = topCompaniesForCategory(category.id, periodId, scope, 20);
+  const filings = filingsForCategory(category.id, periodId, scope);
+
+  const trendValues = snapshot.periods.map((period) => ({
+    periodId: period.id,
+    label: period.label,
+    amount: totalFor(category.id, period.id, scope)?.amount ?? 0,
+  }));
+
+  const qoqText = formatSignedPct(metrics.qoqPct);
+  const yoyText = formatSignedPct(metrics.yoyPct);
+  const startText = formatSignedPct(metrics.sinceStartPct);
 
   return (
     <main className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-8 sm:px-6">
       <div className="space-y-2">
-        <Link href={`/?period=${periodId}`} className="text-sm text-muted-foreground hover:text-foreground">
-          Back to overview
+        <Link
+          href={buildHref("/", { period: periodId, scope })}
+          className="text-sm text-muted-foreground hover:text-foreground"
+        >
+          ← Back to overview
         </Link>
-        <h1 className="font-heading text-4xl tracking-tight">{category.name}</h1>
+        <div className="flex flex-wrap items-center gap-2">
+          <h1 className="font-heading text-4xl tracking-tight">{category.name}</h1>
+          {startText ? (
+            <Badge
+              variant="outline"
+              className={
+                (metrics.sinceStartPct ?? 0) >= 0
+                  ? "border-emerald-700/30 text-emerald-800"
+                  : "border-rose-700/30 text-rose-800"
+              }
+            >
+              {startText} since 2025 Q1
+            </Badge>
+          ) : null}
+        </div>
         <p className="max-w-3xl text-muted-foreground">{category.summary}</p>
       </div>
 
-      <PeriodNav periodId={periodId} basePath={`/categories/${category.id}`} />
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <PeriodNav
+          periodId={periodId}
+          basePath={`/categories/${category.id}`}
+          scope={scope}
+        />
+        <ScopeNav
+          scope={scope}
+          periodId={periodId}
+          basePath={`/categories/${category.id}`}
+        />
+      </div>
 
-      <section className="grid gap-4 md:grid-cols-3">
+      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Card>
           <CardHeader>
-            <CardDescription>Client lobbying total</CardDescription>
-            <CardTitle className="text-3xl">{formatMoney(total?.amount ?? 0)}</CardTitle>
+            <CardDescription>{scopeLabel(scope)} total</CardDescription>
+            <CardTitle className="text-3xl tabular-nums">
+              {formatMoney(metrics.amount)}
+            </CardTitle>
           </CardHeader>
+          <CardContent className="text-xs text-muted-foreground">
+            {qoqText ? `${qoqText} QoQ` : "First quarter in snapshot"}
+            {yoyText ? ` · ${yoyText} YoY` : ""}
+          </CardContent>
         </Card>
+
         <Card>
           <CardHeader>
-            <CardDescription>Clients</CardDescription>
-            <CardTitle className="text-3xl">{total?.clientCount ?? 0}</CardTitle>
+            <CardDescription>Active organizations</CardDescription>
+            <CardTitle className="text-3xl tabular-nums">{metrics.clientCount}</CardTitle>
           </CardHeader>
+          <CardContent className="text-xs text-muted-foreground">
+            {metrics.newClientCount > 0
+              ? `+${metrics.newClientCount} new vs prior quarter`
+              : `${metrics.congressClientCount} contacted Congress`}
+          </CardContent>
         </Card>
+
+        <Card>
+          <CardHeader>
+            <CardDescription>Lobbied Congress</CardDescription>
+            <CardTitle className="text-3xl tabular-nums">
+              {metrics.congressClientCount}
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="text-xs text-muted-foreground">
+            Contacted U.S. House or Senate ({formatMoney(metrics.congressAmount)})
+          </CardContent>
+        </Card>
+
         <Card>
           <CardHeader>
             <CardDescription>Matched filings</CardDescription>
-            <CardTitle className="text-3xl">{total?.filingCount ?? 0}</CardTitle>
+            <CardTitle className="text-3xl tabular-nums">{metrics.filingCount}</CardTitle>
           </CardHeader>
+          <CardContent className="text-xs text-muted-foreground">
+            Deduplicated LD-2 filings in {periodLabel(periodId)}
+          </CardContent>
         </Card>
       </section>
 
       <Card>
         <CardHeader>
-          <CardTitle>Quarterly trend</CardTitle>
+          <CardTitle>Quarterly trend ({scopeLabel(scope)})</CardTitle>
           <CardDescription>
-            {periodLabel(periodId)} uses each matching client&apos;s full quarterly lobbying
-            amount. A client that also lobbied on other issues is counted in full.
+            {periodLabel(periodId)} uses each matching organization&apos;s full reconciled
+            quarterly lobbying total.
           </CardDescription>
         </CardHeader>
-        <CardContent>
-          <TrendBars categoryId={category.id} selectedPeriodId={periodId} />
+        <CardContent className="space-y-4">
+          <TrendBars
+            values={trendValues}
+            selectedPeriodId={periodId}
+            color={CATEGORY_COLORS[category.id]}
+            showValues
+          />
+          {category.topAgencies.length > 0 ? (
+            <div className="flex flex-wrap items-center gap-1.5 border-t border-border/70 pt-3">
+              <span className="text-xs font-medium text-muted-foreground">
+                Most-contacted executive agencies (tech companies):
+              </span>
+              {category.topAgencies.map((agency) => (
+                <Badge key={agency} variant="outline" className="text-[11px]">
+                  {agency}
+                </Badge>
+              ))}
+            </div>
+          ) : null}
         </CardContent>
       </Card>
 
       <Card>
-        <CardHeader>
-          <CardTitle>Top clients</CardTitle>
-          <CardDescription>
-            Ranked by the client&apos;s quarterly lobbying total after amendments and
-            in-house versus outside-firm amounts are reconciled.
-          </CardDescription>
+        <CardHeader className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <CardTitle>Top spenders in {periodLabel(periodId)}</CardTitle>
+            <CardDescription>
+              Ranked by each organization&apos;s quarterly lobbying total after parent-company
+              consolidation and amendment deduplication.
+            </CardDescription>
+          </div>
+          <Link
+            href={`/companies?category=${category.id}`}
+            className="text-sm font-medium text-primary underline-offset-2 hover:underline"
+          >
+            Full company table →
+          </Link>
         </CardHeader>
         <CardContent>
           {clients.length === 0 ? (
             <p className="text-sm text-muted-foreground">
-              No clients matched this category in {periodLabel(periodId)}.
+              No {scopeLabel(scope).toLowerCase()} matched this category in{" "}
+              {periodLabel(periodId)}.
             </p>
           ) : (
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Client</TableHead>
-                  <TableHead>Amount</TableHead>
+                  <TableHead>Organization</TableHead>
+                  <TableHead className="text-right">Amount</TableHead>
+                  <TableHead className="hidden md:table-cell">Chambers</TableHead>
                   <TableHead className="hidden sm:table-cell">Basis</TableHead>
-                  <TableHead className="hidden sm:table-cell">Filings</TableHead>
+                  <TableHead className="hidden text-right sm:table-cell">Filings</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {clients.map((client, index) => (
-                  <TableRow key={`${client.clientName}-${index}`}>
-                    <TableCell className="whitespace-normal font-medium">{client.clientName}</TableCell>
-                    <TableCell>{formatMoney(client.amount)}</TableCell>
-                    <TableCell className="hidden sm:table-cell text-muted-foreground">
+                {clients.map((client) => (
+                  <TableRow key={client.slug}>
+                    <TableCell className="whitespace-normal font-medium">
+                      <Link
+                        href={`/companies/${client.slug}`}
+                        className="underline-offset-2 hover:underline"
+                      >
+                        {client.name}
+                      </Link>
+                      {scope !== "tech-company" ? (
+                        <Badge variant="outline" className="ml-2 text-[10px]">
+                          {orgTypeLabel(client.orgType)}
+                        </Badge>
+                      ) : null}
+                    </TableCell>
+                    <TableCell className="text-right font-semibold tabular-nums">
+                      {formatMoney(client.amount)}
+                    </TableCell>
+                    <TableCell className="hidden md:table-cell">
+                      <div className="flex gap-1">
+                        {client.lobbiedHouse ? <Badge variant="outline">House</Badge> : null}
+                        {client.lobbiedSenate ? <Badge variant="outline">Senate</Badge> : null}
+                      </div>
+                    </TableCell>
+                    <TableCell className="hidden text-muted-foreground sm:table-cell">
                       {client.basis === "expenses" ? "In-house expenses" : "Outside-firm income"}
                     </TableCell>
-                    <TableCell className="hidden sm:table-cell">{client.filingCount}</TableCell>
+                    <TableCell className="hidden text-right tabular-nums sm:table-cell">
+                      {client.filingCount}
+                    </TableCell>
                   </TableRow>
                 ))}
               </TableBody>
@@ -156,14 +282,16 @@ async function CategoryContent({
 
       <Card>
         <CardHeader>
-          <CardTitle>Filings</CardTitle>
+          <CardTitle>Filings ({filings.length})</CardTitle>
           <CardDescription>
-            Open a client name to read the original disclosure on LDA.gov.
+            Click an organization to inspect its full profile or open the original LDA.gov
+            disclosure.
           </CardDescription>
         </CardHeader>
         <CardContent>
           <FilingSearch
             filings={filings}
+            categoryNames={categoryNameMap}
             emptyLabel={`No filings matched this category in ${periodLabel(periodId)}.`}
           />
         </CardContent>

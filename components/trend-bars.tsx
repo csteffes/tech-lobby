@@ -1,16 +1,22 @@
-import { formatCompactMoney, snapshot, totalFor } from "@/lib/snapshot";
+import { formatCompactMoney } from "@/lib/format";
+
+export type TrendPoint = {
+  periodId: string;
+  label: string;
+  amount: number;
+};
 
 export function TrendBars({
-  categoryId,
+  values,
   selectedPeriodId,
+  color,
+  showValues = false,
 }: {
-  categoryId: string;
+  values: TrendPoint[];
   selectedPeriodId?: string;
+  color?: string;
+  showValues?: boolean;
 }) {
-  const values = snapshot.periods.map((period) => ({
-    period,
-    amount: totalFor(categoryId, period.id)?.amount ?? 0,
-  }));
   const max = Math.max(...values.map((value) => value.amount), 1);
 
   if (values.length === 0) {
@@ -19,22 +25,44 @@ export function TrendBars({
 
   return (
     <div className="flex h-40 items-end gap-2">
-      {values.map(({ period, amount }) => (
-        <div key={period.id} className="flex min-w-0 flex-1 flex-col items-center gap-2">
-          <div className="flex h-28 w-full items-end">
-            <div
+      {values.map((point) => {
+        const isSelected = point.periodId === selectedPeriodId;
+        const pct = point.amount > 0 ? Math.max(5, (point.amount / max) * 100) : 2;
+        return (
+          <div key={point.periodId} className="flex min-w-0 flex-1 flex-col items-center gap-1.5">
+            {showValues ? (
+              <span className="text-[10px] font-medium tabular-nums text-muted-foreground">
+                {point.amount > 0 ? formatCompactMoney(point.amount) : "$0"}
+              </span>
+            ) : null}
+            <div className="flex h-28 w-full items-end">
+              <div
+                className={
+                  color
+                    ? "w-full rounded-t-md transition-opacity"
+                    : isSelected
+                      ? "w-full rounded-t-md bg-primary"
+                      : "w-full rounded-t-md bg-primary/40"
+                }
+                style={{
+                  height: `${pct}%`,
+                  ...(color ? { backgroundColor: color, opacity: isSelected ? 1 : 0.42 } : {}),
+                }}
+                title={`${point.label}: ${formatCompactMoney(point.amount)}`}
+              />
+            </div>
+            <span
               className={
-                period.id === selectedPeriodId
-                  ? "w-full rounded-t-md bg-primary"
-                  : "w-full rounded-t-md bg-primary/45"
+                isSelected
+                  ? "text-[11px] font-medium text-foreground"
+                  : "text-[11px] text-muted-foreground"
               }
-              style={{ height: `${Math.max(4, (amount / max) * 100)}%` }}
-              title={`${period.label}: ${formatCompactMoney(amount)}`}
-            />
+            >
+              {point.label.replace("20", "")}
+            </span>
           </div>
-          <span className="text-[11px] text-muted-foreground">{period.label.replace("20", "")}</span>
-        </div>
-      ))}
+        );
+      })}
     </div>
   );
 }
