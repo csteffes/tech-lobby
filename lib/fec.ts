@@ -91,6 +91,7 @@ export type EmployeeGifts = {
 };
 export type Entity = {
   slug: string;
+  profileSlug?: string;
   name: string;
   type: string;
   lda: string[];

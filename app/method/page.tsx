@@ -132,8 +132,9 @@ async function MethodContent({
         </CardHeader>
         <CardContent className="space-y-3 text-sm leading-6 text-muted-foreground">
           <p>
-            Tech &amp; VC includes technology companies and venture firms. Tech + trade groups adds industry coalitions.
-            All organizations includes other filers, such as universities and nonprofits.
+            Tech on the homepage covers technology companies and venture firms, the same group labeled Tech &amp; VC in the directory.
+            All organizations also includes trade groups, other businesses, universities and nonprofits.
+            The directory lets you explore tech trade groups separately or alongside tech companies and venture firms.
           </p>
           <p>
             House and Senate labels come from the government entities on AI disclosures. A chamber listing alone

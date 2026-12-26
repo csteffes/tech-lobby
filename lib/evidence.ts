@@ -1,7 +1,7 @@
 import { nonprofitForEntity, nonprofitHref } from "@/lib/nonprofits";
 import evidenceJson from "@/data/evidence.json";
 import issuesJson from "@/data/issues.json";
-import { entityBySlug } from "@/lib/fec";
+import { entities, entityBySlug } from "@/lib/fec";
 import { companyBySlug } from "@/lib/snapshot";
 
 export type Source = { url: string; title: string; publisher?: string; date?: string | null; kind?: string };
@@ -159,7 +159,7 @@ export function orgName(slug: string): string {
 /** Evidence entity slugs that differ from the lobbying-profile slug. */
 const ENTITY_COMPANY: Record<string, string> = {
   ari: "americans-for-responsible-innovation",
-  a16z: "a16z-andreessen-horowitz",
+  ...Object.fromEntries(entities.filter((e) => e.profileSlug).map((e) => [e.slug, e.profileSlug!])),
   iti: "information-technology-industry-council-iti",
   sia: "semiconductor-industry-association-sia",
   palantir: "palantir-technologies",

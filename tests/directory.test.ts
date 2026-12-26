@@ -8,10 +8,10 @@ import { trendBoard } from "../lib/trends";
 describe("directory rankings and reporting windows", () => {
   it("keeps rank before search and labels only chamber exceptions", () => {
     const rows = directoryRows(directoryFilters({ period: "2026-q3" }));
-    assert.equal(rows.length, 227);
+    assert.equal(rows.length, 228);
     assert.equal(rows.find((row) => row.slug === "google")?.rank, 3);
-    assert.equal(rows.filter((row) => !row.exception).length, 220);
-    assert.equal(rows.reduce((sum, row) => sum + row.amount, 0), 85_751_710);
+    assert.equal(rows.filter((row) => !row.exception).length, 221);
+    assert.equal(rows.reduce((sum, row) => sum + row.amount, 0), 86_197_710);
   });
 
   it("keeps single-quarter totals in sync with the overview for every scope", () => {

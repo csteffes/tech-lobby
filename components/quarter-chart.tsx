@@ -9,7 +9,7 @@ export function QuarterChart({ points, period, scope }: {
 }) {
   const maximum = Math.max(1, ...points.map((point) => point.amount));
   return (
-    <div role="group" aria-label="Quarterly totals" className="mt-2 mb-3 flex h-[104px] gap-1.5 min-[696px]:mt-3.5 min-[696px]:h-[124px]">
+    <div role="group" aria-label="Quarterly totals" className="mt-2 -mx-[3px] mb-3 flex h-[104px] min-[696px]:mt-3.5 min-[696px]:h-[124px]">
       {points.map(({ id, year, amount }) => {
         const quarter = `Q${id.slice(-1)}`;
         const label = `${quarter} ${year}, ${formatMoney(amount)}`;
@@ -21,13 +21,13 @@ export function QuarterChart({ points, period, scope }: {
             aria-label={label}
             aria-current={id === period ? "true" : undefined}
             title={label}
-            className="group flex min-w-0 flex-1 flex-col justify-end gap-1 text-center text-[11px] text-muted-foreground aria-current:font-bold aria-current:text-foreground max-[366px]:text-[10px] min-[696px]:max-[831px]:text-[10px]"
+            className="group flex min-w-0 flex-1 flex-col justify-end gap-1 text-center text-[11px] text-muted-foreground aria-current:font-bold aria-current:text-foreground"
           >
             <span
-              className="rounded-t-[3px] bg-[#bcd0ff] group-hover:bg-primary group-focus-visible:bg-primary group-aria-current:bg-primary"
+              className="mx-[3px] shrink-0 rounded-t-[3px] bg-[#bcd0ff] group-hover:bg-primary group-focus-visible:bg-primary group-aria-current:bg-primary"
               style={{ height: `${80 * amount / maximum}%` }}
             />
-            <span className="whitespace-nowrap">{quarter} ’{String(year).slice(-2)}</span>
+            <span className="leading-tight">{quarter} <span className="max-[366px]:block min-[696px]:max-[831px]:block">’{String(year).slice(-2)}</span></span>
           </Link>
         );
       })}

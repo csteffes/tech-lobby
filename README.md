@@ -6,7 +6,7 @@ Dollar figures on lobbying pages are all-issue totals. A filing counts when its 
 
 ## Pages
 
-- **Home (`/`)** shows the five highest quarterly totals among AI filers reporting House or Senate contact. The highlight uses the largest absolute dollar change between comparable quarters.
+- **Home (`/`)** shows the five highest quarterly totals among AI filers reporting House or Senate contact. Switch between **Tech** and **All organizations** and use arrows or chart bars to change quarters. See [how the filters and client totals work](docs/homepage-filters.md).
 - **Trends (`/trends`)** compares quarters, annual changes and complete four-quarter periods. The company chart tracks eight organizations. Direct visits include all branches. Links from Home carry the Congress filter.
 - **Filings (`/filings`)** lets readers search the underlying disclosures and open the original reports.
 - **Companies (`/companies`, `/companies/[slug]`)**: leaderboard and profiles, including positions, policy requests, bills named in filings, campaign money kept separate from lobbying, and relationships.

@@ -173,7 +173,7 @@ export function orgTypeLabel(orgType: OrgType): string {
   if (orgType === "tech-company") return "Tech company";
   if (orgType === "venture") return "Venture firm";
   if (orgType === "tech-association") return "Tech trade group";
-  if (orgType === "nonprofit") return "Advocacy group";
+  if (orgType === "nonprofit") return "Nonprofit";
   return "Other organization";
 }
 

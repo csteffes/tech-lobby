@@ -205,9 +205,6 @@ CANONICAL_RULES: list[tuple[re.Pattern[str], str, str]] = [
     (re.compile(r"^VANNEVAR LABS\b"), "Vannevar Labs", "tech-company"),
     (re.compile(r"^CORETSU\b"), "Coretsu", "tech-company"),
     (re.compile(r"^GEMINI SPACE STATION\b|^GEMINI TRUST\b"), "Gemini", "tech-company"),
-    (re.compile(r"^A16Z\b|^ANDREESSEN HOROWITZ\b"), "a16z (Andreessen Horowitz)", "tech-company"),
-    (re.compile(r"^PARADIGM OPERATIONS\b"), "Paradigm", "tech-company"),
-    (re.compile(r"^SB GROUP US\b|^SOFTBANK\b"), "SoftBank Group", "tech-company"),
     (re.compile(r"^ACCENTURE\b"), "Accenture", "tech-company"),
     (re.compile(r"^LEIDOS\b"), "Leidos", "tech-company"),
     (re.compile(r"^BOOZ ALLEN HAMILTON\b"), "Booz Allen Hamilton", "tech-company"),
@@ -237,6 +234,14 @@ CANONICAL_RULES: list[tuple[re.Pattern[str], str, str]] = [
     (re.compile(r"^CONSUMER TECHNOLOGY ASSOCIATION\b"), "Consumer Technology Association (CTA)", "tech-association"),
     (re.compile(r"^DEFI EDUCATION FUND\b"), "DeFi Education Fund", "tech-association"),
     (re.compile(r"^COIN CENTER\b"), "Coin Center", "tech-association"),
+    # An AI research mission or technology in a name doesn't imply a commercial filer.
+    (re.compile(r"^MODEL EVALUATION AND THREAT RESEARCH\b"), "Model Evaluation and Threat Research, Inc. (METR)", "nonprofit"),
+    (re.compile(r"^PALISADE RESEARCH\b"), "Palisade Research", "nonprofit"),
+    (re.compile(r"^RESPONSIBLE INNOVATION LABS\b"), "Responsible Innovation Labs", "nonprofit"),
+    (re.compile(r"^INTERNET2\b"), "Internet2", "nonprofit"),
+    (re.compile(r"^COMMUNICATIONS WORKERS OF AMERICA(?: \(CWA\))?$"), "Communications Workers of America", "other"),
+    (re.compile(r"^THE FINTECH ACCORD$"), "The Fintech Accord", "other"),
+    (re.compile(r"^AI SALON$"), "AI Salon", "other"),
     # Notable non-tech organizations to guarantee they are never misclassified as tech companies
     (re.compile(r"^RTX\b|^RAYTHEON\b"), "RTX (Raytheon)", "other"),
     (re.compile(r"^LOCKHEED MARTIN\b"), "Lockheed Martin", "other"),
@@ -316,7 +321,7 @@ def title_case_org(name: str) -> str:
 
 
 REGISTRY = [
-    (re.compile(item["match"], re.I), item["slug"], item["name"], REGISTRY_TYPE.get(item["type"], "other"))
+    (re.compile(item["match"], re.I), item.get("profileSlug", item["slug"]), item["name"], REGISTRY_TYPE.get(item["type"], "other"))
     for item in (json.loads(ENTITIES_PATH.read_text()) if ENTITIES_PATH.exists() else [])
     if item.get("match")
 ]

@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { Suspense } from "react";
-import { FilterSelect } from "@/components/filter-select";
+import { HomeFilters } from "@/components/home-filters";
 import { HomeLeaderboard } from "@/components/home-leaderboard";
 import { LoadingState } from "@/components/loading-state";
 import { QuarterChart } from "@/components/quarter-chart";
 import { quarterOverview } from "@/lib/developments";
 import { issues } from "@/lib/evidence";
-import { formatCompactMoney, formatMoney, formatRankedMoney, formatSignedPct, SCOPE_OPTIONS } from "@/lib/format";
+import { formatCompactMoney, formatMoney, formatRankedMoney, formatSignedPct } from "@/lib/format";
 import { scopeParam, withQuery } from "@/lib/query";
-import { buildHref, resolvePeriod, resolveScope, snapshot } from "@/lib/snapshot";
+import { buildHref, resolvePeriod, resolveScope } from "@/lib/snapshot";
 
 const headline = "Who’s lobbying Congress on AI?";
 
@@ -26,7 +27,6 @@ export const metadata: Metadata = {
 
 const groups = {
   "tech-company": "tech companies and venture firms",
-  "tech-all": "tech companies, venture firms and trade groups",
   all: "organizations",
 };
 
@@ -44,35 +44,24 @@ async function HomeContent({ searchParams }: Props) {
   const params = await searchParams;
   const period = resolvePeriod(params.period);
   const scope = resolveScope(params.scope);
+  // Saved links to the former third option still open that exact ranking.
+  if (scope === "tech-all") {
+    redirect(withQuery("/companies", { period, scope, chamber: "congress" }));
+  }
   const { amount, prior, points, pct, count, leaders, highlight } = quarterOverview(period, scope);
   const context = { period, scope: scopeParam(scope), chamber: "congress" };
   const change = highlight?.delta;
   const hasChange = change != null && change !== 0 && highlight.pct !== null;
   return (
     <main className="page-shell pt-5 pb-2 sm:pt-9">
-      <div className="flex flex-wrap items-center justify-between gap-3.5">
-        <h1 className="font-heading text-[30px] leading-[1.08] font-extrabold min-[696px]:text-[clamp(28px,3.9vw,42px)]">
-          {headline}
-        </h1>
-        <div className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)] gap-2 max-[696px]:w-full">
-          <FilterSelect
-            compact label="Quarter" value={period}
-            options={[...snapshot.periods].reverse().map(({ id, label }) => ({
-              value: id, label, href: buildHref("/", { period: id, scope }),
-            }))}
-          />
-          <FilterSelect
-            compact label="Organizations" value={scope}
-            options={SCOPE_OPTIONS.map(({ id, label }) => ({
-              value: id, label, href: buildHref("/", { period, scope: id }),
-            }))}
-          />
-        </div>
-      </div>
-      <p className="mt-2.5 mb-4 text-[13px] leading-relaxed text-muted-foreground sm:text-sm min-[831px]:mb-6" aria-live="polite">
+      <h1 className="font-heading text-[30px] leading-[1.08] font-extrabold min-[696px]:text-[clamp(28px,3.9vw,42px)]">
+        {headline}
+      </h1>
+      <HomeFilters period={period} scope={scope} />
+      <p className="mt-3 text-[13px] leading-relaxed text-muted-foreground sm:text-sm" aria-live="polite">
         {count.toLocaleString("en-US")} {groups[scope]} reported contact with Congress in filings that mention AI.
       </p>
-      <div className="grid gap-5 border-t py-[18px] min-[696px]:grid-cols-[1.45fr_1fr] min-[696px]:gap-x-[3%] min-[696px]:pt-6 min-[696px]:pb-5">
+      <div className="grid gap-5 py-[18px] min-[696px]:grid-cols-[1.45fr_1fr] min-[696px]:gap-x-[3%] min-[696px]:pt-6 min-[696px]:pb-5">
         <HomeLeaderboard rows={leaders} count={count} period={period} scope={scope} prior={prior} />
         <section aria-labelledby="total" className="flex min-w-0 flex-col border-t pt-[18px] min-[696px]:border-t-0 min-[696px]:border-l min-[696px]:pt-0 min-[696px]:pl-[6%] min-[831px]:pl-[8%]">
           <h2 id="total" className="home-heading">All-issue lobbying</h2>
