@@ -19,7 +19,7 @@ export default function CompaniesPage({
   return (
     <Suspense
       fallback={
-        <main className="mx-auto w-full max-w-[1240px] px-4 py-8 text-sm text-muted-foreground sm:px-6">
+        <main className="page-shell text-sm text-muted-foreground">
           Loading company rankings…
         </main>
       }
@@ -95,10 +95,10 @@ async function CompaniesContent({
       : "tech-company";
 
   return (
-    <main className="mx-auto flex w-full max-w-[1240px] flex-col gap-6 px-4 py-8 sm:px-6">
-      <section className="max-w-3xl space-y-3">
+    <main className="page-shell gap-6">
+      <section className="max-w-4xl space-y-3">
         <p className="text-sm font-semibold text-muted-foreground">House and Senate rankings</p>
-        <h1 className="font-heading text-4xl leading-[0.95] font-extrabold sm:text-5xl">
+        <h1 className="font-heading text-[1.95rem] leading-[1.02] font-extrabold sm:text-5xl">
           Top organizations lobbying Congress on AI
         </h1>
         <p className="text-muted-foreground">
@@ -108,34 +108,34 @@ async function CompaniesContent({
         </p>
       </section>
 
-      <section className="grid gap-4 md:grid-cols-3">
+      <section className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
         <Card>
           <CardHeader>
-            <CardDescription>Tech companies lobbying Congress on AI ({latestLabel})</CardDescription>
-            <CardTitle className="text-3xl tabular-nums">
+            <CardDescription>Congress AI spend ({latestLabel})</CardDescription>
+            <CardTitle className="text-2xl tabular-nums sm:text-3xl">
               {formatCompactMoney(latestTotal)}
             </CardTitle>
           </CardHeader>
           <CardContent className="text-xs text-muted-foreground">
-            Across {congressTechLatest.length} active tech companies in {latestLabel}
+            {congressTechLatest.length} tech companies contacted Congress
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader>
             <CardDescription>Trailing 4-quarter AI spend</CardDescription>
-            <CardTitle className="text-3xl tabular-nums">
+            <CardTitle className="text-2xl tabular-nums sm:text-3xl">
               {formatCompactMoney(trailing4Total)}
             </CardTitle>
           </CardHeader>
           <CardContent className="text-xs text-muted-foreground">
-            {congressTechAllTime.length} tech companies contacted the House or Senate on AI since 2025 Q1
+            {congressTechAllTime.length} tech companies since 2025 Q1
           </CardContent>
         </Card>
 
-        <Card>
+        <Card className="col-span-2 md:col-span-1">
           <CardHeader>
-            <CardDescription>Fastest-growing major AI spender (25 Q1 → {latestLabel})</CardDescription>
+            <CardDescription>Fastest-growing AI spender</CardDescription>
             <CardTitle className="text-2xl">
               {fastestGrower ? (
                 <CompanyIdentity

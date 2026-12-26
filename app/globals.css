@@ -125,9 +125,11 @@
     @apply bg-background text-foreground;
     font-size: 15px;
     line-height: 1.5;
+    overflow-x: clip;
   }
   html {
     @apply font-sans;
+    scroll-padding-top: 4.5rem;
   }
   h1,
   h2 {
@@ -137,5 +139,26 @@
   .font-heading {
     font-stretch: 88%;
     letter-spacing: -0.015em;
+  }
+}
+
+@utility page-shell {
+  margin-inline: auto;
+  display: flex;
+  width: 100%;
+  max-width: 1240px;
+  flex-direction: column;
+  padding-inline: 1rem;
+  padding-block: 1.5rem;
+  @media (width >= 40rem) {
+    padding-inline: 1.5rem;
+    padding-block: 2rem;
+  }
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
   }
 }

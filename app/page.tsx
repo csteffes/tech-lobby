@@ -55,7 +55,7 @@ export default function HomePage({
 
 function HomeFallback() {
   return (
-    <main className="mx-auto w-full max-w-[1240px] px-4 py-8 text-sm text-muted-foreground sm:px-6">
+    <main className="page-shell text-sm text-muted-foreground">
       Loading quarterly totals…
     </main>
   );
@@ -122,13 +122,13 @@ async function HomeContent({
   });
 
   return (
-    <main className="mx-auto flex w-full max-w-[1240px] flex-col gap-8 px-4 py-8 sm:px-6">
-      <section className="grid gap-8 border-b border-border pb-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(17rem,0.65fr)] lg:items-end">
-        <div className="max-w-2xl space-y-4">
+    <main className="page-shell gap-7 sm:gap-8">
+      <section className="grid gap-6 border-b border-border pb-7 lg:grid-cols-[minmax(0,1.35fr)_minmax(17rem,0.65fr)] lg:items-end lg:gap-8 lg:pb-8">
+        <div className="max-w-2xl space-y-3 sm:space-y-4">
           <p className="text-sm font-semibold text-muted-foreground">
             LDA quarterly reports · 2025 Q1 – {periodLabel(snapshot.latestPeriodId)}
           </p>
-          <h1 className="font-heading text-5xl leading-[0.95] font-extrabold sm:text-6xl">
+          <h1 className="font-heading text-[2.6rem] leading-[0.95] font-extrabold sm:text-6xl">
             AI lobbying desk
           </h1>
           <p className="text-[15px] leading-6 text-muted-foreground">
@@ -140,30 +140,32 @@ async function HomeContent({
           </p>
         </div>
         {hasData ? (
-          <dl className="divide-y divide-border border-y border-border">
+          <dl className="divide-y divide-border">
             <div className="flex items-baseline justify-between gap-4 py-3">
-              <dt className="text-sm text-muted-foreground">
-                {scopeLabel(scope)} lobbying Congress on AI
+              <dt className="min-w-0 text-sm text-muted-foreground">
+                <span className="sm:hidden">Congress AI spend</span>
+                <span className="hidden sm:inline">{scopeLabel(scope)} lobbying Congress on AI</span>
                 <span className="mt-0.5 block text-xs">{periodLabel(periodId)}</span>
               </dt>
-              <dd className="font-heading text-2xl font-extrabold tabular-nums">
+              <dd className="shrink-0 font-heading text-2xl font-extrabold tabular-nums">
                 {formatCompactMoney(combinedCongressSpend)}
               </dd>
             </div>
             <div className="flex items-baseline justify-between gap-4 py-3">
-              <dt className="text-sm text-muted-foreground">
-                Organizations contacting the House or Senate
+              <dt className="min-w-0 text-sm text-muted-foreground">
+                <span className="sm:hidden">Orgs contacting Congress</span>
+                <span className="hidden sm:inline">Organizations contacting the House or Senate</span>
               </dt>
-              <dd className="font-heading text-2xl font-extrabold tabular-nums">
+              <dd className="shrink-0 font-heading text-2xl font-extrabold tabular-nums">
                 {congressInPeriod.length.toLocaleString()}
               </dd>
             </div>
             <div className="flex items-baseline justify-between gap-4 py-3">
-              <dt className="text-sm text-muted-foreground">
-                AI lobbying spend vs 2025 Q1
+              <dt className="min-w-0 text-sm text-muted-foreground">
+                Spend vs 2025 Q1
                 <span className="mt-0.5 block text-xs">{scopeLabel(scope)}</span>
               </dt>
-              <dd className="font-heading text-2xl font-extrabold tabular-nums text-emerald-700">
+              <dd className="shrink-0 font-heading text-2xl font-extrabold tabular-nums text-emerald-700">
                 {growthText ?? "Baseline"}
               </dd>
             </div>
@@ -183,7 +185,7 @@ async function HomeContent({
         </Card>
       ) : (
         <>
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
             <PeriodNav periodId={periodId} basePath="/" scope={scope} />
             <ScopeNav scope={scope} periodId={periodId} basePath="/" />
           </div>
@@ -246,8 +248,12 @@ async function HomeContent({
 
           <Card>
             <CardHeader>
-              <CardTitle className="font-heading text-2xl">
-                AI lobbying trend (2025 Q1 – {periodLabel(snapshot.latestPeriodId)})
+              <CardTitle className="font-heading text-xl sm:text-2xl">
+                AI lobbying trend
+                <span className="mt-1 block text-base font-semibold text-muted-foreground sm:mt-0 sm:inline sm:text-2xl sm:text-foreground">
+                  <span className="sm:hidden">2025 Q1 – {periodLabel(snapshot.latestPeriodId)}</span>
+                  <span className="hidden sm:inline"> (2025 Q1 – {periodLabel(snapshot.latestPeriodId)})</span>
+                </span>
               </CardTitle>
               <CardDescription>
                 Quarterly {scopeLabel(scope).toLowerCase()} spend on filings that discuss
@@ -258,7 +264,7 @@ async function HomeContent({
             <CardContent className="space-y-4">
               <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                  <p className="text-3xl font-semibold tracking-tight tabular-nums">
+                  <p className="text-[1.75rem] font-semibold tracking-tight tabular-nums sm:text-3xl">
                     {formatMoney(metrics.amount)}
                   </p>
                   <p className="text-sm text-muted-foreground">
@@ -294,7 +300,7 @@ async function HomeContent({
 
           <Card>
             <CardHeader>
-              <CardTitle className="font-heading text-2xl">
+              <CardTitle className="font-heading text-xl sm:text-2xl">
                 Major AI companies over time
               </CardTitle>
               <CardDescription>
@@ -316,7 +322,7 @@ async function HomeContent({
           <Card>
             <CardHeader className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <CardTitle className="font-heading text-2xl">
+                <CardTitle className="font-heading text-xl sm:text-2xl">
                   Top {scopeLabel(scope).toLowerCase()} lobbying Congress on AI in{" "}
                   {periodLabel(periodId)}
                 </CardTitle>
@@ -341,7 +347,6 @@ async function HomeContent({
                     <TableHead className="text-right">{periodLabel(periodId)}</TableHead>
                     <TableHead className="hidden text-right sm:table-cell">Trailing 4Q</TableHead>
                     <TableHead className="hidden text-right md:table-cell">vs 25 Q1</TableHead>
-                    <TableHead className="hidden md:table-cell">Chambers</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -358,7 +363,7 @@ async function HomeContent({
                             name={company.name}
                             href={`/companies/${company.slug}`}
                           />
-                          <div className="mt-1 flex flex-wrap gap-1 md:hidden">
+                          <div className="mt-1.5 flex flex-wrap gap-1">
                             {entry.lobbiedHouse ? <Badge variant="outline">House</Badge> : null}
                             {entry.lobbiedSenate ? <Badge variant="outline">Senate</Badge> : null}
                           </div>
@@ -384,12 +389,6 @@ async function HomeContent({
                             <span className="text-xs text-muted-foreground">New</span>
                           )}
                         </TableCell>
-                        <TableCell className="hidden md:table-cell">
-                          <div className="flex gap-1">
-                            {entry.lobbiedHouse ? <Badge variant="outline">House</Badge> : null}
-                            {entry.lobbiedSenate ? <Badge variant="outline">Senate</Badge> : null}
-                          </div>
-                        </TableCell>
                       </TableRow>
                     );
                   })}
@@ -400,7 +399,7 @@ async function HomeContent({
 
           <Card>
             <CardHeader>
-              <CardTitle className="font-heading text-2xl">
+              <CardTitle className="font-heading text-xl sm:text-2xl">
                 AI filings in {periodLabel(periodId)}
               </CardTitle>
               <CardDescription>

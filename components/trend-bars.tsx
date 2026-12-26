@@ -24,18 +24,24 @@ export function TrendBars({
   }
 
   return (
-    <div className="flex h-40 items-end gap-2">
+    <div className="flex h-44 items-end gap-1.5 sm:h-48 sm:gap-2.5">
       {values.map((point) => {
         const isSelected = point.periodId === selectedPeriodId;
-        const pct = point.amount > 0 ? Math.max(5, (point.amount / max) * 100) : 2;
+        const pct = point.amount > 0 ? Math.max(6, (point.amount / max) * 100) : 2;
         return (
           <div key={point.periodId} className="flex min-w-0 flex-1 flex-col items-center gap-1.5">
             {showValues ? (
-              <span className="text-[10px] font-medium tabular-nums text-muted-foreground">
+              <span
+                className={
+                  isSelected
+                    ? "text-[10px] font-semibold tabular-nums text-foreground sm:text-xs"
+                    : "text-[10px] font-medium tabular-nums text-muted-foreground sm:text-xs"
+                }
+              >
                 {point.amount > 0 ? formatCompactMoney(point.amount) : "$0"}
               </span>
             ) : null}
-            <div className="flex h-28 w-full items-end">
+            <div className="flex h-28 w-full items-end sm:h-32">
               <div
                 className={
                   color
@@ -54,8 +60,8 @@ export function TrendBars({
             <span
               className={
                 isSelected
-                  ? "text-[11px] font-medium text-foreground"
-                  : "text-[11px] text-muted-foreground"
+                  ? "text-[11px] font-medium text-foreground sm:text-xs"
+                  : "text-[11px] text-muted-foreground sm:text-xs"
               }
             >
               {point.label.replace("20", "")}

@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { CompanyIdentity } from "@/components/company-logo";
+import { ScrollRow } from "@/components/scroll-row";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -198,7 +199,7 @@ export function CompaniesTable({
       {/* Primary controls */}
       <div className="flex flex-col gap-4 border-y border-border py-4">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <ScrollRow wrap>
             {[
               { id: "tech-company" as const, label: "Tech companies" },
               { id: "tech-association" as const, label: "Tech trade groups" },
@@ -214,16 +215,16 @@ export function CompaniesTable({
                 }}
                 className={
                   scope === opt.id
-                    ? "border-b-2 border-foreground pb-1 text-sm font-semibold text-foreground"
-                    : "border-b-2 border-transparent pb-1 text-sm font-semibold text-muted-foreground hover:text-foreground"
+                    ? "border-b-2 border-foreground py-2 text-sm font-semibold whitespace-nowrap text-foreground"
+                    : "border-b-2 border-transparent py-2 text-sm font-semibold whitespace-nowrap text-muted-foreground hover:text-foreground"
                 }
               >
                 {opt.label}
               </button>
             ))}
-          </div>
+          </ScrollRow>
 
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <ScrollRow wrap>
             {[
               { id: "congress" as const, label: "Lobbied Congress" },
               { id: "house" as const, label: "House" },
@@ -236,29 +237,30 @@ export function CompaniesTable({
                 onClick={() => setChamber(opt.id)}
                 className={
                   chamber === opt.id
-                    ? "border-b-2 border-foreground pb-1 text-sm font-semibold text-foreground"
-                    : "border-b-2 border-transparent pb-1 text-sm font-semibold text-muted-foreground hover:text-foreground"
+                    ? "border-b-2 border-foreground py-2 text-sm font-semibold whitespace-nowrap text-foreground"
+                    : "border-b-2 border-transparent py-2 text-sm font-semibold whitespace-nowrap text-muted-foreground hover:text-foreground"
                 }
               >
                 {opt.label}
               </button>
             ))}
-          </div>
+          </ScrollRow>
         </div>
 
         <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
           <Input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Filter by organization name…"
+            placeholder="Filter by organization name"
             aria-label="Filter companies"
+            className="h-10"
           />
 
           <select
             value={windowId}
             onChange={(e) => setWindowId(e.target.value)}
             aria-label="Timeframe"
-            className="h-9 rounded-lg border border-input bg-background px-3 text-sm text-foreground"
+            className="h-10 rounded-lg border border-input bg-background px-3 text-sm text-foreground"
           >
             <option value="latest">Latest quarter ({latestLabel})</option>
             <option value="trailing4">Trailing 4 quarters</option>
@@ -276,7 +278,7 @@ export function CompaniesTable({
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as SortId)}
             aria-label="Sort by"
-            className="h-9 rounded-lg border border-input bg-background px-3 text-sm text-foreground"
+            className="h-10 rounded-lg border border-input bg-background px-3 text-sm text-foreground"
           >
             <option value="spend">Sort: Highest spend</option>
             <option value="qoq-delta">Sort: Biggest QoQ $ jump</option>
@@ -333,7 +335,7 @@ export function CompaniesTable({
                     <TableCell className="align-top text-xs tabular-nums text-muted-foreground">
                       {idx + 1}
                     </TableCell>
-                    <TableCell className="max-w-[11.5rem] align-top whitespace-normal sm:max-w-none">
+                    <TableCell className="max-w-[12.5rem] align-top whitespace-normal sm:max-w-none">
                       <div className="flex min-w-0 flex-col gap-1">
                         <CompanyIdentity
                           slug={company.slug}
@@ -350,7 +352,7 @@ export function CompaniesTable({
                         ) : null}
                       </div>
                       {company.description ? (
-                        <p className="mt-0.5 line-clamp-1 pl-[46px] text-xs text-muted-foreground">
+                        <p className="mt-0.5 hidden line-clamp-1 pl-[46px] text-xs leading-4 text-muted-foreground sm:block">
                           {company.description}
                         </p>
                       ) : null}
@@ -374,13 +376,28 @@ export function CompaniesTable({
                         <div
                           className={
                             (company.periodGrowthPct ?? 0) >= 0
-                              ? "text-[11px] font-medium tabular-nums text-emerald-700 sm:hidden"
-                              : "text-[11px] font-medium tabular-nums text-rose-700 sm:hidden"
+                              ? "text-xs font-medium tabular-nums text-emerald-700 sm:hidden"
+                              : "text-xs font-medium tabular-nums text-rose-700 sm:hidden"
                           }
                         >
                           {growthText} vs 25 Q1
                         </div>
                       ) : null}
+                      <div className="mt-2 ml-auto flex h-6 w-16 items-end gap-0.5 sm:hidden">
+                        {sparkValues.map((val, sIdx) => (
+                          <div
+                            key={periods[sIdx]?.id ?? sIdx}
+                            className={
+                              periods[sIdx]?.id === latestPeriodId
+                                ? "flex-1 rounded-t-[2px] bg-primary"
+                                : "flex-1 rounded-t-[2px] bg-primary/35"
+                            }
+                            style={{
+                              height: `${val > 0 ? Math.max(12, (val / sparkMax) * 100) : 4}%`,
+                            }}
+                          />
+                        ))}
+                      </div>
                     </TableCell>
                     <TableCell className="hidden align-top text-right sm:table-cell">
                       <div className="ml-auto flex h-7 w-24 items-end gap-0.5">

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ScrollRow } from "@/components/scroll-row";
 import { SCOPE_OPTIONS, type ScopeId } from "@/lib/format";
 import { buildHref } from "@/lib/snapshot";
 
@@ -12,7 +13,7 @@ export function ScopeNav({
   basePath: string;
 }) {
   return (
-    <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+    <ScrollRow wrap>
       {SCOPE_OPTIONS.map((option) => {
         const active = option.id === scope;
         return (
@@ -22,14 +23,14 @@ export function ScopeNav({
             title={option.description}
             className={
               active
-                ? "border-b-2 border-foreground pb-1 text-sm font-semibold whitespace-nowrap text-foreground"
-                : "border-b-2 border-transparent pb-1 text-sm font-semibold whitespace-nowrap text-muted-foreground hover:text-foreground"
+                ? "border-b-2 border-foreground py-2 text-sm font-semibold whitespace-nowrap text-foreground"
+                : "border-b-2 border-transparent py-2 text-sm font-semibold whitespace-nowrap text-muted-foreground hover:text-foreground"
             }
           >
             {option.label}
           </Link>
         );
       })}
-    </div>
+    </ScrollRow>
   );
 }

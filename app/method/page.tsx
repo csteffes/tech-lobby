@@ -3,17 +3,17 @@ import { snapshot } from "@/lib/snapshot";
 
 export default function MethodPage() {
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-8 sm:px-6">
-      <div className="space-y-3">
+    <main className="page-shell gap-6">
+      <div className="max-w-3xl space-y-3">
         <p className="text-sm font-semibold text-muted-foreground">Method</p>
-        <h1 className="font-heading text-4xl leading-[0.95] font-extrabold sm:text-5xl">How the totals are built</h1>
+        <h1 className="font-heading text-[2.15rem] leading-[0.95] font-extrabold sm:text-5xl">How the totals are built</h1>
         <p className="text-muted-foreground">
           The source is the public Lobbying Disclosure Act database. The snapshot was
           retrieved {snapshot.retrievedAt ?? "on a date that will appear after the next refresh"}.
         </p>
       </div>
 
-      <Card>
+      <Card className="max-w-3xl">
         <CardHeader>
           <CardTitle>What counts as AI lobbying</CardTitle>
         </CardHeader>
@@ -36,7 +36,7 @@ export default function MethodPage() {
         </CardContent>
       </Card>
 
-      <Card>
+      <Card className="max-w-3xl">
         <CardHeader>
           <CardTitle>Company consolidation &amp; avoiding double counting</CardTitle>
         </CardHeader>
@@ -58,7 +58,7 @@ export default function MethodPage() {
         </CardContent>
       </Card>
 
-      <Card>
+      <Card className="max-w-3xl">
         <CardHeader>
           <CardTitle>Tech companies vs. trade groups &amp; other filers</CardTitle>
         </CardHeader>
@@ -80,7 +80,7 @@ export default function MethodPage() {
         </CardContent>
       </Card>
 
-      <Card>
+      <Card className="max-w-3xl">
         <CardHeader>
           <CardTitle>Limits &amp; citation</CardTitle>
         </CardHeader>

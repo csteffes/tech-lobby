@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { CompanyIdentity, CompanyLogo } from "@/components/company-logo";
+import { ScrollRow } from "@/components/scroll-row";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -48,17 +49,19 @@ export function FilingSearch({
     });
   }, [filings, query, chamber]);
 
+  const visible = filtered.slice(0, 40);
+
   return (
     <div className="space-y-3">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
         <Input
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Search clients, firms, agencies, or issue text"
+          placeholder="Search filings"
           aria-label="Search filings"
-          className="sm:max-w-sm"
+          className="h-10 sm:max-w-sm"
         />
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <ScrollRow wrap>
           {[
             { id: "all" as const, label: "All filings" },
             { id: "congress" as const, label: "Congress" },
@@ -71,14 +74,14 @@ export function FilingSearch({
               onClick={() => setChamber(opt.id)}
               className={
                 chamber === opt.id
-                  ? "border-b-2 border-foreground pb-1 text-sm font-semibold text-foreground"
-                  : "border-b-2 border-transparent pb-1 text-sm font-semibold text-muted-foreground hover:text-foreground"
+                  ? "border-b-2 border-foreground py-2 text-sm font-semibold text-foreground"
+                  : "border-b-2 border-transparent py-2 text-sm font-semibold text-muted-foreground hover:text-foreground"
               }
             >
               {opt.label}
             </button>
           ))}
-        </div>
+        </ScrollRow>
       </div>
 
       {filtered.length === 0 ? (
@@ -86,26 +89,18 @@ export function FilingSearch({
           {query || chamber !== "all" ? "No filings match those filters." : emptyLabel}
         </p>
       ) : (
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Client</TableHead>
-              <TableHead className="hidden md:table-cell">Registrant</TableHead>
-              <TableHead>Reported</TableHead>
-              <TableHead className="hidden lg:table-cell">Issue text</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {filtered.slice(0, 40).map((filing) => (
-              <TableRow key={filing.uuid}>
-                <TableCell className="align-top whitespace-normal">
-                  <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+        <>
+          <div className="divide-y divide-border md:hidden">
+            {visible.map((filing) => (
+              <article key={filing.uuid} className="space-y-2 py-3.5">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
                     {hideCompanyLink ? (
-                      <span className="inline-flex items-center gap-2">
+                      <span className="inline-flex min-w-0 items-center gap-2">
                         <CompanyLogo slug={filing.companySlug} name={filing.companyName} />
                         <a
                           href={filing.documentUrl}
-                          className="font-medium text-foreground underline-offset-2 hover:underline"
+                          className="truncate font-medium text-foreground underline-offset-2 hover:underline"
                           target="_blank"
                           rel="noreferrer"
                         >
@@ -117,57 +112,127 @@ export function FilingSearch({
                         slug={filing.companySlug}
                         name={filing.companyName}
                         href={`/companies/${filing.companySlug}`}
+                        className="min-w-0"
+                        nameClassName="truncate"
                       />
                     )}
                     {periodLabels?.[filing.periodId] ? (
-                      <span className="text-xs text-muted-foreground">
+                      <p className="mt-1 text-xs text-muted-foreground">
                         {periodLabels[filing.periodId]}
-                      </span>
+                      </p>
                     ) : null}
                   </div>
-                  <div className="mt-1 flex flex-wrap gap-1">
-                    {filing.lobbiedHouse ? (
-                      <Badge variant="outline">House</Badge>
-                    ) : null}
-                    {filing.lobbiedSenate ? (
-                      <Badge variant="outline">Senate</Badge>
-                    ) : null}
+                  <div className="shrink-0 text-right">
+                    <p className="font-semibold tabular-nums">{formatMoney(filing.amount)}</p>
+                    <p className="text-xs text-muted-foreground">
+                      {filing.amountKind === "expenses"
+                        ? "In-house"
+                        : filing.amountKind === "income"
+                          ? "Firm income"
+                          : "No amount"}
+                    </p>
                   </div>
-                  <p className="mt-2 text-xs text-muted-foreground md:hidden">
-                    {filing.registrantName}
-                  </p>
-                  <p className="mt-2 text-xs leading-5 text-muted-foreground lg:hidden">
-                    {filing.excerpt || "No specific-issue text on this filing."}
-                  </p>
-                  <a
-                    href={filing.documentUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="mt-1 inline-block text-xs text-primary underline-offset-2 hover:underline"
-                  >
-                    Original LDA.gov filing
-                  </a>
-                </TableCell>
-                <TableCell className="hidden align-top whitespace-normal text-muted-foreground md:table-cell">
-                  {filing.registrantName}
-                </TableCell>
-                <TableCell className="align-top whitespace-nowrap">
-                  <div className="tabular-nums">{formatMoney(filing.amount)}</div>
-                  <div className="text-xs text-muted-foreground">
-                    {filing.amountKind === "expenses"
-                      ? "In-house expenses"
-                      : filing.amountKind === "income"
-                        ? "Firm income"
-                        : "No amount"}
-                  </div>
-                </TableCell>
-                <TableCell className="hidden max-w-md align-top whitespace-normal text-muted-foreground lg:table-cell">
+                </div>
+                <div className="flex flex-wrap gap-1">
+                  {filing.lobbiedHouse ? <Badge variant="outline">House</Badge> : null}
+                  {filing.lobbiedSenate ? <Badge variant="outline">Senate</Badge> : null}
+                </div>
+                <p className="text-xs text-muted-foreground">{filing.registrantName}</p>
+                <p className="line-clamp-3 text-sm leading-5 text-muted-foreground">
                   {filing.excerpt || "No specific-issue text on this filing."}
-                </TableCell>
-              </TableRow>
+                </p>
+                <a
+                  href={filing.documentUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-block text-sm text-primary underline-offset-2 hover:underline"
+                >
+                  Original LDA.gov filing
+                </a>
+              </article>
             ))}
-          </TableBody>
-        </Table>
+          </div>
+
+          <div className="hidden md:block">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Client</TableHead>
+                  <TableHead>Registrant</TableHead>
+                  <TableHead className="text-right">Reported</TableHead>
+                  <TableHead className="hidden lg:table-cell">Issue text</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {visible.map((filing) => (
+                  <TableRow key={filing.uuid}>
+                    <TableCell className="align-top whitespace-normal">
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                        {hideCompanyLink ? (
+                          <span className="inline-flex items-center gap-2">
+                            <CompanyLogo slug={filing.companySlug} name={filing.companyName} />
+                            <a
+                              href={filing.documentUrl}
+                              className="font-medium text-foreground underline-offset-2 hover:underline"
+                              target="_blank"
+                              rel="noreferrer"
+                            >
+                              {filing.clientName}
+                            </a>
+                          </span>
+                        ) : (
+                          <CompanyIdentity
+                            slug={filing.companySlug}
+                            name={filing.companyName}
+                            href={`/companies/${filing.companySlug}`}
+                          />
+                        )}
+                        {periodLabels?.[filing.periodId] ? (
+                          <span className="text-xs text-muted-foreground">
+                            {periodLabels[filing.periodId]}
+                          </span>
+                        ) : null}
+                      </div>
+                      <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+                        {filing.lobbiedHouse ? <Badge variant="outline">House</Badge> : null}
+                        {filing.lobbiedSenate ? <Badge variant="outline">Senate</Badge> : null}
+                        <a
+                          href={filing.documentUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="text-xs text-primary underline-offset-2 hover:underline"
+                        >
+                          Original filing
+                        </a>
+                      </div>
+                      <p className="mt-2 line-clamp-2 text-xs leading-5 text-muted-foreground lg:hidden">
+                        {filing.excerpt || "No specific-issue text on this filing."}
+                      </p>
+                    </TableCell>
+                    <TableCell className="align-top whitespace-normal text-muted-foreground">
+                      {filing.registrantName}
+                    </TableCell>
+                    <TableCell className="align-top text-right whitespace-nowrap">
+                      <div className="font-medium tabular-nums">{formatMoney(filing.amount)}</div>
+                      <div className="text-xs text-muted-foreground">
+                        {filing.amountKind === "expenses"
+                          ? "In-house expenses"
+                          : filing.amountKind === "income"
+                            ? "Firm income"
+                            : "No amount"}
+                      </div>
+                    </TableCell>
+                    <TableCell className="hidden max-w-md align-top whitespace-normal text-muted-foreground lg:table-cell">
+                      <p className="line-clamp-3 leading-5">
+                        {filing.excerpt || "No specific-issue text on this filing."}
+                      </p>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </div>
+        </>
       )}
       {filtered.length > 40 ? (
         <p className="text-xs text-muted-foreground">

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ScrollRow } from "@/components/scroll-row";
 import type { ScopeId } from "@/lib/format";
 import { buildHref, snapshot } from "@/lib/snapshot";
 
@@ -14,7 +15,7 @@ export function PeriodNav({
   if (snapshot.periods.length === 0) return null;
 
   return (
-    <div className="flex flex-wrap gap-x-4 gap-y-2">
+    <ScrollRow>
       {snapshot.periods.map((period) => {
         const active = period.id === periodId;
         const href = buildHref(basePath, { period: period.id, scope });
@@ -24,14 +25,15 @@ export function PeriodNav({
             href={href}
             className={
               active
-                ? "border-b-2 border-foreground pb-1 text-sm font-semibold whitespace-nowrap text-foreground"
-                : "border-b-2 border-transparent pb-1 text-sm font-semibold whitespace-nowrap text-muted-foreground hover:text-foreground"
+                ? "border-b-2 border-foreground py-2 text-sm font-semibold whitespace-nowrap text-foreground"
+                : "border-b-2 border-transparent py-2 text-sm font-semibold whitespace-nowrap text-muted-foreground hover:text-foreground"
             }
           >
-            {period.label}
+            <span className="sm:hidden">{period.label.replace("20", "")}</span>
+            <span className="hidden sm:inline">{period.label}</span>
           </Link>
         );
       })}
-    </div>
+    </ScrollRow>
   );
 }

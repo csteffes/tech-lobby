@@ -3,7 +3,7 @@ import { snapshot } from "@/lib/snapshot";
 export function SiteFooter() {
   return (
     <footer className="mt-8 border-t border-border">
-      <div className="mx-auto flex w-full max-w-[1240px] flex-col gap-2 px-4 py-6 text-xs leading-5 text-muted-foreground sm:px-6">
+      <div className="mx-auto flex w-full max-w-[1240px] flex-col gap-2 px-4 py-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-xs leading-5 text-muted-foreground sm:px-6">
         <p>
           Figures come from quarterly Lobbying Disclosure Act reports retrieved{" "}
           {snapshot.retrievedAt ?? "on the latest snapshot date"} from{" "}

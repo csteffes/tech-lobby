@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { CompanyLogo } from "@/components/company-logo";
 import { formatCompactMoney, formatSignedPct, type Period } from "@/lib/format";
@@ -16,13 +16,6 @@ export type CompanyTrendSeries = {
   }[];
 };
 
-const VIEW_W = 680;
-const VIEW_H = 280;
-const PAD_L = 58;
-const PAD_R = 28;
-const PAD_T = 16;
-const PAD_B = 36;
-
 export function CompanyTrendsChart({
   periods,
   series,
@@ -34,7 +27,28 @@ export function CompanyTrendsChart({
 }) {
   const [focusedSlug, setFocusedSlug] = useState<string | null>(null);
   const [hoveredPeriodIdx, setHoveredPeriodIdx] = useState<number | null>(null);
+  const [plotWidth, setPlotWidth] = useState(720);
   const chartRef = useRef<HTMLDivElement | null>(null);
+  const plotRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const el = plotRef.current;
+    if (!el) return;
+    const update = () => setPlotWidth(Math.max(280, Math.round(el.clientWidth)));
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const compact = plotWidth < 560;
+  const viewW = plotWidth;
+  const viewH = compact ? 236 : 308;
+  const padL = compact ? 40 : 52;
+  const padR = compact ? 8 : 16;
+  const padT = 12;
+  const padB = 30;
+  const axisSize = compact ? 10 : 12;
 
   const activeIdx =
     hoveredPeriodIdx ??
@@ -55,11 +69,11 @@ export function CompanyTrendsChart({
     };
   }, [series]);
 
-  const innerW = VIEW_W - PAD_L - PAD_R;
-  const innerH = VIEW_H - PAD_T - PAD_B;
+  const innerW = viewW - padL - padR;
+  const innerH = viewH - padT - padB;
   const xFor = (idx: number) =>
-    periods.length <= 1 ? PAD_L + innerW / 2 : PAD_L + (idx / (periods.length - 1)) * innerW;
-  const yFor = (val: number) => PAD_T + innerH - (val / Math.max(yMax, 1)) * innerH;
+    periods.length <= 1 ? padL + innerW / 2 : padL + (idx / (periods.length - 1)) * innerW;
+  const yFor = (val: number) => padT + innerH - (val / Math.max(yMax, 1)) * innerH;
 
   const rankedAtActive = useMemo(() => {
     return [...series].sort(
@@ -70,138 +84,142 @@ export function CompanyTrendsChart({
   return (
     <div className="space-y-4">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-xs text-muted-foreground">
+        <p className="text-sm text-muted-foreground">
           Inspecting <span className="font-medium text-foreground">{activePeriod?.label}</span>
-          {focusedSlug
-            ? " · click the active company again to show all"
-            : " · click a company to isolate its trend"}
+          {focusedSlug ? (
+            <span className="hidden sm:inline"> · tap the active company again to show all</span>
+          ) : (
+            <span className="hidden sm:inline"> · tap a company to isolate its trend</span>
+          )}
         </p>
         {focusedSlug ? (
           <Link
             href={`/companies/${focusedSlug}`}
-            className="text-xs font-medium text-primary underline-offset-2 hover:underline"
+            className="text-sm font-medium text-primary underline-offset-2 hover:underline"
           >
             Open company profile →
           </Link>
         ) : null}
       </div>
 
-      <div ref={chartRef} className="w-full overflow-x-auto">
-        <p className="mb-2 text-[11px] text-muted-foreground sm:hidden">
-          Swipe the chart sideways to read every quarter.
-        </p>
-        <svg
-          viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
-          className="h-auto w-full min-w-[640px] select-none"
-          role="img"
-          aria-label="Quarterly AI lobbying spend for major companies"
-          onMouseLeave={() => setHoveredPeriodIdx(null)}
-        >
-          {ticks.map((tick, idx) => {
-            const y = yFor(tick);
-            return (
-              <g key={idx}>
-                <line
-                  x1={PAD_L}
-                  x2={VIEW_W - PAD_R}
-                  y1={y}
-                  y2={y}
-                  stroke="currentColor"
-                  strokeOpacity={0.1}
-                />
-                <text
-                  x={PAD_L - 8}
-                  y={y + 4}
-                  textAnchor="end"
-                  className="fill-muted-foreground text-[13px]"
-                >
-                  {formatCompactMoney(tick)}
-                </text>
-              </g>
-            );
-          })}
-
-          <line
-            x1={xFor(activeIdx)}
-            x2={xFor(activeIdx)}
-            y1={PAD_T}
-            y2={VIEW_H - PAD_B}
-            stroke="currentColor"
-            strokeOpacity={0.18}
-          />
-
-          {series.map((company) => {
-            const isDimmed = focusedSlug !== null && focusedSlug !== company.slug;
-            const isFocused = focusedSlug === company.slug;
-            const pathD = company.points
-              .map(
-                (point, idx) =>
-                  `${idx === 0 ? "M" : "L"} ${xFor(idx).toFixed(1)} ${yFor(point.amount).toFixed(1)}`,
-              )
-              .join(" ");
-            return (
-              <g
-                key={company.slug}
-                style={{ opacity: isDimmed ? 0.14 : 1 }}
-                className="transition-opacity"
-              >
-                <path
-                  d={pathD}
-                  fill="none"
-                  stroke={company.color}
-                  strokeWidth={isFocused ? 3.2 : 2.2}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                {company.points.map((point, idx) => (
-                  <circle
-                    key={point.periodId}
-                    cx={xFor(idx)}
-                    cy={yFor(point.amount)}
-                    r={idx === activeIdx ? (isFocused ? 5 : 4) : 2.5}
-                    fill={company.color}
-                    stroke="#ffffff"
-                    strokeWidth={idx === activeIdx ? 1.5 : 0.8}
+      <div ref={chartRef}>
+        <div ref={plotRef} className="w-full">
+          <svg
+            viewBox={`0 0 ${viewW} ${viewH}`}
+            width={viewW}
+            height={viewH}
+            className="h-auto w-full select-none"
+            role="img"
+            aria-label="Quarterly AI lobbying spend for major companies"
+            onMouseLeave={() => setHoveredPeriodIdx(null)}
+          >
+            {ticks.map((tick, idx) => {
+              const y = yFor(tick);
+              return (
+                <g key={idx}>
+                  <line
+                    x1={padL}
+                    x2={viewW - padR}
+                    y1={y}
+                    y2={y}
+                    stroke="currentColor"
+                    strokeOpacity={0.1}
                   />
-                ))}
-              </g>
-            );
-          })}
+                  <text
+                    x={padL - 6}
+                    y={y + 3.5}
+                    textAnchor="end"
+                    fill="currentColor"
+                    className="fill-muted-foreground"
+                    fontSize={axisSize}
+                  >
+                    {formatCompactMoney(tick)}
+                  </text>
+                </g>
+              );
+            })}
 
-          {periods.map((period, idx) => {
-            const x = xFor(idx);
-            const colW = periods.length > 1 ? innerW / (periods.length - 1) : innerW;
-            return (
-              <g key={period.id}>
-                <text
-                  x={x}
-                  y={VIEW_H - 10}
-                  textAnchor={idx === 0 ? "start" : idx === periods.length - 1 ? "end" : "middle"}
-                  className={
-                    idx === activeIdx
-                      ? "fill-foreground text-[13px] font-semibold"
-                      : "fill-muted-foreground text-[13px]"
-                  }
+            <line
+              x1={xFor(activeIdx)}
+              x2={xFor(activeIdx)}
+              y1={padT}
+              y2={viewH - padB}
+              stroke="currentColor"
+              strokeOpacity={0.18}
+            />
+
+            {series.map((company) => {
+              const isDimmed = focusedSlug !== null && focusedSlug !== company.slug;
+              const isFocused = focusedSlug === company.slug;
+              const pathD = company.points
+                .map(
+                  (point, idx) =>
+                    `${idx === 0 ? "M" : "L"} ${xFor(idx).toFixed(1)} ${yFor(point.amount).toFixed(1)}`,
+                )
+                .join(" ");
+              return (
+                <g
+                  key={company.slug}
+                  style={{ opacity: isDimmed ? 0.14 : 1 }}
+                  className="transition-opacity"
                 >
-                  {period.label.replace("20", "")}
-                </text>
-                <rect
-                  x={Math.max(PAD_L - 10, x - colW / 2)}
-                  y={PAD_T}
-                  width={colW}
-                  height={innerH + PAD_B}
-                  fill="transparent"
-                  className="cursor-pointer"
-                  onMouseEnter={() => setHoveredPeriodIdx(idx)}
-                  onClick={() => setHoveredPeriodIdx(idx)}
-                />
-              </g>
-            );
-          })}
-        </svg>
+                  <path
+                    d={pathD}
+                    fill="none"
+                    stroke={company.color}
+                    strokeWidth={isFocused ? 3 : 2.1}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  {company.points.map((point, idx) => (
+                    <circle
+                      key={point.periodId}
+                      cx={xFor(idx)}
+                      cy={yFor(point.amount)}
+                      r={idx === activeIdx ? (isFocused ? 4.5 : 3.6) : 2.4}
+                      fill={company.color}
+                      stroke="#ffffff"
+                      strokeWidth={idx === activeIdx ? 1.5 : 0.8}
+                    />
+                  ))}
+                </g>
+              );
+            })}
+
+            {periods.map((period, idx) => {
+              const x = xFor(idx);
+              const colW = periods.length > 1 ? innerW / (periods.length - 1) : innerW;
+              return (
+                <g key={period.id}>
+                  <text
+                    x={x}
+                    y={viewH - 8}
+                    textAnchor={idx === 0 ? "start" : idx === periods.length - 1 ? "end" : "middle"}
+                    fill="currentColor"
+                    className={idx === activeIdx ? "fill-foreground" : "fill-muted-foreground"}
+                    fontSize={axisSize}
+                    fontWeight={idx === activeIdx ? 600 : 500}
+                  >
+                    {compact ? period.label.replace("20", "").replace(" ", "") : period.label.replace("20", "")}
+                  </text>
+                  <rect
+                    x={Math.max(padL - 8, x - colW / 2)}
+                    y={padT}
+                    width={colW}
+                    height={innerH + padB}
+                    fill="transparent"
+                    className="cursor-pointer"
+                    onMouseEnter={() => setHoveredPeriodIdx(idx)}
+                    onClick={() => setHoveredPeriodIdx(idx)}
+                  />
+                </g>
+              );
+            })}
+          </svg>
+        </div>
       </div>
 
-      <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
         {rankedAtActive.map((company) => {
           const point = company.points[activeIdx];
           const prior = activeIdx > 0 ? company.points[activeIdx - 1] : undefined;
@@ -233,12 +251,12 @@ export function CompanyTrendsChart({
               aria-pressed={isSelected}
               className={
                 isSelected
-                  ? "flex cursor-pointer flex-col gap-2 rounded-lg border border-foreground/30 bg-muted/70 px-3 py-2.5 text-left"
-                  : "flex cursor-pointer flex-col gap-2 rounded-lg border border-border/70 bg-card px-3 py-2.5 text-left hover:bg-muted/40"
+                  ? "flex min-h-[7.5rem] cursor-pointer flex-col gap-2 rounded-xl border border-foreground/30 bg-muted/70 px-2.5 py-2.5 text-left sm:px-3"
+                  : "flex min-h-[7.5rem] cursor-pointer flex-col gap-2 rounded-xl border border-border/70 bg-card px-2.5 py-2.5 text-left hover:bg-muted/40 sm:px-3"
               }
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex min-w-0 items-center gap-2">
+                <span className="inline-flex min-w-0 items-center gap-1.5 sm:gap-2">
                   <CompanyLogo slug={company.slug} name={company.name} />
                   <span className="truncate text-sm font-medium text-foreground">{company.name}</span>
                 </span>
@@ -248,13 +266,13 @@ export function CompanyTrendsChart({
                 />
               </div>
               <div className="flex items-end justify-between gap-2">
-                <div>
-                  <p className="text-sm font-semibold tabular-nums text-foreground">
+                <div className="min-w-0">
+                  <p className="text-sm font-semibold tabular-nums text-foreground sm:text-base">
                     {point && point.amount > 0 ? formatCompactMoney(point.amount) : "No AI filing"}
                   </p>
-                  <p className="text-[11px] text-muted-foreground">
+                  <p className="text-xs text-muted-foreground">
                     {qoqPct != null
-                      ? `${formatSignedPct(qoqPct)} vs prior quarter`
+                      ? `${formatSignedPct(qoqPct)} vs prior`
                       : point && point.amount > 0
                         ? "First AI quarter"
                         : first && activeIdx < firstIdx
@@ -262,7 +280,7 @@ export function CompanyTrendsChart({
                           : "No matched AI spend"}
                   </p>
                 </div>
-                <div className="flex h-7 w-16 items-end gap-0.5">
+                <div className="flex h-7 w-12 items-end gap-0.5 sm:w-16">
                   {company.points.map((item) => (
                     <span
                       key={item.periodId}
@@ -280,11 +298,11 @@ export function CompanyTrendsChart({
                 <p
                   className={
                     sinceStartPct >= 0
-                      ? "text-[11px] font-medium text-emerald-700"
-                      : "text-[11px] font-medium text-rose-700"
+                      ? "text-xs font-medium text-emerald-700"
+                      : "text-xs font-medium text-rose-700"
                   }
                 >
-                  {formatSignedPct(sinceStartPct)} since first AI quarter
+                  {formatSignedPct(sinceStartPct)} since start
                 </p>
               ) : null}
             </button>

@@ -41,7 +41,7 @@ export default function CompanyPage({
   return (
     <Suspense
       fallback={
-        <main className="mx-auto w-full max-w-[1240px] px-4 py-8 text-sm text-muted-foreground sm:px-6">
+        <main className="page-shell text-sm text-muted-foreground">
           Loading company profile…
         </main>
       }
@@ -77,7 +77,7 @@ async function CompanyContent({
   const growth7qText = formatSignedPct(company.periodGrowthPct);
 
   return (
-    <main className="mx-auto flex w-full max-w-[1240px] flex-col gap-6 px-4 py-8 sm:px-6">
+    <main className="page-shell gap-6">
       <div className="space-y-2">
         <Link
           href="/companies"
@@ -87,7 +87,7 @@ async function CompanyContent({
         </Link>
         <div className="flex flex-wrap items-center gap-3">
           <CompanyLogo slug={company.slug} name={company.name} size="lg" />
-          <h1 className="font-heading text-4xl leading-[0.95] font-extrabold sm:text-5xl">{company.name}</h1>
+          <h1 className="font-heading text-[2.15rem] leading-[0.95] font-extrabold sm:text-5xl">{company.name}</h1>
           <Badge variant="outline">{orgTypeLabel(company.orgType)}</Badge>
           {company.lobbiedHouse ? <Badge variant="secondary">Lobbied House</Badge> : null}
           {company.lobbiedSenate ? <Badge variant="secondary">Lobbied Senate</Badge> : null}
@@ -98,11 +98,11 @@ async function CompanyContent({
       </div>
 
       {/* KPI cards */}
-      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <section className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
         <Card>
           <CardHeader>
             <CardDescription>{latestLabel} AI spend</CardDescription>
-            <CardTitle className="text-3xl tabular-nums">
+            <CardTitle className="text-2xl tabular-nums sm:text-3xl">
               {formatMoney(company.latestAmount)}
             </CardTitle>
           </CardHeader>
@@ -114,19 +114,19 @@ async function CompanyContent({
         <Card>
           <CardHeader>
             <CardDescription>Trailing 4 quarters</CardDescription>
-            <CardTitle className="text-3xl tabular-nums">
+            <CardTitle className="text-2xl tabular-nums sm:text-3xl">
               {formatCompactMoney(company.trailing4Amount)}
             </CardTitle>
           </CardHeader>
           <CardContent className="text-xs text-muted-foreground">
-            {yoyText ? `${yoyText} YoY (${latestLabel} vs 2025 Q3)` : "No YoY baseline"}
+            {yoyText ? `${yoyText} YoY` : "No YoY baseline"}
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader>
             <CardDescription>7-quarter total</CardDescription>
-            <CardTitle className="text-3xl tabular-nums">
+            <CardTitle className="text-2xl tabular-nums sm:text-3xl">
               {formatCompactMoney(company.allPeriodAmount)}
             </CardTitle>
           </CardHeader>
@@ -140,7 +140,7 @@ async function CompanyContent({
         <Card>
           <CardHeader>
             <CardDescription>Lobbying footprint</CardDescription>
-            <CardTitle className="text-3xl tabular-nums">{company.filingCount}</CardTitle>
+            <CardTitle className="text-2xl tabular-nums sm:text-3xl">{company.filingCount}</CardTitle>
           </CardHeader>
           <CardContent className="text-xs text-muted-foreground">
             Matched filings · {company.outsideFirmCount} outside{" "}

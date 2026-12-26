@@ -88,7 +88,7 @@ export function CompanyIdentity({
   );
 
   return (
-    <span className={cn("inline-flex min-w-0 items-center gap-2", className)}>
+    <span className={cn("inline-flex max-w-full min-w-0 items-center gap-2", className)}>
       <CompanyLogo slug={slug} name={name} size={size} />
       {label}
     </span>
