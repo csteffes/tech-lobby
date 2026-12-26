@@ -190,7 +190,7 @@ export function LobbyingMap({ data, windows, research }: {
               window.history.pushState(null, "", mapUrl(end, periods[quarter < 0 || quarter === 3 ? 0 : quarter].id, { node: selected, second, all }));
               setPlaying(true);
             }}>{playing ? <Pause size={14} fill="currentColor" /> : <Play size={14} fill="currentColor" />}</button>
-            <button aria-pressed={quarter === -1} onClick={() => pick(-1)}>All 4</button>
+            <button aria-pressed={quarter === -1} onClick={() => pick(-1)}>Last 4 <small>quarters</small></button>
             {periods.map(({ id, label }, i) => (
               <button key={id} aria-label={label} aria-pressed={quarter === i} onClick={() => pick(i)}>
                 {label.slice(0, 2)} <small>’{label.slice(-2)}</small>

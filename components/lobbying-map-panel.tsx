@@ -50,7 +50,7 @@ function FirmStory({ graph, hub, quarter, ranking, view, go }: PanelProps) {
     target = addition.node;
     text = `${target.shortName} joined ${hub.shortName}’s shared clients this quarter. ${addition.peers[0].shortName} also reported for ${target.shortName}.`;
   } else if (view.entries.length === 0) {
-    text = "No matching reports for this firm in this quarter. Choose All 4 to see its filing history.";
+    text = "No matching reports for this firm in this quarter. Choose Last 4 quarters to see its filing history.";
   } else if (quarter === -1) {
     const recurring = view.shared.filter((e) => times(e.link.shared).length === 4);
     if (recurring.length) {
@@ -77,7 +77,7 @@ function PairStory({ graph, pair, quarter, ranking, go }: PanelProps & { pair: C
   const summary = (node: Entity) => `${node.shortName} had ${plural(node.links.filter(ranking.reported).length, "reporting firm")}`;
   return (
     <div className={styles.story}>
-      <h3>{graph.data.periods[quarter]?.label ?? "All four quarters"} · {plural(both.length, "firm")} in common</h3>
+      <h3>{graph.data.periods[quarter]?.label ?? "Last 4 quarters"} · {plural(both.length, "firm")} in common</h3>
       <p>{summary(left)}. {summary(right)}.{" "}
         {newFirm ? `${newFirm.node.shortName} reported for both this quarter after no overlap last quarter.`
           : missing ? `${missing.node.shortName} reported for both last quarter, with no matching pair this quarter.`
@@ -184,7 +184,7 @@ export function MapDetails({ graph, hub, pair, quarter, ranking, detail, go, bac
       </div>
       <h2>{node.kind === "company" && <MapLogo node={node} />}{node.shortName}</h2>
       {node.shortName !== node.name && <small>{node.name}</small>}
-      <p>{quarter < 0 ? "All four quarters" : period.label} · {pair ? plural(times(overlap).length, "matching quarter")
+      <p>{quarter < 0 ? "Last 4 quarters" : period.label} · {pair ? plural(times(overlap).length, "matching quarter")
         : plural(active.length, company ? "reporting firm" : "client")}</p>
       {focus && <button className={styles.textLink} onClick={() => go({ node: focus }, "plot")}>Explore {focus.shortName} →</button>}
       {!pair && company && active.length === 1 && <p className={styles.note}>Only {graph.other(company, active[0]).shortName} reported for {company.shortName}.

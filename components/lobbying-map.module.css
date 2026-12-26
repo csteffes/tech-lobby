@@ -359,7 +359,7 @@
 @container (width < 360px) {
   .timeline button { padding-inline: 2px; font-size: 12px; }
   .timeline small { display: block; }
-  .timeline [aria-label]:not(.play) { flex-direction: column; line-height: 1.05; }
+  .timeline button:not(.play) { flex-direction: column; line-height: 1.05; }
 
   .matrix > * { padding-inline: 6px 0; }
   .toolbar > .search > svg { display: none; }
