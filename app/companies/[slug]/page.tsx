@@ -4,6 +4,7 @@ import { nonprofitBySlug, nonprofitHref } from "@/lib/nonprofits";
 import { giftsForCompany } from "@/lib/nonprofit-gifts";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
+import { shareCard, shareMetadata } from "@/lib/share-card";
 import { BillFilings } from "@/components/bill-filings";
 import { CompanyLogo } from "@/components/company-logo";
 import { CompanyProfileTabs, type CompanyTabId } from "@/components/company-profile-tabs";
@@ -35,10 +36,14 @@ type PageProps = {
 type Policy = ReturnType<typeof profilePolicy>;
 type History = ReturnType<typeof profileHistory>;
 
+export function generateStaticParams() {
+  return snapshot.companies.map(({ slug }) => ({ slug }));
+}
+
 export async function generateMetadata({ params }: PageProps) {
-  const { slug } = await params;
-  const company = companyBySlug(slug);
-  return { title: company ? `${company.name} · Lobbied` : "Organization · Lobbied" };
+  const card = shareCard("companies", (await params).slug);
+  if (!card) notFound();
+  return shareMetadata(card);
 }
 
 export default function CompanyPage(props: PageProps) {

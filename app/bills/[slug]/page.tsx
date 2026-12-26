@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
+import { shareCard, shareMetadata } from "@/lib/share-card";
 import { CompanyIdentity } from "@/components/company-logo";
 import { FollowButton } from "@/components/follow-button";
 import { PartyMark } from "@/components/party-mark";
@@ -8,6 +9,7 @@ import { EmptyNote, PageHeading, Pill, SourceLink, StagePill, Stat, TextDiff } f
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   billBySlug,
+  bills,
   formatDay,
   legislatorById,
   migrationsFrom,
@@ -28,6 +30,16 @@ type Props = {
   params: Promise<{ slug: string }>;
   searchParams: Promise<DirectoryParams & { client?: string }>;
 };
+
+export function generateStaticParams() {
+  return bills.map(({ slug }) => ({ slug }));
+}
+
+export async function generateMetadata({ params }: Props) {
+  const card = shareCard("bills", (await params).slug);
+  if (!card) notFound();
+  return shareMetadata(card);
+}
 
 export default function BillPage(props: Props) {
   return (

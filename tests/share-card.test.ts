@@ -1,0 +1,61 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { test } from "node:test";
+import { parse } from "opentype.js";
+import sharp from "sharp";
+import { bills, legislators } from "../lib/congress";
+import { snapshot } from "../lib/snapshot";
+import { shareCard, shareMetadata } from "../lib/share-card";
+import { fitHeadline, renderShareImage } from "../lib/share-image";
+
+test("every profile links to a distinct, page-specific preview and keeps its identity", () => {
+  const font = parse(Uint8Array.from(readFileSync("node_modules/@fontsource/archivo/files/archivo-latin-800-normal.woff")).buffer);
+  const images = new Set<string>();
+  for (const [section, records] of Object.entries({ companies: snapshot.companies, bills, people: legislators })) {
+    for (const record of records) {
+      const card = shareCard(section, record.slug)!;
+      assert.equal(card.headline, "name" in record ? record.name : record.title);
+      const metadata = shareMetadata(card);
+      const path = "/" + section + "/" + record.slug;
+      assert.equal(metadata.openGraph?.url, path);
+      assert.equal(metadata.openGraph?.title, metadata.twitter?.title);
+      assert.deepEqual(metadata.openGraph?.images, metadata.twitter?.images);
+      const [image] = metadata.openGraph?.images as { url: string; alt: string }[];
+      assert.equal(image.url, "/share" + path + ".jpg");
+      assert.ok(!images.has(image.url) && image.alt.includes(card.detail));
+      images.add(image.url);
+      const layout = fitHeadline(font, card.headline, Boolean(card.logo));
+      assert.ok(layout.lines.length <= 4 && layout.lines.length * layout.size <= 248);
+      if ("label" in record) {
+        assert.ok(card.title.startsWith(record.label) && card.detail.startsWith(record.label));
+      } else {
+        assert.equal(layout.lines.join(" "), card.headline);
+      }
+    }
+  }
+  assert.equal(shareCard("companies", "missing-company"), undefined);
+  assert.equal(shareCard("people", "openai"), undefined);
+  assert.equal(shareCard("unknown", "hr1"), undefined);
+});
+
+test("company disclosures, matching bill titles and former or at-large members stay distinct", () => {
+  assert.equal(shareCard("companies", "openai")?.logo, "/logos/openai.png");
+  assert.match(shareCard("companies", "openai")!.detail, /filings mentioning AI/);
+  assert.match(shareCard("people", "maria-cantwell")!.detail, /Democrat.*WA.*Senate/);
+  assert.match(shareCard("people", "joe-manchin-iii")!.detail, /Independent.*Former/);
+  assert.match(shareCard("people", "aumua-amata-coleman-radewagen")!.detail, /AS at-large/);
+  const house = shareCard("bills", "hr5885")!;
+  const senate = shareCard("bills", "s3150")!;
+  assert.equal(house.headline, senate.headline);
+  assert.notEqual(house.title, senate.title);
+  assert.notEqual(house.detail, senate.detail);
+});
+
+test("previews render as lightweight JPEGs with or without a logo", async () => {
+  for (const [section, slug] of [["companies", "openai"], ["companies", "amd"], ["bills", "s5981"], ["people", "jes-s-g-chuy-garcia"]]) {
+    const bytes = await renderShareImage(shareCard(section, slug)!);
+    const { width, height, format } = await sharp(bytes).metadata();
+    assert.deepEqual([width, height, format], [1200, 630, "jpeg"]);
+    assert.ok(bytes.length < 500_000);
+  }
+});

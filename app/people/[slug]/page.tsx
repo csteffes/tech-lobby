@@ -3,6 +3,7 @@ import { RecordLinks, MemberLobbyingLinks } from "@/components/nonprofit-links";
 import { electionLinksForCandidate } from "@/lib/nonprofit-election";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
+import { shareCard, shareMetadata } from "@/lib/share-card";
 import { CompanyIdentity } from "@/components/company-logo";
 import { FollowButton } from "@/components/follow-button";
 import { PartyMark } from "@/components/party-mark";
@@ -13,12 +14,23 @@ import {
   billsSponsoredBy,
   formatDay,
   legislatorBySlug,
+  legislators,
   seatLabel,
   votesForMember,
 } from "@/lib/congress";
 import { entityName, independentForCandidate, pacGiftsForCandidate } from "@/lib/fec";
 import { formatMoney } from "@/lib/format";
 import { LoadingState } from "@/components/loading-state";
+
+export function generateStaticParams() {
+  return legislators.map(({ slug }) => ({ slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const card = shareCard("people", (await params).slug);
+  if (!card) notFound();
+  return shareMetadata(card);
+}
 
 export default function PersonPage({ params }: { params: Promise<{ slug: string }> }) {
   return (
