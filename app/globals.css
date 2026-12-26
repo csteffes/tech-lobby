@@ -156,6 +156,25 @@
   }
 }
 
+@keyframes trends-ticker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.trends-ticker {
+  animation: trends-ticker 48s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trends-ticker {
+    animation: none;
+  }
+}
+
 @utility scrollbar-none {
   scrollbar-width: none;
   &::-webkit-scrollbar {
