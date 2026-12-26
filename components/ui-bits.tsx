@@ -68,7 +68,7 @@ export function Pill({ children, tone = "neutral" }: { children: React.ReactNode
     info: "border-primary/20 text-primary",
   } as const;
   return (
-    <span className={cn("inline-flex items-center rounded-md border px-1.5 py-0.5 text-[11px] font-medium whitespace-nowrap", tones[tone])}>
+    <span className={cn("inline-flex max-w-full items-center rounded-md border px-1.5 py-0.5 text-[11px] font-medium whitespace-normal", tones[tone])}>
       {children}
     </span>
   );
