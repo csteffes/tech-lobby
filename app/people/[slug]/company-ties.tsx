@@ -4,12 +4,13 @@ import { CompanyLogo } from "@/components/company-logo";
 import { SourceLink } from "@/components/ui-bits";
 import { employeeSamples, interests } from "@/lib/bill-tie-sources";
 import { extraNames } from "@/lib/bill-ties";
-import type { memberCompanyTies } from "@/lib/campaign-ties";
+import { campaignTiePreview, type memberCompanyTies } from "@/lib/campaign-ties";
+import { compareCompanyPriority, priorityCompanySlugs } from "@/lib/company-priority";
 import { formatDay, type Legislator } from "@/lib/congress";
 import { companySlugForEntity } from "@/lib/evidence";
 import { entityName, fec } from "@/lib/fec";
 import { electionMoney } from "@/lib/nonprofit-election";
-import { ContributionBar, cycle, Donors } from "../campaign-ties";
+import { CompanyPin, ContributionBar, cycle, Donors } from "../campaign-ties";
 
 type Ties = ReturnType<typeof memberCompanyTies>;
 const columns = "grid grid-cols-[auto_1fr_auto_auto] items-center gap-x-2 sm:grid-cols-[1.5rem_minmax(10rem,1fr)_6rem_6rem_6rem_1.25rem] sm:gap-x-4 lg:grid-cols-[1.5rem_minmax(12rem,1fr)_minmax(12rem,1fr)_8rem_8rem_8rem_1.25rem]";
@@ -24,11 +25,13 @@ function CompanyRow({ tie, peak }: { tie: Ties[number]; peak: number }) {
       <details className="group/company">
         <summary className={summary + " " + columns + " min-h-14 py-2 hover:text-primary group-open/company:text-primary"}>
           <span className="w-5 text-xs text-muted-foreground" title={tied ? "Tied at " + rank : undefined}>
-            {tied && <><span aria-hidden>T</span><span className="sr-only">Tied at </span></>}{rank}
+            {tied && <span aria-hidden>T</span>}
+            <span className="sr-only">{tied ? "Tied at rank " : "Rank "}</span>{rank}
           </span>
           <span className="flex min-w-0 items-center gap-2 font-semibold">
             <CompanyLogo slug={company.logo ?? company.slug} name={company.name} />
             <span className="wrap-anywhere">{company.name}</span>
+            <CompanyPin slug={company.slug} />
           </span>
           <span className="hidden lg:block"><ContributionBar tie={tie} peak={peak} /></span>
           <span className="hidden text-right sm:block">
@@ -63,25 +66,26 @@ function CompanyRow({ tie, peak }: { tie: Ties[number]; peak: number }) {
 // These selected records cover different kinds of funds or partial periods.
 // Keep them available as context without adding them to the campaign ranking.
 function AdditionalDisclosures({ memberId }: { memberId: string }) {
-  const financial = interests.filter((record) => record.member === memberId);
-  const samples = employeeSamples.filter((record) => record.member === memberId);
-  if (!financial.length && !samples.length) return null;
+  const records = [...interests, ...employeeSamples].filter(record => record.member === memberId)
+    .sort((a, b) => compareCompanyPriority(a.company, b.company));
+  if (!records.length) return null;
+  const financial = records.some(record => "url" in record);
+  const samples = records.some(record => "sources" in record);
   return (
-    <details className="group/context mt-2 border-t">
+    <details className="group/context mt-2 border-t" open={records.some(record => priorityCompanySlugs.includes(record.company))}>
       <summary className={summary + " flex min-h-11 items-center justify-between gap-2 font-semibold"}>
-        {financial.length && samples.length ? "Financial disclosures and employee gifts" :
-          financial.length ? "Personal financial disclosures" : "Selected employee contributions"}
+        {financial && samples ? "Financial disclosures and employee gifts" :
+          financial ? "Personal financial disclosures" : "Selected employee contributions"}
         <ChevronDown aria-hidden className={arrow + " group-open/context:rotate-180"} />
       </summary>
       <p className="text-xs text-muted-foreground">These selected records are separate from the campaign ranking.</p>
       <ul className="mt-2 divide-y">
-        {financial.map((record) => (
-          <li key={record.company} className="py-2">
+        {records.map(record => "url" in record ? (
+          <li key={record.url + record.company} className="py-2">
             <strong>{extraNames[record.company] ?? entityName(record.company)}</strong>
             <p>{record.text} <SourceLink href={record.url}>House disclosure</SourceLink></p>
           </li>
-        ))}
-        {samples.map((record) => (
+        ) : (
           <li key={record.company} className="py-2">
             <p>{record.text}</p>
             <div className="flex flex-wrap gap-x-3">
@@ -95,8 +99,7 @@ function AdditionalDisclosures({ memberId }: { memberId: string }) {
 }
 
 export function MemberCompanyTies({ member, ties }: { member: Legislator; ties: Ties }) {
-  const visible = ties.slice(0, 5);
-  const rest = ties.slice(5);
+  const { visible, rest, hasPins } = campaignTiePreview(ties, 5);
   const cutoffTies = rest.filter((tie) => tie.rank <= 5).length;
   return (
     <section aria-labelledby="company-ties" className="min-w-0 border-t pt-4 text-sm tabular-nums">
@@ -106,11 +109,12 @@ export function MemberCompanyTies({ member, ties }: { member: Legislator; ties: 
       </div>
       {ties.length ? <>
         <p className="mt-1.5 leading-5 text-muted-foreground">
-          Ranked by campaign contributions from affiliated PACs and executives who listed the company as their employer.
-          {" "}Select a company to see the records.
+          {hasPins && "Pinned companies appear first. "}
+          Ranks reflect gifts from affiliated PACs and executives who listed the company as their employer.
+          {" "}Select a company for records.
         </p>
         <div className={columns + " mt-4 hidden border-b pb-2 text-right text-xs text-muted-foreground sm:grid"} aria-hidden>
-          <span />
+          <span className="text-left">Rank</span>
           <span className="text-left">Company</span>
           <span className="hidden lg:block" />
           <span><span className="mr-1.5 inline-block size-2 rounded-xs bg-primary" />PAC</span>
@@ -125,10 +129,10 @@ export function MemberCompanyTies({ member, ties }: { member: Legislator; ties: 
             <summary className={summary + " flex min-h-11 items-center gap-1 text-[13px] font-semibold text-primary"}>
               <span className="group-open/more:hidden">Show {rest.length} more {rest.length === 1 ? "company" : "companies"}
                 {cutoffTies > 0 && ` · ${cutoffTies} tied at ${electionMoney(ties[4].amount)}`}</span>
-              <span className="hidden group-open/more:inline">Show only the top five</span>
+              <span className="hidden group-open/more:inline">Show fewer companies</span>
               <ChevronDown aria-hidden className="size-4 group-open/more:rotate-180" />
             </summary>
-            <ol start={6}>{rest.map((tie) => <CompanyRow key={tie.company.slug} tie={tie} peak={ties[0].amount} />)}</ol>
+            <ol start={visible.length + 1}>{rest.map((tie) => <CompanyRow key={tie.company.slug} tie={tie} peak={ties[0].amount} />)}</ol>
           </details>
         )}
         <p className="mt-3 text-xs leading-5 text-muted-foreground">

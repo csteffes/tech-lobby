@@ -1,4 +1,5 @@
 import { legislators, type Legislator } from "@/lib/congress";
+import { compareCompanyPriority, priorityCompanySlugs } from "@/lib/company-priority";
 import { entities, entityBySlug, executives, fec, seatLabel as raceLabel, type Entity } from "@/lib/fec";
 
 type Contribution = {
@@ -82,6 +83,16 @@ export function memberCompanyTies(memberId: string) {
     const tied = tie.amount === ties[i - 1]?.amount || tie.amount === ties[i + 1]?.amount;
     return { ...tie, ...contributionSplit(tie), rank, tied };
   });
+}
+
+// Pin matches in addition to the largest contributions. Keep the source order,
+// amount ranks and bar scale independent of this display preference.
+export function campaignTiePreview(ties: ReturnType<typeof memberCompanyTies>, limit = ties.length) {
+  const pinned = ties.filter(tie => priorityCompanySlugs.includes(tie.company.slug))
+    .sort((a, b) => compareCompanyPriority(a.company.slug, b.company.slug));
+  const visible = [...pinned, ...ties.slice(0, limit).filter(tie => !pinned.includes(tie))];
+  const rest = ties.slice(limit).filter(tie => !pinned.includes(tie));
+  return { visible, rest, hasPins: pinned.length > 0 };
 }
 
 export function campaignRecipients(company: string) {

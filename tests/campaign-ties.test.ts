@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { campaignCompanies, campaignRecipients, memberCompanyTies } from "../lib/campaign-ties";
+import { campaignCompanies, campaignRecipients, campaignTiePreview, memberCompanyTies } from "../lib/campaign-ties";
 import { legislatorBySlug, legislators } from "../lib/congress";
 import { fec } from "../lib/fec";
 
@@ -52,6 +52,27 @@ describe("campaign ties on the Congress page", () => {
 
 describe("tech company ties on member profiles", () => {
   const tiesFor = (slug: string) => memberCompanyTies(legislatorBySlug(slug)!.id);
+
+  it("pins matched companies without displacing the five largest totals or changing ranks", () => {
+    const ties = tiesFor("brett-guthrie");
+    const original = structuredClone(ties);
+    const { visible, rest } = campaignTiePreview(ties, 5);
+    assert.deepEqual(visible.slice(0, 2).map(t => [t.company.slug, t.rank, t.amount]), [
+      ["openai", 7, 3500], ["anthropic", 7, 3500],
+    ]);
+    assert.deepEqual(visible.slice(2), original.slice(0, 5));
+    assert.deepEqual(rest, original.slice(5, 6));
+    assert.deepEqual(ties, original);
+    assert.deepEqual(campaignTiePreview(ties).visible, [...visible, ...rest]);
+    assert.deepEqual(campaignTiePreview([]), { visible: [], rest: [], hasPins: false });
+  });
+
+  it("uses the same three-company priority when NVIDIA has a matching record", () => {
+    const sample = tiesFor("brett-guthrie").slice(0, 4);
+    const firms = ["google", "anthropic", "nvidia", "openai"];
+    const ties = sample.map((tie, i) => ({ ...tie, company: campaignCompanies.find(c => c.slug === firms[i])! }));
+    assert.deepEqual(campaignTiePreview(ties).visible.map(t => t.company.slug), ["nvidia", "openai", "anthropic", "google"]);
+  });
 
   it("reconciles ranked company totals to the source records on every profile", () => {
     for (const member of legislators) {

@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { ArrowUpRight, ChevronDown, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Pin, X } from "lucide-react";
 import { CompanyLogo } from "@/components/company-logo";
 import { Portrait } from "@/components/dashboard";
 import { FilterSelect } from "@/components/filter-select";
 import { PartyMark } from "@/components/party-mark";
-import { campaignCompanies, campaignRecipients, type CompanyTie } from "@/lib/campaign-ties";
+import { campaignCompanies, campaignRecipients, campaignTiePreview, type CompanyTie } from "@/lib/campaign-ties";
+import { priorityCompanySlugs } from "@/lib/company-priority";
 import { formatDay, seatLabel } from "@/lib/congress";
 import { employerName, entityName, fec, independentForCandidate } from "@/lib/fec";
 import { electionMoney } from "@/lib/nonprofit-election";
@@ -12,11 +13,24 @@ import { withQuery } from "@/lib/query";
 
 export type CampaignQuery = { company?: string; ties?: string };
 type Recipient = ReturnType<typeof campaignRecipients>[number];
-const featured = ["microsoft", "anthropic", "google", "openai"];
+const featured = priorityCompanySlugs.filter(slug => campaignCompanies.some(company => company.slug === slug));
 export const cycle = `${fec.cycle - 1}–${String(fec.cycle).slice(-2)}`;
 const heading = "font-heading text-base font-bold";
 const disclosure = "flex min-h-11 cursor-pointer list-none items-center gap-2 [&::-webkit-details-marker]:hidden";
 const chevron = "mr-1 shrink-0 text-muted-foreground transition-transform motion-reduce:transition-none";
+
+function companyLabel(slug: string) {
+  return slug === "nvidia" ? "NVIDIA" : entityName(slug);
+}
+
+export function CompanyPin({ slug }: { slug: string }) {
+  if (!featured.includes(slug)) return null;
+  return (
+    <span className="shrink-0 text-primary" title="Pinned by Lobbied">
+      <Pin size={13} aria-hidden /><span className="sr-only">Pinned by Lobbied</span>
+    </span>
+  );
+}
 
 function Evidence({ url, amount, label }: { url: string; amount: number; label: string }) {
   return (
@@ -149,14 +163,15 @@ export function MemberRow({ row, peak, tied, compare = true }: {
               </Link>
             </div>
             {compare && <div>
-              <h4 className={heading}>Other company ties by amount</h4>
+              <h4 className={heading}>Other company ties</h4>
               {!others.length && <p className="mt-2 text-sm text-muted-foreground">No other company matches in these records.</p>}
-              {others.map((tie) => (
+              {campaignTiePreview(others).visible.map((tie) => (
                 <details key={tie.company.slug} className="group/tie border-b last:border-0">
                   <summary className={disclosure + " text-sm hover:text-primary"}>
                     <CompanyLogo slug={tie.company.logo ?? tie.company.slug} name={tie.company.name} />
-                    <span className="mr-auto font-medium">{tie.company.name}</span>
-                    <strong>{electionMoney(tie.amount)}</strong>
+                    <span className="font-medium">{companyLabel(tie.company.slug)}</span>
+                    <CompanyPin slug={tie.company.slug} />
+                    <strong className="ml-auto">{electionMoney(tie.amount)}</strong>
                     <ChevronDown size={14} aria-hidden className={chevron + " group-open/tie:rotate-180"} />
                   </summary>
                   <Donors tie={tie} />
@@ -189,8 +204,9 @@ export async function CampaignTies({ searchParams }: { searchParams: Promise<Cam
   const company = campaignCompanies.find((e) => e.slug === query.company);
   const matches = company ? campaignRecipients(company.slug) : [];
   const expanded = query.ties === "all";
-  const prompt = { value: "", label: "Select company", href: "/people" };
-  const options = campaignCompanies.map((e) => ({ value: e.slug, label: e.name, href: withQuery("/people", { company: e.slug }) }));
+  const prompt = { value: "", label: "More companies", href: "/people" };
+  const options = campaignCompanies.filter(e => !featured.includes(e.slug))
+    .map(e => ({ value: e.slug, label: e.name, href: withQuery("/people", { company: e.slug }) }));
   return (
     <section className="border-y py-4" aria-label="Campaign ties by company">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -199,19 +215,19 @@ export async function CampaignTies({ searchParams }: { searchParams: Promise<Cam
           <p className="mt-1 text-[13px] text-muted-foreground">Top campaign recipients · {cycle} election cycle</p>
         </div>
         <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
-          {featured.map((slug) => (
-            <Link key={slug} href={withQuery("/people", { company: slug })} scroll={false} prefetch={false}
-              aria-current={slug === company?.slug ? "true" : undefined}
-              className="hidden min-h-10 items-center gap-1.5 rounded-md border pr-3 pl-1.5 text-sm font-medium hover:border-primary aria-current:border-primary aria-current:bg-primary/5 aria-current:text-primary lg:inline-flex">
-              <CompanyLogo slug={slug} name={entityName(slug)} />{entityName(slug)}
-            </Link>
-          ))}
-          <div className="min-w-0 grow lg:hidden">
-            <FilterSelect label="Select company" compact value={company?.slug ?? ""} options={[prompt, ...options]} />
+          <div className="grid w-full grid-cols-[1fr_1fr_1.15fr] gap-1.5 sm:flex sm:w-auto sm:gap-2">
+            {featured.map((slug) => (
+              <Link key={slug} href={withQuery("/people", { company: slug })} scroll={false} prefetch={false}
+                aria-current={slug === company?.slug ? "true" : undefined}
+                className="inline-flex min-h-11 items-center justify-center gap-1 rounded-md border text-xs font-medium hover:border-primary aria-current:border-primary aria-current:bg-primary/5 aria-current:text-primary sm:min-h-10 sm:gap-1.5 sm:pr-3 sm:pl-1.5 sm:text-sm">
+                <CompanyLogo slug={slug} name={entityName(slug)} className="size-5 sm:size-7" />
+                {companyLabel(slug)}
+              </Link>
+            ))}
           </div>
-          <div className="hidden lg:block">
+          <div className="min-w-0 grow">
             <FilterSelect label="More companies" compact value={company && !featured.includes(company.slug) ? company.slug : ""}
-              options={[{ ...prompt, label: "More companies" }, ...options.filter((o) => !featured.includes(o.value))]} />
+              options={[prompt, ...options]} />
           </div>
           {company && <Link href="/people" aria-label="Close company ranking" scroll={false} className="grid size-10 place-items-center rounded-md hover:bg-muted"><X size={17} /></Link>}
         </div>
@@ -221,7 +237,7 @@ export async function CampaignTies({ searchParams }: { searchParams: Promise<Cam
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="font-heading flex items-center gap-2 text-lg font-bold">
               <CompanyLogo slug={company.logo ?? company.slug} name={company.name} />
-              {company.name} · {matches.length >= 5 ? (expanded ? "Top five and ties" : "Top five campaigns") :
+              {companyLabel(company.slug)} · {matches.length >= 5 ? (expanded ? "Top five and ties" : "Top five campaigns") :
                 `${matches.length} matching campaign${matches.length === 1 ? "" : "s"}`}
             </h3>
             <Link href={`/companies/${company.logo ?? company.slug}?tab=money`} className="home-link">Company profile →</Link>

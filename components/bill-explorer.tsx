@@ -7,7 +7,8 @@ import { ChevronDown, Search } from "lucide-react";
 import { PartyMark } from "@/components/party-mark";
 import { BillTieMarks, BillTiePanel } from "@/components/bill-ties";
 import type { TiePreview } from "@/lib/bill-ties";
-import { compareBillCompanies, visibleTies } from "@/lib/bill-tie-preview";
+import { visibleTies } from "@/lib/bill-tie-preview";
+import { compareCompanyPriority } from "@/lib/company-priority";
 import { billMatchesQuery, billSearchKey, billSearchText } from "@/lib/bill-search";
 import type { Bill } from "@/lib/congress";
 import { withQuery } from "@/lib/query";
@@ -230,7 +231,7 @@ function BillItem({ row, ties, larger, names, stage, returned, term }: {
   const count = row.clients.length;
   const clients = open ? [...row.clients].sort((a, b) => {
     const hit = (id: string) => Number(billSearchText(names[id] ?? id).includes(term));
-    return hit(b) - hit(a) || compareBillCompanies(a, b) || (names[a] ?? a).localeCompare(names[b] ?? b);
+    return hit(b) - hit(a) || compareCompanyPriority(a, b) || (names[a] ?? a).localeCompare(names[b] ?? b);
   }) : [];
   return (
     <li className="py-3 md:px-3 md:py-3.5">
