@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { CategoryTrendsChart, type CategorySeriesRow } from "@/components/category-trends-chart";
+import { CompanyIdentity } from "@/components/company-logo";
 import { PeriodNav } from "@/components/period-nav";
 import { ScopeNav } from "@/components/scope-nav";
 import { TrendBars } from "@/components/trend-bars";
@@ -199,15 +200,19 @@ async function HomeContent({
               <p className="text-sm text-muted-foreground">
                 #1 spender lobbying Congress · {periodLabel(periodId)}
               </p>
-              <p className="mt-1 font-heading text-2xl font-extrabold">
+              <div className="mt-1">
                 {topSpender ? (
-                  <Link href={`/companies/${topSpender.company.slug}`} className="hover:underline">
-                    {topSpender.company.name}
-                  </Link>
+                  <CompanyIdentity
+                    slug={topSpender.company.slug}
+                    name={topSpender.company.name}
+                    href={`/companies/${topSpender.company.slug}`}
+                    size="md"
+                    nameClassName="font-heading text-2xl font-extrabold"
+                  />
                 ) : (
-                  "—"
+                  <p className="font-heading text-2xl font-extrabold">—</p>
                 )}
-              </p>
+              </div>
               {topSpender ? (
                 <p className="mt-1 text-sm text-muted-foreground">
                   <span className="font-semibold text-foreground">
@@ -221,15 +226,19 @@ async function HomeContent({
               <p className="text-sm text-muted-foreground">
                 Fastest riser among companies spending at least $250K
               </p>
-              <p className="mt-1 font-heading text-2xl font-extrabold">
+              <div className="mt-1">
                 {fastestMover ? (
-                  <Link href={`/companies/${fastestMover.slug}`} className="hover:underline">
-                    {fastestMover.name}
-                  </Link>
+                  <CompanyIdentity
+                    slug={fastestMover.slug}
+                    name={fastestMover.name}
+                    href={`/companies/${fastestMover.slug}`}
+                    size="md"
+                    nameClassName="font-heading text-2xl font-extrabold"
+                  />
                 ) : (
-                  "—"
+                  <p className="font-heading text-2xl font-extrabold">—</p>
                 )}
-              </p>
+              </div>
               {fastestMover ? (
                 <p className="mt-1 text-sm font-semibold text-emerald-700">
                   {formatSignedPct(fastestMover.periodGrowthPct)} since 2025 Q1
@@ -305,12 +314,11 @@ async function HomeContent({
                           {idx + 1}
                         </TableCell>
                         <TableCell className="whitespace-normal">
-                          <Link
+                          <CompanyIdentity
+                            slug={company.slug}
+                            name={company.name}
                             href={`/companies/${company.slug}`}
-                            className="font-medium text-foreground underline-offset-2 hover:underline"
-                          >
-                            {company.name}
-                          </Link>
+                          />
                           <div className="mt-1 flex flex-wrap gap-1 md:hidden">
                             {entry.lobbiedHouse ? <Badge variant="outline">House</Badge> : null}
                             {entry.lobbiedSenate ? <Badge variant="outline">Senate</Badge> : null}
@@ -424,18 +432,17 @@ async function HomeContent({
                         color={CATEGORY_COLORS[category.id]}
                       />
                       {leaders.length > 0 ? (
-                        <div className="border-t border-border/70 pt-3 text-xs text-muted-foreground">
-                          <span className="font-medium text-foreground">Top spenders: </span>
-                          {leaders.map((leader, idx) => (
-                            <span key={leader.slug}>
-                              {idx > 0 ? ", " : ""}
-                              <Link
+                        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-border/70 pt-3 text-xs text-muted-foreground">
+                          <span className="font-medium text-foreground">Top spenders</span>
+                          {leaders.map((leader) => (
+                            <span key={leader.slug} className="inline-flex items-center gap-1.5">
+                              <CompanyIdentity
+                                slug={leader.slug}
+                                name={leader.name}
                                 href={`/companies/${leader.slug}`}
-                                className="text-foreground underline-offset-2 hover:underline"
-                              >
-                                {leader.name}
-                              </Link>{" "}
-                              ({formatCompactMoney(leader.amount)})
+                                nameClassName="text-xs"
+                              />
+                              <span>({formatCompactMoney(leader.amount)})</span>
                             </span>
                           ))}
                         </div>

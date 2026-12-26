@@ -18,6 +18,8 @@ Congress Tracker follows federal lobbying trends and spending across seven techn
 - **Categories (`/categories/[slug]`)**: Category spend trends, top spenders, most-contacted agencies, and searchable filings.
 - **Method (`/method`)**: Details on company alias consolidation, expense vs. outside-firm reconciliation, and LDA caveats.
 
+Company names across the overview, leaderboard, profiles, category pages, and filing lists show a local logo tile. When a mark is unavailable, the tile falls back to a two-letter monogram.
+
 ## Run locally
 
 ```bash
@@ -34,8 +36,9 @@ Anonymous LDA API access is limited to 15 requests per minute, so the app reads 
 ```bash
 python3 scripts/ingest_lda.py
 python3 scripts/build_snapshot.py
+python3 scripts/fetch_logos.py
 ```
 
-`scripts/ingest_lda.py` downloads matching filings for 2025 Q1 through 2026 Q3 into `/tmp/lda-ingest`. `scripts/build_snapshot.py` consolidates company aliases, classifies organizations, extracts House/Senate and agency contacts, and writes `data/snapshot.json`.
+`scripts/ingest_lda.py` downloads matching filings for 2025 Q1 through 2026 Q3 into `/tmp/lda-ingest`. `scripts/build_snapshot.py` consolidates company aliases, classifies organizations, extracts House/Senate and agency contacts, and writes `data/snapshot.json`. `scripts/fetch_logos.py` resolves company domains, downloads square marks into `public/logos/`, and writes `data/company-logos.json`.
 
 Senate Office of Public Records cannot vouch for the data or analyses derived from these data after the data have been retrieved from LDA.gov.

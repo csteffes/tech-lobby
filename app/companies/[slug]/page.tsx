@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
+import { CompanyLogo } from "@/components/company-logo";
 import { FilingSearch } from "@/components/filing-search";
 import { TrendBars } from "@/components/trend-bars";
 import { Badge } from "@/components/ui/badge";
@@ -85,7 +86,8 @@ async function CompanyContent({
         >
           ← Back to companies
         </Link>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-3">
+          <CompanyLogo slug={company.slug} name={company.name} size="lg" />
           <h1 className="font-heading text-4xl leading-[0.95] font-extrabold sm:text-5xl">{company.name}</h1>
           <Badge variant="outline">{orgTypeLabel(company.orgType)}</Badge>
           {company.lobbiedHouse ? <Badge variant="secondary">Lobbied House</Badge> : null}

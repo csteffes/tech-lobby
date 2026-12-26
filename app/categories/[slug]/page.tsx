@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
+import { CompanyIdentity } from "@/components/company-logo";
 import { FilingSearch } from "@/components/filing-search";
 import { PeriodNav } from "@/components/period-nav";
 import { ScopeNav } from "@/components/scope-nav";
@@ -245,17 +246,18 @@ async function CategoryContent({
                 {clients.map((client) => (
                   <TableRow key={client.slug}>
                     <TableCell className="whitespace-normal font-medium">
-                      <Link
-                        href={`/companies/${client.slug}`}
-                        className="underline-offset-2 hover:underline"
-                      >
-                        {client.name}
-                      </Link>
-                      {scope !== "tech-company" ? (
-                        <Badge variant="outline" className="ml-2 text-[10px]">
-                          {orgTypeLabel(client.orgType)}
-                        </Badge>
-                      ) : null}
+                      <div className="flex flex-wrap items-center gap-2">
+                        <CompanyIdentity
+                          slug={client.slug}
+                          name={client.name}
+                          href={`/companies/${client.slug}`}
+                        />
+                        {scope !== "tech-company" ? (
+                          <Badge variant="outline" className="text-[10px]">
+                            {orgTypeLabel(client.orgType)}
+                          </Badge>
+                        ) : null}
+                      </div>
                     </TableCell>
                     <TableCell className="text-right font-semibold tabular-nums">
                       {formatMoney(client.amount)}

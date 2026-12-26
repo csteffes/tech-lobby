@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Link from "next/link";
+import { CompanyIdentity } from "@/components/company-logo";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -370,22 +370,24 @@ export function CompaniesTable({
                     <TableCell className="align-top text-xs tabular-nums text-muted-foreground">
                       {idx + 1}
                     </TableCell>
-                    <TableCell className="align-top whitespace-normal">
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <Link
+                    <TableCell className="max-w-[11.5rem] align-top whitespace-normal sm:max-w-none">
+                      <div className="flex min-w-0 flex-col gap-1">
+                        <CompanyIdentity
+                          slug={company.slug}
+                          name={company.name}
                           href={`/companies/${company.slug}`}
-                          className="font-medium text-foreground underline-offset-2 hover:underline"
-                        >
-                          {company.name}
-                        </Link>
+                          size="md"
+                          className="min-w-0"
+                          nameClassName="whitespace-normal"
+                        />
                         {scope !== "tech-company" ? (
-                          <Badge variant="outline" className="text-[10px]">
+                          <Badge variant="outline" className="ml-[46px] w-fit text-[10px]">
                             {orgTypeLabel(company.orgType)}
                           </Badge>
                         ) : null}
                       </div>
                       {company.description ? (
-                        <p className="mt-0.5 line-clamp-1 text-xs text-muted-foreground">
+                        <p className="mt-0.5 line-clamp-1 pl-[46px] text-xs text-muted-foreground">
                           {company.description}
                         </p>
                       ) : null}

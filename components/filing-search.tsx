@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Link from "next/link";
+import { CompanyIdentity, CompanyLogo } from "@/components/company-logo";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -103,21 +103,23 @@ export function FilingSearch({
                 <TableCell className="align-top whitespace-normal">
                   <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
                     {hideCompanyLink ? (
-                      <a
-                        href={filing.documentUrl}
-                        className="font-medium text-foreground underline-offset-2 hover:underline"
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        {filing.clientName}
-                      </a>
+                      <span className="inline-flex items-center gap-2">
+                        <CompanyLogo slug={filing.companySlug} name={filing.companyName} />
+                        <a
+                          href={filing.documentUrl}
+                          className="font-medium text-foreground underline-offset-2 hover:underline"
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          {filing.clientName}
+                        </a>
+                      </span>
                     ) : (
-                      <Link
+                      <CompanyIdentity
+                        slug={filing.companySlug}
+                        name={filing.companyName}
                         href={`/companies/${filing.companySlug}`}
-                        className="font-medium text-foreground underline-offset-2 hover:underline"
-                      >
-                        {filing.companyName}
-                      </Link>
+                      />
                     )}
                     {periodLabels?.[filing.periodId] ? (
                       <span className="text-xs text-muted-foreground">

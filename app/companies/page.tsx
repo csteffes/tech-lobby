@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { CompanyIdentity } from "@/components/company-logo";
 import { CompaniesTable, type CompanyRowItem } from "@/components/companies-table";
 import {
   Card,
@@ -141,7 +142,17 @@ async function CompaniesContent({
           <CardHeader>
             <CardDescription>Fastest-growing major spender (25 Q1 → {latestLabel})</CardDescription>
             <CardTitle className="text-2xl">
-              {fastestGrower ? fastestGrower.name : "—"}
+              {fastestGrower ? (
+                <CompanyIdentity
+                  slug={fastestGrower.slug}
+                  name={fastestGrower.name}
+                  href={`/companies/${fastestGrower.slug}`}
+                  size="md"
+                  nameClassName="font-heading text-2xl font-extrabold"
+                />
+              ) : (
+                "—"
+              )}
             </CardTitle>
           </CardHeader>
           <CardContent className="text-xs text-muted-foreground">
