@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CompanyIdentity } from "@/components/company-logo";
+import { PartyMark } from "@/components/party-mark";
 import { PageHeading, Pill, SourceLink, Stat } from "@/components/ui-bits";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -117,13 +118,16 @@ export default function MoneyPage() {
                 return (
                   <TableRow key={`${item.committeeId}-${item.candidateId}-${item.side}-${item.candidate}`}>
                     <TableCell className="whitespace-normal">
-                      {member ? (
-                        <Link href={`/people/${member.slug}`} className="font-medium underline-offset-2 hover:underline">
-                          {member.name}
-                        </Link>
-                      ) : (
-                        <span className="font-medium">{item.candidate}</span>
-                      )}
+                      <span className="inline-flex items-center gap-2">
+                        <PartyMark party={member?.party ?? item.party} />
+                        {member ? (
+                          <Link href={`/people/${member.slug}`} className="font-medium underline-offset-2 hover:underline">
+                            {member.name}
+                          </Link>
+                        ) : (
+                          <span className="font-medium">{item.candidate}</span>
+                        )}
+                      </span>
                       <span className="block text-xs text-muted-foreground">
                         {seatLabel(item)} · {item.party.slice(0, 3)}
                         <span className="sm:hidden"> · {entityName(item.committee)}</span>

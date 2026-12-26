@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PartyLegend, PartyMark } from "@/components/party-mark";
 import { PageHeading, Stat } from "@/components/ui-bits";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { bills, legislators, seatLabel, votes } from "@/lib/congress";
@@ -45,6 +46,7 @@ export default function PeoplePage() {
         money spent for or against them by AI-funded super PACs. Placing these side by side does not show that
         one caused another.
       </PageHeading>
+      <PartyLegend />
 
       <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Stat label="Members in office" value={current.length} note="House and Senate" />
@@ -63,11 +65,14 @@ export default function PeoplePage() {
             <ol className="divide-y divide-border text-sm">
               {topSponsors.map((person) => (
                 <li key={person.id} className="flex items-center justify-between gap-3 py-2">
-                  <span>
-                    <Link href={`/people/${person.slug}`} className="font-medium underline-offset-2 hover:underline">
-                      {person.name}
-                    </Link>
-                    <span className="block text-xs text-muted-foreground">{seatLabel(person)}</span>
+                  <span className="min-w-0">
+                    <span className="flex items-center gap-2">
+                      <PartyMark party={person.party} />
+                      <Link href={`/people/${person.slug}`} className="font-medium underline-offset-2 hover:underline">
+                        {person.name}
+                      </Link>
+                    </span>
+                    <span className="block pl-4 text-xs text-muted-foreground">{seatLabel(person)}</span>
                   </span>
                   <span className="font-medium tabular-nums">{sponsors.get(person.id)}</span>
                 </li>
@@ -90,11 +95,14 @@ export default function PeoplePage() {
                   const item = spending.get(person.id)!;
                   return (
                     <li key={person.id} className="flex items-center justify-between gap-3 py-2">
-                      <span>
-                        <Link href={`/people/${person.slug}`} className="font-medium underline-offset-2 hover:underline">
-                          {person.name}
-                        </Link>
-                        <span className="block text-xs text-muted-foreground">{seatLabel(person)}</span>
+                      <span className="min-w-0">
+                        <span className="flex items-center gap-2">
+                          <PartyMark party={person.party} />
+                          <Link href={`/people/${person.slug}`} className="font-medium underline-offset-2 hover:underline">
+                            {person.name}
+                          </Link>
+                        </span>
+                        <span className="block pl-4 text-xs text-muted-foreground">{seatLabel(person)}</span>
                       </span>
                       <span className="text-right text-xs tabular-nums">
                         {item.support > 0 ? <span className="block text-positive">{formatMoney(item.support)} for</span> : null}
@@ -119,10 +127,13 @@ export default function PeoplePage() {
             {[...current]
               .sort((a, b) => a.last.localeCompare(b.last))
               .map((person) => (
-                <li key={person.id} className="flex justify-between gap-2">
-                  <Link href={`/people/${person.slug}`} className="truncate underline-offset-2 hover:underline">
-                    {person.name}
-                  </Link>
+                <li key={person.id} className="flex items-center justify-between gap-2">
+                  <span className="flex min-w-0 items-center gap-2">
+                    <PartyMark party={person.party} />
+                    <Link href={`/people/${person.slug}`} className="truncate underline-offset-2 hover:underline">
+                      {person.name}
+                    </Link>
+                  </span>
                   <span className="shrink-0 text-xs text-muted-foreground">{seatLabel(person).split(",")[0]}</span>
                 </li>
               ))}

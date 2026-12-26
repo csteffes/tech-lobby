@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { FollowButton } from "@/components/follow-button";
+import { PartyMark } from "@/components/party-mark";
 import { PageHeading, Pill, SourceLink, Stat } from "@/components/ui-bits";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -132,13 +133,16 @@ async function SuperPacContent({ params }: { params: Promise<{ slug: string }> }
                   return (
                     <TableRow key={`${item.candidateId}-${item.side}-${item.candidate}`}>
                       <TableCell className="whitespace-normal">
-                        {member ? (
-                          <Link href={`/people/${member.slug}`} className="font-medium underline-offset-2 hover:underline">
-                            {member.name}
-                          </Link>
-                        ) : (
-                          <span className="font-medium">{item.candidate}</span>
-                        )}
+                        <span className="inline-flex items-center gap-2">
+                          <PartyMark party={member?.party ?? item.party} />
+                          {member ? (
+                            <Link href={`/people/${member.slug}`} className="font-medium underline-offset-2 hover:underline">
+                              {member.name}
+                            </Link>
+                          ) : (
+                            <span className="font-medium">{item.candidate}</span>
+                          )}
+                        </span>
                         <span className="block text-xs text-muted-foreground">{seatLabel(item)}</span>
                       </TableCell>
                       <TableCell>

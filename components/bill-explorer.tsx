@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { Input } from "@/components/ui/input";
+import { PartyMark } from "@/components/party-mark";
 import { ScrollRow } from "@/components/scroll-row";
 import { StagePill } from "@/components/ui-bits";
 
@@ -12,6 +13,7 @@ export type BillRow = {
   title: string;
   stage: string;
   sponsor: string;
+  sponsorParty: string | null;
   latestDate: string;
   latestText: string;
   lobbyists: number;
@@ -96,7 +98,12 @@ export function BillExplorer({ rows }: { rows: BillRow[] }) {
               </div>
               <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
                 <StagePill stage={row.stage} />
-                {row.sponsor ? <span>{row.sponsor}</span> : null}
+                {row.sponsor ? (
+                  <span className="inline-flex items-center gap-1.5">
+                    {row.sponsorParty ? <PartyMark party={row.sponsorParty} /> : null}
+                    {row.sponsor}
+                  </span>
+                ) : null}
                 <span>· {row.latestDate}</span>
                 {row.lobbyists > 0 ? (
                   <span>

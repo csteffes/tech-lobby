@@ -31,6 +31,7 @@ export default function BillsPage() {
         title: bill.title,
         stage: bill.stage,
         sponsor: sponsor ? `${sponsor.name} (${partyLetter(sponsor.party)}-${sponsor.state})` : (bill.sponsorName ?? ""),
+        sponsorParty: sponsor?.party ?? null,
         latestDate: formatDay(bill.latestAction.date),
         latestText: bill.latestAction.text,
         lobbyists: lobbyists.get(bill.slug) ?? 0,

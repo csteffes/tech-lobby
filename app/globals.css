@@ -25,6 +25,9 @@
   --color-chart-1: var(--chart-1);
   --color-positive: var(--positive);
   --color-negative: var(--negative);
+  --color-party-democrat: var(--party-democrat);
+  --color-party-republican: var(--party-republican);
+  --color-party-other: var(--party-other);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -74,6 +77,9 @@
   --chart-3: #16834a;
   --positive: #16834a;
   --negative: #c4332e;
+  --party-democrat: #1f5fff;
+  --party-republican: #c41230;
+  --party-other: #8b919c;
   --chart-4: #7b6fbf;
   --chart-5: #3a3e46;
   --radius: 0.5rem;
@@ -106,6 +112,9 @@
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.556 0 0);
+  --party-democrat: #6b93ff;
+  --party-republican: #e36b72;
+  --party-other: #9aa1ab;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);

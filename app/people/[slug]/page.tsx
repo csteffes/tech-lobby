@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { CompanyIdentity } from "@/components/company-logo";
 import { FollowButton } from "@/components/follow-button";
+import { PartyMark } from "@/components/party-mark";
 import { EmptyNote, PageHeading, Pill, SourceLink, StagePill, Stat } from "@/components/ui-bits";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import {
@@ -44,7 +45,15 @@ async function PersonContent({ params }: { params: Promise<{ slug: string }> }) 
         <Link href="/people" className="text-sm text-muted-foreground hover:text-foreground">
           ← Members of Congress
         </Link>
-        <PageHeading eyebrow={seatLabel(person)} title={person.name}>
+        <PageHeading
+          eyebrow={seatLabel(person)}
+          title={
+            <span className="inline-flex items-center gap-3">
+              <PartyMark party={person.party} className="size-2.5" />
+              {person.name}
+            </span>
+          }
+        >
           {person.chamber} member since {person.since}
           {person.current ? "" : ` · left office ${formatDay(person.termEnd)}`}. <SourceLink href={person.url}>Congress.gov</SourceLink>
           {person.fec[0] ? (

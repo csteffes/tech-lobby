@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { CompanyIdentity } from "@/components/company-logo";
 import { FollowButton } from "@/components/follow-button";
+import { PartyMark } from "@/components/party-mark";
 import { EmptyNote, PageHeading, Pill, SourceLink, StagePill, Stat, TextDiff } from "@/components/ui-bits";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import {
@@ -77,7 +78,12 @@ async function BillContent({ params }: { params: Promise<{ slug: string }> }) {
       <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Stat
           label="Sponsor"
-          value={<span className="text-lg sm:text-xl">{sponsor?.name ?? bill.sponsorName ?? "None listed"}</span>}
+          value={
+            <span className="inline-flex items-center gap-2 text-lg sm:text-xl">
+              {sponsor ? <PartyMark party={sponsor.party} /> : null}
+              {sponsor?.name ?? bill.sponsorName ?? "None listed"}
+            </span>
+          }
           note={sponsor ? `${partyLetter(sponsor.party)}-${sponsor.state}` : undefined}
           href={sponsor ? `/people/${sponsor.slug}` : undefined}
         />
@@ -272,9 +278,12 @@ async function BillContent({ params }: { params: Promise<{ slug: string }> }) {
                     <p>
                       <span className="font-medium">{amendment.number}</span>{" "}
                       {person ? (
-                        <Link href={`/people/${person.slug}`} className="underline-offset-2 hover:underline">
-                          {person.name}
-                        </Link>
+                        <span className="inline-flex items-center gap-1.5">
+                          <PartyMark party={person.party} />
+                          <Link href={`/people/${person.slug}`} className="underline-offset-2 hover:underline">
+                            {person.name}
+                          </Link>
+                        </span>
                       ) : (
                         amendment.sponsorName
                       )}
