@@ -11,13 +11,12 @@ export const metadata = {
 export default function ProvisionsPage() {
   return (
     <main className="page-shell gap-6">
-      <PageHeading eyebrow="Legislative migration" title="Follow a provision, not a bill number">
-        A provision can leave its original bill and reappear in another bill, an amendment, a defense bill or a
-        later Congress. Each history below lists every documented stop, with the text and the source.
+      <PageHeading title="Provision histories">
+        Trace the same language through bills, amendments and laws. Each step links to the source text.
       </PageHeading>
-      <ul className="divide-y rounded-xl border">
+      <ul className="divide-y border-t">
         {evidence.provisions.map((p) => (
-          <li key={p.id} className="flex flex-wrap items-start justify-between gap-3 px-4 py-3">
+          <li key={p.id} className="flex flex-wrap items-start justify-between gap-3 py-4">
             <div className="min-w-0 space-y-1">
               <div className="flex flex-wrap items-center gap-2">
                 <Pill tone={p.status === "law" ? "good" : p.status === "removed" || p.status === "failed" ? "bad" : "info"}>{p.status}</Pill>

@@ -1,10 +1,13 @@
-import { bills, legislators } from "@/lib/congress";
-import { issues, orgName, positionedOrgs } from "@/lib/evidence";
+import { billSearchKey } from "@/lib/bill-search";
+import { bills, legislators, stageLabel } from "@/lib/congress";
+import { issues } from "@/lib/evidence";
 import { firmsForScope } from "@/lib/firms";
-import { companyBySlug, snapshot } from "@/lib/snapshot";
+import { nonprofits, nonprofitHref } from "@/lib/nonprofits";
+import { orgTypeLabel } from "@/lib/format";
+import { snapshot } from "@/lib/snapshot";
 
 export type SearchHit = {
-  type: "organization" | "firm" | "lawmaker" | "bill" | "issue";
+  type: "organization" | "nonprofit" | "firm" | "lawmaker" | "bill" | "issue";
   id: string;
   title: string;
   subtitle: string;
@@ -15,6 +18,7 @@ export type SearchGroup = { type: SearchHit["type"]; label: string; hits: Search
 
 const LABELS: Record<SearchHit["type"], string> = {
   organization: "Organizations",
+  nonprofit: "Nonprofit funding",
   firm: "Lobbying firms",
   lawmaker: "Lawmakers",
   bill: "Bills",
@@ -25,9 +29,13 @@ function includes(hay: string, needle: string): boolean {
   return hay.toLowerCase().includes(needle);
 }
 
+// The snapshot is static. Avoid rebuilding firm profiles from all filings on each keystroke.
+const firmNames = firmsForScope("all").map(({ name, slug }) => ({ name, slug }));
+
 export function searchSite(query: string, limitPerType = 6): SearchGroup[] {
   const needle = query.trim().toLowerCase();
   if (needle.length < 1) return [];
+  const billKey = billSearchKey(query);
 
   const organizations: SearchHit[] = snapshot.companies
     .filter((company) => includes(`${company.name} ${company.aliases.join(" ")} ${company.slug}`, needle))
@@ -36,11 +44,21 @@ export function searchSite(query: string, limitPerType = 6): SearchGroup[] {
       type: "organization",
       id: company.slug,
       title: company.name,
-      subtitle: company.orgType,
+      subtitle: orgTypeLabel(company.orgType),
       href: `/companies/${company.slug}`,
     }));
 
-  const firms: SearchHit[] = firmsForScope("all")
+  const profiles: SearchHit[] = nonprofits
+    .filter((org) => includes(`${org.name} ${org.alias} ${org.slug} nonprofit funding`, needle))
+    .map((org) => ({
+      type: "nonprofit",
+      id: org.slug,
+      title: org.name,
+      subtitle: "Funding, lobbying and campaign records",
+      href: nonprofitHref(org.slug),
+    }));
+
+  const firms: SearchHit[] = firmNames
     .filter((firm) => includes(`${firm.name} ${firm.slug}`, needle))
     .slice(0, limitPerType)
     .map((firm) => ({
@@ -63,13 +81,14 @@ export function searchSite(query: string, limitPerType = 6): SearchGroup[] {
     }));
 
   const billHits: SearchHit[] = bills
-    .filter((bill) => includes(`${bill.label} ${bill.title} ${bill.number} ${bill.slug}`, needle))
+    .filter((bill) => bill.slug.startsWith(billKey) || includes(`${bill.label} ${bill.title} ${bill.number} ${bill.slug}`, needle))
+    .sort((a, b) => Number(b.slug === billKey || b.number === needle) - Number(a.slug === billKey || a.number === needle))
     .slice(0, limitPerType)
     .map((bill) => ({
       type: "bill",
       id: bill.slug,
       title: `${bill.label} ${bill.title}`,
-      subtitle: bill.stage,
+      subtitle: stageLabel(bill.stage),
       href: `/bills/${bill.slug}`,
     }));
 
@@ -84,20 +103,10 @@ export function searchSite(query: string, limitPerType = 6): SearchGroup[] {
       href: `/compare?issue=${encodeURIComponent(issue.slug)}`,
     }));
 
-  const extraOrgs = positionedOrgs()
-    .filter((org) => companyBySlug(org.slug) && includes(`${org.name} ${org.slug}`, needle) && !organizations.some((hit) => hit.id === org.slug))
-    .slice(0, Math.max(0, limitPerType - organizations.length))
-    .map((org) => ({
-      type: "organization" as const,
-      id: org.slug,
-      title: org.name || orgName(org.slug),
-      subtitle: org.slug,
-      href: `/companies/${org.slug}`,
-    }));
-
   const groups: SearchGroup[] = (
     [
-      ["organization", [...organizations, ...extraOrgs]],
+      ["nonprofit", profiles],
+      ["organization", organizations],
       ["firm", firms],
       ["lawmaker", lawmakers],
       ["bill", billHits],

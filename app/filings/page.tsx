@@ -3,26 +3,19 @@ import { FilingSearch } from "@/components/filing-search";
 import { FilterSelect } from "@/components/filter-select";
 import { LoadingState } from "@/components/loading-state";
 import { PageHeading } from "@/components/ui-bits";
-import { SCOPE_OPTIONS, scopeLabel } from "@/lib/format";
-import { scopeParam, withQuery } from "@/lib/query";
-import {
-  filingsForPeriod,
-  periodLabel,
-  resolvePeriod,
-  resolveScope,
-  snapshot,
-} from "@/lib/snapshot";
+import { directoryFilters, directoryPeriods, matchesChamber, type DirectoryParams } from "@/lib/directory";
+import { SCOPE_OPTIONS } from "@/lib/format";
+import { withQuery } from "@/lib/query";
+import { matchesScope, snapshot } from "@/lib/snapshot";
 
 export const metadata = {
   title: "Filing search · Lobbied",
-  description: "Search federal lobbying filings that discuss AI, with the matching issue text and the original LDA.gov record.",
+  description: "Search federal lobbying filings that discuss AI and open the original LDA.gov record.",
 };
 
-export default function FilingsPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ period?: string; scope?: string }>;
-}) {
+type Props = { searchParams: Promise<DirectoryParams> };
+
+export default function FilingsPage({ searchParams }: Props) {
   return (
     <Suspense fallback={<LoadingState label="Loading filings…" />}>
       <FilingsContent searchParams={searchParams} />
@@ -30,49 +23,46 @@ export default function FilingsPage({
   );
 }
 
-async function FilingsContent({
-  searchParams,
-}: {
-  searchParams: Promise<{ period?: string; scope?: string }>;
-}) {
+async function FilingsContent({ searchParams }: Props) {
   const params = await searchParams;
-  const periodId = resolvePeriod(params.period);
-  const scope = resolveScope(params.scope);
-  const filings = filingsForPeriod(periodId, scope);
-
+  // A direct visit includes agencies. Links from a ranking carry its chamber.
+  const { period, scope, chamber, window } = directoryFilters({ ...params, chamber: params.chamber ?? "any" });
+  const periods = directoryPeriods(period, window);
+  const labels = Object.fromEntries(periods.map((p) => [p.id, p.label]));
+  const filings = snapshot.filings.filter((f) =>
+    labels[f.periodId] && matchesChamber(f, chamber) &&
+    (scope === "tech-association" ? f.orgType === scope : matchesScope(f.orgType, scope)),
+  );
+  const range = periods.length > 1 ? `${periods[0].label} – ${periods.at(-1)?.label}` : labels[period];
+  const context = { period, scope, chamber, window: window === "quarter" ? undefined : window };
+  const href = (change: DirectoryParams) => withQuery("/filings", { ...context, ...change });
   return (
-    <main className="page-shell gap-6">
-      <PageHeading eyebrow="Raw lobbying filings" title={`AI filings in ${periodLabel(periodId)}`}>
-        Search the matched disclosures, then open an organization or the original LDA.gov filing. When the stored
-        excerpt contains the AI phrase, the excerpt is centered on that match and the phrase is highlighted. Some stored
-        excerpts stop before the phrase; those rows say so and keep the original filing link. Scope is {scopeLabel(scope).toLowerCase()}.
+    <main className="page-shell gap-5">
+      <PageHeading title={`AI filings · ${range}`}>
+        Search federal lobbying reports that mention AI. Open the original for the full issue text.
+        Fees paid to outside firms can already be included in a client’s expenses.
       </PageHeading>
-      <div className="flex flex-col gap-3 sm:flex-row">
-        <FilterSelect
-          label="Quarter"
-          value={periodId}
-          options={snapshot.periods.map((period) => ({
-            value: period.id,
-            label: period.label,
-            href: withQuery("/filings", { period: period.id, scope: scopeParam(scope) }),
-          }))}
-        />
-        <FilterSelect
-          label="Organizations"
-          value={scope}
-          options={SCOPE_OPTIONS.map((option) => ({
-            value: option.id,
-            label: option.label,
-            href: withQuery("/filings", { period: periodId, scope: option.id === "tech-company" ? undefined : option.id }),
-          }))}
-        />
+      <div className="grid grid-cols-1 gap-3 min-[400px]:grid-cols-2 md:flex md:flex-wrap">
+        <FilterSelect label="Quarter" value={period} options={[...snapshot.periods].reverse().map((p) => ({
+          value: p.id, label: p.label, href: href({ period: p.id }),
+        }))} />
+        <FilterSelect label="Organizations" value={scope} options={[
+          ...SCOPE_OPTIONS, { id: "tech-association", label: "Trade groups only" },
+        ].map(({ id, label }) => ({
+          value: id, label, href: href({ scope: id }),
+        }))} />
+        <FilterSelect label="Contact" value={chamber} options={[
+          ["any", "All filings"], ["congress", "Congress"], ["house", "House"], ["senate", "Senate"],
+        ].map(([id, label]) => ({ value: id, label, href: href({ chamber: id }) }))} />
+        <FilterSelect label="Period" value={window} options={[
+          ["quarter", "One quarter"], ["trailing4", "Last 4 quarters"], ["all", "Since first quarter"],
+        ].filter(([id]) => directoryPeriods(period, id).length).map(([id, label]) => ({
+          value: id, label, href: href({ window: id }),
+        }))} />
       </div>
-      <p className="text-sm text-muted-foreground">
-        {filings.length.toLocaleString()} matched {filings.length === 1 ? "filing" : "filings"} in this view.
-      </p>
       <FilingSearch
-        filings={filings}
-        emptyLabel={`No AI filings matched this view in ${periodLabel(periodId)}.`}
+        filings={filings} view={{ scope, chamber }} periodLabels={periods.length > 1 ? labels : undefined}
+        emptyLabel="No AI filings matched these filters."
       />
     </main>
   );

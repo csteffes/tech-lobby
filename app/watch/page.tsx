@@ -1,7 +1,7 @@
 import { WatchFeed, type WatchItem } from "@/components/watch-feed";
 import { PageHeading } from "@/components/ui-bits";
 import { bills } from "@/lib/congress";
-import { evidence, issues, orgName, positionedOrgs } from "@/lib/evidence";
+import { evidence, issues, positionedOrgs } from "@/lib/evidence";
 import { feedItems } from "@/lib/feed";
 
 export const metadata = {
@@ -35,17 +35,11 @@ export default function WatchPage() {
     ...evidence.provisions.map((p) => ({ kind: "provision", slug: p.id, name: p.name })),
     ...bills.filter((b) => b.stage !== "introduced").slice(0, 8).map((b) => ({ kind: "bill", slug: b.slug, name: `${b.label} ${b.title}` })),
   ];
-  void orgName;
 
   return (
     <main className="page-shell gap-6">
-      <PageHeading eyebrow="Personalized tracking" title="Your watchlist">
-        Follows are saved in this browser only. Email alerts and scheduled digests need a mail service and an account
-        system, which this site does not have yet. Until then, this page and the{" "}
-        <a href="/feed.xml" className="underline-offset-2 hover:underline">
-          RSS feed
-        </a>{" "}
-        are the ways to keep up.
+      <PageHeading title="Your watchlist">
+        This browser saves your follows. For sitewide updates, subscribe to the <a href="/feed.xml" className="text-primary hover:underline">RSS feed</a>.
       </PageHeading>
       <WatchFeed items={items} suggestions={suggestions} />
     </main>

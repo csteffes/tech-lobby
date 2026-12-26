@@ -1,3 +1,4 @@
+import { reviewedSuperPacReceipts } from "@/lib/nonprofit-election-receipts";
 import fecJson from "@/data/fec.json";
 import entitiesJson from "@/data/entities.json";
 import executivesJson from "@/data/executives.json";
@@ -114,7 +115,8 @@ type FecData = {
   employeeGifts: Record<string, EmployeeGifts>;
 };
 
-export const fec = fecJson as unknown as FecData;
+const raw = fecJson as unknown as FecData;
+export const fec: FecData = { ...raw, superPacReceipts: reviewedSuperPacReceipts(raw.superPacReceipts) };
 export const entities = entitiesJson as unknown as Entity[];
 export const executives = (executivesJson as (Executive & { match: string; employerMatch: string })[]).map(
   ({ slug, name, org, note }) => ({ slug, name, org, note }),

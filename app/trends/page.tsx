@@ -1,29 +1,29 @@
+import Link from "next/link";
 import { Suspense } from "react";
-import { CompanyLogo } from "@/components/company-logo";
-import { ScopeNav } from "@/components/scope-nav";
+import { CompanyIdentity } from "@/components/company-logo";
+import { CompanyTrendsChart } from "@/components/company-trends-chart";
+import { Delta } from "@/components/delta";
+import { FilterSelect } from "@/components/filter-select";
+import { LoadingState } from "@/components/loading-state";
 import { TrendBars } from "@/components/trend-bars";
 import { TrendsTable } from "@/components/trends-table";
-import { Delta } from "@/components/delta";
-import { LoadingState } from "@/components/loading-state";
-import { PageHeading, Stat } from "@/components/ui-bits";
-import { formatCompactMoney, scopeLabel } from "@/lib/format";
-import { trendsFilingCount } from "@/lib/counts";
-import { resolveScope, snapshot } from "@/lib/snapshot";
-import { scopeParam, withQuery } from "@/lib/query";
-import { billIntroductions, campaignPulse, resolveTrendWindow, TREND_WINDOWS, trendBoard } from "@/lib/trends";
-import { ScrollRow } from "@/components/scroll-row";
-import Link from "next/link";
+import { PageHeading } from "@/components/ui-bits";
+import { companyGrowthPct } from "@/lib/comparability";
+import { directoryPeriods, hasReportedAmount, matchesChamber, resolveChamber } from "@/lib/directory";
+import { formatCompactMoney, formatMoney, formatRankedMoney, SCOPE_OPTIONS } from "@/lib/format";
+import { withQuery } from "@/lib/query";
+import { companyBySlug, previousPeriodId, resolvePeriod, resolveScope, snapshot } from "@/lib/snapshot";
+import { billIntroductions, resolveTrendWindow, TREND_WINDOWS, trendBoard } from "@/lib/trends";
+import { MAJOR_AI_COMPANIES } from "@/lib/watchlist";
 
 export const metadata = {
   title: "Trends · Lobbied",
-  description: "What moved in AI lobbying, bill introductions, filing topics, and campaign spending.",
+  description: "Compare all-issue lobbying totals, organizations and topics in federal filings that mention AI.",
 };
 
-function Change({ pct, empty = "No prior quarter" }: { pct: number | null; empty?: string }) {
-  return <Delta pct={pct} empty={empty} />;
-}
+type Props = { searchParams: Promise<{ period?: string; scope?: string; chamber?: string; window?: string }> };
 
-export default function TrendsPage({ searchParams }: { searchParams: Promise<{ scope?: string; window?: string }> }) {
+export default function TrendsPage({ searchParams }: Props) {
   return (
     <Suspense fallback={<LoadingState label="Loading trends…" />}>
       <TrendsContent searchParams={searchParams} />
@@ -31,257 +31,203 @@ export default function TrendsPage({ searchParams }: { searchParams: Promise<{ s
   );
 }
 
-async function TrendsContent({ searchParams }: { searchParams: Promise<{ scope?: string; window?: string }> }) {
+async function TrendsContent({ searchParams }: Props) {
   const params = await searchParams;
-  const scope = resolveScope(params.scope);
-  const windowId = resolveTrendWindow(params.window);
-  const board = trendBoard(scope, windowId);
-  const filingCount = trendsFilingCount(board.periodId, scope);
-  const latest = board.currentLabel;
-  const prior = board.priorLabel;
-  const months = billIntroductions();
-  const maxMonth = Math.max(...months.map((item) => item.count), 1);
-  const campaign = campaignPulse();
-  const risers = board.movers
-    .filter((row) => row.comparable && row.prior >= 100_000 && (row.pct ?? 0) > 0)
-    .sort((a, b) => (b.pct ?? 0) - (a.pct ?? 0))
-    .slice(0, 6);
-  const fallers = board.movers
-    .filter((row) => row.comparable && row.prior >= 100_000 && (row.pct ?? 0) < 0)
-    .sort((a, b) => (a.pct ?? 0) - (b.pct ?? 0))
-    .slice(0, 6);
+  const period = resolvePeriod(params.period);
+  const scope = params.scope === "tech-association" ? params.scope : resolveScope(params.scope);
+  const chamber = params.chamber ? resolveChamber(params.chamber) : "any";
+  const history = directoryPeriods(period, "all");
+  const requested = resolveTrendWindow(params.window);
+  const window = requested === "trailing4" && history.length < 4 ? "qoq" : requested;
+  const board = trendBoard(scope, window, period, chamber);
+  const context = { period, scope, chamber, window: window === "trailing4" ? window : undefined };
+  const link = (field: string, value: string) => withQuery("/trends", { period, scope, chamber, window, [field]: value });
+  const leaders = board.movers.filter((row) => row.reported).sort((a, b) => b.amount - a.amount).slice(0, 8);
+  const largest = leaders[0]?.amount || 1;
+  const eligible = board.movers.filter((row) => row.comparable && row.prior >= 100_000);
+  const risers = eligible.filter((row) => (row.pct ?? 0) > 0).sort((a, b) => (b.pct ?? 0) - (a.pct ?? 0)).slice(0, 5);
+  const fallers = eligible.filter((row) => (row.pct ?? 0) < 0).sort((a, b) => (a.pct ?? 0) - (b.pct ?? 0)).slice(0, 5);
   const maxTopic = Math.max(...board.topics.map((topic) => topic.filings), 1);
-  const tileTotal = board.tiles.reduce((sum, tile) => sum + tile.amount, 0) || 1;
-  const changeEmpty = board.windowsComplete ? "No prior quarter" : "Incomplete window";
+  const majorCompanies = scope === "tech-association" ? [] : MAJOR_AI_COMPANIES.flatMap((item) => {
+    const company = companyBySlug(item.slug);
+    if (!company) return [];
+    return [{
+      ...item,
+      points: history.map(({ id, label }) => {
+        const entry = company.byPeriod[id];
+        const priorId = previousPeriodId(id);
+        const prior = priorId ? company.byPeriod[priorId] : undefined;
+        const reported = Boolean(entry && matchesChamber(entry, chamber) && hasReportedAmount(item.slug, id));
+        return {
+          periodId: id,
+          label,
+          amount: reported ? entry.amount : 0,
+          reported,
+          qoqPct: reported && prior && matchesChamber(prior, chamber) ? companyGrowthPct(company, priorId, id) : null,
+        };
+      }),
+    }];
+  });
+
+  const [year, quarter] = period.split("-q");
+  const cutoff = `${year}-${String(Number(quarter) * 3).padStart(2, "0")}`;
+  const months = billIntroductions().filter((month) => month.month <= cutoff);
+  const maxMonth = Math.max(...months.map((item) => item.count), 1);
 
   return (
     <main className="page-shell gap-8">
-      <PageHeading eyebrow={`${latest} compared with ${prior ?? "the prior quarter"}`} title="What moved">
-        Lobbying figures are each organization&apos;s all-issue total in quarters when its filings discuss AI.
-        Topic counts are filings whose issue text mentions a phrase. They are not dollars, and one filing can
-        mention several topics.
-      </PageHeading>
-
-      <div className="space-y-3">
-        <ScopeNav
-          scope={scope}
-          basePath="/trends"
-          extra={windowId === "qoq" ? undefined : { window: windowId }}
-        />
-        <ScrollRow wrap>
-          {TREND_WINDOWS.map((option) => {
-            const active = option.id === windowId;
-            return (
-              <Link
-                key={option.id}
-                href={withQuery("/trends", {
-                  scope: scopeParam(scope),
-                  window: option.id === "qoq" ? undefined : option.id,
-                })}
-                className={
-                  active
-                    ? "border-b-2 border-primary py-2 text-sm font-medium whitespace-nowrap text-foreground"
-                    : "border-b-2 border-transparent py-2 text-sm font-medium whitespace-nowrap text-muted-foreground hover:text-foreground"
-                }
-              >
-                {option.label}
-              </Link>
-            );
-          })}
-        </ScrollRow>
-        {!board.windowsComplete ? (
-          <p className="text-sm text-muted-foreground">
-            This snapshot does not contain a full prior four-quarter window, so growth stays unmarked until both windows have four quarters.
-          </p>
-        ) : null}
+      <div className="space-y-5">
+        <PageHeading title="Lobbying trends">
+          Compare all-issue lobbying totals for organizations whose filings mention AI.
+        </PageHeading>
+        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+          <FilterSelect label="Organizations" value={scope} options={[...SCOPE_OPTIONS, { id: "tech-association", label: "Trade groups only" }].map((item) => ({
+            value: item.id, label: item.label, href: link("scope", item.id),
+          }))} />
+          <FilterSelect label="Contact" value={chamber} options={[
+            ["any", "Any branch"], ["congress", "Congress"], ["house", "House"], ["senate", "Senate"],
+          ].map(([value, label]) => ({ value, label, href: link("chamber", value) }))} />
+          <FilterSelect label="Ending quarter" value={period} options={[...snapshot.periods].reverse().map((item) => ({
+            value: item.id, label: item.label, href: link("period", item.id),
+          }))} />
+          <FilterSelect label="Comparison" value={window} options={TREND_WINDOWS
+            .filter((item) => item.id !== "trailing4" || history.length >= 4)
+            .map((item) => ({ value: item.id, label: item.label, href: link("window", item.id) }))} />
+        </div>
       </div>
 
-      <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Stat
-          label={`${scopeLabel(scope)}, all AI filers`}
-          value={formatCompactMoney(board.amount)}
-          note={
-            <>
-              <Change pct={board.amountPct} empty={changeEmpty} /> · broader than the Congress-contact total
-            </>
-          }
-        />
-        <Stat
-          label="Organizations filing"
-          value={windowId === "trailing4" ? board.clients : filingCount.count}
-          note={
-            windowId === "qoq"
-              ? `${filingCount.method} ${board.newClients} new this quarter.`
-              : `${board.clients.toLocaleString()} organizations with a positive total in ${latest}. ${board.newClients} newly filing versus ${prior ?? "the prior window"}.`
-          }
-        />
-        <Stat label="AI filings" value={board.filings} note={prior ? `${board.priorFilings} in ${prior}` : undefined} />
-        <Stat
-          label="Super PAC spending, itemized"
-          value={formatCompactMoney(campaign.itemized)}
-          note={`${campaign.races} candidates · 2025–2026 cycle`}
-          href="/money"
-        />
-      </section>
-
-      <section className="space-y-3">
-        <div>
-          <h2 className="font-heading text-2xl font-extrabold">Where the lobbying total sits</h2>
+      <section className="grid items-center gap-5 border-y py-5 md:grid-cols-[2fr_3fr]">
+        <div className="space-y-2">
+          <h2 className="font-medium">{board.currentLabel}</h2>
+          <p className="font-heading text-5xl font-extrabold tracking-tight" title={formatMoney(board.amount)}>{formatCompactMoney(board.amount)}</p>
+          {board.windowsComplete ? (
+            <p className="text-sm"><Delta pct={board.amountPct} /> vs {board.priorLabel}</p>
+          ) : (
+            <p className="text-sm text-muted-foreground">
+              {window === "trailing4" ? "Four earlier quarters are needed to compare totals."
+                : "No earlier data for this comparison."}
+            </p>
+          )}
           <p className="text-sm text-muted-foreground">
-            Each tile is an organization. Its width follows the selected window&apos;s total. Color is the change from {prior ?? "the prior window"}, and only when the two windows can be compared.
+            {board.clients.toLocaleString()} organizations with positive totals · {board.filings.toLocaleString()} matched filings
           </p>
+          <Link href={withQuery("/companies", context)} className="inline-block text-sm font-medium text-primary hover:underline">
+            View organization rankings
+          </Link>
         </div>
-        <div className="flex flex-wrap gap-2">
-          {board.tiles.map((tile) => {
-            const share = tile.amount / tileTotal;
-            const tone = !tile.comparable
-              ? "bg-muted"
-              : (tile.pct ?? 0) > 2
-                ? "bg-positive/10"
-                : (tile.pct ?? 0) < -2
-                  ? "bg-negative/10"
-                  : "bg-muted/60";
-            return (
-              <Link
-                key={tile.slug}
-                href={`/companies/${tile.slug}`}
-                className={`min-h-28 rounded-lg border p-3 ${tone}`}
-                style={{ flexGrow: Math.max(share * 100, 8), flexBasis: `${Math.max(share * 100, 14)}%` }}
-              >
-                <CompanyLogo slug={tile.slug} name={tile.name} size="sm" />
-                <p className="mt-2 text-sm font-semibold">{tile.name}</p>
-                <p className="font-heading text-xl font-extrabold tabular-nums">{formatCompactMoney(tile.amount)}</p>
-                <p className="text-xs">
-                  <Change pct={tile.comparable ? tile.pct : null} empty={changeEmpty} />
-                </p>
-              </Link>
-            );
-          })}
+        <div className="min-w-0 space-y-2">
+          <h3 className="text-sm font-medium">Quarterly totals</h3>
+          <TrendBars values={board.series} selectedPeriodId={period} showValues />
         </div>
       </section>
 
-      <section className="grid gap-6 lg:grid-cols-2">
+      <section className={majorCompanies.length ? "grid min-w-0 gap-7 lg:grid-cols-2 lg:gap-10" : "min-w-0"}>
         <div className="min-w-0 space-y-3">
-          <h2 className="font-heading text-2xl font-extrabold">Quarterly lobbying total</h2>
-          <div className="overflow-x-auto">
-            <div className="min-w-[28rem]">
-              <TrendBars
-                values={board.series.map((point) => ({ periodId: point.periodId, label: point.label, amount: point.amount }))}
-                selectedPeriodId={board.periodId}
-                showValues
-              />
-            </div>
-          </div>
-        </div>
-        <div className="min-w-0 space-y-3">
-          <h2 className="font-heading text-2xl font-extrabold">AI bills introduced</h2>
-          <p className="text-sm text-muted-foreground">New AI bills in the 119th Congress, by month of introduction. Large defense and budget bills tracked for AI text are left out.</p>
-          <div className="overflow-x-auto">
-            <div className="flex h-44 min-w-[32rem] items-end gap-1">
-              {months.map((item, index) => (
-                <div key={item.month} className="flex h-full min-w-7 flex-1 flex-col items-center justify-end gap-1 lg:min-w-0">
-                  <span className="text-[10px] tabular-nums text-muted-foreground">{item.count}</span>
-                  <div className="w-full rounded-sm bg-primary" style={{ height: `${Math.max(4, (item.count / maxMonth) * 112)}px` }} />
-                  <span
-                    className={`h-3 text-[10px] whitespace-nowrap text-muted-foreground ${index === 0 ? "self-start" : index === months.length - 1 ? "self-end" : ""}`}
-                  >
-                    {index % 3 === 0 ? item.month.slice(2) : ""}
-                  </span>
+          <h2 className="font-heading text-2xl font-extrabold">Largest totals</h2>
+          <p className="text-sm text-muted-foreground">{board.currentLabel}</p>
+          <ol className="divide-y">
+            {leaders.map((row) => (
+              <li key={row.slug} className="grid grid-cols-[minmax(0,5fr)_minmax(0,4fr)_4.9rem] items-center gap-2 py-2">
+                <CompanyIdentity
+                  name={row.name}
+                  slug={row.slug}
+                  href={withQuery(`/companies/${row.slug}`, context)}
+                  nameClassName="text-sm [overflow-wrap:anywhere]"
+                />
+                <div className="bg-muted" aria-hidden>
+                  <div className="h-2.5 bg-primary" style={{ width: `${(row.amount / largest) * 100}%` }} />
                 </div>
-              ))}
-            </div>
-          </div>
+                <span className="text-right text-sm font-semibold" title={formatMoney(row.amount)}>{formatRankedMoney(row.amount)}</span>
+              </li>
+            ))}
+          </ol>
         </div>
+
+        {majorCompanies.length > 0 && (
+          <div id="companies" className="min-w-0 space-y-3">
+            <h2 className="font-heading text-2xl font-extrabold">Major AI companies over time</h2>
+            <p className="text-sm text-muted-foreground">Choose a company to highlight its line. Gaps mean no matching filing.</p>
+            <CompanyTrendsChart
+              key={`${period}-${scope}-${chamber}`}
+              periods={history}
+              series={majorCompanies}
+              selectedPeriodId={period}
+              chamber={chamber}
+              scope={scope}
+            />
+          </div>
+        )}
       </section>
 
-      <section className="space-y-3">
-        <h2 className="font-heading text-2xl font-extrabold">Topics named in filings</h2>
-        <p className="max-w-3xl text-sm text-muted-foreground">
-          A filing counts for a topic when its specific-issue text matches that topic&apos;s phrases. The count is the number of filings, not spending. Bars show the seven quarters, oldest on the left.
+      {board.windowsComplete && (risers.length || fallers.length) ? (
+        <section className="space-y-3 border-t pt-6">
+          <h2 className="font-heading text-2xl font-extrabold">Largest changes</h2>
+          <p className="text-sm text-muted-foreground">
+            {board.currentLabel} vs {board.priorLabel} · Comparable reports with at least $100K in the earlier period.
+          </p>
+          <div className="grid gap-5 sm:grid-cols-2 sm:gap-10">
+            {[{ title: "Increases", rows: risers }, { title: "Decreases", rows: fallers }].map(({ title, rows }) => (
+              <div key={title}>
+                <h3 className="border-b pb-2 text-sm font-semibold">{title}</h3>
+                <ol className="divide-y">
+                  {rows.map((row) => (
+                    <li key={row.slug} className="flex items-center justify-between gap-2 py-2 text-sm">
+                      <CompanyIdentity slug={row.slug} name={row.name} href={withQuery(`/companies/${row.slug}`, context)} nameClassName="[overflow-wrap:anywhere]" />
+                      <span className="shrink-0">{formatRankedMoney(row.amount)} · <Delta pct={row.pct} /></span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      <section className="space-y-3 border-t pt-6">
+        <h2 className="font-heading text-2xl font-extrabold">Topics in filings</h2>
+        <p className="text-sm text-muted-foreground">
+          A filing can mention several topics. Counts reflect matching terms in the available excerpts.
+          {board.windowsComplete ? " Percentages require at least eight earlier filings." : ""}
         </p>
-        <ul className="divide-y rounded-lg border">
+        <ol className="grid gap-x-10 md:grid-cols-2">
           {board.topics.map((topic) => (
-            <li key={topic.slug} className="grid gap-2 px-4 py-3 sm:grid-cols-[minmax(0,1fr)_8rem_7rem] sm:items-center">
-              <div>
-                <p className="text-sm font-medium">{topic.name}</p>
-                <div className="mt-1 h-2 rounded-full bg-muted">
-                  <div className="h-2 rounded-full bg-primary" style={{ width: `${(topic.filings / maxTopic) * 100}%` }} />
-                </div>
+            <li key={topic.slug} className="grid grid-cols-[minmax(0,5fr)_minmax(0,3fr)_5.5rem] items-center gap-2 border-b py-2 text-sm">
+              <span>{topic.name}</span>
+              <div className="bg-muted" aria-hidden>
+                <div className="h-2 bg-primary/70" style={{ width: `${(topic.filings / maxTopic) * 100}%` }} />
               </div>
-              <div className="flex h-8 items-end gap-0.5" aria-hidden>
-                {topic.series.map((value, index) => (
-                  <span
-                    key={index}
-                    className="flex-1 rounded-sm bg-foreground/20"
-                    style={{ height: `${(value / Math.max(...topic.series, 1)) * 100}%` }}
-                  />
-                ))}
-              </div>
-              <p className="text-sm tabular-nums sm:text-right">
-                {topic.filings}{" "}
-                {!board.windowsComplete ? (
-                  <Change pct={null} empty={changeEmpty} />
-                ) : topic.priorFilings >= 8 ? (
-                  <Change pct={topic.pct} />
-                ) : (
-                  <span className="text-xs text-muted-foreground">too few</span>
-                )}
-              </p>
+              <span className="text-right">
+                {topic.filings} {board.windowsComplete ? <Delta pct={topic.priorFilings >= 8 ? topic.pct : null} /> : null}
+              </span>
             </li>
           ))}
-        </ul>
+        </ol>
       </section>
 
-      <section className="grid gap-6 lg:grid-cols-2">
-        <MoverList title="Largest increases" rows={risers} empty="No comparable increase among organizations that reported at least $100,000 in the prior window." changeEmpty={changeEmpty} />
-        <MoverList title="Largest decreases" rows={fallers} empty="No comparable decrease among organizations that reported at least $100,000 in the prior window." changeEmpty={changeEmpty} />
+      <section className="min-w-0 space-y-3">
+        <h2 className="font-heading text-2xl font-extrabold">All organizations</h2>
+        <TrendsTable key={`${period}-${scope}-${chamber}-${window}`} rows={board.movers} context={context} amountLabel={board.currentLabel} prior={board.priorLabel} />
       </section>
 
-      <section className="space-y-3">
-        <h2 className="font-heading text-2xl font-extrabold">Every organization in this view</h2>
-        <TrendsTable rows={board.movers} amountLabel={windowId === "trailing4" ? "Last four quarters" : latest} />
-      </section>
-
-      <p className="max-w-3xl text-xs leading-5 text-muted-foreground">
-        Snapshot retrieved {snapshot.retrievedAt ?? "with the current data file"}. A rise in an organization&apos;s total can come from any issue on the filing, not only AI.
-        Campaign spending is independent expenditures reported to the FEC and is separate from lobbying.{" "}
-        <Link href="/method" className="underline-offset-2 hover:underline">
-          Method
-        </Link>
-      </p>
+      <details className="border-t pt-4">
+        <summary className="cursor-pointer font-semibold">AI bills introduced by month</summary>
+        <p className="mt-2 text-sm text-muted-foreground">
+          119th Congress through {cutoff}. Excludes large defense and budget bills tracked only for AI text.
+        </p>
+        <div className="mt-3 grid grid-cols-2 gap-x-6 gap-y-2 text-xs sm:grid-cols-3">
+          {months.map(({ month, count }) => (
+            <div key={month} className="grid grid-cols-[auto_1fr_2ch] items-center gap-2">
+              <span>{month}</span>
+              <span className="h-2 bg-primary/60" style={{ width: `${(count / maxMonth) * 100}%` }} />
+              <span>{count}</span>
+            </div>
+          ))}
+        </div>
+      </details>
+      <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-primary">
+        <Link href="/method" className="hover:underline">How we count</Link>
+        <Link href="/money" className="hover:underline">Campaign spending</Link>
+      </div>
     </main>
-  );
-}
-
-function MoverList({
-  title,
-  rows,
-  empty,
-  changeEmpty,
-}: {
-  title: string;
-  rows: { slug: string; name: string; amount: number; pct: number | null }[];
-  empty: string;
-  changeEmpty: string;
-}) {
-  return (
-    <div className="space-y-2">
-      <h2 className="font-heading text-2xl font-extrabold">{title}</h2>
-      {rows.length === 0 ? <p className="text-sm text-muted-foreground">{empty}</p> : null}
-      <ol className="divide-y rounded-lg border">
-        {rows.map((row, index) => (
-          <li key={row.slug} className="flex items-center justify-between gap-3 px-3 py-2">
-            <Link href={`/companies/${row.slug}`} className="flex min-w-0 items-center gap-2 text-sm font-medium hover:underline">
-              <span className="w-4 text-xs text-muted-foreground">{index + 1}</span>
-              <CompanyLogo slug={row.slug} name={row.name} size="sm" />
-              <span className="truncate">{row.name}</span>
-            </Link>
-            <span className="shrink-0 text-sm tabular-nums">
-              {formatCompactMoney(row.amount)} <Change pct={row.pct} empty={changeEmpty} />
-            </span>
-          </li>
-        ))}
-      </ol>
-    </div>
   );
 }

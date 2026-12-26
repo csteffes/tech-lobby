@@ -1,0 +1,2249 @@
+{
+  "reviewedAt": "2026-12-26",
+  "employeeGivingCoverage": {
+    "summary": "Microsoft Give reported $255.6 million for 36,500 nonprofits worldwide in 2025. That figure combines employee gifts and Microsoft’s match. The report gives no split by donor or recipient, so the total stays outside these profiles.",
+    "sources": [
+      "microsoft-give"
+    ]
+  },
+  "sources": {
+    "microsoft-give": {
+      "url": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/CY26-Max-the-Match.pdf",
+      "title": "Microsoft Give program totals (PDF)",
+      "publisher": "Microsoft",
+      "date": "2025"
+    },
+    "gates-2025": {
+      "url": "https://www.gatesfoundation.org/about/committed-grants/2025/10/inv-093914",
+      "title": "Grant INV-093914 to Code.org",
+      "publisher": "Gates Foundation",
+      "date": "2025-10"
+    },
+    "gates-2023": {
+      "url": "https://www.gatesfoundation.org/about/committed-grants/2023/11/inv-056849",
+      "title": "Grant INV-056849 to Code.org",
+      "publisher": "Gates Foundation",
+      "date": "2023-11"
+    },
+    "gates-2015": {
+      "url": "https://www.gatesfoundation.org/about/committed-grants/2015/08/opp1129712",
+      "title": "Grant OPP1129712 to Code.org",
+      "publisher": "Gates Foundation",
+      "date": "2015-08"
+    },
+    "gates-chair": {
+      "url": "https://www.gatesfoundation.org/about/leadership/bill-gates",
+      "title": "Bill Gates and his role at the foundation",
+      "publisher": "Gates Foundation",
+      "date": null
+    },
+    "pk-2025": {
+      "url": "https://publicknowledge.org/sources-of-funding-for-public-knowledge/",
+      "title": "2025 supporters and sponsors",
+      "publisher": "Public Knowledge",
+      "date": "2025"
+    },
+    "anthropic-feb": {
+      "url": "https://www.anthropic.com/news/donate-public-first-action",
+      "title": "First gift to Public First Action",
+      "publisher": "Anthropic",
+      "date": "2026-02-12"
+    },
+    "anthropic-jul": {
+      "url": "https://www.anthropic.com/news/donation-public-first-action",
+      "title": "Second gift and restrictions on both donations",
+      "publisher": "Anthropic",
+      "date": "2026-07-21"
+    },
+    "fli-finances": {
+      "url": "https://futureoflife.org/about-us/finances/",
+      "title": "Finances and donor disclosures",
+      "publisher": "Future of Life Institute",
+      "date": null
+    },
+    "vitalik": {
+      "url": "https://glossary.ethereum.org/style-guide/vitalik-buterin",
+      "title": "Vitalik Buterin’s role in Ethereum",
+      "publisher": "Ethereum",
+      "date": null
+    },
+    "tallinn": {
+      "url": "https://futureoflife.org/person/jaan-tallinn/",
+      "title": "Jaan Tallinn’s biography",
+      "publisher": "Future of Life Institute",
+      "date": null
+    },
+    "ari": {
+      "url": "https://ari.us/about-us/",
+      "title": "Supporters and funding policy",
+      "publisher": "Americans for Responsible Innovation",
+      "date": null
+    },
+    "omidyar-network": {
+      "url": "https://omidyar.com/frequently-asked-questions/",
+      "title": "Who funds the network",
+      "publisher": "Omidyar Network",
+      "date": null
+    },
+    "omidyar-pierre": {
+      "url": "https://omidyar.com/people/pierre-omidyar/",
+      "title": "Pierre Omidyar’s biography",
+      "publisher": "Omidyar Network",
+      "date": null
+    },
+    "gastfriend": {
+      "url": "https://ari.us/team/eric-gastfriend/",
+      "title": "Eric Gastfriend’s biography",
+      "publisher": "Americans for Responsible Innovation",
+      "date": null
+    },
+    "moskovitz": {
+      "url": "https://coefficientgiving.org/team/dustin-moskovitz/",
+      "title": "Dustin Moskovitz and funding partners",
+      "publisher": "Coefficient Giving",
+      "date": null
+    },
+    "amazon-2021": {
+      "url": "https://press.aboutamazon.com/2021/2/amazon-donates-15-million-to-code-org-to-create-new-equity-minded-advanced-placement-computer-science-curriculum-to-help-high-school-students-in-underserved-communities-excel-in-tech",
+      "title": "Three-year gift for a computer science curriculum",
+      "publisher": "Amazon",
+      "date": "2021-02-24"
+    },
+    "pk-2024": {
+      "url": "https://publicknowledge.org/wp-content/uploads/2026/03/2024-Annual-Giving-From-Major-Supporters-Sponsors_Funding-Sources-Page-2024-Update.pdf",
+      "title": "2024 supporters and sponsors (PDF)",
+      "publisher": "Public Knowledge",
+      "date": "2024"
+    },
+    "fli-2015": {
+      "url": "https://futureoflife.org/fli-projects/elon-musk-donates-10m-to-our-research-program/",
+      "title": "Announcement of Elon Musk’s pledge",
+      "publisher": "Future of Life Institute",
+      "date": "2015-01-22"
+    },
+    "fli-program": {
+      "url": "https://futureoflife.org/ai/11m-ai-safety-research-program-launched/",
+      "title": "How the AI safety grant program began",
+      "publisher": "Future of Life Institute",
+      "date": "2015"
+    },
+    "musk-role": {
+      "url": "https://www.tesla.com/elon-musk?iframe=yes",
+      "title": "Elon Musk’s role at SpaceX",
+      "publisher": "Tesla",
+      "date": null
+    },
+    "code-annual": {
+      "url": "https://code.org/en-US/about/supporters",
+      "title": "Annual supporters and commitment levels",
+      "publisher": "CodeAI (formerly Code.org)",
+      "date": null
+    },
+    "microsoft-2018": {
+      "url": "https://www.microsoft.com/en-us/education/blog/2018/12/its-computer-science-education-week-and-were-here-to-help-you-make-it-great/",
+      "title": "Support for computer science policy advocacy",
+      "publisher": "Microsoft",
+      "date": "2018-12-03"
+    },
+    "google-2021": {
+      "url": "https://blog.google/company-news/outreach-and-initiatives/google-org/expanding-access-to-cs-with-codeorg/",
+      "title": "Grant to expand CS Journeys",
+      "publisher": "Google",
+      "date": "2021-10-07"
+    },
+    "google-2025": {
+      "url": "https://blog.google/products-and-platforms/products/education/ai-education-efforts/",
+      "title": "AI education grant announcement",
+      "publisher": "Google",
+      "date": "2025-09-04"
+    },
+    "google-philanthropy": {
+      "url": "https://www.google.org/intl/en_us/",
+      "title": "Google’s philanthropy program",
+      "publisher": "Google.org",
+      "date": null
+    },
+    "salesforce-2014": {
+      "url": "https://www.salesforce.com/news/press-releases/2014/09/12/mayor-lee-san-francisco-unified-school-district-and-the-salesforce-com-foundation-announce-the-expansion-of-the-mayors-middle-grades-leadership-initiative-to-increase-resources-for-science/",
+      "title": "Foundation grant for computer science education",
+      "publisher": "Salesforce",
+      "date": "2014-09-12"
+    },
+    "salesforce-2017": {
+      "url": "https://www.salesforce.com/news/press-releases/2017/09/26/salesforce-commits-50-million-and-one-million-employee-volunteer-hours-to-advance-computer-science-education-in-the-united-states/",
+      "title": "Salesforce.org’s additional education grant",
+      "publisher": "Salesforce",
+      "date": "2017-09-26"
+    },
+    "ballmer": {
+      "url": "https://ballmergroup.org/our-team/",
+      "title": "Connie and Steve Ballmer’s roles",
+      "publisher": "Ballmer Group",
+      "date": null
+    },
+    "khosrowshahi": {
+      "url": "https://www.uber.com/us/en/about/leadership/dara-khosrowshahi/",
+      "title": "Dara Khosrowshahi’s role at Uber",
+      "publisher": "Uber",
+      "date": null
+    },
+    "lee": {
+      "url": "https://litecoin.com/summit-speakers/charlie-lee",
+      "title": "Charlie Lee’s biography",
+      "publisher": "Litecoin",
+      "date": null
+    },
+    "taylor": {
+      "url": "https://sierra.ai/author/bret-taylor",
+      "title": "Bret Taylor’s biography",
+      "publisher": "Sierra",
+      "date": null
+    },
+    "taylor-chair": {
+      "url": "https://openai.com/our-structure/",
+      "title": "OpenAI Foundation board roles",
+      "publisher": "OpenAI",
+      "date": null
+    },
+    "foundation-infosys": {
+      "url": "https://www.infosys.com/about/esg/our-alliances.html",
+      "title": "Infosys Foundation USA’s role",
+      "publisher": "Infosys",
+      "date": null
+    },
+    "foundation-cisco": {
+      "url": "https://www.cisco.com/site/us/en/about/purpose/community-resilience/cisco-foundation/index.html",
+      "title": "Cisco’s relationship to its foundation",
+      "publisher": "Cisco",
+      "date": null
+    },
+    "camp": {
+      "url": "https://investor.uber.com/news-events/news/press-release-details/2020/Experienced-Technology-Executive-Mandy-Ginsberg-CEO-of-Match-Group-Joins-Ubers-Board/default.aspx",
+      "title": "Uber’s co-founder and directors",
+      "publisher": "Uber",
+      "date": "2020"
+    },
+    "ferdowsi": {
+      "url": "https://www.dash.dropbox.com/ai-info-page",
+      "title": "Dropbox co-founders",
+      "publisher": "Dropbox",
+      "date": null
+    },
+    "foundation-atlassian": {
+      "url": "https://www.atlassianfoundation.org/about",
+      "title": "How Atlassian supports the foundation",
+      "publisher": "Atlassian Foundation",
+      "date": null
+    },
+    "foundation-cognizant": {
+      "url": "https://investors.cognizant.com/news-and-events/news/news-details/2018/Cognizant-Launches-US-Foundation-to-Empower-Digital-Education-and-Skills-Training-Initiatives-Across-the-United-States/",
+      "title": "Cognizant launches its U.S. foundation",
+      "publisher": "Cognizant",
+      "date": "2018-05-01"
+    },
+    "cognizant-grants": {
+      "url": "https://news.cognizant.com/2021-09-22-Cognizant-Foundation-Awards-5-5-Million-to-13-Organizations-in-the-U-S-and-Canada",
+      "title": "The foundation’s education grants",
+      "publisher": "Cognizant Foundation",
+      "date": "2021-09-22"
+    },
+    "foundation-motorola": {
+      "url": "https://www.motorolasolutions.com/newsroom/press-releases/motorola-solutions-foundation-announces-record-year-of-impact.html",
+      "title": "Motorola Solutions Foundation and the company",
+      "publisher": "Motorola Solutions",
+      "date": null
+    },
+    "okta": {
+      "url": "https://www.okta.com/company/okta-for-good/",
+      "title": "Okta for Good funding and employee programs",
+      "publisher": "Okta",
+      "date": null
+    },
+    "foundation-musk": {
+      "url": "https://projects.propublica.org/nonprofits/organizations/852133087",
+      "title": "Musk Foundation officers from IRS filings",
+      "publisher": "ProPublica Nonprofit Explorer",
+      "date": null
+    }
+  },
+  "gifts": [
+    {
+      "id": "public-first-action-anthropic-2026-jul",
+      "nonprofit": "public-first-action",
+      "donor": "Anthropic",
+      "donorType": "company",
+      "companySlug": "anthropic",
+      "connection": "direct",
+      "role": null,
+      "status": "announced",
+      "date": "2026-07-21",
+      "amountKind": "exact",
+      "amount": 20000000,
+      "minimum": null,
+      "maximum": null,
+      "purpose": "Public education and policy work on AI safeguards.",
+      "note": "The reported $40 million combines this gift and February’s. Anthropic bars use of either gift to influence candidate elections.",
+      "sources": [
+        "anthropic-jul"
+      ]
+    },
+    {
+      "id": "public-first-action-anthropic-2026-feb",
+      "nonprofit": "public-first-action",
+      "donor": "Anthropic",
+      "donorType": "company",
+      "companySlug": "anthropic",
+      "connection": "direct",
+      "role": null,
+      "status": "announced",
+      "date": "2026-02-12",
+      "amountKind": "exact",
+      "amount": 20000000,
+      "minimum": null,
+      "maximum": null,
+      "purpose": "Public education and policy work on AI safeguards.",
+      "note": "Anthropic’s July update says both gifts exclude spending to influence candidate elections.",
+      "sources": [
+        "anthropic-feb",
+        "anthropic-jul"
+      ]
+    },
+    {
+      "id": "code-org-gates-2025",
+      "nonprofit": "code-org",
+      "donor": "Gates Foundation",
+      "donorType": "foundation",
+      "companySlug": "microsoft",
+      "connection": "indirect",
+      "role": "Microsoft co-founder Bill Gates chairs the foundation.",
+      "status": "committed",
+      "date": "2025-10",
+      "amountKind": "exact",
+      "amount": 200000,
+      "minimum": null,
+      "maximum": null,
+      "purpose": "Help teachers bring AI literacy into the classroom.",
+      "note": "The grant record gives no payment date or link to lobbying. Code.org lists $1 million or more in foundation commitments for 2025–26. That broader figure could include this grant.",
+      "sources": [
+        "gates-2025",
+        "gates-chair",
+        "code-annual"
+      ]
+    },
+    {
+      "id": "code-org-google-2025",
+      "nonprofit": "code-org",
+      "donor": "Google",
+      "donorType": "company",
+      "companySlug": "google",
+      "connection": "direct",
+      "role": null,
+      "status": "announced",
+      "date": "2025-09-04",
+      "amountKind": "exact",
+      "amount": 3000000,
+      "minimum": null,
+      "maximum": null,
+      "purpose": "Update Code.org’s curriculum and integrate new AI features.",
+      "note": "Google announced this grant. Code.org also lists Google.org at $3 million or more for 2025–26. The disclosures could overlap, so we show one record.",
+      "sources": [
+        "google-2025",
+        "code-annual",
+        "google-philanthropy"
+      ]
+    },
+    {
+      "id": "pk-2025-openai",
+      "nonprofit": "public-knowledge",
+      "donor": "OpenAI",
+      "donorType": "company",
+      "companySlug": "openai",
+      "connection": "direct",
+      "role": null,
+      "status": "listed",
+      "date": "2025",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 100000,
+      "maximum": null,
+      "purpose": null,
+      "note": "The annual supporter and sponsor list gives a minimum. It does not assign any share to a lobbying issue.",
+      "sources": [
+        "pk-2025"
+      ]
+    },
+    {
+      "id": "pk-2025-dish-network",
+      "nonprofit": "public-knowledge",
+      "donor": "DISH Network",
+      "donorType": "company",
+      "companySlug": null,
+      "connection": "direct",
+      "role": null,
+      "status": "listed",
+      "date": "2025",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 100000,
+      "maximum": null,
+      "purpose": null,
+      "note": "Public Knowledge lists the company separately from court settlement funds. This minimum covers the company listing only.",
+      "sources": [
+        "pk-2025"
+      ]
+    },
+    {
+      "id": "pk-2025-duckduckgo",
+      "nonprofit": "public-knowledge",
+      "donor": "DuckDuckGo",
+      "donorType": "company",
+      "companySlug": "duckduckgo",
+      "connection": "direct",
+      "role": null,
+      "status": "listed",
+      "date": "2025",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 100000,
+      "maximum": null,
+      "purpose": null,
+      "note": "Public Knowledge gives a minimum for annual support, including possible sponsorships.",
+      "sources": [
+        "pk-2025"
+      ]
+    },
+    {
+      "id": "pk-2025-google",
+      "nonprofit": "public-knowledge",
+      "donor": "Google",
+      "donorType": "company",
+      "companySlug": "google",
+      "connection": "direct",
+      "role": null,
+      "status": "listed",
+      "date": "2025",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 100000,
+      "maximum": null,
+      "purpose": null,
+      "note": "Public Knowledge lists the company separately from court settlement funds. This minimum covers the company listing only.",
+      "sources": [
+        "pk-2025"
+      ]
+    },
+    {
+      "id": "pk-2025-meta-platforms",
+      "nonprofit": "public-knowledge",
+      "donor": "Meta",
+      "donorType": "company",
+      "companySlug": "meta-platforms",
+      "connection": "direct",
+      "role": null,
+      "status": "listed",
+      "date": "2025",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 100000,
+      "maximum": null,
+      "purpose": null,
+      "note": "Public Knowledge gives a minimum for annual support, including possible sponsorships.",
+      "sources": [
+        "pk-2025"
+      ]
+    },
+    {
+      "id": "pk-2025-microsoft",
+      "nonprofit": "public-knowledge",
+      "donor": "Microsoft",
+      "donorType": "company",
+      "companySlug": "microsoft",
+      "connection": "direct",
+      "role": null,
+      "status": "listed",
+      "date": "2025",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 100000,
+      "maximum": null,
+      "purpose": null,
+      "note": "Public Knowledge gives a minimum for annual support, including possible sponsorships.",
+      "sources": [
+        "pk-2025"
+      ]
+    },
+    {
+      "id": "pk-2025-netflix",
+      "nonprofit": "public-knowledge",
+      "donor": "Netflix",
+      "donorType": "company",
+      "companySlug": "netflix",
+      "connection": "direct",
+      "role": null,
+      "status": "listed",
+      "date": "2025",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 100000,
+      "maximum": null,
+      "purpose": null,
+      "note": "Public Knowledge gives a minimum for annual support, including possible sponsorships.",
+      "sources": [
+        "pk-2025"
+      ]
+    },
+    {
+      "id": "pk-2025-at-t",
+      "nonprofit": "public-knowledge",
+      "donor": "AT&T",
+      "donorType": "company",
+      "companySlug": "at-t",
+      "connection": "direct",
+      "role": null,
+      "status": "listed",
+      "date": "2025",
+      "amountKind": "range",
+      "amount": null,
+      "minimum": 50000,
+      "maximum": 99999,
+      "purpose": null,
+      "note": "This range covers annual support and may include sponsorships. The exact amount is undisclosed.",
+      "sources": [
+        "pk-2025"
+      ]
+    },
+    {
+      "id": "pk-2025-tiktok",
+      "nonprofit": "public-knowledge",
+      "donor": "TikTok",
+      "donorType": "company",
+      "companySlug": null,
+      "connection": "direct",
+      "role": null,
+      "status": "listed",
+      "date": "2025",
+      "amountKind": "range",
+      "amount": null,
+      "minimum": 50000,
+      "maximum": 99999,
+      "purpose": null,
+      "note": "This range covers annual support and may include sponsorships. The exact amount is undisclosed.",
+      "sources": [
+        "pk-2025"
+      ]
+    },
+    {
+      "id": "pk-2025-amazon",
+      "nonprofit": "public-knowledge",
+      "donor": "Amazon",
+      "donorType": "company",
+      "companySlug": "amazon",
+      "connection": "direct",
+      "role": null,
+      "status": "listed",
+      "date": "2025",
+      "amountKind": "range",
+      "amount": null,
+      "minimum": 25000,
+      "maximum": 49999,
+      "purpose": null,
+      "note": "This range covers annual support and may include sponsorships. The exact amount is undisclosed.",
+      "sources": [
+        "pk-2025"
+      ]
+    },
+    {
+      "id": "pk-2025-booking-holdings",
+      "nonprofit": "public-knowledge",
+      "donor": "Booking Holdings",
+      "donorType": "company",
+      "companySlug": "booking-holdings",
+      "connection": "direct",
+      "role": null,
+      "status": "listed",
+      "date": "2025",
+      "amountKind": "range",
+      "amount": null,
+      "minimum": 25000,
+      "maximum": 49999,
+      "purpose": null,
+      "note": "This range covers annual support and may include sponsorships. The exact amount is undisclosed.",
+      "sources": [
+        "pk-2025"
+      ]
+    },
+    {
+      "id": "pk-2025-mozilla",
+      "nonprofit": "public-knowledge",
+      "donor": "Mozilla",
+      "donorType": "other",
+      "companySlug": null,
+      "connection": "indirect",
+      "role": null,
+      "status": "listed",
+      "date": "2025",
+      "amountKind": "range",
+      "amount": null,
+      "minimum": 25000,
+      "maximum": 49999,
+      "purpose": null,
+      "note": "The list says “Mozilla” without identifying which legal entity supplied the support.",
+      "sources": [
+        "pk-2025"
+      ]
+    },
+    {
+      "id": "pk-2025-patreon",
+      "nonprofit": "public-knowledge",
+      "donor": "Patreon",
+      "donorType": "company",
+      "companySlug": null,
+      "connection": "direct",
+      "role": null,
+      "status": "listed",
+      "date": "2025",
+      "amountKind": "range",
+      "amount": null,
+      "minimum": 10000,
+      "maximum": 24999,
+      "purpose": null,
+      "note": "This range covers annual support and may include sponsorships. The exact amount is undisclosed.",
+      "sources": [
+        "pk-2025"
+      ]
+    },
+    {
+      "id": "pk-2025-pinterest",
+      "nonprofit": "public-knowledge",
+      "donor": "Pinterest",
+      "donorType": "company",
+      "companySlug": "pinterest",
+      "connection": "direct",
+      "role": null,
+      "status": "listed",
+      "date": "2025",
+      "amountKind": "range",
+      "amount": null,
+      "minimum": 10000,
+      "maximum": 24999,
+      "purpose": null,
+      "note": "This range covers annual support and may include sponsorships. The exact amount is undisclosed.",
+      "sources": [
+        "pk-2025"
+      ]
+    },
+    {
+      "id": "pk-2025-the-walt-disney",
+      "nonprofit": "public-knowledge",
+      "donor": "The Walt Disney Company",
+      "donorType": "company",
+      "companySlug": "the-walt-disney",
+      "connection": "direct",
+      "role": null,
+      "status": "listed",
+      "date": "2025",
+      "amountKind": "range",
+      "amount": null,
+      "minimum": 10000,
+      "maximum": 24999,
+      "purpose": null,
+      "note": "This range covers annual support and may include sponsorships. The exact amount is undisclosed.",
+      "sources": [
+        "pk-2025"
+      ]
+    },
+    {
+      "id": "pk-2025-uber-technologies",
+      "nonprofit": "public-knowledge",
+      "donor": "Uber",
+      "donorType": "company",
+      "companySlug": "uber-technologies",
+      "connection": "direct",
+      "role": null,
+      "status": "listed",
+      "date": "2025",
+      "amountKind": "range",
+      "amount": null,
+      "minimum": 10000,
+      "maximum": 24999,
+      "purpose": null,
+      "note": "This range covers annual support and may include sponsorships. The exact amount is undisclosed.",
+      "sources": [
+        "pk-2025"
+      ]
+    },
+    {
+      "id": "pk-2025-verizon",
+      "nonprofit": "public-knowledge",
+      "donor": "Verizon",
+      "donorType": "company",
+      "companySlug": "verizon",
+      "connection": "direct",
+      "role": null,
+      "status": "listed",
+      "date": "2025",
+      "amountKind": "range",
+      "amount": null,
+      "minimum": 10000,
+      "maximum": 24999,
+      "purpose": null,
+      "note": "This range covers annual support and may include sponsorships. The exact amount is undisclosed.",
+      "sources": [
+        "pk-2025"
+      ]
+    },
+    {
+      "id": "pk-2025-ifixit",
+      "nonprofit": "public-knowledge",
+      "donor": "iFixit",
+      "donorType": "company",
+      "companySlug": null,
+      "connection": "direct",
+      "role": null,
+      "status": "listed",
+      "date": "2025",
+      "amountKind": "range",
+      "amount": null,
+      "minimum": 5000,
+      "maximum": 9999,
+      "purpose": null,
+      "note": "This range covers annual support and may include sponsorships. The exact amount is undisclosed.",
+      "sources": [
+        "pk-2025"
+      ]
+    },
+    {
+      "id": "pk-2025-lumen-technologies",
+      "nonprofit": "public-knowledge",
+      "donor": "Lumen",
+      "donorType": "company",
+      "companySlug": "lumen-technologies",
+      "connection": "direct",
+      "role": null,
+      "status": "listed",
+      "date": "2025",
+      "amountKind": "range",
+      "amount": null,
+      "minimum": 5000,
+      "maximum": 9999,
+      "purpose": null,
+      "note": "This range covers annual support and may include sponsorships. The exact amount is undisclosed.",
+      "sources": [
+        "pk-2025"
+      ]
+    },
+    {
+      "id": "code-org-amazon-2025-26",
+      "nonprofit": "code-org",
+      "donor": "Amazon",
+      "donorType": "company",
+      "companySlug": "amazon",
+      "connection": "direct",
+      "role": null,
+      "status": "committed",
+      "date": null,
+      "periodLabel": "2025–26",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 3000000,
+      "maximum": null,
+      "purpose": null,
+      "note": "The annual list gives a minimum commitment for the full reporting window. It does not break out payments by year.",
+      "sources": [
+        "code-annual"
+      ]
+    },
+    {
+      "id": "code-org-microsoft-2025-26",
+      "nonprofit": "code-org",
+      "donor": "Microsoft",
+      "donorType": "company",
+      "companySlug": "microsoft",
+      "connection": "direct",
+      "role": null,
+      "status": "committed",
+      "date": null,
+      "periodLabel": "2025–26",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 3000000,
+      "maximum": null,
+      "purpose": null,
+      "note": "The annual list gives a minimum commitment for the full reporting window. It does not break out payments by year.",
+      "sources": [
+        "code-annual"
+      ]
+    },
+    {
+      "id": "code-org-salesforce-2025-26",
+      "nonprofit": "code-org",
+      "donor": "Salesforce",
+      "donorType": "company",
+      "companySlug": "salesforce",
+      "connection": "direct",
+      "role": null,
+      "status": "committed",
+      "date": null,
+      "periodLabel": "2025–26",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 1000000,
+      "maximum": null,
+      "purpose": null,
+      "note": "The annual list gives a minimum commitment for the full reporting window. It does not break out payments by year.",
+      "sources": [
+        "code-annual"
+      ]
+    },
+    {
+      "id": "code-org-zoom-2025-26",
+      "nonprofit": "code-org",
+      "donor": "Zoom",
+      "donorType": "company",
+      "companySlug": "zoom",
+      "connection": "direct",
+      "role": null,
+      "status": "committed",
+      "date": null,
+      "periodLabel": "2025–26",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 1000000,
+      "maximum": null,
+      "purpose": null,
+      "note": "The annual list gives a minimum commitment for the full reporting window. It does not break out payments by year.",
+      "sources": [
+        "code-annual"
+      ]
+    },
+    {
+      "id": "code-org-amd-2025-26",
+      "nonprofit": "code-org",
+      "donor": "AMD",
+      "donorType": "company",
+      "companySlug": "amd",
+      "connection": "direct",
+      "role": null,
+      "status": "committed",
+      "date": null,
+      "periodLabel": "2025–26",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 100000,
+      "maximum": null,
+      "purpose": null,
+      "note": "The annual list gives a minimum commitment for the full reporting window. It does not break out payments by year.",
+      "sources": [
+        "code-annual"
+      ]
+    },
+    {
+      "id": "code-org-accenture-2025-26",
+      "nonprofit": "code-org",
+      "donor": "Accenture",
+      "donorType": "company",
+      "companySlug": "accenture",
+      "connection": "direct",
+      "role": null,
+      "status": "committed",
+      "date": null,
+      "periodLabel": "2025–26",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 100000,
+      "maximum": null,
+      "purpose": null,
+      "note": "The annual list gives a minimum commitment for the full reporting window. It does not break out payments by year.",
+      "sources": [
+        "code-annual"
+      ]
+    },
+    {
+      "id": "code-org-qualcomm-2025-26",
+      "nonprofit": "code-org",
+      "donor": "Qualcomm",
+      "donorType": "company",
+      "companySlug": "qualcomm",
+      "connection": "direct",
+      "role": null,
+      "status": "committed",
+      "date": null,
+      "periodLabel": "2025–26",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 100000,
+      "maximum": null,
+      "purpose": null,
+      "note": "The annual list gives a minimum commitment for the full reporting window. It does not break out payments by year.",
+      "sources": [
+        "code-annual"
+      ]
+    },
+    {
+      "id": "code-org-openai-2025-26",
+      "nonprofit": "code-org",
+      "donor": "OpenAI",
+      "donorType": "company",
+      "companySlug": "openai",
+      "connection": "direct",
+      "role": null,
+      "status": "committed",
+      "date": null,
+      "periodLabel": "2025–26",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 1000000,
+      "maximum": null,
+      "purpose": null,
+      "note": "The annual list gives a minimum commitment for the full reporting window. It does not break out payments by year.",
+      "sources": [
+        "code-annual"
+      ]
+    },
+    {
+      "id": "code-org-workiva-2025-26",
+      "nonprofit": "code-org",
+      "donor": "Workiva",
+      "donorType": "company",
+      "companySlug": "workiva",
+      "connection": "direct",
+      "role": null,
+      "status": "committed",
+      "date": null,
+      "periodLabel": "2025–26",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 250000,
+      "maximum": null,
+      "purpose": null,
+      "note": "The annual list gives a minimum commitment for the full reporting window. It does not break out payments by year.",
+      "sources": [
+        "code-annual"
+      ]
+    },
+    {
+      "id": "code-org-capital-one-financial-2025-26",
+      "nonprofit": "code-org",
+      "donor": "Capital One",
+      "donorType": "company",
+      "companySlug": "capital-one-financial",
+      "connection": "direct",
+      "role": null,
+      "status": "committed",
+      "date": null,
+      "periodLabel": "2025–26",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 100000,
+      "maximum": null,
+      "purpose": null,
+      "note": "The annual list gives a minimum commitment for the full reporting window. It does not break out payments by year.",
+      "sources": [
+        "code-annual"
+      ]
+    },
+    {
+      "id": "code-org-ballmer-2025-26",
+      "nonprofit": "code-org",
+      "donor": "Ballmer Group",
+      "donorType": "network",
+      "companySlug": "microsoft",
+      "connection": "indirect",
+      "role": "Former Microsoft CEO Steve Ballmer and Connie Ballmer co-founded Ballmer Group.",
+      "status": "committed",
+      "date": null,
+      "periodLabel": "2025–26",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 3000000,
+      "maximum": null,
+      "purpose": null,
+      "note": "The annual list gives a minimum commitment for the full reporting window. It does not break out payments by year.",
+      "sources": [
+        "code-annual",
+        "ballmer"
+      ]
+    },
+    {
+      "id": "code-org-lee-2025-26",
+      "nonprofit": "code-org",
+      "donor": "Charlie Lee",
+      "donorType": "founder",
+      "companySlug": null,
+      "connection": "indirect",
+      "role": "Creator of Litecoin.",
+      "status": "committed",
+      "date": null,
+      "periodLabel": "2025–26",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 1000000,
+      "maximum": null,
+      "purpose": null,
+      "note": "The annual list gives a minimum commitment for the full reporting window. It does not break out payments by year.",
+      "sources": [
+        "code-annual",
+        "lee"
+      ]
+    },
+    {
+      "id": "code-org-taylor-2025-26",
+      "nonprofit": "code-org",
+      "donor": "Bret Taylor",
+      "donorType": "founder",
+      "companySlug": "openai",
+      "connection": "indirect",
+      "role": "Sierra co-founder and chair of the OpenAI Foundation board.",
+      "status": "committed",
+      "date": null,
+      "periodLabel": "2025–26",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 1000000,
+      "maximum": null,
+      "purpose": null,
+      "note": "Code.org lists Taylor and OpenAI separately. This minimum applies to Taylor’s own commitment.",
+      "sources": [
+        "code-annual",
+        "taylor",
+        "taylor-chair"
+      ]
+    },
+    {
+      "id": "code-org-khosrowshahi-2025-26",
+      "nonprofit": "code-org",
+      "donor": "Dara Khosrowshahi",
+      "donorType": "executive",
+      "companySlug": "uber-technologies",
+      "connection": "indirect",
+      "role": "CEO of Uber.",
+      "status": "committed",
+      "date": null,
+      "periodLabel": "2025–26",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 500000,
+      "maximum": null,
+      "purpose": null,
+      "note": "The annual list names Khosrowshahi individually. It gives a minimum commitment across the reporting window.",
+      "sources": [
+        "code-annual",
+        "khosrowshahi"
+      ]
+    },
+    {
+      "id": "code-org-cisco-foundation-2025-26",
+      "nonprofit": "code-org",
+      "donor": "Cisco Systems Foundation",
+      "donorType": "foundation",
+      "companySlug": "cisco-systems",
+      "connection": "indirect",
+      "role": "Cisco describes the foundation as a separate grantmaker.",
+      "status": "committed",
+      "date": null,
+      "periodLabel": "2025–26",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 250000,
+      "maximum": null,
+      "purpose": null,
+      "note": "The annual list gives a minimum commitment for the full reporting window. It does not break out payments by year.",
+      "sources": [
+        "code-annual",
+        "foundation-cisco"
+      ]
+    },
+    {
+      "id": "code-org-infosys-foundation-2025-26",
+      "nonprofit": "code-org",
+      "donor": "Infosys Foundation USA",
+      "donorType": "foundation",
+      "companySlug": "infosys",
+      "connection": "indirect",
+      "role": "Infosys identifies the foundation as its U.S. social responsibility arm.",
+      "status": "committed",
+      "date": null,
+      "periodLabel": "2025–26",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 250000,
+      "maximum": null,
+      "purpose": null,
+      "note": "The annual list gives a minimum commitment for the full reporting window. It does not break out payments by year.",
+      "sources": [
+        "code-annual",
+        "foundation-infosys"
+      ]
+    },
+    {
+      "id": "code-org-atlassian-foundation-2025-26",
+      "nonprofit": "code-org",
+      "donor": "Atlassian Foundation International Limited",
+      "donorType": "foundation",
+      "companySlug": "atlassian",
+      "connection": "indirect",
+      "role": "The foundation directs Atlassian funding to nonprofits.",
+      "status": "committed",
+      "date": null,
+      "periodLabel": "2025–26",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 1000000,
+      "maximum": null,
+      "purpose": null,
+      "note": "The annual list gives a minimum commitment for the full reporting window. It does not break out payments by year.",
+      "sources": [
+        "code-annual",
+        "foundation-atlassian"
+      ]
+    },
+    {
+      "id": "code-org-cognizant-foundation-2025-26",
+      "nonprofit": "code-org",
+      "donor": "Cognizant Foundation",
+      "donorType": "foundation",
+      "companySlug": "cognizant",
+      "connection": "indirect",
+      "role": "Cognizant established and funded its U.S. education foundation in 2018.",
+      "status": "committed",
+      "date": null,
+      "periodLabel": "2025–26",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 1000000,
+      "maximum": null,
+      "purpose": null,
+      "note": "The annual list gives a minimum commitment for the full reporting window. It does not break out payments by year.",
+      "sources": [
+        "code-annual",
+        "foundation-cognizant",
+        "cognizant-grants"
+      ]
+    },
+    {
+      "id": "code-org-motorola-foundation-2025-26",
+      "nonprofit": "code-org",
+      "donor": "Motorola Solutions Foundation",
+      "donorType": "foundation",
+      "companySlug": "motorola-solutions",
+      "connection": "indirect",
+      "role": "The foundation is the charitable arm of Motorola Solutions.",
+      "status": "committed",
+      "date": null,
+      "periodLabel": "2025–26",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 50000,
+      "maximum": null,
+      "purpose": null,
+      "note": "The annual list gives a minimum commitment for the full reporting window. It does not break out payments by year.",
+      "sources": [
+        "code-annual",
+        "foundation-motorola"
+      ]
+    },
+    {
+      "id": "code-org-okta-2025-26",
+      "nonprofit": "code-org",
+      "donor": "Okta for Good",
+      "donorType": "other",
+      "companySlug": "okta",
+      "connection": "indirect",
+      "role": "Okta’s social impact program.",
+      "status": "committed",
+      "date": null,
+      "periodLabel": "2025–26",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 100000,
+      "maximum": null,
+      "purpose": null,
+      "note": "The donor list names the program. It gives no breakdown among the company, the fund and employees.",
+      "sources": [
+        "code-annual",
+        "okta"
+      ]
+    },
+    {
+      "id": "code-org-musk-foundation-2025-26",
+      "nonprofit": "code-org",
+      "donor": "Musk Foundation",
+      "donorType": "foundation",
+      "companySlug": "spacex",
+      "connection": "indirect",
+      "role": "SpaceX co-founder Elon Musk is listed as president and director of the foundation.",
+      "status": "committed",
+      "date": null,
+      "periodLabel": "2025–26",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 1000000,
+      "maximum": null,
+      "purpose": null,
+      "note": "Code.org credits the foundation with this commitment. The annual list gives no payment date.",
+      "sources": [
+        "code-annual",
+        "foundation-musk",
+        "musk-role"
+      ]
+    },
+    {
+      "id": "pk-2024-openai",
+      "nonprofit": "public-knowledge",
+      "donor": "OpenAI",
+      "donorType": "company",
+      "companySlug": "openai",
+      "connection": "direct",
+      "role": null,
+      "status": "listed",
+      "date": "2024",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 100000,
+      "maximum": null,
+      "purpose": null,
+      "note": "Public Knowledge gives a minimum for annual support, including possible sponsorships.",
+      "sources": [
+        "pk-2024"
+      ]
+    },
+    {
+      "id": "pk-2024-dish-network",
+      "nonprofit": "public-knowledge",
+      "donor": "DISH Network",
+      "donorType": "company",
+      "companySlug": null,
+      "connection": "direct",
+      "role": null,
+      "status": "listed",
+      "date": "2024",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 100000,
+      "maximum": null,
+      "purpose": null,
+      "note": "Public Knowledge gives a minimum for annual support, including possible sponsorships.",
+      "sources": [
+        "pk-2024"
+      ]
+    },
+    {
+      "id": "pk-2024-meta-platforms",
+      "nonprofit": "public-knowledge",
+      "donor": "Meta",
+      "donorType": "company",
+      "companySlug": "meta-platforms",
+      "connection": "direct",
+      "role": null,
+      "status": "listed",
+      "date": "2024",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 100000,
+      "maximum": null,
+      "purpose": null,
+      "note": "Public Knowledge gives a minimum for annual support, including possible sponsorships.",
+      "sources": [
+        "pk-2024"
+      ]
+    },
+    {
+      "id": "pk-2024-netflix",
+      "nonprofit": "public-knowledge",
+      "donor": "Netflix",
+      "donorType": "company",
+      "companySlug": "netflix",
+      "connection": "direct",
+      "role": null,
+      "status": "listed",
+      "date": "2024",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 100000,
+      "maximum": null,
+      "purpose": null,
+      "note": "Public Knowledge gives a minimum for annual support, including possible sponsorships.",
+      "sources": [
+        "pk-2024"
+      ]
+    },
+    {
+      "id": "pk-2024-duckduckgo",
+      "nonprofit": "public-knowledge",
+      "donor": "DuckDuckGo",
+      "donorType": "company",
+      "companySlug": "duckduckgo",
+      "connection": "direct",
+      "role": null,
+      "status": "listed",
+      "date": "2024",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 50000,
+      "maximum": null,
+      "purpose": null,
+      "note": "Public Knowledge gives a minimum for annual support, including possible sponsorships.",
+      "sources": [
+        "pk-2024"
+      ]
+    },
+    {
+      "id": "pk-2024-proton-ag",
+      "nonprofit": "public-knowledge",
+      "donor": "Proton",
+      "donorType": "company",
+      "companySlug": "proton-ag",
+      "connection": "direct",
+      "role": null,
+      "status": "listed",
+      "date": "2024",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 50000,
+      "maximum": null,
+      "purpose": null,
+      "note": "Public Knowledge gives a minimum for annual support, including possible sponsorships.",
+      "sources": [
+        "pk-2024"
+      ]
+    },
+    {
+      "id": "pk-2024-tiktok",
+      "nonprofit": "public-knowledge",
+      "donor": "TikTok",
+      "donorType": "company",
+      "companySlug": null,
+      "connection": "direct",
+      "role": null,
+      "status": "listed",
+      "date": "2024",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 50000,
+      "maximum": null,
+      "purpose": null,
+      "note": "Public Knowledge gives a minimum for annual support, including possible sponsorships.",
+      "sources": [
+        "pk-2024"
+      ]
+    },
+    {
+      "id": "pk-2024-t-mobile",
+      "nonprofit": "public-knowledge",
+      "donor": "T-Mobile",
+      "donorType": "company",
+      "companySlug": "t-mobile",
+      "connection": "direct",
+      "role": null,
+      "status": "listed",
+      "date": "2024",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 50000,
+      "maximum": null,
+      "purpose": null,
+      "note": "Public Knowledge gives a minimum for annual support, including possible sponsorships.",
+      "sources": [
+        "pk-2024"
+      ]
+    },
+    {
+      "id": "pk-2024-amazon",
+      "nonprofit": "public-knowledge",
+      "donor": "Amazon",
+      "donorType": "company",
+      "companySlug": "amazon",
+      "connection": "direct",
+      "role": null,
+      "status": "listed",
+      "date": "2024",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 25000,
+      "maximum": null,
+      "purpose": null,
+      "note": "Public Knowledge gives a minimum for annual support, including possible sponsorships.",
+      "sources": [
+        "pk-2024"
+      ]
+    },
+    {
+      "id": "pk-2024-booking-holdings",
+      "nonprofit": "public-knowledge",
+      "donor": "Booking Holdings",
+      "donorType": "company",
+      "companySlug": "booking-holdings",
+      "connection": "direct",
+      "role": null,
+      "status": "listed",
+      "date": "2024",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 25000,
+      "maximum": null,
+      "purpose": null,
+      "note": "Public Knowledge gives a minimum for annual support, including possible sponsorships.",
+      "sources": [
+        "pk-2024"
+      ]
+    },
+    {
+      "id": "pk-2024-mozilla",
+      "nonprofit": "public-knowledge",
+      "donor": "Mozilla",
+      "donorType": "other",
+      "companySlug": null,
+      "connection": "indirect",
+      "role": null,
+      "status": "listed",
+      "date": "2024",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 25000,
+      "maximum": null,
+      "purpose": null,
+      "note": "The list says “Mozilla” without identifying which legal entity supplied the support.",
+      "sources": [
+        "pk-2024"
+      ]
+    },
+    {
+      "id": "pk-2024-charter-communications",
+      "nonprofit": "public-knowledge",
+      "donor": "Charter",
+      "donorType": "company",
+      "companySlug": "charter-communications",
+      "connection": "direct",
+      "role": null,
+      "status": "listed",
+      "date": "2024",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 10000,
+      "maximum": null,
+      "purpose": null,
+      "note": "Public Knowledge gives a minimum for annual support, including possible sponsorships.",
+      "sources": [
+        "pk-2024"
+      ]
+    },
+    {
+      "id": "pk-2024-directv",
+      "nonprofit": "public-knowledge",
+      "donor": "DirecTV",
+      "donorType": "company",
+      "companySlug": null,
+      "connection": "direct",
+      "role": null,
+      "status": "listed",
+      "date": "2024",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 10000,
+      "maximum": null,
+      "purpose": null,
+      "note": "Public Knowledge gives a minimum for annual support, including possible sponsorships.",
+      "sources": [
+        "pk-2024"
+      ]
+    },
+    {
+      "id": "pk-2024-pinterest",
+      "nonprofit": "public-knowledge",
+      "donor": "Pinterest",
+      "donorType": "company",
+      "companySlug": "pinterest",
+      "connection": "direct",
+      "role": null,
+      "status": "listed",
+      "date": "2024",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 10000,
+      "maximum": null,
+      "purpose": null,
+      "note": "Public Knowledge gives a minimum for annual support, including possible sponsorships.",
+      "sources": [
+        "pk-2024"
+      ]
+    },
+    {
+      "id": "pk-2024-the-walt-disney",
+      "nonprofit": "public-knowledge",
+      "donor": "The Walt Disney Company",
+      "donorType": "company",
+      "companySlug": "the-walt-disney",
+      "connection": "direct",
+      "role": null,
+      "status": "listed",
+      "date": "2024",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 10000,
+      "maximum": null,
+      "purpose": null,
+      "note": "Public Knowledge gives a minimum for annual support, including possible sponsorships.",
+      "sources": [
+        "pk-2024"
+      ]
+    },
+    {
+      "id": "pk-2024-uber-technologies",
+      "nonprofit": "public-knowledge",
+      "donor": "Uber",
+      "donorType": "company",
+      "companySlug": "uber-technologies",
+      "connection": "direct",
+      "role": null,
+      "status": "listed",
+      "date": "2024",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 10000,
+      "maximum": null,
+      "purpose": null,
+      "note": "Public Knowledge gives a minimum for annual support, including possible sponsorships.",
+      "sources": [
+        "pk-2024"
+      ]
+    },
+    {
+      "id": "pk-2024-verizon",
+      "nonprofit": "public-knowledge",
+      "donor": "Verizon",
+      "donorType": "company",
+      "companySlug": "verizon",
+      "connection": "direct",
+      "role": null,
+      "status": "listed",
+      "date": "2024",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 10000,
+      "maximum": null,
+      "purpose": null,
+      "note": "Public Knowledge gives a minimum for annual support, including possible sponsorships.",
+      "sources": [
+        "pk-2024"
+      ]
+    },
+    {
+      "id": "pk-2024-y-combinator",
+      "nonprofit": "public-knowledge",
+      "donor": "Y Combinator",
+      "donorType": "company",
+      "companySlug": "y-combinator",
+      "connection": "direct",
+      "role": null,
+      "status": "listed",
+      "date": "2024",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 10000,
+      "maximum": null,
+      "purpose": null,
+      "note": "Public Knowledge gives a minimum for annual support, including possible sponsorships.",
+      "sources": [
+        "pk-2024"
+      ]
+    },
+    {
+      "id": "pk-2024-yelp",
+      "nonprofit": "public-knowledge",
+      "donor": "Yelp",
+      "donorType": "company",
+      "companySlug": null,
+      "connection": "direct",
+      "role": null,
+      "status": "listed",
+      "date": "2024",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 10000,
+      "maximum": null,
+      "purpose": null,
+      "note": "Public Knowledge gives a minimum for annual support, including possible sponsorships.",
+      "sources": [
+        "pk-2024"
+      ]
+    },
+    {
+      "id": "pk-2024-ifixit",
+      "nonprofit": "public-knowledge",
+      "donor": "iFixit",
+      "donorType": "company",
+      "companySlug": null,
+      "connection": "direct",
+      "role": null,
+      "status": "listed",
+      "date": "2024",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 5000,
+      "maximum": null,
+      "purpose": null,
+      "note": "Public Knowledge gives a minimum for annual support, including possible sponsorships.",
+      "sources": [
+        "pk-2024"
+      ]
+    },
+    {
+      "id": "pk-2024-lumen-technologies",
+      "nonprofit": "public-knowledge",
+      "donor": "Lumen",
+      "donorType": "company",
+      "companySlug": "lumen-technologies",
+      "connection": "direct",
+      "role": null,
+      "status": "listed",
+      "date": "2024",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 5000,
+      "maximum": null,
+      "purpose": null,
+      "note": "Public Knowledge gives a minimum for annual support, including possible sponsorships.",
+      "sources": [
+        "pk-2024"
+      ]
+    },
+    {
+      "id": "code-org-amazon-2024-25",
+      "nonprofit": "code-org",
+      "donor": "Amazon",
+      "donorType": "company",
+      "companySlug": "amazon",
+      "connection": "direct",
+      "role": null,
+      "status": "committed",
+      "date": null,
+      "periodLabel": "2024–25",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 3000000,
+      "maximum": null,
+      "purpose": null,
+      "note": "The annual list gives a minimum commitment for the full reporting window. It does not break out payments by year.",
+      "sources": [
+        "code-annual"
+      ]
+    },
+    {
+      "id": "code-org-microsoft-2024-25",
+      "nonprofit": "code-org",
+      "donor": "Microsoft",
+      "donorType": "company",
+      "companySlug": "microsoft",
+      "connection": "direct",
+      "role": null,
+      "status": "committed",
+      "date": null,
+      "periodLabel": "2024–25",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 3000000,
+      "maximum": null,
+      "purpose": null,
+      "note": "The annual list gives a minimum commitment for the full reporting window. It does not break out payments by year.",
+      "sources": [
+        "code-annual"
+      ]
+    },
+    {
+      "id": "code-org-salesforce-2024-25",
+      "nonprofit": "code-org",
+      "donor": "Salesforce",
+      "donorType": "company",
+      "companySlug": "salesforce",
+      "connection": "direct",
+      "role": null,
+      "status": "committed",
+      "date": null,
+      "periodLabel": "2024–25",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 1000000,
+      "maximum": null,
+      "purpose": null,
+      "note": "The annual list gives a minimum commitment for the full reporting window. It does not break out payments by year.",
+      "sources": [
+        "code-annual"
+      ]
+    },
+    {
+      "id": "code-org-zoom-2024-25",
+      "nonprofit": "code-org",
+      "donor": "Zoom",
+      "donorType": "company",
+      "companySlug": "zoom",
+      "connection": "direct",
+      "role": null,
+      "status": "committed",
+      "date": null,
+      "periodLabel": "2024–25",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 1000000,
+      "maximum": null,
+      "purpose": null,
+      "note": "The annual list gives a minimum commitment for the full reporting window. It does not break out payments by year.",
+      "sources": [
+        "code-annual"
+      ]
+    },
+    {
+      "id": "code-org-amd-2024-25",
+      "nonprofit": "code-org",
+      "donor": "AMD",
+      "donorType": "company",
+      "companySlug": "amd",
+      "connection": "direct",
+      "role": null,
+      "status": "committed",
+      "date": null,
+      "periodLabel": "2024–25",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 100000,
+      "maximum": null,
+      "purpose": null,
+      "note": "The annual list gives a minimum commitment for the full reporting window. It does not break out payments by year.",
+      "sources": [
+        "code-annual"
+      ]
+    },
+    {
+      "id": "code-org-accenture-2024-25",
+      "nonprofit": "code-org",
+      "donor": "Accenture",
+      "donorType": "company",
+      "companySlug": "accenture",
+      "connection": "direct",
+      "role": null,
+      "status": "committed",
+      "date": null,
+      "periodLabel": "2024–25",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 100000,
+      "maximum": null,
+      "purpose": null,
+      "note": "The annual list gives a minimum commitment for the full reporting window. It does not break out payments by year.",
+      "sources": [
+        "code-annual"
+      ]
+    },
+    {
+      "id": "code-org-qualcomm-2024-25",
+      "nonprofit": "code-org",
+      "donor": "Qualcomm",
+      "donorType": "company",
+      "companySlug": "qualcomm",
+      "connection": "direct",
+      "role": null,
+      "status": "committed",
+      "date": null,
+      "periodLabel": "2024–25",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 100000,
+      "maximum": null,
+      "purpose": null,
+      "note": "The annual list gives a minimum commitment for the full reporting window. It does not break out payments by year.",
+      "sources": [
+        "code-annual"
+      ]
+    },
+    {
+      "id": "code-org-google-2024-25",
+      "nonprofit": "code-org",
+      "donor": "Google",
+      "donorType": "company",
+      "companySlug": "google",
+      "connection": "direct",
+      "role": null,
+      "status": "committed",
+      "date": null,
+      "periodLabel": "2024–25",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 3000000,
+      "maximum": null,
+      "purpose": null,
+      "note": "The annual list gives a minimum commitment for the full reporting window. It does not break out payments by year.",
+      "sources": [
+        "code-annual"
+      ]
+    },
+    {
+      "id": "code-org-adobe-2024-25",
+      "nonprofit": "code-org",
+      "donor": "Adobe",
+      "donorType": "company",
+      "companySlug": "adobe",
+      "connection": "direct",
+      "role": null,
+      "status": "committed",
+      "date": null,
+      "periodLabel": "2024–25",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 250000,
+      "maximum": null,
+      "purpose": null,
+      "note": "The annual list gives a minimum commitment for the full reporting window. It does not break out payments by year.",
+      "sources": [
+        "code-annual"
+      ]
+    },
+    {
+      "id": "code-org-ballmer-2024-25",
+      "nonprofit": "code-org",
+      "donor": "Ballmer Group",
+      "donorType": "network",
+      "companySlug": "microsoft",
+      "connection": "indirect",
+      "role": "Former Microsoft CEO Steve Ballmer and Connie Ballmer co-founded Ballmer Group.",
+      "status": "committed",
+      "date": null,
+      "periodLabel": "2024–25",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 3000000,
+      "maximum": null,
+      "purpose": null,
+      "note": "The annual list gives a minimum commitment for the full reporting window. It does not break out payments by year.",
+      "sources": [
+        "code-annual",
+        "ballmer"
+      ]
+    },
+    {
+      "id": "code-org-lee-2024-25",
+      "nonprofit": "code-org",
+      "donor": "Charlie Lee",
+      "donorType": "founder",
+      "companySlug": null,
+      "connection": "indirect",
+      "role": "Creator of Litecoin.",
+      "status": "committed",
+      "date": null,
+      "periodLabel": "2024–25",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 1000000,
+      "maximum": null,
+      "purpose": null,
+      "note": "The annual list gives a minimum commitment for the full reporting window. It does not break out payments by year.",
+      "sources": [
+        "code-annual",
+        "lee"
+      ]
+    },
+    {
+      "id": "code-org-atlassian-foundation-2024-25",
+      "nonprofit": "code-org",
+      "donor": "Atlassian Foundation International",
+      "donorType": "foundation",
+      "companySlug": "atlassian",
+      "connection": "indirect",
+      "role": "The foundation directs Atlassian funding to nonprofits.",
+      "status": "committed",
+      "date": null,
+      "periodLabel": "2024–25",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 1000000,
+      "maximum": null,
+      "purpose": null,
+      "note": "The annual list gives a minimum commitment for the full reporting window. It does not break out payments by year.",
+      "sources": [
+        "code-annual",
+        "foundation-atlassian"
+      ]
+    },
+    {
+      "id": "code-org-cognizant-foundation-2024-25",
+      "nonprofit": "code-org",
+      "donor": "Cognizant Foundation",
+      "donorType": "foundation",
+      "companySlug": "cognizant",
+      "connection": "indirect",
+      "role": "Cognizant established and funded its U.S. education foundation in 2018.",
+      "status": "committed",
+      "date": null,
+      "periodLabel": "2024–25",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 1000000,
+      "maximum": null,
+      "purpose": null,
+      "note": "The annual list gives a minimum commitment for the full reporting window. It does not break out payments by year.",
+      "sources": [
+        "code-annual",
+        "foundation-cognizant",
+        "cognizant-grants"
+      ]
+    },
+    {
+      "id": "code-org-motorola-foundation-2024-25",
+      "nonprofit": "code-org",
+      "donor": "Motorola Solutions Foundation",
+      "donorType": "foundation",
+      "companySlug": "motorola-solutions",
+      "connection": "indirect",
+      "role": "The foundation is the charitable arm of Motorola Solutions.",
+      "status": "committed",
+      "date": null,
+      "periodLabel": "2024–25",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 50000,
+      "maximum": null,
+      "purpose": null,
+      "note": "The annual list gives a minimum commitment for the full reporting window. It does not break out payments by year.",
+      "sources": [
+        "code-annual",
+        "foundation-motorola"
+      ]
+    },
+    {
+      "id": "code-org-okta-2024-25",
+      "nonprofit": "code-org",
+      "donor": "Okta for Good",
+      "donorType": "other",
+      "companySlug": "okta",
+      "connection": "indirect",
+      "role": "Okta’s social impact program.",
+      "status": "committed",
+      "date": null,
+      "periodLabel": "2024–25",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 100000,
+      "maximum": null,
+      "purpose": null,
+      "note": "The donor list names the program. It gives no breakdown among the company, the fund and employees.",
+      "sources": [
+        "code-annual",
+        "okta"
+      ]
+    },
+    {
+      "id": "code-org-camp-2024-25",
+      "nonprofit": "code-org",
+      "donor": "Garrett Camp",
+      "donorType": "founder",
+      "companySlug": "uber-technologies",
+      "connection": "indirect",
+      "role": "Uber co-founder.",
+      "status": "committed",
+      "date": null,
+      "periodLabel": "2024–25",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 10000,
+      "maximum": null,
+      "purpose": null,
+      "note": "The annual list gives a minimum commitment for the full reporting window. It does not break out payments by year.",
+      "sources": [
+        "code-annual",
+        "camp"
+      ]
+    },
+    {
+      "id": "code-org-ferdowsi-2024-25",
+      "nonprofit": "code-org",
+      "donor": "Arash Ferdowsi",
+      "donorType": "founder",
+      "companySlug": "dropbox",
+      "connection": "indirect",
+      "role": "Dropbox co-founder.",
+      "status": "committed",
+      "date": null,
+      "periodLabel": "2024–25",
+      "amountKind": "lower-bound",
+      "amount": null,
+      "minimum": 100000,
+      "maximum": null,
+      "purpose": null,
+      "note": "The annual list gives a minimum commitment for the full reporting window. It does not break out payments by year.",
+      "sources": [
+        "code-annual",
+        "ferdowsi"
+      ]
+    },
+    {
+      "id": "code-org-gates-2023",
+      "nonprofit": "code-org",
+      "donor": "Gates Foundation",
+      "donorType": "foundation",
+      "companySlug": "microsoft",
+      "connection": "indirect",
+      "role": "Microsoft co-founder Bill Gates chairs the foundation.",
+      "status": "committed",
+      "date": "2023-11",
+      "amountKind": "exact",
+      "amount": 1093695,
+      "minimum": null,
+      "maximum": null,
+      "purpose": "Create a coalition to develop AI education standards, courses and assessments.",
+      "note": "The grant record identifies the commitment month and leaves payment dates open.",
+      "sources": [
+        "gates-2023",
+        "gates-chair"
+      ]
+    },
+    {
+      "id": "code-org-google-2021",
+      "nonprofit": "code-org",
+      "donor": "Google.org",
+      "donorType": "other",
+      "companySlug": "google",
+      "connection": "indirect",
+      "role": "Google’s philanthropy program.",
+      "status": "announced",
+      "date": "2021-10-07",
+      "amountKind": "exact",
+      "amount": 1500000,
+      "minimum": null,
+      "maximum": null,
+      "purpose": "Expand CS Journeys, offer teacher training and update course materials.",
+      "note": "The announcement describes one grant covering several activities.",
+      "sources": [
+        "google-2021",
+        "google-philanthropy"
+      ]
+    },
+    {
+      "id": "code-org-amazon-2021",
+      "nonprofit": "code-org",
+      "donor": "Amazon",
+      "donorType": "company",
+      "companySlug": "amazon",
+      "connection": "direct",
+      "role": null,
+      "status": "announced",
+      "date": "2021-02-24",
+      "amountKind": "exact",
+      "amount": 15000000,
+      "minimum": null,
+      "maximum": null,
+      "purpose": "Expand access to Advanced Placement computer science.",
+      "note": "Amazon Future Engineer announced a three-year donation. Individual installment dates and amounts were undisclosed.",
+      "sources": [
+        "amazon-2021"
+      ]
+    },
+    {
+      "id": "fli-buterin-2021",
+      "nonprofit": "future-of-life-institute",
+      "donor": "Vitalik Buterin",
+      "donorType": "founder",
+      "companySlug": null,
+      "connection": "indirect",
+      "role": "Ethereum co-founder.",
+      "status": "received",
+      "date": "2021",
+      "amountKind": "unknown",
+      "amount": null,
+      "minimum": null,
+      "maximum": null,
+      "purpose": "Unrestricted support.",
+      "note": "The institute says it set aside part of this gift for its endowment. It gives no dollar value or allocation to lobbying.",
+      "sources": [
+        "fli-finances",
+        "vitalik"
+      ]
+    },
+    {
+      "id": "code-org-microsoft-2018",
+      "nonprofit": "code-org",
+      "donor": "Microsoft",
+      "donorType": "company",
+      "companySlug": "microsoft",
+      "connection": "direct",
+      "role": null,
+      "status": "committed",
+      "date": "2018-12-03",
+      "amountKind": "exact",
+      "amount": 10000000,
+      "minimum": null,
+      "maximum": null,
+      "purpose": "Advocate for computer science education policies that expand access for students and training for teachers.",
+      "note": "Microsoft names policy advocacy as the purpose. Its announcement identifies no federal lobbying filing, bill or outside firm.",
+      "sources": [
+        "microsoft-2018"
+      ]
+    },
+    {
+      "id": "code-org-sf-2017",
+      "nonprofit": "code-org",
+      "donor": "Salesforce.org",
+      "donorType": "other",
+      "companySlug": "salesforce",
+      "connection": "indirect",
+      "role": "Salesforce credits Salesforce.org with this grant.",
+      "status": "announced",
+      "date": "2017-09-26",
+      "amountKind": "exact",
+      "amount": 1000000,
+      "minimum": null,
+      "maximum": null,
+      "purpose": "Broaden access to computer science education in elementary and secondary schools.",
+      "note": "Only the grant naming Code.org appears here. The broader initiative covered other work.",
+      "sources": [
+        "salesforce-2017"
+      ]
+    },
+    {
+      "id": "code-org-gates-2015",
+      "nonprofit": "code-org",
+      "donor": "Gates Foundation",
+      "donorType": "foundation",
+      "companySlug": "microsoft",
+      "connection": "indirect",
+      "role": "Microsoft co-founder Bill Gates chairs the foundation.",
+      "status": "committed",
+      "date": "2015-08",
+      "amountKind": "exact",
+      "amount": 1000000,
+      "minimum": null,
+      "maximum": null,
+      "purpose": "Support gender equity in technology education through classroom teachers.",
+      "note": "The grant record identifies the commitment month and leaves payment dates open.",
+      "sources": [
+        "gates-2015",
+        "gates-chair"
+      ]
+    },
+    {
+      "id": "fli-musk-2015",
+      "nonprofit": "future-of-life-institute",
+      "donor": "Elon Musk",
+      "donorType": "founder",
+      "companySlug": "spacex",
+      "connection": "indirect",
+      "role": "SpaceX co-founder.",
+      "status": "announced",
+      "date": "2015-01-22",
+      "amountKind": "exact",
+      "amount": 10000000,
+      "minimum": null,
+      "maximum": null,
+      "purpose": "Seed funding for an AI safety research program.",
+      "note": "The date is the institute’s announcement. The institute confirms seed funding but gives no schedule of payments against the pledge.",
+      "sources": [
+        "fli-2015",
+        "fli-program",
+        "fli-finances",
+        "musk-role"
+      ]
+    },
+    {
+      "id": "code-org-sf-2014",
+      "nonprofit": "code-org",
+      "donor": "Salesforce.com Foundation",
+      "donorType": "foundation",
+      "companySlug": "salesforce",
+      "connection": "indirect",
+      "role": "Salesforce announced the foundation’s grant.",
+      "status": "announced",
+      "date": "2014-09-12",
+      "amountKind": "exact",
+      "amount": 1000000,
+      "minimum": null,
+      "maximum": null,
+      "purpose": "Increase access to computer science classes across the United States.",
+      "note": "The school district grant in the same announcement went to a different recipient.",
+      "sources": [
+        "salesforce-2014"
+      ]
+    },
+    {
+      "id": "fli-tallinn",
+      "nonprofit": "future-of-life-institute",
+      "donor": "Jaan Tallinn",
+      "donorType": "founder",
+      "companySlug": null,
+      "connection": "indirect",
+      "role": "Founding engineer at Skype and Kazaa. Co-founder and director of the institute.",
+      "status": "received",
+      "date": null,
+      "amountKind": "unknown",
+      "amount": null,
+      "minimum": null,
+      "maximum": null,
+      "purpose": null,
+      "note": "The institute confirms prior donations but gives no dates, amounts or count.",
+      "sources": [
+        "fli-finances",
+        "tallinn"
+      ]
+    },
+    {
+      "id": "ari-omidyar",
+      "nonprofit": "americans-for-responsible-innovation",
+      "donor": "Omidyar Network",
+      "donorType": "network",
+      "companySlug": "ebay",
+      "connection": "indirect",
+      "role": "Pierre and Pam Omidyar founded and fund the network. Pierre founded eBay.",
+      "status": "listed",
+      "date": null,
+      "amountKind": "unknown",
+      "amount": null,
+      "minimum": null,
+      "maximum": null,
+      "purpose": null,
+      "note": "The supporter list does not identify the paying entity within the network.",
+      "sources": [
+        "ari",
+        "omidyar-network",
+        "omidyar-pierre"
+      ]
+    },
+    {
+      "id": "ari-gastfriend",
+      "nonprofit": "americans-for-responsible-innovation",
+      "donor": "Eric Gastfriend",
+      "donorType": "founder",
+      "companySlug": null,
+      "connection": "indirect",
+      "role": "DynamiCare Health co-founder and former CEO. Co-founder and executive director of ARI.",
+      "status": "listed",
+      "date": null,
+      "amountKind": "unknown",
+      "amount": null,
+      "minimum": null,
+      "maximum": null,
+      "purpose": null,
+      "note": "ARI names Gastfriend as an individual donor and gives no date or amount.",
+      "sources": [
+        "ari",
+        "gastfriend"
+      ]
+    },
+    {
+      "id": "ari-coefficient",
+      "nonprofit": "americans-for-responsible-innovation",
+      "donor": "Coefficient Giving",
+      "donorType": "network",
+      "companySlug": "meta-platforms",
+      "connection": "indirect",
+      "role": "Facebook co-founder Dustin Moskovitz and Cari Tuna are major funders of Coefficient Giving.",
+      "status": "listed",
+      "date": null,
+      "amountKind": "unknown",
+      "amount": null,
+      "minimum": null,
+      "maximum": null,
+      "purpose": null,
+      "note": "ARI identifies Coefficient Giving as a supporter. The source of funds for this particular gift is undisclosed.",
+      "sources": [
+        "ari",
+        "moskovitz"
+      ]
+    }
+  ]
+}

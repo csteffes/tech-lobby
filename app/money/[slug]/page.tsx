@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { RecordLinks } from "@/components/nonprofit-links";
+import { electionLinksForCommittee, electionMoney, receiptCommittees } from "@/lib/nonprofit-election";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { FollowButton } from "@/components/follow-button";
@@ -27,6 +29,7 @@ async function SuperPacContent({ params }: { params: Promise<{ slug: string }> }
   if (!pac) notFound();
 
   const spending = fec.independentExpenditures.filter((item) => item.committee === slug);
+  const nonprofitReceipts = receiptCommittees.some(({ committee }) => committee.committeeId === pac.committeeId);
   const donors = fec.superPacReceipts.filter((item) => item.committee === slug);
   const fundedBy = fec.superPacReceipts.filter((item) => item.fromEntity === slug);
   const support = spending.filter((s) => s.side === "support").reduce((sum, s) => sum + s.amount, 0);
@@ -53,6 +56,8 @@ async function SuperPacContent({ params }: { params: Promise<{ slug: string }> }
         <Stat label="Cash on hand" value={formatCompactMoney(pac.cashOnHand ?? 0)} note={formatDay(pac.through)} />
       </section>
 
+      <RecordLinks heading="Related nonprofit records" links={electionLinksForCommittee(pac.committeeId)} />
+
       {Math.abs(gap) > 1000 ? (
         <p className="rounded-lg border border-border bg-muted px-3 py-2 text-xs leading-5 text-muted-foreground">
           The committee&apos;s summary reports {formatMoney(pac.independentExpenditures ?? 0)} in independent
@@ -78,15 +83,20 @@ async function SuperPacContent({ params }: { params: Promise<{ slug: string }> }
 
       <Card>
         <CardHeader>
-          <CardTitle>Donors</CardTitle>
-          <CardDescription>Every itemized receipt, largest first. Transfers from other tracked committees are marked.</CardDescription>
+          <CardTitle>Itemized receipts</CardTitle>
+          <CardDescription>
+            Grouped by source, including reported in-kind support. Transfers from other tracked committees are marked.
+            {nonprofitReceipts && (
+              <>{" "}Review <Link className="text-primary" href="/nonprofits/public-first-action#election">Public First Action’s Schedule A records</Link> separately from the Public First super PAC.</>
+            )}
+          </CardDescription>
         </CardHeader>
         <CardContent>
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Donor</TableHead>
-                <TableHead className="hidden sm:table-cell">Last gift</TableHead>
+                <TableHead>Received from</TableHead>
+                <TableHead className="hidden sm:table-cell">Last receipt</TableHead>
                 <TableHead className="text-right">Amount</TableHead>
               </TableRow>
             </TableHeader>
@@ -94,14 +104,16 @@ async function SuperPacContent({ params }: { params: Promise<{ slug: string }> }
               {donors.map((item) => (
                 <TableRow key={item.contributor}>
                   <TableCell className="whitespace-normal">
-                    <span className="font-medium">{item.contributor}</span>
+                    {item.contributor === "Public First Action" ? (
+                      <Link href="/nonprofits/public-first-action#election" className="font-medium text-primary hover:underline">{item.contributor}</Link>
+                    ) : <span className="font-medium">{item.contributor}</span>}
                     <span className="block text-xs text-muted-foreground">
                       {item.kind === "tracked-committee" ? "Transfer from a tracked committee" : item.kind === "individual" ? item.employer ?? "Individual" : "Organization"}
                     </span>
                   </TableCell>
                   <TableCell className="hidden text-muted-foreground sm:table-cell">{formatDay(item.last)}</TableCell>
                   <TableCell className="text-right tabular-nums">
-                    <SourceLink href={item.sourceUrl}>{formatMoney(item.amount)}</SourceLink>
+                    <SourceLink href={item.sourceUrl}>{electionMoney(item.amount)}</SourceLink>
                   </TableCell>
                 </TableRow>
               ))}
@@ -152,7 +164,7 @@ async function SuperPacContent({ params }: { params: Promise<{ slug: string }> }
                         {formatDay(item.first)} – {formatDay(item.last)}
                       </TableCell>
                       <TableCell className="text-right tabular-nums">
-                        <SourceLink href={item.sourceUrl}>{formatMoney(item.amount)}</SourceLink>
+                        <SourceLink href={item.sourceUrl}>{electionMoney(item.amount)}</SourceLink>
                       </TableCell>
                     </TableRow>
                   );

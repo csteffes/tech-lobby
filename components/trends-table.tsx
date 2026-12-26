@@ -1,92 +1,104 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import Link from "next/link";
+import { useState } from "react";
 import { CompanyIdentity } from "@/components/company-logo";
 import { Delta } from "@/components/delta";
-import { formatCompactMoney } from "@/lib/format";
+import { formatMoney, formatRankedMoney } from "@/lib/format";
+import { withQuery } from "@/lib/query";
 import type { Mover } from "@/lib/trends";
 
-type SortKey = "amount" | "delta" | "pct";
-
-export function TrendsTable({ rows, amountLabel = "This quarter" }: { rows: Mover[]; amountLabel?: string }) {
-  const [sort, setSort] = useState<SortKey>("amount");
+export function TrendsTable({ rows, amountLabel, prior, context }: {
+  rows: Mover[];
+  amountLabel: string;
+  prior: string | null;
+  context: { period: string; chamber: string; scope: string; window?: string };
+}) {
+  const [sort, setSort] = useState("amount");
   const [query, setQuery] = useState("");
-
-  const visible = useMemo(() => {
-    const needle = query.trim().toLowerCase();
-    const filtered = needle ? rows.filter((row) => row.name.toLowerCase().includes(needle)) : rows;
-    return [...filtered].sort((a, b) => {
-      if (sort === "delta") return b.delta - a.delta;
+  const [limit, setLimit] = useState(20);
+  const needle = query.trim().toLowerCase();
+  const visible = rows
+    .filter((row) => row.name.toLowerCase().includes(needle))
+    .sort((a, b) => {
+      if (sort === "delta") return (b.delta ?? -Infinity) - (a.delta ?? -Infinity);
       if (sort === "pct") return (b.pct ?? -Infinity) - (a.pct ?? -Infinity);
-      return b.amount - a.amount;
+      return Number(b.reported) - Number(a.reported) || b.amount - a.amount;
     });
-  }, [rows, sort, query]);
 
   return (
     <div className="space-y-3">
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-wrap gap-2 sm:items-center sm:justify-between">
         <input
+          type="search"
           value={query}
-          onChange={(event) => setQuery(event.target.value)}
+          onChange={(event) => { setQuery(event.target.value); setLimit(20); }}
           placeholder="Find an organization"
           aria-label="Find an organization"
-          className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm sm:max-w-xs"
+          className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm sm:max-w-xs"
         />
-        <div className="flex gap-1">
-          {(
-            [
-              ["amount", "Total"],
-              ["delta", "Dollar change"],
-              ["pct", "Percent change"],
-            ] as const
-          ).map(([key, label]) => (
-            <button
-              key={key}
-              type="button"
-              onClick={() => setSort(key)}
-              className={
-                sort === key
-                  ? "rounded-md border border-foreground bg-foreground px-2 py-1 text-xs font-semibold text-background"
-                  : "rounded-md border px-2 py-1 text-xs font-semibold text-muted-foreground"
-              }
-            >
-              {label}
-            </button>
-          ))}
-        </div>
+        {prior ? (
+          <select
+            aria-label="Sort by"
+            value={sort}
+            onChange={(event) => { setSort(event.target.value); setLimit(20); }}
+            className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm sm:w-auto"
+          >
+            <option value="amount">Highest total</option>
+            <option value="delta">Dollar change</option>
+            <option value="pct">Percent change</option>
+          </select>
+        ) : null}
       </div>
-      <div className="overflow-x-auto rounded-lg border">
-        <table className="w-full min-w-[560px] text-sm">
+      <p className="text-xs text-muted-foreground">
+        {amountLabel}{prior ? ` vs ${prior}. A dash means the reports cannot be compared.` : ""}
+      </p>
+      {visible.length ? (
+        <table className="w-full table-fixed text-sm">
           <thead>
-            <tr className="border-b bg-muted/40 text-left">
-              <th className="px-3 py-2 font-semibold">Organization</th>
-              <th className="px-3 py-2 text-right font-semibold">{amountLabel}</th>
-              <th className="px-3 py-2 text-right font-semibold">Change</th>
-              <th className="px-3 py-2 text-right font-semibold">%</th>
+            <tr className="border-y text-left text-xs text-muted-foreground">
+              <th className="py-2 font-medium">Organization</th>
+              <th className="w-20 text-right font-medium sm:w-32">Total</th>
+              {prior ? (
+                <>
+                  <th className="w-20 text-right font-medium sm:w-32">Change</th>
+                  <th className="hidden w-20 text-right font-medium sm:table-cell">%</th>
+                </>
+              ) : null}
             </tr>
           </thead>
-          <tbody>
-            {visible.slice(0, 40).map((row) => (
-              <tr key={row.slug} className="border-b last:border-0">
-                <td className="px-3 py-2">
-                  <Link href={`/companies/${row.slug}`} className="inline-flex items-center gap-2 hover:underline">
-                    <CompanyIdentity slug={row.slug} name={row.name} />
-                  </Link>
+          <tbody className="divide-y border-b">
+            {visible.slice(0, limit).map((row) => (
+              <tr key={row.slug}>
+                <td className="py-2 pr-1">
+                  <CompanyIdentity
+                    slug={row.slug} name={row.name} href={withQuery(`/companies/${row.slug}`, context)}
+                    className="align-middle" nameClassName="[overflow-wrap:anywhere]"
+                  />
                 </td>
-                <td className="px-3 py-2 text-right tabular-nums">{formatCompactMoney(row.amount)}</td>
-                <td className="px-3 py-2 text-right tabular-nums">{formatCompactMoney(row.delta)}</td>
-                <td className="px-3 py-2 text-right tabular-nums">
-                  {row.comparable ? <Delta pct={row.pct} /> : "Not comparable"}
+                <td className="text-right font-medium" title={row.reported ? formatMoney(row.amount) : "Unreported"}>
+                  {row.reported ? formatRankedMoney(row.amount) : <span className="text-xs text-muted-foreground">Unreported</span>}
                 </td>
+                {prior ? (
+                  <>
+                    <td className="text-right">
+                      {row.delta == null ? "—" : `${row.delta > 0 ? "+" : ""}${formatRankedMoney(row.delta)}`}
+                      {row.pct != null ? <div className="text-xs sm:hidden"><Delta pct={row.pct} /></div> : null}
+                    </td>
+                    <td className="hidden text-right sm:table-cell"><Delta pct={row.pct} /></td>
+                  </>
+                ) : null}
               </tr>
             ))}
           </tbody>
         </table>
-      </div>
-      <p className="text-xs text-muted-foreground">
-        Showing {Math.min(visible.length, 40)} of {visible.length}. Percent change is shown only when both windows use the same reporting basis.
-      </p>
+      ) : (
+        <p role="status" className="py-6 text-sm text-muted-foreground">No organizations match your search.</p>
+      )}
+      {visible.length > limit ? (
+        <button type="button" className="min-h-10 text-sm font-medium text-primary hover:underline" onClick={() => setLimit(limit + 20)}>
+          Show {Math.min(20, visible.length - limit)} more ({visible.length - limit} remaining)
+        </button>
+      ) : null}
     </div>
   );
 }

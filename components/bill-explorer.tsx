@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { Input } from "@/components/ui/input";
 import { PartyMark } from "@/components/party-mark";
-import { ScrollRow } from "@/components/scroll-row";
+import { billSearchKey } from "@/lib/bill-search";
 import { StagePill } from "@/components/ui-bits";
 
 export type BillRow = {
@@ -16,12 +16,12 @@ export type BillRow = {
   sponsorParty: string | null;
   latestDate: string;
   latestText: string;
-  lobbyists: number;
+  clientCount: number;
   carriedInto: string[];
 };
 
 const FILTERS = [
-  { id: "default", label: "Lobbied or moving" },
+  { id: "default", label: "Named in filings or advanced" },
   { id: "all", label: "All bills" },
   { id: "moved", label: "Moved past introduction" },
   { id: "passed", label: "Passed a chamber" },
@@ -37,47 +37,45 @@ export function BillExplorer({ rows }: { rows: BillRow[] }) {
 
   const visible = useMemo(() => {
     const needle = query.trim().toLowerCase();
+    const key = billSearchKey(query);
     return rows.filter((row) => {
-      if (filter === "default" && row.lobbyists === 0 && row.stage === "introduced") return false;
+      if (filter === "default" && row.clientCount === 0 && row.stage === "introduced") return false;
       if (filter === "moved" && row.stage === "introduced") return false;
       if (filter === "passed" && !row.stage.startsWith("passed") && !["law", "vetoed", "to-president"].includes(row.stage)) return false;
       if (filter === "law" && row.stage !== "law") return false;
-      if (filter === "lobbied" && row.lobbyists === 0) return false;
+      if (filter === "lobbied" && row.clientCount === 0) return false;
       if (filter === "carried" && row.carriedInto.length === 0) return false;
       if (!needle) return true;
-      return `${row.label} ${row.title} ${row.sponsor}`.toLowerCase().includes(needle);
+      return row.slug.startsWith(key) || `${row.label} ${row.title} ${row.sponsor}`.toLowerCase().includes(needle);
     });
   }, [rows, query, filter]);
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-col gap-3 border-y border-border py-3 sm:flex-row sm:items-center sm:justify-between">
-        <ScrollRow wrap>
-          {FILTERS.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => {
-                setFilter(item.id);
-                setLimit(40);
-              }}
-              className={
-                filter === item.id
-                  ? "border-b-2 border-foreground py-2 text-sm font-semibold whitespace-nowrap text-foreground"
-                  : "border-b-2 border-transparent py-2 text-sm font-semibold whitespace-nowrap text-muted-foreground hover:text-foreground"
-              }
-            >
-              {item.label}
-            </button>
-          ))}
-        </ScrollRow>
+      <div className="flex flex-col gap-2 sm:flex-row">
         <Input
+          type="search"
           value={query}
-          onChange={(event) => setQuery(event.target.value)}
+          onChange={(event) => {
+            setQuery(event.target.value);
+            if (filter === "default" && event.target.value.trim()) setFilter("all");
+            setLimit(40);
+          }}
           placeholder="Bill number, title or sponsor"
           aria-label="Search bills"
-          className="h-10 sm:max-w-xs"
+          className="h-11 sm:max-w-sm"
         />
+        <select
+          aria-label="Bill status or activity"
+          className="h-11 min-w-0 rounded-md border border-input bg-background px-2 text-sm"
+          value={filter}
+          onChange={(event) => {
+            setFilter(event.target.value as typeof filter);
+            setLimit(40);
+          }}
+        >
+          {FILTERS.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
+        </select>
       </div>
 
       <p className="text-xs text-muted-foreground">
@@ -89,11 +87,11 @@ export function BillExplorer({ rows }: { rows: BillRow[] }) {
           No bills match. Try a shorter search.
         </p>
       ) : (
-        <ul className="divide-y divide-border rounded-xl border border-border">
+        <ul className="divide-y border-t">
           {visible.slice(0, limit).map((row) => (
-            <li key={row.slug} className="px-3 py-3 sm:px-4">
+            <li key={row.slug} className="py-4">
               <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                <Link href={`/bills/${row.slug}`} className="font-semibold text-foreground underline-offset-2 hover:underline">
+                <Link href={`/bills/${row.slug}`} className="font-semibold text-primary underline-offset-2 hover:underline">
                   {row.label}
                 </Link>
                 <span className="text-sm text-foreground">{row.title}</span>
@@ -107,9 +105,9 @@ export function BillExplorer({ rows }: { rows: BillRow[] }) {
                   </span>
                 ) : null}
                 <span>· {row.latestDate}</span>
-                {row.lobbyists > 0 ? (
+                {row.clientCount > 0 ? (
                   <span>
-                    · named by {row.lobbyists} {row.lobbyists === 1 ? "organization" : "organizations"} in lobbying filings
+                    · {row.clientCount} {row.clientCount === 1 ? "client" : "clients"} in filings
                   </span>
                 ) : null}
                 {row.carriedInto.length > 0 ? <span>· text found in {row.carriedInto.join(", ")}</span> : null}

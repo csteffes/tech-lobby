@@ -1,0 +1,48 @@
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+import { periodsComparable } from "../lib/comparability";
+import { quarterOverview } from "../lib/developments";
+import { formatCompactMoney, formatRankedMoney, SCOPE_OPTIONS } from "../lib/format";
+import { companiesInScope, companyBySlug, snapshot, totalFor } from "../lib/snapshot";
+
+describe("Homepage rankings and highlights", () => {
+  it("matches the congressional totals and top five in every quarter and scope", () => {
+    for (const { id: scope } of SCOPE_OPTIONS) {
+      for (const { id } of snapshot.periods) {
+        const view = quarterOverview(id, scope);
+        const total = totalFor("ai", id, scope)!;
+        assert.equal(view.count, total.congressClientCount);
+        assert.equal(view.amount, total.congressAmount);
+        const active = companiesInScope(scope).flatMap((c) => {
+          const entry = c.byPeriod[id];
+          return entry?.lobbiedHouse || entry?.lobbiedSenate ? [entry.amount] : [];
+        }).sort((a, b) => b - a);
+        assert.deepEqual(view.leaders.map((row) => row.amount), active.slice(0, 5));
+        assert.ok(Math.abs(active.reduce((a,b) => a+b, 0) - view.amount) < 0.01);
+        if (!view.prior) {
+          assert.equal(view.pct, null);
+          assert.ok(view.leaders.every((row) => row.pct === null));
+          assert.equal(view.highlight.slug, view.leaders[0].slug);
+          continue;
+        }
+        const history = companyBySlug(view.highlight.slug)!.byPeriod;
+        const before = history[view.prior];
+        assert.ok(before.lobbiedHouse || before.lobbiedSenate);
+        assert.ok(periodsComparable(before, history[id]));
+        assert.equal(view.highlight.delta, history[id].amount - before.amount);
+      }
+    }
+  });
+
+  it("keeps the Q3 2026 comparison and exact source values", () => {
+    const view = quarterOverview("2026-q3", "tech-company");
+    assert.equal(view.count, 227);
+    assert.equal(formatCompactMoney(view.amount), "$85.8M");
+    assert.equal(view.leaders[2].slug, "google");
+    assert.equal(formatRankedMoney(view.leaders[0].amount), "$5.88M");
+    assert.equal(view.highlight.slug, "nvidia");
+    assert.equal(view.highlight.pct, 72);
+    assert.equal(view.highlight.delta, 900_000);
+    assert.equal(view.highlight.amount, 2_150_000);
+  });
+});

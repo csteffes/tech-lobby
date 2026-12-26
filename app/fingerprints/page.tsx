@@ -1,5 +1,4 @@
 import { OrgLink } from "@/components/org-link";
-import { Sources } from "@/components/sources";
 import { PageHeading, Pill, TextDiff } from "@/components/ui-bits";
 import { evidence, issueName } from "@/lib/evidence";
 
@@ -12,9 +11,7 @@ export default function FingerprintsPage() {
   return (
     <main className="page-shell gap-6">
       <PageHeading eyebrow="Text against text" title="Legislative fingerprints">
-        Each comparison places a passage from a company or organization document next to the legislative or
-        regulatory text that followed. Similar wording shows the texts address the same point. It shows authorship
-        only when a source says so, and each comparison states which is the case.
+        Compare proposals with legislation and regulatory text. Shared wording alone cannot establish authorship.
       </PageHeading>
       <div className="space-y-6">
         {evidence.comparisons.map((c) => (
@@ -30,24 +27,14 @@ export default function FingerprintsPage() {
             <p className="text-sm text-muted-foreground">
               <OrgLink slug={c.entity} />
             </p>
-            <div className="grid gap-3 md:grid-cols-2">
-              {[c.left, c.right].map((side) => (
-                <div key={side.label} className="space-y-1.5 rounded-lg bg-muted/40 p-3">
-                  <p className="text-xs font-semibold">
-                    {side.label} <span className="font-normal text-muted-foreground">{side.date}</span>
-                  </p>
-                  <p className="text-sm leading-6">{side.text}</p>
-                  <Sources sources={[side.source]} />
+            <TextDiff before={c.left} after={c.right} highlight={c.before?.text === c.left.text} />
+            {c.before?.text && c.right.text && (c.before.text !== c.left.text || c.before.source.url !== c.left.source.url) ? (
+              <details className="text-sm">
+                <summary className="cursor-pointer font-medium text-primary">Compare the original and revised policy text</summary>
+                <div className="mt-3">
+                  <TextDiff before={c.before} after={c.right} />
                 </div>
-              ))}
-            </div>
-            {c.before?.text && c.right.text ? (
-              <div className="space-y-1.5">
-                <p className="text-xs font-semibold">
-                  Change from {c.before.label} ({c.before.date}) to {c.right.label}
-                </p>
-                <TextDiff before={c.before.text} after={c.right.text} />
-              </div>
+              </details>
             ) : null}
             <p className="text-sm leading-6">{c.note}</p>
             <p className="text-sm leading-6 text-muted-foreground">{c.authorshipNote}</p>

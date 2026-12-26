@@ -11879,7 +11879,7 @@
    "amount": 1000000,
    "date": "2026-02-24",
    "endDate": null,
-   "summary": "FEC records show Public First Action Inc. contributed $1,000,000 to the Public First super PAC on 2026-02-24.",
+   "summary": "Public First reported a $1 million receipt from Public First Action Inc. on February 24, 2026, under other federal receipts on Schedule A.",
    "confidence": "verified",
    "sources": [
     {
@@ -12016,12 +12016,19 @@
    "from": "elon-musk",
    "to": "fli",
    "kind": "funding",
-   "amount": null,
-   "date": "2014",
+   "amount": 10000000,
+   "date": "2015-01-22",
    "endDate": null,
-   "summary": "FLI says that shortly after its founding in 2014, Elon Musk provided seed funding for an academic grant program in AI safety. The page does not state an amount.",
+   "summary": "On January 22, 2015, the Future of Life Institute announced Elon Musk’s $10 million pledge for AI safety research. It did not disclose a payment schedule.",
    "confidence": "verified",
    "sources": [
+    {
+     "url": "https://futureoflife.org/fli-projects/elon-musk-donates-10m-to-our-research-program/",
+     "title": "Announcement of Elon Musk’s pledge",
+     "publisher": "Future of Life Institute",
+     "date": "2015-01-22",
+     "kind": "primary"
+    },
     {
      "url": "https://futureoflife.org/about-us/finances/",
      "title": "Finances",
@@ -12037,7 +12044,7 @@
    "to": "ari",
    "kind": "funding",
    "amount": null,
-   "date": "2026-12-25",
+   "date": null,
    "endDate": null,
    "summary": "ARI says it is supported by organizations including Inclusive Abundance Action, Omidyar Network, and Coefficient Giving. The page does not state amounts.",
    "confidence": "verified",
@@ -12358,7 +12365,7 @@
    "to": "ari",
    "kind": "funding",
    "amount": null,
-   "date": "2026-12-25",
+   "date": null,
    "endDate": null,
    "summary": "ARI says it is supported by Omidyar Network, among other organizations. The page does not state an amount.",
    "confidence": "verified",

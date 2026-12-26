@@ -1,30 +1,31 @@
-import filingBillsJson from "@/data/firm-filing-bills.json";
-import { evidence, orgHref, orgName, type Objective } from "@/lib/evidence";
-import type { Filing, OrgType, ScopeId } from "@/lib/format";
-import { companyBySlug, matchesScope, previousPeriodId, snapshot } from "@/lib/snapshot";
+import { filingBillSlugs } from "@/lib/filing-bills";
+import { companySlugForEntity, evidence, orgHref, orgName, type Objective } from "@/lib/evidence";
+import type { Filing, OrgType } from "@/lib/format";
+import {
+  directoryFilters,
+  directoryPeriods,
+  matchesChamber,
+  type DirectoryFilters,
+  type DirectoryParams,
+  type DirectoryScope,
+} from "@/lib/directory";
+import { withQuery } from "@/lib/query";
+import { matchesScope, previousPeriodId, snapshot } from "@/lib/snapshot";
 
-const filingBills = filingBillsJson as Record<string, string[]>;
-
-/** Evidence entity slugs that differ from the lobbying-profile slug. */
-const ENTITY_COMPANY: Record<string, string> = {
-  a16z: "a16z-andreessen-horowitz",
-  iti: "information-technology-industry-council-iti",
-  sia: "semiconductor-industry-association-sia",
-  palantir: "palantir-technologies",
-};
+export { companySlugForEntity };
 
 export type FirmClient = {
   slug: string;
   name: string;
   orgType: OrgType;
-  income: number;
+  income: number | null;
   filingCount: number;
-  latestIncome: number;
+  latestIncome: number | null;
   periods: number;
 };
 
 export type FirmPeriod = {
-  income: number;
+  income: number | null;
   filingCount: number;
   clientCount: number;
 };
@@ -32,9 +33,9 @@ export type FirmPeriod = {
 export type FirmProfile = {
   slug: string;
   name: string;
-  income: number;
-  latestIncome: number;
-  priorIncome: number;
+  income: number | null;
+  latestIncome: number | null;
+  unreportedCount: number;
   filingCount: number;
   clientCount: number;
   latestClientCount: number;
@@ -56,30 +57,50 @@ export function firmSlug(name: string): string {
     .replace(/^-|-$/g, "");
 }
 
-export function companySlugForEntity(entity: string): string | null {
-  if (companyBySlug(entity)) return entity;
-  const mapped = ENTITY_COMPANY[entity];
-  return mapped && companyBySlug(mapped) ? mapped : null;
-}
-
-function isOutsideFirmFiling(filing: Filing): boolean {
+export function isOutsideFirmFiling(filing: Filing): boolean {
   if (filing.amountKind === "expenses") return false;
   if (filing.amountKind === "income") return true;
   return filing.registrantName.trim().toUpperCase() !== filing.clientName.trim().toUpperCase();
 }
 
-function firmFilings(scope: ScopeId): Filing[] {
-  return snapshot.filings.filter(
-    (filing) => isOutsideFirmFiling(filing) && matchesScope(filing.orgType, scope),
+type FirmWindow = Pick<DirectoryFilters, "period" | "window" | "chamber">;
+
+/** A direct visit covers the full dataset. Directory links pin the selected dates. */
+export function firmFilters(params: DirectoryParams) {
+  const { scope, period, chamber, window } = directoryFilters({
+    scope: params.scope ?? "all",
+    period: params.period,
+    chamber: params.chamber ?? "any",
+    window: params.window ?? (params.period ? "quarter" : "all"),
+  });
+  return { scope, period, chamber, window };
+}
+
+function firmFilings(scope: DirectoryScope, selection: FirmWindow): Filing[] {
+  const periods = new Set(directoryPeriods(selection.period, selection.window).map((period) => period.id));
+  return snapshot.filings.filter((filing) =>
+    periods.has(filing.periodId) &&
+    matchesChamber(filing, selection.chamber) &&
+    (scope === "tech-association" ? filing.orgType === scope : matchesScope(filing.orgType, scope)) &&
+    isOutsideFirmFiling(filing),
   );
 }
 
-export function firmsForScope(scope: ScopeId): FirmProfile[] {
-  const latest = snapshot.latestPeriodId;
+export function firmsForScope(scope: DirectoryScope, selection: FirmWindow = firmFilters({})): FirmProfile[] {
+  const latest = selection.period;
   const prior = previousPeriodId(latest);
+  const previousClients = new Map<string, Set<string>>();
+  if (prior && selection.window === "quarter") {
+    for (const filing of firmFilings(scope, { ...selection, period: prior })) {
+      const name = filing.registrantName.trim() || "Unknown firm";
+      const set = previousClients.get(name) ?? new Set<string>();
+      set.add(filing.companySlug);
+      previousClients.set(name, set);
+    }
+  }
   const grouped = new Map<string, Filing[]>();
 
-  for (const filing of firmFilings(scope)) {
+  for (const filing of firmFilings(scope, selection)) {
     const name = filing.registrantName.trim() || "Unknown firm";
     const list = grouped.get(name);
     if (list) list.push(filing);
@@ -92,19 +113,21 @@ export function firmsForScope(scope: ScopeId): FirmProfile[] {
     const byPeriod: Record<string, FirmPeriod> = {};
     const periodClients = new Map<string, Set<string>>();
     const bills = new Set<string>();
-    let income = 0;
+    let income: number | null = null;
+    let unreportedCount = 0;
     let lobbiedHouse = false;
     let lobbiedSenate = false;
 
     for (const filing of filings) {
-      const amount = filing.amountKind === "income" ? filing.amount ?? 0 : 0;
-      income += amount;
+      const amount = filing.amountKind === "income" ? filing.amount : null;
+      if (amount == null) unreportedCount += 1;
+      else income = (income ?? 0) + amount;
       lobbiedHouse = lobbiedHouse || filing.lobbiedHouse;
       lobbiedSenate = lobbiedSenate || filing.lobbiedSenate;
-      for (const bill of filingBills[filing.uuid] ?? []) bills.add(bill);
+      for (const bill of filingBillSlugs(filing)) bills.add(bill);
 
-      const period = byPeriod[filing.periodId] ?? { income: 0, filingCount: 0, clientCount: 0 };
-      period.income += amount;
+      const period = byPeriod[filing.periodId] ?? { income: null, filingCount: 0, clientCount: 0 };
+      if (amount != null) period.income = (period.income ?? 0) + amount;
       period.filingCount += 1;
       byPeriod[filing.periodId] = period;
 
@@ -116,15 +139,15 @@ export function firmsForScope(scope: ScopeId): FirmProfile[] {
         slug: filing.companySlug,
         name: filing.companyName,
         orgType: filing.orgType,
-        income: 0,
+        income: null,
         filingCount: 0,
-        latestIncome: 0,
+        latestIncome: null,
         periods: 0,
         periodIds: new Set<string>(),
       };
-      client.income += amount;
+      if (amount != null) client.income = (client.income ?? 0) + amount;
       client.filingCount += 1;
-      if (filing.periodId === latest) client.latestIncome += amount;
+      if (filing.periodId === latest && amount != null) client.latestIncome = (client.latestIncome ?? 0) + amount;
       client.periodIds.add(filing.periodId);
       clients.set(filing.companySlug, client);
     }
@@ -135,7 +158,7 @@ export function firmsForScope(scope: ScopeId): FirmProfile[] {
     }
 
     const latestClients = periodClients.get(latest) ?? new Set<string>();
-    const priorClients = prior ? periodClients.get(prior) ?? new Set<string>() : new Set<string>();
+    const priorClients = prior ? periodClients.get(prior) ?? previousClients.get(name) ?? new Set<string>() : new Set<string>();
     let retained = 0;
     for (const slug of priorClients) {
       if (latestClients.has(slug)) retained += 1;
@@ -145,8 +168,8 @@ export function firmsForScope(scope: ScopeId): FirmProfile[] {
       slug: firmSlug(name),
       name,
       income,
-      latestIncome: byPeriod[latest]?.income ?? 0,
-      priorIncome: prior ? byPeriod[prior]?.income ?? 0 : 0,
+      latestIncome: byPeriod[latest]?.income ?? null,
+      unreportedCount,
       filingCount: filings.length,
       clientCount: clients.size,
       latestClientCount: latestClients.size,
@@ -158,22 +181,22 @@ export function firmsForScope(scope: ScopeId): FirmProfile[] {
       byPeriod,
       clients: [...clients.values()]
         .map(({ periodIds, ...client }) => ({ ...client, periods: periodIds.size }))
-        .sort((a, b) => b.income - a.income || b.filingCount - a.filingCount || a.name.localeCompare(b.name)),
+        .sort((a, b) => (b.income ?? -1) - (a.income ?? -1) || b.filingCount - a.filingCount || a.name.localeCompare(b.name)),
       bills: [...bills].sort(),
     });
   }
 
   return firms.sort(
-    (a, b) => b.income - a.income || b.filingCount - a.filingCount || a.name.localeCompare(b.name),
+    (a, b) => (b.income ?? -1) - (a.income ?? -1) || b.filingCount - a.filingCount || a.name.localeCompare(b.name),
   );
 }
 
-export function firmBySlug(slug: string, scope: ScopeId = "all"): FirmProfile | undefined {
-  return firmsForScope(scope).find((firm) => firm.slug === slug);
+export function firmBySlug(slug: string, scope: DirectoryScope = "all", selection?: FirmWindow): FirmProfile | undefined {
+  return firmsForScope(scope, selection).find((firm) => firm.slug === slug);
 }
 
-export function filingsForFirm(name: string, scope: ScopeId = "all"): Filing[] {
-  return firmFilings(scope)
+export function filingsForFirm(name: string, scope: DirectoryScope = "all", selection: FirmWindow = firmFilters({})): Filing[] {
+  return firmFilings(scope, selection)
     .filter((filing) => filing.registrantName.trim() === name)
     .sort((a, b) => (b.posted ?? "").localeCompare(a.posted ?? ""));
 }
@@ -216,6 +239,6 @@ export function objectivesForFirm(firm: FirmProfile): FirmObjective[] {
   return rows.sort((a, b) => b.objective.date.localeCompare(a.objective.date));
 }
 
-export function firmHref(name: string): string {
-  return `/firms/${firmSlug(name)}`;
+export function firmHref(name: string, filters: DirectoryParams = {}): string {
+  return withQuery(`/firms/${firmSlug(name)}`, filters);
 }

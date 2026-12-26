@@ -1,6 +1,4 @@
-"use client";
-
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import Link from "next/link";
 import type { ReactNode } from "react";
 
 const TABS = [
@@ -15,54 +13,34 @@ const TABS = [
 export type CompanyTabId = (typeof TABS)[number]["id"];
 
 export function CompanyProfileTabs({
-  overview,
-  positions,
-  bills,
-  relationships,
-  money,
-  filings,
-}: {
-  overview: ReactNode;
-  positions: ReactNode;
-  bills: ReactNode;
-  relationships: ReactNode;
-  money: ReactNode;
-  filings: ReactNode;
+  requested,
+  href,
+  ...panels
+}: Record<CompanyTabId, ReactNode> & {
+  requested?: string;
+  href: (tab: CompanyTabId) => string;
 }) {
-  const router = useRouter();
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
-  const requested = searchParams.get("tab");
-  const tab: CompanyTabId = TABS.some((item) => item.id === requested) ? (requested as CompanyTabId) : "overview";
-  const panels = { overview, positions, bills, relationships, money, filings };
-
+  const tab = TABS.find((item) => item.id === requested)?.id ?? "overview";
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap gap-x-4 gap-y-1 border-b border-border" role="tablist" aria-label="Company profile">
+    <div className="space-y-5">
+      <nav className="flex flex-wrap gap-x-5 gap-y-1 border-b border-border" aria-label="Company profile">
         {TABS.map((item) => (
-          <button
+          <Link
             key={item.id}
-            type="button"
-            role="tab"
-            aria-selected={tab === item.id}
-            onClick={() => {
-              const params = new URLSearchParams(searchParams.toString());
-              if (item.id === "overview") params.delete("tab");
-              else params.set("tab", item.id);
-              const qs = params.toString();
-              router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
-            }}
+            href={href(item.id)}
+            scroll={false}
+            aria-current={item.id === tab ? "page" : undefined}
             className={
               tab === item.id
-                ? "border-b-2 border-primary py-2 text-sm font-medium text-foreground"
-                : "border-b-2 border-transparent py-2 text-sm font-medium text-muted-foreground hover:text-foreground"
+                ? "border-b-2 border-primary py-2.5 text-sm font-medium text-foreground"
+                : "border-b-2 border-transparent py-2.5 text-sm font-medium text-muted-foreground hover:text-foreground"
             }
           >
             {item.label}
-          </button>
+          </Link>
         ))}
-      </div>
-      <div role="tabpanel">{panels[tab]}</div>
+      </nav>
+      {panels[tab]}
     </div>
   );
 }

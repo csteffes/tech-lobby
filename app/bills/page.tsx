@@ -3,7 +3,7 @@ import { BillExplorer, type BillRow } from "@/components/bill-explorer";
 import { PageHeading, Stat } from "@/components/ui-bits";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { bills, billsRetrievedAt, formatDay, legislatorById, migrations, partyLetter } from "@/lib/congress";
-import { snapshot } from "@/lib/snapshot";
+import { billClientCount } from "@/lib/filing-bills";
 
 export const metadata = {
   title: "AI bills in Congress · Lobbied",
@@ -11,10 +11,6 @@ export const metadata = {
 };
 
 export default function BillsPage() {
-  const lobbyists = new Map<string, number>();
-  for (const company of snapshot.companies) {
-    for (const slug of company.bills ?? []) lobbyists.set(slug, (lobbyists.get(slug) ?? 0) + 1);
-  }
   const carried = new Map<string, string[]>();
   for (const item of migrations) {
     if (item.companion) continue;
@@ -34,13 +30,12 @@ export default function BillsPage() {
         sponsorParty: sponsor?.party ?? null,
         latestDate: formatDay(bill.latestAction.date),
         latestText: bill.latestAction.text,
-        lobbyists: lobbyists.get(bill.slug) ?? 0,
+        clientCount: billClientCount(bill.slug),
         carriedInto: carried.get(bill.slug) ?? [],
       };
     });
 
   const moved = rows.filter((row) => row.stage !== "introduced").length;
-  const defaultCount = rows.filter((row) => row.lobbyists > 0 || row.stage !== "introduced").length;
   const law = rows.filter((row) => row.stage === "law").length;
   const vehicles = bills.filter((bill) => bill.vehicle);
   const intoVehicles = migrations.filter((item) => item.toVehicle && !item.companion);
@@ -48,10 +43,8 @@ export default function BillsPage() {
   return (
     <main className="page-shell gap-6">
       <PageHeading eyebrow={`119th Congress · records retrieved ${formatDay(billsRetrievedAt)}`} title="AI bills in Congress">
-        A bill is listed when its title names artificial intelligence or a closely related term, or when the
-        Library of Congress tagged it &ldquo;Artificial intelligence&rdquo; and its title or summary discusses AI.
-        Status, sponsors, amendments and votes come from GovInfo. Lobbying counts come from filings whose text
-        names the bill.
+        Follow bills that name AI or that the Library of Congress tags for AI and describe it in the title or summary.
+        Counts show distinct clients whose lobbying filings name each bill.
       </PageHeading>
 
       <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
@@ -61,26 +54,19 @@ export default function BillsPage() {
         <Stat label="Carried into larger bills" value={intoVehicles.length} note="Text matched inside defense or budget bills" href="#carried" />
       </section>
 
-      <p className="text-sm text-muted-foreground">
-        The default list shows {defaultCount.toLocaleString()} bills named in lobbying filings or with meaningful legislative progress, out of {rows.length.toLocaleString()} AI bills. All bills is one click away.
-      </p>
       <BillExplorer rows={rows} />
 
       <Card id="carried">
         <CardHeader>
           <CardTitle>Where standalone bills ended up</CardTitle>
           <CardDescription>
-            Text from these bills appears, largely word for word, inside a defense authorization or budget bill.
-            A match shows the language moved. It does not show who moved it.{" "}
-            <Link href="/migration" className="underline underline-offset-2">
-              See every match
-            </Link>
-            .
+            These passages also appear in defense or budget bills. A text match alone can’t show who proposed the change.{" "}
+            <Link href="/provisions" className="text-primary hover:underline">Follow individual provisions</Link>
           </CardDescription>
         </CardHeader>
         <CardContent>
           <ul className="divide-y divide-border text-sm">
-            {intoVehicles.slice(0, 14).map((item) => (
+            {intoVehicles.map((item) => (
               <li key={`${item.from}-${item.to}`} className="flex flex-col gap-1 py-2.5 sm:flex-row sm:items-baseline sm:justify-between">
                 <span>
                   <Link href={`/bills/${item.from}`} className="font-medium underline-offset-2 hover:underline">
@@ -106,9 +92,9 @@ export default function BillsPage() {
           <CardTitle>Large bills tracked for AI provisions</CardTitle>
           <CardDescription>These carry many subjects. Only their AI provisions are followed here.</CardDescription>
         </CardHeader>
-        <CardContent className="flex flex-wrap gap-2 text-sm">
+        <CardContent className="flex flex-col gap-2 text-sm">
           {vehicles.map((bill) => (
-            <Link key={bill.slug} href={`/bills/${bill.slug}`} className="rounded-lg border border-border px-3 py-1.5 hover:border-foreground/30">
+            <Link key={bill.slug} href={`/bills/${bill.slug}`} className="py-1.5 text-primary hover:underline">
               {bill.label} · {bill.title}
             </Link>
           ))}
@@ -116,7 +102,7 @@ export default function BillsPage() {
       </Card>
 
       <p className="text-xs text-muted-foreground">
-        Source:{" "}
+        Bill status, sponsors and votes from{" "}
         <a className="underline underline-offset-2" href="https://www.govinfo.gov/bulkdata/BILLSTATUS/119">
           GovInfo BILLSTATUS
         </a>

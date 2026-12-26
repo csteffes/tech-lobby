@@ -1,470 +1,173 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
 import { CompanyIdentity } from "@/components/company-logo";
 import { Delta } from "@/components/delta";
-import { EmptyNote } from "@/components/ui-bits";
-import { ScrollRow } from "@/components/scroll-row";
 import { Input } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
-import {
-  formatCompactMoney,
-  formatMoney,
-  formatSignedPct,
-  orgTypeLabel,
-  type OrgType,
-  type Period,
-} from "@/lib/format";
+import type { DirectoryFilters, DirectoryRow } from "@/lib/directory";
+import { formatCompactMoney, formatMoney, formatRankedMoney, type Period } from "@/lib/format";
+import { withQuery } from "@/lib/query";
 
-export type CompanyRowItem = {
-  slug: string;
-  name: string;
-  orgType: OrgType;
-  description: string;
-  lobbiedHouse: boolean;
-  lobbiedSenate: boolean;
-  lobbiedCongress: boolean;
-  latestAmount: number;
-  trailing4Amount: number;
-  allPeriodAmount: number;
-  qoqDelta: number | null;
-  qoqPct: number | null;
-  yoyPct: number | null;
-  periodGrowthPct: number | null;
-  filingCount: number;
-  outsideFirmCount: number;
-  byPeriod: Record<
-    string,
-    {
-      amount: number;
-      filingCount: number;
-      lobbiedHouse: boolean;
-      lobbiedSenate: boolean;
-      basis?: "income" | "expenses";
-    }
-  >;
-};
-
-type WindowId = "latest" | "trailing4" | "all" | string;
-type ScopeFilter = "tech-company" | "tech-association" | "tech-all" | "all";
-type ChamberFilter = "congress" | "house" | "senate" | "any";
-type SortId = "spend" | "qoq-delta" | "yoy-pct" | "growth-7q" | "filings";
+const PAGE_SIZE = 50;
+const selectStyle = "h-10 w-full min-w-0 rounded-md border border-input bg-background px-2 text-sm text-foreground focus-visible:ring-2 focus-visible:ring-ring/50";
 
 export function CompaniesTable({
-  companies,
+  rows,
+  filters,
   periods,
-  latestPeriodId,
-  initialScope = "tech-company",
-  initialSort = "spend",
-  initialPeriod,
+  range,
 }: {
-  companies: CompanyRowItem[];
+  rows: DirectoryRow[];
+  filters: DirectoryFilters;
   periods: Period[];
-  latestPeriodId: string;
-  initialScope?: ScopeFilter;
-  initialSort?: SortId;
-  initialPeriod?: string;
+  range: string[];
 }) {
   const router = useRouter();
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
-  const [scope, setScope] = useState<ScopeFilter>(initialScope);
-  const [windowId, setWindowId] = useState<WindowId>(initialPeriod ?? "latest");
-  const [chamber, setChamber] = useState<ChamberFilter>("congress");
-  const [sortBy, setSortBy] = useState<SortId>(initialSort);
+  const [pending, startTransition] = useTransition();
   const [query, setQuery] = useState("");
-  const [limit, setLimit] = useState(50);
+  const [limit, setLimit] = useState(PAGE_SIZE);
+  const { period, window, chamber, scope, sort } = filters;
+  const index = periods.findIndex((item) => item.id === period);
+  const first = periods[0]?.label;
+  const single = window === "quarter";
+  const growth = sort === "growth-7q" || sort === "yoy-pct";
+  const showChange = single && index > 0 && sort !== "filings";
+  const changeLabel = sort === "growth-7q" ? `vs ${first}` : sort === "yoy-pct" ? "YoY" : "QoQ";
+  const rangeLabel = range.length > 1 ? `${range[0]} – ${range[range.length - 1]}` : range[0];
+  const needle = query.trim().toLowerCase();
+  const matching = needle ? rows.filter((row) =>
+    row.name.toLowerCase().includes(needle) || row.aliases.some((name) => name.toLowerCase().includes(needle))
+  ) : rows;
+  const total = matching.reduce((sum, row) => sum + row.amount, 0);
+  const profileContext = {
+    period,
+    scope,
+    chamber,
+    window: single ? undefined : window,
+    sort: sort === "spend" ? undefined : sort,
+  };
 
-  useEffect(() => {
-    const params = new URLSearchParams(searchParams.toString());
-    if (scope === "tech-company") params.delete("scope");
-    else params.set("scope", scope);
-    if (!windowId || windowId === "latest" || windowId === latestPeriodId) params.delete("period");
-    else params.set("period", windowId);
-    if (sortBy === "spend") params.delete("sort");
-    else params.set("sort", sortBy);
-    const qs = params.toString();
-    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
-  }, [scope, windowId, sortBy, latestPeriodId, pathname, router, searchParams]);
-
-  const latestLabel =
-    periods.find((p) => p.id === latestPeriodId)?.label ?? latestPeriodId;
-
-  const rows = useMemo(() => {
-    const needle = query.trim().toLowerCase();
-
-    const matching = companies
-      .filter((company) => {
-        if (scope === "tech-company" && company.orgType !== "tech-company" && company.orgType !== "venture") return false;
-        if (scope === "tech-association" && company.orgType !== "tech-association") return false;
-        if (
-          scope === "tech-all" &&
-          company.orgType !== "tech-company" &&
-          company.orgType !== "venture" &&
-          company.orgType !== "tech-association"
-        ) {
-          return false;
-        }
-
-        const isSingleQuarter = windowId !== "trailing4" && windowId !== "all";
-        const targetPeriodId = windowId === "latest" ? latestPeriodId : windowId;
-        const periodEntry = isSingleQuarter ? company.byPeriod[targetPeriodId] : undefined;
-
-        if (isSingleQuarter && !periodEntry) return false;
-
-        const houseHit = isSingleQuarter
-          ? Boolean(periodEntry?.lobbiedHouse)
-          : company.lobbiedHouse;
-        const senateHit = isSingleQuarter
-          ? Boolean(periodEntry?.lobbiedSenate)
-          : company.lobbiedSenate;
-        if (chamber === "congress" && !houseHit && !senateHit) return false;
-        if (chamber === "house" && !houseHit) return false;
-        if (chamber === "senate" && !senateHit) return false;
-
-        if (needle) {
-          const hay = `${company.name} ${company.description}`.toLowerCase();
-          if (!hay.includes(needle)) return false;
-        }
-
-        // For growth % sorts, require at least $250K in latest quarter so small bases don't flood the top
-        if (sortBy === "yoy-pct" && (company.yoyPct == null || company.latestAmount < 250_000)) {
-          return false;
-        }
-        if (
-          sortBy === "growth-7q" &&
-          (company.periodGrowthPct == null || company.latestAmount < 250_000)
-        ) {
-          return false;
-        }
-
-        return true;
-      })
-      .map((company) => {
-        const isSingleQuarter = windowId !== "trailing4" && windowId !== "all";
-        const targetPeriodId = windowId === "latest" ? latestPeriodId : windowId;
-        const entry = isSingleQuarter ? company.byPeriod[targetPeriodId] : undefined;
-
-        let displayAmount = entry?.amount ?? 0;
-        let displayFilings = entry?.filingCount ?? 0;
-        let displayHouse = entry?.lobbiedHouse ?? false;
-        let displaySenate = entry?.lobbiedSenate ?? false;
-
-        if (windowId === "trailing4") {
-          displayAmount = company.trailing4Amount;
-          displayFilings = company.filingCount;
-          displayHouse = company.lobbiedHouse;
-          displaySenate = company.lobbiedSenate;
-        } else if (windowId === "all") {
-          displayAmount = company.allPeriodAmount;
-          displayFilings = company.filingCount;
-          displayHouse = company.lobbiedHouse;
-          displaySenate = company.lobbiedSenate;
-        }
-
-        return {
-          company,
-          displayAmount,
-          displayFilings,
-          displayHouse,
-          displaySenate,
-        };
-      });
-
-    matching.sort((a, b) => {
-      if (sortBy === "qoq-delta") {
-        return (b.company.qoqDelta ?? -Infinity) - (a.company.qoqDelta ?? -Infinity);
-      }
-      if (sortBy === "yoy-pct") {
-        return (b.company.yoyPct ?? -Infinity) - (a.company.yoyPct ?? -Infinity);
-      }
-      if (sortBy === "growth-7q") {
-        return (
-          (b.company.periodGrowthPct ?? -Infinity) -
-          (a.company.periodGrowthPct ?? -Infinity)
-        );
-      }
-      if (sortBy === "filings") {
-        return b.displayFilings - a.displayFilings || b.displayAmount - a.displayAmount;
-      }
-      return b.displayAmount - a.displayAmount || b.company.trailing4Amount - a.company.trailing4Amount;
-    });
-
-    return matching;
-  }, [companies, scope, windowId, chamber, sortBy, query, latestPeriodId]);
-
-  const totalDisplayedSpend = useMemo(
-    () => rows.reduce((sum, item) => sum + item.displayAmount, 0),
-    [rows],
-  );
-
-  const windowLabel =
-    windowId === "latest"
-      ? latestLabel
-      : windowId === "trailing4"
-        ? "Trailing 4 quarters"
-        : windowId === "all"
-          ? "All 7 quarters"
-          : periods.find((p) => p.id === windowId)?.label ?? windowId;
+  function update(field: keyof DirectoryFilters, value: string) {
+    const next = { ...filters, [field]: value };
+    const end = periods.findIndex((item) => item.id === next.period);
+    if (next.window === "trailing4" && end < 3) next.window = "quarter";
+    if (next.sort !== "filings" && (
+      next.window !== "quarter" || end < 1 || (next.sort === "yoy-pct" && end < 4)
+    )) next.sort = "spend";
+    setLimit(PAGE_SIZE);
+    startTransition(() => router.replace(withQuery("/companies", {
+      ...next,
+      window: next.window === "quarter" ? undefined : next.window,
+      sort: next.sort === "spend" ? undefined : next.sort,
+    }), { scroll: false }));
+  }
 
   return (
-    <div className="space-y-4">
-      {/* Primary controls */}
-      <div className="flex flex-col gap-4 border-y border-border py-4">
-        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          <ScrollRow wrap>
-            {[
-              { id: "tech-company" as const, label: "Tech companies & venture firms" },
-              { id: "tech-association" as const, label: "Tech trade groups" },
-              { id: "tech-all" as const, label: "Tech + trade groups" },
-              { id: "all" as const, label: "All organizations" },
-            ].map((opt) => (
-              <button
-                key={opt.id}
-                type="button"
-                onClick={() => {
-                  setScope(opt.id);
-                  setLimit(50);
-                }}
-                className={
-                  scope === opt.id
-                    ? "border-b-2 border-primary py-2 text-sm font-medium whitespace-nowrap text-foreground"
-                    : "border-b-2 border-transparent py-2 text-sm font-medium whitespace-nowrap text-muted-foreground hover:text-foreground"
-                }
-              >
-                {opt.label}
-              </button>
-            ))}
-          </ScrollRow>
-
-          <ScrollRow wrap>
-            {[
-              { id: "congress" as const, label: "Lobbied Congress" },
-              { id: "house" as const, label: "House" },
-              { id: "senate" as const, label: "Senate" },
-              { id: "any" as const, label: "Any branch" },
-            ].map((opt) => (
-              <button
-                key={opt.id}
-                type="button"
-                onClick={() => setChamber(opt.id)}
-                className={
-                  chamber === opt.id
-                    ? "border-b-2 border-primary py-2 text-sm font-medium whitespace-nowrap text-foreground"
-                    : "border-b-2 border-transparent py-2 text-sm font-medium whitespace-nowrap text-muted-foreground hover:text-foreground"
-                }
-              >
-                {opt.label}
-              </button>
-            ))}
-          </ScrollRow>
-        </div>
-
-        <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-          <Input
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Filter by organization name"
-            aria-label="Filter companies"
-            className="h-10"
-          />
-
-          <select
-            value={windowId}
-            onChange={(e) => setWindowId(e.target.value)}
-            aria-label="Timeframe"
-            className="h-9 rounded-md border border-input bg-background px-2.5 text-sm text-foreground outline-none hover:border-foreground/30 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40"
-          >
-            <option value="latest">Latest quarter ({latestLabel})</option>
-            <option value="trailing4">Trailing 4 quarters</option>
-            <option value="all">All 7 quarters (25 Q1 – 26 Q3)</option>
-            <optgroup label="Individual quarter">
-              {periods.map((period) => (
-                <option key={period.id} value={period.id}>
-                  {period.label}
-                </option>
-              ))}
-            </optgroup>
-          </select>
-
-          <select
-            value={sortBy}
-            onChange={(e) => setSortBy(e.target.value as SortId)}
-            aria-label="Sort by"
-            className="h-9 rounded-md border border-input bg-background px-2.5 text-sm text-foreground outline-none hover:border-foreground/30 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40"
-          >
-            <option value="spend">Sort: Highest total</option>
-            <option value="qoq-delta">Sort: Biggest QoQ $ jump</option>
-            <option value="yoy-pct">Sort: Fastest YoY growth (%)</option>
-            <option value="growth-7q">Sort: Fastest 7-quarter growth (%)</option>
-            <option value="filings">Sort: Most filings</option>
-          </select>
-        </div>
-
-        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
-          <span>
-            Showing <strong className="text-foreground">{Math.min(limit, rows.length)}</strong> of{" "}
-            <strong className="text-foreground">{rows.length.toLocaleString()}</strong> organizations ·{" "}
-            {windowLabel} combined total:{" "}
-            <strong className="text-foreground">{formatCompactMoney(totalDisplayedSpend)}</strong>
-          </span>
-          {(sortBy === "yoy-pct" || sortBy === "growth-7q") ? (
-            <span>Growth % ranks organizations spending at least $250K in {latestLabel}.</span>
-          ) : null}
-        </div>
+    <section aria-label="Company rankings" aria-busy={pending} className="min-w-0 space-y-3">
+      <fieldset disabled={pending} className="grid min-w-0 grid-cols-2 gap-2 border-t pt-4 sm:grid-cols-3 lg:grid-cols-[1.5fr_1.3fr_1fr_0.85fr_1fr_1.2fr]">
+        <legend className="sr-only">Search, filter and sort organizations</legend>
+        <Input
+          type="search"
+          value={query}
+          onChange={(event) => { setQuery(event.target.value); setLimit(PAGE_SIZE); }}
+          placeholder="Find an organization"
+          aria-label="Filter companies"
+          className="col-span-2 h-10 min-w-0 sm:col-span-1"
+        />
+        <select aria-label="Organizations" className={selectStyle} value={scope} onChange={(event) => update("scope", event.target.value)}>
+          <option value="tech-company">Tech &amp; VC</option>
+          <option value="tech-association">Trade groups</option>
+          <option value="tech-all">Tech + groups</option>
+          <option value="all">All organizations</option>
+        </select>
+        <select aria-label="Chamber" className={selectStyle} value={chamber} onChange={(event) => update("chamber", event.target.value)}>
+          <option value="congress">Congress</option>
+          <option value="house">House</option>
+          <option value="senate">Senate</option>
+          <option value="any">Any branch</option>
+        </select>
+        <select aria-label={single ? "Quarter" : "Ending quarter"} className={selectStyle} value={period} onChange={(event) => update("period", event.target.value)}>
+          {[...periods].reverse().map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
+        </select>
+        <select aria-label="Timeframe" className={selectStyle} value={window} onChange={(event) => update("window", event.target.value)}>
+          <option value="quarter">One quarter</option>
+          <option value="trailing4" disabled={index < 3}>Last 4 quarters</option>
+          <option value="all">Since {first}</option>
+        </select>
+        <select aria-label="Sort by" className={`${selectStyle} col-span-2 sm:col-span-1`} value={sort} onChange={(event) => update("sort", event.target.value)}>
+          <option value="spend">Highest total</option>
+          <option value="filings">Most filings</option>
+          <option value="qoq-delta" disabled={!single || index < 1}>Quarterly $ increase</option>
+          <option value="yoy-pct" disabled={!single || index < 4}>Annual growth %</option>
+          <option value="growth-7q" disabled={!single || index < 1}>Growth % since {first}</option>
+        </select>
+      </fieldset>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-sm text-muted-foreground">
+        <p aria-live="polite">
+          <strong className="text-foreground">{matching.some((row) => row.reported) ? formatCompactMoney(total) : "No reported total"}</strong> across{" "}
+          {matching.length.toLocaleString()} {matching.length === 1 ? "organization" : "organizations"} · {rangeLabel}
+        </p>
+        <p className="text-xs">Both chambers unless noted.</p>
       </div>
-
-      {/* Leaderboard table */}
-      {rows.length === 0 ? (
-        <EmptyNote>No organizations match the current filters.</EmptyNote>
+      {growth || sort === "qoq-delta" ? (
+        <p className="text-xs text-muted-foreground">
+          Rankings require comparable reports for both quarters{growth ? ` and at least $250K in ${rangeLabel}` : ""}.
+        </p>
+      ) : null}
+      {matching.length ? (
+        <table className="w-full table-fixed text-left text-sm">
+          <thead className="border-y text-xs text-muted-foreground">
+            <tr>
+              <th className="w-9 py-2 font-medium sm:w-14">Rank</th>
+              <th className="font-medium">Organization</th>
+              <th className="hidden w-20 text-right font-medium sm:table-cell">Filings</th>
+              <th className="w-24 text-right font-medium sm:w-32">Total</th>
+              {showChange ? <th className="hidden w-28 text-right font-medium sm:table-cell">{changeLabel}</th> : null}
+            </tr>
+          </thead>
+          <tbody className="divide-y border-b">
+            {matching.slice(0, limit).map((row) => {
+              const change = sort === "qoq-delta" && row.delta != null
+                ? `${row.delta > 0 ? "+" : ""}${formatRankedMoney(row.delta)}`
+                : <Delta pct={row.pct} />;
+              return (
+                <tr key={row.slug} className="hover:bg-muted/40">
+                  <td className="py-3 text-xs text-muted-foreground">{row.rank}</td>
+                  <td className="py-2 pr-1">
+                    <CompanyIdentity
+                      name={row.name}
+                      slug={row.slug}
+                      href={withQuery(`/companies/${row.slug}`, profileContext)}
+                      nameClassName="[overflow-wrap:anywhere]"
+                      className="align-middle"
+                    />
+                    {row.exception ? <div className="pl-9 text-xs text-muted-foreground">{row.exception}</div> : null}
+                  </td>
+                  <td className="hidden text-right text-muted-foreground sm:table-cell">{row.filings}</td>
+                  <td className="text-right" title={row.reported ? formatMoney(row.amount) : "Unreported"}>
+                    {row.reported ? <span className="font-semibold">{formatRankedMoney(row.amount)}</span> : <span className="text-xs text-muted-foreground">Unreported</span>}
+                    <div className="text-xs text-muted-foreground sm:hidden">
+                      {showChange && row.reported ? <>{change} {changeLabel}</> : <>{row.filings} {row.filings === 1 ? "filing" : "filings"}</>}
+                    </div>
+                  </td>
+                  {showChange ? <td className="hidden text-right sm:table-cell">{change}</td> : null}
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
       ) : (
-        <div className="rounded-lg border border-border">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead className="w-10">#</TableHead>
-                <TableHead>Organization</TableHead>
-                <TableHead className="text-right">{windowLabel}</TableHead>
-                <TableHead className="hidden text-right sm:table-cell">7Q trend</TableHead>
-                <TableHead className="hidden md:table-cell">Chambers</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {rows.slice(0, limit).map((item, idx) => {
-                const { company } = item;
-                const sparkValues = periods.map((p) => company.byPeriod[p.id]?.amount ?? 0);
-                const sparkMax = Math.max(...sparkValues, 1);
-                const growthText = formatSignedPct(company.periodGrowthPct);
-                const yoyText = formatSignedPct(company.yoyPct);
-                const qoqDeltaText =
-                  company.qoqDelta != null && company.qoqDelta !== 0
-                    ? `${company.qoqDelta > 0 ? "+" : ""}${formatCompactMoney(company.qoqDelta)} QoQ`
-                    : null;
-
-                return (
-                  <TableRow key={company.slug}>
-                    <TableCell className="align-top text-xs tabular-nums text-muted-foreground">
-                      {idx + 1}
-                    </TableCell>
-                    <TableCell className="max-w-[12.5rem] align-top whitespace-normal sm:max-w-none">
-                      <div className="flex min-w-0 flex-col gap-1">
-                        <CompanyIdentity
-                          slug={company.slug}
-                          name={company.name}
-                          href={`/companies/${company.slug}`}
-                          size="md"
-                          className="min-w-0"
-                          nameClassName="whitespace-normal"
-                        />
-                        {scope !== "tech-company" ? (
-                          <Badge variant="outline" className="ml-[46px] w-fit text-[10px]">
-                            {orgTypeLabel(company.orgType)}
-                          </Badge>
-                        ) : null}
-                      </div>
-                      {company.description ? (
-                        <p className="mt-0.5 hidden line-clamp-1 pl-[46px] text-xs leading-4 text-muted-foreground sm:block">
-                          {company.description}
-                        </p>
-                      ) : null}
-                      <div className="mt-1.5 flex flex-wrap gap-1 lg:hidden">
-                        {item.displayHouse ? <Badge variant="outline">House</Badge> : null}
-                        {item.displaySenate ? <Badge variant="outline">Senate</Badge> : null}
-                      </div>
-                    </TableCell>
-                    <TableCell className="align-top text-right whitespace-nowrap">
-                      <div className="font-semibold tabular-nums">
-                        {formatMoney(item.displayAmount)}
-                      </div>
-                      <div className="text-xs text-muted-foreground">
-                        {sortBy === "qoq-delta" && qoqDeltaText
-                          ? qoqDeltaText
-                          : yoyText
-                            ? <><Delta pct={company.yoyPct} /> YoY</>
-                            : `${item.displayFilings} filings`}
-                      </div>
-                      {growthText ? (
-                        <div className="text-xs sm:hidden">
-                          <Delta pct={company.periodGrowthPct} /> vs 25 Q1
-                        </div>
-                      ) : null}
-                      <div className="mt-2 ml-auto flex h-6 w-16 items-end gap-0.5 sm:hidden">
-                        {sparkValues.map((val, sIdx) => (
-                          <div
-                            key={periods[sIdx]?.id ?? sIdx}
-                            className={
-                              periods[sIdx]?.id === latestPeriodId
-                                ? "flex-1 rounded-t-[2px] bg-primary"
-                                : "flex-1 rounded-t-[2px] bg-primary/35"
-                            }
-                            style={{
-                              height: `${val > 0 ? Math.max(12, (val / sparkMax) * 100) : 4}%`,
-                            }}
-                          />
-                        ))}
-                      </div>
-                    </TableCell>
-                    <TableCell className="hidden align-top text-right sm:table-cell">
-                      <div className="ml-auto flex h-7 w-24 items-end gap-0.5">
-                        {sparkValues.map((val, sIdx) => (
-                          <div
-                            key={periods[sIdx]?.id ?? sIdx}
-                            className={
-                              periods[sIdx]?.id === latestPeriodId
-                                ? "flex-1 rounded-t-[2px] bg-primary"
-                                : "flex-1 rounded-t-[2px] bg-primary/35"
-                            }
-                            style={{
-                              height: `${val > 0 ? Math.max(12, (val / sparkMax) * 100) : 4}%`,
-                            }}
-                            title={`${periods[sIdx]?.label}: ${formatCompactMoney(val)}`}
-                          />
-                        ))}
-                      </div>
-                      {growthText ? (
-                        <p className="mt-1 text-[11px]">
-                          <Delta pct={company.periodGrowthPct} /> vs 25 Q1
-                        </p>
-                      ) : (
-                        <p className="mt-1 text-[11px] text-muted-foreground">No comparable 25 Q1</p>
-                      )}
-                    </TableCell>
-                    <TableCell className="hidden align-top md:table-cell">
-                      <div className="flex flex-wrap gap-1">
-                        {item.displayHouse ? <Badge variant="outline">House</Badge> : null}
-                        {item.displaySenate ? <Badge variant="outline">Senate</Badge> : null}
-                        {!item.displayHouse && !item.displaySenate ? (
-                          <span className="text-xs text-muted-foreground">Agencies only</span>
-                        ) : null}
-                      </div>
-                    </TableCell>
-                  </TableRow>
-                );
-              })}
-            </TableBody>
-          </Table>
-          {rows.length > limit ? (
-            <div className="border-t border-border/70 p-3 text-center">
-              <button
-                type="button"
-                onClick={() => setLimit((prev) => prev + 50)}
-                className="rounded-lg bg-muted px-4 py-1.5 text-xs font-medium text-foreground hover:bg-muted/80"
-              >
-                Show 50 more ({rows.length - limit} remaining)
-              </button>
-            </div>
-          ) : null}
-        </div>
+        <p role="status" className="border-t py-6 text-sm text-muted-foreground">No organizations match these filters.</p>
       )}
-    </div>
+      {matching.length > limit ? (
+        <button type="button" className="min-h-10 text-sm font-medium text-primary hover:underline" onClick={() => setLimit(limit + PAGE_SIZE)}>
+          Show {Math.min(matching.length - limit, PAGE_SIZE)} more ({matching.length - limit} remaining)
+        </button>
+      ) : null}
+      {showChange && sort === "spend" ? (
+        <p className="text-xs text-muted-foreground">A dash means the two quarters lack comparable reports.</p>
+      ) : null}
+    </section>
   );
 }

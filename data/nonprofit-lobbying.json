@@ -1,0 +1,3636 @@
+{
+  "checkedAt": "2026-12-26",
+  "coverage": {
+    "public-knowledge": {
+      "searchedYears": [
+        2025,
+        2026
+      ],
+      "searchUrls": [
+        "https://lda.gov/api/v1/filings/?client_name=Public+Knowledge&filing_year=2025",
+        "https://lda.gov/api/v1/filings/?client_name=Public+Knowledge&filing_year=2026"
+      ],
+      "gaps": []
+    },
+    "code-org": {
+      "searchedYears": [
+        2025,
+        2026
+      ],
+      "searchUrls": [
+        "https://lda.gov/api/v1/filings/?client_name=Code.org&filing_year=2025",
+        "https://lda.gov/api/v1/filings/?client_name=CodeAI&filing_year=2025",
+        "https://lda.gov/api/v1/filings/?client_name=Code+AI&filing_year=2025",
+        "https://lda.gov/api/v1/filings/?client_name=Code.org&filing_year=2026",
+        "https://lda.gov/api/v1/filings/?client_name=CodeAI&filing_year=2026",
+        "https://lda.gov/api/v1/filings/?client_name=Code+AI&filing_year=2026"
+      ],
+      "gaps": []
+    },
+    "future-of-life-institute": {
+      "searchedYears": [
+        2025,
+        2026
+      ],
+      "searchUrls": [
+        "https://lda.gov/api/v1/filings/?client_name=Future+of+Life+Institute&filing_year=2025",
+        "https://lda.gov/api/v1/filings/?client_name=Future+of+Life+Institute&filing_year=2026"
+      ],
+      "gaps": []
+    },
+    "americans-for-responsible-innovation": {
+      "searchedYears": [
+        2025,
+        2026
+      ],
+      "searchUrls": [
+        "https://lda.gov/api/v1/filings/?client_name=Americans+for+Responsible+Innovation&filing_year=2025",
+        "https://lda.gov/api/v1/filings/?client_name=Americans+for+Responsible+Innovation&filing_year=2026"
+      ],
+      "gaps": []
+    },
+    "public-first-action": {
+      "searchedYears": [
+        2025,
+        2026
+      ],
+      "searchUrls": [
+        "https://lda.gov/api/v1/filings/?client_name=Public+First+Action&filing_year=2025",
+        "https://lda.gov/api/v1/filings/?client_name=Public+First+Action&filing_year=2026"
+      ],
+      "gaps": []
+    }
+  },
+  "throughPeriod": "2026-q3",
+  "partialPeriod": "2026-q4",
+  "filings": [
+    {
+      "slug": "public-knowledge",
+      "uuid": "1a1df71a-c08a-4e7f-8fe8-c6fa90f6c53f",
+      "documentUrl": "https://lda.gov/filings/public/filing/1a1df71a-c08a-4e7f-8fe8-c6fa90f6c53f/print/",
+      "posted": "2026-11-12T16:45:08-05:00",
+      "periodId": "2026-q3",
+      "clientId": 185295,
+      "clientName": "PUBLIC KNOWLEDGE",
+      "registrantId": 315012,
+      "registrantName": "PUBLIC KNOWLEDGE",
+      "amended": false,
+      "terminationDate": null,
+      "superseded": [],
+      "noActivity": false,
+      "amountKind": "expenses",
+      "amount": 10633.0,
+      "amountNote": null,
+      "ai": true,
+      "activities": [
+        {
+          "code": "CPT",
+          "issue": "Copyright/Patent/Trademark",
+          "description": "Rep Casar to discuss AI & Copyright\nSen. Rochester to discuss the Stealth Bot Act",
+          "ai": true,
+          "aiDescription": "Rep Casar to discuss AI & Copyright",
+          "entities": [
+            "House",
+            "Senate"
+          ],
+          "lobbyists": [
+            "Patrick Gallaher"
+          ],
+          "memberIds": [
+            "C001131"
+          ],
+          "aiMemberIds": [
+            "C001131"
+          ],
+          "billSlugs": []
+        },
+        {
+          "code": "SCI",
+          "issue": "Science/Technology",
+          "description": "Discussed Child Safety legislation like the KIDS Act, the Chatbot Act, the Youth AI Privacy Act with: Sens. Schatz and Markey, as well as the minority staff of House Energy and Commerce, and Senate Commerce\nDiscussed GUARD Act with Sen. Padilla\nDiscussed Frontier AI Act with Rep. Trahan;\nDiscussed AICOA with Sen. Klobuchar\nSpoke to Sen. Wyden, Sen. Cruz, and Sen. Cantwell about the JAWBONE Act.",
+          "ai": true,
+          "aiDescription": "Discussed Child Safety legislation like the KIDS Act, the Chatbot Act, the Youth AI Privacy Act with: Sens. Schatz and Markey, as well as the minority staff of House Energy and Commerce, and Senate Commerce\nDiscussed Frontier AI Act with Rep. Trahan;",
+          "entities": [
+            "House",
+            "Senate"
+          ],
+          "lobbyists": [
+            "Sara Collins"
+          ],
+          "memberIds": [
+            "S001194",
+            "M000133",
+            "P000145",
+            "T000482",
+            "K000367",
+            "W000779",
+            "C001098",
+            "C000127"
+          ],
+          "aiMemberIds": [
+            "S001194",
+            "M000133",
+            "T000482"
+          ],
+          "billSlugs": []
+        }
+      ]
+    },
+    {
+      "slug": "americans-for-responsible-innovation",
+      "uuid": "724619ce-a256-4214-a10a-82cdae35f061",
+      "documentUrl": "https://lda.gov/filings/public/filing/724619ce-a256-4214-a10a-82cdae35f061/print/",
+      "posted": "2026-11-12T16:20:27-05:00",
+      "periodId": "2026-q3",
+      "clientId": 71710,
+      "clientName": "AMERICANS FOR RESPONSIBLE INNOVATION (ARI)",
+      "registrantId": 401110447,
+      "registrantName": "NEIL HILL GLOBAL STRATEGIES LLC",
+      "amended": false,
+      "terminationDate": null,
+      "superseded": [],
+      "noActivity": false,
+      "amountKind": "income",
+      "amount": 40000.0,
+      "amountNote": null,
+      "ai": true,
+      "activities": [
+        {
+          "code": "SCI",
+          "issue": "Science/Technology",
+          "description": "Federal regulation of artificial intelligence",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "House",
+            "Senate"
+          ],
+          "lobbyists": [
+            "Jonathan Hale",
+            "Narda Jones"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        }
+      ]
+    },
+    {
+      "slug": "future-of-life-institute",
+      "uuid": "2cfad87a-192b-4b59-abb7-625f76eb0a86",
+      "documentUrl": "https://lda.gov/filings/public/filing/2cfad87a-192b-4b59-abb7-625f76eb0a86/print/",
+      "posted": "2026-10-27T08:16:18-04:00",
+      "periodId": "2026-q3",
+      "clientId": 71907,
+      "clientName": "FUTURE OF LIFE INSTITUTE",
+      "registrantId": 401108759,
+      "registrantName": "BG ADVOCACY, LLC",
+      "amended": false,
+      "terminationDate": null,
+      "superseded": [],
+      "noActivity": false,
+      "amountKind": "income",
+      "amount": 22200.0,
+      "amountNote": null,
+      "ai": true,
+      "activities": [
+        {
+          "code": "SCI",
+          "issue": "Science/Technology",
+          "description": "Issues related to artificial intelligence policy, including AI safety, research, and governance",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House"
+          ],
+          "lobbyists": [
+            "Damara Catlett",
+            "Sydney Olay"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "LBR",
+          "issue": "Labor Issues/Antitrust/Workplace",
+          "description": "Issues related to artificial intelligence policy, including AI safety, research, and governance",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House"
+          ],
+          "lobbyists": [
+            "Damara Catlett",
+            "Sydney Olay"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        }
+      ]
+    },
+    {
+      "slug": "americans-for-responsible-innovation",
+      "uuid": "bc5fb431-e543-4c7c-9854-96995c9e9a28",
+      "documentUrl": "https://lda.gov/filings/public/filing/bc5fb431-e543-4c7c-9854-96995c9e9a28/print/",
+      "posted": "2026-10-20T14:55:16-04:00",
+      "periodId": "2026-q3",
+      "clientId": 59694,
+      "clientName": "AMERICANS FOR RESPONSIBLE INNOVATION",
+      "registrantId": 401108415,
+      "registrantName": "AMERICANS FOR RESPONSIBLE INNOVATION",
+      "amended": false,
+      "terminationDate": null,
+      "superseded": [],
+      "noActivity": false,
+      "amountKind": "expenses",
+      "amount": 610000.0,
+      "amountNote": null,
+      "ai": true,
+      "activities": [
+        {
+          "code": "CPI",
+          "issue": "Computer Industry",
+          "description": "Issues related to the responsible governance of artificial intelligence and other emerging technologies.",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House"
+          ],
+          "lobbyists": [
+            "Douglass Calidas",
+            "Mitchell Kominsky",
+            "Annika Olson",
+            "Sarah Kessel",
+            "Evan Sarnor"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "SCI",
+          "issue": "Science/Technology",
+          "description": "Issues related to the responsible governance of artificial intelligence and other emerging technologies.",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House"
+          ],
+          "lobbyists": [
+            "Douglass Calidas",
+            "Mitchell Kominsky",
+            "Annika Olson",
+            "Sarah Kessel",
+            "Evan Sarnor"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "BUD",
+          "issue": "Budget/Appropriations",
+          "description": "Issues related to artificial intelligence",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House"
+          ],
+          "lobbyists": [
+            "Douglass Calidas",
+            "Mitchell Kominsky",
+            "Annika Olson",
+            "Sarah Kessel",
+            "Evan Sarnor"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "HOM",
+          "issue": "Homeland Security",
+          "description": "Issues related to artificial intelligence and national security",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House"
+          ],
+          "lobbyists": [
+            "Douglass Calidas",
+            "Mitchell Kominsky",
+            "Annika Olson",
+            "Sarah Kessel",
+            "Evan Sarnor"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "ENG",
+          "issue": "Energy/Nuclear",
+          "description": "Issues related to artificial intelligence and energy.",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "House",
+            "Senate"
+          ],
+          "lobbyists": [
+            "Douglass Calidas",
+            "Mitchell Kominsky",
+            "Annika Olson",
+            "Sarah Kessel",
+            "Evan Sarnor"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        }
+      ]
+    },
+    {
+      "slug": "americans-for-responsible-innovation",
+      "uuid": "41efc2d9-fba8-4d1a-b66b-fe912e25b841",
+      "documentUrl": "https://lda.gov/filings/public/filing/41efc2d9-fba8-4d1a-b66b-fe912e25b841/print/",
+      "posted": "2026-10-20T09:45:49-04:00",
+      "periodId": "2026-q3",
+      "clientId": 66454,
+      "clientName": "AMERICANS FOR RESPONSIBLE INNOVATION",
+      "registrantId": 296271,
+      "registrantName": "MINDSET ADVOCACY, LLC",
+      "amended": false,
+      "terminationDate": null,
+      "superseded": [],
+      "noActivity": true,
+      "amountKind": "income",
+      "amount": null,
+      "amountNote": "Less than $5,000",
+      "ai": false,
+      "activities": []
+    },
+    {
+      "slug": "future-of-life-institute",
+      "uuid": "31487c25-85a9-45d7-bbd6-60b38bd7edd9",
+      "documentUrl": "https://lda.gov/filings/public/filing/31487c25-85a9-45d7-bbd6-60b38bd7edd9/print/",
+      "posted": "2026-10-15T19:03:49-04:00",
+      "periodId": "2026-q3",
+      "clientId": 57083,
+      "clientName": "FUTURE OF LIFE INSTITUTE",
+      "registrantId": 36105,
+      "registrantName": "DENTONS US LLP",
+      "amended": false,
+      "terminationDate": null,
+      "superseded": [],
+      "noActivity": false,
+      "amountKind": "income",
+      "amount": 90000.0,
+      "amountNote": null,
+      "ai": true,
+      "activities": [
+        {
+          "code": "SCI",
+          "issue": "Science/Technology",
+          "description": "Advocacy regarding artificial intelligence issues;",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House",
+            "Commerce - Dept of (DOC)",
+            "Energy - Dept of",
+            "State - Dept of (DOS)"
+          ],
+          "lobbyists": [
+            "Matthew Cutts",
+            "Callie Fuselier",
+            "Chris Fetzer",
+            "Elaine Hillgrove"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        }
+      ]
+    },
+    {
+      "slug": "americans-for-responsible-innovation",
+      "uuid": "c86e7052-21aa-441a-9f1c-5701353eccfe",
+      "documentUrl": "https://lda.gov/filings/public/filing/c86e7052-21aa-441a-9f1c-5701353eccfe/print/",
+      "posted": "2026-10-15T12:37:24-04:00",
+      "periodId": "2026-q3",
+      "clientId": 59683,
+      "clientName": "AMERICANS FOR RESPONSIBLE INNOVATION",
+      "registrantId": 320918,
+      "registrantName": "KOUNTOUPES DENHAM CARR & REID, LLC",
+      "amended": false,
+      "terminationDate": null,
+      "superseded": [],
+      "noActivity": false,
+      "amountKind": "income",
+      "amount": 90000.0,
+      "amountNote": null,
+      "ai": true,
+      "activities": [
+        {
+          "code": "SCI",
+          "issue": "Science/Technology",
+          "description": "Issues relating to safety, development, economic impact, and use of artificial intelligence.\nIssues related to biosecurity.\nIssues related to data centers.",
+          "ai": true,
+          "aiDescription": "Issues relating to safety, development, economic impact, and use of artificial intelligence.",
+          "entities": [
+            "House",
+            "Senate"
+          ],
+          "lobbyists": [
+            "Adam Hechavarria",
+            "Leslie Zelenko",
+            "David Peluso",
+            "MJ Kenny",
+            "Denise Northrup"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "BUD",
+          "issue": "Budget/Appropriations",
+          "description": "Issues related to artificial intelligence and data center usage in the Fiscal Year 2027 Appropriations bills.",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [],
+          "lobbyists": [
+            "Adam Hechavarria",
+            "Leslie Zelenko"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        }
+      ]
+    },
+    {
+      "slug": "americans-for-responsible-innovation",
+      "uuid": "dc87d458-9c37-4c88-8e67-032779168660",
+      "documentUrl": "https://lda.gov/filings/public/filing/dc87d458-9c37-4c88-8e67-032779168660/print/",
+      "posted": "2026-08-11T14:24:03-04:00",
+      "periodId": "2026-q2",
+      "clientId": 71710,
+      "clientName": "AMERICANS FOR RESPONSIBLE INNOVATION (ARI)",
+      "registrantId": 401110447,
+      "registrantName": "NEIL HILL GLOBAL STRATEGIES LLC",
+      "amended": false,
+      "terminationDate": null,
+      "superseded": [],
+      "noActivity": false,
+      "amountKind": "income",
+      "amount": 40000.0,
+      "amountNote": null,
+      "ai": true,
+      "activities": [
+        {
+          "code": "SCI",
+          "issue": "Science/Technology",
+          "description": "Federal regulation of artificial intelligence",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "House",
+            "Senate"
+          ],
+          "lobbyists": [
+            "Jonathan Hale",
+            "Narda Jones"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        }
+      ]
+    },
+    {
+      "slug": "public-knowledge",
+      "uuid": "39a5c0fc-fb4d-42a2-aa81-46d5f4e1808c",
+      "documentUrl": "https://lda.gov/filings/public/filing/39a5c0fc-fb4d-42a2-aa81-46d5f4e1808c/print/",
+      "posted": "2026-08-05T14:46:53-04:00",
+      "periodId": "2026-q2",
+      "clientId": 185295,
+      "clientName": "PUBLIC KNOWLEDGE",
+      "registrantId": 315012,
+      "registrantName": "PUBLIC KNOWLEDGE",
+      "amended": false,
+      "terminationDate": null,
+      "superseded": [],
+      "noActivity": false,
+      "amountKind": "expenses",
+      "amount": 16025.0,
+      "amountNote": null,
+      "ai": true,
+      "activities": [
+        {
+          "code": "SCI",
+          "issue": "Science/Technology",
+          "description": "Discussed Child Safety legislation like the KIDS Act, the Chatbot Act, the Youth AI Privacy Act with: Sens. Schatz and Markey, as well as the minority staff of House Energy and Commerce\nDiscussed AI act with Rep. Trahan; Rep. Clarke\nDiscussed AICOA with Sens. Grassley and Klobuchar\nSpoke to Sen. Wyden about the JAWBONE Act.",
+          "ai": true,
+          "aiDescription": "Discussed Child Safety legislation like the KIDS Act, the Chatbot Act, the Youth AI Privacy Act with: Sens. Schatz and Markey, as well as the minority staff of House Energy and Commerce\nDiscussed AI act with Rep. Trahan; Rep. Clarke",
+          "entities": [
+            "House",
+            "Senate"
+          ],
+          "lobbyists": [
+            "Sara Collins"
+          ],
+          "memberIds": [
+            "S001194",
+            "M000133",
+            "T000482",
+            "C001067",
+            "G000386",
+            "K000367",
+            "W000779"
+          ],
+          "aiMemberIds": [
+            "S001194",
+            "M000133",
+            "T000482",
+            "C001067"
+          ],
+          "billSlugs": []
+        },
+        {
+          "code": "TEC",
+          "issue": "Telecommunications",
+          "description": "Sullivan, Welch, Capito, Klobuchar, Fischer, Rosen, Lujan, Risch, Senate Commerce, and Senate HELP.\nClarke, Jacobs, LaLota, Moore, McClain Delaney, Baumgartner, McDowell, Raskin, Meng, Harris, Trahan, Arrington, and House Energy and Commerce.\nDuring these meetingsUSF Reform/broadband affordability, the Digital Equity Act, FCC matters like IP Interconnection and Tribal Licensing Window / tribal spectrum, as well as position/navigation/timing spectrum was discussed.",
+          "ai": false,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House"
+          ],
+          "lobbyists": [
+            "Nathalie Purser"
+          ],
+          "memberIds": [
+            "S001198",
+            "W000800",
+            "C001047",
+            "K000367",
+            "F000463",
+            "R000608",
+            "L000570",
+            "R000584",
+            "C001067",
+            "J000305",
+            "L000598",
+            "M001232",
+            "B001322",
+            "M001240",
+            "R000606",
+            "M001188",
+            "T000482",
+            "A000375"
+          ],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "CPT",
+          "issue": "Copyright/Patent/Trademark",
+          "description": "Met with Reps. Balint, Jayapal, Moskowitz, McBath, Kamlager-Dove, Moore, Harris, Gill, Lieu, and the House Judiciary IP subcommittee (D) to discuss PRO Codes Act and GUARD Act\nMet with Sens. Welch and Coons to discuss NO FAKES Act\nMet with Reps. Foushee and Van Duyne to discuss the CREATOR Act",
+          "ai": false,
+          "aiDescription": null,
+          "entities": [
+            "House",
+            "Senate"
+          ],
+          "lobbyists": [
+            "Patrick Gallaher"
+          ],
+          "memberIds": [
+            "B001318",
+            "J000298",
+            "M001217",
+            "M001208",
+            "K000400",
+            "G000603",
+            "L000582",
+            "W000800",
+            "C001088",
+            "F000477",
+            "V000134"
+          ],
+          "aiMemberIds": [],
+          "billSlugs": []
+        }
+      ]
+    },
+    {
+      "slug": "future-of-life-institute",
+      "uuid": "e51a4de4-032f-4677-acd6-d4ce1ea388bf",
+      "documentUrl": "https://lda.gov/filings/public/filing/e51a4de4-032f-4677-acd6-d4ce1ea388bf/print/",
+      "posted": "2026-07-31T13:15:15-04:00",
+      "periodId": "2026-q2",
+      "clientId": 71907,
+      "clientName": "FUTURE OF LIFE INSTITUTE",
+      "registrantId": 401108759,
+      "registrantName": "BG ADVOCACY, LLC",
+      "amended": false,
+      "terminationDate": null,
+      "superseded": [],
+      "noActivity": false,
+      "amountKind": "income",
+      "amount": 23800.0,
+      "amountNote": null,
+      "ai": true,
+      "activities": [
+        {
+          "code": "SCI",
+          "issue": "Science/Technology",
+          "description": "Issues related to artificial intelligence policy, including AI safety, research, and governance",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House"
+          ],
+          "lobbyists": [
+            "Damara Catlett",
+            "Sydney Olay"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "LBR",
+          "issue": "Labor Issues/Antitrust/Workplace",
+          "description": "Issues related to artificial intelligence policy, including AI safety, research, and governance",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House"
+          ],
+          "lobbyists": [
+            "Damara Catlett",
+            "Sydney Olay"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        }
+      ]
+    },
+    {
+      "slug": "americans-for-responsible-innovation",
+      "uuid": "4030f996-05ba-4b4f-bd25-afe841930b06",
+      "documentUrl": "https://lda.gov/filings/public/filing/4030f996-05ba-4b4f-bd25-afe841930b06/print/",
+      "posted": "2026-07-20T14:53:31-04:00",
+      "periodId": "2026-q2",
+      "clientId": 59694,
+      "clientName": "AMERICANS FOR RESPONSIBLE INNOVATION",
+      "registrantId": 401108415,
+      "registrantName": "AMERICANS FOR RESPONSIBLE INNOVATION",
+      "amended": false,
+      "terminationDate": null,
+      "superseded": [],
+      "noActivity": false,
+      "amountKind": "expenses",
+      "amount": 620000.0,
+      "amountNote": null,
+      "ai": true,
+      "activities": [
+        {
+          "code": "CPI",
+          "issue": "Computer Industry",
+          "description": "Issues related to the responsible governance of artificial intelligence and other emerging technologies.",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House"
+          ],
+          "lobbyists": [
+            "Douglass Calidas",
+            "Mitchell Kominsky",
+            "Annika Olson",
+            "Sarah Kessel",
+            "Evan Sarnor"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "SCI",
+          "issue": "Science/Technology",
+          "description": "Issues related to the responsible governance of artificial intelligence and other emerging technologies.",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House"
+          ],
+          "lobbyists": [
+            "Douglass Calidas",
+            "Mitchell Kominsky",
+            "Annika Olson",
+            "Sarah Kessel",
+            "Evan Sarnor"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "BUD",
+          "issue": "Budget/Appropriations",
+          "description": "Issues related to artificial intelligence",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House"
+          ],
+          "lobbyists": [
+            "Douglass Calidas",
+            "Mitchell Kominsky",
+            "Annika Olson",
+            "Sarah Kessel",
+            "Evan Sarnor"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "TRD",
+          "issue": "Trade (domestic/foreign)",
+          "description": "Issues related to artificial intelligence and export controls.",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House",
+            "Commerce - Dept of (DOC)"
+          ],
+          "lobbyists": [
+            "Douglass Calidas",
+            "Mitchell Kominsky",
+            "Annika Olson",
+            "Sarah Kessel",
+            "Evan Sarnor"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "HOM",
+          "issue": "Homeland Security",
+          "description": "Issues related to artificial intelligence and national security",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House"
+          ],
+          "lobbyists": [
+            "Douglass Calidas",
+            "Mitchell Kominsky",
+            "Annika Olson",
+            "Sarah Kessel",
+            "Evan Sarnor"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "FOR",
+          "issue": "Foreign Relations",
+          "description": "Issues related to artificial intelligence and national security",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House"
+          ],
+          "lobbyists": [
+            "Douglass Calidas",
+            "Mitchell Kominsky",
+            "Annika Olson",
+            "Sarah Kessel",
+            "Evan Sarnor"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "ENG",
+          "issue": "Energy/Nuclear",
+          "description": "Issues related to artificial intelligence and energy.",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "House",
+            "Senate"
+          ],
+          "lobbyists": [
+            "Douglass Calidas",
+            "Mitchell Kominsky",
+            "Annika Olson",
+            "Sarah Kessel",
+            "Evan Sarnor"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "MED",
+          "issue": "Medical/Disease Research/Clinical Labs",
+          "description": "Issues related to gene synthesis and national security",
+          "ai": false,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House",
+            "Office of Science & Technology Policy (OSTP)"
+          ],
+          "lobbyists": [
+            "Douglass Calidas",
+            "Mitchell Kominsky",
+            "Scott Weathers",
+            "Annika Olson",
+            "Sarah Kessel",
+            "Evan Sarnor"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        }
+      ]
+    },
+    {
+      "slug": "americans-for-responsible-innovation",
+      "uuid": "27d49724-3de5-423e-908e-4d69a40c78be",
+      "documentUrl": "https://lda.gov/filings/public/filing/27d49724-3de5-423e-908e-4d69a40c78be/print/",
+      "posted": "2026-07-20T08:30:33-04:00",
+      "periodId": "2026-q2",
+      "clientId": 66454,
+      "clientName": "AMERICANS FOR RESPONSIBLE INNOVATION",
+      "registrantId": 296271,
+      "registrantName": "MINDSET ADVOCACY, LLC",
+      "amended": false,
+      "terminationDate": null,
+      "superseded": [],
+      "noActivity": false,
+      "amountKind": "income",
+      "amount": 80000.0,
+      "amountNote": null,
+      "ai": true,
+      "activities": [
+        {
+          "code": "DEF",
+          "issue": "Defense",
+          "description": "Issues related to defense and artificial intelligence",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House"
+          ],
+          "lobbyists": [
+            "Rick Dearborn",
+            "Zach Ostro"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "ENG",
+          "issue": "Energy/Nuclear",
+          "description": "Issues related to the responsible governance of artificial intelligence and other emerging technologies",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House"
+          ],
+          "lobbyists": [
+            "Rick Dearborn",
+            "Zach Ostro"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "SCI",
+          "issue": "Science/Technology",
+          "description": "Issues related to chip export control enforcement and regulation",
+          "ai": false,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House"
+          ],
+          "lobbyists": [
+            "Rick Dearborn",
+            "Zach Ostro"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "CPI",
+          "issue": "Computer Industry",
+          "description": "Issues related to chip export control enforcement and regulation",
+          "ai": false,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House"
+          ],
+          "lobbyists": [
+            "Rick Dearborn",
+            "Zach Ostro"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "TRD",
+          "issue": "Trade (domestic/foreign)",
+          "description": "Issues related to chip export control enforcement and regulation",
+          "ai": false,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House"
+          ],
+          "lobbyists": [
+            "Rick Dearborn",
+            "Zach Ostro"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        }
+      ]
+    },
+    {
+      "slug": "americans-for-responsible-innovation",
+      "uuid": "5161fc33-40da-46c1-94e5-62c72e258f0a",
+      "documentUrl": "https://lda.gov/filings/public/filing/5161fc33-40da-46c1-94e5-62c72e258f0a/print/",
+      "posted": "2026-07-17T17:15:07-04:00",
+      "periodId": "2026-q2",
+      "clientId": 59683,
+      "clientName": "AMERICANS FOR RESPONSIBLE INNOVATION",
+      "registrantId": 320918,
+      "registrantName": "KOUNTOUPES DENHAM CARR & REID, LLC",
+      "amended": false,
+      "terminationDate": null,
+      "superseded": [],
+      "noActivity": false,
+      "amountKind": "income",
+      "amount": 90000.0,
+      "amountNote": null,
+      "ai": true,
+      "activities": [
+        {
+          "code": "CPI",
+          "issue": "Computer Industry",
+          "description": "Issues relating to safety, development, economic impact, and use of artificial intelligence.",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "House",
+            "Senate"
+          ],
+          "lobbyists": [
+            "David Peluso",
+            "Adam Hechavarria",
+            "MJ Kenny",
+            "Leslie Zelenko",
+            "Denise Northrup"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "BUD",
+          "issue": "Budget/Appropriations",
+          "description": "Issues related to artificial intelligence and data center usage in the Fiscal Year 2027 Appropriations bills.",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "House"
+          ],
+          "lobbyists": [
+            "Adam Hechavarria",
+            "Leslie Zelenko"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "SCI",
+          "issue": "Science/Technology",
+          "description": "Issues related to biosecurity.",
+          "ai": false,
+          "aiDescription": null,
+          "entities": [
+            "House",
+            "Senate"
+          ],
+          "lobbyists": [
+            "Adam Hechavarria",
+            "Leslie Zelenko"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        }
+      ]
+    },
+    {
+      "slug": "future-of-life-institute",
+      "uuid": "397a27b9-8651-40fb-97fb-82ad91cd560c",
+      "documentUrl": "https://lda.gov/filings/public/filing/397a27b9-8651-40fb-97fb-82ad91cd560c/print/",
+      "posted": "2026-07-06T16:33:09-04:00",
+      "periodId": "2026-q2",
+      "clientId": 57083,
+      "clientName": "FUTURE OF LIFE INSTITUTE",
+      "registrantId": 36105,
+      "registrantName": "DENTONS US LLP",
+      "amended": false,
+      "terminationDate": null,
+      "superseded": [],
+      "noActivity": false,
+      "amountKind": "income",
+      "amount": 90000.0,
+      "amountNote": null,
+      "ai": true,
+      "activities": [
+        {
+          "code": "SCI",
+          "issue": "Science/Technology",
+          "description": "Advocacy regarding artificial intelligence issues;",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House",
+            "Commerce - Dept of (DOC)",
+            "Energy - Dept of",
+            "State - Dept of (DOS)"
+          ],
+          "lobbyists": [
+            "Matthew Cutts",
+            "Callie Fuselier",
+            "Chris Fetzer",
+            "Elaine Hillgrove"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        }
+      ]
+    },
+    {
+      "slug": "public-knowledge",
+      "uuid": "4bfcab86-5ff1-43e1-ae18-3fb404e183ae",
+      "documentUrl": "https://lda.gov/filings/public/filing/4bfcab86-5ff1-43e1-ae18-3fb404e183ae/print/",
+      "posted": "2026-05-11T12:53:38-04:00",
+      "periodId": "2026-q1",
+      "clientId": 185295,
+      "clientName": "PUBLIC KNOWLEDGE",
+      "registrantId": 315012,
+      "registrantName": "PUBLIC KNOWLEDGE",
+      "amended": false,
+      "terminationDate": null,
+      "superseded": [],
+      "noActivity": false,
+      "amountKind": "expenses",
+      "amount": 10582.0,
+      "amountNote": null,
+      "ai": false,
+      "activities": [
+        {
+          "code": "TEC",
+          "issue": "Telecommunications",
+          "description": "Met with: Sen. Fischer\nSen. Rosen\nSen. Markey\nSen. Klobuchar\nSen. Cantwell\nSen. Kim\nSen. Lujan\nSen. Sullivan\nSen. Thune\nSen. Schatz\nSen. Baldwin\nSen. Blunt Rochester\nSen. Cruz\nSen. Sheehy\nSen. Capito\nRep. Barragan\nRep. Clarke\nRep. Beyer\nRep. Hudson\nRep. Pingree\nRep. Pallone\nRep. Ruiz\nRep. Riley\nRep. Matsui\nRep. Menendez\nDuring these meetingsUSF Reform/broadband affordability, the Digital Equity Act, FCC matters like IP Interconnection and Tribal Licensing Window / tribal spectrum was discussed.\nWe also met with the staff of the Commissioners Carr, Trusty, and Gomez.",
+          "ai": false,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House",
+            "Federal Communications Commission (FCC)"
+          ],
+          "lobbyists": [
+            "Nathalie Purser"
+          ],
+          "memberIds": [
+            "F000463",
+            "R000608",
+            "M000133",
+            "K000367",
+            "C000127",
+            "K000394",
+            "L000570",
+            "S001198",
+            "T000250",
+            "S001194",
+            "B001230",
+            "B001303",
+            "C001098",
+            "S001232",
+            "C001047",
+            "B001300",
+            "C001067",
+            "B001292",
+            "H001067",
+            "P000597",
+            "P000034",
+            "R000599",
+            "R000622",
+            "M001163",
+            "M001226"
+          ],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "CPT",
+          "issue": "Copyright/Patent/Trademark",
+          "description": "PRO Codes Act - Met with Sen. Cornyn\nHR 6028 - House Administration minority staff, Rep. Lee\nSite Blocking (including BlockBEARD) and disconnection mandates - Send. Lujan, Thune, and Fischer; Reps. Matsui, Moore, and Rile\nRight to Repair - Sens. Cruz, Blumenthal, Tillis, Kennedy, and Hawley; Reps. Fry, Baumgartner, and Fitzgerald",
+          "ai": false,
+          "aiDescription": null,
+          "entities": [
+            "House",
+            "Senate"
+          ],
+          "lobbyists": [
+            "Patrick Gallaher"
+          ],
+          "memberIds": [
+            "C001056",
+            "L000570",
+            "T000250",
+            "F000463",
+            "M001163",
+            "C001098",
+            "B001277",
+            "T000476",
+            "K000393",
+            "H001089",
+            "F000478",
+            "B001322",
+            "F000471"
+          ],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "SCI",
+          "issue": "Science/Technology",
+          "description": "Child Safety Legislation discussed with: House Energy and Commerce Staff (minority); Reps. Matsui, Schakowsky, and Menendez\nAICOA discussed with: Sens. Klobuchar, Grassley, and Booker; and House Judiciary minority staff",
+          "ai": false,
+          "aiDescription": null,
+          "entities": [
+            "House"
+          ],
+          "lobbyists": [
+            "Sara Collins",
+            "Patrick Gallaher"
+          ],
+          "memberIds": [
+            "M001163",
+            "S001145",
+            "M001226",
+            "K000367",
+            "G000386",
+            "B001288"
+          ],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "COM",
+          "issue": "Communications/Broadcasting/Radio/TV",
+          "description": "Media consolidation (Nextstar/Tegna and Warner Bros/Paramount): Reps. Soto, Houchin, Obernolte, McClellan, Carter, and Clarke",
+          "ai": false,
+          "aiDescription": null,
+          "entities": [
+            "House"
+          ],
+          "lobbyists": [
+            "Patrick Gallaher"
+          ],
+          "memberIds": [
+            "S001200",
+            "H001093",
+            "O000019",
+            "M001227",
+            "C001067"
+          ],
+          "aiMemberIds": [],
+          "billSlugs": []
+        }
+      ]
+    },
+    {
+      "slug": "americans-for-responsible-innovation",
+      "uuid": "4f5d34c8-f89d-4c97-b3f5-5be56f19eafc",
+      "documentUrl": "https://lda.gov/filings/public/filing/4f5d34c8-f89d-4c97-b3f5-5be56f19eafc/print/",
+      "posted": "2026-05-06T10:04:46-04:00",
+      "periodId": "2026-q1",
+      "clientId": 71710,
+      "clientName": "AMERICANS FOR RESPONSIBLE INNOVATION (ARI)",
+      "registrantId": 401110447,
+      "registrantName": "NEIL HILL GLOBAL STRATEGIES LLC",
+      "amended": false,
+      "terminationDate": null,
+      "superseded": [],
+      "noActivity": false,
+      "amountKind": "income",
+      "amount": 40000.0,
+      "amountNote": null,
+      "ai": true,
+      "activities": [
+        {
+          "code": "SCI",
+          "issue": "Science/Technology",
+          "description": "Federal regulation of artificial intelligence",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "House",
+            "Senate"
+          ],
+          "lobbyists": [
+            "Jonathan Hale",
+            "Narda Jones"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        }
+      ]
+    },
+    {
+      "slug": "americans-for-responsible-innovation",
+      "uuid": "eb32987d-e00f-4e2b-bdd0-5368504eb93b",
+      "documentUrl": "https://lda.gov/filings/public/filing/eb32987d-e00f-4e2b-bdd0-5368504eb93b/print/",
+      "posted": "2026-04-20T16:19:56-04:00",
+      "periodId": "2026-q1",
+      "clientId": 59694,
+      "clientName": "AMERICANS FOR RESPONSIBLE INNOVATION",
+      "registrantId": 401108415,
+      "registrantName": "AMERICANS FOR RESPONSIBLE INNOVATION",
+      "amended": false,
+      "terminationDate": null,
+      "superseded": [],
+      "noActivity": false,
+      "amountKind": "expenses",
+      "amount": 480000.0,
+      "amountNote": null,
+      "ai": true,
+      "activities": [
+        {
+          "code": "CPI",
+          "issue": "Computer Industry",
+          "description": "Issues related to the responsible governance of artificial intelligence and other emerging technologies.",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House"
+          ],
+          "lobbyists": [
+            "Douglass Calidas",
+            "Mitchell Kominsky",
+            "Annika Olson",
+            "Sarah Kessel",
+            "Evan Sarnor"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "SCI",
+          "issue": "Science/Technology",
+          "description": "Issues related to the responsible governance of artificial intelligence and other emerging technologies.",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House"
+          ],
+          "lobbyists": [
+            "Douglass Calidas",
+            "Mitchell Kominsky",
+            "Annika Olson",
+            "Sarah Kessel",
+            "Evan Sarnor"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "BUD",
+          "issue": "Budget/Appropriations",
+          "description": "Issues related to artificial intelligence",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House"
+          ],
+          "lobbyists": [
+            "Douglass Calidas",
+            "Mitchell Kominsky",
+            "Annika Olson",
+            "Sarah Kessel",
+            "Evan Sarnor"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "TRD",
+          "issue": "Trade (domestic/foreign)",
+          "description": "Issues related to artificial intelligence and export controls.",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House",
+            "Commerce - Dept of (DOC)"
+          ],
+          "lobbyists": [
+            "Douglass Calidas",
+            "Mitchell Kominsky",
+            "Annika Olson",
+            "Sarah Kessel",
+            "Evan Sarnor"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "HOM",
+          "issue": "Homeland Security",
+          "description": "Issues related to artificial intelligence and national security",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House"
+          ],
+          "lobbyists": [
+            "Douglass Calidas",
+            "Mitchell Kominsky",
+            "Annika Olson",
+            "Sarah Kessel",
+            "Evan Sarnor"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "FOR",
+          "issue": "Foreign Relations",
+          "description": "Issues related to artificial intelligence and national security",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House"
+          ],
+          "lobbyists": [
+            "Douglass Calidas",
+            "Mitchell Kominsky",
+            "Annika Olson",
+            "Sarah Kessel",
+            "Evan Sarnor"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "ENG",
+          "issue": "Energy/Nuclear",
+          "description": "Issues related to artificial intelligence and energy.",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "House",
+            "Senate"
+          ],
+          "lobbyists": [
+            "Douglass Calidas",
+            "Mitchell Kominsky",
+            "Annika Olson",
+            "Sarah Kessel",
+            "Evan Sarnor"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "MED",
+          "issue": "Medical/Disease Research/Clinical Labs",
+          "description": "Issues related to gene synthesis and national security",
+          "ai": false,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House",
+            "Office of Science & Technology Policy (OSTP)"
+          ],
+          "lobbyists": [
+            "Douglass Calidas",
+            "Mitchell Kominsky",
+            "Scott Weathers",
+            "Annika Olson",
+            "Sarah Kessel",
+            "Evan Sarnor"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        }
+      ]
+    },
+    {
+      "slug": "americans-for-responsible-innovation",
+      "uuid": "06cab230-b962-4e38-8a13-a511b42b450e",
+      "documentUrl": "https://lda.gov/filings/public/filing/06cab230-b962-4e38-8a13-a511b42b450e/print/",
+      "posted": "2026-04-20T10:13:15-04:00",
+      "periodId": "2026-q1",
+      "clientId": 66454,
+      "clientName": "AMERICANS FOR RESPONSIBLE INNOVATION",
+      "registrantId": 296271,
+      "registrantName": "MINDSET ADVOCACY, LLC",
+      "amended": false,
+      "terminationDate": null,
+      "superseded": [],
+      "noActivity": false,
+      "amountKind": "income",
+      "amount": 80000.0,
+      "amountNote": null,
+      "ai": true,
+      "activities": [
+        {
+          "code": "BUD",
+          "issue": "Budget/Appropriations",
+          "description": "Issues related to artificial intelligence",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House"
+          ],
+          "lobbyists": [
+            "Rick Dearborn",
+            "Zach Ostro"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "SCI",
+          "issue": "Science/Technology",
+          "description": "Issues related to the responsible governance of artificial intelligence and other emerging technologies",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House"
+          ],
+          "lobbyists": [
+            "Rick Dearborn",
+            "Zach Ostro"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "CPI",
+          "issue": "Computer Industry",
+          "description": "Issues related to the responsible governance of artificial intelligence and other emerging technologies",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House"
+          ],
+          "lobbyists": [
+            "Rick Dearborn",
+            "Zach Ostro"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        }
+      ]
+    },
+    {
+      "slug": "americans-for-responsible-innovation",
+      "uuid": "e4f1702e-3afb-4819-ab7c-d9ad82471add",
+      "documentUrl": "https://lda.gov/filings/public/filing/e4f1702e-3afb-4819-ab7c-d9ad82471add/print/",
+      "posted": "2026-04-20T10:06:05-04:00",
+      "periodId": "2026-q1",
+      "clientId": 59683,
+      "clientName": "AMERICANS FOR RESPONSIBLE INNOVATION",
+      "registrantId": 320918,
+      "registrantName": "KOUNTOUPES DENHAM CARR & REID, LLC",
+      "amended": false,
+      "terminationDate": null,
+      "superseded": [],
+      "noActivity": false,
+      "amountKind": "income",
+      "amount": 90000.0,
+      "amountNote": null,
+      "ai": true,
+      "activities": [
+        {
+          "code": "CPI",
+          "issue": "Computer Industry",
+          "description": "Issues relating to safety, development and use of artificial intelligence.",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "House",
+            "Senate"
+          ],
+          "lobbyists": [
+            "David Peluso",
+            "Adam Hechavarria",
+            "MJ Kenny",
+            "Leslie Zelenko",
+            "Denise Northrup"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "BUD",
+          "issue": "Budget/Appropriations",
+          "description": "Issues related to artificial intelligence, data center usage and biosecurity in the Fiscal Year 2027 Appropriations bills.",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House"
+          ],
+          "lobbyists": [
+            "Adam Hechavarria",
+            "Leslie Zelenko"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "SCI",
+          "issue": "Science/Technology",
+          "description": "Issues related to biosecurity.",
+          "ai": false,
+          "aiDescription": null,
+          "entities": [
+            "House",
+            "Senate"
+          ],
+          "lobbyists": [
+            "Adam Hechavarria",
+            "Leslie Zelenko"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        }
+      ]
+    },
+    {
+      "slug": "future-of-life-institute",
+      "uuid": "c1544ee1-4cc3-498e-9412-1ca5ac891fb4",
+      "documentUrl": "https://lda.gov/filings/public/filing/c1544ee1-4cc3-498e-9412-1ca5ac891fb4/print/",
+      "posted": "2026-04-16T15:02:46-04:00",
+      "periodId": "2026-q1",
+      "clientId": 71907,
+      "clientName": "FUTURE OF LIFE INSTITUTE",
+      "registrantId": 401108759,
+      "registrantName": "BG ADVOCACY, LLC",
+      "amended": false,
+      "terminationDate": null,
+      "superseded": [],
+      "noActivity": false,
+      "amountKind": "income",
+      "amount": 12000.0,
+      "amountNote": null,
+      "ai": true,
+      "activities": [
+        {
+          "code": "SCI",
+          "issue": "Science/Technology",
+          "description": "Issues related to artificial intelligence policy, including AI safety, research, and governance",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House"
+          ],
+          "lobbyists": [
+            "Damara Catlett",
+            "Sydney Olay"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "LBR",
+          "issue": "Labor Issues/Antitrust/Workplace",
+          "description": "Issues related to artificial intelligence policy, including AI safety, research, and governance",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House"
+          ],
+          "lobbyists": [
+            "Damara Catlett",
+            "Sydney Olay"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        }
+      ]
+    },
+    {
+      "slug": "future-of-life-institute",
+      "uuid": "e87a138c-4bc2-4e39-a057-e933633d920a",
+      "documentUrl": "https://lda.gov/filings/public/filing/e87a138c-4bc2-4e39-a057-e933633d920a/print/",
+      "posted": "2026-03-26T16:56:33-04:00",
+      "periodId": "2026-q1",
+      "clientId": 57083,
+      "clientName": "FUTURE OF LIFE INSTITUTE",
+      "registrantId": 36105,
+      "registrantName": "DENTONS US LLP",
+      "amended": false,
+      "terminationDate": null,
+      "superseded": [],
+      "noActivity": false,
+      "amountKind": "income",
+      "amount": 90000.0,
+      "amountNote": null,
+      "ai": true,
+      "activities": [
+        {
+          "code": "SCI",
+          "issue": "Science/Technology",
+          "description": "Advocacy regarding artificial intelligence issues;",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House",
+            "Commerce - Dept of (DOC)",
+            "Energy - Dept of",
+            "State - Dept of (DOS)"
+          ],
+          "lobbyists": [
+            "Matthew Cutts",
+            "Callie Fuselier",
+            "Chris Fetzer",
+            "Elaine Hillgrove"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        }
+      ]
+    },
+    {
+      "slug": "americans-for-responsible-innovation",
+      "uuid": "e8ac77df-ac7a-473a-8366-87614685eae6",
+      "documentUrl": "https://lda.gov/filings/public/filing/e8ac77df-ac7a-473a-8366-87614685eae6/print/",
+      "posted": "2026-05-04T13:36:03-04:00",
+      "periodId": "2025-q4",
+      "clientId": 71710,
+      "clientName": "AMERICANS FOR RESPONSIBLE INNOVATION (ARI)",
+      "registrantId": 401110447,
+      "registrantName": "NEIL HILL GLOBAL STRATEGIES LLC",
+      "amended": false,
+      "terminationDate": null,
+      "superseded": [],
+      "noActivity": false,
+      "amountKind": "income",
+      "amount": 20000.0,
+      "amountNote": null,
+      "ai": true,
+      "activities": [
+        {
+          "code": "SCI",
+          "issue": "Science/Technology",
+          "description": "Federal regulation of artificial intelligence",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [],
+          "lobbyists": [
+            "Jonathan Hale",
+            "Narda Jones"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        }
+      ]
+    },
+    {
+      "slug": "code-org",
+      "uuid": "db885123-bef7-4fe0-af50-7e4dbf0764fa",
+      "documentUrl": "https://lda.gov/filings/public/filing/db885123-bef7-4fe0-af50-7e4dbf0764fa/print/",
+      "posted": "2026-04-08T17:05:35-04:00",
+      "periodId": "2025-q4",
+      "clientId": 179653,
+      "clientName": "CODE.ORG",
+      "registrantId": 297294,
+      "registrantName": "BOSE PUBLIC AFFAIRS GROUP",
+      "amended": false,
+      "terminationDate": "2025-12-01",
+      "superseded": [
+        "6fca2add-4ba4-4c9c-920b-c4763808dd48"
+      ],
+      "noActivity": false,
+      "amountKind": "income",
+      "amount": null,
+      "amountNote": "Less than $5,000",
+      "ai": true,
+      "activities": [
+        {
+          "code": "EDU",
+          "issue": "Education",
+          "description": "Support for a stand-alone bill that invests in state work on K-12 computer science and AI education",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House",
+            "Education - Dept of",
+            "White House Office"
+          ],
+          "lobbyists": [
+            "Della Cronin"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "BUD",
+          "issue": "Budget/Appropriations",
+          "description": "Targeted funding for computer science education in FY 2026 spending cycle; funds for teacher professional development and other STEM education funding sources",
+          "ai": false,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House"
+          ],
+          "lobbyists": [
+            "Della Cronin"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        }
+      ]
+    },
+    {
+      "slug": "public-knowledge",
+      "uuid": "603fa347-b923-4779-b316-440c81687ddd",
+      "documentUrl": "https://lda.gov/filings/public/filing/603fa347-b923-4779-b316-440c81687ddd/print/",
+      "posted": "2026-02-04T11:01:19-05:00",
+      "periodId": "2025-q4",
+      "clientId": 185295,
+      "clientName": "PUBLIC KNOWLEDGE",
+      "registrantId": 315012,
+      "registrantName": "PUBLIC KNOWLEDGE",
+      "amended": false,
+      "terminationDate": null,
+      "superseded": [],
+      "noActivity": false,
+      "amountKind": "expenses",
+      "amount": 13527.0,
+      "amountNote": null,
+      "ai": true,
+      "activities": [
+        {
+          "code": "SCI",
+          "issue": "Science/Technology",
+          "description": "Met with Reps. McClellan, Khanna, and Lieu to discuss AI preemption provisions in House bills.",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "House"
+          ],
+          "lobbyists": [
+            "Sara Collins"
+          ],
+          "memberIds": [
+            "M001227",
+            "K000389",
+            "L000582"
+          ],
+          "aiMemberIds": [
+            "M001227",
+            "K000389",
+            "L000582"
+          ],
+          "billSlugs": []
+        },
+        {
+          "code": "TEC",
+          "issue": "Telecommunications",
+          "description": "Met with House Energy and Commerce Staff (majority and minority): Senate Commerce Staff (majority and minority); as well as individual offices such as Reps. Trahan, Menendez, and McClellan; as well as Sens. Schumer, Lujan, and Fischer.\nThere was discussion of changes to the BEAD program, Universal Service Fund, and Spectrum Auction matters.\nWe also met with the staff of the Commissioners Carr, Trusty, and Gomez.",
+          "ai": false,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House",
+            "Federal Communications Commission (FCC)"
+          ],
+          "lobbyists": [
+            "Nathalie Purser"
+          ],
+          "memberIds": [
+            "T000482",
+            "M001226",
+            "M001227",
+            "S000148",
+            "L000570",
+            "F000463"
+          ],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "CPT",
+          "issue": "Copyright/Patent/Trademark",
+          "description": "PRO Codes Act - Met with Reps. Nadler, Correa, House Judiciary minority staff\nHR 6028 - Met with Rep. Loudermilk, Lee, Griffith and House Administration minority staff\nSite Blocking (including BlockBEARD) - Send. Tillis and Padilla; Reps. Correa, Kiley, Fitzgerald, McClintok, Fry, and Gill",
+          "ai": false,
+          "aiDescription": null,
+          "entities": [
+            "House",
+            "Senate"
+          ],
+          "lobbyists": [
+            "Patrick Gallaher"
+          ],
+          "memberIds": [
+            "N000002",
+            "C001110",
+            "L000583",
+            "G000568",
+            "T000476",
+            "P000145",
+            "K000401",
+            "F000471",
+            "F000478",
+            "G000603"
+          ],
+          "aiMemberIds": [],
+          "billSlugs": []
+        }
+      ]
+    },
+    {
+      "slug": "americans-for-responsible-innovation",
+      "uuid": "b4ea86c7-5666-45dc-a8f1-ba5c5efeba05",
+      "documentUrl": "https://lda.gov/filings/public/filing/b4ea86c7-5666-45dc-a8f1-ba5c5efeba05/print/",
+      "posted": "2026-01-20T19:03:04-05:00",
+      "periodId": "2025-q4",
+      "clientId": 59694,
+      "clientName": "AMERICANS FOR RESPONSIBLE INNOVATION",
+      "registrantId": 401108415,
+      "registrantName": "AMERICANS FOR RESPONSIBLE INNOVATION",
+      "amended": false,
+      "terminationDate": null,
+      "superseded": [],
+      "noActivity": false,
+      "amountKind": "expenses",
+      "amount": 470000.0,
+      "amountNote": null,
+      "ai": true,
+      "activities": [
+        {
+          "code": "CPI",
+          "issue": "Computer Industry",
+          "description": "Issues related to the responsible governance of artificial intelligence and other emerging technologies.",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House"
+          ],
+          "lobbyists": [
+            "Douglass Calidas",
+            "Mitchell Kominsky",
+            "Annika Olson",
+            "Sarah Kessel",
+            "Evan Sarnor"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "SCI",
+          "issue": "Science/Technology",
+          "description": "Issues related to the responsible governance of artificial intelligence and other emerging technologies.",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House"
+          ],
+          "lobbyists": [
+            "Douglass Calidas",
+            "Mitchell Kominsky",
+            "Annika Olson",
+            "Sarah Kessel",
+            "Evan Sarnor"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "BUD",
+          "issue": "Budget/Appropriations",
+          "description": "Issues related to artificial intelligence",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House"
+          ],
+          "lobbyists": [
+            "Douglass Calidas",
+            "Mitchell Kominsky",
+            "Annika Olson",
+            "Sarah Kessel",
+            "Evan Sarnor"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "TRD",
+          "issue": "Trade (domestic/foreign)",
+          "description": "Issues related to artificial intelligence and export controls.",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House",
+            "Commerce - Dept of (DOC)"
+          ],
+          "lobbyists": [
+            "Douglass Calidas",
+            "Mitchell Kominsky",
+            "Annika Olson",
+            "Sarah Kessel",
+            "Evan Sarnor"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "HOM",
+          "issue": "Homeland Security",
+          "description": "Issues related to artificial intelligence and national security",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House"
+          ],
+          "lobbyists": [
+            "Douglass Calidas",
+            "Mitchell Kominsky",
+            "Annika Olson",
+            "Sarah Kessel",
+            "Evan Sarnor"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "FOR",
+          "issue": "Foreign Relations",
+          "description": "Issues related to artificial intelligence and national security",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House"
+          ],
+          "lobbyists": [
+            "Douglass Calidas",
+            "Mitchell Kominsky",
+            "Annika Olson",
+            "Sarah Kessel",
+            "Evan Sarnor"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "MED",
+          "issue": "Medical/Disease Research/Clinical Labs",
+          "description": "Issues related to gene synthesis and national security",
+          "ai": false,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House",
+            "Office of Science & Technology Policy (OSTP)"
+          ],
+          "lobbyists": [
+            "Douglass Calidas",
+            "Mitchell Kominsky",
+            "Scott Weathers",
+            "Annika Olson",
+            "Sarah Kessel",
+            "Evan Sarnor"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        }
+      ]
+    },
+    {
+      "slug": "americans-for-responsible-innovation",
+      "uuid": "0b1c3890-e922-4b21-bfad-fbe728f27198",
+      "documentUrl": "https://lda.gov/filings/public/filing/0b1c3890-e922-4b21-bfad-fbe728f27198/print/",
+      "posted": "2026-01-20T10:38:02-05:00",
+      "periodId": "2025-q4",
+      "clientId": 66454,
+      "clientName": "AMERICANS FOR RESPONSIBLE INNOVATION",
+      "registrantId": 296271,
+      "registrantName": "MINDSET ADVOCACY, LLC",
+      "amended": false,
+      "terminationDate": null,
+      "superseded": [],
+      "noActivity": false,
+      "amountKind": "income",
+      "amount": 80000.0,
+      "amountNote": null,
+      "ai": true,
+      "activities": [
+        {
+          "code": "BUD",
+          "issue": "Budget/Appropriations",
+          "description": "Issues related to artificial intelligence",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House"
+          ],
+          "lobbyists": [
+            "Rick Dearborn",
+            "Zach Ostro"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "SCI",
+          "issue": "Science/Technology",
+          "description": "Issues related to the responsible governance of artificial intelligence and other emerging technologies",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House"
+          ],
+          "lobbyists": [
+            "Rick Dearborn",
+            "Zach Ostro"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "CPI",
+          "issue": "Computer Industry",
+          "description": "Issues related to the responsible governance of artificial intelligence and other emerging technologies",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House"
+          ],
+          "lobbyists": [
+            "Rick Dearborn",
+            "Zach Ostro"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        }
+      ]
+    },
+    {
+      "slug": "americans-for-responsible-innovation",
+      "uuid": "3469f8f0-b39c-4536-9591-fb4d55bdc8b2",
+      "documentUrl": "https://lda.gov/filings/public/filing/3469f8f0-b39c-4536-9591-fb4d55bdc8b2/print/",
+      "posted": "2026-01-14T15:51:27-05:00",
+      "periodId": "2025-q4",
+      "clientId": 59683,
+      "clientName": "AMERICANS FOR RESPONSIBLE INNOVATION",
+      "registrantId": 320918,
+      "registrantName": "KOUNTOUPES DENHAM CARR & REID, LLC",
+      "amended": false,
+      "terminationDate": null,
+      "superseded": [],
+      "noActivity": false,
+      "amountKind": "income",
+      "amount": 90000.0,
+      "amountNote": null,
+      "ai": true,
+      "activities": [
+        {
+          "code": "CPI",
+          "issue": "Computer Industry",
+          "description": "Issues relating to safety, development and use of artificial intelligence.",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "House",
+            "Senate"
+          ],
+          "lobbyists": [
+            "Lisa Kountoupes",
+            "David Peluso",
+            "Adam Hechavarria",
+            "MJ Kenny",
+            "Leslie Zelenko",
+            "Denise Mousouris"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "SCI",
+          "issue": "Science/Technology",
+          "description": "Issues relating to safety, development and use of artificial intelligence.",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "House",
+            "Senate"
+          ],
+          "lobbyists": [
+            "Lisa Kountoupes",
+            "David Peluso",
+            "Adam Hechavarria",
+            "MJ Kenny",
+            "Leslie Zelenko",
+            "Denise Mousouris"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "BUD",
+          "issue": "Budget/Appropriations",
+          "description": "Issues related to artificial intelligence and the Fiscal Year 2026 Commerce-Justice-State Appropriations bill.",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [],
+          "lobbyists": [
+            "Lisa Kountoupes",
+            "David Peluso",
+            "Adam Hechavarria",
+            "M J Kenny",
+            "Leslie Zelenko",
+            "Denise Mousouris"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        }
+      ]
+    },
+    {
+      "slug": "future-of-life-institute",
+      "uuid": "eb5af7c4-de5d-4c3f-ba8b-6b6fc6abb825",
+      "documentUrl": "https://lda.gov/filings/public/filing/eb5af7c4-de5d-4c3f-ba8b-6b6fc6abb825/print/",
+      "posted": "2026-01-09T14:09:44-05:00",
+      "periodId": "2025-q4",
+      "clientId": 57083,
+      "clientName": "FUTURE OF LIFE INSTITUTE",
+      "registrantId": 36105,
+      "registrantName": "DENTONS US LLP",
+      "amended": false,
+      "terminationDate": null,
+      "superseded": [],
+      "noActivity": false,
+      "amountKind": "income",
+      "amount": 90000.0,
+      "amountNote": null,
+      "ai": true,
+      "activities": [
+        {
+          "code": "SCI",
+          "issue": "Science/Technology",
+          "description": "Advocacy regarding artificial intelligence issues;",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House",
+            "Commerce - Dept of (DOC)",
+            "Energy - Dept of",
+            "State - Dept of (DOS)"
+          ],
+          "lobbyists": [
+            "Matthew Cutts",
+            "Callie Fuselier",
+            "Chris Fetzer",
+            "Elaine Hillgrove"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        }
+      ]
+    },
+    {
+      "slug": "public-knowledge",
+      "uuid": "b9932cd2-6c32-4d07-9f67-a77f50e6aa81",
+      "documentUrl": "https://lda.gov/filings/public/filing/b9932cd2-6c32-4d07-9f67-a77f50e6aa81/print/",
+      "posted": "2025-11-17T10:51:45-05:00",
+      "periodId": "2025-q3",
+      "clientId": 185295,
+      "clientName": "PUBLIC KNOWLEDGE",
+      "registrantId": 315012,
+      "registrantName": "PUBLIC KNOWLEDGE",
+      "amended": false,
+      "terminationDate": null,
+      "superseded": [],
+      "noActivity": false,
+      "amountKind": "expenses",
+      "amount": 25769.0,
+      "amountNote": null,
+      "ai": true,
+      "activities": [
+        {
+          "code": "SCI",
+          "issue": "Science/Technology",
+          "description": "Met with Reps. Obernolte, Rep. Leiu, Rep. Beyer, Rep. McClellan, and others to discuss AI regulation and preemption bills.\nDiscussed App Store Freedom Act with Rep. Trahan.",
+          "ai": true,
+          "aiDescription": "Met with Reps. Obernolte, Rep. Leiu, Rep. Beyer, Rep. McClellan, and others to discuss AI regulation and preemption bills.",
+          "entities": [
+            "House"
+          ],
+          "lobbyists": [
+            "Sara Collins"
+          ],
+          "memberIds": [
+            "O000019",
+            "B001292",
+            "M001227",
+            "T000482"
+          ],
+          "aiMemberIds": [
+            "O000019",
+            "B001292",
+            "M001227"
+          ],
+          "billSlugs": []
+        },
+        {
+          "code": "TEC",
+          "issue": "Telecommunications",
+          "description": "Met with House Energy and Commerce Staff (majority and minority): Senate Commerce Staff (majority and minority); as well as individual offices such as Reps. Trahan, Menendez, and Kelly; as well as Sens. Schumer, Lujan, and Fischer.\nThere was discussion of changes to the BEAD program, Universal Service Fund, and Spectrum Auction matters.\nWe also met with the staff of the Commissioners Carr, Trusty, and Gomez.",
+          "ai": false,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House",
+            "Federal Communications Commission (FCC)"
+          ],
+          "lobbyists": [
+            "Nathalie Purser"
+          ],
+          "memberIds": [
+            "T000482",
+            "M001226",
+            "S000148",
+            "L000570",
+            "F000463"
+          ],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "CPT",
+          "issue": "Copyright/Patent/Trademark",
+          "description": "Spoke with minority staff of House Judiciary, as well as offices like Reps. Scanlon, Correa, and Nadler.\nPRO CODES Act Discussed",
+          "ai": false,
+          "aiDescription": null,
+          "entities": [
+            "House"
+          ],
+          "lobbyists": [
+            "Patrick Gallaher"
+          ],
+          "memberIds": [
+            "S001205",
+            "C001110",
+            "N000002"
+          ],
+          "aiMemberIds": [],
+          "billSlugs": []
+        }
+      ]
+    },
+    {
+      "slug": "americans-for-responsible-innovation",
+      "uuid": "6c6a29a9-c1cc-4a9e-9915-ee2ceab8947c",
+      "documentUrl": "https://lda.gov/filings/public/filing/6c6a29a9-c1cc-4a9e-9915-ee2ceab8947c/print/",
+      "posted": "2025-10-20T18:11:21-04:00",
+      "periodId": "2025-q3",
+      "clientId": 59694,
+      "clientName": "AMERICANS FOR RESPONSIBLE INNOVATION",
+      "registrantId": 401108415,
+      "registrantName": "AMERICANS FOR RESPONSIBLE INNOVATION",
+      "amended": false,
+      "terminationDate": null,
+      "superseded": [],
+      "noActivity": false,
+      "amountKind": "expenses",
+      "amount": 450000.0,
+      "amountNote": null,
+      "ai": true,
+      "activities": [
+        {
+          "code": "CPI",
+          "issue": "Computer Industry",
+          "description": "Issues related to the responsible governance of artificial intelligence and other emerging technologies.",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House"
+          ],
+          "lobbyists": [
+            "Douglass Calidas",
+            "Mitchell Kominsky",
+            "Annika Olson"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "SCI",
+          "issue": "Science/Technology",
+          "description": "Issues related to the responsible governance of artificial intelligence and other emerging technologies.",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House"
+          ],
+          "lobbyists": [
+            "Douglass Calidas",
+            "Mitchell Kominsky",
+            "Annika Olson"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "BUD",
+          "issue": "Budget/Appropriations",
+          "description": "Issues related to artificial intelligence",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House"
+          ],
+          "lobbyists": [
+            "Douglass Calidas",
+            "Mitchell Kominsky",
+            "Annika Olson"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "TRD",
+          "issue": "Trade (domestic/foreign)",
+          "description": "Issues related to artificial intelligence and export controls.",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House",
+            "Commerce - Dept of (DOC)"
+          ],
+          "lobbyists": [
+            "Douglass Calidas",
+            "Mitchell Kominsky",
+            "Annika Olson"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "MED",
+          "issue": "Medical/Disease Research/Clinical Labs",
+          "description": "Issues related to gene synthesis and national security",
+          "ai": false,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House",
+            "Office of Science & Technology Policy (OSTP)"
+          ],
+          "lobbyists": [
+            "Douglass Calidas",
+            "Mitchell Kominsky",
+            "Scott Weathers",
+            "Annika Olson"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        }
+      ]
+    },
+    {
+      "slug": "code-org",
+      "uuid": "4c0f0106-635b-4bf4-94bc-4679c35db021",
+      "documentUrl": "https://lda.gov/filings/public/filing/4c0f0106-635b-4bf4-94bc-4679c35db021/print/",
+      "posted": "2025-10-20T10:18:55-04:00",
+      "periodId": "2025-q3",
+      "clientId": 179653,
+      "clientName": "CODE.ORG",
+      "registrantId": 297294,
+      "registrantName": "BOSE PUBLIC AFFAIRS GROUP",
+      "amended": false,
+      "terminationDate": null,
+      "superseded": [],
+      "noActivity": false,
+      "amountKind": "income",
+      "amount": null,
+      "amountNote": "Less than $5,000",
+      "ai": true,
+      "activities": [
+        {
+          "code": "EDU",
+          "issue": "Education",
+          "description": "Support for a stand-alone bill that invests in state work on K-12 computer science and AI education",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House",
+            "Education - Dept of",
+            "White House Office"
+          ],
+          "lobbyists": [
+            "Della Cronin"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "BUD",
+          "issue": "Budget/Appropriations",
+          "description": "Targeted funding for computer science education in FY 2026 spending cycle; funds for teacher professional development and other STEM education funding sources",
+          "ai": false,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House"
+          ],
+          "lobbyists": [
+            "Della Cronin"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        }
+      ]
+    },
+    {
+      "slug": "americans-for-responsible-innovation",
+      "uuid": "e5d029bb-f2f8-4e9f-b199-f579d61f00f7",
+      "documentUrl": "https://lda.gov/filings/public/filing/e5d029bb-f2f8-4e9f-b199-f579d61f00f7/print/",
+      "posted": "2025-10-20T10:05:48-04:00",
+      "periodId": "2025-q3",
+      "clientId": 66454,
+      "clientName": "AMERICANS FOR RESPONSIBLE INNOVATION",
+      "registrantId": 296271,
+      "registrantName": "MINDSET ADVOCACY, LLC",
+      "amended": false,
+      "terminationDate": null,
+      "superseded": [],
+      "noActivity": false,
+      "amountKind": "income",
+      "amount": 80000.0,
+      "amountNote": null,
+      "ai": true,
+      "activities": [
+        {
+          "code": "BUD",
+          "issue": "Budget/Appropriations",
+          "description": "Issues related to artificial intelligence",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House"
+          ],
+          "lobbyists": [
+            "Rick Dearborn",
+            "Zach Ostro"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "SCI",
+          "issue": "Science/Technology",
+          "description": "Issues related to the responsible governance of artificial intelligence and other emerging technologies",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House"
+          ],
+          "lobbyists": [
+            "Rick Dearborn",
+            "Zach Ostro"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "CPI",
+          "issue": "Computer Industry",
+          "description": "Issues related to the responsible governance of artificial intelligence and other emerging technologies",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House"
+          ],
+          "lobbyists": [
+            "Rick Dearborn",
+            "Zach Ostro"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        }
+      ]
+    },
+    {
+      "slug": "americans-for-responsible-innovation",
+      "uuid": "b4bbd32f-c834-4d08-9a89-5a9c3fecb804",
+      "documentUrl": "https://lda.gov/filings/public/filing/b4bbd32f-c834-4d08-9a89-5a9c3fecb804/print/",
+      "posted": "2025-10-16T15:40:58-04:00",
+      "periodId": "2025-q3",
+      "clientId": 59683,
+      "clientName": "AMERICANS FOR RESPONSIBLE INNOVATION",
+      "registrantId": 320918,
+      "registrantName": "KOUNTOUPES DENHAM CARR & REID, LLC",
+      "amended": false,
+      "terminationDate": null,
+      "superseded": [],
+      "noActivity": false,
+      "amountKind": "income",
+      "amount": 90000.0,
+      "amountNote": null,
+      "ai": true,
+      "activities": [
+        {
+          "code": "CPI",
+          "issue": "Computer Industry",
+          "description": "Issues relating to safety, development and use of artificial intelligence.",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "House",
+            "Senate"
+          ],
+          "lobbyists": [
+            "Lisa Kountoupes",
+            "David Peluso",
+            "Adam Hechavarria",
+            "MJ Kenny",
+            "Leslie Zelenko",
+            "Denise Mousouris"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "SCI",
+          "issue": "Science/Technology",
+          "description": "Issues relating to safety, development and use of artificial intelligence.",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "House",
+            "Senate"
+          ],
+          "lobbyists": [
+            "Lisa Kountoupes",
+            "David Peluso",
+            "Adam Hechavarria",
+            "MJ Kenny",
+            "Leslie Zelenko",
+            "Denise Mousouris"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "BUD",
+          "issue": "Budget/Appropriations",
+          "description": "Issues related to artificial intelligence and the Fiscal Year 2026 Commerce-Justice-State Appropriations bill.",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [],
+          "lobbyists": [
+            "Lisa Kountoupes",
+            "David Peluso",
+            "Adam Hechavarria",
+            "M J Kenny",
+            "Leslie Zelenko",
+            "Denise Mousouris"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        }
+      ]
+    },
+    {
+      "slug": "future-of-life-institute",
+      "uuid": "2a7a6b50-0869-4993-bd1d-8f348f41945b",
+      "documentUrl": "https://lda.gov/filings/public/filing/2a7a6b50-0869-4993-bd1d-8f348f41945b/print/",
+      "posted": "2025-10-15T15:57:22-04:00",
+      "periodId": "2025-q3",
+      "clientId": 57083,
+      "clientName": "FUTURE OF LIFE INSTITUTE",
+      "registrantId": 36105,
+      "registrantName": "DENTONS US LLP",
+      "amended": false,
+      "terminationDate": null,
+      "superseded": [],
+      "noActivity": false,
+      "amountKind": "income",
+      "amount": 90000.0,
+      "amountNote": null,
+      "ai": true,
+      "activities": [
+        {
+          "code": "SCI",
+          "issue": "Science/Technology",
+          "description": "Advocacy regarding artificial intelligence issues;",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House",
+            "Commerce - Dept of (DOC)",
+            "Energy - Dept of",
+            "State - Dept of (DOS)"
+          ],
+          "lobbyists": [
+            "Matthew Cutts",
+            "Callie Fuselier",
+            "Chris Fetzer",
+            "Elaine Hillgrove"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        }
+      ]
+    },
+    {
+      "slug": "public-knowledge",
+      "uuid": "e0ba7eaa-8300-434f-921b-2a526935db46",
+      "documentUrl": "https://lda.gov/filings/public/filing/e0ba7eaa-8300-434f-921b-2a526935db46/print/",
+      "posted": "2026-02-11T10:46:28-05:00",
+      "periodId": "2025-q2",
+      "clientId": 185295,
+      "clientName": "PUBLIC KNOWLEDGE",
+      "registrantId": 315012,
+      "registrantName": "PUBLIC KNOWLEDGE",
+      "amended": true,
+      "terminationDate": null,
+      "superseded": [
+        "e516a055-bdca-4268-b295-73850c1d1d78"
+      ],
+      "noActivity": false,
+      "amountKind": "expenses",
+      "amount": 34535.0,
+      "amountNote": null,
+      "ai": false,
+      "activities": [
+        {
+          "code": "TEC",
+          "issue": "Telecommunications",
+          "description": "Met with House Energy and Commerce Staff (majority and minority): Senate Commerce Staff (majority and minority); as well as individual offices such Reps. Barragan, Williams, and Matsui; and Sens. Cantwell, Lujan, and Warner.\nThere was discussion of changes to the BEAD program, Universal Service Fund, and Spectrum Auction matters.\nWe also met with the staff of the Commissioners Carr, Trusty, and Gomez.",
+          "ai": false,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House",
+            "Federal Communications Commission (FCC)"
+          ],
+          "lobbyists": [
+            "Nathalie Purser"
+          ],
+          "memberIds": [
+            "B001300",
+            "M001163",
+            "C000127",
+            "L000570",
+            "W000805"
+          ],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "CPT",
+          "issue": "Copyright/Patent/Trademark",
+          "description": "Spoke with House Energy and Commerce Staff (majority), as well as individual offices like Rep. Swalwell, Rep. Fry, and Sen. Neguse; as well as Senate offices like Sen. Lummis, Sen. Cantwell, and Sen. Blunt Rochester.\nDiscussed draft American Copyright Protection Act, COPIED Act, and No FAKES Act, as well as discussing the current circumstances at the Copyright Office.",
+          "ai": false,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House"
+          ],
+          "lobbyists": [
+            "Patrick Gallaher"
+          ],
+          "memberIds": [
+            "S001193",
+            "F000478",
+            "L000571",
+            "C000127",
+            "B001303"
+          ],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "SCI",
+          "issue": "Science/Technology",
+          "description": "Met with Sen. Klobuchar's office to discuss age verification and online safety.\nMet with Sen. Lujan, Sen. Blunt Rochester, Sen. Schatz, and Sen. Sheehy to discuss the proposed reforms to Section 230.",
+          "ai": false,
+          "aiDescription": null,
+          "entities": [
+            "Senate"
+          ],
+          "lobbyists": [
+            "Sara Collins",
+            "L'Allegro Smith"
+          ],
+          "memberIds": [
+            "K000367",
+            "L000570",
+            "B001303",
+            "S001194",
+            "S001232"
+          ],
+          "aiMemberIds": [],
+          "billSlugs": []
+        }
+      ]
+    },
+    {
+      "slug": "americans-for-responsible-innovation",
+      "uuid": "f53fa320-6978-4562-a852-6e1e46854727",
+      "documentUrl": "https://lda.gov/filings/public/filing/f53fa320-6978-4562-a852-6e1e46854727/print/",
+      "posted": "2025-07-21T18:05:11-04:00",
+      "periodId": "2025-q2",
+      "clientId": 59694,
+      "clientName": "AMERICANS FOR RESPONSIBLE INNOVATION",
+      "registrantId": 401108415,
+      "registrantName": "AMERICANS FOR RESPONSIBLE INNOVATION",
+      "amended": false,
+      "terminationDate": null,
+      "superseded": [],
+      "noActivity": false,
+      "amountKind": "expenses",
+      "amount": 330000.0,
+      "amountNote": null,
+      "ai": true,
+      "activities": [
+        {
+          "code": "CPI",
+          "issue": "Computer Industry",
+          "description": "Issues related to the responsible governance of artificial intelligence and other emerging technologies.",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House"
+          ],
+          "lobbyists": [
+            "Douglass Calidas",
+            "Satya Thallam",
+            "Mitchell Kominsky"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "SCI",
+          "issue": "Science/Technology",
+          "description": "Issues related to the responsible governance of artificial intelligence and other emerging technologies.",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House"
+          ],
+          "lobbyists": [
+            "Douglass Calidas",
+            "Satya Thallam",
+            "Mitchell Kominsky"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "BUD",
+          "issue": "Budget/Appropriations",
+          "description": "Issues related to artificial intelligence and H.R. 1",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House"
+          ],
+          "lobbyists": [
+            "Douglass Calidas",
+            "Satya Thallam",
+            "Mitchell Kominsky"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": [
+            "hr1"
+          ]
+        },
+        {
+          "code": "TRD",
+          "issue": "Trade (domestic/foreign)",
+          "description": "Issues related to artificial intelligence and export controls.",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House",
+            "Commerce - Dept of (DOC)"
+          ],
+          "lobbyists": [
+            "Douglass Calidas",
+            "Satya Thallam",
+            "Mitchell Kominsky"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "CSP",
+          "issue": "Consumer Issues/Safety/Products",
+          "description": "Issues related to S.146 (TAKE IT DOWN Act) and artificial intelligence.",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House"
+          ],
+          "lobbyists": [
+            "Douglass Calidas",
+            "Satya Thallam",
+            "Mitchell Kominsky"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": [
+            "s146"
+          ]
+        },
+        {
+          "code": "MED",
+          "issue": "Medical/Disease Research/Clinical Labs",
+          "description": "Issues related to gene synthesis and national security",
+          "ai": false,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House"
+          ],
+          "lobbyists": [
+            "Douglass Calidas",
+            "Satya Thallam",
+            "Mitchell Kominsky",
+            "Scott Weathers"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        }
+      ]
+    },
+    {
+      "slug": "code-org",
+      "uuid": "eb5520fa-c402-4039-b5de-53f9afd694a5",
+      "documentUrl": "https://lda.gov/filings/public/filing/eb5520fa-c402-4039-b5de-53f9afd694a5/print/",
+      "posted": "2025-07-21T15:07:10-04:00",
+      "periodId": "2025-q2",
+      "clientId": 179653,
+      "clientName": "CODE.ORG",
+      "registrantId": 297294,
+      "registrantName": "BOSE PUBLIC AFFAIRS GROUP",
+      "amended": false,
+      "terminationDate": null,
+      "superseded": [],
+      "noActivity": false,
+      "amountKind": "income",
+      "amount": null,
+      "amountNote": "Less than $5,000",
+      "ai": true,
+      "activities": [
+        {
+          "code": "EDU",
+          "issue": "Education",
+          "description": "Support for a stand-alone bill that invests in state work on K-12 computer science and AI education",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House",
+            "Education - Dept of",
+            "White House Office"
+          ],
+          "lobbyists": [
+            "Della Cronin"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "BUD",
+          "issue": "Budget/Appropriations",
+          "description": "Targeted funding for computer science education in FY 2025 and 2026 spending cycle; funds for teacher professional development and other STEM education funding sources",
+          "ai": false,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House"
+          ],
+          "lobbyists": [
+            "Della Cronin"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        }
+      ]
+    },
+    {
+      "slug": "americans-for-responsible-innovation",
+      "uuid": "3e7e9c34-616e-491d-9011-ba2c889aaaed",
+      "documentUrl": "https://lda.gov/filings/public/filing/3e7e9c34-616e-491d-9011-ba2c889aaaed/print/",
+      "posted": "2025-07-21T11:32:04-04:00",
+      "periodId": "2025-q2",
+      "clientId": 66454,
+      "clientName": "AMERICANS FOR RESPONSIBLE INNOVATION",
+      "registrantId": 296271,
+      "registrantName": "MINDSET ADVOCACY, LLC",
+      "amended": false,
+      "terminationDate": null,
+      "superseded": [],
+      "noActivity": false,
+      "amountKind": "income",
+      "amount": 80000.0,
+      "amountNote": null,
+      "ai": true,
+      "activities": [
+        {
+          "code": "BUD",
+          "issue": "Budget/Appropriations",
+          "description": "Issues related to artificial intelligence and the H.R. 1",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House"
+          ],
+          "lobbyists": [
+            "Rick Dearborn",
+            "Zach Ostro"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": [
+            "hr1"
+          ]
+        },
+        {
+          "code": "SCI",
+          "issue": "Science/Technology",
+          "description": "Issues related to the responsible governance of artificial intelligence and other emerging technologies",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House"
+          ],
+          "lobbyists": [
+            "Rick Dearborn",
+            "Zach Ostro"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "CPI",
+          "issue": "Computer Industry",
+          "description": "Issues related to the responsible governance of artificial intelligence and other emerging technologies",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House"
+          ],
+          "lobbyists": [
+            "Rick Dearborn",
+            "Zach Ostro"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        }
+      ]
+    },
+    {
+      "slug": "americans-for-responsible-innovation",
+      "uuid": "c48933b2-184d-4f39-bc33-13e5ef24195c",
+      "documentUrl": "https://lda.gov/filings/public/filing/c48933b2-184d-4f39-bc33-13e5ef24195c/print/",
+      "posted": "2025-07-17T11:53:41-04:00",
+      "periodId": "2025-q2",
+      "clientId": 59683,
+      "clientName": "AMERICANS FOR RESPONSIBLE INNOVATION",
+      "registrantId": 320918,
+      "registrantName": "KOUNTOUPES DENHAM CARR & REID, LLC",
+      "amended": false,
+      "terminationDate": null,
+      "superseded": [],
+      "noActivity": false,
+      "amountKind": "income",
+      "amount": 90000.0,
+      "amountNote": null,
+      "ai": true,
+      "activities": [
+        {
+          "code": "CPI",
+          "issue": "Computer Industry",
+          "description": "Issues relating to safety, development and use of artificial intelligence.",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "House",
+            "Senate"
+          ],
+          "lobbyists": [
+            "Lisa Kountoupes",
+            "David Peluso",
+            "Adam Hechavarria",
+            "MJ Kenny",
+            "Leslie Zelenko",
+            "Denise Mousouris"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "SCI",
+          "issue": "Science/Technology",
+          "description": "Issues relating to safety, development and use of artificial intelligence.",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "House",
+            "Senate"
+          ],
+          "lobbyists": [
+            "Lisa Kountoupes",
+            "David Peluso",
+            "Adam Hechavarria",
+            "MJ Kenny",
+            "Leslie Zelenko",
+            "Denise Mousouris"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "BUD",
+          "issue": "Budget/Appropriations",
+          "description": "Issues related to artificial intelligence and the Fiscal Year 2026 Commerce-Justice-State Appropriations bill.",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "House",
+            "Senate"
+          ],
+          "lobbyists": [
+            "Lisa Kountoupes",
+            "David Peluso",
+            "Adam Hechavarria",
+            "M J Kenny",
+            "Leslie Zelenko",
+            "Denise Mousouris"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        }
+      ]
+    },
+    {
+      "slug": "future-of-life-institute",
+      "uuid": "329c0d11-ddb2-4295-a424-140cbefa8ec3",
+      "documentUrl": "https://lda.gov/filings/public/filing/329c0d11-ddb2-4295-a424-140cbefa8ec3/print/",
+      "posted": "2025-07-14T16:50:11-04:00",
+      "periodId": "2025-q2",
+      "clientId": 57083,
+      "clientName": "FUTURE OF LIFE INSTITUTE",
+      "registrantId": 36105,
+      "registrantName": "DENTONS US LLP",
+      "amended": false,
+      "terminationDate": null,
+      "superseded": [],
+      "noActivity": false,
+      "amountKind": "income",
+      "amount": 90000.0,
+      "amountNote": null,
+      "ai": true,
+      "activities": [
+        {
+          "code": "SCI",
+          "issue": "Science/Technology",
+          "description": "Advocacy regarding artificial intelligence issues;",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House",
+            "Commerce - Dept of (DOC)",
+            "Energy - Dept of",
+            "State - Dept of (DOS)"
+          ],
+          "lobbyists": [
+            "Matthew Cutts",
+            "Callie Fuselier",
+            "Chris Fetzer",
+            "Elaine Hillgrove"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        }
+      ]
+    },
+    {
+      "slug": "public-knowledge",
+      "uuid": "fd866c73-e01d-4480-af83-032fd562ad06",
+      "documentUrl": "https://lda.gov/filings/public/filing/fd866c73-e01d-4480-af83-032fd562ad06/print/",
+      "posted": "2025-05-12T10:59:24-04:00",
+      "periodId": "2025-q1",
+      "clientId": 185295,
+      "clientName": "PUBLIC KNOWLEDGE",
+      "registrantId": 315012,
+      "registrantName": "PUBLIC KNOWLEDGE",
+      "amended": false,
+      "terminationDate": null,
+      "superseded": [],
+      "noActivity": false,
+      "amountKind": "expenses",
+      "amount": 19057.0,
+      "amountNote": null,
+      "ai": false,
+      "activities": [
+        {
+          "code": "TEC",
+          "issue": "Telecommunications",
+          "description": "Met with House Energy and Commerce Staff (majority and minority): Senate Commerce Staff (majority and minority); as well as individual offices such Reps. Barragan, Williams, and Matsui; and Sens. Cantwell, Lujan, and Warner.\nThere was discussion of the Plan for Broadband Act, SPEED Up Broadband Deployment Act, and Rural Broadband Protection Act.",
+          "ai": false,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House",
+            "Federal Communications Commission (FCC)"
+          ],
+          "lobbyists": [
+            "Nathalie Purser"
+          ],
+          "memberIds": [
+            "B001300",
+            "M001163",
+            "C000127",
+            "L000570",
+            "W000805"
+          ],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "CPT",
+          "issue": "Copyright/Patent/Trademark",
+          "description": "Spoke with House Judiciary Staff (majority and minority), as well as individual offices like Rep. Khanna, Rep. Jayapal, and Sen. Klobuchar\nHR 791 - Foreign Anti-Digital Piracy Act was discussed, as well as topics like digital ownership",
+          "ai": false,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House"
+          ],
+          "lobbyists": [
+            "Patrick Gallaher"
+          ],
+          "memberIds": [
+            "K000389",
+            "J000298",
+            "K000367"
+          ],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "SCI",
+          "issue": "Science/Technology",
+          "description": "Met with individual Senate offices like Duckworth, Scmitt, and Lujan to discuss the Kids Off Social Media Act\nMet with House Energy and Commerce Majority and Minority staff to discuss possible avenues for comprehensive privacy legislation",
+          "ai": false,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House"
+          ],
+          "lobbyists": [
+            "Sara Collins",
+            "L'Allegro Smith"
+          ],
+          "memberIds": [
+            "D000622",
+            "L000570"
+          ],
+          "aiMemberIds": [],
+          "billSlugs": []
+        }
+      ]
+    },
+    {
+      "slug": "americans-for-responsible-innovation",
+      "uuid": "51ebf5c8-b72a-41c6-a6e8-7df9036d96a1",
+      "documentUrl": "https://lda.gov/filings/public/filing/51ebf5c8-b72a-41c6-a6e8-7df9036d96a1/print/",
+      "posted": "2025-04-21T13:28:39-04:00",
+      "periodId": "2025-q1",
+      "clientId": 59694,
+      "clientName": "AMERICANS FOR RESPONSIBLE INNOVATION",
+      "registrantId": 401108415,
+      "registrantName": "AMERICANS FOR RESPONSIBLE INNOVATION",
+      "amended": false,
+      "terminationDate": null,
+      "superseded": [],
+      "noActivity": false,
+      "amountKind": "expenses",
+      "amount": 260000.0,
+      "amountNote": null,
+      "ai": true,
+      "activities": [
+        {
+          "code": "CPI",
+          "issue": "Computer Industry",
+          "description": "Issues related to the responsible governance of artificial intelligence and other emerging technologies.",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House"
+          ],
+          "lobbyists": [
+            "Douglass Calidas",
+            "Satya Thallam",
+            "Mitchell Kominsky"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "SCI",
+          "issue": "Science/Technology",
+          "description": "Issues related to the responsible governance of artificial intelligence and other emerging technologies.",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House"
+          ],
+          "lobbyists": [
+            "Douglass Calidas",
+            "Satya Thallam",
+            "Mitchell Kominsky"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "BUD",
+          "issue": "Budget/Appropriations",
+          "description": "Issues related to artificial intelligence and the Fiscal Year 2025 Commerce-Justice-State Appropriations bills.",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House"
+          ],
+          "lobbyists": [
+            "Douglass Calidas",
+            "Satya Thallam",
+            "Mitchell Kominsky"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        }
+      ]
+    },
+    {
+      "slug": "code-org",
+      "uuid": "310fb896-f496-4971-b928-a71168362137",
+      "documentUrl": "https://lda.gov/filings/public/filing/310fb896-f496-4971-b928-a71168362137/print/",
+      "posted": "2025-04-21T10:23:53-04:00",
+      "periodId": "2025-q1",
+      "clientId": 179653,
+      "clientName": "CODE.ORG",
+      "registrantId": 297294,
+      "registrantName": "BOSE PUBLIC AFFAIRS GROUP",
+      "amended": false,
+      "terminationDate": null,
+      "superseded": [],
+      "noActivity": false,
+      "amountKind": "income",
+      "amount": null,
+      "amountNote": "Less than $5,000",
+      "ai": true,
+      "activities": [
+        {
+          "code": "EDU",
+          "issue": "Education",
+          "description": "Support for a stand-alone bill that invests in state work on K-12 computer science and AI education",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House",
+            "Education - Dept of",
+            "White House Office"
+          ],
+          "lobbyists": [
+            "Della Cronin"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "BUD",
+          "issue": "Budget/Appropriations",
+          "description": "Targeted funding for computer science education in FY 2025 and 2026 spending cycle; funds for teacher professional development and other STEM education funding sources",
+          "ai": false,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House"
+          ],
+          "lobbyists": [
+            "Della Cronin"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        }
+      ]
+    },
+    {
+      "slug": "americans-for-responsible-innovation",
+      "uuid": "a75c2845-a4ef-4db9-b30a-fbc5bee5d1c4",
+      "documentUrl": "https://lda.gov/filings/public/filing/a75c2845-a4ef-4db9-b30a-fbc5bee5d1c4/print/",
+      "posted": "2025-04-14T12:38:17-04:00",
+      "periodId": "2025-q1",
+      "clientId": 59683,
+      "clientName": "AMERICANS FOR RESPONSIBLE INNOVATION",
+      "registrantId": 320918,
+      "registrantName": "KOUNTOUPES DENHAM CARR & REID, LLC",
+      "amended": false,
+      "terminationDate": null,
+      "superseded": [
+        "83ecf481-fc98-40a4-a019-06536474d9f2"
+      ],
+      "noActivity": false,
+      "amountKind": "income",
+      "amount": 90000.0,
+      "amountNote": null,
+      "ai": true,
+      "activities": [
+        {
+          "code": "CPI",
+          "issue": "Computer Industry",
+          "description": "Issues relating to safety, development and use of artificial intelligence.",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "House",
+            "Senate"
+          ],
+          "lobbyists": [
+            "Lisa Kountoupes",
+            "David Peluso",
+            "Adam Hechavarria",
+            "MJ Kenny",
+            "Leslie Zelenko",
+            "Denise Mousouris"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "SCI",
+          "issue": "Science/Technology",
+          "description": "Issues relating to safety, development and use of artificial intelligence.",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "House",
+            "Senate"
+          ],
+          "lobbyists": [
+            "Lisa Kountoupes",
+            "David Peluso",
+            "Adam Hechavarria",
+            "MJ Kenny",
+            "Leslie Zelenko",
+            "Denise Mousouris"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        },
+        {
+          "code": "BUD",
+          "issue": "Budget/Appropriations",
+          "description": "Issues related to artificial intelligence and the Fiscal Year 2025 Commerce-Justice-State Appropriations bill.",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "House",
+            "Senate"
+          ],
+          "lobbyists": [
+            "Lisa Kountoupes",
+            "David Peluso",
+            "Adam Hechavarria",
+            "M J Kenny",
+            "Leslie Zelenko",
+            "Denise Mousouris"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        }
+      ]
+    },
+    {
+      "slug": "future-of-life-institute",
+      "uuid": "d8d6bd58-cfe2-4470-9612-121ba36102ef",
+      "documentUrl": "https://lda.gov/filings/public/filing/d8d6bd58-cfe2-4470-9612-121ba36102ef/print/",
+      "posted": "2025-04-12T15:58:57-04:00",
+      "periodId": "2025-q1",
+      "clientId": 57083,
+      "clientName": "FUTURE OF LIFE INSTITUTE",
+      "registrantId": 36105,
+      "registrantName": "DENTONS US LLP",
+      "amended": false,
+      "terminationDate": null,
+      "superseded": [],
+      "noActivity": false,
+      "amountKind": "income",
+      "amount": 90000.0,
+      "amountNote": null,
+      "ai": true,
+      "activities": [
+        {
+          "code": "SCI",
+          "issue": "Science/Technology",
+          "description": "Advocacy regarding artificial intelligence issues;",
+          "ai": true,
+          "aiDescription": null,
+          "entities": [
+            "Senate",
+            "House",
+            "Commerce - Dept of (DOC)",
+            "Energy - Dept of",
+            "State - Dept of (DOS)"
+          ],
+          "lobbyists": [
+            "Matthew Cutts",
+            "Callie Fuselier",
+            "Chris Fetzer",
+            "Elaine Hillgrove"
+          ],
+          "memberIds": [],
+          "aiMemberIds": [],
+          "billSlugs": []
+        }
+      ]
+    }
+  ]
+}

@@ -10,14 +10,12 @@ export const metadata = {
 export default function TimelinesPage() {
   return (
     <main className="page-shell gap-6">
-      <PageHeading eyebrow="How positions changed" title="Position histories">
-        Each history puts statements in date order with the quotes and sources. Where money, lobbying or votes fall
-        near a change, they are listed as events. Appearing close together in time does not show that one caused the
-        other.
+      <PageHeading title="Position histories">
+        Read statements in date order alongside lobbying, donations and votes. Timing alone can’t explain a change in position.
       </PageHeading>
-      <ul className="divide-y rounded-xl border">
+      <ul className="divide-y border-t">
         {evidence.timelines.map((t) => (
-          <li key={t.id} className="space-y-1 px-4 py-3">
+          <li key={t.id} className="space-y-1 py-4">
             <div className="flex flex-wrap items-center gap-2">
               <Pill>{issueName(t.issue)}</Pill>
               <span className="text-xs text-muted-foreground">{orgName(t.subject)}</span>

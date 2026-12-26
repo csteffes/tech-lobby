@@ -5,7 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { PeopleExplorer } from "@/components/people-explorer";
 import { bills, legislators, seatLabel, votes } from "@/lib/congress";
 import { fec } from "@/lib/fec";
-import { formatMoney } from "@/lib/format";
+import { formatRankedMoney } from "@/lib/format";
 
 export const metadata = {
   title: "Members of Congress · Lobbied",
@@ -43,25 +43,23 @@ export default function PeoplePage() {
   return (
     <main className="page-shell gap-6">
       <PageHeading eyebrow="119th Congress" title="Members of Congress">
-        Each profile shows the AI bills a member sponsored or cosponsored, how they voted on AI measures, and
-        money spent for or against them by AI-funded super PACs. Placing these side by side does not show that
-        one caused another.
+        Find a member’s AI bills, votes and independent super PAC spending for or against them.
+        Campaign spending alone cannot explain a vote.
       </PageHeading>
-      <PartyLegend />
 
       <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Stat label="Members in office" value={current.length} note="House and Senate" />
-        <Stat label="Sponsored an AI bill" value={sponsors.size} note="Standalone AI bills" />
+        <Stat label="AI bill sponsors" value={sponsors.size} note="Includes former members, standalone bills only" />
         <Stat label="Recorded AI votes" value={votes.length} note="Roll calls on AI bills and amendments" />
         <Stat label="Members with super PAC spending" value={targeted.length} note="Sitting members only" />
       </section>
 
-      <Card>
+      <Card className="min-w-0">
         <CardHeader>
-          <CardTitle>All members</CardTitle>
-          <CardDescription>Search by name and filter by party, state, chamber, and committee. Members who left Congress since January 2025 also have profiles, linked from the bills they sponsored.</CardDescription>
+          <CardTitle>Current members</CardTitle>
+          <PartyLegend />
         </CardHeader>
-        <CardContent>
+        <CardContent className="min-w-0">
           <PeopleExplorer
             people={[...current]
               .sort((a, b) => a.last.localeCompare(b.last))
@@ -69,7 +67,6 @@ export default function PeoplePage() {
                 id: person.id,
                 slug: person.slug,
                 name: person.name,
-                last: person.last,
                 party: person.party,
                 state: person.state,
                 chamber: person.chamber,
@@ -130,8 +127,8 @@ export default function PeoplePage() {
                         <span className="block pl-4 text-xs text-muted-foreground">{seatLabel(person)}</span>
                       </span>
                       <span className="text-right text-xs tabular-nums">
-                        {item.support > 0 ? <span className="block text-positive">{formatMoney(item.support)} for</span> : null}
-                        {item.oppose > 0 ? <span className="block text-negative">{formatMoney(item.oppose)} against</span> : null}
+                        {item.support > 0 ? <span className="block text-positive">{formatRankedMoney(item.support)} for</span> : null}
+                        {item.oppose > 0 ? <span className="block text-negative">{formatRankedMoney(item.oppose)} against</span> : null}
                       </span>
                     </li>
                   );

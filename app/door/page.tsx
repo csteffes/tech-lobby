@@ -18,19 +18,17 @@ export default function DoorPage() {
 
   return (
     <main className="page-shell gap-6">
-      <PageHeading eyebrow="People" title="The revolving door">
-        People who held a government role and later joined an AI company, lobbying firm, venture firm or advocacy
-        group, and people who moved the other way. A move is listed because a source documents both roles. It does
-        not show that the person acted for the new employer while in government.
+      <PageHeading title="The revolving door">
+        Follow moves between government and industry. Sources document both jobs. A move alone says nothing about a person’s actions in office.
       </PageHeading>
       <section className="grid grid-cols-2 gap-3 lg:grid-cols-3">
         <Stat label="Documented moves" value={moves.length} />
         <Stat label="Government to industry" value={toIndustry} />
         <Stat label="Industry to government" value={moves.length - toIndustry} />
       </section>
-      <ul className="divide-y rounded-xl border">
+      <ul className="divide-y border-t">
         {moves.map((m, i) => (
-          <li key={`${m.person}-${i}`} className="space-y-1.5 px-4 py-3">
+          <li key={`${m.person}-${i}`} className="space-y-1.5 py-4">
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-sm font-semibold">{m.person}</span>
               <Pill tone={m.direction === "government-to-industry" ? "info" : "neutral"}>
@@ -40,7 +38,7 @@ export default function DoorPage() {
             </div>
             <p className="text-sm leading-6">
               {m.governmentRole}, {m.governmentOrg}
-              {knownDate(m.governmentDates) ? ` (${m.governmentDates})` : ""}. Then {m.privateRole} at{" "}
+              {knownDate(m.governmentDates) ? ` (${m.governmentDates})` : ""} · {m.privateRole} at{" "}
               <OrgLink slug={m.privateOrg} />
               {knownDate(m.privateDates) ? ` (${m.privateDates})` : ""}.
             </p>

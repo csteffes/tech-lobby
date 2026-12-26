@@ -1,3 +1,4 @@
+import { nonprofitForEntity, nonprofitHref } from "@/lib/nonprofits";
 import evidenceJson from "@/data/evidence.json";
 import issuesJson from "@/data/issues.json";
 import { entityBySlug } from "@/lib/fec";
@@ -155,15 +156,54 @@ export function orgName(slug: string): string {
   return companyBySlug(slug)?.name ?? entityBySlug(slug)?.name ?? evidenceEntityIndex.get(slug)?.name ?? slug;
 }
 
+/** Evidence entity slugs that differ from the lobbying-profile slug. */
+const ENTITY_COMPANY: Record<string, string> = {
+  ari: "americans-for-responsible-innovation",
+  a16z: "a16z-andreessen-horowitz",
+  iti: "information-technology-industry-council-iti",
+  sia: "semiconductor-industry-association-sia",
+  palantir: "palantir-technologies",
+};
+
+export function companySlugForEntity(entity: string): string | null {
+  if (companyBySlug(entity)) return entity;
+  const mapped = ENTITY_COMPANY[entity];
+  return mapped && companyBySlug(mapped) ? mapped : null;
+}
+
+export function isOrganization(entity: string, slug: string): boolean {
+  return (ENTITY_COMPANY[entity] ?? entity) === (ENTITY_COMPANY[slug] ?? slug);
+}
+
+export function objectivesFor(slug: string): Objective[] {
+  return evidence.objectives.filter((o) => isOrganization(o.entity, slug))
+    .sort((a, b) => b.date.localeCompare(a.date));
+}
+
 /** Profile link when the site has a page for this slug. */
 export function orgHref(slug: string): string | null {
-  if (companyBySlug(slug)) return `/companies/${slug}`;
+  const company = companySlugForEntity(slug);
+  if (company) return `/companies/${company}`;
+  const nonprofit = nonprofitForEntity(slug);
+  if (nonprofit) return nonprofitHref(nonprofit.slug);
   if (entityBySlug(slug)?.type === "super-pac") return `/money/${slug}`;
   return null;
 }
 
 export function stanceLabel(stance: Position["stance"]): string {
   return { support: "Supports", oppose: "Opposes", conditional: "Conditional", mixed: "Mixed", "no-position": "No stated position" }[stance];
+}
+
+/** The veto message for a bill can be filed with its broader legislative history. */
+export function latestPolicySource(request: Objective): Source | undefined {
+  if (request.stage === "vetoed") {
+    const veto = evidence.burdens.find((bill) => bill.bill === request.vehicle)
+      ?.sources.find((s) => /veto message/i.test(s.title));
+    if (veto) return veto;
+  }
+  return request.sources.slice(1)
+    .filter((source) => source.date && source.date !== "unknown")
+    .sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""))[0];
 }
 
 export function outcomeLabel(outcome: Objective["textOutcome"]): string {
@@ -203,11 +243,11 @@ export function kindLabel(kind: string): string {
 }
 
 export function positionsFor(entity: string): Position[] {
-  return evidence.positions.filter((p) => p.entity === entity).sort((a, b) => b.date.localeCompare(a.date));
+  return evidence.positions.filter((p) => isOrganization(p.entity, entity)).sort((a, b) => b.date.localeCompare(a.date));
 }
 
 export function relationshipsFor(slug: string): Relationship[] {
-  return evidence.relationships.filter((r) => r.from === slug || r.to === slug);
+  return evidence.relationships.filter((r) => isOrganization(r.from, slug) || isOrganization(r.to, slug));
 }
 
 /** Organizations that have at least one documented position, most documented first. */

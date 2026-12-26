@@ -16,20 +16,29 @@ import {
   versions,
   votesForBill,
 } from "@/lib/congress";
-import { formatCompactMoney } from "@/lib/format";
-import { snapshot } from "@/lib/snapshot";
+import { BillFilings } from "@/components/bill-filings";
+import { billClients } from "@/lib/filing-bills";
+import { billTextVersion } from "@/lib/policy-passages";
+import { companyBySlug, snapshot } from "@/lib/snapshot";
+import { directoryFilters, type DirectoryParams } from "@/lib/directory";
+import { withQuery } from "@/lib/query";
 import { LoadingState } from "@/components/loading-state";
 
-export default function BillPage({ params }: { params: Promise<{ slug: string }> }) {
+type Props = {
+  params: Promise<{ slug: string }>;
+  searchParams: Promise<DirectoryParams & { client?: string }>;
+};
+
+export default function BillPage(props: Props) {
   return (
     <Suspense fallback={<LoadingState label="Loading bill…" />}>
-      <BillContent params={params} />
+      <BillContent {...props} />
     </Suspense>
   );
 }
 
-async function BillContent({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
+async function BillContent({ params, searchParams }: Props) {
+  const [{ slug }, query] = await Promise.all([params, searchParams]);
   const bill = billBySlug(slug);
   if (!bill) notFound();
 
@@ -46,24 +55,26 @@ async function BillContent({ params }: { params: Promise<{ slug: string }> }) {
   const companions = [...migrationsFrom(slug), ...migrationsInto(slug)].filter((m) => m.companion);
   const steps = versions[slug] ?? [];
 
-  const lobbyists = snapshot.companies
-    .map((company) => {
-      const quarters = Object.entries(company.byPeriod)
-        .filter(([, entry]) => (entry.bills ?? []).includes(slug))
-        .map(([pid]) => pid);
-      return quarters.length ? { company, quarters } : null;
-    })
-    .filter((item) => item != null)
-    .sort((a, b) => b.company.allPeriodAmount - a.company.allPeriodAmount);
+  const clients = billClients(slug);
+  const origin = query.client && clients.has(query.client) ? companyBySlug(query.client) : null;
+  const profileHref = (client: string) => withQuery(`/companies/${client}`, {
+    ...(client === origin?.slug ? directoryFilters(query) : { window: "all", chamber: "any" }),
+    tab: "bills",
+  });
+  const lobbyists = snapshot.companies.flatMap((company) => {
+    const filings = clients.get(company.slug);
+    return filings ? [{ company, filings }] : [];
+  }).sort((a, b) => b.filings.length - a.filings.length || a.company.name.localeCompare(b.company.name));
 
   const related = bill.related.map((r) => ({ ...r, known: billBySlug(r.slug) })).filter((r) => r.known);
 
   return (
-    <main className="page-shell gap-6">
+    <main className="page-shell gap-6 [overflow-wrap:anywhere]">
       <div className="space-y-2">
-        <Link href="/bills" className="text-sm text-muted-foreground hover:text-foreground">
-          ← All AI bills
-        </Link>
+        <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
+          {origin ? <Link href={profileHref(origin.slug)} className="hover:text-foreground">← {origin.name}</Link> : null}
+          <Link href="/bills" className="hover:text-foreground">← All AI bills</Link>
+        </div>
         <PageHeading eyebrow={`${bill.label} · 119th Congress`} title={bill.title}>
           {bill.officialTitle !== bill.title ? bill.officialTitle : null}
         </PageHeading>
@@ -89,7 +100,7 @@ async function BillContent({ params }: { params: Promise<{ slug: string }> }) {
         />
         <Stat label="Cosponsors" value={cosponsors.length} note={Object.entries(parties).map(([k, v]) => `${v} ${k}`).join(" · ") || "None"} />
         <Stat label="Introduced" value={<span className="text-lg sm:text-xl">{formatDay(bill.introduced)}</span>} note={bill.committees[0]} />
-        <Stat label="Named in lobbying filings" value={lobbyists.length} note="Organizations, 2025 Q1 onward" href="#lobbying" />
+        <Stat label="Named in lobbying filings" value={lobbyists.length} note={`Clients since ${snapshot.periods[0]?.label}`} href="#lobbying" />
       </section>
 
       {bill.summary ? (
@@ -105,46 +116,39 @@ async function BillContent({ params }: { params: Promise<{ slug: string }> }) {
       {outgoing.length + incoming.length + companions.length > 0 ? (
         <Card>
           <CardHeader>
-            <CardTitle>Where this text went, and where it came from</CardTitle>
+            <CardTitle>Shared language across bills</CardTitle>
             <CardDescription>
-              Sections matched word for word against every other AI bill and the large defense and budget bills.
-              Shared language shows the text moved between bills. It does not show who moved it.
+              Compare matching passages with other bills. Shared wording alone cannot establish who wrote it.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-5">
             {[...outgoing, ...incoming].map((item) => {
               const isOut = item.from === slug;
               const other = billBySlug(isOut ? item.to : item.from);
+              const from = billTextVersion(item.from, item.fromUrl, item.fromVersion);
+              const to = billTextVersion(item.to, item.toUrl, item.toVersion);
               return (
                 <div key={`${item.from}-${item.to}`} className="rounded-lg border border-border p-3">
                   <p className="text-sm">
-                    {isOut ? "Text from this bill appears in " : "This bill contains text from "}
+                    Similar wording in{" "}
                     <Link href={`/bills/${other?.slug}`} className="font-semibold underline-offset-2 hover:underline">
                       {other?.label} {other?.title}
                     </Link>
                     {isOut ? `, in ${item.carriedIn.map((v) => v.name.toLowerCase()).join(", ")}.` : "."}
                     {isOut && item.absentFrom.length > 0
-                      ? ` Not found in: ${item.absentFrom.map((v) => v.name.toLowerCase()).join(", ")}.`
+                      ? ` Absent from ${item.absentFrom.map((v) => v.name.toLowerCase()).join(", ")}.`
                       : ""}
                   </p>
-                  {item.sections.slice(0, 2).map((section) => (
+                  {item.sections.map((section) => (
                     <details key={section.from + section.to} className="mt-2">
                       <summary className="cursor-pointer text-xs font-medium text-muted-foreground">
                         {section.from} → {section.to} · {Math.round(section.share * 100)}% shared wording
                       </summary>
-                      <div className="mt-2 grid gap-3 md:grid-cols-2">
-                        <div>
-                          <p className="mb-1 text-xs font-semibold">
-                            <SourceLink href={item.fromUrl}>{item.fromLabel}, {item.fromVersion}</SourceLink>
-                          </p>
-                          <p className="max-h-72 overflow-y-auto text-xs leading-5 text-muted-foreground">{section.fromText}</p>
-                        </div>
-                        <div>
-                          <p className="mb-1 text-xs font-semibold">
-                            <SourceLink href={item.toUrl}>{item.toLabel}, {item.toVersion}</SourceLink>
-                          </p>
-                          <TextDiff before={section.fromText} after={section.toText} />
-                        </div>
+                      <div className="mt-3">
+                        <TextDiff
+                          before={{ ...from, label: `${item.fromLabel} · ${from.label}`, text: section.fromText }}
+                          after={{ ...to, label: `${item.toLabel} · ${to.label}`, text: section.toText }}
+                        />
                       </div>
                     </details>
                   ))}
@@ -177,8 +181,7 @@ async function BillContent({ params }: { params: Promise<{ slug: string }> }) {
           <CardHeader>
             <CardTitle>How the text changed between versions</CardTitle>
             <CardDescription>
-              Section by section. Green text was added, struck red text was removed. Committee prints that only
-              restyle the text are skipped.
+              Open a section to compare published versions. Highlights mark wording unique to each passage.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -194,15 +197,14 @@ async function BillContent({ params }: { params: Promise<{ slug: string }> }) {
                   {step.sections.map((section) => (
                     <details key={section.kind + section.section}>
                       <summary className="cursor-pointer text-xs">
-                        <Pill tone={section.kind === "added" ? "good" : section.kind === "removed" ? "bad" : "info"}>{section.kind}</Pill>{" "}
+                        <Pill>{section.kind}</Pill>{" "}
                         {section.section}
                       </summary>
-                      <div className="mt-2 max-h-80 overflow-y-auto">
-                        {section.kind === "changed" ? (
-                          <TextDiff before={section.before ?? ""} after={section.after ?? ""} />
-                        ) : (
-                          <p className="text-xs leading-5 text-muted-foreground">{section.after ?? section.before}</p>
-                        )}
+                      <div className="mt-3">
+                        <TextDiff
+                          before={{ ...billTextVersion(slug, step.fromUrl, step.fromName), label: `Original · ${step.fromName}`, text: section.before }}
+                          after={{ ...billTextVersion(slug, step.toUrl, step.toName), label: `Revised · ${step.toName}`, text: section.after }}
+                        />
                       </div>
                     </details>
                   ))}
@@ -216,25 +218,21 @@ async function BillContent({ params }: { params: Promise<{ slug: string }> }) {
 
       <Card id="lobbying">
         <CardHeader>
-          <CardTitle>Organizations whose lobbying filings name this bill</CardTitle>
+          <CardTitle>Lobbying disclosures that name {bill.label}</CardTitle>
           <CardDescription>
-            A filing that names a bill shows the bill was lobbied on. It does not show whether the organization
-            supported or opposed it. Amounts are each organization&apos;s all-issue lobbying total across the seven
-            quarters, shown for scale.
+            Clients appear once, including those represented by outside firms. A mention reveals no stance or amount spent on this bill.
+            Covers {snapshot.periods[0]?.label} through {snapshot.periods.at(-1)?.label}.
           </CardDescription>
         </CardHeader>
         <CardContent>
-          {lobbyists.length === 0 ? (
-            <EmptyNote>No filing from 2025 Q1 through {snapshot.periods.at(-1)?.label} names this bill.</EmptyNote>
+          {!lobbyists.length ? (
+            <EmptyNote>No matching disclosures in the filings we track.</EmptyNote>
           ) : (
             <ul className="divide-y divide-border">
-              {lobbyists.slice(0, 40).map(({ company, quarters }) => (
-                <li key={company.slug} className="flex items-center justify-between gap-3 py-2">
-                  <CompanyIdentity slug={company.slug} name={company.name} href={`/companies/${company.slug}`} />
-                  <span className="shrink-0 text-right text-xs text-muted-foreground">
-                    {quarters.map((pid) => snapshot.periods.find((p) => p.id === pid)?.label.replace("20", "")).join(", ")}
-                    <span className="block font-medium text-foreground tabular-nums">{formatCompactMoney(company.allPeriodAmount)}</span>
-                  </span>
+              {lobbyists.map(({ company, filings }) => (
+                <li key={company.slug} className="space-y-1 py-3">
+                  <CompanyIdentity slug={company.slug} name={company.name} href={profileHref(company.slug)} />
+                  <BillFilings filings={filings} />
                 </li>
               ))}
             </ul>
@@ -319,7 +317,7 @@ async function BillContent({ params }: { params: Promise<{ slug: string }> }) {
           {bill.versions.map((version, index) => (
             <span key={version.type + index}>
               {index > 0 ? " · " : ""}
-              {version.url ? <SourceLink href={version.url.replace("/xml/", "/html/").replace("/xml", "/html")}>{version.type}</SourceLink> : version.type}
+              {version.url ? <SourceLink href={version.url}>{version.type}</SourceLink> : version.type}
             </span>
           ))}
         </p>

@@ -10,14 +10,12 @@ export const metadata = {
 export default function BurdensPage() {
   return (
     <main className="page-shell gap-6">
-      <PageHeading eyebrow="Coverage and competitive effects" title="Who a bill covers, and who it exempts">
-        For each bill: the stated purpose, who must comply, who is exempt, the thresholds written into the text, and
-        the evidence on both sides of the question of whether the rules would weigh more heavily on smaller
-        companies. No page here concludes that regulatory capture occurred.
+      <PageHeading title="Who a bill covers">
+        Compare requirements, exemptions and thresholds. See the evidence on how compliance costs could affect smaller companies.
       </PageHeading>
-      <ul className="divide-y rounded-xl border">
+      <ul className="divide-y border-t">
         {evidence.burdens.map((b) => (
-          <li key={b.id} className="space-y-1 px-4 py-3">
+          <li key={b.id} className="space-y-1 py-4">
             <div className="flex flex-wrap items-center gap-2">
               <Pill>{b.jurisdiction}</Pill>
               <span className="text-xs text-muted-foreground">{b.date}</span>

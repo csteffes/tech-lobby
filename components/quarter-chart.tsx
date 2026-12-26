@@ -1,60 +1,33 @@
 import Link from "next/link";
-import { formatCompactMoney } from "@/lib/format";
-import { cn } from "cn";
+import { formatMoney, type ScopeId } from "@/lib/format";
+import { scopeParam, withQuery } from "@/lib/query";
 
-export type QuarterPoint = {
-  periodId: string;
-  label: string;
-  amount: number;
-  href: string;
-};
-
-export function QuarterChart({
-  values,
-  selectedPeriodId,
-}: {
-  values: QuarterPoint[];
-  selectedPeriodId: string;
+export function QuarterChart({ points, period, scope }: {
+  points: { id: string; year: number; amount: number }[];
+  period: string;
+  scope: ScopeId;
 }) {
-  const max = Math.max(...values.map((value) => value.amount), 1);
-
-  if (values.length === 0) {
-    return <p className="text-sm text-muted-foreground">No quarterly totals are available yet.</p>;
-  }
-
+  const maximum = Math.max(1, ...points.map((point) => point.amount));
   return (
-    <div className="flex h-56 items-end gap-1.5 sm:h-64 sm:gap-2">
-      {values.map((point) => {
-        const selected = point.periodId === selectedPeriodId;
-        const height = point.amount > 0 ? Math.max(8, (point.amount / max) * 100) : 3;
+    <div role="group" aria-label="Quarterly totals" className="mt-2 mb-3 flex h-[104px] gap-1.5 min-[696px]:mt-3.5 min-[696px]:h-[124px]">
+      {points.map(({ id, year, amount }) => {
+        const quarter = `Q${id.slice(-1)}`;
+        const label = `${quarter} ${year}, ${formatMoney(amount)}`;
         return (
           <Link
-            key={point.periodId}
-            href={point.href}
-            aria-current={selected ? "true" : undefined}
-            aria-label={`${point.label}: ${formatCompactMoney(point.amount)}`}
-            className="group flex min-w-0 flex-1 flex-col items-center gap-1.5 rounded-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/40"
+            href={withQuery("/", { period: id, scope: scopeParam(scope) })}
+            key={id}
+            scroll={false}
+            aria-label={label}
+            aria-current={id === period ? "true" : undefined}
+            title={label}
+            className="group flex min-w-0 flex-1 flex-col justify-end gap-1 text-center text-[11px] text-muted-foreground aria-current:font-bold aria-current:text-foreground max-[366px]:text-[10px] min-[696px]:max-[831px]:text-[10px]"
           >
             <span
-              className={cn(
-                "text-[10px] tabular-nums sm:text-xs",
-                selected ? "font-semibold text-foreground" : "font-medium text-muted-foreground",
-              )}
-            >
-              {point.amount > 0 ? formatCompactMoney(point.amount) : "$0"}
-            </span>
-            <span className="flex h-36 w-full items-end sm:h-44">
-              <span
-                className={cn(
-                  "w-full rounded-t-sm transition-colors",
-                  selected ? "bg-primary" : "bg-primary/30 group-hover:bg-primary/50",
-                )}
-                style={{ height: `${height}%` }}
-              />
-            </span>
-            <span className={cn("text-[11px] sm:text-xs", selected ? "font-medium text-foreground" : "text-muted-foreground")}>
-              {point.label.replace("20", "")}
-            </span>
+              className="rounded-t-[3px] bg-[#bcd0ff] group-hover:bg-primary group-focus-visible:bg-primary group-aria-current:bg-primary"
+              style={{ height: `${80 * amount / maximum}%` }}
+            />
+            <span className="whitespace-nowrap">{quarter} ’{String(year).slice(-2)}</span>
           </Link>
         );
       })}

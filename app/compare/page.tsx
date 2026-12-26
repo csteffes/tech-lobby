@@ -12,18 +12,14 @@ export const metadata = {
 export default function ComparePage() {
   return (
     <main className="page-shell gap-6">
-      <PageHeading eyebrow="Industry positions" title="Where they agree and disagree">
-        Each cell is the organization&apos;s most recent documented position on the proposition in that row. A blank
-        cell means this site has no sourced statement, which is not the same as having no position. Select any
-        organizations and open a cell to read the quote and its source. Positions can change; the date is the date of
-        the statement.
+      <PageHeading title="Compare AI policy positions">
+        Select a position to see the latest statement, date and source. A dash means we found no documented position.
       </PageHeading>
       <Suspense fallback={<LoadingState label="Loading comparison…" />}>
         <CompareBoard orgs={positionedOrgs()} issues={issues} positions={evidence.latestPositions} />
       </Suspense>
       <p className="max-w-3xl text-xs leading-5 text-muted-foreground">
-        Membership in a trade association is not treated as agreement with that association&apos;s positions. Only a
-        statement by the organization itself, or a filing it signed, counts as its position.
+        We use each organization’s own statements and signed filings. Trade group membership alone doesn’t establish a position.
         {evidence.meta.quotesChecked ? " Every quote on this page was checked against the cited source." : ""}
       </p>
     </main>

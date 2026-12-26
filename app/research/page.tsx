@@ -4,59 +4,66 @@ import { evidence } from "@/lib/evidence";
 
 export const metadata = {
   title: "Research · Lobbied",
-  description: "Positions, objectives, text comparisons, provisions, relationships, coverage and the revolving door.",
+  description: "Compare AI policy positions, follow legislative text and explore relationships between government and industry.",
 };
 
 const GROUPS = [
   {
     title: "Policy",
     items: [
-      { href: "/compare", title: "Compare positions", text: "Where organizations agree and disagree on each AI policy issue, with quotes." },
-      { href: "/objectives", title: "Objectives and outcomes", text: "What organizations asked for, and what the text or decision shows afterward." },
-      { href: "/timelines", title: "Position histories", text: "Dated statements showing how positions changed." },
+      { href: "/compare", title: "Compare positions", text: "See where organizations disagree and read their statements." },
+      { href: "/objectives", title: "Objectives and outcomes", text: "Compare requests with the decisions that followed." },
+      { href: "/timelines", title: "Position histories", text: "Trace how companies changed their positions." },
     ],
   },
   {
     title: "Legislation",
     items: [
-      { href: "/fingerprints", title: "Legislative fingerprints", text: "Company proposals set beside the legislative text that followed." },
-      { href: "/provisions", title: "Provisions across bills", text: "Policy language followed from one bill into the next." },
-      { href: "/burdens", title: "Who a bill covers", text: "Coverage, exemptions, thresholds, and both sides of the incumbency question." },
+      { href: "/fingerprints", title: "Legislative fingerprints", text: "Read company proposals alongside later bill text." },
+      { href: "/provisions", title: "Provisions across bills", text: "Follow the same language from bill to bill." },
+      { href: "/burdens", title: "Who a bill covers", text: "Check which rules, thresholds and exemptions apply." },
     ],
   },
   {
     title: "Relationships",
     items: [
-      { href: "/network", title: "Influence network", text: "Funding, membership, employment and campaign relationships." },
-      { href: "/door", title: "Revolving door", text: "Moves between government and the AI industry." },
+      { href: "/nonprofits", title: "Nonprofit funding", text: "See who funds nonprofits and explore their lobbying and political activity." },
+      { href: "/network", title: "Influence network", text: "Explore funding, membership and employment ties." },
+      { href: "/door", title: "Revolving door", text: "Track moves between government and the AI industry." },
     ],
   },
 ];
 
 export default function ResearchPage() {
-  const c = evidence.meta.counts;
+  const counts = evidence.meta.counts;
   return (
-    <main className="page-shell gap-6">
-      <PageHeading eyebrow="Research" title="Follow the policy, not only the money">
-        {c.positions} documented positions, {c.objectives} policy requests, {c.relationships} relationships,{" "}
-        {c.provisions} provision histories, {c.burdens} bill coverage analyses and {c.moves} career moves. Each rests
-        on a cited source.
+    <main className="page-shell gap-8">
+      <PageHeading title="AI policy research">
+        Explore {counts.positions} documented positions, {counts.objectives} policy requests and {counts.relationships} relationships.
+        Each entry links to its sources.
       </PageHeading>
-      {GROUPS.map((group) => (
-        <section key={group.title} className="space-y-3">
-          <h2 className="font-heading text-2xl font-extrabold">{group.title}</h2>
-          <ul className="divide-y divide-border border-y">
-            {group.items.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href} className="block py-3 hover:text-foreground">
-                  <p className="font-medium">{item.title}</p>
-                  <p className="mt-1 text-sm text-muted-foreground">{item.text}</p>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
+      <div className="grid gap-8 md:grid-cols-3">
+        {GROUPS.map((group) => (
+          <section key={group.title} className="space-y-3">
+            <h2 className="font-heading text-xl font-extrabold">{group.title}</h2>
+            <ul className="divide-y border-t">
+              {group.items.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className="group block py-4">
+                    <p className="font-semibold text-primary underline-offset-2 group-hover:underline">{item.title}</p>
+                    <p className="mt-1 text-sm leading-5 text-muted-foreground">{item.text}</p>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+      <div className="flex flex-wrap gap-x-6 gap-y-3 border-t pt-5 text-sm font-semibold text-primary">
+        <Link href="/feed" className="underline-offset-2 hover:underline">Latest updates</Link>
+        <a href="/feed.xml" className="underline-offset-2 hover:underline">RSS feed</a>
+        <Link href="/method" className="underline-offset-2 hover:underline">Methodology</Link>
+      </div>
     </main>
   );
 }

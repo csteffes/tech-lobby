@@ -3,162 +3,102 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { Input } from "@/components/ui/input";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
-import { formatCompactMoney, formatMoney } from "@/lib/format";
+import { formatMoney, formatRankedMoney } from "@/lib/format";
+import { withQuery } from "@/lib/query";
+import type { DirectoryParams } from "@/lib/directory";
 import type { FirmProfile } from "@/lib/firms";
 
-type SortId = "income" | "filings" | "clients" | "latest";
+type FirmRow = Pick<FirmProfile, "name" | "slug" | "income" | "latestIncome" | "filingCount" | "clientCount"> & { clients: string[] };
 
-export function FirmsTable({ firms }: { firms: FirmProfile[] }) {
+export function FirmsTable({ firms, filters, end }: { firms: FirmRow[]; filters: DirectoryParams; end: string }) {
   const [query, setQuery] = useState("");
-  const [sortBy, setSortBy] = useState<SortId>("income");
+  const [sortBy, setSortBy] = useState("income");
   const [limit, setLimit] = useState(40);
-
-  const rows = useMemo(() => {
-    const needle = query.trim().toLowerCase();
-    const matching = firms.filter((firm) => {
-      if (!needle) return true;
-      if (firm.name.toLowerCase().includes(needle)) return true;
-      return firm.clients.some((client) => client.name.toLowerCase().includes(needle));
-    });
-    return [...matching].sort((a, b) => {
-      if (sortBy === "filings") return b.filingCount - a.filingCount || b.income - a.income;
-      if (sortBy === "clients") return b.clientCount - a.clientCount || b.income - a.income;
-      if (sortBy === "latest") return b.latestIncome - a.latestIncome || b.income - a.income;
-      return b.income - a.income || b.filingCount - a.filingCount;
-    });
-  }, [firms, query, sortBy]);
-
-  const shown = rows.slice(0, limit);
+  const ranked = useMemo(() => [...firms].sort((a, b) => {
+    if (sortBy === "filings") return b.filingCount - a.filingCount;
+    if (sortBy === "clients") return b.clientCount - a.clientCount;
+    if (sortBy === "latest") return (b.latestIncome ?? -1) - (a.latestIncome ?? -1);
+    return (b.income ?? -1) - (a.income ?? -1);
+  }).map((firm, index) => ({ ...firm, rank: index + 1 })), [firms, sortBy]);
+  const needle = query.trim().toLowerCase();
+  const rows = needle ? ranked.filter((firm) =>
+    firm.name.toLowerCase().includes(needle) || firm.clients.some((name) => name.toLowerCase().includes(needle))
+  ) : ranked;
+  const latest = sortBy === "latest";
 
   return (
-    <div className="space-y-4">
-      <div className="grid gap-2.5 sm:grid-cols-2">
+    <div className="min-w-0 space-y-3">
+      <div className="flex flex-wrap gap-2 sm:justify-between">
         <Input
+          type="search"
           value={query}
-          onChange={(event) => {
-            setQuery(event.target.value);
-            setLimit(40);
-          }}
-          placeholder="Filter by firm or client"
+          onChange={(event) => { setQuery(event.target.value); setLimit(40); }}
+          placeholder="Find a firm or client"
           aria-label="Filter lobbying firms"
-          className="h-10"
+          className="h-10 sm:max-w-sm"
         />
         <select
           value={sortBy}
-          onChange={(event) => setSortBy(event.target.value as SortId)}
+          onChange={(event) => { setSortBy(event.target.value); setLimit(40); }}
           aria-label="Sort firms"
-          className="h-10 rounded-lg border border-input bg-background px-3 text-sm text-foreground"
+          className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm sm:w-auto"
         >
-          <option value="income">Sort: Highest reported income</option>
-          <option value="latest">Sort: Highest income this quarter</option>
-          <option value="filings">Sort: Most filings</option>
-          <option value="clients">Sort: Most clients</option>
+          <option value="income">Highest reported income</option>
+          {filters.window !== "quarter" ? <option value="latest">Highest income in {end}</option> : null}
+          <option value="filings">Most filings</option>
+          <option value="clients">Most clients</option>
         </select>
       </div>
-
-      <p className="text-xs text-muted-foreground">
-        Showing <strong className="text-foreground">{shown.length}</strong> of{" "}
-        <strong className="text-foreground">{rows.length}</strong> firms
+      <p className="text-xs text-muted-foreground" aria-live="polite">
+        Showing {Math.min(limit, rows.length)} of {rows.length} firms. Totals exclude fees without a reported amount.
       </p>
-
-      {rows.length === 0 ? (
-        <p className="rounded-xl border border-dashed bg-card px-4 py-10 text-center text-sm text-muted-foreground">
-          No lobbying firms match that search.
-        </p>
+      {!rows.length ? (
+        <p className="border-t py-6 text-sm text-muted-foreground">No lobbying firms match these filters.</p>
       ) : (
-        <>
-          <ul className="grid gap-3 md:hidden">
-            {shown.map((firm, index) => (
-              <li key={firm.slug} className="rounded-xl border bg-card p-4">
-                <p className="text-xs text-muted-foreground">#{index + 1}</p>
-                <Link href={`/firms/${firm.slug}`} className="font-heading text-lg font-extrabold hover:underline">
-                  {firm.name}
-                </Link>
-                <p className="mt-2 text-sm font-semibold tabular-nums">{formatMoney(firm.income)}</p>
-                <p className="text-xs text-muted-foreground">
-                  {firm.filingCount} filings · {firm.clientCount} clients
-                </p>
-                <p className="mt-2 text-xs leading-5 text-muted-foreground">
-                  {firm.clients
-                    .slice(0, 3)
-                    .map((client) => client.name)
-                    .join(" · ")}
-                  {firm.clients.length > 3 ? ` · +${firm.clients.length - 3} more` : ""}
-                </p>
-              </li>
-            ))}
-          </ul>
-
-          <div className="hidden rounded-xl border bg-card md:block">
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead className="w-10">#</TableHead>
-                  <TableHead>Firm</TableHead>
-                  <TableHead className="text-right">Reported income</TableHead>
-                  <TableHead className="text-right">Filings</TableHead>
-                  <TableHead className="text-right">Clients</TableHead>
-                  <TableHead>Clients kept this quarter</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {shown.map((firm, index) => (
-                  <TableRow key={firm.slug}>
-                    <TableCell className="align-top text-xs tabular-nums text-muted-foreground">
-                      {index + 1}
-                    </TableCell>
-                    <TableCell className="max-w-sm align-top whitespace-normal">
-                      <Link href={`/firms/${firm.slug}`} className="font-semibold hover:underline">
-                        {firm.name}
-                      </Link>
-                      <p className="mt-1 text-xs leading-5 text-muted-foreground">
-                        {firm.clients
-                          .slice(0, 4)
-                          .map((client) => client.name)
-                          .join(" · ")}
-                        {firm.clients.length > 4 ? ` · +${firm.clients.length - 4}` : ""}
-                      </p>
-                    </TableCell>
-                    <TableCell className="align-top text-right tabular-nums">
-                      <div className="font-semibold">{formatMoney(firm.income)}</div>
-                      <div className="text-xs text-muted-foreground">
-                        {formatCompactMoney(firm.latestIncome)} this quarter
-                      </div>
-                    </TableCell>
-                    <TableCell className="align-top text-right tabular-nums">{firm.filingCount}</TableCell>
-                    <TableCell className="align-top text-right tabular-nums">{firm.clientCount}</TableCell>
-                    <TableCell className="align-top text-sm text-muted-foreground">
-                      {firm.priorClientCount > 0
-                        ? `${firm.retainedClients} of ${firm.priorClientCount}`
-                        : "No prior quarter"}
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </div>
-
-          {rows.length > limit ? (
-            <div className="text-center">
-              <button
-                type="button"
-                onClick={() => setLimit((value) => value + 40)}
-                className="rounded-lg bg-muted px-4 py-1.5 text-xs font-medium hover:bg-muted/80"
-              >
-                Show 40 more ({rows.length - limit} remaining)
-              </button>
-            </div>
-          ) : null}
-        </>
+        <table className="w-full table-fixed text-left text-sm">
+          <thead className="border-y text-xs text-muted-foreground">
+            <tr>
+              <th className="w-9 py-2 font-medium sm:w-14">Rank</th>
+              <th className="font-medium">Firm</th>
+              <th className="hidden w-20 text-right font-medium sm:table-cell">Filings</th>
+              <th className="hidden w-20 text-right font-medium sm:table-cell">Clients</th>
+              <th className="w-24 text-right font-medium sm:w-36">{latest ? `${end} income` : "Income"}</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y border-b">
+            {rows.slice(0, limit).map((firm) => {
+              const amount = latest ? firm.latestIncome : firm.income;
+              return (
+                <tr key={firm.slug} className="hover:bg-muted/40">
+                  <td className="text-xs text-muted-foreground">{firm.rank}</td>
+                  <td className="py-2 pr-1">
+                    <Link className="font-medium [overflow-wrap:anywhere] hover:underline" href={withQuery(`/firms/${firm.slug}`, filters)}>
+                      {firm.name}
+                    </Link>
+                    <p className="mt-1 text-xs text-muted-foreground sm:hidden">
+                      {firm.filingCount} {firm.filingCount === 1 ? "filing" : "filings"} · {firm.clientCount} {firm.clientCount === 1 ? "client" : "clients"}
+                    </p>
+                    <p className="mt-0.5 hidden truncate text-xs text-muted-foreground sm:block">
+                      {firm.clients.slice(0, 3).join(" · ")}{firm.clients.length > 3 ? ` +${firm.clients.length - 3}` : ""}
+                    </p>
+                  </td>
+                  <td className="hidden text-right sm:table-cell">{firm.filingCount}</td>
+                  <td className="hidden text-right sm:table-cell">{firm.clientCount}</td>
+                  <td className="text-right" title={formatMoney(amount)}>
+                    {amount == null ? <span className="text-xs text-muted-foreground">Unreported</span> :
+                      <span className="font-semibold">{formatRankedMoney(amount)}</span>}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
       )}
+      {rows.length > limit ? (
+        <button type="button" onClick={() => setLimit(limit + 40)} className="min-h-10 text-sm font-medium text-primary hover:underline">
+          Show {Math.min(40, rows.length - limit)} more ({rows.length - limit} remaining)
+        </button>
+      ) : null}
     </div>
   );
 }

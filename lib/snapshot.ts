@@ -10,7 +10,11 @@ import type {
 
 export * from "@/lib/format";
 
-export const snapshot = snapshotJson as Snapshot;
+// Keep the exported quarter labels consistent across filters, charts and detail pages.
+export const snapshot: Snapshot = {
+  ...snapshotJson as Snapshot,
+  periods: snapshotJson.periods.map((p) => ({ ...p, label: `Q${p.id.slice(-1)} ${p.year}` })),
+};
 
 export function periodLabel(periodId: string): string {
   return snapshot.periods.find((period) => period.id === periodId)?.label ?? periodId;

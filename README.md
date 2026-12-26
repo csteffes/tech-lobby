@@ -6,16 +6,18 @@ Dollar figures on lobbying pages are all-issue totals. A filing counts when its 
 
 ## Pages
 
-- **Overview (`/`)**: quarterly lobbying totals for organizations whose filings discuss AI, the major-company trend, and searchable filings.
-- **Trends (`/trends`)**: quarter-over-quarter change in lobbying totals, filing counts, topic mentions, bill introductions, and the largest comparable increases and decreases.
+- **Home (`/`)** shows the five highest quarterly totals among AI filers reporting House or Senate contact. The highlight uses the largest absolute dollar change between comparable quarters.
+- **Trends (`/trends`)** compares quarters, annual changes and complete four-quarter periods. The company chart tracks eight organizations. Direct visits include all branches. Links from Home carry the Congress filter.
+- **Filings (`/filings`)** lets readers search the underlying disclosures and open the original reports.
 - **Companies (`/companies`, `/companies/[slug]`)**: leaderboard and profiles, including positions, policy requests, bills named in filings, campaign money kept separate from lobbying, and relationships.
 - **Firms (`/firms`, `/firms/[slug]`)**: outside lobbying firms ranked by reported income on filings that discuss AI, the clients they represented, and the limits of what those filings show about results.
 - **Compare (`/compare`)**: documented positions side by side, with quotes and sources.
 - **Bills (`/bills`, `/bills/[slug]`)**: 119th Congress AI bills, sponsors, votes, who lobbied, and where the text went.
 - **Congress (`/people`)**: members, the AI bills they sponsored, their votes, and independent spending for or against them.
-- **Money (`/money`)**: AI-aligned super PACs, donors, and independent expenditures.
+- **Campaign money (`/money`)**: AI-aligned super PACs, donors, and independent expenditures.
 - **Feed (`/feed`, `/feed.xml`)**: lobbying filings, campaign money, bill actions, Federal Register documents, and curated policy developments.
 - **Research (`/research`)**: objectives and outcomes, legislative fingerprints, provisions across bills, the influence network, position histories, who a bill covers, and the revolving door.
+- **[Nonprofit funding](docs/nonprofit-funding.md) (`/nonprofits`)** links reported gifts to nonprofit profiles and shows lobbying, firm relationships and separate election records. Start at Research → Relationships. The guide covers sources, updates and verification.
 - **Watchlist (`/watch`)**: follows saved in the browser. Email alerts are not available yet.
 - **Method (`/method`)**: how each figure is collected and what it does not show.
 

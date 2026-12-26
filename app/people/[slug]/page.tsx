@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { RecordLinks, MemberLobbyingLinks } from "@/components/nonprofit-links";
+import { electionLinksForCandidate } from "@/lib/nonprofit-election";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { CompanyIdentity } from "@/components/company-logo";
@@ -72,6 +74,9 @@ async function PersonContent({ params }: { params: Promise<{ slug: string }> }) 
         <Stat label="Super PAC spending for" value={formatMoney(support)} note="2026 cycle, itemized" />
         <Stat label="Super PAC spending against" value={formatMoney(oppose)} note="2026 cycle, itemized" />
       </section>
+
+      <MemberLobbyingLinks id={person.id} />
+      <RecordLinks links={electionLinksForCandidate(person.fec)} heading="Related campaign records" />
 
       {person.committees.length > 0 ? (
         <div className="flex flex-wrap gap-1.5">

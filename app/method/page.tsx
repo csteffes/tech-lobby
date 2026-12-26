@@ -2,9 +2,11 @@ import { Suspense } from "react";
 import { PageHeading } from "@/components/ui-bits";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { LoadingState } from "@/components/loading-state";
-import { overviewBroaderCount, overviewCongressCount } from "@/lib/counts";
-import { formatCompactMoney, formatMoney, scopeLabel } from "@/lib/format";
-import { periodLabel, resolvePeriod, resolveScope, snapshot, totalFor } from "@/lib/snapshot";
+import Link from "next/link";
+import { directoryFilters, directoryRows, type DirectoryParams } from "@/lib/directory";
+import { withQuery } from "@/lib/query";
+import { formatMoney, scopeLabel } from "@/lib/format";
+import { periodLabel, snapshot } from "@/lib/snapshot";
 
 export const metadata = {
   title: "Method · Lobbied",
@@ -14,7 +16,7 @@ export const metadata = {
 export default function MethodPage({
   searchParams,
 }: {
-  searchParams: Promise<{ period?: string; scope?: string }>;
+  searchParams: Promise<DirectoryParams>;
 }) {
   return (
     <Suspense fallback={<LoadingState label="Loading methodology…" />}>
@@ -26,44 +28,48 @@ export default function MethodPage({
 async function MethodContent({
   searchParams,
 }: {
-  searchParams: Promise<{ period?: string; scope?: string }>;
+  searchParams: Promise<DirectoryParams>;
 }) {
-  const params = await searchParams;
-  const periodId = resolvePeriod(params.period);
-  const scope = resolveScope(params.scope);
-  const current = totalFor("ai", periodId, scope);
-  const congress = overviewCongressCount(periodId, scope);
-  const broader = overviewBroaderCount(periodId, scope);
+  const { period, scope } = directoryFilters(await searchParams);
+  const selection = { period, scope };
+  const totals = (chamber: "congress" | "any") => {
+    const rows = directoryRows(directoryFilters({ ...selection, chamber }));
+    return { count: rows.length, amount: rows.reduce((sum, row) => sum + row.amount, 0) };
+  };
+  const congress = totals("congress");
+  const broader = totals("any");
 
   return (
     <main className="page-shell gap-6">
-      <PageHeading eyebrow="Method" title="How the totals are built">
-        The source is the public Lobbying Disclosure Act database. The snapshot was
-        retrieved {snapshot.retrievedAt ?? "on a date that will appear after the next refresh"}.
+      <PageHeading title="How we count">
+        We use federal lobbying reports from <a href={snapshot.sourceUrl} className="text-primary underline underline-offset-2">LDA.gov</a>
+        {snapshot.retrievedAt ? `, retrieved ${snapshot.retrievedAt}` : ""}. Each total covers all issues in the report.
       </PageHeading>
 
       <Card className="max-w-3xl">
         <CardHeader>
           <CardTitle>
-            Selected view: {scopeLabel(scope)}, {periodLabel(periodId)}
+            {scope === "tech-association" ? "Tech trade groups" : scopeLabel(scope)} · {periodLabel(period)}
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-3 text-sm leading-6 text-muted-foreground">
           <p>
-            Congress-contact total:{" "}
-            <span className="font-medium text-foreground tabular-nums">{formatMoney(current?.congressAmount ?? 0)}</span>
-            {" · "}
-            {congress.label}. {congress.method}
+            <strong className="text-foreground">{formatMoney(congress.amount)}</strong> across{" "}
+            <Link className="text-primary underline underline-offset-2" href={withQuery("/companies", { ...selection, chamber: "congress" })}>
+              {congress.count} organizations
+            </Link>{" "}
+            whose AI filings report contact with the House or Senate.
           </p>
           <p>
-            Broader total, including organizations whose AI filings did not report House or Senate contact:{" "}
-            <span className="font-medium text-foreground tabular-nums">{formatCompactMoney(current?.amount ?? 0)}</span>
-            {" · "}
-            {broader.label}. {broader.method}
+            <strong className="text-foreground">{formatMoney(broader.amount)}</strong> across{" "}
+            <Link className="text-primary underline underline-offset-2" href={withQuery("/companies", { ...selection, chamber: "any" })}>
+              {broader.count} organizations
+            </Link>{" "}
+            including those that reported no contact with Congress.
           </p>
           <p>
-            These counts differ from Trends and the Companies directory when the quarter, chamber-contact rule, or
-            all-time universe is different. Identical scopes are labeled the same way.
+            Chamber filters select organizations by contact and keep their full quarterly total.
+            Filing counts include only disclosures that meet the filter. Trends counts organizations with positive totals.
           </p>
         </CardContent>
       </Card>
@@ -77,7 +83,7 @@ async function MethodContent({
             Quarterly LD-2 reports list a client, a registrant, issue areas, the
             government entities contacted (such as the House of Representatives, the
             Senate, and federal agencies), and one dollar figure for the whole filing.
-            Outside lobbying firms report income from the client; organizations with
+            Outside lobbying firms report income from the client. Organizations with
             in-house lobbyists report their own total lobbying expenses. The filing
             does not split that amount across issues.
           </p>
@@ -122,25 +128,53 @@ async function MethodContent({
 
       <Card className="max-w-3xl">
         <CardHeader>
-          <CardTitle>Tech companies vs. trade groups &amp; other filers</CardTitle>
+          <CardTitle>Scopes and comparisons</CardTitle>
         </CardHeader>
         <CardContent className="space-y-3 text-sm leading-6 text-muted-foreground">
           <p>
-            Many non-tech associations and conglomerates mention AI inside large
-            multi-issue filings. To keep the rankings focused on the technology sector,
-            organizations are classified into <strong>Tech companies</strong>,{" "}
-            <strong>Tech trade groups</strong>, and <strong>Other organizations</strong>.
-            You can switch scopes at any time on the Overview and Companies pages.
+            Tech &amp; VC includes technology companies and venture firms. Tech + trade groups adds industry coalitions.
+            All organizations includes other filers, such as universities and nonprofits.
           </p>
           <p>
-            House and Senate badges come directly from the{" "}
-            <code className="rounded bg-muted px-1 py-0.5 text-xs">government_entities</code>{" "}
-            field on matched LD-2 lobbying activities. Note that LD-2 reports disclose
-            contact with the House or Senate as a chamber, not individual members of
-            Congress.
+            House and Senate labels come from the government entities on AI disclosures. A chamber listing alone
+            doesn’t identify a specific member. Both chambers are included unless the directory says otherwise.
+          </p>
+          <p>
+            We compare organization totals when both quarters have a reported amount on the same basis and
+            the earlier amount is positive. An undisclosed amount is different from a reported zero.
+            The homepage highlights the largest absolute dollar change among comparable organizations.
+          </p>
+          <p>
+            A four-quarter total requires four quarters of coverage. Comparing two such totals requires eight.
+            Changes in the overall total also reflect organizations entering or leaving the group.
           </p>
         </CardContent>
       </Card>
+
+      <section id="nonprofits" className="max-w-3xl space-y-3 text-sm leading-6 text-muted-foreground">
+        <h2 className="font-heading text-xl font-bold text-foreground">Nonprofit funding</h2>
+        <p>
+          <Link href="/nonprofits" className="text-primary underline">Nonprofit profiles</Link> draw on donor lists,
+          grants, company announcements and federal disclosures. The list is selective. A supporter tier gives a range.
+          A pledge or announcement can precede payment. We keep the stated donor, including any foundation,
+          separate from associated companies. We name founders and executives only with public evidence of their gifts and roles.
+        </p>
+        <p>
+          Employee giving is grouped by employer. We show a combined figure when the source combines gifts and matching funds.
+          Program totals across many charities cannot tell us how much one recipient received. Older and undated records
+          appear separately from the selected years.
+        </p>
+        <p>
+          Quarterly lobbying reports (LD-2) cover all issues in a filing. We show AI first and keep each amount with
+          its filing. Outside fees may already be included in a client’s expenses. A chamber listed as a contact
+          does not identify an individual lawmaker. A firm’s political action committee (PAC) reports its own activity.
+          We treat a campaign receipt and an outside group’s independent spending as different transactions.
+        </p>
+        <p>
+          A shared organization or date alone cannot establish how a gift was spent. We attribute a specific use
+          only when the source documents it. Each profile links to the records and identifies gaps in coverage.
+        </p>
+      </section>
 
       <Card className="max-w-3xl">
         <CardHeader>
@@ -156,7 +190,9 @@ async function MethodContent({
           </p>
           <p>
             A committee&apos;s summary total and the sum of its itemized records can differ. When they do, the
-            committee page shows both. A gift reported to the FEC is not evidence of a position on any bill.
+            committee page shows both. We cross-check Public First Action receipts with FEC Schedule A and identify transfers by the
+            separate Public First super PAC using committee ID C00930503. Itemized receipts can include in-kind
+            support. A gift reported to the FEC is not evidence of a position on any bill.
           </p>
         </CardContent>
       </Card>
@@ -207,7 +243,7 @@ async function MethodContent({
           <p>
             Because a filing reports one dollar figure, an AI mention inside a broader
             lobbying report still carries that filing&apos;s full amount. The tracker
-            measures lobbying activity that discusses AI; it does not isolate an
+            measures lobbying activity that discusses AI. It cannot isolate an
             AI-only share of a multi-issue budget.
           </p>
           <p>

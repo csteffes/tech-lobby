@@ -24,25 +24,29 @@ function initials(name: string): string {
   return `${words[0][0] ?? ""}${words[1][0] ?? ""}`.toUpperCase();
 }
 
-export function CompanyLogo({
-  slug,
-  name,
-  size = "sm",
-  className,
-}: {
-  slug: string;
+type MarkProps = {
   name: string;
   size?: keyof typeof SIZE;
   className?: string;
-}) {
-  const src = logos[slug]?.src;
+};
+
+export function CompanyLogo({ slug, ...props }: MarkProps & { slug: string }) {
+  return <OrganizationMark src={logos[slug]?.src} {...props} />;
+}
+
+export function OrganizationMark({
+  src,
+  name,
+  size = "sm",
+  className,
+}: MarkProps & { src?: string }) {
   const [failed, setFailed] = useState(false);
   const showImage = Boolean(src) && !failed;
 
   return (
     <span
       className={cn(
-        "inline-flex shrink-0 items-center justify-center overflow-hidden rounded-md border border-border bg-white",
+        "inline-flex shrink-0 items-center justify-center overflow-hidden rounded-md bg-white",
         SIZE[size],
         className,
       )}

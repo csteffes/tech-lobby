@@ -11,13 +11,8 @@ export default function FeedPage() {
   const items = feedItems();
   return (
     <main className="page-shell gap-6">
-      <PageHeading eyebrow="Newest first" title="What changed">
-        Lobbying filings from the latest quarter, AI super PAC spending and donors, AI bills that moved, and
-        federal actions. Every item links to the official record. Subscribe with the{" "}
-        <a href="/feed.xml" className="underline underline-offset-2">
-          RSS feed
-        </a>
-        .
+      <PageHeading title="Activity feed">
+        Follow new filings, campaign spending, bill actions and federal decisions. <a href="/feed.xml" className="text-primary hover:underline">Subscribe via RSS</a>.
       </PageHeading>
       <FeedList items={items} />
     </main>

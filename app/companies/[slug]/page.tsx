@@ -1,158 +1,132 @@
 import Link from "next/link";
+import { CompanyGifts, Supplement } from "@/components/nonprofit-links";
+import { nonprofitBySlug, nonprofitHref } from "@/lib/nonprofits";
+import { giftsForCompany } from "@/lib/nonprofit-gifts";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
+import { BillFilings } from "@/components/bill-filings";
 import { CompanyLogo } from "@/components/company-logo";
+import { CompanyProfileTabs, type CompanyTabId } from "@/components/company-profile-tabs";
 import { FilingSearch } from "@/components/filing-search";
+import { FilterSelect } from "@/components/filter-select";
 import { FollowButton } from "@/components/follow-button";
-import { OrgLink } from "@/components/org-link";
-import { Quote, Sources } from "@/components/sources";
-import { Delta } from "@/components/delta";
 import { LoadingState } from "@/components/loading-state";
-import { Pill, Stat } from "@/components/ui-bits";
+import { OrgLink } from "@/components/org-link";
+import { RequestResult, RequestRow } from "@/components/request-result";
+import { Quote, Sources } from "@/components/sources";
+import { SourceLink } from "@/components/ui-bits";
 import { TrendBars } from "@/components/trend-bars";
-import { Badge } from "@/components/ui/badge";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
-import {
-  formatCompactMoney,
-  formatMoney,
-  orgTypeLabel,
-} from "@/lib/format";
-import {
-  companyBySlug,
-  filingsForCompany,
-  periodLabel,
-  snapshot,
-} from "@/lib/snapshot";
-import { evidence, issueName, kindLabel, outcomeLabel, positionsFor, relationshipsFor, stanceLabel } from "@/lib/evidence";
-import { firmHref } from "@/lib/firms";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { datedByQuarter, profileHistory, profilePolicy } from "@/lib/company-profile";
+import { billBySlug } from "@/lib/congress";
+import { directoryPeriods } from "@/lib/directory";
+import { isOrganization, issueName, kindLabel, latestPolicySource, relationshipsFor, stanceLabel } from "@/lib/evidence";
 import { executives, fec } from "@/lib/fec";
-import { bills as allBills } from "@/lib/congress";
-import { companyGrowthPct } from "@/lib/comparability";
-import { CompanyProfileTabs } from "@/components/company-profile-tabs";
+import { billsByFilingGroup } from "@/lib/filing-bills";
+import { firmHref } from "@/lib/firms";
+import { formatMoney, formatSignedPct, orgTypeLabel } from "@/lib/format";
+import { withQuery } from "@/lib/query";
+import { companyBySlug, periodLabel, snapshot } from "@/lib/snapshot";
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+type PageProps = {
+  params: Promise<{ slug: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+};
+type Policy = ReturnType<typeof profilePolicy>;
+type History = ReturnType<typeof profileHistory>;
+
+export async function generateMetadata({ params }: PageProps) {
   const { slug } = await params;
   const company = companyBySlug(slug);
-  return {
-    title: company ? `${company.name} · Lobbied` : "Organization · Lobbied",
-  };
+  return { title: company ? `${company.name} · Lobbied` : "Organization · Lobbied" };
 }
 
-export default function CompanyPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export default function CompanyPage(props: PageProps) {
   return (
-    <Suspense
-      fallback={<LoadingState label="Loading company profile…" />}
-    >
-      <CompanyContent params={params} />
+    <Suspense fallback={<LoadingState label="Loading company profile…" />}>
+      <CompanyContent {...props} />
     </Suspense>
   );
 }
 
-function PositionsPanel({ slug, name }: { slug: string; name: string }) {
-  const positions = positionsFor(slug);
-  const objectives = evidence.objectives.filter((o) => o.entity === slug);
-  if (!positions.length && !objectives.length) {
-    return <p className="text-sm text-muted-foreground">No documented positions or policy requests for {name}.</p>;
+function PositionsPanel({ policy, filters }: { policy: Policy; filters: History["filters"] }) {
+  const { positions, requests } = policy;
+  if (!positions.length && !requests.length) {
+    return <p className="text-sm text-muted-foreground">We have no documented requests or positions for this organization in this period.</p>;
   }
   return (
-    <div className="space-y-4">
+    <div className="space-y-8">
+      {requests.length ? (
+        <section>
+          <h2 className="font-heading text-xl font-semibold">Policy requests ({requests.length})</h2>
+          <p className="mt-1 text-sm leading-6 text-muted-foreground">
+            Each request appears with its latest known result. A text match alone cannot establish influence.
+          </p>
+          <ul className="mt-4 divide-y border-y">
+            {requests.map((o) => <RequestRow key={o.id} request={o} filters={filters} />)}
+          </ul>
+        </section>
+      ) : null}
       {positions.length ? (
-        <Card>
-          <CardHeader>
-            <CardTitle>Documented positions</CardTitle>
-            <CardDescription>Statements by {name} itself. Membership in a trade group is not treated as a position.</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
+        <section>
+          <h2 className="font-heading text-xl font-semibold">Documented positions ({positions.length})</h2>
+          <p className="mt-1 text-sm leading-6 text-muted-foreground">Statements from the organization itself. We exclude positions inferred from group memberships.</p>
+          <ul className="mt-4 divide-y border-y">
             {positions.map((p, i) => (
-              <div key={i} className="space-y-1.5">
-                <div className="flex flex-wrap items-center gap-2">
-                  <Pill tone={p.stance === "support" ? "good" : p.stance === "oppose" ? "bad" : "info"}>{stanceLabel(p.stance)}</Pill>
-                  <span className="text-sm font-medium">{issueName(p.issue)}</span>
-                  <span className="text-xs text-muted-foreground">{p.date}</span>
-                </div>
-                <p className="text-sm leading-6">{p.summary}</p>
+              <li key={i} className="space-y-2 py-4 text-sm">
+                <p className="font-medium">{issueName(p.issue)} · {stanceLabel(p.stance)} <span className="font-normal text-muted-foreground">· {p.date}</span></p>
+                <p className="max-w-3xl leading-6">{p.summary}</p>
                 <Quote text={p.quote} speaker={p.speaker} />
                 <Sources sources={p.sources} />
-              </div>
+              </li>
             ))}
-          </CardContent>
-        </Card>
-      ) : null}
-      {objectives.length ? (
-        <Card>
-          <CardHeader>
-            <CardTitle>Policy requests</CardTitle>
-            <CardDescription>Specific changes asked for, and what the record shows afterward. Adoption in text is not proof of influence.</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-2">
-            {objectives.map((o) => (
-              <p key={o.id} className="text-sm">
-                <Link href={`/objectives/${o.id}`} className="font-medium underline-offset-2 hover:underline">
-                  {o.request}
-                </Link>{" "}
-                <span className="text-muted-foreground">
-                  {o.vehicle} · {outcomeLabel(o.textOutcome)}
-                </span>
-              </p>
-            ))}
-          </CardContent>
-        </Card>
+          </ul>
+        </section>
       ) : null}
     </div>
   );
 }
 
-function BillsPanel({ bills }: { bills: string[] }) {
-  if (!bills.length) return <p className="text-sm text-muted-foreground">No bills are named in this organization&apos;s filings.</p>;
+function BillsPanel({ history }: { history: History }) {
+  const bills = [...billsByFilingGroup(history.filings)].sort((a, b) => b[1].length - a[1].length);
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Bills named in its filings</CardTitle>
-        <CardDescription>Naming a bill shows it was lobbied on. It does not show support or opposition.</CardDescription>
-      </CardHeader>
-      <CardContent className="flex flex-wrap gap-2">
-        {bills.map((b) => (
-          <Link key={b} href={`/bills/${b}`} className="rounded-md border px-2 py-1 text-xs hover:border-foreground/40">
-            {allBills.find((bill) => bill.slug === b)?.label ?? b}
-          </Link>
-        ))}
-      </CardContent>
-    </Card>
+    <section>
+      <h2 className="font-heading text-xl font-semibold">Bills named in disclosures · {history.label}</h2>
+      <p className="mt-1 text-sm leading-6 text-muted-foreground">
+        {bills.length ? "In-house and outside firms can name a bill without disclosing a position." : "We found no tracked bill numbers in the matching disclosures."}
+      </p>
+      <ul className="mt-4 divide-y border-t">
+        {bills.map(([slug, filings]) => {
+          const bill = billBySlug(slug);
+          return (
+            <li key={slug} className="space-y-1 py-3">
+              <Link href={withQuery(`/bills/${slug}`, { ...history.filters, client: filings[0].companySlug })} className="text-sm font-medium underline-offset-2 hover:underline">
+                {bill ? `${bill.label} · ${bill.title}` : slug}
+              </Link>
+              <BillFilings filings={filings} />
+            </li>
+          );
+        })}
+      </ul>
+    </section>
   );
 }
 
 function MoneyPanel({ slug, name }: { slug: string; name: string }) {
-  const pac = fec.companyPacSummaries.find((p) => p.entity === slug);
-  const pacGifts = fec.companyPacGifts.filter((g) => g.entity === slug);
-  const employees = fec.employeeGifts[slug];
-  const executives = fec.executiveGifts.filter((g) => g.person && executivesOf(slug).has(g.person));
+  const pac = fec.companyPacSummaries.find((p) => isOrganization(p.entity, slug));
+  const pacGifts = fec.companyPacGifts.filter((g) => isOrganization(g.entity, slug));
+  const employees = Object.entries(fec.employeeGifts).find(([key]) => isOrganization(key, slug))?.[1];
+  const people = executivesOf(slug);
+  const executives = fec.executiveGifts.filter((g) => g.person && people.has(g.person));
   if (!pac && !employees && !executives.length) {
     return <p className="text-sm text-muted-foreground">No campaign-money records are attached to this profile. Campaign money stays separate from lobbying totals.</p>;
   }
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Campaign money, kept separate from lobbying</CardTitle>
+        <CardTitle>Campaign money · {fec.cycle} election cycle</CardTitle>
         <CardDescription>
-          PAC gifts, employee contributions and executive contributions are different kinds of money. None of them is a lobbying expenditure.
+          These federal contributions cover the election cycle separately from quarterly lobbying totals.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-2 text-sm">
@@ -185,6 +159,7 @@ function MoneyPanel({ slug, name }: { slug: string; name: string }) {
 
 function RelationshipsPanel({ slug }: { slug: string }) {
   const links = relationshipsFor(slug);
+  if (!links.length && (giftsForCompany(slug).length || nonprofitBySlug(slug))) return null;
   if (!links.length) return <p className="text-sm text-muted-foreground">No documented relationships for this organization.</p>;
   return (
     <Card>
@@ -198,13 +173,15 @@ function RelationshipsPanel({ slug }: { slug: string }) {
       </CardHeader>
       <CardContent className="space-y-2">
         {links.map((r, i) => {
-          const other = r.from === slug ? r.to : r.from;
+          const other = isOrganization(r.from, slug) ? r.to : r.from;
           return (
-            <p key={i} className="text-sm">
+            <div key={i} className="space-y-1 text-sm">
               <span className="text-muted-foreground">{kindLabel(r.kind)}</span> <OrgLink slug={other} className="font-medium underline-offset-2 hover:underline" />
               {r.amount != null ? ` · ${formatMoney(r.amount)}` : ""}
-              <span className="block text-muted-foreground">{r.summary}</span>
-            </p>
+              {r.date ? <span className="text-xs text-muted-foreground"> · {r.date}{r.endDate ? ` – ${r.endDate}` : ""}</span> : null}
+              <p className="text-muted-foreground">{r.summary}</p>
+              <Sources sources={r.sources} />
+            </div>
           );
         })}
       </CardContent>
@@ -213,253 +190,234 @@ function RelationshipsPanel({ slug }: { slug: string }) {
 }
 
 function executivesOf(slug: string): Set<string> {
-  return new Set(executives.filter((e) => e.org === slug).map((e) => e.slug));
+  return new Set(executives.filter((e) => isOrganization(e.org, slug)).map((e) => e.slug));
 }
 
-async function CompanyContent({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
+function ProfileOverview({ history, policy, href }: {
+  history: History;
+  policy: Policy;
+  href: (tab: CompanyTabId) => string;
 }) {
-  const { slug } = await params;
+  const { filters, amount, label, filings, firms, contacts, amounts, qoq, yoy, growth } = history;
+  const request = policy.requests[0];
+  const position = policy.positions[0];
+  const recordDate = request && latestPolicySource(request)?.date;
+  const laterEvidence = [request?.date, recordDate].some((date) => date && !datedByQuarter(date, filters.period));
+  const requestUrl = request && withQuery(`/objectives/${request.id}`, filters);
+  const sectionTitle = "font-heading text-lg font-semibold tracking-tight";
+  const policyLink = (
+    <Link href={href("positions")} scroll={false} className="text-xs font-medium text-primary hover:underline">
+      {request ? "All requests and positions →" : "All positions →"}
+    </Link>
+  );
+  return (
+    <div className="space-y-7">
+      <section className="grid gap-5 text-sm leading-6 lg:grid-cols-[1fr_1.45fr_1fr] lg:gap-8">
+        <div className="space-y-2">
+          <h2 className={sectionTitle}>How much</h2>
+          <p className="text-xs text-muted-foreground">Federal lobbying · {label}</p>
+          {amount != null ? (
+            <p className="font-heading text-3xl font-semibold tracking-tight tabular-nums">{formatMoney(amount)}</p>
+          ) : (
+            <p>{filings.length ? "No exact amount" : "No matching disclosure."}</p>
+          )}
+          {filters.window === "quarter" && qoq != null ? (
+            <p className="text-sm tabular-nums">{formatSignedPct(qoq)} vs. prior quarter</p>
+          ) : null}
+          <p className="max-w-sm text-xs leading-5 text-muted-foreground">
+            Total across all issues in quarters with AI disclosures. Outside fees already included in expenses count once.
+            {" "}<Link href={withQuery("/method", { period: filters.period, scope: filters.scope })} className="text-primary hover:underline">Method</Link>
+          </p>
+          <Link href={href("filings")} scroll={false} className="text-xs font-medium text-primary hover:underline">
+            {filings.length} matching {filings.length === 1 ? "filing" : "filings"} →
+          </Link>
+        </div>
+        {request ? (
+          <>
+            <div className="space-y-2">
+              <h2 className={sectionTitle}>What they wanted</h2>
+              <p className="text-xs leading-5 text-muted-foreground">{request.date} · {request.vehicle}</p>
+              <Link href={requestUrl} className="block font-medium underline-offset-2 hover:underline">
+                {request.request}
+              </Link>
+              <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs">
+                {request.sources[0] ? <SourceLink href={request.sources[0].url}>Request source</SourceLink> : null}
+                {policyLink}
+              </div>
+            </div>
+            <div className="space-y-2">
+              <h2 className={sectionTitle}>What happened</h2>
+              {laterEvidence ? <p className="text-xs leading-5 text-muted-foreground">Includes evidence after {periodLabel(filters.period)}.</p> : null}
+              <RequestResult request={request} />
+              <Link className="text-xs font-medium text-primary hover:underline" href={requestUrl}>Review evidence and sources →</Link>
+            </div>
+          </>
+        ) : (
+          <div className="space-y-2 lg:col-span-2">
+            <h2 className={sectionTitle}>{position ? "Documented position" : "Policy coverage"}</h2>
+            {position ? (
+              <>
+                <p className="text-xs text-muted-foreground">{position.date} · {issueName(position.issue)} · {stanceLabel(position.stance)}</p>
+                <p className="max-w-2xl">{position.summary}</p>
+                <Sources sources={position.sources} />
+                {policyLink}
+              </>
+            ) : null}
+            <p className="max-w-xl text-sm text-muted-foreground">
+              We have no documented policy request to match to an outcome{policy.historical ? ` through ${periodLabel(filters.period)}` : ""}.
+              {!position ? " A lobbying disclosure alone cannot establish a position." : ""}
+            </p>
+          </div>
+        )}
+      </section>
+      <section className="grid gap-6 border-t pt-5 md:grid-cols-[2fr_1fr] md:gap-9">
+        <div className="min-w-0 space-y-4">
+          <h2 className={sectionTitle}>Quarterly lobbying</h2>
+          <TrendBars values={amounts} selectedPeriodId={filters.period} showValues />
+          {amounts.some((v) => v.amount === null) ? (
+            <p className="text-xs text-muted-foreground">A dash means no amount was reported for the selected contacts.</p>
+          ) : null}
+        </div>
+        <div>
+          <h2 className={sectionTitle}>Spending history</h2>
+          <dl className="mt-2 divide-y text-sm">
+            {[
+              ...(history.trailing == null ? [] : [["Trailing four quarters", formatMoney(history.trailing)]]),
+              [history.historyLabel, history.total == null ? "—" : formatMoney(history.total)],
+              ...(yoy == null ? [] : [["Year over year", formatSignedPct(yoy)]]),
+              ...(growth == null ? [] : [[`Change since ${amounts[0].label}`, formatSignedPct(growth)]]),
+            ].map(([name, value]) => (
+              <div key={name} className="flex justify-between gap-3 py-2">
+                <dt className="text-muted-foreground">{name}</dt>
+                <dd className="font-medium tabular-nums">{value}</dd>
+              </div>
+            ))}
+          </dl>
+          {amounts.length > 1 && (
+            <p className="mt-2 text-xs leading-5 text-muted-foreground">Changes require a positive baseline on the same reporting basis.</p>
+          )}
+        </div>
+      </section>
+      {contacts.length || firms.length ? (
+        <section className="grid gap-6 border-t pt-5 md:grid-cols-[2fr_1fr] md:gap-9">
+          {contacts.length ? (
+            <div className="space-y-2">
+              <h2 className={sectionTitle}>Reported contacts</h2>
+              <p className="text-sm leading-6">{contacts.slice(0, 6).join(" · ")}</p>
+              {contacts.length > 6 ? <details className="text-sm leading-6"><summary className="cursor-pointer text-primary">{contacts.length - 6} more</summary>{contacts.slice(6).join(" · ")}</details> : null}
+              <p className="text-xs text-muted-foreground">Chamber listings alone don’t identify individual lawmakers contacted.</p>
+            </div>
+          ) : null}
+          {firms.length ? (
+            <div className="space-y-2">
+              <h2 className={sectionTitle}>Outside firms</h2>
+              <p className="text-sm">{firms.length} {firms.length === 1 ? "firm" : "firms"} filed on this organization’s behalf in {label}.</p>
+              <Link href={href("relationships")} scroll={false} className="text-xs font-medium text-primary hover:underline">View firms and relationships →</Link>
+            </div>
+          ) : null}
+        </section>
+      ) : null}
+    </div>
+  );
+}
+
+async function CompanyContent({ params, searchParams }: PageProps) {
+  const [{ slug }, raw] = await Promise.all([params, searchParams]);
   const company = companyBySlug(slug);
   if (!company) notFound();
-
-  const filings = filingsForCompany(company.slug);
-  const latestLabel = periodLabel(snapshot.latestPeriodId);
-  const periodLabels = Object.fromEntries(
-    snapshot.periods.map((period) => [period.id, period.label]),
-  );
-
-  const trendValues = snapshot.periods.map((period) => ({
-    periodId: period.id,
-    label: period.label,
-    amount: company.byPeriod[period.id]?.amount ?? 0,
-  }));
-  const firstPeriodId = snapshot.periods[0]?.id ?? "";
-  const priorId = snapshot.periods[snapshot.periods.findIndex((period) => period.id === snapshot.latestPeriodId) - 1]?.id;
-  const yoyId = snapshot.periods[snapshot.periods.findIndex((period) => period.id === snapshot.latestPeriodId) - 4]?.id;
-  const qoqPct = companyGrowthPct(company, priorId, snapshot.latestPeriodId);
-  const yoyPct = companyGrowthPct(company, yoyId, snapshot.latestPeriodId);
-  const sinceStartPct = companyGrowthPct(company, firstPeriodId, snapshot.latestPeriodId);
-  const positions = positionsFor(company.slug);
-  const objectives = evidence.objectives.filter((o) => o.entity === company.slug);
-  const recentFilings = [...filings].sort((a, b) => (b.posted ?? "").localeCompare(a.posted ?? "")).slice(0, 3);
+  const query = Object.fromEntries(Object.entries(raw).map(([key, value]) => [key, Array.isArray(value) ? value[0] : value]));
+  const history = profileHistory(company, query);
+  const { filters, label, filings, firms } = history;
+  const policy = profilePolicy(slug, filters.period);
+  const path = `/companies/${slug}`;
+  const profileUrl = (tab?: string, options?: Record<string, string>) =>
+    withQuery(path, { ...filters, tab: tab === "overview" ? undefined : tab, ...options });
+  const description = company.description?.trim();
+  const redundantDescription = company.orgType === "tech-company" && /^(tech(nology)? company)[.]?$/i.test(description);
+  const periodLabels = Object.fromEntries(snapshot.periods.map((p) => [p.id, p.label]));
 
   return (
-    <main className="page-shell gap-6">
-      <div className="space-y-2">
-        <Link
-          href="/companies"
-          className="text-sm text-muted-foreground hover:text-foreground"
-        >
-          ← Back to companies
-        </Link>
+    <main className="page-shell gap-5 [overflow-wrap:anywhere]">
+      <div className="space-y-3">
+        <Link href={withQuery("/companies", filters)} className="text-sm text-muted-foreground hover:text-foreground">← Back to companies</Link>
         <div className="flex flex-wrap items-center gap-3">
-          <CompanyLogo slug={company.slug} name={company.name} size="lg" />
-          <h1 className="font-heading text-[2rem] leading-[1.02] font-extrabold sm:text-[2.75rem]">{company.name}</h1>
-          <Badge variant="outline">{orgTypeLabel(company.orgType)}</Badge>
-          {company.lobbiedHouse ? <Badge variant="secondary">Lobbied House</Badge> : null}
-          {company.lobbiedSenate ? <Badge variant="secondary">Lobbied Senate</Badge> : null}
-          <FollowButton kind="org" slug={company.slug} name={company.name} />
+          <CompanyLogo slug={slug} name={company.name} size="lg" />
+          <h1 className="min-w-0 font-heading text-[2rem] leading-[1.08] font-extrabold sm:text-[2.75rem]">{company.name}</h1>
+          <FollowButton kind="org" slug={slug} name={company.name} />
         </div>
-        {company.description ? (
-          <p className="max-w-3xl text-muted-foreground">{company.description}</p>
-        ) : null}
+        <p className="text-sm text-muted-foreground">
+          {nonprofitBySlug(slug) ? "Nonprofit" : orgTypeLabel(company.orgType)}{description && !redundantDescription ? ` · ${description}` : ""}
+        </p>
+        {nonprofitBySlug(slug) && <Link href={nonprofitHref(slug)} className="home-link">Nonprofit funding and political activity →</Link>}
       </div>
-
+      <div className="flex flex-wrap items-center gap-2">
+        <FilterSelect compact label="Reporting quarter" value={filters.period} options={[...snapshot.periods].reverse().map((p) => ({
+          label: p.label, value: p.id, href: profileUrl(query.tab, {
+            period: p.id, window: directoryPeriods(p.id, filters.window).length ? filters.window : "quarter",
+          }),
+        }))} />
+        <FilterSelect compact label="Reporting window" value={filters.window} options={[
+          { value: "quarter", label: "Quarter" },
+          ...(directoryPeriods(filters.period, "trailing4").length ? [{ value: "trailing4", label: "Trailing 4 quarters" }] : []),
+          { value: "all", label: "Since first quarter" },
+        ].map(({ value, label }) => ({ value, label, href: profileUrl(query.tab, { window: value }) }))} />
+        <FilterSelect compact label="Reported contacts" value={filters.chamber} options={[
+          { value: "any", label: "All contacts" },
+          { value: "congress", label: "Congress" },
+          { value: "house", label: "House" },
+          { value: "senate", label: "Senate" },
+        ].map(({ value, label }) => ({ value, label, href: profileUrl(query.tab, { chamber: value }) }))} />
+      </div>
+      <Supplement slug={slug} filters={filters} />
       <CompanyProfileTabs
-        overview={
-          <div className="space-y-6">
-            <section className="grid grid-cols-2 gap-6 lg:grid-cols-4">
-              <Stat
-                label={`${latestLabel} lobbying total, all issues`}
-                value={formatMoney(company.latestAmount)}
-                note={qoqPct != null ? <><Delta pct={qoqPct} /> vs prior quarter</> : "Not comparable"}
-              />
-              <Stat
-                label="Trailing 4 quarters"
-                value={formatCompactMoney(company.trailing4Amount)}
-                note={yoyPct != null ? <><Delta pct={yoyPct} /> YoY</> : "No YoY baseline"}
-              />
-              <Stat
-                label="7-quarter total"
-                value={formatCompactMoney(company.allPeriodAmount)}
-                note={
-                  sinceStartPct != null
-                    ? <><Delta pct={sinceStartPct} /> since 2025 Q1</>
-                    : "Not comparable"
-                }
-              />
-              <Stat
-                label="Lobbying footprint"
-                value={company.filingCount}
-                note={`Matched filings · ${company.outsideFirmCount} outside ${company.outsideFirmCount === 1 ? "firm" : "firms"} retained`}
-              />
-            </section>
-            <Card>
-              <CardHeader>
-                <CardTitle>Quarterly lobbying total, all issues</CardTitle>
-                <CardDescription>
-                  The organization&apos;s total lobbying spending on every issue, counted in quarters when its filings
-                  discuss AI. When the organization files its own in-house expense report, outside-firm income is not added on top.
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <TrendBars
-                  values={trendValues}
-                  selectedPeriodId={snapshot.latestPeriodId}
-                  showValues
-                />
-              </CardContent>
-            </Card>
-            <Card>
-              <CardHeader>
-                <CardTitle>Chambers &amp; federal agencies contacted</CardTitle>
-                <CardDescription>
-                  Chamber contact comes from LD-2 government entities. It is not contact with a named lawmaker.
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="flex flex-wrap gap-2">
-                {company.lobbiedHouse ? <Badge variant="default">U.S. House of Representatives</Badge> : null}
-                {company.lobbiedSenate ? <Badge variant="default">U.S. Senate</Badge> : null}
-                {company.topAgencies.map((agency) => (
-                  <Badge key={agency} variant="outline">{agency}</Badge>
-                ))}
-              </CardContent>
-            </Card>
-            {positions.length ? (
-              <Card>
-                <CardHeader>
-                  <CardTitle>Recent documented positions</CardTitle>
-                  <CardDescription>{positions.length} positions. <Link href={`/companies/${company.slug}?tab=positions`} className="underline-offset-2 hover:underline">Open Positions</Link></CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-2">
-                  {positions.slice(0, 3).map((p, i) => (
-                    <p key={i} className="text-sm">{issueName(p.issue)} · {p.date} · {stanceLabel(p.stance)}</p>
-                  ))}
-                </CardContent>
-              </Card>
-            ) : null}
-            {objectives.length ? (
-              <Card>
-                <CardHeader>
-                  <CardTitle>Recent policy requests</CardTitle>
-                  <CardDescription>{objectives.length} requests. Outcomes are documented text results, not proof of influence.</CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-2">
-                  {objectives.slice(0, 3).map((o) => (
-                    <p key={o.id} className="text-sm">
-                      <Link href={`/objectives/${o.id}`} className="underline-offset-2 hover:underline">{o.request}</Link>
-                      {" · "}
-                      {outcomeLabel(o.textOutcome)}
-                    </p>
-                  ))}
-                </CardContent>
-              </Card>
-            ) : null}
-            {company.firms.length ? (
-              <Card>
-                <CardHeader>
-                  <CardTitle>Outside lobbying firms retained</CardTitle>
-                  <CardDescription>
-                    Showing {Math.min(3, company.firms.length)} of {company.firms.length}.{" "}
-                    <Link href={`/companies/${company.slug}?tab=relationships`} className="underline-offset-2 hover:underline">Full list</Link>
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <Table>
-                    <TableHeader>
-                      <TableRow>
-                        <TableHead>Lobbying firm (registrant)</TableHead>
-                        <TableHead className="text-right">Reported income</TableHead>
-                      </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                      {company.firms.slice(0, 3).map((firm) => (
-                        <TableRow key={firm.name}>
-                          <TableCell>
-                            <Link href={firmHref(firm.name)} className="underline-offset-2 hover:underline">{firm.name}</Link>
-                          </TableCell>
-                          <TableCell className="text-right tabular-nums">{formatMoney(firm.amount)}</TableCell>
-                        </TableRow>
-                      ))}
-                    </TableBody>
-                  </Table>
-                </CardContent>
-              </Card>
-            ) : null}
-            <Card>
-              <CardHeader>
-                <CardTitle>Recent filings</CardTitle>
-                <CardDescription>
-                  {filings.length} matched filings.{" "}
-                  <Link href={`/companies/${company.slug}?tab=filings`} className="underline-offset-2 hover:underline">Open full history</Link>
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <FilingSearch filings={recentFilings} emptyLabel="No AI filings found for this organization." hideCompanyLink periodLabels={periodLabels} />
-              </CardContent>
-            </Card>
-          </div>
-        }
-        positions={<PositionsPanel slug={company.slug} name={company.name} />}
-        bills={<BillsPanel bills={company.bills ?? []} />}
+        requested={query.tab}
+        href={profileUrl}
+        overview={<ProfileOverview history={history} policy={policy} href={profileUrl} />}
+        positions={<PositionsPanel policy={policy} filters={filters} />}
+        bills={<BillsPanel history={history} />}
         relationships={
-          <div className="space-y-4">
-            <RelationshipsPanel slug={company.slug} />
-            {company.firms.length ? (
-              <Card>
-                <CardHeader>
-                  <CardTitle>Outside lobbying firms retained</CardTitle>
-                  <CardDescription>
-                    Reported income on filings that discuss AI, across (2025 Q1 – {latestLabel}). Where {company.name} self-files total lobbying expenses, these firm contracts are already included inside its quarterly expense total.
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <Table>
-                    <TableHeader>
-                      <TableRow>
-                        <TableHead>Lobbying firm (registrant)</TableHead>
-                        <TableHead className="text-right">Reported income</TableHead>
-                        <TableHead className="hidden text-right sm:table-cell">Filings</TableHead>
-                      </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                      {company.firms.map((firm) => (
-                        <TableRow key={firm.name}>
-                          <TableCell>
-                            <Link href={firmHref(firm.name)} className="underline-offset-2 hover:underline">{firm.name}</Link>
-                          </TableCell>
-                          <TableCell className="text-right tabular-nums">{formatMoney(firm.amount)}</TableCell>
-                          <TableCell className="hidden text-right tabular-nums sm:table-cell">{firm.filingCount}</TableCell>
-                        </TableRow>
-                      ))}
-                    </TableBody>
-                  </Table>
-                </CardContent>
-              </Card>
+          <div className="space-y-6">
+            <CompanyGifts slug={slug} />
+            {firms.length ? (
+              <section>
+                <h2 className="font-heading text-xl font-semibold">Outside firms · {label}</h2>
+                <p className="mt-1 text-sm text-muted-foreground">Firm income on disclosures mentioning AI. We exclude these fees from the sum when the client reports total expenses.</p>
+                <ul className="mt-3 divide-y border-y">
+                  {firms.map((firm) => (
+                    <li key={firm.name} className="flex items-center justify-between gap-3 py-3 text-sm">
+                      <Link href={firmHref(firm.name, filters)} className="font-medium underline-offset-2 hover:underline">{firm.name}</Link>
+                      <span className="shrink-0 text-right tabular-nums">
+                        {formatMoney(firm.amount)}
+                        <span className="block text-xs text-muted-foreground">{firm.filingCount} {firm.filingCount === 1 ? "filing" : "filings"}</span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
             ) : null}
+            <RelationshipsPanel slug={slug} />
           </div>
         }
-        money={<MoneyPanel slug={company.slug} name={company.name} />}
+        money={<MoneyPanel slug={slug} name={company.name} />}
         filings={
           <Card>
             <CardHeader>
-              <CardTitle>AI filings ({filings.length})</CardTitle>
+              <CardTitle>Disclosures mentioning AI ({filings.length}) · {label}</CardTitle>
               <CardDescription>
-                Every AI-matched disclosure consolidated under {company.name}.
-                {company.aliases.length > 1
-                  ? ` Includes LDA client names: ${company.aliases.slice(0, 4).join("; ")}${company.aliases.length > 4 ? "…" : ""}.`
-                  : ""}
+                {company.aliases.length > 1 ? `Includes filings under ${company.aliases.join(", ")}. ` : ""}
+                {filters.window !== "all" || filters.chamber !== "any" ? (
+                  <Link href={profileUrl("filings", { window: "all", chamber: "any" })} className="text-primary hover:underline">All disclosures through {periodLabel(filters.period)} →</Link>
+                ) : null}
               </CardDescription>
             </CardHeader>
             <CardContent>
               <FilingSearch
+                key={profileUrl("filings")}
                 filings={filings}
-                emptyLabel="No AI filings found for this organization."
+                view={{ scope: filters.scope, chamber: filters.chamber }}
+                emptyLabel="No matching disclosures."
                 hideCompanyLink
-                periodLabels={periodLabels}
+                periodLabels={filters.window === "quarter" ? undefined : periodLabels}
               />
             </CardContent>
           </Card>

@@ -2,9 +2,9 @@
 
 import { useMemo, useState } from "react";
 import { CompanyIdentity, CompanyLogo } from "@/components/company-logo";
-import { ScrollRow } from "@/components/scroll-row";
 import { Input } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
+import { withQuery } from "@/lib/query";
+import type { Chamber, DirectoryScope } from "@/lib/directory";
 import {
   Table,
   TableBody,
@@ -16,27 +16,32 @@ import {
 import { ExcerptText } from "@/components/excerpt-text";
 import { formatMoney, type Filing } from "@/lib/format";
 
+function contacts(filing: Filing) {
+  if (filing.lobbiedHouse && filing.lobbiedSenate) return "House and Senate";
+  if (filing.lobbiedHouse) return "House only";
+  if (filing.lobbiedSenate) return "Senate only";
+  return "No chamber listed";
+}
+
 export function FilingSearch({
+  view,
   filings,
   emptyLabel,
   hideCompanyLink = false,
   periodLabels,
 }: {
+  view: { scope: DirectoryScope; chamber: Chamber };
   filings: Filing[];
   emptyLabel: string;
   hideCompanyLink?: boolean;
   periodLabels?: Record<string, string>;
 }) {
   const [query, setQuery] = useState("");
-  const [chamber, setChamber] = useState<"all" | "congress" | "house" | "senate">("all");
   const [limit, setLimit] = useState(40);
 
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase();
     return filings.filter((filing) => {
-      if (chamber === "congress" && !filing.lobbiedHouse && !filing.lobbiedSenate) return false;
-      if (chamber === "house" && !filing.lobbiedHouse) return false;
-      if (chamber === "senate" && !filing.lobbiedSenate) return false;
       if (!needle) return true;
       const haystack = [
         filing.companyName,
@@ -49,7 +54,7 @@ export function FilingSearch({
         .toLowerCase();
       return haystack.includes(needle);
     });
-  }, [filings, query, chamber]);
+  }, [filings, query]);
 
   const visible = filtered.slice(0, limit);
 
@@ -66,35 +71,14 @@ export function FilingSearch({
           aria-label="Search filings"
           className="h-10 sm:max-w-sm"
         />
-        <ScrollRow wrap>
-          {[
-            { id: "all" as const, label: "All filings" },
-            { id: "congress" as const, label: "Congress" },
-            { id: "house" as const, label: "House" },
-            { id: "senate" as const, label: "Senate" },
-          ].map((opt) => (
-            <button
-              key={opt.id}
-              type="button"
-              onClick={() => {
-                setChamber(opt.id);
-                setLimit(40);
-              }}
-              className={
-                chamber === opt.id
-                  ? "border-b-2 border-foreground py-2 text-sm font-semibold text-foreground"
-                  : "border-b-2 border-transparent py-2 text-sm font-semibold text-muted-foreground hover:text-foreground"
-              }
-            >
-              {opt.label}
-            </button>
-          ))}
-        </ScrollRow>
+        <span role="status" className="text-sm text-muted-foreground">
+          {filtered.length.toLocaleString("en-US")} {filtered.length === 1 ? "filing" : "filings"}
+        </span>
       </div>
 
       {filtered.length === 0 ? (
         <p className="rounded-lg border border-dashed px-4 py-8 text-center text-sm text-muted-foreground">
-          {query || chamber !== "all" ? "No filings match those filters." : emptyLabel}
+          {query ? "No filings match those filters." : emptyLabel}
         </p>
       ) : (
         <>
@@ -108,7 +92,7 @@ export function FilingSearch({
                         <CompanyLogo slug={filing.companySlug} name={filing.companyName} />
                         <a
                           href={filing.documentUrl}
-                          className="truncate font-medium text-foreground underline-offset-2 hover:underline"
+                          className="wrap-anywhere font-medium text-foreground underline-offset-2 hover:underline"
                           target="_blank"
                           rel="noreferrer"
                         >
@@ -119,9 +103,9 @@ export function FilingSearch({
                       <CompanyIdentity
                         slug={filing.companySlug}
                         name={filing.companyName}
-                        href={`/companies/${filing.companySlug}`}
+                        href={withQuery(`/companies/${filing.companySlug}`, { ...view, period: filing.periodId })}
                         className="min-w-0"
-                        nameClassName="truncate"
+                        nameClassName="wrap-anywhere"
                       />
                     )}
                     {periodLabels?.[filing.periodId] ? (
@@ -141,11 +125,7 @@ export function FilingSearch({
                     </p>
                   </div>
                 </div>
-                <div className="flex flex-wrap gap-1">
-                  {filing.lobbiedHouse ? <Badge variant="outline">House</Badge> : null}
-                  {filing.lobbiedSenate ? <Badge variant="outline">Senate</Badge> : null}
-                </div>
-                <p className="text-xs text-muted-foreground">{filing.registrantName}</p>
+                <p className="text-xs text-muted-foreground">{filing.registrantName} · {contacts(filing)}</p>
                 <ExcerptText
                   text={filing.excerpt}
                   className="text-sm leading-5 text-muted-foreground"
@@ -193,7 +173,7 @@ export function FilingSearch({
                           <CompanyIdentity
                             slug={filing.companySlug}
                             name={filing.companyName}
-                            href={`/companies/${filing.companySlug}`}
+                            href={withQuery(`/companies/${filing.companySlug}`, { ...view, period: filing.periodId })}
                           />
                         )}
                         {periodLabels?.[filing.periodId] ? (
@@ -203,8 +183,7 @@ export function FilingSearch({
                         ) : null}
                       </div>
                       <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
-                        {filing.lobbiedHouse ? <Badge variant="outline">House</Badge> : null}
-                        {filing.lobbiedSenate ? <Badge variant="outline">Senate</Badge> : null}
+                        <span className="text-xs text-muted-foreground">{contacts(filing)} ·</span>
                         <a
                           href={filing.documentUrl}
                           target="_blank"
@@ -250,10 +229,6 @@ export function FilingSearch({
         >
           Load more ({filtered.length - limit} remaining)
         </button>
-      ) : filtered.length > 0 ? (
-        <p className="text-xs text-muted-foreground">
-          Showing {filtered.length.toLocaleString()} matching {filtered.length === 1 ? "filing" : "filings"}.
-        </p>
       ) : null}
     </div>
   );

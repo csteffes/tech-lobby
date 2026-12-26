@@ -1,9 +1,9 @@
-import { formatCompactMoney } from "@/lib/format";
+import { formatCompactMoney, formatMoney } from "@/lib/format";
 
 export type TrendPoint = {
   periodId: string;
   label: string;
-  amount: number;
+  amount: number | null;
 };
 
 export function TrendBars({
@@ -17,58 +17,50 @@ export function TrendBars({
   color?: string;
   showValues?: boolean;
 }) {
-  const max = Math.max(...values.map((value) => value.amount), 1);
+  const max = Math.max(...values.map((value) => value.amount ?? 0), 1);
 
   if (values.length === 0) {
     return <p className="text-sm text-muted-foreground">No quarterly totals are available yet.</p>;
   }
 
   return (
-    <div className="flex h-44 items-end gap-1.5 sm:h-48 sm:gap-2.5">
-      {values.map((point) => {
-        const isSelected = point.periodId === selectedPeriodId;
-        const pct = point.amount > 0 ? Math.max(6, (point.amount / max) * 100) : 2;
-        return (
-          <div key={point.periodId} className="flex min-w-0 flex-1 flex-col items-center gap-1.5">
-            {showValues ? (
-              <span
-                className={
-                  isSelected
-                    ? "text-[10px] font-semibold tabular-nums text-foreground sm:text-xs"
-                    : "text-[10px] font-medium tabular-nums text-muted-foreground sm:text-xs"
-                }
-              >
-                {point.amount > 0 ? formatCompactMoney(point.amount) : "$0"}
-              </span>
-            ) : null}
-            <div className="flex h-28 w-full items-end sm:h-32">
-              <div
-                className={
-                  color
-                    ? "w-full rounded-t-sm transition-opacity"
-                    : isSelected
-                      ? "w-full rounded-t-sm bg-primary"
-                      : "w-full rounded-t-sm bg-primary/30"
-                }
-                style={{
-                  height: `${pct}%`,
-                  ...(color ? { backgroundColor: color, opacity: isSelected ? 1 : 0.42 } : {}),
-                }}
-                title={`${point.label}: ${formatCompactMoney(point.amount)}`}
-              />
-            </div>
-            <span
-              className={
-                isSelected
-                  ? "text-[11px] font-medium text-foreground sm:text-xs"
-                  : "text-[11px] text-muted-foreground sm:text-xs"
-              }
+    <div className="@container">
+      <div className="flex items-end gap-1 sm:gap-2.5">
+        {values.map((point) => {
+          const isSelected = point.periodId === selectedPeriodId;
+          const pct = ((point.amount ?? 0) / max) * 100;
+          const label = point.amount === null ? "No matching report" : formatMoney(point.amount);
+          return (
+            <div
+              key={point.periodId}
+              className="flex min-w-0 flex-1 flex-col items-center gap-1.5"
+              title={`${point.label} · ${label}`}
             >
-              {point.label.replace("20", "")}
-            </span>
-          </div>
-        );
-      })}
+              <span className="sr-only">{point.label} · {label}</span>
+              {showValues ? (
+                <span
+                  aria-hidden
+                  className={`text-[clamp(0.53rem,2.65cqw,0.75rem)] tabular-nums ${isSelected ? "font-semibold" : "text-muted-foreground"}`}
+                >
+                  {point.amount === null ? "—" : formatCompactMoney(point.amount)}
+                </span>
+              ) : null}
+              <div className="flex h-28 w-full max-w-24 items-end border-b border-border sm:h-32">
+                <div
+                  className={`w-full rounded-t-sm ${isSelected ? "bg-primary" : "bg-primary/30"}`}
+                  style={{
+                    height: `${pct}%`,
+                    ...(color ? { backgroundColor: color, opacity: isSelected ? 1 : 0.42 } : {}),
+                  }}
+                />
+              </div>
+              <span aria-hidden className={`whitespace-nowrap text-[10px] sm:text-xs ${isSelected ? "font-medium" : "text-muted-foreground"}`}>
+                {point.label.replace(" 20", " ’")}
+              </span>
+            </div>
+          );
+        })}
+      </div>
     </div>
   );
 }

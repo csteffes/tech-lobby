@@ -1,24 +1,23 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import { FilterSelect } from "@/components/filter-select";
 import { FirmsTable } from "@/components/firms-table";
-import { ScrollRow } from "@/components/scroll-row";
-import { PageHeading, Stat } from "@/components/ui-bits";
-import { firmsForScope } from "@/lib/firms";
-import { formatCompactMoney, SCOPE_OPTIONS, scopeLabel, type ScopeId } from "@/lib/format";
+import { PageHeading } from "@/components/ui-bits";
+import { directoryPeriods, type DirectoryParams } from "@/lib/directory";
+import { firmFilters, firmsForScope } from "@/lib/firms";
+import { formatRankedMoney } from "@/lib/format";
+import { withQuery } from "@/lib/query";
 import { periodLabel, snapshot } from "@/lib/snapshot";
 import { LoadingState } from "@/components/loading-state";
 
 export const metadata = {
   title: "Lobbying firms · Lobbied",
-  description: "Outside lobbying firms filing on AI: reported income, clients, and what the disclosures do not show.",
+  description: "Outside lobbying firms, their reported fees and the clients they represented on AI-related filings.",
 };
 
-function resolveFirmScope(scope?: string): ScopeId {
-  if (scope === "tech-company" || scope === "tech-all" || scope === "all") return scope;
-  return "all";
-}
+type Props = { searchParams: Promise<DirectoryParams> };
 
-export default function FirmsPage({ searchParams }: { searchParams: Promise<{ scope?: string }> }) {
+export default function FirmsPage({ searchParams }: Props) {
   return (
     <Suspense fallback={<LoadingState label="Loading lobbying firms…" />}>
       <FirmsContent searchParams={searchParams} />
@@ -26,87 +25,55 @@ export default function FirmsPage({ searchParams }: { searchParams: Promise<{ sc
   );
 }
 
-async function FirmsContent({ searchParams }: { searchParams: Promise<{ scope?: string }> }) {
-  const params = await searchParams;
-  const scope = resolveFirmScope(params.scope);
-  const firms = firmsForScope(scope);
-  const latest = periodLabel(snapshot.latestPeriodId);
-  const income = firms.reduce((sum, firm) => sum + firm.income, 0);
-  const byClients = [...firms].sort((a, b) => b.clientCount - a.clientCount || b.income - a.income)[0];
-  const byFilings = [...firms].sort((a, b) => b.filingCount - a.filingCount || b.income - a.income)[0];
-  const leader = firms[0];
+async function FirmsContent({ searchParams }: Props) {
+  const filters = firmFilters(await searchParams);
+  const { scope, period, window, chamber } = filters;
+  const firms = firmsForScope(scope, filters);
+  const periods = directoryPeriods(period, window);
+  const end = periodLabel(period);
+  const dates = periods.length > 1 ? `${periods[0].label} – ${end}` : end;
+  const income = firms.reduce<number | null>((total, firm) =>
+    firm.income == null ? total : (total ?? 0) + firm.income, null);
+  const link = (field: string, value: string) => withQuery("/firms", { ...filters, [field]: value });
+  const windows = [["quarter", "One quarter"], ["all", `Since ${snapshot.periods[0]?.label}`]];
+  if (directoryPeriods(period, "trailing4").length) windows.push(["trailing4", "Trailing 4 quarters"]);
 
   return (
-    <main className="page-shell gap-6">
-      <PageHeading eyebrow="Outside firms" title="Lobbying firms on AI">
-        These are outside firms that filed for a client whose specific-issue text discusses AI. Income is the
-        firm&apos;s reported fee for every issue in that filing, not an AI-only fee. In-house expense reports are
-        left out, because those totals already include outside-firm fees.
+    <main className="page-shell gap-5">
+      <Link href={withQuery("/companies", filters)} className="text-sm text-primary hover:underline">← Companies</Link>
+      <PageHeading title="Lobbying firms">
+        Outside firms report fees for all issues on filings that mention AI. These records show who hired each firm
+        and which bills it named. They cannot establish who changed a vote.
       </PageHeading>
-
-      <ScrollRow wrap>
-        {SCOPE_OPTIONS.map((option) => (
-          <Link
-            key={option.id}
-            href={`/firms?scope=${option.id}`}
-            title={option.description}
-            className={
-              scope === option.id
-                ? "border-b-2 border-foreground py-2 text-sm font-semibold whitespace-nowrap text-foreground"
-                : "border-b-2 border-transparent py-2 text-sm font-semibold whitespace-nowrap text-muted-foreground hover:text-foreground"
-            }
-          >
-            {option.label}
-          </Link>
-        ))}
-      </ScrollRow>
-      <p className="text-sm text-muted-foreground">Showing firms for {scopeLabel(scope).toLowerCase()}.</p>
-
-      <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Stat label="Firms" value={firms.length} note={`${latest} is the latest quarter`} />
-        <Stat
-          label="Reported firm income"
-          value={formatCompactMoney(income)}
-          note="All-issue income on filings that discuss AI"
-        />
-        <Stat
-          label="Most income"
-          value={leader ? leader.name : "—"}
-          note={leader ? formatCompactMoney(leader.income) : undefined}
-          href={leader ? `/firms/${leader.slug}` : undefined}
-        />
-        <Stat
-          label="Most clients"
-          value={byClients ? byClients.name : "—"}
-          note={byClients ? `${byClients.clientCount} clients` : undefined}
-          href={byClients ? `/firms/${byClients.slug}` : undefined}
-        />
-      </section>
-
-      <section className="max-w-3xl space-y-2 text-sm leading-6 text-muted-foreground">
-        <h2 className="font-heading text-2xl font-extrabold text-foreground">How effective are they?</h2>
-        <p>
-          Lobbying disclosures do not record whether a firm changed a bill, a vote, or an agency decision. There is
-          no official win rate, and this site does not invent one. A firm can look busy because it files often, and a
-          client can keep the same firm without any public result.
+      <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+        <FilterSelect label="Clients" value={scope} options={[
+          ["tech-company", "Tech & venture firms"], ["tech-association", "Tech trade groups"],
+          ["tech-all", "Tech + trade groups"], ["all", "All organizations"],
+        ].map(([value, label]) => ({ value, label, href: link("scope", value) }))} />
+        <FilterSelect label="Contact" value={chamber} options={[
+          ["any", "Any branch"], ["congress", "Congress"], ["house", "House"], ["senate", "Senate"],
+        ].map(([value, label]) => ({ value, label, href: link("chamber", value) }))} />
+        <FilterSelect label="Ending quarter" value={period} options={[...snapshot.periods].reverse().map((item) => ({
+          value: item.id, label: item.label, href: link("period", item.id),
+        }))} />
+        <FilterSelect label="Timeframe" value={window} options={windows.map(([value, label]) => ({
+          value, label, href: link("window", value),
+        }))} />
+      </div>
+      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-t pt-4">
+        <h2 className="font-heading text-2xl font-extrabold">{dates}</h2>
+        <p className="text-sm text-muted-foreground">
+          {firms.length} {firms.length === 1 ? "firm" : "firms"} · {income == null ? "No reported fees" : `${formatRankedMoney(income)} in reported fees`}
         </p>
-        <p>
-          Each firm page shows what the record does contain: the clients it represented, whether those clients
-          returned the next quarter, bills named in the firm&apos;s own filings, and documented policy requests by
-          those clients. A named bill or a later change in the text is not evidence that the firm caused it.
-        </p>
-        {byFilings ? (
-          <p>
-            By filing count, the most active firm in this view is{" "}
-            <Link href={`/firms/${byFilings.slug}`} className="font-medium text-foreground underline-offset-2 hover:underline">
-              {byFilings.name}
-            </Link>
-            , with {byFilings.filingCount} filings.
-          </p>
-        ) : null}
-      </section>
-
-      <FirmsTable firms={firms} />
+      </div>
+      <FirmsTable
+        key={`${period}-${scope}-${window}-${chamber}`}
+        filters={filters}
+        end={end}
+        firms={firms.map(({ name, slug, income, latestIncome, clientCount, filingCount, clients }) => ({
+          name, slug, income, latestIncome, clientCount, filingCount, clients: clients.map((client) => client.name),
+        }))}
+      />
     </main>
   );
 }

@@ -119,7 +119,7 @@ export const CATEGORY_COLORS: Record<CategoryId, string> = {
 export const SCOPE_OPTIONS: { id: ScopeId; label: string; description: string }[] = [
   {
     id: "tech-company",
-    label: "Tech companies",
+    label: "Tech & VC",
     description: "Technology companies and venture firms whose filings discuss artificial intelligence.",
   },
   {
@@ -149,6 +149,16 @@ export function formatCompactMoney(amount: number): string {
   if (abs >= 1_000_000_000) return `${sign}$${(abs / 1_000_000_000).toFixed(2)}B`;
   if (abs >= 1_000_000) return `${sign}$${(abs / 1_000_000).toFixed(1)}M`;
   if (abs >= 1_000) return `${sign}$${(abs / 1_000).toFixed(0)}K`;
+  return formatMoney(amount);
+}
+
+/** Retain the tens of thousands place when comparing neighboring rows. */
+export function formatRankedMoney(amount: number): string {
+  const abs = Math.abs(amount);
+  const sign = amount < 0 ? "-" : "";
+  if (abs >= 1_000_000_000) return formatCompactMoney(amount);
+  if (abs >= 1_000_000) return `${sign}$${(abs / 1_000_000).toFixed(2)}M`;
+  if (abs >= 1_000) return `${sign}$${Number((abs / 1_000).toFixed(1))}K`;
   return formatMoney(amount);
 }
 

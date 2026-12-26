@@ -33,7 +33,7 @@ export function Stat({
   const body = (
     <>
       <p className="text-xs text-muted-foreground sm:text-sm">{label}</p>
-      <p className="mt-1 font-heading text-2xl font-extrabold tabular-nums sm:text-3xl">{value}</p>
+      <p className="mt-1 font-heading text-2xl font-extrabold wrap-anywhere tabular-nums sm:text-3xl">{value}</p>
       {note ? <p className="mt-1 text-xs leading-4 text-muted-foreground">{note}</p> : null}
     </>
   );
@@ -62,13 +62,13 @@ export function SourceLink({ href, children }: { href: string; children?: React.
 
 export function Pill({ children, tone = "neutral" }: { children: React.ReactNode; tone?: "neutral" | "good" | "bad" | "info" }) {
   const tones = {
-    neutral: "border-border text-muted-foreground",
-    good: "border-primary/30 text-primary",
-    bad: "border-border text-foreground",
-    info: "border-primary/20 text-primary",
+    neutral: "text-muted-foreground",
+    good: "text-primary",
+    bad: "text-foreground",
+    info: "text-primary",
   } as const;
   return (
-    <span className={cn("inline-flex max-w-full items-center rounded-md border px-1.5 py-0.5 text-[11px] font-medium whitespace-normal", tones[tone])}>
+    <span className={cn("inline-flex max-w-full items-center text-xs font-semibold whitespace-normal", tones[tone])}>
       {children}
     </span>
   );
@@ -137,23 +137,53 @@ export function diffWords(before: string, after: string): { kind: "same" | "adde
   return out;
 }
 
-export function TextDiff({ before, after }: { before: string; after: string }) {
-  const parts = diffWords(before, after);
+type TextVersion = {
+  label: string;
+  date?: string | null;
+  text: string | null;
+  source?: { url: string; title?: string; publisher?: string };
+};
+
+export function TextDiff({
+  before,
+  after,
+  highlight = true,
+}: {
+  before: TextVersion;
+  after: TextVersion;
+  highlight?: boolean;
+}) {
+  const parts = highlight && before.text && after.text ? diffWords(before.text, after.text) : [];
+  // Unrelated passages and the long-text fallback have no reliable shared words.
+  const comparable = parts.some((part) => part.kind === "same" && /\w/.test(part.text));
   return (
-    <p className="text-sm leading-6 whitespace-pre-wrap">
-      {parts.map((part, index) =>
-        part.kind === "same" ? (
-          <span key={index}>{part.text}</span>
-        ) : part.kind === "added" ? (
-          <ins key={index} className="bg-primary/10 text-foreground no-underline">
-            {part.text}
-          </ins>
-        ) : (
-          <del key={index} className="bg-muted text-muted-foreground">
-            {part.text}
-          </del>
-        ),
-      )}
-    </p>
+    <div className="grid gap-4 md:grid-cols-2">
+      {[before, after].map((side, index) => (
+        <div key={index} className="min-w-0 space-y-2 border-t border-border pt-3 [overflow-wrap:anywhere]">
+          <p className="text-sm font-semibold">{side.label}</p>
+          <p className="text-xs leading-5 text-muted-foreground">
+            {side.date && side.date !== "unknown" ? side.date : "Date unavailable"}
+            {side.source ? (
+              <> · <SourceLink href={side.source.url}>{side.source.title || side.source.publisher || "Source"}</SourceLink></>
+            ) : null}
+          </p>
+          {side.text ? (
+            <p className="text-sm leading-6 whitespace-pre-wrap">
+              {comparable ? parts.map((part, i) => {
+                if (part.kind === "same") return part.text;
+                if (part.kind === (index === 0 ? "added" : "removed")) return null;
+                return (
+                  <mark key={i} className={index === 0 ? "bg-muted text-foreground" : "bg-primary/15 text-foreground"}>
+                    {part.text}
+                  </mark>
+                );
+              }) : side.text}
+            </p>
+          ) : (
+            <p className="text-sm text-muted-foreground">No corresponding passage in this version.</p>
+          )}
+        </div>
+      ))}
+    </div>
   );
 }

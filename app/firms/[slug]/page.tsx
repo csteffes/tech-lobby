@@ -1,23 +1,19 @@
 import Link from "next/link";
+import { Supplement } from "@/components/nonprofit-links";
+import { FirmElection } from "@/components/nonprofit-election";
+import { nonprofitBySlug, nonprofitHref } from "@/lib/nonprofits";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { CompanyIdentity } from "@/components/company-logo";
 import { FilingSearch } from "@/components/filing-search";
 import { TrendBars } from "@/components/trend-bars";
 import { PageHeading, Pill, Stat } from "@/components/ui-bits";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
 import { billBySlug, billLabel, stageLabel } from "@/lib/congress";
+import { directoryPeriods, type DirectoryParams } from "@/lib/directory";
 import { issueName, outcomeLabel } from "@/lib/evidence";
-import { filingsForFirm, firmBySlug, firmsForScope, objectivesForFirm } from "@/lib/firms";
-import { formatCompactMoney, formatMoney, orgTypeLabel } from "@/lib/format";
+import { filingsForFirm, firmBySlug, firmFilters, firmsForScope, objectivesForFirm } from "@/lib/firms";
+import { formatMoney, formatRankedMoney, orgTypeLabel, scopeLabel } from "@/lib/format";
+import { withQuery } from "@/lib/query";
 import { periodLabel, snapshot } from "@/lib/snapshot";
 import { LoadingState } from "@/components/loading-state";
 
@@ -25,7 +21,9 @@ export function generateStaticParams() {
   return firmsForScope("all").map((firm) => ({ slug: firm.slug }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+type Props = { params: Promise<{ slug: string }>; searchParams: Promise<DirectoryParams> };
+
+export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const firm = firmBySlug(slug);
   return {
@@ -33,252 +31,172 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
-export default function FirmPage({ params }: { params: Promise<{ slug: string }> }) {
+export default function FirmPage(props: Props) {
   return (
     <Suspense fallback={<LoadingState label="Loading firm profile…" />}>
-      <FirmContent params={params} />
+      <FirmContent {...props} />
     </Suspense>
   );
 }
 
-async function FirmContent({ params }: { params: Promise<{ slug: string }> }) {
+async function FirmContent({ params, searchParams }: Props) {
   const { slug } = await params;
-  const firm = firmBySlug(slug);
-  if (!firm) notFound();
+  const filters = firmFilters(await searchParams);
+  const { scope, chamber, window, period } = filters;
+  const firm = firmBySlug(slug, scope, filters);
+  const directory = withQuery("/firms", filters);
+  if (!firm) {
+    const unfiltered = firmBySlug(slug);
+    if (!unfiltered) notFound();
+    return (
+      <main className="page-shell gap-5">
+        <Link href={directory} className="text-sm text-primary hover:underline">← Lobbying firms</Link>
+        <PageHeading title={unfiltered.name}>No filings match the selected filters.</PageHeading>
+        <Supplement slug={slug} filters={filters} firm />
+        <Link href={`/firms/${slug}`} className="text-primary hover:underline">View all filings for this firm</Link>
+      </main>
+    );
+  }
 
-  const filings = filingsForFirm(firm.name);
-  const objectives = objectivesForFirm(firm);
-  const latest = periodLabel(snapshot.latestPeriodId);
-  const trend = snapshot.periods.map((period) => ({
-    periodId: period.id,
-    label: period.label,
-    amount: firm.byPeriod[period.id]?.income ?? 0,
+  const filings = filingsForFirm(firm.name, scope, filters);
+  const periods = directoryPeriods(period, window);
+  const latest = periodLabel(period);
+  const dates = periods.length > 1 ? `${periods[0].label} – ${latest}` : latest;
+  const contact = { congress: "Congress", house: "House", senate: "Senate", any: "Any branch" }[chamber];
+  const clients = scope === "tech-association" ? "Tech trade groups" : scopeLabel(scope);
+  const trend = periods.map((item) => ({
+    periodId: item.id,
+    label: item.label,
+    amount: firm.byPeriod[item.id]?.income ?? null,
   }));
-  const periodLabels = Object.fromEntries(snapshot.periods.map((period) => [period.id, period.label]));
+  const periodLabels = Object.fromEntries(periods.map((item) => [item.id, item.label]));
+  const historical = period !== snapshot.latestPeriodId;
+  const [year, quarter] = period.split("-q");
+  const cutoff = `${year}-${String(Number(quarter) * 3).padStart(2, "0")}`;
+  const objectives = objectivesForFirm(firm).filter(({ objective }) =>
+    !historical || (objective.date.length >= 7 && objective.date.slice(0, 7) <= cutoff));
+  const companyLink = (id: string) => withQuery(`/companies/${id}`, filters);
 
   return (
     <main className="page-shell gap-6">
-      <Link href="/firms" className="text-sm text-muted-foreground hover:text-foreground">
-        ← All lobbying firms
-      </Link>
-      <PageHeading eyebrow="Outside lobbying firm" title={firm.name}>
-        Reported income on filings that discuss AI, from 2025 Q1 through {latest}. Each amount covers every issue
-        in that quarter&apos;s filing.
+      <div className="flex flex-wrap justify-between gap-2 text-sm text-primary">
+        <Link href={directory} className="hover:underline">← Lobbying firms</Link>
+        {scope !== "all" || chamber !== "any" || window !== "all" || historical ? (
+          <Link href={`/firms/${slug}`} className="hover:underline">Show full history</Link>
+        ) : null}
+      </div>
+      <PageHeading eyebrow={`${dates} · ${clients} · ${contact}`} title={firm.name}>
+        Reported fees cover every issue on filings that mention AI.
+        {firm.unreportedCount ? ` ${firm.unreportedCount} of ${firm.filingCount} filings have no exact fee.` : ""}
       </PageHeading>
 
-      <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Stat label="Reported income" value={formatCompactMoney(firm.income)} note="All issues, AI-matched filings" />
-        <Stat label="Clients" value={firm.clientCount} note={`${firm.filingCount} filings`} />
-        <Stat
-          label="This quarter"
-          value={formatCompactMoney(firm.latestIncome)}
-          note={`${firm.latestClientCount} clients in ${latest}`}
-        />
-        <Stat
-          label="Clients kept"
+      <Supplement slug={slug} filters={filters} firm />
+      <section className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <Stat label="Reported income" value={firm.income == null ? "No exact amount" : formatRankedMoney(firm.income)} />
+        <Stat label="Clients" value={firm.clientCount} />
+        <Stat label="Filings" value={firm.filingCount} />
+        <Stat label={`Returning clients in ${latest}`}
           value={firm.priorClientCount > 0 ? `${firm.retainedClients} of ${firm.priorClientCount}` : "—"}
-          note="Prior-quarter clients who filed again with this firm"
+          note={firm.priorClientCount > 0 ? "Clients who also appeared the previous quarter" : "No prior-quarter clients to compare"}
         />
       </section>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Quarterly reported income</CardTitle>
-          <CardDescription>
-            Sum of income the firm reported for clients whose filings discuss AI. This is not added to those
-            clients&apos; in-house expense totals.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <TrendBars values={trend} selectedPeriodId={snapshot.latestPeriodId} showValues />
-        </CardContent>
-      </Card>
+      {trend.length > 1 ? (
+        <section className="min-w-0 space-y-3">
+          <h2 className="font-heading text-2xl font-extrabold">Quarterly income</h2>
+          <TrendBars values={trend} selectedPeriodId={period} showValues />
+          {trend.some((row) => row.amount == null) ? <p className="text-xs text-muted-foreground">A dash means no reported amount.</p> : null}
+        </section>
+      ) : null}
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Clients represented</CardTitle>
-          <CardDescription>
-            Organizations that hired this firm on a filing that discusses AI. Income is the firm&apos;s reported fee.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          {firm.clients.length === 0 ? (
-            <p className="text-sm text-muted-foreground">No clients are recorded for this firm.</p>
-          ) : (
-            <>
-              <ul className="grid gap-3 md:hidden">
-                {firm.clients.map((client) => (
-                  <li key={client.slug} className="rounded-lg border p-3">
-                    <CompanyIdentity slug={client.slug} name={client.name} href={`/companies/${client.slug}`} size="sm" />
-                    <p className="mt-2 text-sm font-semibold tabular-nums">{formatMoney(client.income)}</p>
-                    <p className="text-xs text-muted-foreground">
-                      {client.filingCount} filings · {client.periods} quarters · {orgTypeLabel(client.orgType)}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-              <div className="hidden md:block">
-                <Table>
-                  <TableHeader>
-                    <TableRow>
-                      <TableHead>Client</TableHead>
-                      <TableHead>Type</TableHead>
-                      <TableHead className="text-right">Reported income</TableHead>
-                      <TableHead className="text-right">Filings</TableHead>
-                      <TableHead className="text-right">Quarters</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {firm.clients.map((client) => (
-                      <TableRow key={client.slug}>
-                        <TableCell className="whitespace-normal">
-                          <CompanyIdentity
-                            slug={client.slug}
-                            name={client.name}
-                            href={`/companies/${client.slug}`}
-                            size="sm"
-                          />
-                        </TableCell>
-                        <TableCell className="text-muted-foreground">{orgTypeLabel(client.orgType)}</TableCell>
-                        <TableCell className="text-right tabular-nums">{formatMoney(client.income)}</TableCell>
-                        <TableCell className="text-right tabular-nums">{client.filingCount}</TableCell>
-                        <TableCell className="text-right tabular-nums">{client.periods}</TableCell>
-                      </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-              </div>
-            </>
-          )}
-        </CardContent>
-      </Card>
+      <section className="min-w-0 space-y-3">
+        <h2 className="font-heading text-2xl font-extrabold">Clients represented</h2>
+        <table className="w-full table-fixed text-left text-sm">
+          <thead className="border-y text-xs text-muted-foreground">
+            <tr>
+              <th className="py-2 font-medium">Client</th>
+              <th className="hidden w-44 font-medium md:table-cell">Type</th>
+              <th className="w-12 text-right font-medium sm:w-20">Filings</th>
+              {trend.length > 1 ? <th className="hidden w-20 text-right font-medium sm:table-cell">Quarters</th> : null}
+              <th className="w-24 text-right font-medium sm:w-32">Income</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y border-b">
+            {firm.clients.map((client) => (
+              <tr key={client.slug}>
+                <td className="py-2 pr-2">
+                  <CompanyIdentity slug={client.slug} name={client.name} href={companyLink(client.slug)} className="align-middle" nameClassName="[overflow-wrap:anywhere]" />
+                  {nonprofitBySlug(client.slug) && (
+                    <Link href={nonprofitHref(client.slug)} className="home-link mt-1 block">Nonprofit funding →</Link>
+                  )}
+                </td>
+                <td className="hidden text-muted-foreground md:table-cell">{nonprofitBySlug(client.slug) ? "Nonprofit" : orgTypeLabel(client.orgType)}</td>
+                <td className="text-right">{client.filingCount}</td>
+                {trend.length > 1 ? <td className="hidden text-right sm:table-cell">{client.periods}</td> : null}
+                <td className="text-right" title={formatMoney(client.income)}>
+                  {client.income == null ? <span className="text-xs text-muted-foreground">No exact amount</span> : formatRankedMoney(client.income)}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>What the filings can say about results</CardTitle>
-          <CardDescription>
-            These records show activity and later public outcomes. They do not show that the firm caused a result.
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-5 text-sm leading-6">
-          <div>
-            <h3 className="font-semibold">Client continuity</h3>
-            <p className="text-muted-foreground">
-              {firm.priorClientCount > 0
-                ? `${firm.retainedClients} of ${firm.priorClientCount} clients from the prior quarter filed again with ${firm.name} in ${latest}. A renewed contract is not a policy win.`
-                : "This firm has no prior-quarter client list to compare."}
-            </p>
-          </div>
+      <FirmElection slug={firm.slug} />
 
-          <div>
-            <h3 className="font-semibold">Bills named in the firm&apos;s filings</h3>
-            {firm.bills.length === 0 ? (
-              <p className="text-muted-foreground">
-                None of this firm&apos;s AI filings name a 119th Congress bill tracked on this site.
-              </p>
-            ) : (
-              <ul className="mt-2 space-y-2">
-                {firm.bills.map((billSlug) => {
-                  const bill = billBySlug(billSlug);
-                  return (
-                    <li key={billSlug} className="flex flex-wrap items-center gap-2">
-                      <Link href={`/bills/${billSlug}`} className="font-medium underline-offset-2 hover:underline">
-                        {billLabel(billSlug)}
-                      </Link>
-                      {bill ? <Pill>{stageLabel(bill.stage)}</Pill> : null}
-                      {bill?.title ? <span className="text-muted-foreground">{bill.title}</span> : null}
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
-            <p className="mt-2 text-muted-foreground">
-              A bill named in a filing means the firm reported lobbying that mentioned it. The bill&apos;s later
-              stage is the public record, not a score for the firm.
-            </p>
-          </div>
+      {firm.bills.length ? (
+        <section className="space-y-3">
+          <h2 className="font-heading text-2xl font-extrabold">Bills named in filings</h2>
+          <ul className="divide-y text-sm">
+            {firm.bills.map((id) => {
+              const bill = billBySlug(id);
+              return (
+                <li key={id} className="flex flex-wrap items-center gap-2 py-2">
+                  <Link href={`/bills/${id}`} className="font-semibold text-primary hover:underline">{billLabel(id)}</Link>
+                  {bill && !historical ? <Pill>{stageLabel(bill.stage)}</Pill> : null}
+                  <span>{bill?.title}</span>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ) : null}
 
-          <div>
-            <h3 className="font-semibold">Documented requests by clients</h3>
-            {objectives.length === 0 ? (
-              <p className="text-muted-foreground">
-                No curated policy request on this site is tied to a client this firm represented.
-              </p>
-            ) : (
-              <ul className="mt-2 space-y-3">
-                {objectives.map(({ objective, requesterName, requesterHref, represented }) => (
-                  <li key={objective.id} className="rounded-lg border p-3">
-                    <div className="flex flex-wrap items-center gap-2">
-                      {requesterHref ? (
-                        <Link href={requesterHref} className="font-medium hover:underline">
-                          {requesterName}
-                        </Link>
-                      ) : (
-                        <span className="font-medium">{requesterName}</span>
-                      )}
-                      <Pill
-                        tone={
-                          objective.textOutcome === "adopted"
-                            ? "good"
-                            : objective.textOutcome === "rejected"
-                              ? "bad"
-                              : "neutral"
-                        }
-                      >
-                        {outcomeLabel(objective.textOutcome)}
-                      </Pill>
-                      <span className="text-xs text-muted-foreground">{issueName(objective.issue)}</span>
-                    </div>
-                    <p className="mt-1 text-xs text-muted-foreground">
-                      {firm.name} represented{" "}
-                      {represented.map((client, index) => (
-                        <span key={client.slug}>
-                          {index > 0 ? ", " : ""}
-                          <Link href={`/companies/${client.slug}`} className="underline-offset-2 hover:underline">
-                            {client.name}
-                          </Link>
-                          {client.role === "supporter" ? " (listed as a supporter)" : ""}
-                        </span>
-                      ))}
-                      .
-                    </p>
-                    <p className="mt-1">
-                      <Link href={`/objectives/${objective.id}`} className="underline-offset-2 hover:underline">
-                        {objective.request}
-                      </Link>
-                    </p>
-                    <p className="mt-1 text-muted-foreground">{objective.outcomeSummary}</p>
-                    <p className="mt-1 text-xs text-muted-foreground">{objective.causation}</p>
-                  </li>
-                ))}
-              </ul>
-            )}
-            <p className="mt-2 text-muted-foreground">
-              These requests belong to the client. The curated sample is not every request the client made, and it
-              does not say the firm produced the outcome.
-            </p>
-          </div>
-        </CardContent>
-      </Card>
+      {objectives.length ? (
+        <details className="border-t pt-4">
+          <summary className="cursor-pointer font-heading text-xl font-extrabold">Client policy requests ({objectives.length})</summary>
+          <p className="mt-2 text-sm text-muted-foreground">
+            These requests come from the clients’ public records. Filings cannot establish whether the firm caused an outcome.
+          </p>
+          <ul className="divide-y text-sm">
+            {objectives.map(({ objective, requesterName, requesterHref, represented }) => (
+              <li key={objective.id} className="space-y-2 py-3">
+                <div className="flex flex-wrap items-center gap-2">
+                  {requesterHref ? <Link href={requesterHref} className="font-medium hover:underline">{requesterName}</Link> : requesterName}
+                  <span className="text-xs text-muted-foreground">{objective.date} · {issueName(objective.issue)}</span>
+                  {!historical ? <Pill>{outcomeLabel(objective.textOutcome)}</Pill> : null}
+                </div>
+                <Link href={`/objectives/${objective.id}`} className="block text-primary hover:underline">{objective.request}</Link>
+                <p className="text-xs text-muted-foreground">
+                  Represented clients{" · "}
+                  {represented.map((client, index) => (
+                    <span key={client.slug}>
+                      {index > 0 ? ", " : ""}
+                      <Link href={companyLink(client.slug)} className="hover:underline">{client.name}</Link>
+                      {client.role === "supporter" ? " (supporter)" : ""}
+                    </span>
+                  ))}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </details>
+      ) : null}
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Filings ({filings.length})</CardTitle>
-          <CardDescription>AI-matched disclosures filed by {firm.name}.</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <FilingSearch
-            filings={filings}
-            emptyLabel="No filings match that search."
-            periodLabels={periodLabels}
-          />
-        </CardContent>
-      </Card>
-
-      <p className="text-xs text-muted-foreground">
-        Chambers contacted: {firm.lobbiedHouse ? "House" : "House not listed"}
-        {firm.lobbiedSenate ? ", Senate" : ", Senate not listed"}. {firm.quarters} quarters with a filing.
-      </p>
+      <section className="min-w-0 space-y-3">
+        <h2 className="font-heading text-2xl font-extrabold">Filings ({filings.length})</h2>
+        <FilingSearch filings={filings} view={{ scope, chamber }} emptyLabel="No filings match that search." periodLabels={periodLabels} />
+      </section>
     </main>
   );
 }

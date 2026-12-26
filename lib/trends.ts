@@ -2,22 +2,22 @@ import { bills } from "@/lib/congress";
 import { fec, networkTotals } from "@/lib/fec";
 import { issues } from "@/lib/evidence";
 import { periodsComparable } from "@/lib/comparability";
+import { directoryCompanies, directoryPeriods, hasReportedAmount, matchesChamber, type Chamber, type DirectoryScope } from "@/lib/directory";
 import {
-  companiesInScope,
   filingsForPeriod,
+  periodLabel,
   previousPeriodId,
   snapshot,
-  totalsForScope,
   yoyPeriodId,
-  type ScopeId,
+  type CompanyProfile,
 } from "@/lib/snapshot";
 
 export type TrendWindowId = "qoq" | "yoy" | "trailing4";
 
 export const TREND_WINDOWS: { id: TrendWindowId; label: string }[] = [
-  { id: "qoq", label: "Last quarter vs prior quarter" },
-  { id: "yoy", label: "Same quarter a year earlier" },
-  { id: "trailing4", label: "Last four quarters vs four before" },
+  { id: "qoq", label: "Quarter vs prior quarter" },
+  { id: "yoy", label: "Quarter vs a year earlier" },
+  { id: "trailing4", label: "Trailing 4 quarters" },
 ];
 
 export function resolveTrendWindow(value?: string): TrendWindowId {
@@ -45,208 +45,131 @@ export const TOPIC_PATTERNS: { slug: string; pattern: RegExp }[] = [
   { slug: "kids-safety", pattern: /\bminors?\b|\bchildren\b|kids online/i },
 ];
 
-export type TopicTrend = {
-  slug: string;
-  name: string;
-  filings: number;
-  priorFilings: number;
-  pct: number | null;
-  series: number[];
-};
-
-export type Mover = {
-  slug: string;
-  name: string;
-  amount: number;
-  prior: number;
-  delta: number;
-  pct: number | null;
-  comparable: boolean;
-};
-
-export type TrendBoard = {
-  scope: ScopeId;
-  window: TrendWindowId;
-  periodId: string;
-  priorId: string | null;
-  currentPeriodIds: string[];
-  priorPeriodIds: string[];
-  currentLabel: string;
-  priorLabel: string | null;
-  windowsComplete: boolean;
-  amount: number;
-  priorAmount: number;
-  amountPct: number | null;
-  clients: number;
-  priorClients: number;
-  newClients: number;
-  filings: number;
-  priorFilings: number;
-  series: { periodId: string; label: string; amount: number; clients: number }[];
-  topics: TopicTrend[];
-  movers: Mover[];
-  tiles: Mover[];
-};
-
-function pctChange(current: number, prior: number): number | null {
-  if (prior <= 0) return null;
-  return ((current - prior) / prior) * 100;
+function periodIdsForWindow(window: TrendWindowId, end: string) {
+  const current = directoryPeriods(end, window).map((period) => period.id);
+  const before = window === "yoy" ? yoyPeriodId(end) : previousPeriodId(current[0]);
+  const prior = before ? directoryPeriods(before, window).map((period) => period.id) : [];
+  return { current, prior, complete: current.length > 0 && current.length === prior.length };
 }
 
-function periodIdsForWindow(window: TrendWindowId): { current: string[]; prior: string[]; complete: boolean } {
-  const ids = snapshot.periods.map((period) => period.id);
-  const latest = snapshot.latestPeriodId;
-  if (window === "yoy") {
-    const prior = yoyPeriodId(latest);
-    return { current: [latest], prior: prior ? [prior] : [], complete: Boolean(prior) };
-  }
-  if (window === "trailing4") {
-    const current = ids.slice(-4);
-    const prior = ids.slice(-8, -4);
-    return { current, prior, complete: current.length === 4 && prior.length === 4 };
-  }
-  const prior = previousPeriodId(latest);
-  return { current: [latest], prior: prior ? [prior] : [], complete: Boolean(prior) };
+function windowLabel(periodIds: string[]) {
+  if (!periodIds.length) return null;
+  const first = periodLabel(periodIds[0]);
+  return periodIds.length === 1 ? first : `${first} – ${periodLabel(periodIds[periodIds.length - 1])}`;
 }
 
-function windowLabel(periodIds: string[]): string | null {
-  if (periodIds.length === 0) return null;
-  if (periodIds.length === 1) {
-    return snapshot.periods.find((period) => period.id === periodIds[0])?.label ?? periodIds[0];
-  }
-  const first = snapshot.periods.find((period) => period.id === periodIds[0])?.label ?? periodIds[0];
-  const last = snapshot.periods.find((period) => period.id === periodIds[periodIds.length - 1])?.label ?? periodIds[periodIds.length - 1];
-  return `${first}–${last}`;
+function pctChange(current: number, prior: number) {
+  return prior > 0 ? ((current - prior) / prior) * 100 : null;
 }
 
-function sumPeriodAmounts(periodIds: string[], scope: ScopeId): number {
-  return periodIds.reduce((sum, periodId) => sum + (totalsForScope(scope).find((row) => row.periodId === periodId)?.amount ?? 0), 0);
+function matchingEntry(company: CompanyProfile, id: string, chamber: Chamber) {
+  const entry = company.byPeriod[id];
+  return entry && matchesChamber(entry, chamber) ? entry : undefined;
 }
 
-function filingsInPeriods(periodIds: string[], scope: ScopeId): number {
-  return periodIds.reduce((sum, periodId) => sum + filingsForPeriod(periodId, scope).length, 0);
+function trendFilings(periodId: string, scope: DirectoryScope, chamber: Chamber) {
+  const filings = scope === "tech-association"
+    ? snapshot.filings.filter((filing) => filing.periodId === periodId && filing.orgType === scope)
+    : filingsForPeriod(periodId, scope);
+  return filings.filter((filing) => matchesChamber(filing, chamber));
 }
 
-function uniqueClients(periodIds: string[], scope: ScopeId): number {
-  const slugs = new Set<string>();
-  for (const company of companiesInScope(scope)) {
-    if (periodIds.some((periodId) => (company.byPeriod[periodId]?.amount ?? 0) > 0)) slugs.add(company.slug);
-  }
-  return slugs.size;
-}
-
-function windowAmount(company: { byPeriod: Record<string, { amount: number } | undefined> }, periodIds: string[]): number {
-  return periodIds.reduce((sum, periodId) => sum + (company.byPeriod[periodId]?.amount ?? 0), 0);
-}
-
-function windowsComparable(
-  company: { byPeriod: Record<string, { amount: number; basis: "income" | "expenses" } | undefined> },
-  currentIds: string[],
-  priorIds: string[],
-  complete: boolean,
-): boolean {
-  if (!complete || currentIds.length !== priorIds.length || priorIds.length === 0) return false;
-  if (currentIds.length === 1) {
-    return periodsComparable(company.byPeriod[priorIds[0]], company.byPeriod[currentIds[0]]);
-  }
-  if (!(windowAmount(company, priorIds) > 0)) return false;
-  for (let index = 0; index < currentIds.length; index += 1) {
-    const now = company.byPeriod[currentIds[index]];
-    const before = company.byPeriod[priorIds[index]];
-    if (!now && !before) continue;
-    if (!now || !before || now.basis !== before.basis) return false;
-  }
-  return true;
-}
-
-export function topicTrends(scope: ScopeId, periodId: string, window: TrendWindowId = "qoq"): TopicTrend[] {
-  const spans = periodIdsForWindow(window);
+export function topicTrends(scope: DirectoryScope, end: string, window: TrendWindowId = "qoq", chamber: Chamber = "any") {
+  const spans = periodIdsForWindow(window, end);
   const names = new Map(issues.map((issue) => [issue.slug, issue.name]));
+  const filings = directoryPeriods(end, "all").map((period) => ({
+    id: period.id,
+    records: trendFilings(period.id, scope, chamber),
+  }));
   return TOPIC_PATTERNS.map(({ slug, pattern }) => {
-    const series = snapshot.periods.map((period) =>
-      filingsForPeriod(period.id, scope).filter((filing) => pattern.test(filing.excerpt || "")).length,
+    const series = filings.map(({ records }) => records.filter((item) => pattern.test(item.excerpt)).length);
+    const count = (ids: string[]) => filings.reduce(
+      (sum, item, index) => sum + (ids.includes(item.id) ? series[index] : 0), 0,
     );
-    const countFor = (periodIds: string[]) =>
-      periodIds.reduce((sum, id) => {
-        const index = snapshot.periods.findIndex((period) => period.id === id);
-        return sum + (series[index] ?? 0);
-      }, 0);
-    const filings = countFor(spans.current);
-    const priorFilings = countFor(spans.prior);
+    const now = count(spans.current);
+    const prior = count(spans.prior);
     return {
       slug,
       name: names.get(slug) ?? slug,
-      filings,
-      priorFilings,
-      pct: spans.complete && spans.prior.length ? pctChange(filings, priorFilings) : null,
+      filings: now,
+      priorFilings: prior,
+      pct: spans.complete ? pctChange(now, prior) : null,
       series,
     };
   }).sort((a, b) => b.filings - a.filings || a.name.localeCompare(b.name));
 }
 
-export function trendBoard(scope: ScopeId, window: TrendWindowId = "qoq"): TrendBoard {
-  const spans = periodIdsForWindow(window);
-  const periodId = spans.current[spans.current.length - 1] ?? snapshot.latestPeriodId;
-  const priorId = spans.prior[spans.prior.length - 1] ?? null;
-  const totals = totalsForScope(scope);
-  const current = totals.find((row) => row.periodId === periodId);
-  const prior = priorId ? totals.find((row) => row.periodId === priorId) : undefined;
-  const companies = companiesInScope(scope);
-  const amount = window === "qoq" ? (current?.amount ?? 0) : sumPeriodAmounts(spans.current, scope);
-  const priorAmount = window === "qoq" ? (prior?.amount ?? 0) : sumPeriodAmounts(spans.prior, scope);
-
-  const movers: Mover[] = companies
-    .map((company) => {
-      const currentAmount = windowAmount(company, spans.current);
-      const previousAmount = windowAmount(company, spans.prior);
-      const comparable = windowsComparable(company, spans.current, spans.prior, spans.complete);
-      return {
-        slug: company.slug,
-        name: company.name,
-        amount: currentAmount,
-        prior: previousAmount,
-        delta: currentAmount - previousAmount,
-        pct: comparable ? pctChange(currentAmount, previousAmount) : null,
-        comparable,
-      };
-    })
-    .filter((row) => row.amount > 0 || row.prior > 0);
-
-  const tiles = [...movers].sort((a, b) => b.amount - a.amount).slice(0, 18);
-  const clients = window === "qoq" ? (current?.clientCount ?? 0) : uniqueClients(spans.current, scope);
-  const priorClients = window === "qoq" ? (prior?.clientCount ?? 0) : uniqueClients(spans.prior, scope);
-  const newClients =
-    window === "qoq"
-      ? (current?.newClientCount ?? 0)
-      : companies.filter((company) => windowAmount(company, spans.current) > 0 && windowAmount(company, spans.prior) === 0).length;
+export function trendBoard(
+  scope: DirectoryScope,
+  window: TrendWindowId = "qoq",
+  periodId = snapshot.latestPeriodId,
+  chamber: Chamber = "any",
+) {
+  const spans = periodIdsForWindow(window, periodId);
+  const companies = directoryCompanies(scope);
+  const history = directoryPeriods(periodId, "all");
+  const series = history.map((period) => {
+    const entries = companies.map((company) => matchingEntry(company, period.id, chamber));
+    return {
+      periodId: period.id,
+      label: period.label,
+      amount: entries.reduce((sum, entry) => sum + (entry?.amount ?? 0), 0),
+      clients: entries.filter((entry) => entry && entry.amount > 0).length,
+      filings: trendFilings(period.id, scope, chamber).length,
+    };
+  });
+  const movers = companies.flatMap((company) => {
+    const now = spans.current.map((id) => matchingEntry(company, id, chamber));
+    if (!now.some(Boolean)) return [];
+    const before = spans.prior.map((id) => matchingEntry(company, id, chamber));
+    const amount = now.reduce((sum, entry) => sum + (entry?.amount ?? 0), 0);
+    const prior = before.reduce((sum, entry) => sum + (entry?.amount ?? 0), 0);
+    // Compare only complete windows with a like-for-like basis in every pair.
+    const reported = now.some((entry, i) => entry && hasReportedAmount(company.slug, spans.current[i]));
+    const comparable = spans.complete && now.every((entry, i) =>
+      periodsComparable(before[i], entry) && hasReportedAmount(company.slug, spans.current[i]));
+    return [{
+      slug: company.slug,
+      name: company.name,
+      amount,
+      reported,
+      prior,
+      delta: comparable ? amount - prior : null,
+      pct: comparable ? pctChange(amount, prior) : null,
+      comparable,
+    }];
+  });
+  const total = (ids: string[], field: "amount" | "filings") => series.reduce(
+    (sum, point) => sum + (ids.includes(point.periodId) ? point[field] : 0), 0,
+  );
+  const amount = total(spans.current, "amount");
+  const priorAmount = total(spans.prior, "amount");
 
   return {
     scope,
     window,
     periodId,
-    priorId,
+    priorId: spans.prior[spans.prior.length - 1] ?? null,
     currentPeriodIds: spans.current,
     priorPeriodIds: spans.prior,
-    currentLabel: windowLabel(spans.current) ?? periodId,
+    currentLabel: windowLabel(spans.current) ?? periodLabel(periodId),
     priorLabel: windowLabel(spans.prior),
     windowsComplete: spans.complete,
     amount,
     priorAmount,
-    amountPct: spans.complete && priorAmount > 0 ? pctChange(amount, priorAmount) : null,
-    clients,
-    priorClients,
-    newClients,
-    filings: window === "qoq" ? filingsForPeriod(periodId, scope).length : filingsInPeriods(spans.current, scope),
-    priorFilings: window === "qoq" ? (priorId ? filingsForPeriod(priorId, scope).length : 0) : filingsInPeriods(spans.prior, scope),
-    series: snapshot.periods.map((period) => {
-      const row = totals.find((item) => item.periodId === period.id);
-      return { periodId: period.id, label: period.label, amount: row?.amount ?? 0, clients: row?.clientCount ?? 0 };
-    }),
-    topics: topicTrends(scope, periodId, window),
+    amountPct: spans.complete ? pctChange(amount, priorAmount) : null,
+    clients: movers.filter((row) => row.amount > 0).length,
+    filings: total(spans.current, "filings"),
+    priorFilings: total(spans.prior, "filings"),
+    series,
+    topics: topicTrends(scope, periodId, window, chamber),
     movers,
-    tiles,
   };
 }
+
+export type TrendBoard = ReturnType<typeof trendBoard>;
+export type Mover = TrendBoard["movers"][number];
+export type TopicTrend = TrendBoard["topics"][number];
 
 export function billIntroductions(): { month: string; count: number }[] {
   const counts = new Map<string, number>();
