@@ -1,6 +1,8 @@
+import { employeeSamples, interests } from "@/lib/bill-tie-sources";
+import { campaignCompanies, campaignRecipients } from "@/lib/campaign-ties";
 import { comparableGrowthPct } from "@/lib/comparability";
 import { directoryFilters, directoryPeriods, hasReportedAmount, matchesChamber, type DirectoryParams } from "@/lib/directory";
-import { objectivesFor, positionsFor } from "@/lib/evidence";
+import { isOrganization, objectivesFor, positionsFor } from "@/lib/evidence";
 import { isOutsideFirmFiling } from "@/lib/firms";
 import {
   filingsForCompany, previousPeriodId, snapshot, yoyPeriodId,
@@ -10,6 +12,22 @@ import {
 function rangeLabel(periods: Period[]) {
   if (periods.length < 2) return periods[0]?.label;
   return `${periods[0].label} – ${periods.at(-1)?.label}`;
+}
+
+// Contributions cover the election cycle, independent of the lobbying filters.
+export function profileCampaignTies(company: CompanyProfile) {
+  if (company.orgType !== "tech-company") return null;
+  const matches = (record: { company: string }) => isOrganization(record.company, company.slug);
+  const entity = campaignCompanies.find((item) => isOrganization(item.slug, company.slug));
+  const rows = entity ? campaignRecipients(entity.slug) : [];
+  // A selected employee filing or personal asset is not a campaign total.
+  const disclosures = [
+    ...interests.filter(matches).map((record) => ({
+      ...record, sources: [{ url: record.url, label: "House disclosure" }],
+    })),
+    ...employeeSamples.filter(matches),
+  ];
+  return { entity, rows, disclosures };
 }
 
 export function profileHistory(company: CompanyProfile, params: DirectoryParams) {

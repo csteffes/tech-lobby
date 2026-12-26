@@ -20,7 +20,7 @@ import { Quote, Sources } from "@/components/sources";
 import { SourceLink } from "@/components/ui-bits";
 import { TrendBars } from "@/components/trend-bars";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { datedByQuarter, profileHistory, profilePolicy } from "@/lib/company-profile";
+import { datedByQuarter, profileCampaignTies, profileHistory, profilePolicy } from "@/lib/company-profile";
 import { billBySlug } from "@/lib/congress";
 import { directoryPeriods } from "@/lib/directory";
 import { isOrganization, issueName, kindLabel, latestPolicySource, relationshipsFor, stanceLabel } from "@/lib/evidence";
@@ -29,7 +29,9 @@ import { billsByFilingGroup } from "@/lib/filing-bills";
 import { firmHref } from "@/lib/firms";
 import { formatMoney, formatSignedPct, orgTypeLabel } from "@/lib/format";
 import { withQuery } from "@/lib/query";
-import { companyBySlug, periodLabel, snapshot } from "@/lib/snapshot";
+import { companyBySlug, periodLabel, snapshot, type CompanyProfile } from "@/lib/snapshot";
+import { CongressTies } from "./congress-ties";
+import { cycle } from "@/app/people/campaign-ties";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -119,19 +121,21 @@ function BillsPanel({ history }: { history: History }) {
   );
 }
 
-function MoneyPanel({ slug, name }: { slug: string; name: string }) {
+function MoneyPanel({ company }: { company: CompanyProfile }) {
+  const { slug, name } = company;
   const pac = fec.companyPacSummaries.find((p) => isOrganization(p.entity, slug));
   const pacGifts = fec.companyPacGifts.filter((g) => isOrganization(g.entity, slug));
   const employees = Object.entries(fec.employeeGifts).find(([key]) => isOrganization(key, slug))?.[1];
-  const people = executivesOf(slug);
-  const executives = fec.executiveGifts.filter((g) => g.person && people.has(g.person));
-  if (!pac && !employees && !executives.length) {
+  const people = new Map(executives.filter((e) => isOrganization(e.org, slug)).map((e) => [e.slug, e.name]));
+  const gifts = fec.executiveGifts.filter((g) => g.person && people.has(g.person));
+  if (!pac && !employees && !gifts.length) {
+    if (company.orgType === "tech-company") return null;
     return <p className="text-sm text-muted-foreground">No campaign-money records are attached to this profile. Campaign money stays separate from lobbying totals.</p>;
   }
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Campaign money · {fec.cycle} election cycle</CardTitle>
+        <CardTitle>Campaign money · {cycle} election cycle</CardTitle>
         <CardDescription>
           These federal contributions cover the election cycle separately from quarterly lobbying totals.
         </CardDescription>
@@ -151,9 +155,9 @@ function MoneyPanel({ slug, name }: { slug: string; name: string }) {
             {employees.namedExecutives ? `, of which ${formatMoney(employees.namedExecutives)} came from named executives` : ""}.
           </p>
         ) : null}
-        {executives.slice(0, 8).map((g, i) => (
+        {gifts.slice(0, 8).map((g, i) => (
           <p key={i} className="text-muted-foreground">
-            {g.person}: {formatMoney(g.amount)} to {g.committeeName} on {formatDateShort(g.date)}.{" "}
+            {people.get(g.person)} · {formatMoney(g.amount)} {g.amount < 0 ? "adjustment for" : "to"} {g.committeeName} on {formatDateShort(g.date)}.{" "}
             <a href={g.sourceUrl} target="_blank" rel="noreferrer" className="underline-offset-2 hover:underline">
               FEC record
             </a>
@@ -196,11 +200,8 @@ function RelationshipsPanel({ slug }: { slug: string }) {
   );
 }
 
-function executivesOf(slug: string): Set<string> {
-  return new Set(executives.filter((e) => isOrganization(e.org, slug)).map((e) => e.slug));
-}
-
-function ProfileOverview({ history, policy, href }: {
+function ProfileOverview({ campaign, history, policy, href }: {
+  campaign: ReturnType<typeof profileCampaignTies>;
   history: History;
   policy: Policy;
   href: (tab: CompanyTabId, options?: Record<string, string>) => string;
@@ -235,9 +236,12 @@ function ProfileOverview({ history, policy, href }: {
             Total across all issues in quarters with AI disclosures. Outside fees already included in expenses count once.
             {" "}<Link href={withQuery("/method", { period: filters.period, scope: filters.scope })} className="text-primary hover:underline">Method</Link>
           </p>
-          <Link href={href("filings")} scroll={false} className="text-xs font-medium text-primary hover:underline">
-            {filings.length} matching {filings.length === 1 ? "filing" : "filings"} →
-          </Link>
+          <div className="flex flex-wrap gap-x-4 text-xs font-medium text-primary">
+            <Link href={href("filings")} scroll={false} className="hover:underline">
+              {filings.length} matching {filings.length === 1 ? "filing" : "filings"} →
+            </Link>
+            {!!campaign?.rows.length && <a className="hover:underline" href="#congress-ties">Congressional ties ↓</a>}
+          </div>
           {history.allContactCount > filings.length && (
             <p className="text-xs leading-5 text-muted-foreground">
               The contact filter narrows the list. Totals include other filings in qualifying quarters.{" "}
@@ -285,6 +289,7 @@ function ProfileOverview({ history, policy, href }: {
           </div>
         )}
       </section>
+      {campaign && <CongressTies campaign={campaign} />}
       <section className="grid gap-6 border-t pt-5 md:grid-cols-[2fr_1fr] md:gap-9">
         <div className="min-w-0 space-y-4">
           <h2 className={sectionTitle}>Quarterly lobbying</h2>
@@ -344,6 +349,7 @@ async function CompanyContent({ params, searchParams }: PageProps) {
   const history = profileHistory(company, query);
   const { filters, label, filings, firms } = history;
   const policy = profilePolicy(slug, filters.period);
+  const campaign = profileCampaignTies(company);
   const path = `/companies/${slug}`;
   const profileUrl = (tab?: string, options?: Record<string, string>) =>
     withQuery(path, { ...filters, tab: tab === "overview" ? undefined : tab, ...options });
@@ -387,7 +393,7 @@ async function CompanyContent({ params, searchParams }: PageProps) {
       <CompanyProfileTabs
         requested={query.tab}
         href={profileUrl}
-        overview={<ProfileOverview history={history} policy={policy} href={profileUrl} />}
+        overview={<ProfileOverview campaign={campaign} history={history} policy={policy} href={profileUrl} />}
         positions={<PositionsPanel policy={policy} filters={filters} />}
         bills={<BillsPanel history={history} />}
         relationships={
@@ -416,7 +422,12 @@ async function CompanyContent({ params, searchParams }: PageProps) {
             <RelationshipsPanel slug={slug} />
           </div>
         }
-        money={<MoneyPanel slug={slug} name={company.name} />}
+        money={
+          <div className="space-y-6">
+            {campaign && <CongressTies campaign={campaign} />}
+            <MoneyPanel company={company} />
+          </div>
+        }
         filings={
           <Card>
             <CardHeader>

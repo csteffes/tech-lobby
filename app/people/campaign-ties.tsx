@@ -111,12 +111,14 @@ export function ContributionBar({ tie, peak }: { tie: Recipient["selected"]; pea
   );
 }
 
-function MemberRow({ row, peak, tied }: { row: Recipient; peak: number; tied: boolean }) {
+export function MemberRow({ row, peak, tied, compare = true }: {
+  row: Recipient; peak: number; tied: boolean; compare?: boolean;
+}) {
   const { member, selected, others, rank } = row;
   const { pac, personal } = selected;
   return (
     <li>
-      <details name="campaign-recipient" className="group/member">
+      <details name={compare ? "campaign-recipient" : undefined} className="group/member">
         <summary className={disclosure + " min-h-14 py-2 text-sm hover:text-primary group-open/member:text-primary sm:gap-4"}>
           <span className="w-4 text-xs text-muted-foreground" title={tied ? "Tied for rank " + rank : undefined}>
             {tied && <><span aria-hidden>T</span><span className="sr-only">Tied at </span></>}{rank}
@@ -129,21 +131,24 @@ function MemberRow({ row, peak, tied }: { row: Recipient; peak: number; tied: bo
           <span className="hidden w-[34%] sm:block">
             <span className="mb-1.5 flex flex-wrap gap-x-3 text-xs text-muted-foreground">
               {pac > 0 && <span><span aria-hidden className="mr-1 inline-block size-2 rounded-sm bg-primary" />PAC {electionMoney(pac)}</span>}
-              {personal !== 0 && <span><span aria-hidden className="mr-1 inline-block size-2 rounded-sm bg-[#79a5fb]" />Personal {electionMoney(personal)}</span>}
+              {personal !== 0 && <span><span aria-hidden className="mr-1 inline-block size-2 rounded-sm bg-[#79a5fb]" />Executive {electionMoney(personal)}</span>}
             </span>
             <ContributionBar tie={selected} peak={peak} />
           </span>
           <strong className="shrink-0 text-right sm:w-24">{electionMoney(selected.amount)}</strong>
           <ChevronDown size={16} aria-hidden className={chevron + " group-open/member:rotate-180"} />
         </summary>
-        <div className="mb-3 rounded-lg bg-[#f7f9fd] p-4 sm:p-6">
-          <div className="grid gap-5 md:grid-cols-2 md:gap-10">
+        <div className={compare ? "mb-3 rounded-lg bg-[#f7f9fd] p-4 sm:p-6" : "mb-3 rounded-md bg-[#f7f9fd] px-3 py-2 sm:ml-8 sm:px-5"}>
+          <div className={compare ? "grid gap-5 md:grid-cols-2 md:gap-10" : undefined}>
             <div>
-              <h4 className={heading}>Who gave to the campaign?</h4>
+              {compare && <h4 className={heading}>Who gave to the campaign?</h4>}
               <Donors tie={selected} />
-              <Link href={"/people/" + member.slug} className="home-link inline-flex min-h-9 items-center">View member profile →</Link>
+              <Link href={"/people/" + member.slug} className="home-link inline-flex min-h-9 items-center"
+                aria-label={`View member profile for ${member.name}`}>
+                View member profile →
+              </Link>
             </div>
-            <div>
+            {compare && <div>
               <h4 className={heading}>Other company ties by amount</h4>
               {!others.length && <p className="mt-2 text-sm text-muted-foreground">No other company matches in these records.</p>}
               {others.map((tie) => (
@@ -157,12 +162,25 @@ function MemberRow({ row, peak, tied }: { row: Recipient; peak: number; tied: bo
                   <Donors tie={tie} />
                 </details>
               ))}
-            </div>
+            </div>}
           </div>
-          <OutsideSpending member={member} />
+          {compare && <OutsideSpending member={member} />}
         </div>
       </details>
     </li>
+  );
+}
+
+export function CampaignMethod() {
+  return (
+    <details className="group/method text-xs leading-5 text-muted-foreground">
+      <summary className="flex cursor-pointer list-none flex-wrap items-center gap-1 py-2">
+        These are campaign contributions. They don’t establish personal payments or political influence.
+        <span className="inline-flex items-center gap-1 font-medium text-primary">How we rank <ChevronDown size={13} className="group-open/method:rotate-180" /></span>
+      </summary>
+      <p className="max-w-3xl">We match sitting members by FEC candidate ID across House and Senate campaigns. For each company, we add its affiliated PAC’s reported contributions and personal gifts from tracked executives whose filings list that employer. We include negative adjustments. Ties share a rank and appear alphabetically by surname.</p>
+      <p className="mt-2 max-w-3xl">Employer names identify affiliations only. We exclude employee totals without a recipient, party committees, lobbying fees and independent spending. Coverage is limited to sources Lobbied tracks. FEC records retrieved {formatDay(fec.retrievedAt)}. <Link href="/money" className="text-primary">Explore campaign money →</Link></p>
+    </details>
   );
 }
 
@@ -225,14 +243,7 @@ export async function CampaignTies({ searchParams }: { searchParams: Promise<Cam
               {expanded ? "Show only five" : `Show ${matches.length - 5} more tied at ${electionMoney(matches[4].selected.amount)}`}
             </Link>}
           </> : <p className="mt-2 text-sm">No matching contributions to sitting members’ campaigns in this dataset. Other forms of political spending may exist.</p>}
-          <details className="group/method text-xs leading-5 text-muted-foreground">
-            <summary className="flex cursor-pointer list-none flex-wrap items-center gap-1 py-2">
-              These are campaign contributions. They don’t establish personal payments or political influence.
-              <span className="inline-flex items-center gap-1 font-medium text-primary">How we rank <ChevronDown size={13} className="group-open/method:rotate-180" /></span>
-            </summary>
-            <p className="max-w-3xl">We match sitting members by FEC candidate ID across House and Senate campaigns. For each company, we add its affiliated PAC’s reported contributions and personal gifts from tracked executives whose filings list that employer. We include negative adjustments. Ties share a rank and appear alphabetically by surname.</p>
-            <p className="mt-2 max-w-3xl">Employer names identify affiliations only. We exclude employee totals without a recipient, party committees, lobbying fees and independent spending. Coverage is limited to sources Lobbied tracks. FEC records retrieved {formatDay(fec.retrievedAt)}. <Link href="/money" className="text-primary">Explore campaign money →</Link></p>
-          </details>
+          <CampaignMethod />
         </div>
       )}
     </section>

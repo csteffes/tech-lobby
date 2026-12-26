@@ -3,13 +3,47 @@ import test from "node:test";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { TextDiff } from "@/components/ui-bits";
-import { datedByQuarter, profileHistory, profilePolicy } from "@/lib/company-profile";
+import { campaignCompanies, campaignRecipients, memberCompanyTies } from "@/lib/campaign-ties";
+import { datedByQuarter, profileCampaignTies, profileHistory, profilePolicy } from "@/lib/company-profile";
 import { billBySlug, migrations, versions } from "@/lib/congress";
 import { directoryFilters, directoryRows } from "@/lib/directory";
-import { evidence, latestPolicySource, objectivesFor, orgHref } from "@/lib/evidence";
+import { companySlugForEntity, evidence, latestPolicySource, objectivesFor, orgHref } from "@/lib/evidence";
 import { billClientCount, billClients, filingBillSlugs } from "@/lib/filing-bills";
 import { billTextVersion, objectivePassages } from "@/lib/policy-passages";
 import { companyBySlug, snapshot } from "@/lib/snapshot";
+
+test("company profiles preserve the Congress ranking, donor amounts and fifth-place ties", () => {
+  for (const entity of campaignCompanies) {
+    const company = companyBySlug(companySlugForEntity(entity.slug)!)!;
+    const campaign = profileCampaignTies(company)!;
+    assert.equal(campaign.entity?.slug, entity.slug);
+    assert.deepEqual(campaign.rows, campaignRecipients(entity.slug));
+    for (const { member, selected } of campaign.rows) {
+      const match = memberCompanyTies(member.id).find((tie) => tie.company.slug === entity.slug);
+      assert.deepEqual(selected, match);
+    }
+  }
+  const microsoft = profileCampaignTies(companyBySlug("microsoft")!)!;
+  assert.equal(microsoft.rows.length, 6);
+  assert.ok(microsoft.rows.every(({ rank, selected }) => rank === 1 && selected.amount === 17000));
+  const palantir = profileCampaignTies(companyBySlug("palantir-technologies")!)!;
+  assert.equal(palantir.entity?.slug, "palantir");
+  assert.equal(palantir.rows[0].selected.amount, 12000);
+});
+
+test("company coverage separates partial, unmatched and untracked records from campaign rankings", () => {
+  const profile = (slug: string) => profileCampaignTies(companyBySlug(slug)!);
+  assert.equal(profile("openai")?.rows.length, 4);
+  const nvidia = profile("nvidia")!;
+  assert.equal(nvidia.entity?.slug, "nvidia");
+  assert.deepEqual(nvidia.rows, []);
+  const apple = profile("apple")!;
+  assert.equal(apple.entity, undefined);
+  assert.equal(apple.rows.length, 0);
+  assert.ok(apple.disclosures.some((d) => d.member === "F000484"));
+  assert.ok(profile("anthropic")?.disclosures.every((d) => d.company === "anthropic"));
+  assert.equal(profile("a16z-andreessen-horowitz"), null);
+});
 
 test("earlier company views cap spending history, comparisons and filings at the requested quarter", () => {
   const company = companyBySlug("meta-platforms")!;
