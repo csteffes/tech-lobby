@@ -74,7 +74,10 @@ def person_case(name: str) -> str:
     last, _, rest = name.partition(",")
     ordered = f"{rest.strip()} {last.strip()}".strip()
     ordered = re.sub(r"\b(MR|MRS|MS|DR|HON)\.?\b", "", ordered, flags=re.I)
-    return re.sub(r"\s+", " ", ordered).strip().title()
+    ordered = re.sub(r"\s+", " ", ordered).strip().title()
+    ordered = re.sub(r"\b(Ii|Iii|Iv)\b", lambda m: m.group(1).upper(), ordered)
+    # "JACKSON, JESSE L. JR" reads "Jesse L. Jackson Jr."
+    return re.sub(r"^(.+?)\s(Jr\.?|Sr\.?|II|III|IV)\s(\S+)$", r"\1 \3 \2", ordered)
 
 
 def filing_url(image: str) -> str:
@@ -94,6 +97,7 @@ def main() -> None:
     super_pacs = {cid: e for cid, e in fec_owner.items() if e["type"] == "super-pac"}
     corp_pacs = {cid: e for cid, e in fec_owner.items() if e["type"] != "super-pac"}
     companies = [(e, re.compile(e["match"], re.I)) for e in entities if e.get("match")]
+    committee_ids = set(fec_owner)
 
     committees = {p[0]: {"name": p[1], "type": p[9], "party": p[10], "candidate": p[14]} for p in rows("cm26.zip")}
     candidates = {
@@ -250,7 +254,9 @@ def main() -> None:
                 }
             )
         if entity_type in ("ORG", "CCM", "COM", "PAC") or entity_type == "":
-            if amount >= 5000 and not memo and employer_hint.search(name):
+            # A corporate PAC's own gifts are counted from its disbursements, not again here.
+            own_pac = re.search(r"\bPAC\b|POLITICAL ACTION|SEPARATE SEGREGATED", name, re.I)
+            if amount >= 5000 and not memo and not own_pac and employer_hint.search(name):
                 owner = next((e for e, rx in companies if rx.search(name)), None)
                 if owner:
                     org_gifts.append(
@@ -260,6 +266,7 @@ def main() -> None:
                             "committeeId": cid,
                             "committeeName": committees.get(cid, {}).get("name", cid),
                             "committeeType": committees.get(cid, {}).get("type"),
+                            "tracked": cid in committee_ids,
                             "amount": amount,
                             "date": iso(p[13]),
                             "sourceUrl": filing_url(image),
@@ -300,6 +307,8 @@ def main() -> None:
                     item["toCandidates"] += amount
                 else:
                     item["toPartyOther"] += amount
+                if any(name_rx.search(name) for _, name_rx, _ in executive_patterns):
+                    item["namedExecutives"] = item.get("namedExecutives", 0.0) + amount
     print("individual rows read", seen)
 
     merged = defaultdict(lambda: {"amount": 0.0, "count": 0, "last": None, "best": 0.0})

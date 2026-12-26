@@ -1,0 +1,44 @@
+[
+ {
+  "file": "chips.json",
+  "kind": "relationships",
+  "reason": "held for review",
+  "label": ""
+ },
+ {
+  "file": "chips.json",
+  "kind": "disagreements",
+  "reason": "held for review",
+  "label": "anthropic export-controls"
+ },
+ {
+  "file": "chips.json",
+  "kind": "events",
+  "reason": "held for review",
+  "label": "anthropic-leaves-iti"
+ },
+ {
+  "file": "influence-network.json",
+  "kind": "relationships",
+  "reason": "held for review",
+  "label": ""
+ },
+ {
+  "file": "influence-network.json",
+  "kind": "disagreements",
+  "reason": "held for review",
+  "label": "anthropic export-controls"
+ },
+ {
+  "file": "influence-network.json",
+  "kind": "events",
+  "reason": "held for review",
+  "label": "anthropic-leaves-iti-2026"
+ },
+ {
+  "file": "people-and-federal-bills.json",
+  "kind": "moves",
+  "reason": "held for review",
+  "label": "James Langevin"
+ }
+]

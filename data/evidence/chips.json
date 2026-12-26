@@ -1,0 +1,2695 @@
+{
+  "entities": [
+    {
+      "slug": "sia",
+      "name": "Semiconductor Industry Association",
+      "type": "trade-association",
+      "summary": "U.S. trade association for semiconductor companies that filed comments on the AI diffusion rule.",
+      "sources": [
+        {
+          "url": "https://www.semiconductors.org/wp-content/uploads/2025/04/SIA-Comments-on-AI-Diffusion-IFR_April-15-2025.pdf",
+          "title": "SIA comments on the AI Diffusion IFR",
+          "publisher": "Semiconductor Industry Association",
+          "date": "2025-04-15",
+          "kind": "primary"
+        }
+      ]
+    }
+  ],
+  "positions": [
+    {
+      "entity": "iti",
+      "issue": "export-controls",
+      "stance": "oppose",
+      "date": "2025-01-13",
+      "summary": "ITI said the AI diffusion rule threatened to fragment supply chains and discourage use of U.S. technology.",
+      "quote": "ITI has serious concerns regarding this global export controls rule on AI-related advanced compute tools, which threatens to fragment global supply chains and discourage the use of U.S. technology.",
+      "speaker": "Jason Oxman",
+      "target": "AI Diffusion Rule",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.itic.org/article/iti-new-export-controls-threaten-to-discourage-the-use-of-u-s-technology/",
+          "title": "ITI: New Export Controls Threaten to Discourage the Use of U.S. Technology",
+          "publisher": "Information Technology Industry Council",
+          "date": "2025-01-13",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "oracle",
+      "issue": "export-controls",
+      "stance": "mixed",
+      "date": "2025-01-05",
+      "summary": "Oracle criticized the diffusion interim final rule as overbroad while saying some GPU uses should be controlled.",
+      "quote": "The Bureau of Industry and Security’s (“BIS”) proposed Interim Final Rule (“IFR”) is a highly complex and wildly overbroad attempt to regulate Artificial Intelligence and GPUs in the name of national security.",
+      "speaker": "Ken Glueck",
+      "target": "AI Diffusion Rule",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.oracle.com/news/announcement/blog/export-control-diffusion-confusion-2025-01-05/",
+          "title": "Export Control Diffusion Confusion",
+          "publisher": "Oracle",
+          "date": "2025-01-05",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "microsoft",
+      "issue": "export-controls",
+      "stance": "mixed",
+      "date": "2025-02-27",
+      "summary": "Microsoft said it supports preventing adversaries from acquiring advanced AI technology, and said the diffusion rule went beyond what was needed for allied markets.",
+      "quote": "Namely, the Biden rule goes beyond what’s needed. It puts many important U.S. allies and partners in a Tier Two category and imposes quantitative limits on the ability of American tech companies to build and expand AI datacenters in their countries.",
+      "speaker": "Brad Smith",
+      "target": "AI Diffusion Rule",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://blogs.microsoft.com/on-the-issues/2025/02/27/trump-administration-ai-global-race/",
+          "title": "The Trump administration can avoid a strategic misstep in the AI global race",
+          "publisher": "Microsoft",
+          "date": "2025-02-27",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "openai",
+      "issue": "export-controls",
+      "stance": "support",
+      "date": "2025-03-13",
+      "summary": "OpenAI's AI Action Plan submission said countries under a U.S. arms embargo should remain subject to strict controls, including existing controls on advanced chips.",
+      "quote": "strict export controls of AI systems, including existing export controls on advanced chips.",
+      "speaker": "Christopher Lehane",
+      "target": "OSTP AI Action Plan RFI",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://cdn.openai.com/global-affairs/ostp-rfi/ec680b75-d539-4653-b297-8bcf6e5f7686/openai-response-ostp-nsf-rfi-notice-request-for-information-on-the-development-of-an-artificial-intelligence-ai-action-plan.pdf",
+          "title": "OpenAI response to the OSTP AI Action Plan RFI",
+          "publisher": "OpenAI",
+          "date": "2025-03-13",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "google",
+      "issue": "export-controls",
+      "stance": "conditional",
+      "date": "2025-03-13",
+      "summary": "TechCrunch reported that Google's AI Action Plan proposal called for balanced export controls and said Biden-era rules could burden U.S. cloud providers. Google's own PDF was not retrieved in this session.",
+      "quote": "protect national security while enabling U.S. exports and global business operations",
+      "speaker": null,
+      "target": "OSTP AI Action Plan RFI",
+      "confidence": "reported",
+      "sources": [
+        {
+          "url": "https://techcrunch.com/2025/03/13/google-calls-for-weakened-copyright-and-export-rules-in-ai-policy-proposal/",
+          "title": "Google calls for weakened copyright and export rules in AI policy proposal",
+          "publisher": "TechCrunch",
+          "date": "2025-03-13",
+          "kind": "news"
+        }
+      ]
+    },
+    {
+      "entity": "palantir",
+      "issue": "export-controls",
+      "stance": "support",
+      "date": "2025-03-15",
+      "summary": "Palantir's AI Action Plan comments urged continued robust export controls to keep the most advanced AI chips from reaching China.",
+      "quote": "the United States must continue to implement and enforce robust export control policies to prevent the most advanced AI chips from reaching China",
+      "speaker": null,
+      "target": "OSTP AI Action Plan RFI",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.palantir.com/ai-action-plan-recommendations.pdf",
+          "title": "Palantir Comments on Development of an Artificial Intelligence Action Plan",
+          "publisher": "Palantir",
+          "date": "2025-03-15",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "sia",
+      "issue": "export-controls",
+      "stance": "oppose",
+      "date": "2025-04-15",
+      "summary": "SIA told BIS the diffusion interim final rule was flawed and needed a significant rethink.",
+      "quote": "SIA strongly believes the IFR is flawed and warrants a significant rethink, as our forthcoming comments will elucidate.",
+      "speaker": null,
+      "target": "AI Diffusion Rule",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.semiconductors.org/wp-content/uploads/2025/04/SIA-Comments-on-AI-Diffusion-IFR_April-15-2025.pdf",
+          "title": "SIA comments on the AI Diffusion IFR",
+          "publisher": "Semiconductor Industry Association",
+          "date": "2025-04-15",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "anthropic",
+      "issue": "export-controls",
+      "stance": "support",
+      "date": "2025-04-30",
+      "summary": "Anthropic supported the diffusion rule and asked Commerce to reduce the Tier 2 no-license threshold.",
+      "quote": "Reduce the no-license compute threshold for Tier 2 countries",
+      "speaker": null,
+      "target": "AI Diffusion Rule",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/news/securing-america-s-compute-advantage-anthropic-s-position-on-the-diffusion-rule",
+          "title": "Securing America's compute advantage: Anthropic’s position on the diffusion rule",
+          "publisher": "Anthropic",
+          "date": "2025-04-30",
+          "kind": "primary"
+        },
+        {
+          "url": "https://assets.claude.com/7449887b6715e3a35f362b1301e5b5d8a6b116e5.pdf",
+          "title": "Anthropic comment on the AI Diffusion Rule",
+          "publisher": "Anthropic",
+          "date": "2025-04-30",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "nvidia",
+      "issue": "export-controls",
+      "stance": "oppose",
+      "date": "2025-05-07",
+      "summary": "After the diffusion rule was rescinded, Nvidia welcomed the administration's change in AI export policy.",
+      "quote": "We welcome the Administration's leadership and new direction on AI policy",
+      "speaker": "Nvidia spokesperson",
+      "target": "AI Diffusion Rule rescission",
+      "confidence": "reported",
+      "sources": [
+        {
+          "url": "https://www.cnbc.com/2025/05/07/trump-chips-exports-nvidia.html",
+          "title": "Trump chips exports Nvidia",
+          "publisher": "CNBC",
+          "date": "2025-05-07",
+          "kind": "news"
+        }
+      ]
+    },
+    {
+      "entity": "amd",
+      "issue": "export-controls",
+      "stance": "conditional",
+      "date": "2025-04-15",
+      "summary": "AMD's Form 8-K said a new license requirement applied to MI308 exports and that licenses were not assured.",
+      "quote": "The Export Control applies to the Company’s MI308 products. The Company expects to apply for licenses but there is no assurance that licenses will be granted.",
+      "speaker": null,
+      "target": "MI308 license requirement",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://ir.amd.com/financial-information/sec-filings/content/0000002488-25-000039/amd-20250415.htm",
+          "title": "AMD Form 8-K, April 15, 2025",
+          "publisher": "AMD",
+          "date": "2025-04-15",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "amd",
+      "issue": "export-controls",
+      "stance": "conditional",
+      "date": "2025-07-15",
+      "summary": "AMD said Commerce would resume reviewing MI308 licenses and said it applauded progress in trade negotiations.",
+      "quote": "We applaud the progress made by the Trump administration in advancing trade negotiations and its commitment to US AI leadership",
+      "speaker": "AMD spokesperson",
+      "target": "MI308 license review",
+      "confidence": "reported",
+      "sources": [
+        {
+          "url": "https://www.cnbc.com/2025/07/15/amd-mi308-ai-chip-china.html",
+          "title": "AMD to resume MI308 AI chip exports to China",
+          "publisher": "CNBC",
+          "date": "2025-07-15",
+          "kind": "news"
+        }
+      ]
+    },
+    {
+      "entity": "nvidia",
+      "issue": "export-controls",
+      "stance": "oppose",
+      "date": "2025-09-04",
+      "summary": "Nvidia opposed the GAIN AI proposal and said the diffusion rule should not be revived.",
+      "quote": "The AI Diffusion Rule was a self-defeating policy, based on doomer science fiction, and should not be revived.",
+      "speaker": "Nvidia spokesperson",
+      "target": "GAIN AI Act",
+      "confidence": "reported",
+      "sources": [
+        {
+          "url": "https://www.theregister.com/on-prem/2025/09/04/us-senator-wants-to-give-americans-first-dibs-on-ai-silicon/1311932",
+          "title": "US senator wants to give Americans first dibs on AI silicon",
+          "publisher": "The Register",
+          "date": "2025-09-04",
+          "kind": "news"
+        }
+      ]
+    },
+    {
+      "entity": "nvidia",
+      "issue": "export-controls",
+      "stance": "oppose",
+      "date": "2025-09-06",
+      "summary": "Nvidia said GAIN AI addressed a problem that does not exist and would restrict competition.",
+      "quote": "We never deprive American customers in order to serve the rest of the world. In trying to solve a problem that does not exist, the proposed bill would restrict competition worldwide in any industry that uses mainstream computing chips.",
+      "speaker": "Nvidia statement",
+      "target": "GAIN AI Act",
+      "confidence": "reported",
+      "sources": [
+        {
+          "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-says-we-never-deprive-american-customers-in-order-to-serve-the-rest-of-the-world-company-says-gain-ai-act-addresses-a-problem-that-doesnt-exist",
+          "title": "Nvidia says GAIN AI Act addresses a problem that doesn't exist",
+          "publisher": "Tom's Hardware",
+          "date": "2025-09-06",
+          "kind": "news"
+        }
+      ]
+    },
+    {
+      "entity": "microsoft",
+      "issue": "export-controls",
+      "stance": "support",
+      "date": "2025-11-15",
+      "summary": "A Wall Street Journal report reprinted by Mint said Microsoft was supporting legislation to limit Nvidia exports, identified in the article as the Gain AI Act. A Microsoft primary statement was not retrieved.",
+      "quote": "Amazon.com is joining Microsoft in supporting legislation that threatens to further limit Nvidia’s ability to export to China",
+      "speaker": null,
+      "target": "GAIN AI Act",
+      "confidence": "reported",
+      "sources": [
+        {
+          "url": "https://www.livemint.com/companies/amazon-and-microsoft-back-effort-that-would-restrict-nvidia-s-exports-to-china-11763135985728.html",
+          "title": "Amazon and Microsoft back effort that would restrict Nvidia’s exports to China",
+          "publisher": "Mint, reprinting The Wall Street Journal",
+          "date": "2025-11-15",
+          "kind": "news"
+        }
+      ]
+    },
+    {
+      "entity": "amazon",
+      "issue": "export-controls",
+      "stance": "support",
+      "date": "2025-11-15",
+      "summary": "The same reprinted report said Amazon was joining Microsoft in supporting the legislation. The fetched page excerpt does not include Amazon's own statement.",
+      "quote": "Amazon.com is joining Microsoft in supporting legislation that threatens to further limit Nvidia’s ability to export to China",
+      "speaker": null,
+      "target": "GAIN AI Act",
+      "confidence": "reported",
+      "sources": [
+        {
+          "url": "https://www.livemint.com/companies/amazon-and-microsoft-back-effort-that-would-restrict-nvidia-s-exports-to-china-11763135985728.html",
+          "title": "Amazon and Microsoft back effort that would restrict Nvidia’s exports to China",
+          "publisher": "Mint, reprinting The Wall Street Journal",
+          "date": "2025-11-15",
+          "kind": "news"
+        }
+      ]
+    },
+    {
+      "entity": "nvidia",
+      "issue": "export-controls",
+      "stance": "conditional",
+      "date": "2026-01-14",
+      "summary": "After the H200 licensing change, Nvidia said sales to approved commercial customers vetted by Commerce struck a balance.",
+      "quote": "strikes a thoughtful balance that is great for America.",
+      "speaker": "Nvidia",
+      "target": "H200 license review rule",
+      "confidence": "reported",
+      "sources": [
+        {
+          "url": "https://www.cnbc.com/2026/01/14/trump-nvidia-h200-china-ai-chips.html",
+          "title": "Trump Nvidia H200 China AI chips",
+          "publisher": "CNBC",
+          "date": "2026-01-14",
+          "kind": "news"
+        }
+      ]
+    },
+    {
+      "entity": "anthropic",
+      "issue": "export-controls",
+      "stance": "support",
+      "date": "2026-02-12",
+      "summary": "Anthropic said a donation-related policy description included support for export controls on AI chips.",
+      "quote": "Supporting smart export controls on AI chips that will keep America ahead of its authoritarian adversaries",
+      "speaker": null,
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/news/donate-public-first-action",
+          "title": "Anthropic donation post on Public First",
+          "publisher": "Anthropic",
+          "date": "2026-02-12",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "iti",
+      "issue": "export-controls",
+      "stance": "oppose",
+      "date": "2026-02-27",
+      "summary": "ITI opposed a government chip-tracking mandate in the Chip Security Act.",
+      "quote": "a government chip tracking mandate would create the impression of deepening U.S. government control over the American AI stack",
+      "speaker": null,
+      "target": "Chip Security Act",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.itic.org/article/the-unintended-consequence-of-the-chip-security-act/",
+          "title": "The Unintended Consequence of the Chip Security Act",
+          "publisher": "Information Technology Industry Council",
+          "date": "2026-02-27",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "oracle",
+      "issue": "export-controls",
+      "stance": "mixed",
+      "date": "2026-06-03",
+      "summary": "Oracle said export controls remain essential for national security but should be targeted, and criticized broad congressional limits and the Remote Access Security Act.",
+      "quote": "export control laws and regulations are an essential tool to address national security concerns; however, they work best when they are targeted, predictable, and aligned to support a dominant US AI market share.",
+      "speaker": "Ken Glueck",
+      "target": "Remote Access Security Act",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.oracle.com/news/announcement/blog/how-we-win-2026-06-03/",
+          "title": "How we win",
+          "publisher": "Oracle",
+          "date": "2026-06-03",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "iti",
+      "issue": "export-controls",
+      "stance": "oppose",
+      "date": "2026-09-03",
+      "summary": "ITI and other associations urged Armed Services leaders to reject Chip Security, AI OVERWATCH, and MATCH amendments to the FY2027 NDAA.",
+      "quote": "The AI OVERWATCH Act would also hurt American companies’ ability to win the global AI race with China by freezing AI chip export controls in statute for at least eighteen months",
+      "speaker": null,
+      "target": "S.Amdt. 6575, S.Amdt. 6105, S.Amdt. 6585",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://punchbowl.news/wp-content/uploads/NDAA-Export-Controls-Letter.pdf",
+          "title": "September 3, 2026 letter on NDAA export-control amendments",
+          "publisher": "Information Technology Industry Council and other associations",
+          "date": "2026-09-03",
+          "kind": "primary"
+        },
+        {
+          "url": "https://portal.itic.org/documents/NDAAExportControlsLetter.pdf",
+          "title": "Letter urging rejection of Chip Security, AI OVERWATCH, and MATCH amendments",
+          "publisher": "Information Technology Industry Council",
+          "date": "2026-09-03",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "anthropic",
+      "issue": "export-controls",
+      "stance": "support",
+      "date": "2026-11",
+      "summary": "Dario Amodei's November 2026 essay urged Congress to pass MATCH, AI OVERWATCH, and Chip Security as part of the NDAA. The page dates the essay November 2026 without a day.",
+      "quote": "which would strengthen chip and semiconductor equipment controls.",
+      "speaker": "Dario Amodei",
+      "target": "MATCH Act, AI OVERWATCH Act, Chip Security Act",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+          "title": "We Must Pace the Frontier, Part 2",
+          "publisher": "Dario Amodei",
+          "date": "2026-11",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "siia",
+      "issue": "export-controls",
+      "stance": "conditional",
+      "date": "2026-12-09",
+      "summary": "SIIA endorsed AI OVERWATCH and the Chip Security Act, subject to formal rulemaking for remote-access requirements.",
+      "quote": "Specifically, SIIA endorses the AI OVERWATCH Act and the Chip Security Act, subject to a formal rulemaking process for any requirements pertaining to remote access.",
+      "speaker": "Chris Mohr",
+      "target": "AI OVERWATCH Act and Chip Security Act",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.siia.net/advanced-semiconductor-export-restrictions/",
+          "title": "SIIA Supports Export Restrictions on Advanced Semiconductors",
+          "publisher": "Software and Information Industry Association",
+          "date": "2026-12-09",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "ari",
+      "issue": "export-controls",
+      "stance": "support",
+      "date": "2026-12-18",
+      "summary": "Americans for Responsible Innovation urged congressional leaders to pass the Chip Security Act, AI OVERWATCH Act, and MATCH Act.",
+      "quote": "we urge you to swiftly pass the Chip Security Act, AI OVERWATCH Act, and MATCH Act before adjourning for the year.",
+      "speaker": null,
+      "target": "Chip Security Act, AI OVERWATCH Act, MATCH Act",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://ari.us/wp-content/uploads/2026/12/Letter-Calling-for-Immediate-Passage-of-Export-Control-Bills.pdf",
+          "title": "Letter calling for immediate passage of export control bills",
+          "publisher": "Americans for Responsible Innovation",
+          "date": "2026-12-18",
+          "kind": "primary"
+        }
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "anthropic-diffusion-reduce-tier2-threshold",
+      "entity": "anthropic",
+      "issue": "export-controls",
+      "request": "Reduce the no-license compute threshold for Tier 2 countries in the AI Diffusion Rule.",
+      "date": "2025-04-30",
+      "vehicle": "AI Diffusion Rule",
+      "recipients": [
+        "Bureau of Industry and Security"
+      ],
+      "supporters": [],
+      "opponents": [],
+      "requestQuote": "Reduce the no-license compute threshold for Tier 2 countries",
+      "originalText": null,
+      "finalText": null,
+      "amendments": [],
+      "textOutcome": "unknown",
+      "stage": "none",
+      "outcomeSummary": "BIS announced on 2025-05-13 that it was rescinding the diffusion rule. The comment's requested threshold change was not adopted in a replacement rule identified in this research.",
+      "causation": "The record shows Anthropic asked for a lower threshold and that BIS later rescinded the rule. It does not show that Anthropic's comment caused the rescission.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/news/securing-america-s-compute-advantage-anthropic-s-position-on-the-diffusion-rule",
+          "title": "Anthropic position on the diffusion rule",
+          "publisher": "Anthropic",
+          "date": "2025-04-30",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.bis.gov/press-release/department-commerce-announces-rescission-biden-era-artificial-intelligence-diffusion-rule-strengthens",
+          "title": "Department of Commerce Announces Rescission of Biden-Era Artificial Intelligence Diffusion Rule",
+          "publisher": "Bureau of Industry and Security",
+          "date": "2025-05-13",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "nvidia-oppose-gain-ai",
+      "entity": "nvidia",
+      "issue": "export-controls",
+      "request": "Nvidia opposed the GAIN AI Act and said the diffusion rule should not be revived.",
+      "date": "2025-09-04",
+      "vehicle": "GAIN AI Act / FY2026 NDAA",
+      "recipients": [
+        "Congress"
+      ],
+      "supporters": [],
+      "opponents": [
+        "nvidia"
+      ],
+      "requestQuote": "The AI Diffusion Rule was a self-defeating policy, based on doomer science fiction, and should not be revived.",
+      "originalText": "This subtitle may be cited as the ``Guaranteeing Access and Innovation for National Artificial Intelligence Act of 2025'' or the ``GAIN AI Act of 2025''.",
+      "finalText": null,
+      "amendments": [
+        {
+          "date": "2025-12-18",
+          "text": "The enacted FY2026 NDAA, S. 1071, does not contain the GAIN AI Act subtitle that appeared in Senate-passed S. 2296."
+        }
+      ],
+      "textOutcome": "rejected",
+      "stage": "law",
+      "outcomeSummary": "GAIN AI was in the Senate-passed FY2026 NDAA and was not in Public Law 119-60. Standalone H.R. 5885 and S. 3150 did not advance past referral.",
+      "causation": "The record shows Nvidia opposed GAIN AI and that GAIN AI was not enacted. It does not show that Nvidia caused that outcome.",
+      "confidence": "reported",
+      "sources": [
+        {
+          "url": "https://www.theregister.com/on-prem/2025/09/04/us-senator-wants-to-give-americans-first-dibs-on-ai-silicon/1311932",
+          "title": "The Register report of Nvidia statement",
+          "publisher": "The Register",
+          "date": "2025-09-04",
+          "kind": "news"
+        },
+        {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119s2296es/html/BILLS-119s2296es.htm",
+          "title": "S. 2296, NDAA FY2026, engrossed in Senate",
+          "publisher": "Government Publishing Office",
+          "date": "2025-10-09",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119s1071enr/html/BILLS-119s1071enr.htm",
+          "title": "S. 1071, NDAA FY2026, enrolled",
+          "publisher": "Government Publishing Office",
+          "date": "2025-12-18",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s1071.xml",
+          "title": "BILLSTATUS S. 1071",
+          "publisher": "Government Publishing Office",
+          "date": "2025-12-18",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "microsoft-amazon-support-gain-ai",
+      "entity": "microsoft",
+      "issue": "export-controls",
+      "request": "Reported support for the GAIN AI Act, which would limit certain chip exports.",
+      "date": "2025-11-15",
+      "vehicle": "GAIN AI Act",
+      "recipients": [
+        "Congress"
+      ],
+      "supporters": [
+        "microsoft",
+        "amazon"
+      ],
+      "opponents": [
+        "nvidia"
+      ],
+      "requestQuote": null,
+      "originalText": null,
+      "finalText": null,
+      "amendments": [],
+      "textOutcome": "rejected",
+      "stage": "passed-chamber",
+      "outcomeSummary": "News reporting said Microsoft and Amazon supported GAIN AI. The Senate passed an NDAA containing GAIN AI; the enacted law did not include it.",
+      "causation": "Support is documented only in news reporting. The record does not show that Microsoft or Amazon caused the Senate inclusion or the later omission.",
+      "confidence": "reported",
+      "sources": [
+        {
+          "url": "https://www.livemint.com/companies/amazon-and-microsoft-back-effort-that-would-restrict-nvidia-s-exports-to-china-11763135985728.html",
+          "title": "Mint reprint of WSJ report",
+          "publisher": "Mint",
+          "date": "2025-11-15",
+          "kind": "news"
+        },
+        {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119s2296es/html/BILLS-119s2296es.htm",
+          "title": "S. 2296, NDAA FY2026, engrossed in Senate",
+          "publisher": "Government Publishing Office",
+          "date": "2025-10-09",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119s1071enr/html/BILLS-119s1071enr.htm",
+          "title": "S. 1071, NDAA FY2026, enrolled",
+          "publisher": "Government Publishing Office",
+          "date": "2025-12-18",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "iti-reject-ndaa-export-amendments",
+      "entity": "iti",
+      "issue": "export-controls",
+      "request": "Reject adding the Chip Security Act, AI OVERWATCH Act, and MATCH Act to the FY2027 NDAA.",
+      "date": "2026-09-03",
+      "vehicle": "FY2027 NDAA",
+      "recipients": [
+        "Senate Committee on Armed Services",
+        "House Committee on Armed Services"
+      ],
+      "supporters": [
+        "iti"
+      ],
+      "opponents": [],
+      "requestQuote": "we urge you to reject the addition of the Chip Security Act (S.Amdt. 6105), AI OVERWATCH Act (S.Amdt. 6575), and MATCH Act (S.Amdt. 6585) as included in the Senate manager’s package.",
+      "originalText": null,
+      "finalText": null,
+      "amendments": [],
+      "textOutcome": "partial",
+      "stage": "committee",
+      "outcomeSummary": "The word OVERWATCH and the Chip Security Act do not appear in House-passed H.R. 8800 or Senate-reported S. 4784. Senate cloture on S. 4784 failed. Related chip-license and chip-security text later passed both chambers in S. 6088, which was presented to the President and was not shown as signed as of 2026-12-25.",
+      "causation": "ITI asked Congress to reject the amendments. The record does not show that ITI caused the NDAA text or the later separate bill.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://punchbowl.news/wp-content/uploads/NDAA-Export-Controls-Letter.pdf",
+          "title": "September 3, 2026 letter on NDAA export-control amendments",
+          "publisher": "Information Technology Industry Council and other associations",
+          "date": "2026-09-03",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr8800eh/html/BILLS-119hr8800eh.htm",
+          "title": "H.R. 8800, engrossed in House",
+          "publisher": "Government Publishing Office",
+          "date": "2026-07-22",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119s4784rs/html/BILLS-119s4784rs.htm",
+          "title": "S. 4784, reported in Senate",
+          "publisher": "Government Publishing Office",
+          "date": "2026-06-15",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s4784.xml",
+          "title": "BILLSTATUS S. 4784",
+          "publisher": "Government Publishing Office",
+          "date": "2026-12-20",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
+          "title": "S. 6088, Export Controls Modernization Act of 2026, enrolled",
+          "publisher": "Government Publishing Office",
+          "date": "2026-12-21",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s6088.xml",
+          "title": "BILLSTATUS S. 6088",
+          "publisher": "Government Publishing Office",
+          "date": "2026-12-21",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "ari-pass-three-export-bills",
+      "entity": "ari",
+      "issue": "export-controls",
+      "request": "Pass the Chip Security Act, AI OVERWATCH Act, and MATCH Act.",
+      "date": "2026-12-18",
+      "vehicle": "S. 6088",
+      "recipients": [
+        "Senate Majority Leader",
+        "Speaker of the House"
+      ],
+      "supporters": [
+        "ari"
+      ],
+      "opponents": [],
+      "requestQuote": "we urge you to swiftly pass the Chip Security Act, AI OVERWATCH Act, and MATCH Act before adjourning for the year.",
+      "originalText": null,
+      "finalText": "This Act may be cited as the ``Export Controls Modernization Act of 2026''.",
+      "amendments": [],
+      "textOutcome": "partial",
+      "stage": "passed-legislature",
+      "outcomeSummary": "S. 6088, which contains chip-license, semiconductor-equipment, and chip-security sections, passed the Senate and the House and was presented to the President. It was not titled as those three standalone acts.",
+      "causation": "ARI urged passage. The record does not show that ARI caused the votes.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://ari.us/wp-content/uploads/2026/12/Letter-Calling-for-Immediate-Passage-of-Export-Control-Bills.pdf",
+          "title": "ARI letter",
+          "publisher": "Americans for Responsible Innovation",
+          "date": "2026-12-18",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
+          "title": "S. 6088, Export Controls Modernization Act of 2026, enrolled",
+          "publisher": "Government Publishing Office",
+          "date": "2026-12-21",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s6088.xml",
+          "title": "BILLSTATUS S. 6088",
+          "publisher": "Government Publishing Office",
+          "date": "2026-12-21",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "amodei-pass-export-bills-in-ndaa",
+      "entity": "anthropic",
+      "issue": "export-controls",
+      "request": "Pass MATCH, AI OVERWATCH, and Chip Security as part of the NDAA.",
+      "date": "2026-11",
+      "vehicle": "FY2027 NDAA",
+      "recipients": [
+        "Congress"
+      ],
+      "supporters": [
+        "anthropic"
+      ],
+      "opponents": [
+        "iti"
+      ],
+      "requestQuote": "which would strengthen chip and semiconductor equipment controls.",
+      "originalText": null,
+      "finalText": null,
+      "amendments": [],
+      "textOutcome": "rejected",
+      "stage": "committee",
+      "outcomeSummary": "Those measures were not enacted in an FY2027 NDAA. Related text later passed in S. 6088, which was awaiting presidential action as of 2026-12-25.",
+      "causation": "The essay urged passage in the NDAA. The record does not show that the essay caused later legislative action.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+          "title": "We Must Pace the Frontier, Part 2",
+          "publisher": "Dario Amodei",
+          "date": "2026-11",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr8800eh/html/BILLS-119hr8800eh.htm",
+          "title": "H.R. 8800, engrossed in House",
+          "publisher": "Government Publishing Office",
+          "date": "2026-07-22",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119s4784rs/html/BILLS-119s4784rs.htm",
+          "title": "S. 4784, reported in Senate",
+          "publisher": "Government Publishing Office",
+          "date": "2026-06-15",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
+          "title": "S. 6088, Export Controls Modernization Act of 2026, enrolled",
+          "publisher": "Government Publishing Office",
+          "date": "2026-12-21",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "sia-rethink-diffusion-ifr",
+      "entity": "sia",
+      "issue": "export-controls",
+      "request": "SIA said the diffusion interim final rule was flawed and warranted a significant rethink.",
+      "date": "2025-04-15",
+      "vehicle": "AI Diffusion Rule",
+      "recipients": [
+        "Bureau of Industry and Security"
+      ],
+      "supporters": [
+        "sia"
+      ],
+      "opponents": [],
+      "requestQuote": "SIA strongly believes the IFR is flawed and warrants a significant rethink, as our forthcoming comments will elucidate.",
+      "originalText": null,
+      "finalText": null,
+      "amendments": [],
+      "textOutcome": "unknown",
+      "stage": "none",
+      "outcomeSummary": "BIS announced rescission of the diffusion rule on 2025-05-13.",
+      "causation": "SIA criticized the rule and BIS later rescinded it. The rescission notice read here does not attribute the decision to SIA.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.semiconductors.org/wp-content/uploads/2025/04/SIA-Comments-on-AI-Diffusion-IFR_April-15-2025.pdf",
+          "title": "SIA comments",
+          "publisher": "Semiconductor Industry Association",
+          "date": "2025-04-15",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.bis.gov/press-release/department-commerce-announces-rescission-biden-era-artificial-intelligence-diffusion-rule-strengthens",
+          "title": "Department of Commerce Announces Rescission of Biden-Era Artificial Intelligence Diffusion Rule",
+          "publisher": "Bureau of Industry and Security",
+          "date": "2025-05-13",
+          "kind": "primary"
+        }
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "overwatch-notice-period",
+      "title": "Congressional notice before a covered-chip license",
+      "issue": "export-controls",
+      "entity": null,
+      "left": {
+        "label": "H.R. 6875 as introduced",
+        "date": "2025-12-18",
+        "text": "Not fewer than 30 days prior to approving any license",
+        "source": {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr6875ih/html/BILLS-119hr6875ih.htm",
+          "title": "H.R. 6875, AI OVERWATCH Act, introduced",
+          "publisher": "Government Publishing Office",
+          "date": "2025-12-18",
+          "kind": "primary"
+        }
+      },
+      "right": {
+        "label": "S. 6088 enrolled, section 2",
+        "date": "2026-12-21",
+        "text": "Not fewer than 15 days prior to approving any license",
+        "source": {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
+          "title": "S. 6088, Export Controls Modernization Act of 2026, enrolled",
+          "publisher": "Government Publishing Office",
+          "date": "2026-12-21",
+          "kind": "primary"
+        }
+      },
+      "before": {
+        "label": "H.R. 6875 as introduced",
+        "date": "2025-12-18",
+        "text": "Not fewer than 30 days prior to approving any license",
+        "source": {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr6875ih/html/BILLS-119hr6875ih.htm",
+          "title": "H.R. 6875, AI OVERWATCH Act, introduced",
+          "publisher": "Government Publishing Office",
+          "date": "2025-12-18",
+          "kind": "primary"
+        }
+      },
+      "change": "deadline",
+      "authorship": "not-documented",
+      "authorshipNote": "The later enrolled text uses 15 days. No source read here identifies who drafted that change.",
+      "note": "The introduced House bill required 30 days' notice. The enrolled Export Controls Modernization Act requires 15 days.",
+      "confidence": "verified"
+    },
+    {
+      "id": "overwatch-joint-resolution",
+      "title": "Joint-resolution disapproval",
+      "issue": "export-controls",
+      "entity": null,
+      "left": {
+        "label": "H.R. 6875 as introduced",
+        "date": "2025-12-18",
+        "text": "if Congress, prior to the date that is 30 days after such committees received such certification, enacts a joint resolution prohibiting the proposed export, reexport, or in-country transfer.",
+        "source": {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr6875ih/html/BILLS-119hr6875ih.htm",
+          "title": "H.R. 6875, AI OVERWATCH Act, introduced",
+          "publisher": "Government Publishing Office",
+          "date": "2025-12-18",
+          "kind": "primary"
+        }
+      },
+      "right": {
+        "label": "S. 6088 enrolled",
+        "date": "2026-12-21",
+        "text": "Not fewer than 15 days prior to approving any license for the export, reexport, or in-country transfer of a covered integrated circuit to an entity that is located or headquartered in, or the ultimate parent company of which is headquartered in, a country of concern, the Under Secretary of Commerce for Industry and Security, in consultation with each agency that is part of the Operating Committee for Export Policy, shall submit to the appropriate congressional committees a copy of the license application and proposed license",
+        "source": {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
+          "title": "S. 6088, Export Controls Modernization Act of 2026, enrolled",
+          "publisher": "Government Publishing Office",
+          "date": "2026-12-21",
+          "kind": "primary"
+        }
+      },
+      "before": {
+        "label": "H.R. 6875 as introduced",
+        "date": "2025-12-18",
+        "text": "joint resolution prohibiting the proposed export, reexport, or in-country transfer",
+        "source": {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr6875ih/html/BILLS-119hr6875ih.htm",
+          "title": "H.R. 6875, AI OVERWATCH Act, introduced",
+          "publisher": "Government Publishing Office",
+          "date": "2025-12-18",
+          "kind": "primary"
+        }
+      },
+      "change": "enforcement",
+      "authorship": "not-documented",
+      "authorshipNote": "The enrolled text requires certification to Congress. A search of the enrolled text found no joint-resolution disapproval procedure.",
+      "note": "The introduced bill paired notice with a joint resolution of disapproval. The enrolled bill requires notice and certification and does not contain the phrase joint resolution.",
+      "confidence": "verified"
+    },
+    {
+      "id": "overwatch-restricted-threshold",
+      "title": "Top-tier chip threshold added after introduction",
+      "issue": "export-controls",
+      "entity": null,
+      "left": {
+        "label": "H.R. 6875 as introduced, covered-chip test",
+        "date": "2025-12-18",
+        "text": "a total processing performance of 4,800 or more",
+        "source": {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr6875ih/html/BILLS-119hr6875ih.htm",
+          "title": "H.R. 6875, AI OVERWATCH Act, introduced",
+          "publisher": "Government Publishing Office",
+          "date": "2025-12-18",
+          "kind": "primary"
+        }
+      },
+      "right": {
+        "label": "S. 6088 enrolled, restricted integrated circuit",
+        "date": "2026-12-21",
+        "text": "the term `restricted integrated circuit' means a covered integrated circuit that has one or more digital processing units with a total processing performance of 21,000 or more or a total DRAM bandwidth of 6,500 gigabytes per second or more.",
+        "source": {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
+          "title": "S. 6088, Export Controls Modernization Act of 2026, enrolled",
+          "publisher": "Government Publishing Office",
+          "date": "2026-12-21",
+          "kind": "primary"
+        }
+      },
+      "before": {
+        "label": "H.R. 6875 as introduced",
+        "date": "2025-12-18",
+        "text": "a total processing performance of 4,800 or more",
+        "source": {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr6875ih/html/BILLS-119hr6875ih.htm",
+          "title": "H.R. 6875, AI OVERWATCH Act, introduced",
+          "publisher": "Government Publishing Office",
+          "date": "2025-12-18",
+          "kind": "primary"
+        }
+      },
+      "change": "threshold",
+      "authorship": "not-documented",
+      "authorshipNote": "S. 4456, introduced 2026-04-30, also uses a restricted-chip definition. The enrolled text uses 21,000 TPP or 6,500 GB/s DRAM bandwidth.",
+      "note": "The introduced House bill controlled covered chips. Later text adds a higher restricted tier that is subject to license denial.",
+      "confidence": "verified"
+    },
+    {
+      "id": "gain-threshold-house-vs-senate-ndaa",
+      "title": "GAIN AI chip definition, standalone bill and Senate NDAA",
+      "issue": "export-controls",
+      "entity": null,
+      "left": {
+        "label": "H.R. 5885 as introduced",
+        "date": "2025-10-31",
+        "text": "a total processing performance of 4,800 or more",
+        "source": {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr5885ih/html/BILLS-119hr5885ih.htm",
+          "title": "H.R. 5885, GAIN AI Act of 2025, introduced",
+          "publisher": "Government Publishing Office",
+          "date": "2025-10-31",
+          "kind": "primary"
+        }
+      },
+      "right": {
+        "label": "S. 2296 Senate-passed NDAA, GAIN AI definition",
+        "date": "2025-10-09",
+        "text": "a total processing performance of 2,400 or more and a performance density of 1.6 or more",
+        "source": {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119s2296es/html/BILLS-119s2296es.htm",
+          "title": "S. 2296, NDAA FY2026, engrossed in Senate",
+          "publisher": "Government Publishing Office",
+          "date": "2025-10-09",
+          "kind": "primary"
+        }
+      },
+      "before": {
+        "label": "H.R. 5885 as introduced",
+        "date": "2025-10-31",
+        "text": "a total processing performance of 4,800 or more",
+        "source": {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr5885ih/html/BILLS-119hr5885ih.htm",
+          "title": "H.R. 5885, GAIN AI Act of 2025, introduced",
+          "publisher": "Government Publishing Office",
+          "date": "2025-10-31",
+          "kind": "primary"
+        }
+      },
+      "change": "definition",
+      "authorship": "not-documented",
+      "authorshipNote": "The Senate NDAA definition read here lists the 2,400/1.6, 1,600/3.2, and bandwidth tests and does not list a standalone 4,800 TPP prong.",
+      "note": "The standalone House bill includes a 4,800 TPP test. The Senate-passed NDAA definition begins with the 2,400 TPP and density test.",
+      "confidence": "verified"
+    },
+    {
+      "id": "chip-security-location-vs-mechanisms",
+      "title": "Chip Security Act location rule and later mechanism rule",
+      "issue": "export-controls",
+      "entity": null,
+      "left": {
+        "label": "H.R. 3447 as introduced",
+        "date": "2025-05-15",
+        "text": "the Secretary shall require any covered integrated circuit product to be outfitted with chip security mechanisms that implement location verification",
+        "source": {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr3447ih/html/BILLS-119hr3447ih.htm",
+          "title": "H.R. 3447, Chip Security Act, introduced",
+          "publisher": "Government Publishing Office",
+          "date": "2025-05-15",
+          "kind": "primary"
+        }
+      },
+      "right": {
+        "label": "S. 6088 enrolled, Chip Security",
+        "date": "2026-12-21",
+        "text": "ping-based location verification through a trusted landmark server utilizing secure software- or firmware-enabled mechanisms",
+        "source": {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
+          "title": "S. 6088, Export Controls Modernization Act of 2026, enrolled",
+          "publisher": "Government Publishing Office",
+          "date": "2026-12-21",
+          "kind": "primary"
+        }
+      },
+      "before": {
+        "label": "H.R. 3447 as introduced",
+        "date": "2025-05-15",
+        "text": "Not later than 180 days after the date of the enactment of this Act, the Secretary shall require any covered integrated circuit product to be outfitted with chip security mechanisms that implement location verification",
+        "source": {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr3447ih/html/BILLS-119hr3447ih.htm",
+          "title": "H.R. 3447, Chip Security Act, introduced",
+          "publisher": "Government Publishing Office",
+          "date": "2025-05-15",
+          "kind": "primary"
+        }
+      },
+      "change": "obligation",
+      "authorship": "not-documented",
+      "authorshipNote": "The enrolled section lists audits, attestations, and ping-based location verification as possible mechanisms after an assessment and rulemaking.",
+      "note": "The introduced bill required location verification within 180 days. The enrolled text directs an assessment, proposed rules in 270 days, and an interim final rule within one year.",
+      "confidence": "verified"
+    },
+    {
+      "id": "hr6875-introduced-vs-markup-substitute",
+      "title": "H.R. 6875 introduced text and the January 2026 markup substitute",
+      "issue": "export-controls",
+      "entity": null,
+      "left": {
+        "label": "H.R. 6875 as introduced",
+        "date": "2025-12-18",
+        "text": "the Bolivarian Republic of Venezuela under the regime of Nicolas Maduro Moros.",
+        "source": {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr6875ih/html/BILLS-119hr6875ih.htm",
+          "title": "H.R. 6875, AI OVERWATCH Act, introduced",
+          "publisher": "Government Publishing Office",
+          "date": "2025-12-18",
+          "kind": "primary"
+        }
+      },
+      "right": {
+        "label": "Mast amendment in the nature of a substitute, ANS 106",
+        "date": "2026-01-21",
+        "text": "AI OVERWATCH Act",
+        "source": {
+          "url": "https://docs.house.gov/meetings/FA/FA00/20260121/118876/BILLS-119-6875-M001199-Amdt-106-U5.pdf",
+          "title": "Amendment in the Nature of a Substitute to H.R. 6875 offered by Mr. Mast",
+          "publisher": "House Foreign Affairs Committee",
+          "date": "2026-01-21",
+          "kind": "primary"
+        }
+      },
+      "before": {
+        "label": "H.R. 6875 as introduced",
+        "date": "2025-12-18",
+        "text": "Not fewer than 30 days prior to approving any license",
+        "source": {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr6875ih/html/BILLS-119hr6875ih.htm",
+          "title": "H.R. 6875, AI OVERWATCH Act, introduced",
+          "publisher": "Government Publishing Office",
+          "date": "2025-12-18",
+          "kind": "primary"
+        }
+      },
+      "change": "definition",
+      "authorship": "documented",
+      "authorshipNote": "The substitute was offered by Mr. Mast. A GPO reported print of H.R. 6875 was not available on govinfo, and the bulk text zip contains only the introduced version.",
+      "note": "The introduced country list names Venezuela. The substitute PDF text extracted here does not contain Venezuela and does contain an allied-country definition, a D:5 designation path, a CPU exclusion, and a restricted-chip threshold. PDF line breaks prevented copying longer substitute sentences. The substitute still uses a 30-day certification period.",
+      "confidence": "verified"
+    }
+  ],
+  "relationships": [
+    {
+      "from": "anthropic",
+      "to": "iti",
+      "kind": "former-membership",
+      "amount": null,
+      "date": "2026-09-08",
+      "endDate": "2026-09-08",
+      "summary": "A Yahoo Finance reprint of an Axios report said Anthropic was ending its membership in ITI over ITI's effort to keep three chip-export bills out of the NDAA. An Anthropic primary statement of the departure was not found.",
+      "confidence": "reported",
+      "review": true,
+      "sources": [
+        {
+          "url": "https://finance.yahoo.com/technology/ai/articles/anthropic-breaks-major-tech-group-183505062.html",
+          "title": "Anthropic breaks from major tech group over chips",
+          "publisher": "Yahoo Finance, reprinting Axios",
+          "date": "2026-09-08",
+          "kind": "news"
+        },
+        {
+          "url": "https://punchbowl.news/wp-content/uploads/NDAA-Export-Controls-Letter.pdf",
+          "title": "September 3, 2026 letter on NDAA export-control amendments",
+          "publisher": "Information Technology Industry Council and other associations",
+          "date": "2026-09-03",
+          "kind": "primary"
+        }
+      ]
+    }
+  ],
+  "disagreements": [
+    {
+      "entity": "anthropic",
+      "organization": "iti",
+      "issue": "export-controls",
+      "date": "2026-09-08",
+      "summary": "ITI's September 3, 2026 letter urged Congress to reject Chip Security, AI OVERWATCH, and MATCH in the NDAA. Reporting said Anthropic supported those bills and left ITI over that effort. Dario Amodei's November 2026 essay urged Congress to pass the three measures.",
+      "confidence": "reported",
+      "review": true,
+      "sources": [
+        {
+          "url": "https://finance.yahoo.com/technology/ai/articles/anthropic-breaks-major-tech-group-183505062.html",
+          "title": "Anthropic breaks from major tech group over chips",
+          "publisher": "Yahoo Finance, reprinting Axios",
+          "date": "2026-09-08",
+          "kind": "news"
+        },
+        {
+          "url": "https://punchbowl.news/wp-content/uploads/NDAA-Export-Controls-Letter.pdf",
+          "title": "September 3, 2026 letter on NDAA export-control amendments",
+          "publisher": "Information Technology Industry Council and other associations",
+          "date": "2026-09-03",
+          "kind": "primary"
+        },
+        {
+          "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+          "title": "We Must Pace the Frontier, Part 2",
+          "publisher": "Dario Amodei",
+          "date": "2026-11",
+          "kind": "primary"
+        }
+      ]
+    }
+  ],
+  "timelines": [
+    {
+      "id": "anthropic-export-controls",
+      "title": "Anthropic statements on chip export controls",
+      "subject": "anthropic",
+      "subjectType": "company",
+      "issue": "export-controls",
+      "shift": null,
+      "events": [
+        {
+          "date": "2025-04-30",
+          "kind": "statement",
+          "text": "Anthropic supported the diffusion rule and asked for a lower Tier 2 no-license threshold.",
+          "quote": "Reduce the no-license compute threshold for Tier 2 countries",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://www.anthropic.com/news/securing-america-s-compute-advantage-anthropic-s-position-on-the-diffusion-rule",
+              "title": "Anthropic position on the diffusion rule",
+              "publisher": "Anthropic",
+              "date": "2025-04-30",
+              "kind": "primary"
+            }
+          ]
+        },
+        {
+          "date": "2026-02-12",
+          "kind": "statement",
+          "text": "Anthropic described support for export controls on AI chips.",
+          "quote": "Supporting smart export controls on AI chips that will keep America ahead of its authoritarian adversaries",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://www.anthropic.com/news/donate-public-first-action",
+              "title": "Anthropic donation post",
+              "publisher": "Anthropic",
+              "date": "2026-02-12",
+              "kind": "primary"
+            }
+          ]
+        },
+        {
+          "date": "2026-11",
+          "kind": "statement",
+          "text": "Dario Amodei urged Congress to pass MATCH, AI OVERWATCH, and Chip Security in the NDAA.",
+          "quote": "which would strengthen chip and semiconductor equipment controls.",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+              "title": "We Must Pace the Frontier, Part 2",
+              "publisher": "Dario Amodei",
+              "date": "2026-11",
+              "kind": "primary"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "iti-export-controls",
+      "title": "ITI statements on chip export controls",
+      "subject": "iti",
+      "subjectType": "company",
+      "issue": "export-controls",
+      "shift": null,
+      "events": [
+        {
+          "date": "2025-01-13",
+          "kind": "statement",
+          "text": "ITI criticized the AI diffusion rule.",
+          "quote": "ITI has serious concerns regarding this global export controls rule on AI-related advanced compute tools, which threatens to fragment global supply chains and discourage the use of U.S. technology.",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://www.itic.org/article/iti-new-export-controls-threaten-to-discourage-the-use-of-u-s-technology/",
+              "title": "ITI statement on diffusion rule",
+              "publisher": "ITI",
+              "date": "2025-01-13",
+              "kind": "primary"
+            }
+          ]
+        },
+        {
+          "date": "2026-02-27",
+          "kind": "statement",
+          "text": "ITI opposed a government chip-tracking mandate.",
+          "quote": "a government chip tracking mandate would create the impression of deepening U.S. government control over the American AI stack",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://www.itic.org/article/the-unintended-consequence-of-the-chip-security-act/",
+              "title": "ITI article on Chip Security Act",
+              "publisher": "ITI",
+              "date": "2026-02-27",
+              "kind": "primary"
+            }
+          ]
+        },
+        {
+          "date": "2026-09-03",
+          "kind": "lobbying",
+          "text": "ITI joined a letter asking Armed Services leaders to reject three export-control amendments.",
+          "quote": "freezing AI chip export controls in statute for at least eighteen months",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://punchbowl.news/wp-content/uploads/NDAA-Export-Controls-Letter.pdf",
+              "title": "September 3, 2026 letter on NDAA export-control amendments",
+              "publisher": "Information Technology Industry Council and other associations",
+              "date": "2026-09-03",
+              "kind": "primary"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai-overwatch-path",
+      "title": "AI OVERWATCH from introduction to S. 6088",
+      "subject": "AI OVERWATCH Act",
+      "subjectType": "bill",
+      "issue": "export-controls",
+      "shift": null,
+      "events": [
+        {
+          "date": "2025-12-18",
+          "kind": "legislation",
+          "text": "H.R. 6875 was introduced and referred to House Foreign Affairs.",
+          "quote": "Not fewer than 30 days prior to approving any license",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr6875ih/html/BILLS-119hr6875ih.htm",
+              "title": "H.R. 6875, AI OVERWATCH Act, introduced",
+              "publisher": "Government Publishing Office",
+              "date": "2025-12-18",
+              "kind": "primary"
+            },
+            {
+              "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr6875.xml",
+              "title": "BILLSTATUS H.R. 6875",
+              "publisher": "Government Publishing Office",
+              "date": "2026-01-21",
+              "kind": "primary"
+            }
+          ]
+        },
+        {
+          "date": "2026-01-21",
+          "kind": "vote",
+          "text": "House Foreign Affairs ordered H.R. 6875 reported in the nature of a substitute, 42-2.",
+          "quote": "Ordered to be Reported in the Nature of a Substitute by the Yeas and Nays: 42 - 2.",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr6875.xml",
+              "title": "BILLSTATUS H.R. 6875",
+              "publisher": "Government Publishing Office",
+              "date": "2026-01-21",
+              "kind": "primary"
+            },
+            {
+              "url": "https://docs.house.gov/meetings/FA/FA00/20260121/118876/HMKP-119-FA00-20260121-SD003.pdf",
+              "title": "House Foreign Affairs Committee markup summary, January 21, 2026",
+              "publisher": "House Foreign Affairs Committee",
+              "date": "2026-01-21",
+              "kind": "primary"
+            }
+          ]
+        },
+        {
+          "date": "2026-04-30",
+          "kind": "legislation",
+          "text": "S. 4456 was introduced and referred to Senate Banking.",
+          "quote": "shall deny all licenses for the export, reexport, or in-country transfer of a restricted integrated circuit",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://www.govinfo.gov/content/pkg/BILLS-119s4456is/html/BILLS-119s4456is.htm",
+              "title": "S. 4456, AI OVERWATCH Act, introduced",
+              "publisher": "Government Publishing Office",
+              "date": "2026-04-30",
+              "kind": "primary"
+            },
+            {
+              "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s4456.xml",
+              "title": "BILLSTATUS S. 4456",
+              "publisher": "Government Publishing Office",
+              "date": "2026-04-30",
+              "kind": "primary"
+            }
+          ]
+        },
+        {
+          "date": "2026-07-13",
+          "kind": "amendment",
+          "text": "S.Amdt. 6575 was submitted to S. 4784.",
+          "quote": "SA 6575. Mr. BANKS (for himself and Ms. Warren) submitted an amendment intended to be proposed by him to the bill S. 4784",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://www.govinfo.gov/content/pkg/CREC-2026-07-13/html/CREC-2026-07-13-pt1-PgS3772.htm",
+              "title": "Congressional Record, Senate, July 13, 2026, S.Amdt. 6575",
+              "publisher": "Government Publishing Office",
+              "date": "2026-07-13",
+              "kind": "primary"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-08",
+          "kind": "legislation",
+          "text": "H.R. 11244 was introduced with chip-license language in Title CIII, Subtitle C, section 10321 and without the word OVERWATCH.",
+          "quote": "10321. License requirement for exports of covered integrated circuits to countries of concern",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11244ih/html/BILLS-119hr11244ih.htm",
+              "title": "H.R. 11244, introduced",
+              "publisher": "Government Publishing Office",
+              "date": "2026-12-08",
+              "kind": "primary"
+            },
+            {
+              "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr11244.xml",
+              "title": "BILLSTATUS H.R. 11244",
+              "publisher": "Government Publishing Office",
+              "date": "2026-12-16",
+              "kind": "primary"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-21",
+          "kind": "vote",
+          "text": "The House passed S. 6088, 331-0, and the bill was presented to the President.",
+          "quote": "On motion to suspend the rules and pass the bill Agreed to by the Yeas and Nays: (2/3 required): 331 - 0 (Roll no. 382).",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s6088.xml",
+              "title": "BILLSTATUS S. 6088",
+              "publisher": "Government Publishing Office",
+              "date": "2026-12-21",
+              "kind": "primary"
+            },
+            {
+              "url": "https://clerk.house.gov/Votes/2026382",
+              "title": "Roll Call 382, S. 6088",
+              "publisher": "Office of the Clerk, U.S. House of Representatives",
+              "date": "2026-12-21",
+              "kind": "primary"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "provisions": [
+    {
+      "id": "ai-overwatch",
+      "name": "AI OVERWATCH Act",
+      "issue": "export-controls",
+      "summary": "Requires licenses for covered or restricted AI chips to countries of concern, with congressional notice. The standalone bills were not enacted. Related license language later appeared, without the OVERWATCH name, in H.R. 11244 and in S. 6088, which passed Congress and was presented to the President.",
+      "status": "pending",
+      "steps": [
+        {
+          "date": "2025-12-18",
+          "vehicle": "H.R. 6875",
+          "jurisdiction": "US",
+          "kind": "standalone",
+          "text": "Introduced by Rep. Mast and referred to House Foreign Affairs. Requires a license, 30-day certification, and a joint resolution of disapproval.",
+          "excerpt": "Not fewer than 30 days prior to approving any license",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr6875ih/html/BILLS-119hr6875ih.htm",
+              "title": "H.R. 6875, AI OVERWATCH Act, introduced",
+              "publisher": "Government Publishing Office",
+              "date": "2025-12-18",
+              "kind": "primary"
+            },
+            {
+              "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr6875.xml",
+              "title": "BILLSTATUS H.R. 6875",
+              "publisher": "Government Publishing Office",
+              "date": "2026-01-21",
+              "kind": "primary"
+            }
+          ]
+        },
+        {
+          "date": "2026-01-21",
+          "vehicle": "H.R. 6875",
+          "jurisdiction": "US",
+          "kind": "report",
+          "text": "Foreign Affairs ordered the bill reported in the nature of a substitute, 42-2. The Mast substitute was considered as base text. A GPO reported print was not found.",
+          "excerpt": "Ordered to be Reported in the Nature of a Substitute by the Yeas and Nays: 42 - 2.",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr6875.xml",
+              "title": "BILLSTATUS H.R. 6875",
+              "publisher": "Government Publishing Office",
+              "date": "2026-01-21",
+              "kind": "primary"
+            },
+            {
+              "url": "https://docs.house.gov/meetings/FA/FA00/20260121/118876/HMKP-119-FA00-20260121-SD003.pdf",
+              "title": "House Foreign Affairs Committee markup summary, January 21, 2026",
+              "publisher": "House Foreign Affairs Committee",
+              "date": "2026-01-21",
+              "kind": "primary"
+            },
+            {
+              "url": "https://docs.house.gov/meetings/FA/FA00/20260121/118876/BILLS-119-6875-M001199-Amdt-106-U5.pdf",
+              "title": "Amendment in the Nature of a Substitute to H.R. 6875 offered by Mr. Mast",
+              "publisher": "House Foreign Affairs Committee",
+              "date": "2026-01-21",
+              "kind": "primary"
+            }
+          ]
+        },
+        {
+          "date": "2026-04-30",
+          "vehicle": "S. 4456",
+          "jurisdiction": "US",
+          "kind": "standalone",
+          "text": "Senate companion introduced by Sen. Banks and referred to Banking. Adds a restricted-chip definition and a denial rule. No further action is recorded.",
+          "excerpt": "shall deny all licenses for the export, reexport, or in-country transfer of a restricted integrated circuit",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://www.govinfo.gov/content/pkg/BILLS-119s4456is/html/BILLS-119s4456is.htm",
+              "title": "S. 4456, AI OVERWATCH Act, introduced",
+              "publisher": "Government Publishing Office",
+              "date": "2026-04-30",
+              "kind": "primary"
+            },
+            {
+              "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s4456.xml",
+              "title": "BILLSTATUS S. 4456",
+              "publisher": "Government Publishing Office",
+              "date": "2026-04-30",
+              "kind": "primary"
+            }
+          ]
+        },
+        {
+          "date": "2026-07-13",
+          "vehicle": "S.Amdt. 6575 to S. 4784",
+          "jurisdiction": "US",
+          "kind": "amendment",
+          "text": "Banks and Warren submitted an OVERWATCH amendment to the Senate FY2027 NDAA. It was ordered to lie on the table.",
+          "excerpt": "SA 6575. Mr. BANKS (for himself and Ms. Warren) submitted an amendment intended to be proposed by him to the bill S. 4784",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://www.govinfo.gov/content/pkg/CREC-2026-07-13/html/CREC-2026-07-13-pt1-PgS3772.htm",
+              "title": "Congressional Record, Senate, July 13, 2026, S.Amdt. 6575",
+              "publisher": "Government Publishing Office",
+              "date": "2026-07-13",
+              "kind": "primary"
+            }
+          ]
+        },
+        {
+          "date": "2026-07-22",
+          "vehicle": "H.R. 8800",
+          "jurisdiction": "US",
+          "kind": "ndaa",
+          "text": "House-passed FY2027 NDAA. The engrossed text does not contain OVERWATCH, Chip Security, covered integrated circuit, or advanced integrated circuit.",
+          "excerpt": null,
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr8800eh/html/BILLS-119hr8800eh.htm",
+              "title": "H.R. 8800, engrossed in House",
+              "publisher": "Government Publishing Office",
+              "date": "2026-07-22",
+              "kind": "primary"
+            },
+            {
+              "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr8800.xml",
+              "title": "BILLSTATUS H.R. 8800",
+              "publisher": "Government Publishing Office",
+              "date": "2026-09-14",
+              "kind": "primary"
+            }
+          ]
+        },
+        {
+          "date": "2026-06-15",
+          "vehicle": "S. 4784",
+          "jurisdiction": "US",
+          "kind": "ndaa",
+          "text": "Senate-reported FY2027 NDAA. The reported text does not contain OVERWATCH or a covered-chip license requirement. It does require a report on covered AI chips, defined using advanced integrated circuit.",
+          "excerpt": "the term ``covered AI chip'' means any advanced integrated circuit, computer, or other product that--",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://www.govinfo.gov/content/pkg/BILLS-119s4784rs/html/BILLS-119s4784rs.htm",
+              "title": "S. 4784, reported in Senate",
+              "publisher": "Government Publishing Office",
+              "date": "2026-06-15",
+              "kind": "primary"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-08",
+          "vehicle": "H.R. 11244",
+          "jurisdiction": "US",
+          "kind": "ndaa",
+          "text": "Later House FY2027 NDAA. Title CIII, Subtitle C, section 10321 requires licenses for covered and restricted integrated circuits to countries of concern, with 15-day certification. The word OVERWATCH does not appear. Chip Security is a separate subtitle, Title CIII Subtitle A, beginning at section 10301.",
+          "excerpt": "10321. License requirement for exports of covered integrated circuits to countries of concern",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11244ih/html/BILLS-119hr11244ih.htm",
+              "title": "H.R. 11244, introduced",
+              "publisher": "Government Publishing Office",
+              "date": "2026-12-08",
+              "kind": "primary"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-16",
+          "vehicle": "H.R. 11244",
+          "jurisdiction": "US",
+          "kind": "failed",
+          "text": "House failed to pass H.R. 11244 under suspension, 205-216, roll no. 366.",
+          "excerpt": "Failed by the Yeas and Nays: (2/3 required): 205 - 216 (Roll no. 366).",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr11244.xml",
+              "title": "BILLSTATUS H.R. 11244",
+              "publisher": "Government Publishing Office",
+              "date": "2026-12-16",
+              "kind": "primary"
+            },
+            {
+              "url": "https://clerk.house.gov/Votes/2026366",
+              "title": "Roll Call 366, H.R. 11244",
+              "publisher": "Office of the Clerk, U.S. House of Representatives",
+              "date": "2026-12-16",
+              "kind": "primary"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "vehicle": "S. 4784",
+          "jurisdiction": "US",
+          "kind": "failed",
+          "text": "Cloture on the motion to proceed to S. 4784 was not invoked, 56-42, after an earlier 50-46 vote.",
+          "excerpt": "cloture on the motion to proceed to the measure not invoked in Senate by Yea-Nay Vote. 56 - 42.",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s4784.xml",
+              "title": "BILLSTATUS S. 4784",
+              "publisher": "Government Publishing Office",
+              "date": "2026-12-20",
+              "kind": "primary"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-21",
+          "vehicle": "S. 6088",
+          "jurisdiction": "US",
+          "kind": "passed",
+          "text": "Export Controls Modernization Act passed the Senate by unanimous consent on December 20 and the House 331-0 on December 21, then was presented to the President. Section 2 is the chip-license provision.",
+          "excerpt": "Not fewer than 15 days prior to approving any license",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
+              "title": "S. 6088, Export Controls Modernization Act of 2026, enrolled",
+              "publisher": "Government Publishing Office",
+              "date": "2026-12-21",
+              "kind": "primary"
+            },
+            {
+              "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s6088.xml",
+              "title": "BILLSTATUS S. 6088",
+              "publisher": "Government Publishing Office",
+              "date": "2026-12-21",
+              "kind": "primary"
+            },
+            {
+              "url": "https://clerk.house.gov/Votes/2026382",
+              "title": "Roll Call 382, S. 6088",
+              "publisher": "Office of the Clerk, U.S. House of Representatives",
+              "date": "2026-12-21",
+              "kind": "primary"
+            }
+          ]
+        }
+      ],
+      "supporters": [
+        "anthropic",
+        "ari",
+        "siia"
+      ],
+      "opponents": [
+        "iti"
+      ]
+    },
+    {
+      "id": "gain-ai",
+      "name": "GAIN AI Act",
+      "issue": "export-controls",
+      "summary": "Would require chip exporters to give U.S. persons a right of first refusal before certain licensed exports. It passed the Senate inside the FY2026 NDAA and was not in the enacted law. Standalone bills were not reintroduced under new numbers in the texts checked.",
+      "status": "removed",
+      "steps": [
+        {
+          "date": "2025-10-09",
+          "vehicle": "S. 2296",
+          "jurisdiction": "US",
+          "kind": "ndaa",
+          "text": "Senate-passed FY2026 NDAA includes the GAIN AI Act of 2025, sections 6081-6083.",
+          "excerpt": "This subtitle may be cited as the ``Guaranteeing Access and Innovation for National Artificial Intelligence Act of 2025'' or the ``GAIN AI Act of 2025''.",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://www.govinfo.gov/content/pkg/BILLS-119s2296es/html/BILLS-119s2296es.htm",
+              "title": "S. 2296, NDAA FY2026, engrossed in Senate",
+              "publisher": "Government Publishing Office",
+              "date": "2025-10-09",
+              "kind": "primary"
+            },
+            {
+              "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s2296.xml",
+              "title": "BILLSTATUS S. 2296",
+              "publisher": "Government Publishing Office",
+              "date": "2025-10-09",
+              "kind": "primary"
+            }
+          ]
+        },
+        {
+          "date": "2025-10-31",
+          "vehicle": "H.R. 5885",
+          "jurisdiction": "US",
+          "kind": "standalone",
+          "text": "Introduced by Rep. Moolenaar and referred to House Foreign Affairs.",
+          "excerpt": "right of first refusal to United States persons",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr5885ih/html/BILLS-119hr5885ih.htm",
+              "title": "H.R. 5885, GAIN AI Act of 2025, introduced",
+              "publisher": "Government Publishing Office",
+              "date": "2025-10-31",
+              "kind": "primary"
+            },
+            {
+              "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr5885.xml",
+              "title": "BILLSTATUS H.R. 5885",
+              "publisher": "Government Publishing Office",
+              "date": "2025-10-31",
+              "kind": "primary"
+            }
+          ]
+        },
+        {
+          "date": "2025-11-06",
+          "vehicle": "S. 3150",
+          "jurisdiction": "US",
+          "kind": "standalone",
+          "text": "Introduced by Sen. Banks and referred to Senate Banking.",
+          "excerpt": "right of first refusal",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://www.govinfo.gov/content/pkg/BILLS-119s3150is/html/BILLS-119s3150is.htm",
+              "title": "S. 3150, GAIN AI Act of 2025, introduced",
+              "publisher": "Government Publishing Office",
+              "date": "2025-11-06",
+              "kind": "primary"
+            },
+            {
+              "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s3150.xml",
+              "title": "BILLSTATUS S. 3150",
+              "publisher": "Government Publishing Office",
+              "date": "2025-11-06",
+              "kind": "primary"
+            }
+          ]
+        },
+        {
+          "date": "2025-12-18",
+          "vehicle": "S. 1071",
+          "jurisdiction": "US",
+          "kind": "removed",
+          "text": "Enacted FY2026 NDAA, Public Law 119-60. The enrolled text does not contain the GAIN AI Act.",
+          "excerpt": null,
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://www.govinfo.gov/content/pkg/BILLS-119s1071enr/html/BILLS-119s1071enr.htm",
+              "title": "S. 1071, NDAA FY2026, enrolled",
+              "publisher": "Government Publishing Office",
+              "date": "2025-12-18",
+              "kind": "primary"
+            },
+            {
+              "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s1071.xml",
+              "title": "BILLSTATUS S. 1071",
+              "publisher": "Government Publishing Office",
+              "date": "2025-12-18",
+              "kind": "primary"
+            }
+          ]
+        },
+        {
+          "date": "2026-01-15",
+          "vehicle": "H200 license review rule",
+          "jurisdiction": "US",
+          "kind": "executive-order",
+          "text": "BIS revised license review for chips below TPP 21,000 and DRAM bandwidth 6,500 GB/s. Sen. Banks later said core GAIN principles were incorporated into that rule. The rule text is the primary record of the conditions.",
+          "excerpt": "TPP less than 21,000",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-15/html/2026-00789.htm",
+              "title": "Federal Register, January 15, 2026, license review policy for semiconductors exported to China",
+              "publisher": "Government Publishing Office",
+              "date": "2026-01-15",
+              "kind": "primary"
+            },
+            {
+              "url": "https://www.banks.senate.gov/news/press-releases/sen-banks-overwatch-act-heads-to-president-trumps-desk/",
+              "title": "Sen. Banks Overwatch Act heads to President Trump’s desk",
+              "publisher": "Sen. Jim Banks",
+              "date": "2026-12-21",
+              "kind": "primary"
+            }
+          ]
+        }
+      ],
+      "supporters": [
+        "microsoft",
+        "amazon"
+      ],
+      "opponents": [
+        "nvidia"
+      ]
+    },
+    {
+      "id": "chip-security",
+      "name": "Chip Security Act",
+      "issue": "export-controls",
+      "summary": "Addresses diversion of advanced chips. Introduced bills required location verification. Later NDAA and S. 6088 text uses an assessment and rulemaking, with location verification as one possible mechanism.",
+      "status": "pending",
+      "steps": [
+        {
+          "date": "2025-05-08",
+          "vehicle": "S. 1705",
+          "jurisdiction": "US",
+          "kind": "standalone",
+          "text": "Introduced by Sen. Cotton and referred to Senate Banking.",
+          "excerpt": "chip security mechanisms that implement location verification",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://www.govinfo.gov/content/pkg/BILLS-119s1705is/html/BILLS-119s1705is.htm",
+              "title": "S. 1705, Chip Security Act, introduced",
+              "publisher": "Government Publishing Office",
+              "date": "2025-05-08",
+              "kind": "primary"
+            },
+            {
+              "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s1705.xml",
+              "title": "BILLSTATUS S. 1705",
+              "publisher": "Government Publishing Office",
+              "date": "2025-05-08",
+              "kind": "primary"
+            }
+          ]
+        },
+        {
+          "date": "2025-05-15",
+          "vehicle": "H.R. 3447",
+          "jurisdiction": "US",
+          "kind": "standalone",
+          "text": "Introduced by Rep. Huizenga and referred to House Foreign Affairs.",
+          "excerpt": "Not later than 180 days after the date of the enactment of this Act, the Secretary shall require any covered integrated circuit product to be outfitted with chip security mechanisms that implement location verification",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr3447ih/html/BILLS-119hr3447ih.htm",
+              "title": "H.R. 3447, Chip Security Act, introduced",
+              "publisher": "Government Publishing Office",
+              "date": "2025-05-15",
+              "kind": "primary"
+            },
+            {
+              "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr3447.xml",
+              "title": "BILLSTATUS H.R. 3447",
+              "publisher": "Government Publishing Office",
+              "date": "2026-03-26",
+              "kind": "primary"
+            }
+          ]
+        },
+        {
+          "date": "2026-03-26",
+          "vehicle": "H.R. 3447",
+          "jurisdiction": "US",
+          "kind": "report",
+          "text": "Foreign Affairs ordered H.R. 3447 reported in the nature of a substitute, 42-0. A GPO reported print was not found.",
+          "excerpt": "Ordered to be Reported in the Nature of a Substitute by the Yeas and Nays: 42 - 0.",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr3447.xml",
+              "title": "BILLSTATUS H.R. 3447",
+              "publisher": "Government Publishing Office",
+              "date": "2026-03-26",
+              "kind": "primary"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-08",
+          "vehicle": "H.R. 11244",
+          "jurisdiction": "US",
+          "kind": "ndaa",
+          "text": "Title CIII, subtitle A is the Chip Security Act, beginning at section 10301. The House later failed to pass the bill.",
+          "excerpt": "Subtitle A--Chip Security Act",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11244ih/html/BILLS-119hr11244ih.htm",
+              "title": "H.R. 11244, introduced",
+              "publisher": "Government Publishing Office",
+              "date": "2026-12-08",
+              "kind": "primary"
+            },
+            {
+              "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr11244.xml",
+              "title": "BILLSTATUS H.R. 11244",
+              "publisher": "Government Publishing Office",
+              "date": "2026-12-16",
+              "kind": "primary"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-16",
+          "vehicle": "H.R. 11244",
+          "jurisdiction": "US",
+          "kind": "failed",
+          "text": "Suspension vote failed, 205-216.",
+          "excerpt": "yea: 205",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://clerk.house.gov/Votes/2026366",
+              "title": "Roll Call 366, H.R. 11244",
+              "publisher": "Office of the Clerk, U.S. House of Representatives",
+              "date": "2026-12-16",
+              "kind": "primary"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-21",
+          "vehicle": "S. 6088",
+          "jurisdiction": "US",
+          "kind": "passed",
+          "text": "Section 4 is Chip Security. Passed both chambers and presented to the President.",
+          "excerpt": "Not later than 270 days after the date of the enactment of this Act, the Under Secretary shall promulgate proposed regulations implementing the requirements of subparagraph (A).",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
+              "title": "S. 6088, Export Controls Modernization Act of 2026, enrolled",
+              "publisher": "Government Publishing Office",
+              "date": "2026-12-21",
+              "kind": "primary"
+            },
+            {
+              "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s6088.xml",
+              "title": "BILLSTATUS S. 6088",
+              "publisher": "Government Publishing Office",
+              "date": "2026-12-21",
+              "kind": "primary"
+            }
+          ]
+        }
+      ],
+      "supporters": [
+        "ari",
+        "siia",
+        "anthropic"
+      ],
+      "opponents": [
+        "iti"
+      ]
+    }
+  ],
+  "burdens": [
+    {
+      "id": "overwatch-s6088",
+      "bill": "S. 6088 section 2, chip license requirement",
+      "jurisdiction": "US",
+      "status": "passed Congress, presented to the President",
+      "date": "2026-12-21",
+      "purpose": "Require licenses and deny the most advanced chips for countries of concern, with notice to Congress.",
+      "covered": "Exports, reexports, or in-country transfers of covered or restricted integrated circuits to entities located or headquartered in, or whose ultimate parent is headquartered in, a country of concern. Remote access by such persons is also directed to be licensed.",
+      "exempt": "Covered and restricted definitions exclude items not designed or marketed for data centers, and non-GPU central processing units.",
+      "thresholds": [
+        {
+          "type": "capability",
+          "value": "Covered chip: TPP 4,800 or more, or lower TPP with density tests, or DRAM/interconnect bandwidth tests. Restricted chip: TPP 21,000 or more, or DRAM bandwidth 6,500 GB/s or more.",
+          "quote": "the term `restricted integrated circuit' means a covered integrated circuit that has one or more digital processing units with a total processing performance of 21,000 or more or a total DRAM bandwidth of 6,500 gigabytes per second or more."
+        }
+      ],
+      "requirements": [
+        {
+          "text": "License required; general license prohibited.",
+          "quote": "The Under Secretary may not issue a general license for the purpose of fulfilling the license requirement in paragraph (1)."
+        },
+        {
+          "text": "Notify Congress at least 15 days before approving a covered-chip license, with supply and diversion certifications.",
+          "quote": "Not fewer than 15 days prior to approving any license"
+        },
+        {
+          "text": "Deny restricted-chip licenses for entities located in a country of concern.",
+          "quote": "shall deny all licenses for the export, reexport, or in-country transfer of a restricted integrated circuit"
+        }
+      ],
+      "penalties": "S. 6088 section 5 sets a 10-year limitations period for export-control enforcement actions.",
+      "costEstimate": null,
+      "effects": {
+        "startups": "The text does not set a small-buyer exemption. U.S. supply certifications could affect export timing for all buyers.",
+        "openSource": "The section regulates chips, not model weights.",
+        "frontierLabs": "Labs buying restricted chips for use in a country of concern would face license denial for entities located there.",
+        "incumbents": "Large exporters must document U.S. shipments, foundry capacity, and a 50 percent China-and-Macau shipment cap."
+      },
+      "caseFor": [
+        "ITI's September 2026 letter argued that freezing chip controls in statute for eighteen months would hurt U.S. firms' ability to compete.",
+        "The introduced bill's joint-resolution veto is absent from the enrolled text, so the enacted-path burden is notice and certification rather than a congressional veto."
+      ],
+      "caseAgainst": [
+        "ARI and SIIA supported statutory limits aimed at diversion and China access.",
+        "The January 2026 H200 rule already used the 21,000 TPP and 6,500 GB/s figures for case-by-case review."
+      ],
+      "supporters": [
+        {
+          "name": "Americans for Responsible Innovation",
+          "provision": "AI OVERWATCH Act",
+          "source": {
+            "url": "https://ari.us/wp-content/uploads/2026/12/Letter-Calling-for-Immediate-Passage-of-Export-Control-Bills.pdf",
+            "title": "ARI letter",
+            "publisher": "ARI",
+            "date": "2026-12-18",
+            "kind": "primary"
+          }
+        }
+      ],
+      "opponents": [
+        {
+          "name": "Information Technology Industry Council",
+          "provision": "AI OVERWATCH Act",
+          "source": {
+            "url": "https://punchbowl.news/wp-content/uploads/NDAA-Export-Controls-Letter.pdf",
+            "title": "September 3, 2026 letter on NDAA export-control amendments",
+            "publisher": "Information Technology Industry Council and other associations",
+            "date": "2026-09-03",
+            "kind": "primary"
+          }
+        }
+      ],
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
+          "title": "S. 6088, Export Controls Modernization Act of 2026, enrolled",
+          "publisher": "Government Publishing Office",
+          "date": "2026-12-21",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s6088.xml",
+          "title": "BILLSTATUS S. 6088",
+          "publisher": "Government Publishing Office",
+          "date": "2026-12-21",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "gain-ai-s2296",
+      "bill": "S. 2296 subtitle H, GAIN AI Act of 2025",
+      "jurisdiction": "US",
+      "status": "passed Senate in FY2026 NDAA; not in enacted law",
+      "date": "2025-10-09",
+      "purpose": "Give U.S. persons priority access to advanced chips before certain foreign sales.",
+      "covered": "License applicants exporting advanced integrated circuits to arms-embargoed countries or countries of concern, as defined in the subtitle.",
+      "exempt": "License requirement does not apply to exports to Country Groups A:4, A:5, or A:6.",
+      "thresholds": [
+        {
+          "type": "capability",
+          "value": "Advanced integrated circuit: 3A090 circuit meeting TPP/density or bandwidth tests. The Senate NDAA definition read here does not include a standalone 4,800 TPP prong.",
+          "quote": "a total processing performance of 2,400 or more and a performance density of 1.6 or more"
+        }
+      ],
+      "requirements": [
+        {
+          "text": "U.S. persons receive a right of first refusal and at least 15 business days to request the chips.",
+          "quote": "allowed not less than 15 business days for United States persons to request to purchase the full quantity or a lesser quantity of the circuit or product"
+        }
+      ],
+      "penalties": "License denial if certification conditions are not met; the enacted NDAA did not include this subtitle.",
+      "costEstimate": null,
+      "effects": {
+        "startups": "The sense of Congress names small businesses, startups, and universities as intended beneficiaries of priority access.",
+        "openSource": "Not addressed in the subtitle text read here.",
+        "frontierLabs": "U.S. labs could use the right of first refusal; the provision was not enacted.",
+        "incumbents": "Chip sellers would have to offer notice and wait before certain foreign sales."
+      },
+      "caseFor": [
+        "Nvidia said the proposal addressed a problem that does not exist and would restrict competition.",
+        "The subtitle was omitted from the enacted FY2026 NDAA."
+      ],
+      "caseAgainst": [
+        "The Senate text states that U.S. persons were waiting months for chips while chips were sold to entities in arms-embargoed countries.",
+        "News reporting said Microsoft and Amazon supported the policy."
+      ],
+      "supporters": [
+        {
+          "name": "Microsoft",
+          "provision": "GAIN AI Act, as reported",
+          "source": {
+            "url": "https://www.livemint.com/companies/amazon-and-microsoft-back-effort-that-would-restrict-nvidia-s-exports-to-china-11763135985728.html",
+            "title": "Mint reprint",
+            "publisher": "Mint",
+            "date": "2025-11-15",
+            "kind": "news"
+          }
+        }
+      ],
+      "opponents": [
+        {
+          "name": "Nvidia",
+          "provision": "GAIN AI Act",
+          "source": {
+            "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-says-we-never-deprive-american-customers-in-order-to-serve-the-rest-of-the-world-company-says-gain-ai-act-addresses-a-problem-that-doesnt-exist",
+            "title": "Tom's Hardware",
+            "publisher": "Tom's Hardware",
+            "date": "2025-09-06",
+            "kind": "news"
+          }
+        }
+      ],
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119s2296es/html/BILLS-119s2296es.htm",
+          "title": "S. 2296, NDAA FY2026, engrossed in Senate",
+          "publisher": "Government Publishing Office",
+          "date": "2025-10-09",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119s1071enr/html/BILLS-119s1071enr.htm",
+          "title": "S. 1071, NDAA FY2026, enrolled",
+          "publisher": "Government Publishing Office",
+          "date": "2025-12-18",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "chip-security-s6088",
+      "bill": "S. 6088 section 4, Chip Security",
+      "jurisdiction": "US",
+      "status": "passed Congress, presented to the President",
+      "date": "2026-12-21",
+      "purpose": "Detect diversion of covered chip products after export.",
+      "covered": "Covered integrated circuit products classified under 3A090, 4A090, 5A002.z or similar, limited to datacenter items.",
+      "exempt": "Products not designed or marketed for data centers; non-GPU CPUs; certain network-switch chips; products in the United States; fabricators that do not design the chips.",
+      "thresholds": [
+        {
+          "type": "other",
+          "value": "ECCN-based coverage, narrowed to datacenter products. No compute number is the coverage test in section 4.",
+          "quote": "The term ``covered integrated circuit product'' means an integrated circuit, computer, or other product classified under Export Control Classification Number 3A090, 4A090, 5A002.z, related .z Export Control Classification Numbers on the date of enactment of this Act, or other functionally equivalent or substantially similar items."
+        }
+      ],
+      "requirements": [
+        {
+          "text": "Assessment on enactment; proposed regulations in 270 days; interim final rule within one year.",
+          "quote": "Not later than 270 days after the date of the enactment of this Act, the Under Secretary shall promulgate proposed regulations implementing the requirements of subparagraph (A)."
+        },
+        {
+          "text": "Mechanisms may include audits, U.S.-headquartered attestations, or ping-based location verification.",
+          "quote": "ping-based location verification through a trusted landmark server utilizing secure software- or firmware-enabled mechanisms"
+        }
+      ],
+      "penalties": "Reporting required when a mechanism fails to confirm the product was not diverted. Broader export-control penalties are amended in section 5.",
+      "costEstimate": null,
+      "effects": {
+        "startups": "No small-company exemption appears in section 4. Compliance would fall on exporters of covered datacenter chips.",
+        "openSource": "Not addressed.",
+        "frontierLabs": "Labs receiving chips abroad could be subject to attestations if they are the U.S.-headquartered operator.",
+        "incumbents": "Chip designers and exporters would implement whatever mechanism the rule selects."
+      },
+      "caseFor": [
+        "ITI said a tracking mandate would make allies question U.S. technology.",
+        "The enrolled text says it does not direct kill switches, geofencing, or hardware changes for location verification."
+      ],
+      "caseAgainst": [
+        "ARI urged passage of the Chip Security Act to counter smuggling.",
+        "The sense of Congress says diversion to China and Russia undermines export controls."
+      ],
+      "supporters": [
+        {
+          "name": "Americans for Responsible Innovation",
+          "provision": "Chip Security Act",
+          "source": {
+            "url": "https://ari.us/wp-content/uploads/2026/12/Letter-Calling-for-Immediate-Passage-of-Export-Control-Bills.pdf",
+            "title": "ARI letter",
+            "publisher": "ARI",
+            "date": "2026-12-18",
+            "kind": "primary"
+          }
+        }
+      ],
+      "opponents": [
+        {
+          "name": "Information Technology Industry Council",
+          "provision": "Chip Security Act",
+          "source": {
+            "url": "https://www.itic.org/article/the-unintended-consequence-of-the-chip-security-act/",
+            "title": "ITI article",
+            "publisher": "ITI",
+            "date": "2026-02-27",
+            "kind": "primary"
+          }
+        }
+      ],
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
+          "title": "S. 6088, Export Controls Modernization Act of 2026, enrolled",
+          "publisher": "Government Publishing Office",
+          "date": "2026-12-21",
+          "kind": "primary"
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "diffusion-rule-criticized",
+      "date": "2025-01-13",
+      "title": "ITI criticizes the AI diffusion export rule",
+      "summary": "ITI said the rule threatened supply chains and U.S. technology adoption.",
+      "why": "The statement is an early industry objection to worldwide chip-export limits.",
+      "entities": [
+        "iti"
+      ],
+      "issue": "export-controls",
+      "legislation": null,
+      "amount": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.itic.org/article/iti-new-export-controls-threaten-to-discourage-the-use-of-u-s-technology/",
+          "title": "ITI statement",
+          "publisher": "ITI",
+          "date": "2025-01-13",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "anthropic-diffusion-comment",
+      "date": "2025-04-30",
+      "title": "Anthropic supports the diffusion rule and a lower Tier 2 threshold",
+      "summary": "Anthropic asked Commerce to reduce the no-license threshold for Tier 2 countries.",
+      "why": "The comment is a documented ask to tighten, not loosen, the rule.",
+      "entities": [
+        "anthropic"
+      ],
+      "issue": "export-controls",
+      "legislation": null,
+      "amount": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/news/securing-america-s-compute-advantage-anthropic-s-position-on-the-diffusion-rule",
+          "title": "Anthropic diffusion position",
+          "publisher": "Anthropic",
+          "date": "2025-04-30",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "diffusion-rescinded",
+      "date": "2025-05-13",
+      "title": "Commerce announces rescission of the AI diffusion rule",
+      "summary": "BIS said it was rescinding the Biden-era diffusion rule.",
+      "why": "The rescission removed the rule Anthropic had supported and ITI, SIA, Microsoft, and Oracle had criticized.",
+      "entities": [],
+      "issue": "export-controls",
+      "legislation": null,
+      "amount": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.bis.gov/press-release/department-commerce-announces-rescission-biden-era-artificial-intelligence-diffusion-rule-strengthens",
+          "title": "Department of Commerce Announces Rescission of Biden-Era Artificial Intelligence Diffusion Rule",
+          "publisher": "Bureau of Industry and Security",
+          "date": "2025-05-13",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "chip-security-introduced",
+      "date": "2025-05-08",
+      "title": "Chip Security Act introduced in the Senate",
+      "summary": "S. 1705 was introduced and referred to Senate Banking.",
+      "why": "This is the Senate starting point for chip location and diversion rules.",
+      "entities": [],
+      "issue": "export-controls",
+      "legislation": "S. 1705",
+      "amount": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s1705.xml",
+          "title": "BILLSTATUS S. 1705",
+          "publisher": "Government Publishing Office",
+          "date": "2025-05-08",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119s1705is/html/BILLS-119s1705is.htm",
+          "title": "S. 1705, Chip Security Act, introduced",
+          "publisher": "Government Publishing Office",
+          "date": "2025-05-08",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "gain-in-senate-ndaa",
+      "date": "2025-10-09",
+      "title": "Senate passes FY2026 NDAA containing GAIN AI",
+      "summary": "S. 2296 passed the Senate 77-20 and included the GAIN AI Act subtitle.",
+      "why": "This is the furthest GAIN AI advanced.",
+      "entities": [],
+      "issue": "export-controls",
+      "legislation": "S. 2296",
+      "amount": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119s2296es/html/BILLS-119s2296es.htm",
+          "title": "S. 2296, NDAA FY2026, engrossed in Senate",
+          "publisher": "Government Publishing Office",
+          "date": "2025-10-09",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s2296.xml",
+          "title": "BILLSTATUS S. 2296",
+          "publisher": "Government Publishing Office",
+          "date": "2025-10-09",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "gain-omitted-from-law",
+      "date": "2025-12-18",
+      "title": "Enacted FY2026 NDAA does not include GAIN AI",
+      "summary": "S. 1071 became Public Law 119-60. The enrolled text does not contain the GAIN AI Act.",
+      "why": "The Senate-passed chip-priority provision was not enacted.",
+      "entities": [],
+      "issue": "export-controls",
+      "legislation": "S. 1071",
+      "amount": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119s1071enr/html/BILLS-119s1071enr.htm",
+          "title": "S. 1071, NDAA FY2026, enrolled",
+          "publisher": "Government Publishing Office",
+          "date": "2025-12-18",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s1071.xml",
+          "title": "BILLSTATUS S. 1071",
+          "publisher": "Government Publishing Office",
+          "date": "2025-12-18",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "overwatch-introduced",
+      "date": "2025-12-18",
+      "title": "AI OVERWATCH Act introduced in the House",
+      "summary": "H.R. 6875 was introduced by Rep. Mast.",
+      "why": "The bill is the House vehicle for statutory chip-license notice rules.",
+      "entities": [],
+      "issue": "export-controls",
+      "legislation": "H.R. 6875",
+      "amount": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr6875ih/html/BILLS-119hr6875ih.htm",
+          "title": "H.R. 6875, AI OVERWATCH Act, introduced",
+          "publisher": "Government Publishing Office",
+          "date": "2025-12-18",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr6875.xml",
+          "title": "BILLSTATUS H.R. 6875",
+          "publisher": "Government Publishing Office",
+          "date": "2026-01-21",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "overwatch-markup",
+      "date": "2026-01-21",
+      "title": "House Foreign Affairs orders AI OVERWATCH reported",
+      "summary": "The committee ordered H.R. 6875 reported in the nature of a substitute, 42-2.",
+      "why": "This is the last recorded committee action on the standalone House bill.",
+      "entities": [],
+      "issue": "export-controls",
+      "legislation": "H.R. 6875",
+      "amount": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr6875.xml",
+          "title": "BILLSTATUS H.R. 6875",
+          "publisher": "Government Publishing Office",
+          "date": "2026-01-21",
+          "kind": "primary"
+        },
+        {
+          "url": "https://docs.house.gov/meetings/FA/FA00/20260121/118876/HMKP-119-FA00-20260121-SD003.pdf",
+          "title": "House Foreign Affairs Committee markup summary, January 21, 2026",
+          "publisher": "House Foreign Affairs Committee",
+          "date": "2026-01-21",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "h200-rule",
+      "date": "2026-01-15",
+      "title": "BIS publishes case-by-case review for H200-class chips",
+      "summary": "The Federal Register rule covers chips with TPP less than 21,000 and DRAM bandwidth less than 6,500 GB/s, including the H200 and MI325X, if conditions are met.",
+      "why": "Later statutory restricted-chip thresholds use the same 21,000 and 6,500 figures.",
+      "entities": [
+        "nvidia",
+        "amd"
+      ],
+      "issue": "export-controls",
+      "legislation": null,
+      "amount": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-15/html/2026-00789.htm",
+          "title": "Federal Register, January 15, 2026, license review policy for semiconductors exported to China",
+          "publisher": "Government Publishing Office",
+          "date": "2026-01-15",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.bis.gov/press-release/department-commerce-revises-license-review-policy-semiconductors-exported-china",
+          "title": "Department of Commerce Revises License Review Policy for Semiconductors Exported to China",
+          "publisher": "Bureau of Industry and Security",
+          "date": "2026-01-13",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "remote-access-house-passage",
+      "date": "2026-01-12",
+      "title": "House passes the Remote Access Security Act",
+      "summary": "H.R. 2683 passed the House 369-22.",
+      "why": "Remote-access licensing later appears in the chip-license section of S. 6088.",
+      "entities": [],
+      "issue": "export-controls",
+      "legislation": "H.R. 2683",
+      "amount": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr2683.xml",
+          "title": "BILLSTATUS H.R. 2683, Remote Access Security Act",
+          "publisher": "Government Publishing Office",
+          "date": "2026-01-12",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "chip-security-markup",
+      "date": "2026-03-26",
+      "title": "House Foreign Affairs orders Chip Security Act reported",
+      "summary": "H.R. 3447 was ordered reported in the nature of a substitute, 42-0.",
+      "why": "The House committee advanced the bill that ITI opposed.",
+      "entities": [
+        "iti"
+      ],
+      "issue": "export-controls",
+      "legislation": "H.R. 3447",
+      "amount": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr3447.xml",
+          "title": "BILLSTATUS H.R. 3447",
+          "publisher": "Government Publishing Office",
+          "date": "2026-03-26",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "iti-ndaa-letter",
+      "date": "2026-09-03",
+      "title": "ITI asks Congress to keep three chip bills out of the NDAA",
+      "summary": "ITI and other associations urged rejection of Chip Security, AI OVERWATCH, and MATCH amendments.",
+      "why": "The letter is the primary statement of ITI's opposition.",
+      "entities": [
+        "iti"
+      ],
+      "issue": "export-controls",
+      "legislation": "S. 4784",
+      "amount": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://punchbowl.news/wp-content/uploads/NDAA-Export-Controls-Letter.pdf",
+          "title": "September 3, 2026 letter on NDAA export-control amendments",
+          "publisher": "Information Technology Industry Council and other associations",
+          "date": "2026-09-03",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "anthropic-leaves-iti",
+      "date": "2026-09-08",
+      "title": "Reporting says Anthropic is leaving ITI over chip bills",
+      "summary": "A Yahoo Finance reprint of Axios said Anthropic was ending its ITI membership over the group's effort to strip three export-control bills from the NDAA.",
+      "why": "The report is the available account of the membership break. An Anthropic primary statement was not found.",
+      "entities": [
+        "anthropic",
+        "iti"
+      ],
+      "issue": "export-controls",
+      "legislation": null,
+      "amount": null,
+      "confidence": "reported",
+      "review": true,
+      "sources": [
+        {
+          "url": "https://finance.yahoo.com/technology/ai/articles/anthropic-breaks-major-tech-group-183505062.html",
+          "title": "Anthropic breaks from major tech group over chips",
+          "publisher": "Yahoo Finance, reprinting Axios",
+          "date": "2026-09-08",
+          "kind": "news"
+        }
+      ]
+    },
+    {
+      "id": "hr11244-fails",
+      "date": "2026-12-16",
+      "title": "House fails to pass FY2027 NDAA containing chip provisions",
+      "summary": "H.R. 11244 included Chip Security as Title CIII Subtitle A, beginning at section 10301, and unnamed chip-license language in Title CIII Subtitle C, section 10321. Suspension failed 205-216.",
+      "why": "The NDAA vehicle that carried the chip provisions did not pass.",
+      "entities": [],
+      "issue": "export-controls",
+      "legislation": "H.R. 11244",
+      "amount": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11244ih/html/BILLS-119hr11244ih.htm",
+          "title": "H.R. 11244, introduced",
+          "publisher": "Government Publishing Office",
+          "date": "2026-12-08",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr11244.xml",
+          "title": "BILLSTATUS H.R. 11244",
+          "publisher": "Government Publishing Office",
+          "date": "2026-12-16",
+          "kind": "primary"
+        },
+        {
+          "url": "https://clerk.house.gov/Votes/2026366",
+          "title": "Roll Call 366, H.R. 11244",
+          "publisher": "Office of the Clerk, U.S. House of Representatives",
+          "date": "2026-12-16",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "s6088-to-president",
+      "date": "2026-12-21",
+      "title": "Export Controls Modernization Act sent to the President",
+      "summary": "S. 6088 passed the House 331-0 after Senate unanimous consent and was presented to the President.",
+      "why": "This is the vehicle that carried the chip-license and chip-security provisions after the NDAA path failed.",
+      "entities": [],
+      "issue": "export-controls",
+      "legislation": "S. 6088",
+      "amount": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s6088.xml",
+          "title": "BILLSTATUS S. 6088",
+          "publisher": "Government Publishing Office",
+          "date": "2026-12-21",
+          "kind": "primary"
+        },
+        {
+          "url": "https://clerk.house.gov/Votes/2026382",
+          "title": "Roll Call 382, S. 6088",
+          "publisher": "Office of the Clerk, U.S. House of Representatives",
+          "date": "2026-12-21",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
+          "title": "S. 6088, Export Controls Modernization Act of 2026, enrolled",
+          "publisher": "Government Publishing Office",
+          "date": "2026-12-21",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "trump-says-will-sign",
+      "date": "2026-12-24",
+      "title": "Trump tells NBC News he will sign the export-controls bill",
+      "summary": "NBC News reported that Trump said he would sign the bill and would not veto it. BILLSTATUS still listed the bill as presented to the President.",
+      "why": "As of December 25, a signature was reported as forthcoming and was not confirmed in the bill status record.",
+      "entities": [],
+      "issue": "export-controls",
+      "legislation": "S. 6088",
+      "amount": null,
+      "confidence": "reported",
+      "sources": [
+        {
+          "url": "https://www.nbcnews.com/business/economy/trump-sign-export-controls-bill-reservations-rcna616312",
+          "title": "Trump will sign sweeping export controls bill despite reservations",
+          "publisher": "NBC News",
+          "date": "2026-12-24",
+          "kind": "news"
+        },
+        {
+          "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s6088.xml",
+          "title": "BILLSTATUS S. 6088",
+          "publisher": "Government Publishing Office",
+          "date": "2026-12-21",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}

@@ -82,6 +82,63 @@ export default function MethodPage() {
 
       <Card className="max-w-3xl">
         <CardHeader>
+          <CardTitle>Campaign money</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-3 text-sm leading-6 text-muted-foreground">
+          <p>
+            Campaign figures come from Federal Election Commission bulk files for the 2025–2026 cycle. Super PAC
+            independent expenditures drop filings that a later amendment replaced. Transfers between tracked
+            committees are shown once and are not added again when the receiving committee spends the money.
+            Corporate PAC gifts to candidates, contributions by people who list a company as employer, and
+            contributions by named executives are reported separately from each other and from lobbying totals.
+          </p>
+          <p>
+            A committee&apos;s summary total and the sum of its itemized records can differ. When they do, the
+            committee page shows both. A gift reported to the FEC is not evidence of a position on any bill.
+          </p>
+        </CardContent>
+      </Card>
+
+      <Card className="max-w-3xl">
+        <CardHeader>
+          <CardTitle>Bills, votes and text</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-3 text-sm leading-6 text-muted-foreground">
+          <p>
+            Bills come from GovInfo bill status and text for the 119th Congress. A bill is included when its title
+            names artificial intelligence or a close term, or when the Library of Congress tagged it and its title or
+            summary discusses AI. Roll calls come from the House Clerk and the Senate. Members come from the
+            unitedstates project&apos;s legislator file.
+          </p>
+          <p>
+            Text migration compares eight-word sequences. A passage that appears in more than six bills is treated as
+            common drafting language and ignored. Companion bills are listed separately. Shared text shows that
+            language moved. It does not show who moved it.
+          </p>
+        </CardContent>
+      </Card>
+
+      <Card className="max-w-3xl">
+        <CardHeader>
+          <CardTitle>Positions, requests and outcomes</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-3 text-sm leading-6 text-muted-foreground">
+          <p>
+            Positions, policy requests, text comparisons, relationships, provision histories, bill coverage and career
+            moves are curated from cited documents. A quote is published only after a script finds it in the cited
+            source. Records that rest on news reports are labeled as reports. Records that could harm a named person
+            and do not rest on a primary source are held back.
+          </p>
+          <p>
+            When a requested change later appears in a bill, the site says the change was adopted in the text. It does
+            not say the organization caused the change unless a source says so. Outcome rates describe the curated
+            sample, which is not every request any organization made.
+          </p>
+        </CardContent>
+      </Card>
+
+      <Card className="max-w-3xl">
+        <CardHeader>
           <CardTitle>Limits &amp; citation</CardTitle>
         </CardHeader>
         <CardContent className="space-y-3 text-sm leading-6 text-muted-foreground">

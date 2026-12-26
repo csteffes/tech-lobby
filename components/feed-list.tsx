@@ -12,6 +12,7 @@ const KINDS = [
   { id: "campaign", label: "Campaign money" },
   { id: "legislation", label: "Legislation" },
   { id: "regulation", label: "Federal Register" },
+  { id: "policy", label: "Policy" },
 ] as const;
 
 function day(iso: string) {

@@ -1,0 +1,3026 @@
+{
+  "positions": [
+    {
+      "entity": "openai",
+      "issue": "copyright",
+      "stance": "support",
+      "date": "2023-10-30",
+      "summary": "OpenAI told the Copyright Office that training AI models qualifies as fair use.",
+      "quote": "OpenAI believes that the training of AI models qualifies as a fair use, falling squarely in line with established precedents recognizing that the use of copyrighted materials by technology innovators in transformative ways is entirely consistent with copyright law.",
+      "speaker": "Fred von Lohmann",
+      "target": "U.S. Copyright Office NOI COLC-2023-0006",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://downloads.regulations.gov/COLC-2023-0006-8906/attachment_1.pdf",
+          "title": "OpenAI comments on Copyright Office NOI",
+          "publisher": "OpenAI",
+          "date": "2023-10-30",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "openai",
+      "issue": "copyright",
+      "stance": "support",
+      "date": "2025-03-13",
+      "summary": "In its AI Action Plan comment, OpenAI said the fair use doctrine protects transformative uses of existing works.",
+      "quote": "American copyright law, including the longstanding fair use doctrine, protects the transformative uses of existing works, ensuring that innovators have a balanced and predictable framework for experimentation and entrepreneurship.",
+      "speaker": "Christopher Lehane",
+      "target": "OSTP/NSF AI Action Plan RFI",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://cdn.openai.com/global-affairs/ostp-rfi/ec680b75-d539-4653-b297-8bcf6e5f7686/openai-response-ostp-nsf-rfi-notice-request-for-information-on-the-development-of-an-artificial-intelligence-ai-action-plan.pdf",
+          "title": "OpenAI response to the AI Action Plan RFI",
+          "publisher": "OpenAI",
+          "date": "2025-03-13",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "openai",
+      "issue": "data-centers",
+      "stance": "support",
+      "date": "2025-03-13",
+      "summary": "OpenAI said planning, permitting, and paying for approvals disadvantages America’s AI industry, and pointed to faster permitting for AI infrastructure.",
+      "quote": "The process for obtaining the “three Ps”—planning, permitting, and paying for approvals from federal, state, local, and tribal authorities—disadvantages America’s AI industry.",
+      "speaker": "Christopher Lehane",
+      "target": "OSTP/NSF AI Action Plan RFI",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://cdn.openai.com/global-affairs/ostp-rfi/ec680b75-d539-4653-b297-8bcf6e5f7686/openai-response-ostp-nsf-rfi-notice-request-for-information-on-the-development-of-an-artificial-intelligence-ai-action-plan.pdf",
+          "title": "OpenAI response to the AI Action Plan RFI",
+          "publisher": "OpenAI",
+          "date": "2025-03-13",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "openai",
+      "issue": "procurement",
+      "stance": "support",
+      "date": "2025-03-13",
+      "summary": "OpenAI asked for quicker, more direct routes for agencies to procure and deploy frontier AI.",
+      "quote": "Once new security and testing approaches are in place, agencies must also have quicker, more direct routes to procure and deploy frontier AI",
+      "speaker": "Christopher Lehane",
+      "target": "OSTP/NSF AI Action Plan RFI",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://cdn.openai.com/global-affairs/ostp-rfi/ec680b75-d539-4653-b297-8bcf6e5f7686/openai-response-ostp-nsf-rfi-notice-request-for-information-on-the-development-of-an-artificial-intelligence-ai-action-plan.pdf",
+          "title": "OpenAI response to the AI Action Plan RFI",
+          "publisher": "OpenAI",
+          "date": "2025-03-13",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "openai",
+      "issue": "defense",
+      "stance": "conditional",
+      "date": "2026-02-28",
+      "summary": "OpenAI published a Department of War agreement allowing use for lawful purposes, with contract limits on independently directing autonomous weapons and on domestic surveillance of U.S. persons.",
+      "quote": "The Department of War may use the AI System for all lawful purposes, consistent with applicable law, operational requirements, and well-established safety and oversight protocols.",
+      "speaker": null,
+      "target": "Department of War agreement",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://openai.com/index/our-agreement-with-the-department-of-war/",
+          "title": "Our agreement with the Department of War",
+          "publisher": "OpenAI",
+          "date": "2026-02-28",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "openai",
+      "issue": "licensing",
+      "stance": "support",
+      "date": "2023-05-16",
+      "summary": "Sam Altman told the Senate Judiciary Committee that the government should consider licensing or registration for models above a capability threshold.",
+      "quote": "the U.S. government should consider a combination of licensing or registration requirements for development and release of AI models above a crucial threshold of capabilities, alongside incentives for full compliance with these requirements.",
+      "speaker": "Sam Altman",
+      "target": "Senate Judiciary hearing, May 16, 2023",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.judiciary.senate.gov/imo/media/doc/2023-05-16%20-%20Bio%20&%20Testimony%20-%20Altman.pdf",
+          "title": "Written testimony of Sam Altman",
+          "publisher": "U.S. Senate Committee on the Judiciary",
+          "date": "2023-05-16",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "openai",
+      "issue": "licensing",
+      "stance": "oppose",
+      "date": "2026-06-02",
+      "summary": "OpenAI’s federal framework said CAISI should evaluate models and recommend mitigations, and should not approve or block deployments.",
+      "quote": "CAISI's role should be to conduct evaluations and recommend mitigations—not to approve or block deployments.",
+      "speaker": null,
+      "target": "OpenAI blueprint for a federal framework",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://cdn.openai.com/pdf/25752ecb-0e5c-47f9-b9e4-c0f4d76f8d3d/a-blueprint-for-a-federal-framework.pdf",
+          "title": "Democratic Governance of Frontier AI: A blueprint for a federal framework",
+          "publisher": "OpenAI",
+          "date": "2026-06-02",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "openai",
+      "issue": "safety-requirements",
+      "stance": "support",
+      "date": "2026-09-09",
+      "summary": "OpenAI said it wants to work with Congress on mandatory, capability-based national AI safety regulation.",
+      "quote": "We want to work with Congress on mandatory, capability-based national AI safety regulation.",
+      "speaker": "Chris Lehane",
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://openai.com/index/ai-policy-window/",
+          "title": "The AI policy window is open",
+          "publisher": "OpenAI",
+          "date": "2026-09-09",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "openai",
+      "issue": "evaluation-auditing",
+      "stance": "support",
+      "date": "2026-06-02",
+      "summary": "OpenAI’s blueprint asked policymakers to require the most capable frontier models to undergo a CAISI evaluation before public release, once CAISI has capacity.",
+      "quote": "policymakers should require the most capable frontier models to undergo a CAISI evaluation before public release.",
+      "speaker": null,
+      "target": "OpenAI blueprint for a federal framework",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://cdn.openai.com/pdf/25752ecb-0e5c-47f9-b9e4-c0f4d76f8d3d/a-blueprint-for-a-federal-framework.pdf",
+          "title": "Democratic Governance of Frontier AI: A blueprint for a federal framework",
+          "publisher": "OpenAI",
+          "date": "2026-06-02",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "openai",
+      "issue": "evaluation-auditing",
+      "stance": "support",
+      "date": "2026-10-20",
+      "summary": "OpenAI told Governor Newsom that California should require annual independent compliance audits of frontier developers.",
+      "quote": "California should require annual independent compliance audits to verify that frontier developers comply with their safety 2 1455 3rd Street San Francisco, CA 94158 frameworks and meet their transparency obligations.",
+      "speaker": "Chan Park",
+      "target": "California frontier AI rules",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://cdn.openai.com/pdf/openai-letter-to-governor-newsom-20261020.pdf",
+          "title": "OpenAI letter to Governor Newsom",
+          "publisher": "OpenAI",
+          "date": "2026-10-20",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "openai",
+      "issue": "kids-safety",
+      "stance": "support",
+      "date": "2026-05-13",
+      "summary": "A Senate release quoted OpenAI’s Chris Lehane endorsing the Kids Online Safety Act.",
+      "quote": "We’re really excited to support the Kids Online Safety Act and for the bipartisan leadership of Senators Blackburn and Blumenthal,”",
+      "speaker": "Chris Lehane",
+      "target": "Kids Online Safety Act",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.blumenthal.senate.gov/newsroom/press/release/blumenthal-blackburn-announce-openai-endorsement-of-kids-online-safety-act-ahead-of-senate-hearing-on-landmark-social-media-verdicts",
+          "title": "Blumenthal, Blackburn Announce OpenAI Endorsement of Kids Online Safety Act",
+          "publisher": "Office of Senator Richard Blumenthal",
+          "date": "2026-05-13",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "openai",
+      "issue": "kids-safety",
+      "stance": "support",
+      "date": "2026-08-31",
+      "summary": "OpenAI supported California SB 1119 requirements including age determination, youth safety risk checks, and independent audits.",
+      "quote": "We strongly support these key requirements: Determine a user’s age; Identify and address safety risks before making a product available to young people; Undergo independent audits;",
+      "speaker": null,
+      "target": "California SB 1119",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://openai.com/index/supporting-california-bill-advance-ai-youth-safety/",
+          "title": "OpenAI supports California’s bill to advance youth AI safety",
+          "publisher": "OpenAI",
+          "date": "2026-08-31",
+          "kind": "primary"
+        },
+        {
+          "url": "https://cdn.openai.com/pdf/eca27077-c1cf-484e-b316-c629c1ae5e23/openai-letter-to-governor-newsom-sb1119.pdf",
+          "title": "OpenAI letter to Governor Newsom on SB 1119",
+          "publisher": "OpenAI",
+          "date": "2026-08",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "openai",
+      "issue": "kids-safety",
+      "stance": "support",
+      "date": "2026-06-03",
+      "summary": "OpenAI’s policy agenda called for requirements that companies identify minor users and apply age-appropriate protections.",
+      "quote": "requirements for privacy-preserving age assurance so companies can identify when a user is a minor and apply age-appropriate protections",
+      "speaker": null,
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://openai.com/index/public-policy-agenda/",
+          "title": "OpenAI public policy agenda",
+          "publisher": "OpenAI",
+          "date": "2026-06-03",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "openai",
+      "issue": "energy",
+      "stance": "conditional",
+      "date": "2026-03-04",
+      "summary": "A White House release quoted OpenAI saying it would pay its own way on energy so operations do not raise local electricity bills, alongside the Ratepayer Protection Pledge.",
+      "quote": "paying our own way on energy so our operations don’t raise electricity bills for local residents.”",
+      "speaker": "OpenAI",
+      "target": "Ratepayer Protection Pledge",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.whitehouse.gov/releases/2026/03/president-trump-secures-historic-commitment-to-keep-electricity-costs-down-amid-data-center-boom/",
+          "title": "President Trump Secures Historic Commitment to Keep Electricity Costs Down Amid Data Center Boom",
+          "publisher": "The White House",
+          "date": "2026-03-04",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "openai",
+      "issue": "energy",
+      "stance": "conditional",
+      "date": "2026-04",
+      "summary": "OpenAI’s April 2026 industrial policy paper said AI data centers should pay their own way on energy so households are not subsidizing them.",
+      "quote": "AI data centers should pay their own way on energy so that households aren’t subsidizing them",
+      "speaker": null,
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://cdn.openai.com/pdf/561e7512-253e-424b-9734-ef4098440601/Industrial%20Policy%20for%20the%20Intelligence%20Age.pdf",
+          "title": "Industrial Policy for the Intelligence Age",
+          "publisher": "OpenAI",
+          "date": "2026-04",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "openai",
+      "issue": "open-source",
+      "stance": "conditional",
+      "date": "2024-03-27",
+      "summary": "OpenAI told NTIA that both open-weights releases and API releases are tools for beneficial AI, and that the U.S. ecosystem should include both.",
+      "quote": "both open weights releases and API and product-based releases are tools for achieving beneficial AI, and we believe the best American AI ecosystem will include both.",
+      "speaker": null,
+      "target": "NTIA open model weights RFC",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://openai.com/global-affairs/openai-s-comment-to-the-ntia-on-open-model-weights/",
+          "title": "OpenAI’s comment to the NTIA on open model weights",
+          "publisher": "OpenAI",
+          "date": "2024-03-27",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "openai",
+      "issue": "safety-requirements",
+      "stance": "support",
+      "date": "2026-07-15",
+      "summary": "OpenAI said CAISI can provide federal capacity to evaluate advanced models and shift frontier safety toward preventing harm before it occurs.",
+      "quote": "CAISI can provide the durable federal capacity needed to evaluate advanced models and shift frontier safety toward preventing harm before it occurs, rather than relying primarily on accountability after",
+      "speaker": null,
+      "target": "CAISI",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://openai.com/index/advancing-ai-safety-through-state-and-federal-action/",
+          "title": "The US is advancing AI safety through state and federal action",
+          "publisher": "OpenAI",
+          "date": "2026-07-15",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "anthropic",
+      "issue": "evaluation-auditing",
+      "stance": "conditional",
+      "date": "2025-03-06",
+      "summary": "Anthropic said developers should be required to test systems if there is evidence of critical national security risks, after the government can generate that evidence.",
+      "quote": "if there is evidence that AI systems pose critical national security risks then developers like Anthropic should be required3 to test their systems for these risks",
+      "speaker": null,
+      "target": "OSTP/NSF AI Action Plan RFI",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://files.nitrd.gov/90-fr-9088/Anthropic-AI-RFI-2025.pdf",
+          "title": "Anthropic response to the AI Action Plan RFI",
+          "publisher": "Anthropic",
+          "date": "2025-03-06",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "anthropic",
+      "issue": "energy",
+      "stance": "support",
+      "date": "2025-03-06",
+      "summary": "Anthropic asked the federal government to consider a target of 50 additional gigawatts of power for the AI industry by 2027, including streamlined permitting.",
+      "quote": "build 50 additional gigawatts of power dedicated to the AI industry by 2027.",
+      "speaker": null,
+      "target": "OSTP/NSF AI Action Plan RFI",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://files.nitrd.gov/90-fr-9088/Anthropic-AI-RFI-2025.pdf",
+          "title": "Anthropic response to the AI Action Plan RFI",
+          "publisher": "Anthropic",
+          "date": "2025-03-06",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "anthropic",
+      "issue": "data-centers",
+      "stance": "support",
+      "date": "2025-03-06",
+      "summary": "Anthropic asked the government to explore using federal real estate to co-locate power generation and next-generation data centers.",
+      "quote": "Explore opportunities to leverage federal real estate for co-locating power generation facilities and next-generation data centers.",
+      "speaker": null,
+      "target": "OSTP/NSF AI Action Plan RFI",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://files.nitrd.gov/90-fr-9088/Anthropic-AI-RFI-2025.pdf",
+          "title": "Anthropic response to the AI Action Plan RFI",
+          "publisher": "Anthropic",
+          "date": "2025-03-06",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "anthropic",
+      "issue": "procurement",
+      "stance": "support",
+      "date": "2025-03-06",
+      "summary": "Anthropic’s Action Plan comment included a section on promoting rapid AI procurement across the federal government.",
+      "quote": "Promoting rapid AI procurement across the federal government One of AI's most transformative impacts will be revolutionizing government operations—both in delivering benefits to Americans and in supporting U.S. national security imperatives.",
+      "speaker": null,
+      "target": "OSTP/NSF AI Action Plan RFI",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://files.nitrd.gov/90-fr-9088/Anthropic-AI-RFI-2025.pdf",
+          "title": "Anthropic response to the AI Action Plan RFI",
+          "publisher": "Anthropic",
+          "date": "2025-03-06",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "anthropic",
+      "issue": "defense",
+      "stance": "conditional",
+      "date": "2026-02-26",
+      "summary": "Anthropic said it would not agree to Department of War terms that dropped limits on mass domestic surveillance and fully autonomous weapons, while describing other defense work.",
+      "quote": "we cannot in good conscience accede to their request.",
+      "speaker": "Dario Amodei",
+      "target": "Department of War contract terms",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/news/statement-department-of-war",
+          "title": "Statement on our discussions with the Department of War",
+          "publisher": "Anthropic",
+          "date": "2026-02-26",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "anthropic",
+      "issue": "defense",
+      "stance": "conditional",
+      "date": "2026-02-27",
+      "summary": "Anthropic said the remaining exceptions it sought in Department of War use were mass domestic surveillance of Americans and fully autonomous weapons.",
+      "quote": "the mass domestic surveillance of Americans and fully autonomous weapons.",
+      "speaker": null,
+      "target": "Department of War",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/news/statement-comments-secretary-war",
+          "title": "Statement on the comments from Secretary of War Pete Hegseth",
+          "publisher": "Anthropic",
+          "date": "2026-02-27",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "anthropic",
+      "issue": "open-source",
+      "stance": "conditional",
+      "date": "2026-07-27",
+      "summary": "Dario Amodei wrote that Anthropic has never advocated a ban on open-weights models, and that sufficiently capable models, open and closed, should go through mandatory safety testing.",
+      "quote": "Anthropic has never advocated for a ban on open-weights models.",
+      "speaker": "Dario Amodei",
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/news/position-open-weights-models",
+          "title": "Our position on open-weights models",
+          "publisher": "Anthropic",
+          "date": "2026-07-27",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "anthropic",
+      "issue": "evaluation-auditing",
+      "stance": "support",
+      "date": "2026-07-27",
+      "summary": "Amodei wrote that all sufficiently capable models, open and closed, should go through mandatory safety testing before release.",
+      "quote": "All sufficiently capable models, open and closed, should go through mandatory safety testing.",
+      "speaker": "Dario Amodei",
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/news/position-open-weights-models",
+          "title": "Our position on open-weights models",
+          "publisher": "Anthropic",
+          "date": "2026-07-27",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "anthropic",
+      "issue": "compute-thresholds",
+      "stance": "support",
+      "date": "2025-09-08",
+      "summary": "Anthropic endorsed California SB 53 and called its 10^26 FLOPS training-compute threshold an acceptable starting point.",
+      "quote": "The current threshold (10^26 FLOPS) is an acceptable starting point",
+      "speaker": null,
+      "target": "California SB 53",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/news/anthropic-is-endorsing-sb-53",
+          "title": "Anthropic is endorsing SB 53",
+          "publisher": "Anthropic",
+          "date": "2025-09-08",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "anthropic",
+      "issue": "compute-thresholds",
+      "stance": "conditional",
+      "date": "2026-06",
+      "summary": "Anthropic’s June 2026 framework ties obligations to a training-FLOP criterion plus revenue or research-spend tests, and says a later threshold based on capabilities may make sense if the FLOP needed to train dangerous models falls.",
+      "quote": "Over time, the FLOP needed to train dangerous models may fall, and it may make sense to introduce a threshold based on capabilities rather than simply on training costs.",
+      "speaker": null,
+      "target": "Anthropic Advanced AI Framework",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://assets.claude.com/0a58d567024a8b448ff15158ebc3625328dfcc1f.pdf",
+          "title": "Anthropic’s Advanced AI Framework",
+          "publisher": "Anthropic",
+          "date": "2026-06",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "anthropic",
+      "issue": "evaluation-auditing",
+      "stance": "support",
+      "date": "2026-06",
+      "summary": "The Advanced AI Framework would require covered developers to engage a qualified independent evaluator.",
+      "quote": "require Covered Developers to regularly engage at least one qualified independent evaluator",
+      "speaker": null,
+      "target": "Anthropic Advanced AI Framework",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://assets.claude.com/0a58d567024a8b448ff15158ebc3625328dfcc1f.pdf",
+          "title": "Anthropic’s Advanced AI Framework",
+          "publisher": "Anthropic",
+          "date": "2026-06",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "anthropic",
+      "issue": "safety-requirements",
+      "stance": "support",
+      "date": "2026-06",
+      "summary": "Anthropic’s policy page on the AI exponential described a framework running from transparency and independent evaluation to government authority to block or deter dangerous deployments.",
+      "quote": "from transparency and independent evaluation to government authority to block or deter dangerous deployments.",
+      "speaker": null,
+      "target": "Anthropic Advanced AI Framework",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/policy-on-the-ai-exponential",
+          "title": "Policy on the AI Exponential",
+          "publisher": "Anthropic",
+          "date": "2026-06",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "anthropic",
+      "issue": "licensing",
+      "stance": "support",
+      "date": "2026-11",
+      "summary": "Dario Amodei wrote that government should be able to block commercial model releases and internal frontier training or deployments that present an unacceptable public risk, subject to an administrative process.",
+      "quote": "The government should have the ability to block both commercial model releases and internal frontier training/deployments if they present an unacceptable risk to the public",
+      "speaker": "Dario Amodei",
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+          "title": "We Must Pace the Frontier, Part 2",
+          "publisher": "Dario Amodei",
+          "date": "2026-11",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "anthropic",
+      "issue": "licensing",
+      "stance": "support",
+      "date": "2026-06-12",
+      "summary": "Anthropic said government should be able to block unsafe deployments through a statutory process that is transparent, fair, clear, and grounded in technical facts.",
+      "quote": "we believe the government should have the ability to block unsafe deployments, as part of a statutory process that is transparent, fair, clear, and grounded in technical facts.",
+      "speaker": null,
+      "target": "Fable 5 and Mythos 5 access directive",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/news/fable-mythos-access",
+          "title": "Statement on the US government directive to suspend access to Fable 5 and Mythos 5",
+          "publisher": "Anthropic",
+          "date": "2026-06-12",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "anthropic",
+      "issue": "evaluation-auditing",
+      "stance": "support",
+      "date": "2026-12-15",
+      "summary": "Anthropic said embedded evaluation should be required across the industry and urged policymakers to pass such laws in 2027.",
+      "quote": "We believe embedded evaluation should be required across the industry, and we urge policymakers to pass such laws in 2027.",
+      "speaker": null,
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/news/policy-principles-embedded-evaluators",
+          "title": "Policy principles for embedding independent evaluators in frontier AI companies",
+          "publisher": "Anthropic",
+          "date": "2026-12-15",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "anthropic",
+      "issue": "safety-requirements",
+      "stance": "support",
+      "date": "2026",
+      "summary": "Anthropic’s policy page said companies should be required to publish catastrophic risk evaluations and summaries of safety testing results.",
+      "quote": "Companies should be required to publish catastrophic risk evaluations and summaries of safety testing results.",
+      "speaker": null,
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/policy",
+          "title": "AI policy",
+          "publisher": "Anthropic",
+          "date": "2026",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "anthropic",
+      "issue": "energy",
+      "stance": "conditional",
+      "date": "2026-02-11",
+      "summary": "Anthropic said AI companies should not leave ratepayers to pick up data-center electricity costs, and supported permitting reform and faster transmission and interconnection.",
+      "quote": "AI companies shouldn’t leave American ratepayers to pick up the tab.",
+      "speaker": null,
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/news/covering-electricity-price-increases",
+          "title": "Covering electricity price increases from our data centers",
+          "publisher": "Anthropic",
+          "date": "2026-02-11",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "anthropic",
+      "issue": "data-centers",
+      "stance": "support",
+      "date": "2026",
+      "summary": "Anthropic’s policy page called for accelerating permitting on geothermal, natural gas, and nuclear projects and for expanding domestic energy production.",
+      "quote": "accelerating permitting on geothermal energy, natural gas, and nuclear projects",
+      "speaker": null,
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/policy",
+          "title": "AI policy",
+          "publisher": "Anthropic",
+          "date": "2026",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "anthropic",
+      "issue": "procurement",
+      "stance": "support",
+      "date": "2026-10-27",
+      "summary": "Anthropic said agencies can buy Claude at the OneGov discount through GSA’s Multiple Award Schedule.",
+      "quote": "Government agencies can buy Claude at the OneGov discount through GSA's Multiple Award Schedule today.",
+      "speaker": null,
+      "target": "GSA OneGov",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/news/expanding-partnership-gsa",
+          "title": "Expanding partnership with GSA to bring Claude to all levels of government",
+          "publisher": "Anthropic",
+          "date": "2026-10-27",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "anthropic",
+      "issue": "licensing",
+      "stance": "conditional",
+      "date": "2026-12-21",
+      "summary": "After an internal waiting-period pilot, Anthropic said legislation requiring such delays could be workable, while noting open questions about which models a law should cover.",
+      "quote": "legislation requiring such delays could be workable and effective.",
+      "speaker": null,
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
+          "title": "Piloting a speed limit on AI self-improvement",
+          "publisher": "Anthropic",
+          "date": "2026-12-21",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "anthropic",
+      "issue": "safety-requirements",
+      "stance": "support",
+      "date": "2026-09",
+      "summary": "Amodei wrote that he had advocated well-considered regulation of AI, including when that drew accusations of regulatory capture.",
+      "quote": "advocating for well-considered regulation of AI, even when this gets us accused of hype, “doomerism”, or regulatory capture.",
+      "speaker": "Dario Amodei",
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://darioamodei.com/post/we-must-pace-the-frontier",
+          "title": "We Must Pace the Frontier",
+          "publisher": "Dario Amodei",
+          "date": "2026-09",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "google",
+      "issue": "copyright",
+      "stance": "support",
+      "date": "2023-10-30",
+      "summary": "Google told the Copyright Office that a prohibition or limitation on using copyrighted materials for AI training would undermine copyright’s purpose.",
+      "quote": "Any prohibition or limitation on the use of copyrighted materials for purposes of AI training would therefore undermine the purpose of copyright",
+      "speaker": null,
+      "target": "U.S. Copyright Office NOI COLC-2023-0006",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.law.berkeley.edu/wp-content/uploads/2023/11/Google-COLC-2023-0006-9003_attachment_1.pdf",
+          "title": "Google comments on Copyright Office NOI",
+          "publisher": "Google",
+          "date": "2023-10-30",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "google",
+      "issue": "copyright",
+      "stance": "support",
+      "date": "2025-03-13",
+      "summary": "Google’s Action Plan comment asked for federal frameworks that preserve access to data for fair learning.",
+      "quote": "Pro-innovation federal policy frameworks that preserve access to data for fair learning",
+      "speaker": null,
+      "target": "OSTP/NSF AI Action Plan RFI",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://files.nitrd.gov/90-fr-9088/Google-RFI-2025.pdf",
+          "title": "Google response to the AI Action Plan RFI",
+          "publisher": "Google",
+          "date": "2025-03-13",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "google",
+      "issue": "copyright",
+      "stance": "support",
+      "date": "2026-06",
+      "summary": "Google’s June 2026 governance paper said AI training on public data is subject to fair use, while describing mechanisms for value exchange with creators.",
+      "quote": "While AI training on public data is subject to fair use and text-and-data-mining exemptions",
+      "speaker": null,
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.gstatic.com/marketing-cms/2f/c2/2f29fd1c44cfa0e7dd69fea9eec2/a-pragmatic-approach-to-ai-governance-in-america.pdf",
+          "title": "A Pragmatic Approach to AI Governance in America",
+          "publisher": "Google",
+          "date": "2026-06",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "google",
+      "issue": "privacy",
+      "stance": "support",
+      "date": "2025-03-13",
+      "summary": "Google asked the Administration to support a national approach to privacy, citing state-level fragmentation.",
+      "quote": "the Administration should support a national approach to privacy",
+      "speaker": null,
+      "target": "OSTP/NSF AI Action Plan RFI",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://files.nitrd.gov/90-fr-9088/Google-RFI-2025.pdf",
+          "title": "Google response to the AI Action Plan RFI",
+          "publisher": "Google",
+          "date": "2025-03-13",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "google",
+      "issue": "liability",
+      "stance": "conditional",
+      "date": "2025-03-13",
+      "summary": "Google said the actor with control over a step in the AI lifecycle should bear responsibility and any associated liability for that step, and that the original developer often has little visibility into downstream use.",
+      "quote": "the original developer of an AI model has little to no visibility or control over how it is being used by a deployer and may not interact with end users.",
+      "speaker": null,
+      "target": "OSTP/NSF AI Action Plan RFI",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://files.nitrd.gov/90-fr-9088/Google-RFI-2025.pdf",
+          "title": "Google response to the AI Action Plan RFI",
+          "publisher": "Google",
+          "date": "2025-03-13",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "google",
+      "issue": "evaluation-auditing",
+      "stance": "oppose",
+      "date": "2025-03-13",
+      "summary": "Google’s Action Plan comment recommended that Commerce and NIST create voluntary technical evaluations for major AI risks.",
+      "quote": "creating voluntary technical evaluations for major AI risks",
+      "speaker": null,
+      "target": "OSTP/NSF AI Action Plan RFI",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://files.nitrd.gov/90-fr-9088/Google-RFI-2025.pdf",
+          "title": "Google response to the AI Action Plan RFI",
+          "publisher": "Google",
+          "date": "2025-03-13",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "google",
+      "issue": "procurement",
+      "stance": "support",
+      "date": "2025-03-13",
+      "summary": "Google recommended streamlining procurement processes for new technologies as part of modernizing government AI adoption.",
+      "quote": "streamlining procurement processes for new technologies.",
+      "speaker": null,
+      "target": "OSTP/NSF AI Action Plan RFI",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://files.nitrd.gov/90-fr-9088/Google-RFI-2025.pdf",
+          "title": "Google response to the AI Action Plan RFI",
+          "publisher": "Google",
+          "date": "2025-03-13",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "google",
+      "issue": "energy",
+      "stance": "support",
+      "date": "2025-03-13",
+      "summary": "Google called for federal, state, local, and industry action on transmission and permitting reform to address energy needs for AI infrastructure.",
+      "quote": "transmission and permitting reform to address surging energy needs",
+      "speaker": null,
+      "target": "OSTP/NSF AI Action Plan RFI",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://files.nitrd.gov/90-fr-9088/Google-RFI-2025.pdf",
+          "title": "Google response to the AI Action Plan RFI",
+          "publisher": "Google",
+          "date": "2025-03-13",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "google",
+      "issue": "evaluation-auditing",
+      "stance": "oppose",
+      "date": "2026-06-25",
+      "summary": "Google’s June 2026 paper described an independent, federally overseen organization that would verify independent, voluntary audits of the most advanced frontier models.",
+      "quote": "verify independent, voluntary audits, similar to how other critical sectors are managed.",
+      "speaker": null,
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://blog.google/company-news/outreach-and-initiatives/public-policy/white-paper-ai-regulation/",
+          "title": "Read our white paper on a pragmatic approach to AI governance in America",
+          "publisher": "Google",
+          "date": "2026-06-25",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.gstatic.com/marketing-cms/2f/c2/2f29fd1c44cfa0e7dd69fea9eec2/a-pragmatic-approach-to-ai-governance-in-america.pdf",
+          "title": "A Pragmatic Approach to AI Governance in America",
+          "publisher": "Google",
+          "date": "2026-06",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "google",
+      "issue": "kids-safety",
+      "stance": "support",
+      "date": "2026-06",
+      "summary": "Google’s June 2026 governance paper said federal law should mandate evidence-backed AI interaction guidelines and related protections for minors.",
+      "quote": "Federal law should mandate evidence-backed AI interaction guidelines, disclaimers stating chatbots are not sentient, bans on gamified rewards, and \"pause-and-direct\" protocols for self-harm related queries.",
+      "speaker": null,
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.gstatic.com/marketing-cms/2f/c2/2f29fd1c44cfa0e7dd69fea9eec2/a-pragmatic-approach-to-ai-governance-in-america.pdf",
+          "title": "A Pragmatic Approach to AI Governance in America",
+          "publisher": "Google",
+          "date": "2026-06",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "google",
+      "issue": "energy",
+      "stance": "conditional",
+      "date": "2026-03-04",
+      "summary": "Google said it supports the Ratepayer Protection Pledge and is committed to paying for 100 percent of the power its data centers use and related new infrastructure costs.",
+      "quote": "Google is committed to paying for 100% of the power our data centers use and any new infrastructure costs directly driven by our growth.",
+      "speaker": "Amanda Peterson Corio",
+      "target": "Ratepayer Protection Pledge",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/affordability-pledge-responsible-energy-growth/",
+          "title": "Supporting the White House Ratepayer Protection Pledge: Google’s approach for responsible energy growth",
+          "publisher": "Google",
+          "date": "2026-03-04",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "meta-platforms",
+      "issue": "open-source",
+      "stance": "support",
+      "date": "2024-07-23",
+      "summary": "Mark Zuckerberg wrote that Meta was taking steps toward open source AI becoming the industry standard, alongside the Llama 3.1 release.",
+      "quote": "Today we’re taking the next steps towards open source AI becoming the industry standard.",
+      "speaker": "Mark Zuckerberg",
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://about.fb.com/news/2024/07/open-source-ai-is-the-path-forward/",
+          "title": "Open Source AI is the Path Forward",
+          "publisher": "Meta",
+          "date": "2024-07-23",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "meta-platforms",
+      "issue": "open-source",
+      "stance": "support",
+      "date": "2025-03-14",
+      "summary": "Meta told OSTP that the AI Action Plan should protect and promote open source AI.",
+      "quote": "America’s Artificial Intelligence Action Plan should address three critical issues: (1) protecting and promoting open source AI;",
+      "speaker": null,
+      "target": "OSTP/NSF AI Action Plan RFI",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://files.nitrd.gov/90-fr-9088/Meta-AI-RFI-2025.pdf",
+          "title": "Comments of Meta Platforms on the AI Action Plan RFI",
+          "publisher": "Meta",
+          "date": "2025-03-14",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "meta-platforms",
+      "issue": "copyright",
+      "stance": "support",
+      "date": "2023-10-30",
+      "summary": "Meta told the Copyright Office that training that extracts unprotectable facts, ideas, and concepts is quintessentially fair use, and questioned statutory licensing.",
+      "quote": "there is no legitimate market through which AI developers might pay rightsholders to extract unprotectable facts, ideas, and concepts from their works, which means this use is quintessentially fair.",
+      "speaker": null,
+      "target": "U.S. Copyright Office NOI COLC-2023-0006",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://business.cch.com/ipld/Metacomments20231030.pdf",
+          "title": "Comments of Meta Platforms on Copyright Office NOI",
+          "publisher": "Meta",
+          "date": "2023-10-30",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "meta-platforms",
+      "issue": "copyright",
+      "stance": "support",
+      "date": "2025-03-14",
+      "summary": "Meta asked the Administration to clarify that using publicly available data to train models is unequivocally fair use.",
+      "quote": "the Administration should clarify that the use of publicly available data to train models is unequivocally fair use, through an Executive Order, an agency report, or other statement.",
+      "speaker": null,
+      "target": "OSTP/NSF AI Action Plan RFI",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://files.nitrd.gov/90-fr-9088/Meta-AI-RFI-2025.pdf",
+          "title": "Comments of Meta Platforms on the AI Action Plan RFI",
+          "publisher": "Meta",
+          "date": "2025-03-14",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "meta-platforms",
+      "issue": "data-centers",
+      "stance": "support",
+      "date": "2025-03-14",
+      "summary": "Meta asked for removal of energy, infrastructure, and permitting barriers and for shorter approval processes for constructing data centers.",
+      "quote": "Removing energy, infrastructure, and permitting barriers to enable timely and efficient advancement of energy infrastructure to support domestic data center investment and growth.",
+      "speaker": null,
+      "target": "OSTP/NSF AI Action Plan RFI",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://files.nitrd.gov/90-fr-9088/Meta-AI-RFI-2025.pdf",
+          "title": "Comments of Meta Platforms on the AI Action Plan RFI",
+          "publisher": "Meta",
+          "date": "2025-03-14",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "meta-platforms",
+      "issue": "procurement",
+      "stance": "support",
+      "date": "2025-03-14",
+      "summary": "Meta asked the U.S. government to adopt an open-by-default software development policy, including for AI, citing open source models.",
+      "quote": "the U.S. government should adopt an “open by default” software development policy, including related to the utilization of AI.",
+      "speaker": null,
+      "target": "OSTP/NSF AI Action Plan RFI",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://files.nitrd.gov/90-fr-9088/Meta-AI-RFI-2025.pdf",
+          "title": "Comments of Meta Platforms on the AI Action Plan RFI",
+          "publisher": "Meta",
+          "date": "2025-03-14",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "meta-platforms",
+      "issue": "energy",
+      "stance": "conditional",
+      "date": "2026-03-04",
+      "summary": "A White House release listed Meta among signers of the Ratepayer Protection Pledge and quoted Meta on data-center jobs.",
+      "quote": "We’re incredibly proud of the thousands of jobs Meta data centers are creating across the country",
+      "speaker": "Dina Powell McCormick",
+      "target": "Ratepayer Protection Pledge",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.whitehouse.gov/releases/2026/03/president-trump-secures-historic-commitment-to-keep-electricity-costs-down-amid-data-center-boom/",
+          "title": "President Trump Secures Historic Commitment to Keep Electricity Costs Down Amid Data Center Boom",
+          "publisher": "The White House",
+          "date": "2026-03-04",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.whitehouse.gov/fact-sheets/2026/03/fact-sheet-president-donald-j-trump-advances-energy-affordability-with-the-ratepayer-protection-pledge/",
+          "title": "Fact Sheet: President Donald J. Trump Advances Energy Affordability with the Ratepayer Protection Pledge",
+          "publisher": "The White House",
+          "date": "2026-03-04",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "meta-platforms",
+      "issue": "open-source",
+      "stance": "support",
+      "date": "2026-07-24",
+      "summary": "Meta is listed as a signatory of the July 2026 open-weights letter, which says the response to misuse risk is not to prohibit open weights.",
+      "quote": "the right response to this risk is not to prohibit open weights.",
+      "speaker": null,
+      "target": "Open Weights and American AI Leadership letter",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.microsoft.com/en-us/corporate-responsibility/wp-content/uploads/2026/07/open-weight-models-letter_V6.pdf",
+          "title": "Open Weights and American AI Leadership",
+          "publisher": "Microsoft and co-signers",
+          "date": "2026-07-24",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "microsoft",
+      "issue": "licensing",
+      "stance": "support",
+      "date": "2023-05-25",
+      "summary": "Microsoft called for new law and regulation for highly capable AI foundation models, including licensing of those models, implemented by a new government agency.",
+      "quote": "The first will require new regulations and licensing for these models themselves.",
+      "speaker": null,
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://blogs.microsoft.com/on-the-issues/2023/05/25/how-do-we-best-govern-ai/",
+          "title": "How do we best govern AI?",
+          "publisher": "Microsoft",
+          "date": "2023-05-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "microsoft",
+      "issue": "copyright",
+      "stance": "support",
+      "date": "2025-03",
+      "summary": "Microsoft’s Action Plan comment said U.S. AI innovation would halt if training on copyrighted works is not considered fair use.",
+      "quote": "it would grind U.S. AI innovation to a halt if the training of models on copyrighted works is not considered fair use.",
+      "speaker": null,
+      "target": "OSTP/NSF AI Action Plan RFI",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://files.nitrd.gov/90-fr-9088/Microsoft-AI-RFI-2025.pdf",
+          "title": "Microsoft comments on the AI Action Plan RFI",
+          "publisher": "Microsoft",
+          "date": "2025-03",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "microsoft",
+      "issue": "privacy",
+      "stance": "support",
+      "date": "2025-03",
+      "summary": "Microsoft said it has advocated for a comprehensive federal privacy law since 2005.",
+      "quote": "Microsoft has advocated for a comprehensive federal privacy law since 2005",
+      "speaker": null,
+      "target": "OSTP/NSF AI Action Plan RFI",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://files.nitrd.gov/90-fr-9088/Microsoft-AI-RFI-2025.pdf",
+          "title": "Microsoft comments on the AI Action Plan RFI",
+          "publisher": "Microsoft",
+          "date": "2025-03",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "microsoft",
+      "issue": "data-centers",
+      "stance": "support",
+      "date": "2025-03",
+      "summary": "Microsoft recommended that the federal government streamline the federal permitting process.",
+      "quote": "Streamline the federal permitting process to accelerate economic growth.",
+      "speaker": null,
+      "target": "OSTP/NSF AI Action Plan RFI",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://files.nitrd.gov/90-fr-9088/Microsoft-AI-RFI-2025.pdf",
+          "title": "Microsoft comments on the AI Action Plan RFI",
+          "publisher": "Microsoft",
+          "date": "2025-03",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "microsoft",
+      "issue": "open-source",
+      "stance": "support",
+      "date": "2024-04",
+      "summary": "Microsoft’s NTIA comment recommended voluntary risk-based frameworks for release of foundation models and model weights, and said widely available weights can drive open innovation.",
+      "quote": "Developing and adopting voluntary risk-based and outcome-focused frameworks and guidance for the responsible release of foundation models and model weights.",
+      "speaker": null,
+      "target": "NTIA RFC on dual-use foundation models with widely available weights",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.medianama.com/wp-content/uploads/2024/04/NTIA-Microsoft.pdf",
+          "title": "Microsoft comments on NTIA RFC Dual Use Foundation AI Models with Widely Available Model Weights",
+          "publisher": "Microsoft",
+          "date": "2024",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "microsoft",
+      "issue": "open-source",
+      "stance": "support",
+      "date": "2026-07-24",
+      "summary": "Microsoft published an open-weights letter, which it hosts, saying the response to misuse risk is not to prohibit open weights.",
+      "quote": "the right response to this risk is not to prohibit open weights.",
+      "speaker": null,
+      "target": "Open Weights and American AI Leadership letter",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.microsoft.com/en-us/corporate-responsibility/topics/open-weight/",
+          "title": "Open Weights and American AI Leadership",
+          "publisher": "Microsoft",
+          "date": "2026-07-24",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.microsoft.com/en-us/corporate-responsibility/wp-content/uploads/2026/07/open-weight-models-letter_V6.pdf",
+          "title": "Open Weights and American AI Leadership letter PDF",
+          "publisher": "Microsoft and co-signers",
+          "date": "2026-07-24",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "microsoft",
+      "issue": "safety-requirements",
+      "stance": "support",
+      "date": "2026-12-08",
+      "summary": "Microsoft asked for safety regulation, including government evaluations, for advanced frontier models.",
+      "quote": "Adopt safety regulation, including government evaluations, for advanced frontier models.",
+      "speaker": null,
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/",
+          "title": "AI safety can't wait",
+          "publisher": "Microsoft",
+          "date": "2026-12-08",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "microsoft",
+      "issue": "evaluation-auditing",
+      "stance": "support",
+      "date": "2026-12-08",
+      "summary": "Microsoft said that at the true frontier there should be government evaluations as well as self-regulatory controls prior to release.",
+      "quote": "at the true frontier, there should be government evaluations as well as self-regulatory controls prior to release.",
+      "speaker": null,
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/",
+          "title": "AI safety can't wait",
+          "publisher": "Microsoft",
+          "date": "2026-12-08",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "microsoft",
+      "issue": "licensing",
+      "stance": "conditional",
+      "date": "2026-12-08",
+      "summary": "Microsoft asked for explicit legal authority for government to halt and delay release of a model deemed too dangerous, while saying rules should not extend to models outside the true frontier, including the open-weight ecosystem.",
+      "quote": "explicit legal authority for the government to halt and delay the release of a model that is deemed too dangerous",
+      "speaker": null,
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/",
+          "title": "AI safety can't wait",
+          "publisher": "Microsoft",
+          "date": "2026-12-08",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "microsoft",
+      "issue": "open-source",
+      "stance": "support",
+      "date": "2026-12-08",
+      "summary": "Microsoft said frontier safety rules should not be extended to the open-weight ecosystem, because those developers are not resourced for the same regulatory processes.",
+      "quote": "We need to avoid regulations that would burden smaller companies and slow investment in the broader AI ecosystem. For this reason, we should avoid placing this requirement on models that are not at the true frontier, including in the vital open-weight ecosystem.",
+      "speaker": null,
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/",
+          "title": "AI safety can't wait",
+          "publisher": "Microsoft",
+          "date": "2026-12-08",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "microsoft",
+      "issue": "energy",
+      "stance": "conditional",
+      "date": "2026-01-13",
+      "summary": "Microsoft said tech companies should pay their own way for electricity costs they create, and that it would advocate accelerating permitting and interconnection and expanding the grid.",
+      "quote": "tech companies pay their own way for the electricity costs they create.",
+      "speaker": "Brad Smith",
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://blogs.microsoft.com/on-the-issues/2026/01/13/community-first-ai-infrastructure/",
+          "title": "Building Community-First AI Infrastructure",
+          "publisher": "Microsoft",
+          "date": "2026-01-13",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "microsoft",
+      "issue": "data-centers",
+      "stance": "support",
+      "date": "2026-01-13",
+      "summary": "Microsoft said it would advocate policies focused on accelerating project permitting and interconnection of electricity projects.",
+      "quote": "accelerating project permitting and interconnection of electricity projects",
+      "speaker": "Brad Smith",
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://blogs.microsoft.com/on-the-issues/2026/01/13/community-first-ai-infrastructure/",
+          "title": "Building Community-First AI Infrastructure",
+          "publisher": "Microsoft",
+          "date": "2026-01-13",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "microsoft",
+      "issue": "evaluation-auditing",
+      "stance": "conditional",
+      "date": "2026-05-05",
+      "summary": "Microsoft announced agreements with CAISI and the UK AI Security Institute for collaborative testing of Microsoft frontier models. The post describes voluntary collaboration, not a statutory audit mandate.",
+      "quote": "collaborative work to test Microsoft’s frontier models, assess safeguards, and help mitigate national security and large-scale public safety risks.",
+      "speaker": null,
+      "target": "CAISI and AISI agreements",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://blogs.microsoft.com/on-the-issues/2026/05/05/advancing-ai-evaluation-with-the-center-for-ai-standards-us-and-innovation-and-the-ai-security-institute-uk/",
+          "title": "Advancing AI evaluation with CAISI and the AI Security Institute",
+          "publisher": "Microsoft",
+          "date": "2026-05-05",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "microsoft",
+      "issue": "energy",
+      "stance": "conditional",
+      "date": "2026-03-04",
+      "summary": "Brad Smith called the Ratepayer Protection Pledge an important step toward keeping data centers from raising consumer electricity prices.",
+      "quote": "The Ratepayer Protection Pledge is an important step.",
+      "speaker": "Brad Smith",
+      "target": "Ratepayer Protection Pledge",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.whitehouse.gov/releases/2026/03/president-trump-secures-historic-commitment-to-keep-electricity-costs-down-amid-data-center-boom/",
+          "title": "President Trump Secures Historic Commitment to Keep Electricity Costs Down Amid Data Center Boom",
+          "publisher": "The White House",
+          "date": "2026-03-04",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "amazon",
+      "issue": "evaluation-auditing",
+      "stance": "oppose",
+      "date": "2025-03",
+      "summary": "Amazon recommended that the administration keep government capacity to evaluate advanced models for national security risks with the private sector on a voluntary basis.",
+      "quote": "collaborate with the private sector on a voluntary basis to evaluate advanced models for potential national security risks.",
+      "speaker": null,
+      "target": "OSTP/NSF AI Action Plan RFI",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://files.nitrd.gov/90-fr-9088/Amazon-AI-RFI-2025.pdf",
+          "title": "Comments of Amazon on the AI Action Plan RFI",
+          "publisher": "Amazon",
+          "date": "2025-03",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "amazon",
+      "issue": "energy",
+      "stance": "support",
+      "date": "2025-03",
+      "summary": "Amazon supported accelerating and streamlining federal permitting for energy infrastructure to build out the grid for AI and other electrification.",
+      "quote": "We support efforts to accelerate and streamline federal permitting for energy infrastructure",
+      "speaker": null,
+      "target": "OSTP/NSF AI Action Plan RFI",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://files.nitrd.gov/90-fr-9088/Amazon-AI-RFI-2025.pdf",
+          "title": "Comments of Amazon on the AI Action Plan RFI",
+          "publisher": "Amazon",
+          "date": "2025-03",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "amazon",
+      "issue": "procurement",
+      "stance": "support",
+      "date": "2025-03",
+      "summary": "Amazon said purchasing officials should be directed to use flexible commercial contracting methods for AI to the greatest extent practicable.",
+      "quote": "government purchasing officials should be directed to use these methods to the greatest extent practicable.",
+      "speaker": null,
+      "target": "OSTP/NSF AI Action Plan RFI",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://files.nitrd.gov/90-fr-9088/Amazon-AI-RFI-2025.pdf",
+          "title": "Comments of Amazon on the AI Action Plan RFI",
+          "publisher": "Amazon",
+          "date": "2025-03",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "amazon",
+      "issue": "privacy",
+      "stance": "support",
+      "date": "2026",
+      "summary": "Amazon’s positions page says it supports U.S. federal privacy legislation covering transparency, access, deletion, and limits on sale of personal data.",
+      "quote": "We support U.S. federal privacy legislation that requires transparency, access to one's own personal information, and the ability to delete personal information",
+      "speaker": null,
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.aboutamazon.com/about-us/our-positions",
+          "title": "Our Positions",
+          "publisher": "Amazon",
+          "date": "2026",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "amazon",
+      "issue": "procurement",
+      "stance": "support",
+      "date": "2026",
+      "summary": "Amazon’s positions page says it will continue to provide governments and public safety agencies access to advanced technology, including AI.",
+      "quote": "We will continue to provide governments and public safety agencies access to the most advanced technology and other commercial innovations.",
+      "speaker": null,
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.aboutamazon.com/about-us/our-positions",
+          "title": "Our Positions",
+          "publisher": "Amazon",
+          "date": "2026",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "amazon",
+      "issue": "defense",
+      "stance": "conditional",
+      "date": "2026",
+      "summary": "AWS’s responsible AI policy prohibits customers from using AI services to perform a lethal function in a weapon without human authorization or control.",
+      "quote": "to perform a lethal function in a weapon without human authorization or control.",
+      "speaker": null,
+      "target": "AWS Responsible AI Policy",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://aws.amazon.com/ai/responsible-ai/policy/",
+          "title": "AWS Responsible AI Policy",
+          "publisher": "Amazon Web Services",
+          "date": "2026",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "amazon",
+      "issue": "energy",
+      "stance": "conditional",
+      "date": "2026-03-04",
+      "summary": "AWS CEO Matt Garman said Amazon signed the Ratepayer Protection Pledge.",
+      "quote": "Amazon is proud to have signed the Ratepayer Protection Pledge at the White House.",
+      "speaker": "Matt Garman",
+      "target": "Ratepayer Protection Pledge",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.whitehouse.gov/releases/2026/03/president-trump-secures-historic-commitment-to-keep-electricity-costs-down-amid-data-center-boom/",
+          "title": "President Trump Secures Historic Commitment to Keep Electricity Costs Down Amid Data Center Boom",
+          "publisher": "The White House",
+          "date": "2026-03-04",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "amazon",
+      "issue": "data-centers",
+      "stance": "support",
+      "date": "2025-08-19",
+      "summary": "Amazon welcomed the AI Action Plan and said the United States must prioritize deployment of energy and infrastructure to support data center growth.",
+      "quote": "the U.S. must prioritize the deployment of energy and infrastructure to support data center growth.",
+      "speaker": null,
+      "target": "America’s AI Action Plan",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.aboutamazon.com/news/policy-news-views/amazon-welcomes-the-white-houses-ai-action-plan",
+          "title": "Amazon welcomes the White House’s AI Action Plan",
+          "publisher": "Amazon",
+          "date": "2025-08-19",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "amazon",
+      "issue": "open-source",
+      "stance": "support",
+      "date": "2026-07-24",
+      "summary": "Amazon is listed as a signatory of the July 2026 open-weights letter.",
+      "quote": "the right response to this risk is not to prohibit open weights.",
+      "speaker": null,
+      "target": "Open Weights and American AI Leadership letter",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.microsoft.com/en-us/corporate-responsibility/wp-content/uploads/2026/07/open-weight-models-letter_V6.pdf",
+          "title": "Open Weights and American AI Leadership",
+          "publisher": "Microsoft and co-signers",
+          "date": "2026-07-24",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "nvidia",
+      "issue": "open-source",
+      "stance": "support",
+      "date": "2026-07-24",
+      "summary": "NVIDIA’s open-weights paper, matching the July 2026 letter text, said policymakers should avoid premature restrictions on open models.",
+      "quote": "keeping the frontier plural by avoiding premature restrictions on open models that stifle competition or drive innovation overseas.",
+      "speaker": null,
+      "target": "Open Weights and American AI Leadership",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://images.nvidia.com/pdf/Open-Weights-and-American-AI-Leadership.pdf",
+          "title": "Open Weights and American AI Leadership",
+          "publisher": "NVIDIA",
+          "date": "2026-07-24",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "nvidia",
+      "issue": "open-source",
+      "stance": "support",
+      "date": "2026-03-25",
+      "summary": "NVIDIA’s blog quoted Jensen Huang saying the choice is not proprietary versus open, but proprietary and open.",
+      "quote": "Proprietary versus open is not a thing. It’s proprietary and open.",
+      "speaker": "Jensen Huang",
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://blogs.nvidia.com/blog/ai-future-open-and-proprietary/",
+          "title": "The Future of AI Is Open and Proprietary",
+          "publisher": "NVIDIA",
+          "date": "2026-03-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "nvidia",
+      "issue": "open-source",
+      "stance": "support",
+      "date": "2026",
+      "summary": "NVIDIA’s open-source page quotes Jensen Huang calling open models the lifeblood of innovation.",
+      "quote": "Open models are the lifeblood of innovation and the engine of global participation in the AI revolution — for students, scientists, startups and entire industries.",
+      "speaker": "Jensen Huang",
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://opensource.nvidia.com/en-us/",
+          "title": "Open Source Projects, Technologies, and Organizations",
+          "publisher": "NVIDIA",
+          "date": "2026",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "apple",
+      "issue": "copyright",
+      "stance": "conditional",
+      "date": "2026",
+      "summary": "Apple’s training-data page says Apple Foundation Models use data licensed or purchased from third parties, and that Applebot respects robots.txt directives limiting crawl or training use. The page does not state a fair-use legal position.",
+      "quote": "data licensed or purchased from third parties, open-sourced data, data obtained through user studies, and synthetic data.",
+      "speaker": null,
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.apple.com/legal/ai-regulations/training-data/",
+          "title": "Apple Intelligence and training data",
+          "publisher": "Apple",
+          "date": "2026",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "palantir",
+      "issue": "procurement",
+      "stance": "support",
+      "date": "2025-03-15",
+      "summary": "Palantir said complying with federal commercial-item rules should include prioritizing procurement of modifiable commercial products over custom development.",
+      "quote": "Complying with FASA should include prioritizing procurement of modifiable commercial products over custom development",
+      "speaker": null,
+      "target": "OSTP/NSF AI Action Plan RFI",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://files.nitrd.gov/90-fr-9088/Palantir-AI-RFI-2025.pdf",
+          "title": "Palantir response to the AI Action Plan RFI",
+          "publisher": "Palantir",
+          "date": "2025-03-15",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "palantir",
+      "issue": "evaluation-auditing",
+      "stance": "conditional",
+      "date": "2025-03-15",
+      "summary": "Palantir asked the Administration to prioritize dedicated testing and evaluation capabilities that can validate AI system performance prior to general release for government use.",
+      "quote": "the Administration should prioritize establishing dedicated T&E capabilities for AI systems that are able to validate performance prior to general release",
+      "speaker": null,
+      "target": "OSTP/NSF AI Action Plan RFI",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://files.nitrd.gov/90-fr-9088/Palantir-AI-RFI-2025.pdf",
+          "title": "Palantir response to the AI Action Plan RFI",
+          "publisher": "Palantir",
+          "date": "2025-03-15",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "palantir",
+      "issue": "open-source",
+      "stance": "support",
+      "date": "2026-07-24",
+      "summary": "Palantir is listed as a signatory of the July 2026 open-weights letter.",
+      "quote": "the right response to this risk is not to prohibit open weights.",
+      "speaker": null,
+      "target": "Open Weights and American AI Leadership letter",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.microsoft.com/en-us/corporate-responsibility/wp-content/uploads/2026/07/open-weight-models-letter_V6.pdf",
+          "title": "Open Weights and American AI Leadership",
+          "publisher": "Microsoft and co-signers",
+          "date": "2026-07-24",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "ibm",
+      "issue": "copyright",
+      "stance": "support",
+      "date": "2025-02-28",
+      "summary": "IBM’s Action Plan comment asked policymakers to preserve companies’ ability to rely on fair use for AI training and development.",
+      "quote": "the ability of American companies to rely on flexible and reasonable IP frameworks, such as the fair use doctrine, for AI training and development.",
+      "speaker": "Ryan Hagemann",
+      "target": "OSTP/NSF AI Action Plan RFI",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://files.nitrd.gov/90-fr-9088/Ryan-Hagemann-IBM-AI-RFI-2025.pdf",
+          "title": "IBM response to the AI Action Plan RFI",
+          "publisher": "IBM",
+          "date": "2025-02-28",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "ibm",
+      "issue": "open-source",
+      "stance": "support",
+      "date": "2025-02-28",
+      "summary": "IBM said open source AI plays a critical role in keeping the American technology sector competitive, and listed accelerating adoption of American open source AI as a priority.",
+      "quote": "open source AI plays a critical role in accelerating the American technology sector’s ability to remain on the cutting edge of innovation relative to foreign competitors.",
+      "speaker": "Ryan Hagemann",
+      "target": "OSTP/NSF AI Action Plan RFI",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://files.nitrd.gov/90-fr-9088/Ryan-Hagemann-IBM-AI-RFI-2025.pdf",
+          "title": "IBM response to the AI Action Plan RFI",
+          "publisher": "IBM",
+          "date": "2025-02-28",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "ibm",
+      "issue": "evaluation-auditing",
+      "stance": "oppose",
+      "date": "2025-02-28",
+      "summary": "IBM said federal AI legislation should refrain from mandating third-party AI audits and instead use lighter transparency and documentation requirements.",
+      "quote": "Such legislation should refrain from mandating third-party AI audits and instead focus on light touch requirements to improve transparency and documentation",
+      "speaker": "Ryan Hagemann",
+      "target": "OSTP/NSF AI Action Plan RFI",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://files.nitrd.gov/90-fr-9088/Ryan-Hagemann-IBM-AI-RFI-2025.pdf",
+          "title": "IBM response to the AI Action Plan RFI",
+          "publisher": "IBM",
+          "date": "2025-02-28",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "ibm",
+      "issue": "safety-requirements",
+      "stance": "conditional",
+      "date": "2023-05-16",
+      "summary": "IBM’s Christina Montgomery urged Congress to regulate deployment of AI in specific use cases, not the technology itself.",
+      "quote": "This means establishing rules to govern the deployment of AI in specific use-cases, not regulating the technology itself.",
+      "speaker": "Christina Montgomery",
+      "target": "Senate Judiciary hearing, May 16, 2023",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.judiciary.senate.gov/imo/media/doc/2023-05-16%20-%20Testimony%20-%20Montgomery.pdf",
+          "title": "Testimony of Christina Montgomery",
+          "publisher": "U.S. Senate Committee on the Judiciary",
+          "date": "2023-05-16",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "ibm",
+      "issue": "safety-requirements",
+      "stance": "conditional",
+      "date": "2026-02-24",
+      "summary": "IBM’s policy blog called for precision regulation: targeted policies that increase company responsibilities for trustworthy AI, without one-size-fits-all rules.",
+      "quote": "We support targeted policies that would increase the responsibilities for companies to develop and operate trustworthy AI.",
+      "speaker": null,
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.ibm.com/policy/blog/ai-precision-regulation",
+          "title": "Precision Regulation for Artificial Intelligence",
+          "publisher": "IBM",
+          "date": "2026-02-24",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "ibm",
+      "issue": "open-source",
+      "stance": "support",
+      "date": "2026-07-24",
+      "summary": "IBM is listed as a signatory of the July 2026 open-weights letter.",
+      "quote": "the right response to this risk is not to prohibit open weights.",
+      "speaker": null,
+      "target": "Open Weights and American AI Leadership letter",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.microsoft.com/en-us/corporate-responsibility/wp-content/uploads/2026/07/open-weight-models-letter_V6.pdf",
+          "title": "Open Weights and American AI Leadership",
+          "publisher": "Microsoft and co-signers",
+          "date": "2026-07-24",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "xai",
+      "issue": "energy",
+      "stance": "conditional",
+      "date": "2026-03-04",
+      "summary": "A White House release listed xAI among Ratepayer Protection Pledge signers and quoted a commitment to develop 1.2 gigawatts of power for its supercomputer.",
+      "quote": "xAI will therefore commit to develop 1.2 gigawatts of power as our supercomputer’s primary power source",
+      "speaker": "xAI",
+      "target": "Ratepayer Protection Pledge",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.whitehouse.gov/releases/2026/03/president-trump-secures-historic-commitment-to-keep-electricity-costs-down-amid-data-center-boom/",
+          "title": "President Trump Secures Historic Commitment to Keep Electricity Costs Down Amid Data Center Boom",
+          "publisher": "The White House",
+          "date": "2026-03-04",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.whitehouse.gov/fact-sheets/2026/03/fact-sheet-president-donald-j-trump-advances-energy-affordability-with-the-ratepayer-protection-pledge/",
+          "title": "Fact Sheet: President Donald J. Trump Advances Energy Affordability with the Ratepayer Protection Pledge",
+          "publisher": "The White House",
+          "date": "2026-03-04",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "a16z",
+      "issue": "copyright",
+      "stance": "support",
+      "date": "2025-03-14",
+      "summary": "a16z asked the Justice Department to consider filing statements of interest saying model training is fair use.",
+      "quote": "explaining to the court that model training is fair use because it is transformative, uses no more data than necessary to train the models, and poses no risk to the market for the original work.",
+      "speaker": null,
+      "target": "OSTP/NSF AI Action Plan RFI",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://files.nitrd.gov/90-fr-9088/AHCapitalManagement-AI-RFI-2025.pdf",
+          "title": "AH Capital Management response to the AI Action Plan RFI",
+          "publisher": "Andreessen Horowitz",
+          "date": "2025-03-14",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "a16z",
+      "issue": "safety-requirements",
+      "stance": "oppose",
+      "date": "2025-03-14",
+      "summary": "a16z asked the Action Plan to regulate harm rather than models, and said restrictions should target gaps in existing law rather than the model level.",
+      "quote": "Adopt a position of regulating harm rather than models;",
+      "speaker": null,
+      "target": "OSTP/NSF AI Action Plan RFI",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://files.nitrd.gov/90-fr-9088/AHCapitalManagement-AI-RFI-2025.pdf",
+          "title": "AH Capital Management response to the AI Action Plan RFI",
+          "publisher": "Andreessen Horowitz",
+          "date": "2025-03-14",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "a16z",
+      "issue": "energy",
+      "stance": "support",
+      "date": "2025-03-14",
+      "summary": "a16z said smaller AI companies will require access to affordable energy to compete.",
+      "quote": "Little Tech will require access to affordable energy to maintain its ability to compete in the AI-driven economy.",
+      "speaker": null,
+      "target": "OSTP/NSF AI Action Plan RFI",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://files.nitrd.gov/90-fr-9088/AHCapitalManagement-AI-RFI-2025.pdf",
+          "title": "AH Capital Management response to the AI Action Plan RFI",
+          "publisher": "Andreessen Horowitz",
+          "date": "2025-03-14",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "a16z",
+      "issue": "open-source",
+      "stance": "support",
+      "date": "2023-06-06",
+      "summary": "Marc Andreessen’s essay argued that some calls for AI regulation would create barriers protecting incumbent vendors from startup and open source competition.",
+      "quote": "regulatory barriers are erected that form a cartel of government-blessed AI vendors protected from new startup and open source competition",
+      "speaker": "Marc Andreessen",
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://a16z.com/ai-will-save-the-world/",
+          "title": "Why AI Will Save the World",
+          "publisher": "Andreessen Horowitz",
+          "date": "2023-06-06",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "a16z",
+      "issue": "open-source",
+      "stance": "support",
+      "date": "2026-07-24",
+      "summary": "Andreessen Horowitz is listed as a signatory of the July 2026 open-weights letter.",
+      "quote": "the right response to this risk is not to prohibit open weights.",
+      "speaker": null,
+      "target": "Open Weights and American AI Leadership letter",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.microsoft.com/en-us/corporate-responsibility/wp-content/uploads/2026/07/open-weight-models-letter_V6.pdf",
+          "title": "Open Weights and American AI Leadership",
+          "publisher": "Microsoft and co-signers",
+          "date": "2026-07-24",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "google",
+      "issue": "open-source",
+      "stance": "support",
+      "date": "2026-07-24",
+      "summary": "Google is listed as a signatory of the July 2026 open-weights letter.",
+      "quote": "the right response to this risk is not to prohibit open weights.",
+      "speaker": null,
+      "target": "Open Weights and American AI Leadership letter",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.microsoft.com/en-us/corporate-responsibility/wp-content/uploads/2026/07/open-weight-models-letter_V6.pdf",
+          "title": "Open Weights and American AI Leadership",
+          "publisher": "Microsoft and co-signers",
+          "date": "2026-07-24",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "openai",
+      "issue": "open-source",
+      "stance": "support",
+      "date": "2026-07-24",
+      "summary": "OpenAI is listed as a signatory of the July 2026 open-weights letter.",
+      "quote": "the right response to this risk is not to prohibit open weights.",
+      "speaker": null,
+      "target": "Open Weights and American AI Leadership letter",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.microsoft.com/en-us/corporate-responsibility/wp-content/uploads/2026/07/open-weight-models-letter_V6.pdf",
+          "title": "Open Weights and American AI Leadership",
+          "publisher": "Microsoft and co-signers",
+          "date": "2026-07-24",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "microsoft",
+      "issue": "kids-safety",
+      "stance": "conditional",
+      "date": "2025-03",
+      "summary": "Microsoft urged Congress to pass the TAKE IT DOWN Act, which addresses nonconsensual intimate imagery, including AI-generated content. That is a content rule affecting minors and others, not a general chatbot-safety statute.",
+      "quote": "We urge Congress to pass and the President to sign the TAKE IT DOWN Act into law.",
+      "speaker": null,
+      "target": "TAKE IT DOWN Act",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://files.nitrd.gov/90-fr-9088/Microsoft-AI-RFI-2025.pdf",
+          "title": "Microsoft comments on the AI Action Plan RFI",
+          "publisher": "Microsoft",
+          "date": "2025-03",
+          "kind": "primary"
+        }
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "meta-action-plan-fair-use-clarification",
+      "entity": "meta-platforms",
+      "issue": "copyright",
+      "request": "Clarify by executive order, agency report, or other statement that using publicly available data to train models is fair use.",
+      "date": "2025-03-14",
+      "vehicle": "America’s AI Action Plan",
+      "recipients": [
+        "Office of Science and Technology Policy"
+      ],
+      "supporters": [
+        "meta-platforms"
+      ],
+      "opponents": [],
+      "requestQuote": "the Administration should clarify that the use of publicly available data to train models is unequivocally fair use, through an Executive Order, an agency report, or other statement.",
+      "originalText": null,
+      "finalText": null,
+      "amendments": [],
+      "textOutcome": "unknown",
+      "stage": "implemented",
+      "outcomeSummary": "The July 2025 AI Action Plan text extracted for this review contains neither the phrase “fair use” nor the word “copyright.” The Copyright Office’s May 2025 pre-publication training report said government intervention would be premature. No fetched source shows an executive order adopting Meta’s requested clarification.",
+      "causation": "The Action Plan’s silence on fair use is documented in the extracted text. That silence does not show whether Meta’s comment affected the plan.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://files.nitrd.gov/90-fr-9088/Meta-AI-RFI-2025.pdf",
+          "title": "Comments of Meta Platforms on the AI Action Plan RFI",
+          "publisher": "Meta",
+          "date": "2025-03-14",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.whitehouse.gov/wp-content/uploads/2025/07/Americas-AI-Action-Plan.pdf",
+          "title": "America’s AI Action Plan",
+          "publisher": "The White House",
+          "date": "2025-07",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.copyright.gov/ai/Copyright-and-Artificial-Intelligence-Part-3-Generative-AI-Training-Report-Pre-Publication-Version.pdf",
+          "title": "Copyright and Artificial Intelligence, Part 3: Generative AI Training, pre-publication",
+          "publisher": "U.S. Copyright Office",
+          "date": "2025-05",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "openai-action-plan-freedom-to-learn",
+      "entity": "openai",
+      "issue": "copyright",
+      "request": "Adopt a copyright strategy that protects transformative training uses under the fair use doctrine.",
+      "date": "2025-03-13",
+      "vehicle": "America’s AI Action Plan",
+      "recipients": [
+        "Office of Science and Technology Policy"
+      ],
+      "supporters": [
+        "openai"
+      ],
+      "opponents": [],
+      "requestQuote": "American copyright law, including the longstanding fair use doctrine, protects the transformative uses of existing works, ensuring that innovators have a balanced and predictable framework for experimentation and entrepreneurship.",
+      "originalText": null,
+      "finalText": null,
+      "amendments": [],
+      "textOutcome": "unknown",
+      "stage": "implemented",
+      "outcomeSummary": "The extracted July 2025 Action Plan text does not use the words “fair use” or “copyright.” Whether a separate copyright strategy was adopted is not shown in the sources fetched for this file.",
+      "causation": "No fetched source attributes Action Plan copyright language to OpenAI, and the extracted plan text contains no copyright section.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://cdn.openai.com/global-affairs/ostp-rfi/ec680b75-d539-4653-b297-8bcf6e5f7686/openai-response-ostp-nsf-rfi-notice-request-for-information-on-the-development-of-an-artificial-intelligence-ai-action-plan.pdf",
+          "title": "OpenAI response to the AI Action Plan RFI",
+          "publisher": "OpenAI",
+          "date": "2025-03-13",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.whitehouse.gov/wp-content/uploads/2025/07/Americas-AI-Action-Plan.pdf",
+          "title": "America’s AI Action Plan",
+          "publisher": "The White House",
+          "date": "2025-07",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "anthropic-federal-land-for-data-centers",
+      "entity": "anthropic",
+      "issue": "data-centers",
+      "request": "Explore using federal real estate to co-locate power generation and next-generation data centers.",
+      "date": "2025-03-06",
+      "vehicle": "America’s AI Action Plan",
+      "recipients": [
+        "Office of Science and Technology Policy"
+      ],
+      "supporters": [
+        "anthropic"
+      ],
+      "opponents": [],
+      "requestQuote": "Explore opportunities to leverage federal real estate for co-locating power generation facilities and next-generation data centers.",
+      "originalText": null,
+      "finalText": "Make Federal lands available for data center construction and the construction of power generation infrastructure for those data centers by directing agencies with significant land portfolios to identify sites suited to large-scale development.",
+      "amendments": [],
+      "textOutcome": "partial",
+      "stage": "implemented",
+      "outcomeSummary": "The July 2025 Action Plan directs agencies to make federal lands available for data center construction and related power generation. Anthropic had asked the government to explore co-locating power and data centers on federal real estate. The plan’s wording is broader than Anthropic’s request and does not cite Anthropic.",
+      "causation": "The Action Plan contains a federal-lands directive. No fetched source says Anthropic’s comment caused that directive.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://files.nitrd.gov/90-fr-9088/Anthropic-AI-RFI-2025.pdf",
+          "title": "Anthropic response to the AI Action Plan RFI",
+          "publisher": "Anthropic",
+          "date": "2025-03-06",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.whitehouse.gov/wp-content/uploads/2025/07/Americas-AI-Action-Plan.pdf",
+          "title": "America’s AI Action Plan",
+          "publisher": "The White House",
+          "date": "2025-07",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "company-requests-faster-ai-procurement",
+      "entity": "openai",
+      "issue": "procurement",
+      "request": "Give agencies quicker routes to procure and deploy frontier AI.",
+      "date": "2025-03-13",
+      "vehicle": "America’s AI Action Plan",
+      "recipients": [
+        "Office of Science and Technology Policy"
+      ],
+      "supporters": [
+        "openai",
+        "anthropic",
+        "amazon",
+        "google",
+        "palantir"
+      ],
+      "opponents": [],
+      "requestQuote": "agencies must also have quicker, more direct routes to procure and deploy frontier AI",
+      "originalText": null,
+      "finalText": "Create an AI procurement toolbox managed by the General Services Administration (GSA), in coordination with OMB, that facilitates uniformity across the Federal enterprise to the greatest extent practicable.",
+      "amendments": [],
+      "textOutcome": "partial",
+      "stage": "implemented",
+      "outcomeSummary": "The Action Plan calls for a GSA AI procurement toolbox so agencies can choose among models. That is a procurement mechanism. It is not the same sentence as OpenAI’s request for quicker routes to deploy frontier AI. Anthropic later said agencies can buy Claude through a GSA OneGov discount.",
+      "causation": "The Action Plan includes a procurement toolbox. No fetched source says a company comment caused that recommendation. Anthropic’s later OneGov post describes a purchasing channel, not proof that the 2025 request produced it.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://cdn.openai.com/global-affairs/ostp-rfi/ec680b75-d539-4653-b297-8bcf6e5f7686/openai-response-ostp-nsf-rfi-notice-request-for-information-on-the-development-of-an-artificial-intelligence-ai-action-plan.pdf",
+          "title": "OpenAI response to the AI Action Plan RFI",
+          "publisher": "OpenAI",
+          "date": "2025-03-13",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.whitehouse.gov/wp-content/uploads/2025/07/Americas-AI-Action-Plan.pdf",
+          "title": "America’s AI Action Plan",
+          "publisher": "The White House",
+          "date": "2025-07",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.anthropic.com/news/expanding-partnership-gsa",
+          "title": "Expanding partnership with GSA",
+          "publisher": "Anthropic",
+          "date": "2026-10-27",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "company-requests-streamlined-permitting",
+      "entity": "microsoft",
+      "issue": "data-centers",
+      "request": "Streamline federal permitting to accelerate economic growth and energy and data-center buildout.",
+      "date": "2025-03",
+      "vehicle": "America’s AI Action Plan",
+      "recipients": [
+        "Office of Science and Technology Policy"
+      ],
+      "supporters": [
+        "microsoft",
+        "openai",
+        "meta-platforms",
+        "amazon",
+        "anthropic",
+        "google"
+      ],
+      "opponents": [],
+      "requestQuote": "Streamline the federal permitting process to accelerate economic growth.",
+      "originalText": null,
+      "finalText": "Create Streamlined Permitting for Data Centers, Semiconductor Manufacturing Facilities, and Energy Infrastructure while Guaranteeing Security",
+      "amendments": [],
+      "textOutcome": "partial",
+      "stage": "implemented",
+      "outcomeSummary": "The Action Plan includes a section titled around streamlined permitting for data centers, semiconductor facilities, and energy infrastructure. Several company comments had asked for faster permitting. The plan does not attribute the section to those comments.",
+      "causation": "Alignment between company requests and the Action Plan heading is documented. Causation is not.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://files.nitrd.gov/90-fr-9088/Microsoft-AI-RFI-2025.pdf",
+          "title": "Microsoft comments on the AI Action Plan RFI",
+          "publisher": "Microsoft",
+          "date": "2025-03",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.whitehouse.gov/wp-content/uploads/2025/07/Americas-AI-Action-Plan.pdf",
+          "title": "America’s AI Action Plan",
+          "publisher": "The White House",
+          "date": "2025-07",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "openai-permanently-authorize-caissi",
+      "entity": "openai",
+      "issue": "evaluation-auditing",
+      "request": "Permanently authorize and fund CAISSI.",
+      "date": "2026-12-17",
+      "vehicle": "Commerce, Justice, Science appropriations",
+      "recipients": [
+        "House and Senate appropriations"
+      ],
+      "supporters": [
+        "openai"
+      ],
+      "opponents": [],
+      "requestQuote": "We strongly support the work of CAISSI, additional funding for CAISSI, and legislation to permanently authorize CAISSI.",
+      "originalText": null,
+      "finalText": null,
+      "amendments": [],
+      "textOutcome": "pending",
+      "stage": "none",
+      "outcomeSummary": "As of OpenAI’s December 17, 2026 letter, the company was still asking Congress to fund and permanently authorize CAISSI. The letter does not say that authorization had been enacted. This review did not locate a statute completing that request.",
+      "causation": "The letter documents OpenAI’s request. It does not document a legislative outcome.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://cdn.openai.com/pdf/20261217-letter-to-cjs-approps-re-caissi.pdf",
+          "title": "OpenAI letter on CAISSI appropriations",
+          "publisher": "OpenAI",
+          "date": "2026-12-17",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "a16z-doj-fair-use-statements",
+      "entity": "a16z",
+      "issue": "copyright",
+      "request": "Have the Justice Department file statements of interest saying model training is fair use.",
+      "date": "2025-03-14",
+      "vehicle": "America’s AI Action Plan",
+      "recipients": [
+        "Office of Science and Technology Policy",
+        "Department of Justice"
+      ],
+      "supporters": [
+        "a16z"
+      ],
+      "opponents": [],
+      "requestQuote": "the Department of Justice should consider filing statements of interest in pending AI copyright litigation, explaining to the court that model training is fair use",
+      "originalText": null,
+      "finalText": null,
+      "amendments": [],
+      "textOutcome": "unknown",
+      "stage": "none",
+      "outcomeSummary": "The Action Plan text extracted for this review does not mention fair use or copyright. No fetched source shows whether the Justice Department filed the statements a16z requested.",
+      "causation": "The request is documented in a16z’s comment. The outcome of that request is not documented in the sources fetched here.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://files.nitrd.gov/90-fr-9088/AHCapitalManagement-AI-RFI-2025.pdf",
+          "title": "AH Capital Management response to the AI Action Plan RFI",
+          "publisher": "Andreessen Horowitz",
+          "date": "2025-03-14",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.whitehouse.gov/wp-content/uploads/2025/07/Americas-AI-Action-Plan.pdf",
+          "title": "America’s AI Action Plan",
+          "publisher": "The White House",
+          "date": "2025-07",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "anthropic-50-gigawatts-by-2027",
+      "entity": "anthropic",
+      "issue": "energy",
+      "request": "Set a national target to build 50 additional gigawatts of power for the AI industry by 2027.",
+      "date": "2025-03-06",
+      "vehicle": "America’s AI Action Plan",
+      "recipients": [
+        "Office of Science and Technology Policy"
+      ],
+      "supporters": [
+        "anthropic"
+      ],
+      "opponents": [],
+      "requestQuote": "build 50 additional gigawatts of power dedicated to the AI industry by 2027.",
+      "originalText": null,
+      "finalText": null,
+      "amendments": [],
+      "textOutcome": "unknown",
+      "stage": "implemented",
+      "outcomeSummary": "The extracted July 2025 Action Plan text does not contain the word “gigawatt” and does not state a target of 50 additional gigawatts by 2027. A separate sentence says the United States should investigate ways for large power consumers to manage consumption and unlock additional power on the system. That sentence is not the target Anthropic requested.",
+      "causation": "Anthropic’s request is documented. Whether the government adopted a 50-gigawatt target is not established by the sources used for this record.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://files.nitrd.gov/90-fr-9088/Anthropic-AI-RFI-2025.pdf",
+          "title": "Anthropic response to the AI Action Plan RFI",
+          "publisher": "Anthropic",
+          "date": "2025-03-06",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.whitehouse.gov/wp-content/uploads/2025/07/Americas-AI-Action-Plan.pdf",
+          "title": "America’s AI Action Plan",
+          "publisher": "The White House",
+          "date": "2025-07",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "copyright-office-premature-intervention",
+      "entity": "openai",
+      "issue": "copyright",
+      "request": "Treat AI training as fair use rather than requiring a new license.",
+      "date": "2023-10-30",
+      "vehicle": "Copyright Office report on generative AI training",
+      "recipients": [
+        "U.S. Copyright Office"
+      ],
+      "supporters": [
+        "openai",
+        "meta-platforms",
+        "google"
+      ],
+      "opponents": [],
+      "requestQuote": "OpenAI believes that the training of AI models qualifies as a fair use",
+      "originalText": null,
+      "finalText": "the Office believes government intervention would be premature at this time.",
+      "amendments": [],
+      "textOutcome": "partial",
+      "stage": "none",
+      "outcomeSummary": "The Copyright Office’s May 2025 pre-publication report said fair use remains case-specific in pending cases and that government intervention would be premature, while licensing markets continue to develop. The report did not adopt a blanket rule that training is fair use.",
+      "causation": "The report discusses commenter views. It does not say OpenAI’s comment determined the Office’s conclusion.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://downloads.regulations.gov/COLC-2023-0006-8906/attachment_1.pdf",
+          "title": "OpenAI comments on Copyright Office NOI",
+          "publisher": "OpenAI",
+          "date": "2023-10-30",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.copyright.gov/ai/Copyright-and-Artificial-Intelligence-Part-3-Generative-AI-Training-Report-Pre-Publication-Version.pdf",
+          "title": "Copyright and Artificial Intelligence, Part 3, pre-publication",
+          "publisher": "U.S. Copyright Office",
+          "date": "2025-05",
+          "kind": "primary"
+        }
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "meta-open-source-vs-action-plan",
+      "title": "Meta’s open-source request and the Action Plan’s open-weight section",
+      "issue": "open-source",
+      "entity": "meta-platforms",
+      "left": {
+        "label": "Meta AI Action Plan comment",
+        "date": "2025-03-14",
+        "text": "protecting and promoting open source AI",
+        "source": {
+          "url": "https://files.nitrd.gov/90-fr-9088/Meta-AI-RFI-2025.pdf",
+          "title": "Comments of Meta Platforms on the AI Action Plan RFI",
+          "publisher": "Meta",
+          "date": "2025-03-14",
+          "kind": "primary"
+        }
+      },
+      "right": {
+        "label": "America’s AI Action Plan",
+        "date": "2025-07",
+        "text": "Open-source and open-weight AI models are made freely available by developers for anyone in the world to download and modify.",
+        "source": {
+          "url": "https://www.whitehouse.gov/wp-content/uploads/2025/07/Americas-AI-Action-Plan.pdf",
+          "title": "America’s AI Action Plan",
+          "publisher": "The White House",
+          "date": "2025-07",
+          "kind": "primary"
+        }
+      },
+      "change": "other",
+      "authorship": "not-documented",
+      "authorshipNote": "The Action Plan encourages open-source and open-weight models. It does not say Meta wrote that section.",
+      "note": "Meta asked the plan to protect and promote open source AI. The published plan says open-weight models have unique value for innovation. The texts address the same topic in different words.",
+      "confidence": "verified"
+    },
+    {
+      "id": "anthropic-federal-land-vs-action-plan",
+      "title": "Anthropic’s federal-land request and the Action Plan lands directive",
+      "issue": "data-centers",
+      "entity": "anthropic",
+      "left": {
+        "label": "Anthropic AI Action Plan comment",
+        "date": "2025-03-06",
+        "text": "Explore opportunities to leverage federal real estate for co-locating power generation facilities and next-generation data centers.",
+        "source": {
+          "url": "https://files.nitrd.gov/90-fr-9088/Anthropic-AI-RFI-2025.pdf",
+          "title": "Anthropic response to the AI Action Plan RFI",
+          "publisher": "Anthropic",
+          "date": "2025-03-06",
+          "kind": "primary"
+        }
+      },
+      "right": {
+        "label": "America’s AI Action Plan",
+        "date": "2025-07",
+        "text": "Make Federal lands available for data center construction and the construction of power generation infrastructure for those data centers by directing agencies with significant land portfolios to identify sites suited to large-scale development.",
+        "source": {
+          "url": "https://www.whitehouse.gov/wp-content/uploads/2025/07/Americas-AI-Action-Plan.pdf",
+          "title": "America’s AI Action Plan",
+          "publisher": "The White House",
+          "date": "2025-07",
+          "kind": "primary"
+        }
+      },
+      "change": "obligation",
+      "authorship": "not-documented",
+      "authorshipNote": "The Action Plan does not cite Anthropic.",
+      "note": "Anthropic asked the government to explore co-locating power and data centers on federal real estate. The Action Plan later directed agencies to make federal lands available for data centers and related power generation.",
+      "confidence": "verified"
+    },
+    {
+      "id": "google-voluntary-evaluations-vs-action-plan",
+      "title": "Google’s voluntary evaluations and the Action Plan’s evaluation guidance",
+      "issue": "evaluation-auditing",
+      "entity": "google",
+      "left": {
+        "label": "Google AI Action Plan comment",
+        "date": "2025-03-13",
+        "text": "creating voluntary technical evaluations for major AI risks",
+        "source": {
+          "url": "https://files.nitrd.gov/90-fr-9088/Google-RFI-2025.pdf",
+          "title": "Google response to the AI Action Plan RFI",
+          "publisher": "Google",
+          "date": "2025-03-13",
+          "kind": "primary"
+        }
+      },
+      "right": {
+        "label": "America’s AI Action Plan",
+        "date": "2025-07",
+        "text": "Publish guidelines and resources through NIST at DOC, including CAISI, for Federal agencies to conduct their own evaluations of AI systems for their distinct missions and operations and for compliance with existing law.",
+        "source": {
+          "url": "https://www.whitehouse.gov/wp-content/uploads/2025/07/Americas-AI-Action-Plan.pdf",
+          "title": "America’s AI Action Plan",
+          "publisher": "The White House",
+          "date": "2025-07",
+          "kind": "primary"
+        }
+      },
+      "change": "other",
+      "authorship": "not-documented",
+      "authorshipNote": "The Action Plan does not cite Google.",
+      "note": "Google recommended voluntary technical evaluations. The Action Plan tells NIST and CAISI to publish guidelines so agencies can evaluate AI systems for their own missions. Neither text, as quoted, requires independent audits of frontier developers.",
+      "confidence": "verified"
+    },
+    {
+      "id": "ratepayer-pledge-vs-google-commitment",
+      "title": "White House ratepayer pledge and Google’s payment commitment",
+      "issue": "energy",
+      "entity": "google",
+      "left": {
+        "label": "Ratepayer Protection Pledge",
+        "date": "2026-03-04",
+        "text": "build, bring, or buy all of the energy needed for building and operating data centers, paying the full cost of their energy and infrastructure, no matter what.",
+        "source": {
+          "url": "https://www.whitehouse.gov/releases/2026/03/ratepayer-protection-pledge/",
+          "title": "Ratepayer Protection Pledge",
+          "publisher": "The White House",
+          "date": "2026-03-04",
+          "kind": "primary"
+        }
+      },
+      "right": {
+        "label": "Google blog on the pledge",
+        "date": "2026-03-04",
+        "text": "Google is committed to paying for 100% of the power our data centers use and any new infrastructure costs directly driven by our growth.",
+        "source": {
+          "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/affordability-pledge-responsible-energy-growth/",
+          "title": "Google’s approach for responsible energy growth",
+          "publisher": "Google",
+          "date": "2026-03-04",
+          "kind": "primary"
+        }
+      },
+      "change": "other",
+      "authorship": "documented",
+      "authorshipNote": "Google’s post says it is supporting the White House pledge. The pledge text is the administration’s.",
+      "note": "The pledge asks companies to pay the full cost of energy and infrastructure for data centers. Google’s post states a commitment to pay for the power its data centers use and infrastructure costs driven by its growth.",
+      "confidence": "verified"
+    },
+    {
+      "id": "openai-licensing-testimony-vs-2026-blueprint",
+      "title": "OpenAI’s 2023 licensing testimony and its 2026 blueprint",
+      "issue": "licensing",
+      "entity": "openai",
+      "left": {
+        "label": "Sam Altman Senate testimony",
+        "date": "2023-05-16",
+        "text": "the U.S. government should consider a combination of licensing or registration requirements for development and release of AI models above a crucial threshold of capabilities, alongside incentives for full compliance with these requirements.",
+        "source": {
+          "url": "https://www.judiciary.senate.gov/imo/media/doc/2023-05-16%20-%20Bio%20&%20Testimony%20-%20Altman.pdf",
+          "title": "Written testimony of Sam Altman",
+          "publisher": "U.S. Senate Committee on the Judiciary",
+          "date": "2023-05-16",
+          "kind": "primary"
+        }
+      },
+      "right": {
+        "label": "OpenAI federal framework blueprint",
+        "date": "2026-06-02",
+        "text": "CAISI's role should be to conduct evaluations and recommend mitigations—not to approve or block deployments.",
+        "source": {
+          "url": "https://cdn.openai.com/pdf/25752ecb-0e5c-47f9-b9e4-c0f4d76f8d3d/a-blueprint-for-a-federal-framework.pdf",
+          "title": "A blueprint for a federal framework",
+          "publisher": "OpenAI",
+          "date": "2026-06-02",
+          "kind": "primary"
+        }
+      },
+      "change": "obligation",
+      "authorship": "documented",
+      "authorshipNote": "Both texts are OpenAI’s or its CEO’s.",
+      "note": "The 2023 testimony asked government to consider licensing or registration above a capability threshold. The 2026 blueprint says the federal evaluator should not approve or block deployments.",
+      "confidence": "verified"
+    },
+    {
+      "id": "microsoft-2023-licensing-vs-2026-halt-authority",
+      "title": "Microsoft’s 2023 licensing proposal and its 2026 halt-and-delay request",
+      "issue": "licensing",
+      "entity": "microsoft",
+      "left": {
+        "label": "Microsoft On the Issues, May 2023",
+        "date": "2023-05-25",
+        "text": "The first will require new regulations and licensing for these models themselves.",
+        "source": {
+          "url": "https://blogs.microsoft.com/on-the-issues/2023/05/25/how-do-we-best-govern-ai/",
+          "title": "How do we best govern AI?",
+          "publisher": "Microsoft",
+          "date": "2023-05-25",
+          "kind": "primary"
+        }
+      },
+      "right": {
+        "label": "Microsoft blog, December 2026",
+        "date": "2026-12-08",
+        "text": "explicit legal authority for the government to halt and delay the release of a model that is deemed too dangerous",
+        "source": {
+          "url": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/",
+          "title": "AI safety can't wait",
+          "publisher": "Microsoft",
+          "date": "2026-12-08",
+          "kind": "primary"
+        }
+      },
+      "change": "obligation",
+      "authorship": "documented",
+      "authorshipNote": "Both texts are Microsoft’s.",
+      "note": "In 2023 Microsoft called for licensing of highly capable foundation models. In December 2026 it asked for authority to halt and delay release of a model deemed too dangerous, and said that requirement should not extend to the open-weight ecosystem.",
+      "confidence": "verified"
+    }
+  ],
+  "timelines": [
+    {
+      "id": "openai-licensing-2023-to-2026",
+      "title": "OpenAI on licensing or approval of powerful models",
+      "subject": "openai",
+      "subjectType": "company",
+      "issue": "licensing",
+      "shift": "From asking government to consider licensing or registration above a capability threshold, to saying a federal evaluator should recommend mitigations and not approve or block deployments.",
+      "events": [
+        {
+          "date": "2023-05-16",
+          "kind": "testimony",
+          "text": "Sam Altman told the Senate Judiciary Committee that government should consider licensing or registration for models above a capability threshold.",
+          "quote": "the U.S. government should consider a combination of licensing or registration requirements for development and release of AI models above a crucial threshold of capabilities, alongside incentives for full compliance with these requirements.",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://www.judiciary.senate.gov/imo/media/doc/2023-05-16%20-%20Bio%20&%20Testimony%20-%20Altman.pdf",
+              "title": "Written testimony of Sam Altman",
+              "publisher": "U.S. Senate Committee on the Judiciary",
+              "date": "2023-05-16",
+              "kind": "primary"
+            }
+          ]
+        },
+        {
+          "date": "2026-06-02",
+          "kind": "statement",
+          "text": "OpenAI’s federal blueprint said CAISI should evaluate and recommend mitigations, not approve or block deployments.",
+          "quote": "CAISI's role should be to conduct evaluations and recommend mitigations—not to approve or block deployments.",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://cdn.openai.com/pdf/25752ecb-0e5c-47f9-b9e4-c0f4d76f8d3d/a-blueprint-for-a-federal-framework.pdf",
+              "title": "A blueprint for a federal framework",
+              "publisher": "OpenAI",
+              "date": "2026-06-02",
+              "kind": "primary"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "microsoft-licensing-2023-to-2026",
+      "title": "Microsoft on licensing and release controls for highly capable models",
+      "subject": "microsoft",
+      "subjectType": "company",
+      "issue": "licensing",
+      "shift": "From calling for licensing of highly capable foundation models, to asking for legal authority to halt or delay release of models deemed too dangerous, while limiting that regime to the true frontier.",
+      "events": [
+        {
+          "date": "2023-05-25",
+          "kind": "statement",
+          "text": "Microsoft called for licensing of highly capable foundation models.",
+          "quote": "The first will require new regulations and licensing for these models themselves.",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://blogs.microsoft.com/on-the-issues/2023/05/25/how-do-we-best-govern-ai/",
+              "title": "How do we best govern AI?",
+              "publisher": "Microsoft",
+              "date": "2023-05-25",
+              "kind": "primary"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-08",
+          "kind": "statement",
+          "text": "Microsoft asked for legal authority to halt and delay release of a model deemed too dangerous.",
+          "quote": "explicit legal authority for the government to halt and delay the release of a model that is deemed too dangerous",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/",
+              "title": "AI safety can't wait",
+              "publisher": "Microsoft",
+              "date": "2026-12-08",
+              "kind": "primary"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "meta-open-source-2024-to-2026",
+      "title": "Meta on open-source and open-weight AI",
+      "subject": "meta-platforms",
+      "subjectType": "company",
+      "issue": "open-source",
+      "shift": null,
+      "events": [
+        {
+          "date": "2024-07-23",
+          "kind": "statement",
+          "text": "Zuckerberg wrote that Meta was moving toward open source AI as an industry standard.",
+          "quote": "Today we’re taking the next steps towards open source AI becoming the industry standard.",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://about.fb.com/news/2024/07/open-source-ai-is-the-path-forward/",
+              "title": "Open Source AI is the Path Forward",
+              "publisher": "Meta",
+              "date": "2024-07-23",
+              "kind": "primary"
+            }
+          ]
+        },
+        {
+          "date": "2025-03-14",
+          "kind": "statement",
+          "text": "Meta asked the AI Action Plan to protect and promote open source AI.",
+          "quote": "protecting and promoting open source AI",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://files.nitrd.gov/90-fr-9088/Meta-AI-RFI-2025.pdf",
+              "title": "Comments of Meta Platforms on the AI Action Plan RFI",
+              "publisher": "Meta",
+              "date": "2025-03-14",
+              "kind": "primary"
+            }
+          ]
+        },
+        {
+          "date": "2026-07-24",
+          "kind": "statement",
+          "text": "Meta is listed among signatories of a letter saying the response to misuse risk is not to prohibit open weights.",
+          "quote": "the right response to this risk is not to prohibit open weights.",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://www.microsoft.com/en-us/corporate-responsibility/wp-content/uploads/2026/07/open-weight-models-letter_V6.pdf",
+              "title": "Open Weights and American AI Leadership",
+              "publisher": "Microsoft and co-signers",
+              "date": "2026-07-24",
+              "kind": "primary"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "anthropic-department-of-war-2026",
+      "title": "Anthropic and the Department of War, 2026",
+      "subject": "anthropic",
+      "subjectType": "company",
+      "issue": "defense",
+      "shift": null,
+      "events": [
+        {
+          "date": "2026-02-26",
+          "kind": "statement",
+          "text": "Anthropic said it could not accede to the department’s request.",
+          "quote": "we cannot in good conscience accede to their request.",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://www.anthropic.com/news/statement-department-of-war",
+              "title": "Statement on our discussions with the Department of War",
+              "publisher": "Anthropic",
+              "date": "2026-02-26",
+              "kind": "primary"
+            }
+          ]
+        },
+        {
+          "date": "2026-03-05",
+          "kind": "statement",
+          "text": "Anthropic said it would challenge the supply-chain action in court.",
+          "quote": "we see no choice but to challenge it in court.",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://www.anthropic.com/news/where-stand-department-war",
+              "title": "Where things stand with the Department of War",
+              "publisher": "Anthropic",
+              "date": "2026-03-05",
+              "kind": "primary"
+            }
+          ]
+        },
+        {
+          "date": "2026-08-27",
+          "kind": "action",
+          "text": "A Northern District of California order vacated the supply chain designation.",
+          "quote": "The Supply Chain Designation is hereby VACATED, SET ASIDE, and REMANDED",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://storage.courtlistener.com/recap/gov.uscourts.cand.465515/gov.uscourts.cand.465515.251.0.pdf",
+              "title": "Order, Anthropic PBC v. U.S. Department of War",
+              "publisher": "U.S. District Court, N.D. California",
+              "date": "2026-08-27",
+              "kind": "primary"
+            }
+          ]
+        },
+        {
+          "date": "2026-09-25",
+          "kind": "action",
+          "text": "The D.C. Circuit denied Anthropic’s petitions for review of the exclusion.",
+          "quote": "Accordingly, we deny the petitions for review.",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://www.govinfo.gov/content/pkg/USCOURTS-caDC-26-01162/pdf/USCOURTS-caDC-26-01162-0.pdf",
+              "title": "Anthropic PBC v. Department of War, No. 26-1162",
+              "publisher": "U.S. Court of Appeals for the D.C. Circuit",
+              "date": "2026-09-25",
+              "kind": "primary"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "openai-department-of-war-2026",
+      "title": "OpenAI agreement with the Department of War",
+      "subject": "openai",
+      "subjectType": "company",
+      "issue": "defense",
+      "shift": null,
+      "events": [
+        {
+          "date": "2026-02-28",
+          "kind": "statement",
+          "text": "OpenAI published contract language allowing lawful military use, with limits on independently directing autonomous weapons.",
+          "quote": "The AI System will not be used to independently direct autonomous weapons in any case where law, regulation, or Department policy requires human control",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://openai.com/index/our-agreement-with-the-department-of-war/",
+              "title": "Our agreement with the Department of War",
+              "publisher": "OpenAI",
+              "date": "2026-02-28",
+              "kind": "primary"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "anthropic-evaluation-2025-to-2026",
+      "title": "Anthropic on required testing of advanced models",
+      "subject": "anthropic",
+      "subjectType": "company",
+      "issue": "evaluation-auditing",
+      "shift": "From saying required testing should follow evidence of critical national security risks, to urging laws in 2027 that require embedded evaluation across the industry.",
+      "events": [
+        {
+          "date": "2025-03-06",
+          "kind": "statement",
+          "text": "Anthropic said developers should be required to test if there is evidence of critical national security risks.",
+          "quote": "developers like Anthropic should be required3 to test their systems for these risks",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://files.nitrd.gov/90-fr-9088/Anthropic-AI-RFI-2025.pdf",
+              "title": "Anthropic response to the AI Action Plan RFI",
+              "publisher": "Anthropic",
+              "date": "2025-03-06",
+              "kind": "primary"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-15",
+          "kind": "statement",
+          "text": "Anthropic said embedded evaluation should be required across the industry.",
+          "quote": "We believe embedded evaluation should be required across the industry, and we urge policymakers to pass such laws in 2027.",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://www.anthropic.com/news/policy-principles-embedded-evaluators",
+              "title": "Policy principles for embedding independent evaluators",
+              "publisher": "Anthropic",
+              "date": "2026-12-15",
+              "kind": "primary"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "openai-safety-duties-2023-to-2026",
+      "title": "OpenAI on binding duties for powerful models",
+      "subject": "openai",
+      "subjectType": "company",
+      "issue": "safety-requirements",
+      "shift": "From testimony that paired licensing or registration with testing, to a 2026 call for mandatory capability-based national safety regulation.",
+      "events": [
+        {
+          "date": "2023-05-16",
+          "kind": "testimony",
+          "text": "Altman linked licensing or registration above a capability threshold with testing requirements.",
+          "quote": "licensing or registration requirements for development and release of AI models above a crucial threshold of capabilities",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://www.judiciary.senate.gov/imo/media/doc/2023-05-16%20-%20Bio%20&%20Testimony%20-%20Altman.pdf",
+              "title": "Written testimony of Sam Altman",
+              "publisher": "U.S. Senate Committee on the Judiciary",
+              "date": "2023-05-16",
+              "kind": "primary"
+            }
+          ]
+        },
+        {
+          "date": "2026-09-09",
+          "kind": "statement",
+          "text": "OpenAI said it wants mandatory, capability-based national AI safety regulation.",
+          "quote": "We want to work with Congress on mandatory, capability-based national AI safety regulation.",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://openai.com/index/ai-policy-window/",
+              "title": "The AI policy window is open",
+              "publisher": "OpenAI",
+              "date": "2026-09-09",
+              "kind": "primary"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "anthropic-release-authority-2026",
+      "title": "Anthropic on government authority over dangerous deployments",
+      "subject": "anthropic",
+      "subjectType": "company",
+      "issue": "licensing",
+      "shift": null,
+      "events": [
+        {
+          "date": "2026-11",
+          "kind": "statement",
+          "text": "Amodei wrote that government should be able to block commercial releases and internal frontier deployments that present unacceptable public risk.",
+          "quote": "The government should have the ability to block both commercial model releases and internal frontier training/deployments if they present an unacceptable risk to the public",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+              "title": "We Must Pace the Frontier, Part 2",
+              "publisher": "Dario Amodei",
+              "date": "2026-11",
+              "kind": "primary"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -6,11 +6,15 @@ import { Suspense } from "react";
 
 const links = [
   { href: "/", label: "Overview" },
+  { href: "/trends", label: "Trends" },
   { href: "/companies", label: "Companies" },
+  { href: "/compare", label: "Compare" },
   { href: "/bills", label: "Bills" },
   { href: "/people", label: "Congress" },
   { href: "/money", label: "Money" },
   { href: "/feed", label: "Feed" },
+  { href: "/research", label: "Research" },
+  { href: "/watch", label: "Watchlist" },
   { href: "/method", label: "Method" },
 ];
 

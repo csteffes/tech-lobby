@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { CompanyIdentity } from "@/components/company-logo";
+import { FollowButton } from "@/components/follow-button";
 import { EmptyNote, PageHeading, Pill, SourceLink, StagePill, Stat, TextDiff } from "@/components/ui-bits";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import {
@@ -68,6 +69,7 @@ async function BillContent({ params }: { params: Promise<{ slug: string }> }) {
           <StagePill stage={bill.stage} />
           {bill.vehicle ? <Pill tone="info">Large bill tracked for AI provisions</Pill> : null}
           <SourceLink href={bill.url}>Congress.gov record</SourceLink>
+          <FollowButton kind="bill" slug={bill.slug} name={`${bill.label} ${bill.title}`} />
         </div>
       </div>
 

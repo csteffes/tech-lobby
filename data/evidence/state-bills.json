@@ -1,0 +1,3355 @@
+{
+ "entities": [
+  {
+   "slug": "scott-wiener",
+   "name": "Scott Wiener",
+   "type": "person",
+   "summary": "California state senator who authored SB 1047 (2024) and SB 53 (2025).",
+   "sources": [
+    {
+     "url": "https://sd11.senate.ca.gov/news/senator-wieners-groundbreaking-artificial-intelligence-bill-advances-assembly-floor-amendments",
+     "title": "Senator Wiener's Groundbreaking Artificial Intelligence Bill Advances To The Assembly Floor With Amendments Responding To Industry Engagement",
+     "publisher": "Office of Senator Scott Wiener",
+     "date": "2024-08-15",
+     "kind": "primary"
+    }
+   ],
+   "role": "California State Senator"
+  },
+  {
+   "slug": "gavin-newsom",
+   "name": "Gavin Newsom",
+   "type": "person",
+   "summary": "Governor of California who vetoed SB 1047 and signed SB 53.",
+   "sources": [
+    {
+     "url": "https://www.gov.ca.gov/wp-content/uploads/2024/09/SB-1047-Veto-Message.pdf",
+     "title": "Veto message, SB 1047",
+     "publisher": "Office of the Governor of California",
+     "date": "2024-09-29",
+     "kind": "primary"
+    }
+   ],
+   "role": "Governor of California"
+  },
+  {
+   "slug": "kathy-hochul",
+   "name": "Kathy Hochul",
+   "type": "person",
+   "summary": "Governor of New York who signed the RAISE Act with agreed chapter amendments.",
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/20251220120000id_/https://www.governor.ny.gov/news/governor-hochul-signs-nation-leading-legislation-require-ai-frameworks-ai-frontier-models",
+     "title": "Governor Hochul Signs Nation-Leading Legislation to Require AI Frameworks for AI Frontier Models",
+     "publisher": "Office of Governor Kathy Hochul",
+     "date": "2025-12-19",
+     "kind": "primary"
+    }
+   ],
+   "role": "Governor of New York"
+  },
+  {
+   "slug": "andrew-gounardes",
+   "name": "Andrew Gounardes",
+   "type": "person",
+   "summary": "New York state senator and sponsor of the RAISE Act.",
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/20251220120000id_/https://www.nysenate.gov/newsroom/press-releases/2025/andrew-gounardes/landmark-ai-safety-bill-signed-law",
+     "title": "Landmark AI Safety Bill Signed Into Law",
+     "publisher": "Office of Senator Andrew Gounardes",
+     "date": "2025-12-19",
+     "kind": "primary"
+    }
+   ],
+   "role": "New York State Senator"
+  },
+  {
+   "slug": "alex-bores",
+   "name": "Alex Bores",
+   "type": "person",
+   "summary": "New York assemblymember and sponsor of the RAISE Act.",
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/20251220120000id_/https://www.nysenate.gov/newsroom/press-releases/2025/andrew-gounardes/landmark-ai-safety-bill-signed-law",
+     "title": "Landmark AI Safety Bill Signed Into Law",
+     "publisher": "Office of Senator Andrew Gounardes",
+     "date": "2025-12-19",
+     "kind": "primary"
+    }
+   ],
+   "role": "New York State Assemblymember"
+  },
+  {
+   "slug": "chamber-of-progress",
+   "name": "Chamber of Progress",
+   "type": "trade-association",
+   "summary": "Technology industry trade group.",
+   "sources": [
+    {
+     "url": "https://apcp.assembly.ca.gov/system/files/2025-09/sb-53-wiener-apcp-analysis-9.11.pdf",
+     "title": "SB 53 (Wiener) - Assembly Committee on Privacy and Consumer Protection analysis",
+     "publisher": "California State Assembly",
+     "date": "2025-09-11",
+     "kind": "primary"
+    }
+   ]
+  },
+  {
+   "slug": "calchamber",
+   "name": "California Chamber of Commerce",
+   "type": "trade-association",
+   "summary": "California business trade association.",
+   "sources": [
+    {
+     "url": "https://apcp.assembly.ca.gov/system/files/2025-09/sb-53-wiener-apcp-analysis-9.11.pdf",
+     "title": "SB 53 (Wiener) - Assembly Committee on Privacy and Consumer Protection analysis",
+     "publisher": "California State Assembly",
+     "date": "2025-09-11",
+     "kind": "primary"
+    }
+   ]
+  },
+  {
+   "slug": "consumer-technology-association",
+   "name": "Consumer Technology Association",
+   "type": "trade-association",
+   "summary": "Trade association for the consumer technology industry.",
+   "sources": [
+    {
+     "url": "https://apcp.assembly.ca.gov/system/files/2025-09/sb-53-wiener-apcp-analysis-9.11.pdf",
+     "title": "SB 53 (Wiener) - Assembly Committee on Privacy and Consumer Protection analysis",
+     "publisher": "California State Assembly",
+     "date": "2025-09-11",
+     "kind": "primary"
+    }
+   ]
+  },
+  {
+   "slug": "silicon-valley-leadership-group",
+   "name": "Silicon Valley Leadership Group",
+   "type": "trade-association",
+   "summary": "Bay Area business advocacy organization.",
+   "sources": [
+    {
+     "url": "https://apcp.assembly.ca.gov/system/files/2025-09/sb-53-wiener-apcp-analysis-9.11.pdf",
+     "title": "SB 53 (Wiener) - Assembly Committee on Privacy and Consumer Protection analysis",
+     "publisher": "California State Assembly",
+     "date": "2025-09-11",
+     "kind": "primary"
+    }
+   ]
+  },
+  {
+   "slug": "economic-security-california-action",
+   "name": "Economic Security California Action",
+   "type": "nonprofit",
+   "summary": "California advocacy group and co-sponsor of SB 1047 and SB 53.",
+   "sources": [
+    {
+     "url": "https://sd11.senate.ca.gov/news/senator-wieners-groundbreaking-artificial-intelligence-bill-advances-assembly-floor-amendments",
+     "title": "Senator Wiener's Groundbreaking Artificial Intelligence Bill Advances To The Assembly Floor With Amendments Responding To Industry Engagement",
+     "publisher": "Office of Senator Scott Wiener",
+     "date": "2024-08-15",
+     "kind": "primary"
+    }
+   ]
+  },
+  {
+   "slug": "ai-alliance",
+   "name": "AI Alliance",
+   "type": "nonprofit",
+   "summary": "Coalition of technology companies and academic institutions.",
+   "sources": [
+    {
+     "url": "https://www.theverge.com/ai-artificial-intelligence/849293/ai-alliance-universities-colleges-funding-ad-campaign-against-raise-act",
+     "title": "New York's landmark AI safety bill was defanged - and universities were part of the push against it",
+     "publisher": "The Verge",
+     "date": "2025-12-23",
+     "kind": "news"
+    }
+   ]
+  },
+  {
+   "slug": "xai",
+   "name": "xAI",
+   "type": "company",
+   "summary": "AI company that challenged Colorado SB 24-205 in federal court.",
+   "sources": [
+    {
+     "url": "https://www.justice.gov/opa/pr/justice-department-secures-relief-colorados-algorithmic-discrimination-law",
+     "title": "Justice Department Secures Relief from Colorado's \"Algorithmic Discrimination\" Law",
+     "publisher": "U.S. Department of Justice",
+     "date": "2026-12-23",
+     "kind": "primary"
+    }
+   ]
+  },
+  {
+   "slug": "colorado-department-of-justice",
+   "name": "Colorado Department of Law",
+   "type": "agency",
+   "summary": "Office of the Colorado Attorney General.",
+   "sources": [
+    {
+     "url": "https://www.justice.gov/opa/pr/justice-department-secures-relief-colorados-algorithmic-discrimination-law",
+     "title": "Justice Department Secures Relief from Colorado's \"Algorithmic Discrimination\" Law",
+     "publisher": "U.S. Department of Justice",
+     "date": "2026-12-23",
+     "kind": "primary"
+    }
+   ]
+  },
+  {
+   "slug": "us-department-of-justice",
+   "name": "U.S. Department of Justice",
+   "type": "agency",
+   "summary": "Federal executive department.",
+   "sources": [
+    {
+     "url": "https://www.justice.gov/opa/pr/justice-department-secures-relief-colorados-algorithmic-discrimination-law",
+     "title": "Justice Department Secures Relief from Colorado's \"Algorithmic Discrimination\" Law",
+     "publisher": "U.S. Department of Justice",
+     "date": "2026-12-23",
+     "kind": "primary"
+    }
+   ]
+  },
+  {
+   "slug": "technet",
+   "name": "TechNet",
+   "type": "trade-association",
+   "summary": "Technology industry trade association.",
+   "sources": [
+    {
+     "url": "https://apcp.assembly.ca.gov/system/files/2025-09/sb-53-wiener-apcp-analysis-9.11.pdf",
+     "title": "SB 53 (Wiener) - Assembly Committee on Privacy and Consumer Protection analysis",
+     "publisher": "California State Assembly",
+     "date": "2025-09-11",
+     "kind": "primary"
+    }
+   ]
+  },
+  {
+   "slug": "ccia",
+   "name": "Computer & Communications Industry Association",
+   "type": "trade-association",
+   "summary": "Technology industry trade association.",
+   "sources": [
+    {
+     "url": "https://apcp.assembly.ca.gov/system/files/2025-09/sb-53-wiener-apcp-analysis-9.11.pdf",
+     "title": "SB 53 (Wiener) - Assembly Committee on Privacy and Consumer Protection analysis",
+     "publisher": "California State Assembly",
+     "date": "2025-09-11",
+     "kind": "primary"
+    }
+   ]
+  }
+ ],
+ "positions": [
+  {
+   "entity": "anthropic",
+   "issue": "safety-requirements",
+   "stance": "conditional",
+   "date": "2024-07-23",
+   "summary": "Anthropic told the Assembly Appropriations Committee it supported SB 1047 if amended, and listed specific changes to enforcement, the Frontier Model Division, and related duties.",
+   "quote": "Greatly narrow the scope of pre-harm enforcement to focus solely on (a) failure to develop, publish, or implement an SSP (the content of which is up to the company); (b) companies making materially false statements about an SSP; (c) imminent, catastrophic risks to public safety.",
+   "speaker": "Hank Dempsey",
+   "target": "California SB 1047",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/20240727102007id_/https://s3.documentcloud.org/documents/25003075/sia-sb-1047-anthropic.pdf",
+     "title": "RE: SB 1047 (Wiener) - Support If Amended",
+     "publisher": "Anthropic",
+     "date": "2024-07-23",
+     "kind": "primary"
+    }
+   ]
+  },
+  {
+   "entity": "anthropic",
+   "issue": "safety-requirements",
+   "stance": "conditional",
+   "date": "2024-08-21",
+   "summary": "After the August amendments, Anthropic told Governor Newsom the bill was substantially improved and that its benefits likely outweighed its costs, while listing provisions that were not addressed.",
+   "quote": "In our assessment the new SB 1047 is substantially improved, to the point where we believe its benefits likely outweigh its costs.",
+   "speaker": "Dario Amodei",
+   "target": "California SB 1047",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://cdn.sanity.io/files/4zrzovbb/website/6a3b14a98a781a6b69b9a3c5b65da26a44ecddc6.pdf",
+     "title": "RE: SB 1047 (Wiener)",
+     "publisher": "Anthropic",
+     "date": "2024-08-21",
+     "kind": "primary"
+    }
+   ]
+  },
+  {
+   "entity": "openai",
+   "issue": "safety-requirements",
+   "stance": "oppose",
+   "date": "2024-08-21",
+   "summary": "OpenAI wrote to Senator Wiener opposing SB 1047 and pointing to federal AI policy efforts.",
+   "quote": "a clear federal framework of AI regulations would help the U.S. maintain its competitive advantage against countries like China",
+   "speaker": "Jason Kwon",
+   "target": "California SB 1047",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/20240828202942id_/https://s3.documentcloud.org/documents/25064002/openai-opposition-letter-ca-sb-1047.pdf",
+     "title": "Senate Bill 1047 (Wiener) - OPPOSE",
+     "publisher": "OpenAI",
+     "date": "2024-08-21",
+     "kind": "primary"
+    }
+   ]
+  },
+  {
+   "entity": "meta-platforms",
+   "issue": "open-source",
+   "stance": "support",
+   "date": "2024-06-25",
+   "summary": "Meta told Senator Wiener that SB 1047 remained unworkable for open-source models after earlier amendments.",
+   "quote": "We are writing to express significant concerns about SB 1047, the “Safe and Secure Innovation for Frontier Artificial Intelligence Models Act.”",
+   "speaker": null,
+   "target": "California SB 1047",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://static.politico.com/e0/fd/e56dfaad40b39f29dd1dfa1164da/sb-1047-letter-6-25-24.pdf",
+     "title": "Letter to Senator Wiener on SB 1047",
+     "publisher": "Meta",
+     "date": "2024-06-25",
+     "kind": "primary"
+    }
+   ]
+  },
+  {
+   "entity": "y-combinator",
+   "issue": "safety-requirements",
+   "stance": "oppose",
+   "date": "2024-06-20",
+   "summary": "A founder letter associated with Y Combinator said core concerns about SB 1047 remained after amendments and urged consideration of unintended consequences.",
+   "quote": "our core concerns about the bill's potential impact on innovation and California's tech economy remain.",
+   "speaker": null,
+   "target": "California SB 1047",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://static.politico.com/95/0a/a317efe44616af436ce6a4f32647/founder-led-statement-on-sb1047-june-20-2024-2.pdf",
+     "title": "Founder-led statement on SB 1047",
+     "publisher": "Y Combinator founders",
+     "date": "2024-06-20",
+     "kind": "primary"
+    }
+   ]
+  },
+  {
+   "entity": "a16z",
+   "issue": "safety-requirements",
+   "stance": "oppose",
+   "date": "2024-07-01",
+   "summary": "Senator Wiener wrote to Y Combinator and a16z responding to statements those organizations had made about SB 1047. The a16z statement itself was not retrieved in this review.",
+   "quote": null,
+   "speaker": "Scott Wiener",
+   "target": "California SB 1047",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://static.politico.com/a4/41/f514621444599b5825a996fac12b/yc-a16z-response-1.pdf",
+     "title": "Response to statements by Y Combinator and a16z regarding Senate Bill 1047",
+     "publisher": "Office of Senator Scott Wiener",
+     "date": "2024-07-01",
+     "kind": "primary"
+    }
+   ]
+  },
+  {
+   "entity": "scott-wiener",
+   "issue": "safety-requirements",
+   "stance": "support",
+   "date": "2024-08-15",
+   "summary": "Senator Wiener said the Assembly amendments did not include every change Anthropic requested and that a number of proposed amendments were accepted.",
+   "quote": "While the amendments do not reflect 100% of the changes requested by Anthropic—a world leader on both innovation and safety—we accepted a number of very reasonable amendments proposed, and I believe we’ve addressed the core concerns expressed by Anthropic and many others in the industry.",
+   "speaker": "Scott Wiener",
+   "target": "California SB 1047",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://sd11.senate.ca.gov/news/senator-wieners-groundbreaking-artificial-intelligence-bill-advances-assembly-floor-amendments",
+     "title": "SB 1047 advances with amendments",
+     "publisher": "Office of Senator Scott Wiener",
+     "date": "2024-08-15",
+     "kind": "primary"
+    }
+   ]
+  },
+  {
+   "entity": "gavin-newsom",
+   "issue": "safety-requirements",
+   "stance": "oppose",
+   "date": "2024-09-29",
+   "summary": "Governor Newsom returned SB 1047 without his signature.",
+   "quote": "I am returning Senate Bill 1047 without my signature.",
+   "speaker": "Gavin Newsom",
+   "target": "California SB 1047",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://www.gov.ca.gov/wp-content/uploads/2024/09/SB-1047-Veto-Message.pdf",
+     "title": "Veto message, SB 1047",
+     "publisher": "Office of the Governor of California",
+     "date": "2024-09-29",
+     "kind": "primary"
+    }
+   ]
+  },
+  {
+   "entity": "anthropic",
+   "issue": "safety-requirements",
+   "stance": "support",
+   "date": "2025-09-08",
+   "summary": "Anthropic endorsed California SB 53 and said the compute threshold was an acceptable starting point while asking for more detailed disclosures.",
+   "quote": "developers should be required to provide greater detail about the tests, evaluations, and mitigations they undertake.",
+   "speaker": null,
+   "target": "California SB 53",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://www.anthropic.com/news/anthropic-is-endorsing-sb-53",
+     "title": "Anthropic is endorsing SB 53",
+     "publisher": "Anthropic",
+     "date": "2025-09-08",
+     "kind": "primary"
+    }
+   ]
+  },
+  {
+   "entity": "anthropic",
+   "issue": "compute-thresholds",
+   "stance": "conditional",
+   "date": "2025-09-08",
+   "summary": "In its SB 53 endorsement, Anthropic called the 10^26 FLOP threshold an acceptable starting point and noted a risk that some powerful models might not be covered.",
+   "quote": "The current threshold (10^26 FLOPS) is an acceptable starting point but there’s always a risk that some powerful models may not be covered.",
+   "speaker": null,
+   "target": "California SB 53",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://www.anthropic.com/news/anthropic-is-endorsing-sb-53",
+     "title": "Anthropic is endorsing SB 53",
+     "publisher": "Anthropic",
+     "date": "2025-09-08",
+     "kind": "primary"
+    }
+   ]
+  },
+  {
+   "entity": "openai",
+   "issue": "preemption",
+   "stance": "conditional",
+   "date": "2025-08-12",
+   "summary": "OpenAI asked California to treat frontier developers as compliant with state requirements if they had a federal safety agreement or had signed the EU AI Code of Practice.",
+   "quote": "we recommend that California treat frontier model developers as compliant with state requirements when they have entered into a safety-oriented agreement with a relevant US federal agency, like CAISI, or when they’ve signed onto a parallel framework such as the EU’s AI Code of Practice (which we also signed).",
+   "speaker": null,
+   "target": "California frontier AI rules",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://openai.com/global-affairs/letter-to-governor-newsom-on-harmonized-regulation/",
+     "title": "Letter to Governor Newsom on harmonized regulation",
+     "publisher": "OpenAI",
+     "date": "2025-08-12",
+     "kind": "primary"
+    }
+   ]
+  },
+  {
+   "entity": "openai",
+   "issue": "evaluation-auditing",
+   "stance": "support",
+   "date": "2026-10-20",
+   "summary": "OpenAI recommended amending SB 53 to add annual independent compliance audits aligned with the Illinois approach.",
+   "quote": "California should align these requirements with the compliance-based audit approach in Illinois",
+   "speaker": "Chan Park",
+   "target": "California SB 53",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://cdn.openai.com/pdf/openai-letter-to-governor-newsom-20261020.pdf",
+     "title": "Recommendations under Sept. 18, 2026 Executive Order",
+     "publisher": "OpenAI",
+     "date": "2026-10-20",
+     "kind": "primary"
+    }
+   ]
+  },
+  {
+   "entity": "openai",
+   "issue": "safety-requirements",
+   "stance": "support",
+   "date": "2026-10-20",
+   "summary": "OpenAI recommended that SB 53 require frontier developers to maintain shutdown controls.",
+   "quote": "should be required to maintain effective shutdown controls and explain in their safety frameworks how they will halt unsafe operations within their control.",
+   "speaker": "Chan Park",
+   "target": "California SB 53",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://cdn.openai.com/pdf/openai-letter-to-governor-newsom-20261020.pdf",
+     "title": "Recommendations under Sept. 18, 2026 Executive Order",
+     "publisher": "OpenAI",
+     "date": "2026-10-20",
+     "kind": "primary"
+    }
+   ]
+  },
+  {
+   "entity": "chamber-of-progress",
+   "issue": "safety-requirements",
+   "stance": "oppose",
+   "date": "2025-09-11",
+   "summary": "The Assembly Privacy Committee analysis listed the Chamber of Progress in opposition to SB 53.",
+   "quote": "It is opposed by the Silicon Valley Leadership Group and the Chamber of Progress.",
+   "speaker": null,
+   "target": "California SB 53",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://apcp.assembly.ca.gov/system/files/2025-09/sb-53-wiener-apcp-analysis-9.11.pdf",
+     "title": "SB 53 Assembly Privacy analysis",
+     "publisher": "California State Assembly",
+     "date": "2025-09-11",
+     "kind": "primary"
+    }
+   ]
+  },
+  {
+   "entity": "silicon-valley-leadership-group",
+   "issue": "safety-requirements",
+   "stance": "oppose",
+   "date": "2025-09-11",
+   "summary": "The Assembly Privacy Committee analysis listed the Silicon Valley Leadership Group in opposition to SB 53.",
+   "quote": "It is opposed by the Silicon Valley Leadership Group and the Chamber of Progress.",
+   "speaker": null,
+   "target": "California SB 53",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://apcp.assembly.ca.gov/system/files/2025-09/sb-53-wiener-apcp-analysis-9.11.pdf",
+     "title": "SB 53 Assembly Privacy analysis",
+     "publisher": "California State Assembly",
+     "date": "2025-09-11",
+     "kind": "primary"
+    }
+   ]
+  },
+  {
+   "entity": "calchamber",
+   "issue": "safety-requirements",
+   "stance": "conditional",
+   "date": "2025-09-11",
+   "summary": "The Assembly Privacy Committee analysis listed the California Chamber of Commerce as oppose unless amended on SB 53.",
+   "quote": "Oppose Unless Amended California Chamber of Commerce Computer and Communications Industry Association Insights Association Technet",
+   "speaker": null,
+   "target": "California SB 53",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://apcp.assembly.ca.gov/system/files/2025-09/sb-53-wiener-apcp-analysis-9.11.pdf",
+     "title": "SB 53 Assembly Privacy analysis",
+     "publisher": "California State Assembly",
+     "date": "2025-09-11",
+     "kind": "primary"
+    }
+   ]
+  },
+  {
+   "entity": "ccia",
+   "issue": "safety-requirements",
+   "stance": "conditional",
+   "date": "2025-09-11",
+   "summary": "The Assembly Privacy Committee analysis listed the Computer and Communications Industry Association as oppose unless amended on SB 53.",
+   "quote": "Oppose Unless Amended California Chamber of Commerce Computer and Communications Industry Association Insights Association Technet",
+   "speaker": null,
+   "target": "California SB 53",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://apcp.assembly.ca.gov/system/files/2025-09/sb-53-wiener-apcp-analysis-9.11.pdf",
+     "title": "SB 53 Assembly Privacy analysis",
+     "publisher": "California State Assembly",
+     "date": "2025-09-11",
+     "kind": "primary"
+    }
+   ]
+  },
+  {
+   "entity": "technet",
+   "issue": "safety-requirements",
+   "stance": "conditional",
+   "date": "2025-09-11",
+   "summary": "The Assembly Privacy Committee analysis listed TechNet as oppose unless amended on SB 53.",
+   "quote": "Oppose Unless Amended California Chamber of Commerce Computer and Communications Industry Association Insights Association Technet",
+   "speaker": null,
+   "target": "California SB 53",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://apcp.assembly.ca.gov/system/files/2025-09/sb-53-wiener-apcp-analysis-9.11.pdf",
+     "title": "SB 53 Assembly Privacy analysis",
+     "publisher": "California State Assembly",
+     "date": "2025-09-11",
+     "kind": "primary"
+    }
+   ]
+  },
+  {
+   "entity": "encode",
+   "issue": "safety-requirements",
+   "stance": "support",
+   "date": "2025-09-11",
+   "summary": "The Assembly Privacy Committee analysis said SB 53 was sponsored by Encode Justice, Secure AI Project, and Economic Security California Action.",
+   "quote": "The bill is sponsored by Encode Justice, Secure AI Project, and Economic Security California Action.",
+   "speaker": null,
+   "target": "California SB 53",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://apcp.assembly.ca.gov/system/files/2025-09/sb-53-wiener-apcp-analysis-9.11.pdf",
+     "title": "SB 53 Assembly Privacy analysis",
+     "publisher": "California State Assembly",
+     "date": "2025-09-11",
+     "kind": "primary"
+    }
+   ]
+  },
+  {
+   "entity": "secure-ai-project",
+   "issue": "safety-requirements",
+   "stance": "support",
+   "date": "2025-09-11",
+   "summary": "The Assembly Privacy Committee analysis listed Secure AI Project as a sponsor of SB 53.",
+   "quote": "The bill is sponsored by Encode Justice, Secure AI Project, and Economic Security California Action.",
+   "speaker": null,
+   "target": "California SB 53",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://apcp.assembly.ca.gov/system/files/2025-09/sb-53-wiener-apcp-analysis-9.11.pdf",
+     "title": "SB 53 Assembly Privacy analysis",
+     "publisher": "California State Assembly",
+     "date": "2025-09-11",
+     "kind": "primary"
+    }
+   ]
+  },
+  {
+   "entity": "fli",
+   "issue": "safety-requirements",
+   "stance": "support",
+   "date": "2025-09-11",
+   "summary": "The Assembly Privacy Committee analysis listed the Future of Life Institute among registered supporters of SB 53.",
+   "quote": null,
+   "speaker": null,
+   "target": "California SB 53",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://apcp.assembly.ca.gov/system/files/2025-09/sb-53-wiener-apcp-analysis-9.11.pdf",
+     "title": "SB 53 Assembly Privacy analysis",
+     "publisher": "California State Assembly",
+     "date": "2025-09-11",
+     "kind": "primary"
+    }
+   ]
+  },
+  {
+   "entity": "gavin-newsom",
+   "issue": "safety-requirements",
+   "stance": "support",
+   "date": "2025-09-29",
+   "summary": "Governor Newsom signed SB 53.",
+   "quote": "Governor Newsom today signed into law Senate Bill 53, the Transparency in Frontier Artificial Intelligence Act (TFAIA), authored by Senator Scott Wiener (D-San Francisco)",
+   "speaker": null,
+   "target": "California SB 53",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://www.gov.ca.gov/2025/09/29/governor-newsom-signs-sb-53-advancing-californias-world-leading-artificial-intelligence-industry/",
+     "title": "Governor Newsom signs SB 53",
+     "publisher": "Office of the Governor of California",
+     "date": "2025-09-29",
+     "kind": "primary"
+    }
+   ]
+  },
+  {
+   "entity": "kathy-hochul",
+   "issue": "safety-requirements",
+   "stance": "support",
+   "date": "2025-12-19",
+   "summary": "Governor Hochul signed the RAISE Act with agreed chapter amendments covering safety protocols, 72-hour incident reporting, and a Department of Financial Services oversight office.",
+   "quote": "report incidents to the State within 72 hours of determining that an incident occurred.",
+   "speaker": null,
+   "target": "New York RAISE Act",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/20251220120000id_/https://www.governor.ny.gov/news/governor-hochul-signs-nation-leading-legislation-require-ai-frameworks-ai-frontier-models",
+     "title": "Governor Hochul signs RAISE Act",
+     "publisher": "Office of Governor Kathy Hochul",
+     "date": "2025-12-19",
+     "kind": "primary"
+    }
+   ]
+  },
+  {
+   "entity": "openai",
+   "issue": "safety-requirements",
+   "stance": "support",
+   "date": "2026-05-27",
+   "summary": "Capitol News Illinois reported that OpenAI and Anthropic supported Illinois SB 315 throughout the process.",
+   "quote": "OpenAI and Anthropic both supported the bill throughout its process and it passed the House 110-0.",
+   "speaker": null,
+   "target": "Illinois SB 315",
+   "confidence": "reported",
+   "sources": [
+    {
+     "url": "https://capitolnewsillinois.com/news/illinois-lawmakers-pass-landmark-ai-accountability-bill/",
+     "title": "Illinois lawmakers pass landmark AI accountability bill",
+     "publisher": "Capitol News Illinois",
+     "date": "2026-05-27",
+     "kind": "news"
+    }
+   ]
+  },
+  {
+   "entity": "anthropic",
+   "issue": "safety-requirements",
+   "stance": "support",
+   "date": "2026-05-27",
+   "summary": "Capitol News Illinois reported that Anthropic supported Illinois SB 315 and quoted an Anthropic statement.",
+   "quote": "OpenAI and Anthropic both supported the bill throughout its process and it passed the House 110-0.",
+   "speaker": "Cesar Fernandez",
+   "target": "Illinois SB 315",
+   "confidence": "reported",
+   "sources": [
+    {
+     "url": "https://capitolnewsillinois.com/news/illinois-lawmakers-pass-landmark-ai-accountability-bill/",
+     "title": "Illinois lawmakers pass landmark AI accountability bill",
+     "publisher": "Capitol News Illinois",
+     "date": "2026-05-27",
+     "kind": "news"
+    }
+   ]
+  },
+  {
+   "entity": "technet",
+   "issue": "evaluation-auditing",
+   "stance": "oppose",
+   "date": "2026-05-27",
+   "summary": "Capitol News Illinois reported that third-party audits in the Illinois bill remained a point of contention for TechNet.",
+   "quote": "a provision that is still a point of contention for some industry stakeholders, including TechNet, a coalition of tech executives across the industry.",
+   "speaker": null,
+   "target": "Illinois SB 315",
+   "confidence": "reported",
+   "sources": [
+    {
+     "url": "https://capitolnewsillinois.com/news/illinois-lawmakers-pass-landmark-ai-accountability-bill/",
+     "title": "Illinois lawmakers pass landmark AI accountability bill",
+     "publisher": "Capitol News Illinois",
+     "date": "2026-05-27",
+     "kind": "news"
+    }
+   ]
+  },
+  {
+   "entity": "ai-alliance",
+   "issue": "safety-requirements",
+   "stance": "oppose",
+   "date": "2025-12-23",
+   "summary": "The Verge reported that the AI Alliance opposed the RAISE Act, including with advertising.",
+   "quote": "The AI Alliance wasn’t the only organization opposing the RAISE Act with ad dollars.",
+   "speaker": null,
+   "target": "New York RAISE Act",
+   "confidence": "reported",
+   "sources": [
+    {
+     "url": "https://www.theverge.com/ai-artificial-intelligence/849293/ai-alliance-universities-colleges-funding-ad-campaign-against-raise-act",
+     "title": "New York's landmark AI safety bill",
+     "publisher": "The Verge",
+     "date": "2025-12-23",
+     "kind": "news"
+    }
+   ]
+  }
+ ],
+ "objectives": [
+  {
+   "id": "anthropic-sb1047-narrow-preharm-enforcement",
+   "entity": "anthropic",
+   "issue": "liability",
+   "request": "Narrow pre-harm enforcement to failure to develop, publish or implement a safety and security protocol, materially false statements about a protocol, and imminent catastrophic risks.",
+   "date": "2024-07-23",
+   "vehicle": "California SB 1047",
+   "recipients": [
+    "Assembly Appropriations Committee",
+    "Senator Scott Wiener"
+   ],
+   "supporters": [],
+   "opponents": [],
+   "requestQuote": "Greatly narrow the scope of pre-harm enforcement to focus solely on (a) failure to develop, publish, or implement an SSP (the content of which is up to the company); (b) companies making materially false statements about an SSP; (c) imminent, catastrophic risks to public safety.",
+   "originalText": "The following are unlawful acts: (1) For a developer to fail to comply with any of the requirements of Section 22603 or subdivision (a) of Section 22605.",
+   "finalText": "For a violation that causes death or bodily harm to another human, harm to property, theft or misappropriation of property, or that constitutes an imminent risk or threat to public safety that occurs on or after January 1, 2026, a civil penalty",
+   "amendments": [
+    {
+     "date": "2024-08-19",
+     "text": "Amendments in the Assembly after the August 15 Appropriations Committee vote."
+    }
+   ],
+   "textOutcome": "partial",
+   "stage": "vetoed",
+   "outcomeSummary": "In the July 3 text any failure to comply with Section 22603 was an unlawful act. In the enrolled text civil penalties are limited to violations that cause death, bodily harm, property harm or theft, or that constitute an imminent risk or threat to public safety. The Attorney General kept authority to seek injunctive or declaratory relief. Anthropic's August 21 letter said pre-harm enforcement was substantially narrowed but that broad injunctive authority remained.",
+   "causation": "Senator Wiener's August 15, 2024 press release says the amendments do not reflect 100% of the changes requested by Anthropic and that a number of amendments proposed were accepted. The record shows the request and the text change; it does not by itself establish that Anthropic's letter caused the change. The press release lists narrowing pre-harm enforcement among the amendments.",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/20240727102007id_/https://s3.documentcloud.org/documents/25003075/sia-sb-1047-anthropic.pdf",
+     "title": "RE: SB 1047 (Wiener) - Support If Amended (letter to Chair Buffy Wicks)",
+     "publisher": "Anthropic",
+     "date": "2024-07-23",
+     "kind": "primary"
+    },
+    {
+     "url": "https://web.archive.org/web/20240722165529id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
+     "title": "Bill Text - SB-1047 (as amended July 3, 2024)",
+     "publisher": "California Legislative Information",
+     "date": "2024-07-03",
+     "kind": "primary"
+    },
+    {
+     "url": "https://web.archive.org/web/20240905145313id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
+     "title": "Bill Text - SB-1047 (enrolled, September 3, 2024)",
+     "publisher": "California Legislative Information",
+     "date": "2024-09-03",
+     "kind": "primary"
+    },
+    {
+     "url": "https://sd11.senate.ca.gov/news/senator-wieners-groundbreaking-artificial-intelligence-bill-advances-assembly-floor-amendments",
+     "title": "Senator Wiener's Groundbreaking Artificial Intelligence Bill Advances To The Assembly Floor With Amendments Responding To Industry Engagement",
+     "publisher": "Office of Senator Scott Wiener",
+     "date": "2024-08-15",
+     "kind": "primary"
+    },
+    {
+     "url": "https://cdn.sanity.io/files/4zrzovbb/website/6a3b14a98a781a6b69b9a3c5b65da26a44ecddc6.pdf",
+     "title": "RE: SB 1047 (Wiener) (letter to Governor Newsom)",
+     "publisher": "Anthropic",
+     "date": "2024-08-21",
+     "kind": "primary"
+    }
+   ]
+  },
+  {
+   "id": "anthropic-sb1047-reasonable-care-clause",
+   "entity": "anthropic",
+   "issue": "liability",
+   "request": "Add a clause making the quality of a developer's safety and security protocol a factor in whether the developer exercised reasonable care after a catastrophic event.",
+   "date": "2024-07-23",
+   "vehicle": "California SB 1047",
+   "recipients": [
+    "Assembly Appropriations Committee",
+    "Senator Scott Wiener"
+   ],
+   "supporters": [],
+   "opponents": [],
+   "requestQuote": "the quality of the company’s SSP should be a factor in determining whether the developer exercised “reasonable care.”",
+   "originalText": "If a developer complies with the safety and security protocol, provides reasonable assurance that the developer will not produce a covered model or covered model derivative that poses an unreasonable risk of causing or enabling a critical harm.",
+   "finalText": "In determining whether the developer exercised reasonable care as required in Section 22603, all of the following considerations are relevant but not conclusive: (1) The quality of a developer's safety and security protocol.",
+   "amendments": [
+    {
+     "date": "2024-08-19",
+     "text": "Amendments in the Assembly after the August 15 Appropriations Committee vote."
+    }
+   ],
+   "textOutcome": "adopted",
+   "stage": "vetoed",
+   "outcomeSummary": "The July 3 text used a reasonable assurance standard and had no reasonable care factors. The enrolled text uses reasonable care and lists the quality of the safety and security protocol as a relevant consideration.",
+   "causation": "Senator Wiener's August 15, 2024 press release says the amendments do not reflect 100% of the changes requested by Anthropic and that a number of amendments proposed were accepted. The record shows the request and the text change; it does not by itself establish that Anthropic's letter caused the change. The press release describes the change from reasonable assurance to reasonable care.",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/20240727102007id_/https://s3.documentcloud.org/documents/25003075/sia-sb-1047-anthropic.pdf",
+     "title": "RE: SB 1047 (Wiener) - Support If Amended (letter to Chair Buffy Wicks)",
+     "publisher": "Anthropic",
+     "date": "2024-07-23",
+     "kind": "primary"
+    },
+    {
+     "url": "https://web.archive.org/web/20240722165529id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
+     "title": "Bill Text - SB-1047 (as amended July 3, 2024)",
+     "publisher": "California Legislative Information",
+     "date": "2024-07-03",
+     "kind": "primary"
+    },
+    {
+     "url": "https://web.archive.org/web/20240905145313id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
+     "title": "Bill Text - SB-1047 (enrolled, September 3, 2024)",
+     "publisher": "California Legislative Information",
+     "date": "2024-09-03",
+     "kind": "primary"
+    },
+    {
+     "url": "https://sd11.senate.ca.gov/news/senator-wieners-groundbreaking-artificial-intelligence-bill-advances-assembly-floor-amendments",
+     "title": "Senator Wiener's Groundbreaking Artificial Intelligence Bill Advances To The Assembly Floor With Amendments Responding To Industry Engagement",
+     "publisher": "Office of Senator Scott Wiener",
+     "date": "2024-08-15",
+     "kind": "primary"
+    }
+   ]
+  },
+  {
+   "id": "anthropic-sb1047-eliminate-frontier-model-division",
+   "entity": "anthropic",
+   "issue": "safety-requirements",
+   "request": "Eliminate the Frontier Model Division and give the Government Operations Agency authority to raise the covered-model thresholds through notice and comment.",
+   "date": "2024-07-23",
+   "vehicle": "California SB 1047",
+   "recipients": [
+    "Assembly Appropriations Committee",
+    "Senator Scott Wiener"
+   ],
+   "supporters": [],
+   "opponents": [],
+   "requestQuote": "Eliminate the Frontier Model Division (Section 11547.6).",
+   "originalText": "The Frontier Model Division is hereby created within the Government Operations Agency under the direct supervision of the Board of Frontier Models.",
+   "finalText": "On or before January 1, 2027, and annually thereafter, the Government Operations Agency shall issue regulations to update both of the following thresholds in the definition of a \"covered model\"",
+   "amendments": [
+    {
+     "date": "2024-08-19",
+     "text": "Amendments in the Assembly after the August 15 Appropriations Committee vote."
+    }
+   ],
+   "textOutcome": "partial",
+   "stage": "vetoed",
+   "outcomeSummary": "The Frontier Model Division does not appear in the enrolled text, and threshold-setting moved to the Government Operations Agency. The Board of Frontier Models was kept and expanded from five to nine members, and the Government Operations Agency was given authority to issue binding auditing regulations and guidance. Anthropic's August 21 letter said some of the division's powers had moved to the Government Operations Agency.",
+   "causation": "Senator Wiener's August 15, 2024 press release says the amendments do not reflect 100% of the changes requested by Anthropic and that a number of amendments proposed were accepted. The record shows the request and the text change; it does not by itself establish that Anthropic's letter caused the change. The press release lists eliminating the Frontier Model Division among the amendments.",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/20240727102007id_/https://s3.documentcloud.org/documents/25003075/sia-sb-1047-anthropic.pdf",
+     "title": "RE: SB 1047 (Wiener) - Support If Amended (letter to Chair Buffy Wicks)",
+     "publisher": "Anthropic",
+     "date": "2024-07-23",
+     "kind": "primary"
+    },
+    {
+     "url": "https://web.archive.org/web/20240722165529id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
+     "title": "Bill Text - SB-1047 (as amended July 3, 2024)",
+     "publisher": "California Legislative Information",
+     "date": "2024-07-03",
+     "kind": "primary"
+    },
+    {
+     "url": "https://web.archive.org/web/20240905145313id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
+     "title": "Bill Text - SB-1047 (enrolled, September 3, 2024)",
+     "publisher": "California Legislative Information",
+     "date": "2024-09-03",
+     "kind": "primary"
+    },
+    {
+     "url": "https://sd11.senate.ca.gov/news/senator-wieners-groundbreaking-artificial-intelligence-bill-advances-assembly-floor-amendments",
+     "title": "Senator Wiener's Groundbreaking Artificial Intelligence Bill Advances To The Assembly Floor With Amendments Responding To Industry Engagement",
+     "publisher": "Office of Senator Scott Wiener",
+     "date": "2024-08-15",
+     "kind": "primary"
+    },
+    {
+     "url": "https://cdn.sanity.io/files/4zrzovbb/website/6a3b14a98a781a6b69b9a3c5b65da26a44ecddc6.pdf",
+     "title": "RE: SB 1047 (Wiener) (letter to Governor Newsom)",
+     "publisher": "Anthropic",
+     "date": "2024-08-21",
+     "kind": "primary"
+    }
+   ]
+  },
+  {
+   "id": "anthropic-sb1047-eliminate-uniform-pricing",
+   "entity": "anthropic",
+   "issue": "antitrust",
+   "request": "Eliminate Section 22605, the uniform pricing requirement for compute and AI models.",
+   "date": "2024-07-23",
+   "vehicle": "California SB 1047",
+   "recipients": [
+    "Assembly Appropriations Committee",
+    "Senator Scott Wiener"
+   ],
+   "supporters": [],
+   "opponents": [],
+   "requestQuote": "Eliminate Section 22605 (uniform pricing for compute and AI models)",
+   "originalText": "A developer of a covered model that provides commercial access to that covered model shall provide a transparent, uniform, publicly available price schedule for the purchase of access to that covered model",
+   "finalText": null,
+   "amendments": [
+    {
+     "date": "2024-08-19",
+     "text": "Amendments in the Assembly after the August 15 Appropriations Committee vote."
+    }
+   ],
+   "textOutcome": "adopted",
+   "stage": "vetoed",
+   "outcomeSummary": "Section 22605 appears in the July 3 text and does not appear in the August 22 or enrolled text.",
+   "causation": "No primary source reviewed here credits this change, or its absence, to Anthropic. The record shows only the request and the text before and after.",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/20240727102007id_/https://s3.documentcloud.org/documents/25003075/sia-sb-1047-anthropic.pdf",
+     "title": "RE: SB 1047 (Wiener) - Support If Amended (letter to Chair Buffy Wicks)",
+     "publisher": "Anthropic",
+     "date": "2024-07-23",
+     "kind": "primary"
+    },
+    {
+     "url": "https://web.archive.org/web/20240722165529id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
+     "title": "Bill Text - SB-1047 (as amended July 3, 2024)",
+     "publisher": "California Legislative Information",
+     "date": "2024-07-03",
+     "kind": "primary"
+    },
+    {
+     "url": "https://web.archive.org/web/20240823142428id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
+     "title": "Bill Text - SB-1047 (as amended August 22, 2024)",
+     "publisher": "California Legislative Information",
+     "date": "2024-08-22",
+     "kind": "primary"
+    },
+    {
+     "url": "https://web.archive.org/web/20240905145313id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
+     "title": "Bill Text - SB-1047 (enrolled, September 3, 2024)",
+     "publisher": "California Legislative Information",
+     "date": "2024-09-03",
+     "kind": "primary"
+    }
+   ]
+  },
+  {
+   "id": "anthropic-sb1047-eliminate-kyc",
+   "entity": "anthropic",
+   "issue": "safety-requirements",
+   "request": "Eliminate Section 22604, the know-your-customer requirements for large cloud compute purchases.",
+   "date": "2024-07-23",
+   "vehicle": "California SB 1047",
+   "recipients": [
+    "Assembly Appropriations Committee",
+    "Senator Scott Wiener"
+   ],
+   "supporters": [],
+   "opponents": [],
+   "requestQuote": "Eliminate Section 22604 (know-your-customer for large cloud compute purchases)",
+   "originalText": "Obtain a prospective customer's basic identifying information and business purpose for utilizing the computing cluster",
+   "finalText": "Obtain the prospective customer's basic identifying information and business purpose for utilizing the computing cluster",
+   "amendments": [],
+   "textOutcome": "rejected",
+   "stage": "vetoed",
+   "outcomeSummary": "Section 22604 remains in the enrolled text with the same customer identification duties. Anthropic's August 21 letter listed know-your-customer requirements among issues that were not addressed.",
+   "causation": "No primary source reviewed here credits this change, or its absence, to Anthropic. The record shows only the request and the text before and after.",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/20240727102007id_/https://s3.documentcloud.org/documents/25003075/sia-sb-1047-anthropic.pdf",
+     "title": "RE: SB 1047 (Wiener) - Support If Amended (letter to Chair Buffy Wicks)",
+     "publisher": "Anthropic",
+     "date": "2024-07-23",
+     "kind": "primary"
+    },
+    {
+     "url": "https://web.archive.org/web/20240722165529id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
+     "title": "Bill Text - SB-1047 (as amended July 3, 2024)",
+     "publisher": "California Legislative Information",
+     "date": "2024-07-03",
+     "kind": "primary"
+    },
+    {
+     "url": "https://web.archive.org/web/20240905145313id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
+     "title": "Bill Text - SB-1047 (enrolled, September 3, 2024)",
+     "publisher": "California Legislative Information",
+     "date": "2024-09-03",
+     "kind": "primary"
+    },
+    {
+     "url": "https://cdn.sanity.io/files/4zrzovbb/website/6a3b14a98a781a6b69b9a3c5b65da26a44ecddc6.pdf",
+     "title": "RE: SB 1047 (Wiener) (letter to Governor Newsom)",
+     "publisher": "Anthropic",
+     "date": "2024-08-21",
+     "kind": "primary"
+    }
+   ]
+  },
+  {
+   "id": "anthropic-sb1047-narrow-whistleblower",
+   "entity": "anthropic",
+   "issue": "safety-requirements",
+   "request": "Narrow Section 22607 whistleblower protections to employee reports of false statements or noncompliance with the company's safety and security protocol.",
+   "date": "2024-07-23",
+   "vehicle": "California SB 1047",
+   "recipients": [
+    "Assembly Appropriations Committee",
+    "Senator Scott Wiener"
+   ],
+   "supporters": [],
+   "opponents": [],
+   "requestQuote": "Narrow Section 22607 to focus on whistleblowing by employees that relates to false statements or noncompliance with the company’s SSP.",
+   "originalText": "An artificial intelligence model, including a model that is not a covered model, poses an unreasonable risk of causing or materially enabling critical harm, even if the employer is not out of compliance with any law.",
+   "finalText": "An artificial intelligence model, including a model that is not a covered model or a covered model derivative, poses an unreasonable risk of causing or materially enabling critical harm, even if the employer is not out of compliance with any law.",
+   "amendments": [],
+   "textOutcome": "rejected",
+   "stage": "vetoed",
+   "outcomeSummary": "The enrolled text keeps protection for disclosures about models that pose critical-harm risk even when the employer is not out of compliance with any law. Anthropic's August 21 letter said overly expansive whistleblower protections were not addressed.",
+   "causation": "No primary source reviewed here credits this change, or its absence, to Anthropic. The record shows only the request and the text before and after.",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/20240727102007id_/https://s3.documentcloud.org/documents/25003075/sia-sb-1047-anthropic.pdf",
+     "title": "RE: SB 1047 (Wiener) - Support If Amended (letter to Chair Buffy Wicks)",
+     "publisher": "Anthropic",
+     "date": "2024-07-23",
+     "kind": "primary"
+    },
+    {
+     "url": "https://web.archive.org/web/20240722165529id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
+     "title": "Bill Text - SB-1047 (as amended July 3, 2024)",
+     "publisher": "California Legislative Information",
+     "date": "2024-07-03",
+     "kind": "primary"
+    },
+    {
+     "url": "https://web.archive.org/web/20240905145313id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
+     "title": "Bill Text - SB-1047 (enrolled, September 3, 2024)",
+     "publisher": "California Legislative Information",
+     "date": "2024-09-03",
+     "kind": "primary"
+    },
+    {
+     "url": "https://cdn.sanity.io/files/4zrzovbb/website/6a3b14a98a781a6b69b9a3c5b65da26a44ecddc6.pdf",
+     "title": "RE: SB 1047 (Wiener) (letter to Governor Newsom)",
+     "publisher": "Anthropic",
+     "date": "2024-08-21",
+     "kind": "primary"
+    }
+   ]
+  },
+  {
+   "id": "anthropic-sb1047-remove-contractors-whistleblower",
+   "entity": "anthropic",
+   "issue": "safety-requirements",
+   "request": "Remove whistleblower requirements that refer to any contractor or subcontractor of the developer.",
+   "date": "2024-07-23",
+   "vehicle": "California SB 1047",
+   "recipients": [
+    "Assembly Appropriations Committee",
+    "Senator Scott Wiener"
+   ],
+   "supporters": [],
+   "opponents": [],
+   "requestQuote": "Removing all whistleblower requirements that refer to “any contractor or subcontractor” of the developer of a covered model.",
+   "originalText": "A developer of a covered model or a contractor or subcontractor of the developer shall not do either of the following",
+   "finalText": "A developer of a covered model or a contractor or subcontractor of the developer shall not do any of the following",
+   "amendments": [],
+   "textOutcome": "rejected",
+   "stage": "vetoed",
+   "outcomeSummary": "The enrolled text still applies Section 22607 to contractors and subcontractors and extends the internal disclosure process to their employees.",
+   "causation": "No primary source reviewed here credits this change, or its absence, to Anthropic. The record shows only the request and the text before and after.",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/20240727102007id_/https://s3.documentcloud.org/documents/25003075/sia-sb-1047-anthropic.pdf",
+     "title": "RE: SB 1047 (Wiener) - Support If Amended (letter to Chair Buffy Wicks)",
+     "publisher": "Anthropic",
+     "date": "2024-07-23",
+     "kind": "primary"
+    },
+    {
+     "url": "https://web.archive.org/web/20240722165529id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
+     "title": "Bill Text - SB-1047 (as amended July 3, 2024)",
+     "publisher": "California Legislative Information",
+     "date": "2024-07-03",
+     "kind": "primary"
+    },
+    {
+     "url": "https://web.archive.org/web/20240905145313id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
+     "title": "Bill Text - SB-1047 (enrolled, September 3, 2024)",
+     "publisher": "California Legislative Information",
+     "date": "2024-09-03",
+     "kind": "primary"
+    }
+   ]
+  },
+  {
+   "id": "anthropic-sb1047-incident-reporting-15-days",
+   "entity": "anthropic",
+   "issue": "safety-requirements",
+   "request": "Increase the safety incident reporting deadline from 72 hours to 15 days.",
+   "date": "2024-07-23",
+   "vehicle": "California SB 1047",
+   "recipients": [
+    "Assembly Appropriations Committee",
+    "Senator Scott Wiener"
+   ],
+   "supporters": [],
+   "opponents": [],
+   "requestQuote": "Increasing the time for reporting safety incidents from 72 hours to 15 days.",
+   "originalText": "within 72 hours of the developer learning of the artificial intelligence safety incident",
+   "finalText": "within 72 hours of the developer learning of the artificial intelligence safety incident or within 72 hours of the developer learning facts sufficient to establish a reasonable belief that an artificial intelligence safety incident has occurred",
+   "amendments": [],
+   "textOutcome": "rejected",
+   "stage": "vetoed",
+   "outcomeSummary": "The enrolled text keeps the 72-hour deadline. Anthropic's August 21 letter listed the notice period among issues not addressed.",
+   "causation": "No primary source reviewed here credits this change, or its absence, to Anthropic. The record shows only the request and the text before and after.",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/20240727102007id_/https://s3.documentcloud.org/documents/25003075/sia-sb-1047-anthropic.pdf",
+     "title": "RE: SB 1047 (Wiener) - Support If Amended (letter to Chair Buffy Wicks)",
+     "publisher": "Anthropic",
+     "date": "2024-07-23",
+     "kind": "primary"
+    },
+    {
+     "url": "https://web.archive.org/web/20240722165529id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
+     "title": "Bill Text - SB-1047 (as amended July 3, 2024)",
+     "publisher": "California Legislative Information",
+     "date": "2024-07-03",
+     "kind": "primary"
+    },
+    {
+     "url": "https://web.archive.org/web/20240905145313id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
+     "title": "Bill Text - SB-1047 (enrolled, September 3, 2024)",
+     "publisher": "California Legislative Information",
+     "date": "2024-09-03",
+     "kind": "primary"
+    },
+    {
+     "url": "https://cdn.sanity.io/files/4zrzovbb/website/6a3b14a98a781a6b69b9a3c5b65da26a44ecddc6.pdf",
+     "title": "RE: SB 1047 (Wiener) (letter to Governor Newsom)",
+     "publisher": "Anthropic",
+     "date": "2024-08-21",
+     "kind": "primary"
+    }
+   ]
+  },
+  {
+   "id": "anthropic-sb1047-remove-perjury",
+   "entity": "anthropic",
+   "issue": "safety-requirements",
+   "request": "Remove mentions of criminal penalties or legal terms like perjury.",
+   "date": "2024-07-23",
+   "vehicle": "California SB 1047",
+   "recipients": [
+    "Assembly Appropriations Committee",
+    "Senator Scott Wiener"
+   ],
+   "supporters": [],
+   "opponents": [],
+   "requestQuote": "Removing mentions of criminal penalties or legal terms like “perjury” which are not essential to achieving the primary objectives of the legislation.",
+   "originalText": "A developer of a covered model shall annually submit to the Frontier Model Division a certification under penalty of perjury of compliance with the requirements of this section",
+   "finalText": "A developer of a covered model shall annually submit to the Attorney General a statement of compliance with the requirements of this section signed by the chief technology officer, or a more senior corporate officer",
+   "amendments": [
+    {
+     "date": "2024-08-19",
+     "text": "Amendments in the Assembly after the August 15 Appropriations Committee vote."
+    }
+   ],
+   "textOutcome": "adopted",
+   "stage": "vetoed",
+   "outcomeSummary": "The July 3 text required certifications under penalty of perjury. The enrolled text requires a statement of compliance, and the word perjury does not appear.",
+   "causation": "Senator Wiener's August 15, 2024 press release says the amendments do not reflect 100% of the changes requested by Anthropic and that a number of amendments proposed were accepted. The record shows the request and the text change; it does not by itself establish that Anthropic's letter caused the change. The press release lists removing perjury among the amendments.",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/20240727102007id_/https://s3.documentcloud.org/documents/25003075/sia-sb-1047-anthropic.pdf",
+     "title": "RE: SB 1047 (Wiener) - Support If Amended (letter to Chair Buffy Wicks)",
+     "publisher": "Anthropic",
+     "date": "2024-07-23",
+     "kind": "primary"
+    },
+    {
+     "url": "https://web.archive.org/web/20240722165529id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
+     "title": "Bill Text - SB-1047 (as amended July 3, 2024)",
+     "publisher": "California Legislative Information",
+     "date": "2024-07-03",
+     "kind": "primary"
+    },
+    {
+     "url": "https://web.archive.org/web/20240905145313id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
+     "title": "Bill Text - SB-1047 (enrolled, September 3, 2024)",
+     "publisher": "California Legislative Information",
+     "date": "2024-09-03",
+     "kind": "primary"
+    },
+    {
+     "url": "https://sd11.senate.ca.gov/news/senator-wieners-groundbreaking-artificial-intelligence-bill-advances-assembly-floor-amendments",
+     "title": "Senator Wiener's Groundbreaking Artificial Intelligence Bill Advances To The Assembly Floor With Amendments Responding To Industry Engagement",
+     "publisher": "Office of Senator Scott Wiener",
+     "date": "2024-08-15",
+     "kind": "primary"
+    }
+   ]
+  },
+  {
+   "id": "anthropic-sb1047-critical-harm-definition",
+   "entity": "anthropic",
+   "issue": "defense",
+   "request": "Modify the critical harms definition to exclude military or intelligence operations in line with U.S. national security objectives and to remove the catch-all critical harm provision.",
+   "date": "2024-07-23",
+   "vehicle": "California SB 1047",
+   "recipients": [
+    "Assembly Appropriations Committee",
+    "Senator Scott Wiener"
+   ],
+   "supporters": [],
+   "opponents": [],
+   "requestQuote": "Modifying the “critical harms” definition to clarify that military or intelligence operations in line with the national security objectives of the United States are excluded, and also to remove a vague catch-all critical harm provision.",
+   "originalText": "Other grave harms to public safety and security that are of comparable severity to the harms described in subparagraphs (A) to (C), inclusive.",
+   "finalText": "Other grave harms to public safety and security that are of comparable severity to the harms described in subparagraphs (A) to (C), inclusive.",
+   "amendments": [],
+   "textOutcome": "rejected",
+   "stage": "vetoed",
+   "outcomeSummary": "The enrolled text keeps the comparable-severity catch-all, and the words military and national security do not appear in the July 3 or enrolled text.",
+   "causation": "No primary source reviewed here credits this change, or its absence, to Anthropic. The record shows only the request and the text before and after.",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/20240727102007id_/https://s3.documentcloud.org/documents/25003075/sia-sb-1047-anthropic.pdf",
+     "title": "RE: SB 1047 (Wiener) - Support If Amended (letter to Chair Buffy Wicks)",
+     "publisher": "Anthropic",
+     "date": "2024-07-23",
+     "kind": "primary"
+    },
+    {
+     "url": "https://web.archive.org/web/20240722165529id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
+     "title": "Bill Text - SB-1047 (as amended July 3, 2024)",
+     "publisher": "California Legislative Information",
+     "date": "2024-07-03",
+     "kind": "primary"
+    },
+    {
+     "url": "https://web.archive.org/web/20240905145313id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
+     "title": "Bill Text - SB-1047 (enrolled, September 3, 2024)",
+     "publisher": "California Legislative Information",
+     "date": "2024-09-03",
+     "kind": "primary"
+    }
+   ]
+  },
+  {
+   "id": "anthropic-sb1047-publish-redacted-ssp",
+   "entity": "anthropic",
+   "issue": "safety-requirements",
+   "request": "Require developers of covered models to publish a redacted public version of the safety and security protocol and retain a copy for five years, instead of filing it with the Frontier Model Division.",
+   "date": "2024-07-23",
+   "vehicle": "California SB 1047",
+   "recipients": [
+    "Assembly Appropriations Committee",
+    "Senator Scott Wiener"
+   ],
+   "supporters": [],
+   "opponents": [],
+   "requestQuote": "Requiring developers of covered models (>$100M) to publish a public version of an SSP, redacted as appropriate, and retain a copy for five years, in place of filing SSPs (and various other documents) with the FMD",
+   "originalText": "Provide a copy of the safety and security protocol to the Frontier Model Division.",
+   "finalText": "Conspicuously publish a copy of the redacted safety and security protocol and transmit a copy of the redacted safety and security protocol to the Attorney General.",
+   "amendments": [
+    {
+     "date": "2024-08-19",
+     "text": "Amendments in the Assembly after the August 15 Appropriations Committee vote."
+    }
+   ],
+   "textOutcome": "adopted",
+   "stage": "vetoed",
+   "outcomeSummary": "The enrolled text replaces filing with the Frontier Model Division with public posting of a redacted protocol, and requires retention of an unredacted copy for as long as the model is available plus five years.",
+   "causation": "No primary source reviewed here credits this change, or its absence, to Anthropic. The record shows only the request and the text before and after.",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/20240727102007id_/https://s3.documentcloud.org/documents/25003075/sia-sb-1047-anthropic.pdf",
+     "title": "RE: SB 1047 (Wiener) - Support If Amended (letter to Chair Buffy Wicks)",
+     "publisher": "Anthropic",
+     "date": "2024-07-23",
+     "kind": "primary"
+    },
+    {
+     "url": "https://web.archive.org/web/20240722165529id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
+     "title": "Bill Text - SB-1047 (as amended July 3, 2024)",
+     "publisher": "California Legislative Information",
+     "date": "2024-07-03",
+     "kind": "primary"
+    },
+    {
+     "url": "https://web.archive.org/web/20240905145313id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
+     "title": "Bill Text - SB-1047 (enrolled, September 3, 2024)",
+     "publisher": "California Legislative Information",
+     "date": "2024-09-03",
+     "kind": "primary"
+    }
+   ]
+  },
+  {
+   "id": "anthropic-sb1047-fine-tuning-threshold",
+   "entity": "anthropic",
+   "issue": "compute-thresholds",
+   "request": "Set the threshold for a fine-tuned covered model at $10 million or 10% of the cost of the original model, whichever is greater.",
+   "date": "2024-07-23",
+   "vehicle": "California SB 1047",
+   "recipients": [
+    "Assembly Appropriations Committee",
+    "Senator Scott Wiener"
+   ],
+   "supporters": [],
+   "opponents": [],
+   "requestQuote": "Setting a more objective and predictable threshold for fine-tuning a covered model to become a new model: $10M or 10% of the cost of the original model, whichever is greater.",
+   "originalText": "An artificial intelligence model created by fine-tuning a covered model using a quantity of computing power equal to or greater than three times 10^25 integer or floating-point operations.",
+   "finalText": "An artificial intelligence model created by fine-tuning a covered model using a quantity of computing power equal to or greater than three times 10^25 integer or floating-point operations, the cost of which, as reasonably assessed by the developer, exceeds ten million dollars ($10,000,000) if calculated using the average market price of cloud compute at the start of fine-tuning.",
+   "amendments": [
+    {
+     "date": "2024-08-19",
+     "text": "Amendments in the Assembly after the August 15 Appropriations Committee vote."
+    }
+   ],
+   "textOutcome": "partial",
+   "stage": "vetoed",
+   "outcomeSummary": "The enrolled text adds a $10 million cost condition for fine-tuned models and keeps the compute condition. It does not use the 10%-of-original-cost test Anthropic proposed.",
+   "causation": "Senator Wiener's August 15, 2024 press release says the amendments do not reflect 100% of the changes requested by Anthropic and that a number of amendments proposed were accepted. The record shows the request and the text change; it does not by itself establish that Anthropic's letter caused the change. The press release describes the new $10 million fine-tuning threshold.",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/20240727102007id_/https://s3.documentcloud.org/documents/25003075/sia-sb-1047-anthropic.pdf",
+     "title": "RE: SB 1047 (Wiener) - Support If Amended (letter to Chair Buffy Wicks)",
+     "publisher": "Anthropic",
+     "date": "2024-07-23",
+     "kind": "primary"
+    },
+    {
+     "url": "https://web.archive.org/web/20240722165529id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
+     "title": "Bill Text - SB-1047 (as amended July 3, 2024)",
+     "publisher": "California Legislative Information",
+     "date": "2024-07-03",
+     "kind": "primary"
+    },
+    {
+     "url": "https://web.archive.org/web/20240905145313id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
+     "title": "Bill Text - SB-1047 (enrolled, September 3, 2024)",
+     "publisher": "California Legislative Information",
+     "date": "2024-09-03",
+     "kind": "primary"
+    },
+    {
+     "url": "https://sd11.senate.ca.gov/news/senator-wieners-groundbreaking-artificial-intelligence-bill-advances-assembly-floor-amendments",
+     "title": "Senator Wiener's Groundbreaking Artificial Intelligence Bill Advances To The Assembly Floor With Amendments Responding To Industry Engagement",
+     "publisher": "Office of Senator Scott Wiener",
+     "date": "2024-08-15",
+     "kind": "primary"
+    }
+   ]
+  },
+  {
+   "id": "anthropic-sb1047-full-securing-remedy",
+   "entity": "anthropic",
+   "issue": "safety-requirements",
+   "request": "Replace deletion of model weights as a remedy with full securing.",
+   "date": "2024-07-23",
+   "vehicle": "California SB 1047",
+   "recipients": [
+    "Assembly Appropriations Committee",
+    "Senator Scott Wiener"
+   ],
+   "supporters": [],
+   "opponents": [],
+   "requestQuote": "Replacing deletion of model weights as a remedy with the concept of “Full Securing”",
+   "originalText": "orders to modify, implement a full shutdown, or delete the covered model and any covered model derivatives controlled by the developer",
+   "finalText": "Injunctive or declaratory relief.",
+   "amendments": [
+    {
+     "date": "2024-08-19",
+     "text": "Amendments in the Assembly after the August 15 Appropriations Committee vote."
+    }
+   ],
+   "textOutcome": "partial",
+   "stage": "vetoed",
+   "outcomeSummary": "The enrolled text no longer names deletion of the model as a remedy and instead allows injunctive or declaratory relief. It does not adopt the full securing concept, and the words full securing do not appear in the enrolled text.",
+   "causation": "No primary source reviewed here credits this change, or its absence, to Anthropic. The record shows only the request and the text before and after.",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/20240727102007id_/https://s3.documentcloud.org/documents/25003075/sia-sb-1047-anthropic.pdf",
+     "title": "RE: SB 1047 (Wiener) - Support If Amended (letter to Chair Buffy Wicks)",
+     "publisher": "Anthropic",
+     "date": "2024-07-23",
+     "kind": "primary"
+    },
+    {
+     "url": "https://web.archive.org/web/20240722165529id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
+     "title": "Bill Text - SB-1047 (as amended July 3, 2024)",
+     "publisher": "California Legislative Information",
+     "date": "2024-07-03",
+     "kind": "primary"
+    },
+    {
+     "url": "https://web.archive.org/web/20240905145313id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
+     "title": "Bill Text - SB-1047 (enrolled, September 3, 2024)",
+     "publisher": "California Legislative Information",
+     "date": "2024-09-03",
+     "kind": "primary"
+    }
+   ]
+  },
+  {
+   "id": "anthropic-sb1047-reproducible-testing",
+   "entity": "anthropic",
+   "issue": "evaluation-auditing",
+   "request": "Lower the expectation that testing procedures be completely precise and independently reproducible.",
+   "date": "2024-07-23",
+   "vehicle": "California SB 1047",
+   "recipients": [
+    "Assembly Appropriations Committee",
+    "Senator Scott Wiener"
+   ],
+   "supporters": [],
+   "opponents": [],
+   "requestQuote": "Lowering the expectations for completely precise and independently reproducible testing procedures.",
+   "originalText": "Provides sufficient detail for third parties to replicate the testing procedure.",
+   "finalText": "Record, as and when reasonably possible, and retain for as long as the covered model is made available for commercial, public, or foreseeably public use plus five years information on the specific tests and test results used in the assessment pursuant to paragraph (1) that provides sufficient detail for third parties to replicate the testing procedure.",
+   "amendments": [
+    {
+     "date": "2024-08-19",
+     "text": "Amendments in the Assembly after the August 15 Appropriations Committee vote."
+    }
+   ],
+   "textOutcome": "partial",
+   "stage": "vetoed",
+   "outcomeSummary": "The enrolled text moves the replicability requirement out of the protocol contents and into a record-keeping duty qualified by as and when reasonably possible. The replicability standard itself remains.",
+   "causation": "No primary source reviewed here credits this change, or its absence, to Anthropic. The record shows only the request and the text before and after.",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/20240727102007id_/https://s3.documentcloud.org/documents/25003075/sia-sb-1047-anthropic.pdf",
+     "title": "RE: SB 1047 (Wiener) - Support If Amended (letter to Chair Buffy Wicks)",
+     "publisher": "Anthropic",
+     "date": "2024-07-23",
+     "kind": "primary"
+    },
+    {
+     "url": "https://web.archive.org/web/20240722165529id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
+     "title": "Bill Text - SB-1047 (as amended July 3, 2024)",
+     "publisher": "California Legislative Information",
+     "date": "2024-07-03",
+     "kind": "primary"
+    },
+    {
+     "url": "https://web.archive.org/web/20240905145313id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
+     "title": "Bill Text - SB-1047 (enrolled, September 3, 2024)",
+     "publisher": "California Legislative Information",
+     "date": "2024-09-03",
+     "kind": "primary"
+    }
+   ]
+  },
+  {
+   "id": "anthropic-sb1047-external-testing-catch22",
+   "entity": "anthropic",
+   "issue": "evaluation-auditing",
+   "request": "Remove a potential catch-22 in which the bill text could be read to prevent external testing of a model before the model was tested.",
+   "date": "2024-07-23",
+   "vehicle": "California SB 1047",
+   "recipients": [
+    "Assembly Appropriations Committee",
+    "Senator Scott Wiener"
+   ],
+   "supporters": [],
+   "opponents": [],
+   "requestQuote": "Removing a potential catch-22 where existing bill text could be interpreted as preventing external testing of a model before a model was tested.",
+   "originalText": "Before using a covered model or covered model derivative, or making a covered model or covered model derivative available for commercial or public use, the developer of a covered model shall do all of the following",
+   "finalText": "Before using a covered model or covered model derivative for a purpose not exclusively related to the training or reasonable evaluation of the covered model or compliance with state or federal law or before making a covered model or covered model derivative available for commercial or public, or foreseeably public, use",
+   "amendments": [
+    {
+     "date": "2024-08-19",
+     "text": "Amendments in the Assembly after the August 15 Appropriations Committee vote."
+    }
+   ],
+   "textOutcome": "partial",
+   "stage": "vetoed",
+   "outcomeSummary": "The enrolled text exempts use for reasonable evaluation from the pre-use duties. No primary source reviewed here ties this wording to Anthropic's request.",
+   "causation": "No primary source reviewed here credits this change, or its absence, to Anthropic. The record shows only the request and the text before and after.",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/20240727102007id_/https://s3.documentcloud.org/documents/25003075/sia-sb-1047-anthropic.pdf",
+     "title": "RE: SB 1047 (Wiener) - Support If Amended (letter to Chair Buffy Wicks)",
+     "publisher": "Anthropic",
+     "date": "2024-07-23",
+     "kind": "primary"
+    },
+    {
+     "url": "https://web.archive.org/web/20240722165529id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
+     "title": "Bill Text - SB-1047 (as amended July 3, 2024)",
+     "publisher": "California Legislative Information",
+     "date": "2024-07-03",
+     "kind": "primary"
+    },
+    {
+     "url": "https://web.archive.org/web/20240905145313id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
+     "title": "Bill Text - SB-1047 (enrolled, September 3, 2024)",
+     "publisher": "California Legislative Information",
+     "date": "2024-09-03",
+     "kind": "primary"
+    }
+   ]
+  },
+  {
+   "id": "anthropic-sb1047-audits-concern",
+   "entity": "anthropic",
+   "issue": "evaluation-auditing",
+   "request": "After the August amendments, Anthropic raised concern that Government Operations Agency binding audit regulations and the Attorney General's injunctive authority preserved aspects of pre-harm enforcement.",
+   "date": "2024-08-21",
+   "vehicle": "California SB 1047",
+   "recipients": [
+    "Governor Gavin Newsom"
+   ],
+   "supporters": [],
+   "opponents": [],
+   "requestQuote": "some of the FMD’s powers have been moved to GovOps, and GovOps can now issue binding requirements for private auditors.",
+   "originalText": "Beginning January 1, 2028, a developer of a covered model shall annually retain a third-party auditor",
+   "finalText": "On or before January 1, 2027, and annually thereafter, the Government Operations Agency shall issue regulations to establish binding auditing requirements applicable to audits conducted pursuant to subdivision (e) of Section 22603",
+   "amendments": [],
+   "textOutcome": "rejected",
+   "stage": "vetoed",
+   "outcomeSummary": "The enrolled text keeps annual third-party audits, moves the start date to January 1, 2026, and adds binding audit regulations. The bill was vetoed on September 29, 2024.",
+   "causation": "Anthropic's August 21 letter describes these as remaining concerns. No later amendment addressed them before the veto.",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://cdn.sanity.io/files/4zrzovbb/website/6a3b14a98a781a6b69b9a3c5b65da26a44ecddc6.pdf",
+     "title": "RE: SB 1047 (Wiener) (letter to Governor Newsom)",
+     "publisher": "Anthropic",
+     "date": "2024-08-21",
+     "kind": "primary"
+    },
+    {
+     "url": "https://web.archive.org/web/20240722165529id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
+     "title": "Bill Text - SB-1047 (as amended July 3, 2024)",
+     "publisher": "California Legislative Information",
+     "date": "2024-07-03",
+     "kind": "primary"
+    },
+    {
+     "url": "https://web.archive.org/web/20240905145313id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
+     "title": "Bill Text - SB-1047 (enrolled, September 3, 2024)",
+     "publisher": "California Legislative Information",
+     "date": "2024-09-03",
+     "kind": "primary"
+    }
+   ]
+  },
+  {
+   "id": "openai-sb53-parallel-framework-compliance",
+   "entity": "openai",
+   "issue": "preemption",
+   "request": "Treat frontier model developers as compliant with California requirements when they sign a parallel framework such as the EU AI Act Code of Practice or enter a safety agreement with a U.S. federal agency.",
+   "date": "2025-08-11",
+   "vehicle": "California SB 53",
+   "recipients": [
+    "Governor Gavin Newsom"
+   ],
+   "supporters": [],
+   "opponents": [],
+   "requestQuote": "we recommend that California treat frontier model developers as compliant with state requirements when they have entered into a safety-oriented agreement with a relevant US federal agency, like CAISI, or when they’ve signed onto a parallel framework such as the EU’s AI Code of Practice (which we also signed).",
+   "originalText": null,
+   "finalText": "On or before January 1, 2027, and annually thereafter, the Department of Technology shall assess recent evidence and developments relevant to the purposes of this chapter and shall make recommendations about whether and how to update any of the following definitions",
+   "amendments": [],
+   "textOutcome": "rejected",
+   "stage": "law",
+   "outcomeSummary": "The chaptered SB 53 text contains no provision deeming compliance with a federal or EU framework sufficient. The Department of Technology is directed to align definitions with federal law where consistent with the chapter's purposes. OpenAI's letter does not name SB 53.",
+   "causation": "The letter predates the signing. The signed law does not contain the requested compliance pathway. The record does not show why.",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://openai.com/global-affairs/letter-to-governor-newsom-on-harmonized-regulation/",
+     "title": "OpenAI's letter to Governor Newsom on harmonized regulation",
+     "publisher": "OpenAI",
+     "date": "2025-08-12",
+     "kind": "primary"
+    },
+    {
+     "url": "https://web.archive.org/web/20251001151145id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB53",
+     "title": "Bill Text - SB-53 (chaptered, Chapter 138, Statutes of 2025)",
+     "publisher": "California Legislative Information",
+     "date": "2025-09-29",
+     "kind": "primary"
+    },
+    {
+     "url": "https://www.gov.ca.gov/2025/09/29/governor-newsom-signs-sb-53-advancing-californias-world-leading-artificial-intelligence-industry/",
+     "title": "Governor Newsom signs SB 53, advancing California's world-leading artificial intelligence industry",
+     "publisher": "Office of the Governor of California",
+     "date": "2025-09-29",
+     "kind": "primary"
+    }
+   ]
+  },
+  {
+   "id": "openai-sb53-2026-annual-audits",
+   "entity": "openai",
+   "issue": "evaluation-auditing",
+   "request": "Amend SB 53 to require annual independent compliance audits, aligned with the audit approach in Illinois SB 315.",
+   "date": "2026-10-20",
+   "vehicle": "California SB 53",
+   "recipients": [
+    "Governor Gavin Newsom"
+   ],
+   "supporters": [],
+   "opponents": [],
+   "requestQuote": "California should align these requirements with the compliance-based audit approach in Illinois",
+   "originalText": null,
+   "finalText": null,
+   "amendments": [],
+   "textOutcome": "pending",
+   "stage": "law",
+   "outcomeSummary": "Chaptered SB 53 has no audit requirement. Executive Order N-9-26 directs recommendations by November 16, 2026 on independent verification of frontier AI safety filings. No amendment had been enacted as of the sources reviewed.",
+   "causation": "OpenAI's letter is a recommendation to the Governor. No legislative action on it is documented in the sources reviewed.",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://cdn.openai.com/pdf/openai-letter-to-governor-newsom-20261020.pdf",
+     "title": "Recommendations under Sept. 18, 2026 Executive Order (letter to Governor Newsom)",
+     "publisher": "OpenAI",
+     "date": "2026-10-20",
+     "kind": "primary"
+    },
+    {
+     "url": "https://www.gov.ca.gov/wp-content/uploads/2026/09/FINAL-N-9-26-AI-EO-9.18.26-SIGNED.pdf",
+     "title": "Executive Order N-9-26",
+     "publisher": "Office of the Governor of California",
+     "date": "2026-09-18",
+     "kind": "primary"
+    },
+    {
+     "url": "https://web.archive.org/web/20251001151145id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB53",
+     "title": "Bill Text - SB-53 (chaptered, Chapter 138, Statutes of 2025)",
+     "publisher": "California Legislative Information",
+     "date": "2025-09-29",
+     "kind": "primary"
+    }
+   ]
+  },
+  {
+   "id": "openai-sb53-2026-shutdown-controls",
+   "entity": "openai",
+   "issue": "safety-requirements",
+   "request": "Amend SB 53 to require frontier developers to maintain effective shutdown controls and explain in their safety frameworks how they will halt unsafe operations.",
+   "date": "2026-10-20",
+   "vehicle": "California SB 53",
+   "recipients": [
+    "Governor Gavin Newsom"
+   ],
+   "supporters": [],
+   "opponents": [],
+   "requestQuote": "should be required to maintain effective shutdown controls and explain in their safety frameworks how they will halt unsafe operations within their control.",
+   "originalText": null,
+   "finalText": null,
+   "amendments": [],
+   "textOutcome": "pending",
+   "stage": "law",
+   "outcomeSummary": "Executive Order N-9-26 asks for recommendations on requiring a kill switch for frontier models. Chaptered SB 53 contains no shutdown requirement.",
+   "causation": "OpenAI's letter is a recommendation. No legislative action on it is documented in the sources reviewed.",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://cdn.openai.com/pdf/openai-letter-to-governor-newsom-20261020.pdf",
+     "title": "Recommendations under Sept. 18, 2026 Executive Order (letter to Governor Newsom)",
+     "publisher": "OpenAI",
+     "date": "2026-10-20",
+     "kind": "primary"
+    },
+    {
+     "url": "https://www.gov.ca.gov/wp-content/uploads/2026/09/FINAL-N-9-26-AI-EO-9.18.26-SIGNED.pdf",
+     "title": "Executive Order N-9-26",
+     "publisher": "Office of the Governor of California",
+     "date": "2026-09-18",
+     "kind": "primary"
+    },
+    {
+     "url": "https://web.archive.org/web/20251001151145id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB53",
+     "title": "Bill Text - SB-53 (chaptered, Chapter 138, Statutes of 2025)",
+     "publisher": "California Legislative Information",
+     "date": "2025-09-29",
+     "kind": "primary"
+    }
+   ]
+  },
+  {
+   "id": "anthropic-sb53-disclosure-detail",
+   "entity": "anthropic",
+   "issue": "safety-requirements",
+   "request": "While endorsing SB 53, Anthropic said developers should be required to provide greater detail about the tests, evaluations and mitigations they undertake, and that the compute threshold may miss some powerful models.",
+   "date": "2025-09-08",
+   "vehicle": "California SB 53",
+   "recipients": [
+    "California Legislature"
+   ],
+   "supporters": [],
+   "opponents": [],
+   "requestQuote": "developers should be required to provide greater detail about the tests, evaluations, and mitigations they undertake.",
+   "originalText": null,
+   "finalText": "summaries of all of the following: (A) Assessments of catastrophic risks from the frontier model conducted pursuant to the large frontier developer's frontier AI framework.",
+   "amendments": [],
+   "textOutcome": "rejected",
+   "stage": "law",
+   "outcomeSummary": "The chaptered law requires summaries of catastrophic risk assessments in transparency reports. The endorsement was published September 8, 2025, and the bill was signed September 29, 2025.",
+   "causation": "Anthropic endorsed the bill and listed further changes for the future. The record does not show these points were pressed as conditions.",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://www.anthropic.com/news/anthropic-is-endorsing-sb-53",
+     "title": "Anthropic is endorsing SB 53",
+     "publisher": "Anthropic",
+     "date": "2025-09-08",
+     "kind": "primary"
+    },
+    {
+     "url": "https://web.archive.org/web/20251001151145id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB53",
+     "title": "Bill Text - SB-53 (chaptered, Chapter 138, Statutes of 2025)",
+     "publisher": "California Legislative Information",
+     "date": "2025-09-29",
+     "kind": "primary"
+    }
+   ]
+  }
+ ],
+ "comparisons": [
+  {
+   "id": "sb1047-reasonable-care",
+   "title": "Reasonable assurance and reasonable care in SB 1047",
+   "issue": "liability",
+   "entity": "anthropic",
+   "left": {
+    "label": "Anthropic letter, July 23, 2024",
+    "date": "2024-07-23",
+    "text": "the quality of the company’s SSP should be a factor in determining whether the developer exercised “reasonable care.”",
+    "source": {
+     "url": "https://web.archive.org/web/20240727102007id_/https://s3.documentcloud.org/documents/25003075/sia-sb-1047-anthropic.pdf",
+     "title": "RE: SB 1047 (Wiener) - Support If Amended",
+     "publisher": "Anthropic",
+     "date": "2024-07-23",
+     "kind": "primary"
+    }
+   },
+   "right": {
+    "label": "SB 1047 enrolled",
+    "date": "2024-09-03",
+    "text": "In determining whether the developer exercised reasonable care as required in Section 22603, all of the following considerations are relevant but not conclusive: (1) The quality of a developer's safety and security protocol.",
+    "source": {
+     "url": "https://web.archive.org/web/20240905145313id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
+     "title": "Bill Text - SB-1047 (enrolled)",
+     "publisher": "California Legislative Information",
+     "date": "2024-09-03",
+     "kind": "primary"
+    }
+   },
+   "before": {
+    "label": "SB 1047 as amended July 3, 2024",
+    "date": "2024-07-03",
+    "text": "provides reasonable assurance that the developer will not produce a covered model or covered model derivative that poses an unreasonable risk of causing or enabling a critical harm.",
+    "source": {
+     "url": "https://web.archive.org/web/20240722165529id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
+     "title": "Bill Text - SB-1047 (July 3, 2024)",
+     "publisher": "California Legislative Information",
+     "date": "2024-07-03",
+     "kind": "primary"
+    }
+   },
+   "change": "obligation",
+   "authorship": "documented",
+   "authorshipNote": "S",
+   "note": "e",
+   "confidence": "verified"
+  },
+  {
+   "id": "sb1047-perjury",
+   "title": "Perjury certifications in SB 1047",
+   "issue": "safety-requirements",
+   "entity": "anthropic",
+   "left": {
+    "label": "Anthropic letter, July 23, 2024",
+    "date": "2024-07-23",
+    "text": "Removing mentions of criminal penalties or legal terms like “perjury” which are not essential to achieving the primary objectives of the legislation.",
+    "source": {
+     "url": "https://web.archive.org/web/20240727102007id_/https://s3.documentcloud.org/documents/25003075/sia-sb-1047-anthropic.pdf",
+     "title": "RE: SB 1047 (Wiener) - Support If Amended",
+     "publisher": "Anthropic",
+     "date": "2024-07-23",
+     "kind": "primary"
+    }
+   },
+   "right": {
+    "label": "SB 1047 enrolled",
+    "date": "2024-09-03",
+    "text": "A developer of a covered model shall annually submit to the Attorney General a statement of compliance with the requirements of this section signed by the chief technology officer, or a more senior corporate officer",
+    "source": {
+     "url": "https://web.archive.org/web/20240905145313id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
+     "title": "Bill Text - SB-1047 (enrolled)",
+     "publisher": "California Legislative Information",
+     "date": "2024-09-03",
+     "kind": "primary"
+    }
+   },
+   "before": {
+    "label": "SB 1047 as amended July 3, 2024",
+    "date": "2024-07-03",
+    "text": "A developer of a covered model shall annually submit to the Frontier Model Division a certification under penalty of perjury of compliance with the requirements of this section",
+    "source": {
+     "url": "https://web.archive.org/web/20240722165529id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
+     "title": "Bill Text - SB-1047 (July 3, 2024)",
+     "publisher": "California Legislative Information",
+     "date": "2024-07-03",
+     "kind": "primary"
+    }
+   },
+   "change": "enforcement",
+   "authorship": "documented",
+   "authorshipNote": "S",
+   "note": "e",
+   "confidence": "verified"
+  },
+  {
+   "id": "sb1047-fmd",
+   "title": "Frontier Model Division in SB 1047",
+   "issue": "safety-requirements",
+   "entity": "anthropic",
+   "left": {
+    "label": "Anthropic letter, July 23, 2024",
+    "date": "2024-07-23",
+    "text": "Eliminate the Frontier Model Division (Section 11547.6).",
+    "source": {
+     "url": "https://web.archive.org/web/20240727102007id_/https://s3.documentcloud.org/documents/25003075/sia-sb-1047-anthropic.pdf",
+     "title": "RE: SB 1047 (Wiener) - Support If Amended",
+     "publisher": "Anthropic",
+     "date": "2024-07-23",
+     "kind": "primary"
+    }
+   },
+   "right": {
+    "label": "SB 1047 enrolled",
+    "date": "2024-09-03",
+    "text": "On or before January 1, 2027, and annually thereafter, the Government Operations Agency shall issue regulations to update both of the following thresholds in the definition of a \"covered model\"",
+    "source": {
+     "url": "https://web.archive.org/web/20240905145313id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
+     "title": "Bill Text - SB-1047 (enrolled)",
+     "publisher": "California Legislative Information",
+     "date": "2024-09-03",
+     "kind": "primary"
+    }
+   },
+   "before": {
+    "label": "SB 1047 as amended July 3, 2024",
+    "date": "2024-07-03",
+    "text": "The Frontier Model Division is hereby created within the Government Operations Agency under the direct supervision of the Board of Frontier Models.",
+    "source": {
+     "url": "https://web.archive.org/web/20240722165529id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
+     "title": "Bill Text - SB-1047 (July 3, 2024)",
+     "publisher": "California Legislative Information",
+     "date": "2024-07-03",
+     "kind": "primary"
+    }
+   },
+   "change": "obligation",
+   "authorship": "documented",
+   "authorshipNote": "S",
+   "note": "e",
+   "confidence": "verified"
+  },
+  {
+   "id": "sb1047-fine-tune",
+   "title": "Fine-tuning threshold in SB 1047",
+   "issue": "compute-thresholds",
+   "entity": "anthropic",
+   "left": {
+    "label": "Anthropic letter, July 23, 2024",
+    "date": "2024-07-23",
+    "text": "Setting a more objective and predictable threshold for fine-tuning a covered model to become a new model: $10M or 10% of the cost of the original model, whichever is greater.",
+    "source": {
+     "url": "https://web.archive.org/web/20240727102007id_/https://s3.documentcloud.org/documents/25003075/sia-sb-1047-anthropic.pdf",
+     "title": "RE: SB 1047 (Wiener) - Support If Amended",
+     "publisher": "Anthropic",
+     "date": "2024-07-23",
+     "kind": "primary"
+    }
+   },
+   "right": {
+    "label": "SB 1047 enrolled",
+    "date": "2024-09-03",
+    "text": "the cost of which, as reasonably assessed by the developer, exceeds ten million dollars ($10,000,000) if calculated using the average market price of cloud compute at the start of fine-tuning.",
+    "source": {
+     "url": "https://web.archive.org/web/20240905145313id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
+     "title": "Bill Text - SB-1047 (enrolled)",
+     "publisher": "California Legislative Information",
+     "date": "2024-09-03",
+     "kind": "primary"
+    }
+   },
+   "before": {
+    "label": "SB 1047 as amended July 3, 2024",
+    "date": "2024-07-03",
+    "text": "An artificial intelligence model created by fine-tuning a covered model using a quantity of computing power equal to or greater than three times 10^25 integer or floating-point operations.",
+    "source": {
+     "url": "https://web.archive.org/web/20240722165529id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
+     "title": "Bill Text - SB-1047 (July 3, 2024)",
+     "publisher": "California Legislative Information",
+     "date": "2024-07-03",
+     "kind": "primary"
+    }
+   },
+   "change": "threshold",
+   "authorship": "documented",
+   "authorshipNote": "S",
+   "note": "e",
+   "confidence": "verified"
+  },
+  {
+   "id": "sb1047-kyc",
+   "title": "Know-your-customer duties in SB 1047",
+   "issue": "safety-requirements",
+   "entity": "anthropic",
+   "left": {
+    "label": "Anthropic letter, July 23, 2024",
+    "date": "2024-07-23",
+    "text": "Eliminate Section 22604 (know-your-customer for large cloud compute purchases)",
+    "source": {
+     "url": "https://web.archive.org/web/20240727102007id_/https://s3.documentcloud.org/documents/25003075/sia-sb-1047-anthropic.pdf",
+     "title": "RE: SB 1047 (Wiener) - Support If Amended",
+     "publisher": "Anthropic",
+     "date": "2024-07-23",
+     "kind": "primary"
+    }
+   },
+   "right": {
+    "label": "SB 1047 enrolled",
+    "date": "2024-09-03",
+    "text": "Obtain the prospective customer's basic identifying information and business purpose for utilizing the computing cluster",
+    "source": {
+     "url": "https://web.archive.org/web/20240905145313id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
+     "title": "Bill Text - SB-1047 (enrolled)",
+     "publisher": "California Legislative Information",
+     "date": "2024-09-03",
+     "kind": "primary"
+    }
+   },
+   "before": {
+    "label": "SB 1047 as amended July 3, 2024",
+    "date": "2024-07-03",
+    "text": "Obtain a prospective customer's basic identifying information and business purpose for utilizing the computing cluster",
+    "source": {
+     "url": "https://web.archive.org/web/20240722165529id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
+     "title": "Bill Text - SB-1047 (July 3, 2024)",
+     "publisher": "California Legislative Information",
+     "date": "2024-07-03",
+     "kind": "primary"
+    }
+   },
+   "change": "obligation",
+   "authorship": "not-documented",
+   "authorshipNote": "A",
+   "note": "n",
+   "confidence": "verified"
+  },
+  {
+   "id": "sb1047-incident-deadline",
+   "title": "Incident reporting deadline in SB 1047",
+   "issue": "safety-requirements",
+   "entity": "anthropic",
+   "left": {
+    "label": "Anthropic letter, July 23, 2024",
+    "date": "2024-07-23",
+    "text": "Increasing the time for reporting safety incidents from 72 hours to 15 days.",
+    "source": {
+     "url": "https://web.archive.org/web/20240727102007id_/https://s3.documentcloud.org/documents/25003075/sia-sb-1047-anthropic.pdf",
+     "title": "RE: SB 1047 (Wiener) - Support If Amended",
+     "publisher": "Anthropic",
+     "date": "2024-07-23",
+     "kind": "primary"
+    }
+   },
+   "right": {
+    "label": "SB 1047 enrolled",
+    "date": "2024-09-03",
+    "text": "within 72 hours of the developer learning of the artificial intelligence safety incident or within 72 hours of the developer learning facts sufficient to establish a reasonable belief that an artificial intelligence safety incident has occurred",
+    "source": {
+     "url": "https://web.archive.org/web/20240905145313id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
+     "title": "Bill Text - SB-1047 (enrolled)",
+     "publisher": "California Legislative Information",
+     "date": "2024-09-03",
+     "kind": "primary"
+    }
+   },
+   "before": {
+    "label": "SB 1047 as amended July 3, 2024",
+    "date": "2024-07-03",
+    "text": "within 72 hours of the developer learning of the artificial intelligence safety incident",
+    "source": {
+     "url": "https://web.archive.org/web/20240722165529id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
+     "title": "Bill Text - SB-1047 (July 3, 2024)",
+     "publisher": "California Legislative Information",
+     "date": "2024-07-03",
+     "kind": "primary"
+    }
+   },
+   "change": "deadline",
+   "authorship": "not-documented",
+   "authorshipNote": "T",
+   "note": "h",
+   "confidence": "verified"
+  },
+  {
+   "id": "sb53-revenue-threshold",
+   "title": "Large frontier developer revenue threshold in SB 53",
+   "issue": "compute-thresholds",
+   "entity": "scott-wiener",
+   "left": {
+    "label": "Assembly Privacy analysis, September 11, 2025",
+    "date": "2025-09-11",
+    "text": "Increasing the revenue for a large frontier developer threshold from $100 million to $500 million.",
+    "source": {
+     "url": "https://apcp.assembly.ca.gov/system/files/2025-09/sb-53-wiener-apcp-analysis-9.11.pdf",
+     "title": "SB 53 Assembly Privacy analysis",
+     "publisher": "California State Assembly",
+     "date": "2025-09-11",
+     "kind": "primary"
+    }
+   },
+   "right": {
+    "label": "SB 53 chaptered",
+    "date": "2025-09-29",
+    "text": "annual gross revenues in excess of five hundred million dollars ($500,000,000) in the preceding calendar year.",
+    "source": {
+     "url": "https://web.archive.org/web/20251001151145id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB53",
+     "title": "Bill Text - SB-53 (chaptered)",
+     "publisher": "California Legislative Information",
+     "date": "2025-09-29",
+     "kind": "primary"
+    }
+   },
+   "before": {
+    "label": "SB 53 as amended July 17, 2025",
+    "date": "2025-07-17",
+    "text": "annual gross revenues in excess of one hundred million dollars ($100,000,000) in the preceding calendar year.",
+    "source": {
+     "url": "https://web.archive.org/web/20250718133103id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB53",
+     "title": "Bill Text - SB-53 (July 17, 2025)",
+     "publisher": "California Legislative Information",
+     "date": "2025-07-17",
+     "kind": "primary"
+    }
+   },
+   "change": "threshold",
+   "authorship": "not-documented",
+   "authorshipNote": "T",
+   "note": "h",
+   "confidence": "verified"
+  }
+ ],
+ "timelines": [
+  {
+   "id": "sb-1047-history",
+   "title": "California SB 1047, 2024",
+   "subject": "California SB 1047",
+   "subjectType": "bill",
+   "issue": "safety-requirements",
+   "shift": null,
+   "events": [
+    {
+     "date": "2024-07-03",
+     "kind": "amendment",
+     "text": "SB 1047 text as amended July 3, 2024, including the Frontier Model Division, perjury certifications, and a 72-hour incident deadline.",
+     "quote": "The Frontier Model Division is hereby created within the Government Operations Agency under the direct supervision of the Board of Frontier Models.",
+     "confidence": "verified",
+     "sources": [
+      {
+       "url": "https://web.archive.org/web/20240722165529id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
+       "title": "Bill Text - SB-1047 (July 3, 2024)",
+       "publisher": "California Legislative Information",
+       "date": "2024-07-03",
+       "kind": "primary"
+      }
+     ]
+    },
+    {
+     "date": "2024-07-23",
+     "kind": "statement",
+     "text": "Anthropic sent a support-if-amended letter to Assembly Appropriations Chair Buffy Wicks.",
+     "quote": "Eliminate the Frontier Model Division (Section 11547.6).",
+     "confidence": "verified",
+     "sources": [
+      {
+       "url": "https://web.archive.org/web/20240727102007id_/https://s3.documentcloud.org/documents/25003075/sia-sb-1047-anthropic.pdf",
+       "title": "RE: SB 1047 (Wiener) - Support If Amended",
+       "publisher": "Anthropic",
+       "date": "2024-07-23",
+       "kind": "primary"
+      }
+     ]
+    },
+    {
+     "date": "2024-08-15",
+     "kind": "amendment",
+     "text": "Senator Wiener announced Assembly amendments, including removal of perjury, elimination of the Frontier Model Division, a reasonable care standard, and a $10 million fine-tuning threshold.",
+     "quote": "While the amendments do not reflect 100% of the changes requested by Anthropic—a world leader on both innovation and safety—we accepted a number of very reasonable amendments proposed, and I believe we’ve addressed the core concerns expressed by Anthropic and many others in the industry.",
+     "confidence": "verified",
+     "sources": [
+      {
+       "url": "https://sd11.senate.ca.gov/news/senator-wieners-groundbreaking-artificial-intelligence-bill-advances-assembly-floor-amendments",
+       "title": "SB 1047 advances with amendments",
+       "publisher": "Office of Senator Scott Wiener",
+       "date": "2024-08-15",
+       "kind": "primary"
+      }
+     ]
+    },
+    {
+     "date": "2024-08-21",
+     "kind": "statement",
+     "text": "Anthropic wrote to Governor Newsom that the amended bill was substantially improved, and OpenAI wrote to Senator Wiener opposing the bill.",
+     "quote": "In our assessment the new SB 1047 is substantially improved, to the point where we believe its benefits likely outweigh its costs.",
+     "confidence": "verified",
+     "sources": [
+      {
+       "url": "https://cdn.sanity.io/files/4zrzovbb/website/6a3b14a98a781a6b69b9a3c5b65da26a44ecddc6.pdf",
+       "title": "RE: SB 1047 (Wiener)",
+       "publisher": "Anthropic",
+       "date": "2024-08-21",
+       "kind": "primary"
+      },
+      {
+       "url": "https://web.archive.org/web/20240828202942id_/https://s3.documentcloud.org/documents/25064002/openai-opposition-letter-ca-sb-1047.pdf",
+       "title": "Senate Bill 1047 (Wiener) - OPPOSE",
+       "publisher": "OpenAI",
+       "date": "2024-08-21",
+       "kind": "primary"
+      }
+     ]
+    },
+    {
+     "date": "2024-09-03",
+     "kind": "legislation",
+     "text": "Enrolled SB 1047 text, with civil penalties limited to specified harms or imminent public-safety risk, and without the Frontier Model Division.",
+     "quote": "Injunctive or declaratory relief.",
+     "confidence": "verified",
+     "sources": [
+      {
+       "url": "https://web.archive.org/web/20240905145313id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
+       "title": "Bill Text - SB-1047 (enrolled)",
+       "publisher": "California Legislative Information",
+       "date": "2024-09-03",
+       "kind": "primary"
+      }
+     ]
+    },
+    {
+     "date": "2024-09-29",
+     "kind": "action",
+     "text": "Governor Newsom vetoed SB 1047.",
+     "quote": "I am returning Senate Bill 1047 without my signature.",
+     "confidence": "verified",
+     "sources": [
+      {
+       "url": "https://www.gov.ca.gov/wp-content/uploads/2024/09/SB-1047-Veto-Message.pdf",
+       "title": "Veto message, SB 1047",
+       "publisher": "Office of the Governor of California",
+       "date": "2024-09-29",
+       "kind": "primary"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sb-53-and-raise-history",
+   "title": "California SB 53 and the New York RAISE Act",
+   "subject": "California SB 53",
+   "subjectType": "bill",
+   "issue": "safety-requirements",
+   "shift": "From a vetoed 2024 frontier-model bill to a 2025 California transparency law, followed by New York's RAISE Act.",
+   "events": [
+    {
+     "date": "2025-07-17",
+     "kind": "amendment",
+     "text": "SB 53 text as amended July 17, 2025 defined a large developer using a $100 million revenue threshold and included third-party audit language.",
+     "quote": "annual gross revenues in excess of one hundred million dollars ($100,000,000) in the preceding calendar year.",
+     "confidence": "verified",
+     "sources": [
+      {
+       "url": "https://web.archive.org/web/20250718133103id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB53",
+       "title": "Bill Text - SB-53 (July 17, 2025)",
+       "publisher": "California Legislative Information",
+       "date": "2025-07-17",
+       "kind": "primary"
+      }
+     ]
+    },
+    {
+     "date": "2025-08-12",
+     "kind": "statement",
+     "text": "OpenAI asked Governor Newsom to treat developers as compliant with California requirements if they followed a federal safety agreement or the EU AI Code of Practice.",
+     "quote": "we recommend that California treat frontier model developers as compliant with state requirements when they have entered into a safety-oriented agreement with a relevant US federal agency, like CAISI, or when they’ve signed onto a parallel framework such as the EU’s AI Code of Practice (which we also signed).",
+     "confidence": "verified",
+     "sources": [
+      {
+       "url": "https://openai.com/global-affairs/letter-to-governor-newsom-on-harmonized-regulation/",
+       "title": "Letter to Governor Newsom on harmonized regulation",
+       "publisher": "OpenAI",
+       "date": "2025-08-12",
+       "kind": "primary"
+      }
+     ]
+    },
+    {
+     "date": "2025-09-08",
+     "kind": "statement",
+     "text": "Anthropic endorsed SB 53.",
+     "quote": "The current threshold (10^26 FLOPS) is an acceptable starting point but there’s always a risk that some powerful models may not be covered.",
+     "confidence": "verified",
+     "sources": [
+      {
+       "url": "https://www.anthropic.com/news/anthropic-is-endorsing-sb-53",
+       "title": "Anthropic is endorsing SB 53",
+       "publisher": "Anthropic",
+       "date": "2025-09-08",
+       "kind": "primary"
+      }
+     ]
+    },
+    {
+     "date": "2025-09-11",
+     "kind": "amendment",
+     "text": "The Assembly Privacy analysis described narrowing changes, including raising the large-developer revenue threshold from $100 million to $500 million and omitting independent audits starting in 2030.",
+     "quote": "Increasing the revenue for a large frontier developer threshold from $100 million to $500 million.",
+     "confidence": "verified",
+     "sources": [
+      {
+       "url": "https://apcp.assembly.ca.gov/system/files/2025-09/sb-53-wiener-apcp-analysis-9.11.pdf",
+       "title": "SB 53 Assembly Privacy analysis",
+       "publisher": "California State Assembly",
+       "date": "2025-09-11",
+       "kind": "primary"
+      }
+     ]
+    },
+    {
+     "date": "2025-09-29",
+     "kind": "action",
+     "text": "Governor Newsom signed SB 53.",
+     "quote": "Governor Newsom today signed into law Senate Bill 53, the Transparency in Frontier Artificial Intelligence Act (TFAIA), authored by Senator Scott Wiener (D-San Francisco)",
+     "confidence": "verified",
+     "sources": [
+      {
+       "url": "https://www.gov.ca.gov/2025/09/29/governor-newsom-signs-sb-53-advancing-californias-world-leading-artificial-intelligence-industry/",
+       "title": "Governor Newsom signs SB 53",
+       "publisher": "Office of the Governor of California",
+       "date": "2025-09-29",
+       "kind": "primary"
+      }
+     ]
+    },
+    {
+     "date": "2025-12-19",
+     "kind": "action",
+     "text": "Governor Hochul signed the RAISE Act with agreed chapter amendments.",
+     "quote": "report incidents to the State within 72 hours of determining that an incident occurred.",
+     "confidence": "verified",
+     "sources": [
+      {
+       "url": "https://web.archive.org/web/20251220120000id_/https://www.governor.ny.gov/news/governor-hochul-signs-nation-leading-legislation-require-ai-frameworks-ai-frontier-models",
+       "title": "Governor Hochul signs RAISE Act",
+       "publisher": "Office of Governor Kathy Hochul",
+       "date": "2025-12-19",
+       "kind": "primary"
+      }
+     ]
+    },
+    {
+     "date": "2026-01-08",
+     "kind": "legislation",
+     "text": "Chapter amendment S8828 was introduced. The introduced text uses a five hundred million dollar revenue threshold and a seventy-two hour incident deadline, and sets a January 1, 2027 effective date.",
+     "quote": null,
+     "confidence": "verified",
+     "sources": [
+      {
+       "url": "https://legislation.nysenate.gov/pdf/bills/2025/s8828",
+       "title": "S8828 RAISE Act chapter amendment",
+       "publisher": "New York State Senate",
+       "date": "2026-01-08",
+       "kind": "primary"
+      }
+     ]
+    },
+    {
+     "date": "2026-09-18",
+     "kind": "action",
+     "text": "Governor Newsom issued Executive Order N-9-26 directing recommendations on independent verification, a kill switch, and loss-of-control incident reporting.",
+     "quote": "Requiring the creation of a “kill switch” for frontier models, with the efficacy of the switch verified on an ongoing basis by an independent verification organization.",
+     "confidence": "verified",
+     "sources": [
+      {
+       "url": "https://www.gov.ca.gov/wp-content/uploads/2026/09/FINAL-N-9-26-AI-EO-9.18.26-SIGNED.pdf",
+       "title": "Executive Order N-9-26",
+       "publisher": "Office of the Governor of California",
+       "date": "2026-09-18",
+       "kind": "primary"
+      }
+     ]
+    },
+    {
+     "date": "2026-10-20",
+     "kind": "statement",
+     "text": "OpenAI recommended amendments to SB 53, including annual independent audits and shutdown controls.",
+     "quote": "California should align these requirements with the compliance-based audit approach in Illinois",
+     "confidence": "verified",
+     "sources": [
+      {
+       "url": "https://cdn.openai.com/pdf/openai-letter-to-governor-newsom-20261020.pdf",
+       "title": "Recommendations under Sept. 18, 2026 Executive Order",
+       "publisher": "OpenAI",
+       "date": "2026-10-20",
+       "kind": "primary"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "provisions": [
+  {
+   "id": "frontier-compute-threshold-10e26",
+   "name": "Frontier model compute threshold above 10^26 operations",
+   "issue": "compute-thresholds",
+   "summary": "California SB 1047, California SB 53, and Illinois Public Act 104-0538 each apply core duties to models trained above 10^26 operations. SB 1047 also required a training cost above $100 million. SB 53 and the Illinois act add a large-developer revenue test of $500 million.",
+   "status": "law",
+   "steps": [
+    {
+     "date": "2024-09-03",
+     "vehicle": "California SB 1047",
+     "jurisdiction": "CA",
+     "kind": "state-bill",
+     "text": "Enrolled SB 1047 defined a covered model in part by training compute above 10^26 operations and cost above $100 million. The bill was later vetoed.",
+     "excerpt": "quantity of computing power greater than 10^26 integer or floating-point operations, the cost of which exceeds one hundred million dollars ($100,000,000)",
+     "confidence": "verified",
+     "sources": [
+      {
+       "url": "https://web.archive.org/web/20240905145313id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
+       "title": "Bill Text - SB-1047 (enrolled)",
+       "publisher": "California Legislative Information",
+       "date": "2024-09-03",
+       "kind": "primary"
+      },
+      {
+       "url": "https://www.gov.ca.gov/wp-content/uploads/2024/09/SB-1047-Veto-Message.pdf",
+       "title": "Veto message, SB 1047",
+       "publisher": "Office of the Governor of California",
+       "date": "2024-09-29",
+       "kind": "primary"
+      }
+     ]
+    },
+    {
+     "date": "2025-09-29",
+     "vehicle": "California SB 53",
+     "jurisdiction": "CA",
+     "kind": "law",
+     "text": "Chaptered SB 53 defines a frontier model by training compute greater than 10^26 operations, including later fine-tuning and reinforcement learning.",
+     "excerpt": "quantity of computing power greater than 10^26 integer or floating-point operations.",
+     "confidence": "verified",
+     "sources": [
+      {
+       "url": "https://web.archive.org/web/20251001151145id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB53",
+       "title": "Bill Text - SB-53 (chaptered)",
+       "publisher": "California Legislative Information",
+       "date": "2025-09-29",
+       "kind": "primary"
+      }
+     ]
+    },
+    {
+     "date": "2026",
+     "vehicle": "Illinois SB 315",
+     "jurisdiction": "IL",
+     "kind": "law",
+     "text": "Public Act 104-0538 defines a frontier model by training compute above 10^26 operations, including later modifications, and defines a large frontier developer by revenue above $500 million.",
+     "excerpt": "Large frontier developer\" means a frontier developer that, together with its affiliates, collectively had annual gross revenues in excess of $500,000,000 in the preceding calendar year.",
+     "confidence": "verified",
+     "sources": [
+      {
+       "url": "https://ftp.ilga.gov/Public%20Acts/104/104-0538.htm",
+       "title": "Public Act 104-0538",
+       "publisher": "Illinois General Assembly",
+       "date": "2026",
+       "kind": "primary"
+      }
+     ]
+    }
+   ],
+   "supporters": [
+    "anthropic"
+   ],
+   "opponents": []
+  },
+  {
+   "id": "incident-reporting-deadlines",
+   "name": "Frontier AI incident reporting deadlines",
+   "issue": "safety-requirements",
+   "summary": "SB 1047 and the RAISE Act as described by Governor Hochul use a 72-hour incident report. Chaptered SB 53 uses 15 days, with 24 hours if the incident poses an imminent risk of death or serious physical injury. Illinois Public Act 104-0538 uses 72 hours.",
+   "status": "law",
+   "steps": [
+    {
+     "date": "2024-09-03",
+     "vehicle": "California SB 1047",
+     "jurisdiction": "CA",
+     "kind": "vetoed",
+     "text": "Enrolled SB 1047 required reporting within 72 hours. Anthropic had asked for 15 days. The bill was vetoed.",
+     "excerpt": "within 72 hours of the developer learning of the artificial intelligence safety incident",
+     "confidence": "verified",
+     "sources": [
+      {
+       "url": "https://web.archive.org/web/20240905145313id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
+       "title": "Bill Text - SB-1047 (enrolled)",
+       "publisher": "California Legislative Information",
+       "date": "2024-09-03",
+       "kind": "primary"
+      },
+      {
+       "url": "https://web.archive.org/web/20240727102007id_/https://s3.documentcloud.org/documents/25003075/sia-sb-1047-anthropic.pdf",
+       "title": "RE: SB 1047 (Wiener) - Support If Amended",
+       "publisher": "Anthropic",
+       "date": "2024-07-23",
+       "kind": "primary"
+      }
+     ]
+    },
+    {
+     "date": "2025-09-29",
+     "vehicle": "California SB 53",
+     "jurisdiction": "CA",
+     "kind": "law",
+     "text": "Chaptered SB 53 requires disclosure to the Office of Emergency Services within 15 days of discovering a critical safety incident.",
+     "excerpt": "within 15 days of discovering the critical safety incident.",
+     "confidence": "verified",
+     "sources": [
+      {
+       "url": "https://web.archive.org/web/20251001151145id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB53",
+       "title": "Bill Text - SB-53 (chaptered)",
+       "publisher": "California Legislative Information",
+       "date": "2025-09-29",
+       "kind": "primary"
+      }
+     ]
+    },
+    {
+     "date": "2025-12-19",
+     "vehicle": "New York RAISE Act",
+     "jurisdiction": "NY",
+     "kind": "law",
+     "text": "Governor Hochul's signing release says the agreed chapter amendments require reporting within 72 hours of determining that an incident occurred. Senator Gounardes's release contrasts 72 hours with California's 15 days.",
+     "excerpt": "report incidents to the State within 72 hours of determining that an incident occurred.",
+     "confidence": "verified",
+     "sources": [
+      {
+       "url": "https://web.archive.org/web/20251220120000id_/https://www.governor.ny.gov/news/governor-hochul-signs-nation-leading-legislation-require-ai-frameworks-ai-frontier-models",
+       "title": "Governor Hochul signs RAISE Act",
+       "publisher": "Office of Governor Kathy Hochul",
+       "date": "2025-12-19",
+       "kind": "primary"
+      },
+      {
+       "url": "https://web.archive.org/web/20251220120000id_/https://www.nysenate.gov/newsroom/press-releases/2025/andrew-gounardes/landmark-ai-safety-bill-signed-law",
+       "title": "Landmark AI Safety Bill Signed Into Law",
+       "publisher": "Office of Senator Andrew Gounardes",
+       "date": "2025-12-19",
+       "kind": "primary"
+      }
+     ]
+    },
+    {
+     "date": "2026",
+     "vehicle": "Illinois SB 315",
+     "jurisdiction": "IL",
+     "kind": "law",
+     "text": "Public Act 104-0538 requires disclosure within 72 hours of learning facts sufficient to establish a reasonable belief that a critical safety incident has occurred.",
+     "excerpt": "72 hours of the frontier developer learning facts sufficient to establish a reasonable belief that a critical safety incident has occurred.",
+     "confidence": "verified",
+     "sources": [
+      {
+       "url": "https://ftp.ilga.gov/Public%20Acts/104/104-0538.htm",
+       "title": "Public Act 104-0538",
+       "publisher": "Illinois General Assembly",
+       "date": "2026",
+       "kind": "primary"
+      }
+     ]
+    }
+   ],
+   "supporters": [],
+   "opponents": [
+    "anthropic"
+   ]
+  }
+ ],
+ "burdens": [
+  {
+   "id": "ca-sb-1047",
+   "bill": "California SB 1047",
+   "jurisdiction": "CA",
+   "status": "vetoed",
+   "date": "2024-09-29",
+   "purpose": "Require developers of large AI models to put safeguards in place to prevent catastrophic harm.",
+   "covered": "Developers of covered models trained with more than 10^26 operations and costing more than $100 million, and certain fine-tuned models.",
+   "exempt": "Models below the compute and cost thresholds, and fine-tuned models below the fine-tuning compute and $10 million cost conditions in the enrolled text.",
+   "thresholds": [
+    {
+     "type": "compute",
+     "value": "greater than 10^26 operations",
+     "quote": "quantity of computing power greater than 10^26 integer or floating-point operations, the cost of which exceeds one hundred million dollars ($100,000,000)"
+    },
+    {
+     "type": "cost",
+     "value": "$10,000,000 fine-tuning cost",
+     "quote": "the cost of which, as reasonably assessed by the developer, exceeds ten million dollars ($10,000,000) if calculated using the average market price of cloud compute at the start of fine-tuning."
+    }
+   ],
+   "requirements": [
+    {
+     "text": "Publish a redacted safety and security protocol and send a copy to the Attorney General.",
+     "quote": "Conspicuously publish a copy of the redacted safety and security protocol and transmit a copy of the redacted safety and security protocol to the Attorney General."
+    },
+    {
+     "text": "Report safety incidents within 72 hours.",
+     "quote": "within 72 hours of the developer learning of the artificial intelligence safety incident"
+    }
+   ],
+   "penalties": "Civil penalties for specified harmful violations, and injunctive or declaratory relief. The enrolled text does not use perjury certifications.",
+   "costEstimate": null,
+   "effects": {
+    "startups": "Senator Wiener's August 15, 2024 release said the $10 million fine-tuning threshold was meant to protect startups' ability to fine-tune open-sourced models.",
+    "openSource": "Meta's June 25, 2024 letter said the amended bill remained unworkable in an open-source context.",
+    "frontierLabs": "Covered developers would have faced protocol, testing, incident-reporting, and audit duties.",
+    "incumbents": "The enrolled text applied to developers of covered models meeting the compute and cost thresholds, including fine-tunes above those conditions."
+   },
+   "caseFor": [
+    "Anthropic's July 23, 2024 letter asked for changes that would narrow enforcement, remove the Frontier Model Division, and raise the fine-tuning threshold. Several of those changes appear in later text.",
+    "Senator Wiener's August 15, 2024 release says the amendments did not include every change Anthropic requested and that a number of proposed amendments were accepted."
+   ],
+   "caseAgainst": [
+    "Several Anthropic requests, including removal of know-your-customer duties, a 15-day reporting deadline, and narrower whistleblower rules, were not in the enrolled text.",
+    "OpenAI, Meta, and a Y Combinator founder letter opposed or criticized the bill on grounds that included federal policy and open-source development.",
+    "Governor Newsom vetoed the bill."
+   ],
+   "supporters": [
+    {
+     "name": "Anthropic",
+     "provision": "support if amended, including narrower pre-harm enforcement",
+     "source": {
+      "url": "https://web.archive.org/web/20240727102007id_/https://s3.documentcloud.org/documents/25003075/sia-sb-1047-anthropic.pdf",
+      "title": "RE: SB 1047 (Wiener) - Support If Amended",
+      "publisher": "Anthropic",
+      "date": "2024-07-23",
+      "kind": "primary"
+     }
+    }
+   ],
+   "opponents": [
+    {
+     "name": "OpenAI",
+     "provision": "opposition to SB 1047",
+     "source": {
+      "url": "https://web.archive.org/web/20240828202942id_/https://s3.documentcloud.org/documents/25064002/openai-opposition-letter-ca-sb-1047.pdf",
+      "title": "Senate Bill 1047 (Wiener) - OPPOSE",
+      "publisher": "OpenAI",
+      "date": "2024-08-21",
+      "kind": "primary"
+     }
+    },
+    {
+     "name": "Meta",
+     "provision": "open-source obligations",
+     "source": {
+      "url": "https://static.politico.com/e0/fd/e56dfaad40b39f29dd1dfa1164da/sb-1047-letter-6-25-24.pdf",
+      "title": "Letter to Senator Wiener on SB 1047",
+      "publisher": "Meta",
+      "date": "2024-06-25",
+      "kind": "primary"
+     }
+    }
+   ],
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/20240905145313id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
+     "title": "Bill Text - SB-1047 (enrolled)",
+     "publisher": "California Legislative Information",
+     "date": "2024-09-03",
+     "kind": "primary"
+    },
+    {
+     "url": "https://www.gov.ca.gov/wp-content/uploads/2024/09/SB-1047-Veto-Message.pdf",
+     "title": "Veto message, SB 1047",
+     "publisher": "Office of the Governor of California",
+     "date": "2024-09-29",
+     "kind": "primary"
+    },
+    {
+     "url": "https://web.archive.org/web/20240727102007id_/https://s3.documentcloud.org/documents/25003075/sia-sb-1047-anthropic.pdf",
+     "title": "RE: SB 1047 (Wiener) - Support If Amended",
+     "publisher": "Anthropic",
+     "date": "2024-07-23",
+     "kind": "primary"
+    },
+    {
+     "url": "https://sd11.senate.ca.gov/news/senator-wieners-groundbreaking-artificial-intelligence-bill-advances-assembly-floor-amendments",
+     "title": "SB 1047 advances with amendments",
+     "publisher": "Office of Senator Scott Wiener",
+     "date": "2024-08-15",
+     "kind": "primary"
+    }
+   ]
+  },
+  {
+   "id": "ca-sb-53",
+   "bill": "California SB 53",
+   "jurisdiction": "CA",
+   "status": "law",
+   "date": "2025-09-29",
+   "purpose": "Transparency and incident reporting for frontier AI models, described by the Governor as commonsense guardrails.",
+   "covered": "Large frontier developers with annual gross revenue above $500 million, and frontier models trained with more than 10^26 operations.",
+   "exempt": "Developers at or below $500 million in annual gross revenue, and models at or below the compute threshold.",
+   "thresholds": [
+    {
+     "type": "compute",
+     "value": "greater than 10^26 operations",
+     "quote": "quantity of computing power greater than 10^26 integer or floating-point operations."
+    },
+    {
+     "type": "revenue",
+     "value": "$500,000,000",
+     "quote": "annual gross revenues in excess of five hundred million dollars ($500,000,000) in the preceding calendar year."
+    },
+    {
+     "type": "capability",
+     "value": "more than 50 people or $1,000,000,000",
+     "quote": "more than 50 people or more than one billion dollars ($1,000,000,000)"
+    }
+   ],
+   "requirements": [
+    {
+     "text": "Report critical safety incidents within 15 days, or 24 hours if there is an imminent risk of death or serious physical injury.",
+     "quote": "within 15 days of discovering the critical safety incident."
+    }
+   ],
+   "penalties": "Civil penalty not exceeding $1,000,000 per violation, recovered only by the Attorney General.",
+   "costEstimate": null,
+   "effects": {
+    "startups": "The $500 million revenue threshold places the large-frontier-developer duties above that revenue level.",
+    "openSource": "The chaptered definition turns on compute used to train a frontier model, including later modifications.",
+    "frontierLabs": "Large frontier developers must publish a frontier AI framework and report critical safety incidents.",
+    "incumbents": "The revenue threshold applies to the developer together with affiliates."
+   },
+   "caseFor": [
+    "The Assembly Privacy analysis says the bill was narrowed to address opposition concerns, including raising the revenue threshold from $100 million to $500 million and omitting independent audits starting in 2030.",
+    "Registered opposition and oppose-unless-amended positions included major technology trade groups."
+   ],
+   "caseAgainst": [
+    "Anthropic endorsed the bill and described the compute threshold as an acceptable starting point.",
+    "The signed law uses disclosure and incident reporting. The chaptered text reviewed here does not require third-party audits.",
+    "OpenAI's August 2025 request for a federal or EU compliance pathway does not appear in the chaptered text."
+   ],
+   "supporters": [
+    {
+     "name": "Anthropic",
+     "provision": "endorsement of SB 53",
+     "source": {
+      "url": "https://www.anthropic.com/news/anthropic-is-endorsing-sb-53",
+      "title": "Anthropic is endorsing SB 53",
+      "publisher": "Anthropic",
+      "date": "2025-09-08",
+      "kind": "primary"
+     }
+    },
+    {
+     "name": "Encode Justice",
+     "provision": "sponsorship",
+     "source": {
+      "url": "https://apcp.assembly.ca.gov/system/files/2025-09/sb-53-wiener-apcp-analysis-9.11.pdf",
+      "title": "SB 53 Assembly Privacy analysis",
+      "publisher": "California State Assembly",
+      "date": "2025-09-11",
+      "kind": "primary"
+     }
+    },
+    {
+     "name": "Secure AI Project",
+     "provision": "sponsorship",
+     "source": {
+      "url": "https://apcp.assembly.ca.gov/system/files/2025-09/sb-53-wiener-apcp-analysis-9.11.pdf",
+      "title": "SB 53 Assembly Privacy analysis",
+      "publisher": "California State Assembly",
+      "date": "2025-09-11",
+      "kind": "primary"
+     }
+    }
+   ],
+   "opponents": [
+    {
+     "name": "Chamber of Progress",
+     "provision": "opposition",
+     "source": {
+      "url": "https://apcp.assembly.ca.gov/system/files/2025-09/sb-53-wiener-apcp-analysis-9.11.pdf",
+      "title": "SB 53 Assembly Privacy analysis",
+      "publisher": "California State Assembly",
+      "date": "2025-09-11",
+      "kind": "primary"
+     }
+    },
+    {
+     "name": "Silicon Valley Leadership Group",
+     "provision": "opposition",
+     "source": {
+      "url": "https://apcp.assembly.ca.gov/system/files/2025-09/sb-53-wiener-apcp-analysis-9.11.pdf",
+      "title": "SB 53 Assembly Privacy analysis",
+      "publisher": "California State Assembly",
+      "date": "2025-09-11",
+      "kind": "primary"
+     }
+    },
+    {
+     "name": "California Chamber of Commerce",
+     "provision": "oppose unless amended",
+     "source": {
+      "url": "https://apcp.assembly.ca.gov/system/files/2025-09/sb-53-wiener-apcp-analysis-9.11.pdf",
+      "title": "SB 53 Assembly Privacy analysis",
+      "publisher": "California State Assembly",
+      "date": "2025-09-11",
+      "kind": "primary"
+     }
+    },
+    {
+     "name": "TechNet",
+     "provision": "oppose unless amended",
+     "source": {
+      "url": "https://apcp.assembly.ca.gov/system/files/2025-09/sb-53-wiener-apcp-analysis-9.11.pdf",
+      "title": "SB 53 Assembly Privacy analysis",
+      "publisher": "California State Assembly",
+      "date": "2025-09-11",
+      "kind": "primary"
+     }
+    }
+   ],
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/20251001151145id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB53",
+     "title": "Bill Text - SB-53 (chaptered)",
+     "publisher": "California Legislative Information",
+     "date": "2025-09-29",
+     "kind": "primary"
+    },
+    {
+     "url": "https://www.gov.ca.gov/2025/09/29/governor-newsom-signs-sb-53-advancing-californias-world-leading-artificial-intelligence-industry/",
+     "title": "Governor Newsom signs SB 53",
+     "publisher": "Office of the Governor of California",
+     "date": "2025-09-29",
+     "kind": "primary"
+    },
+    {
+     "url": "https://apcp.assembly.ca.gov/system/files/2025-09/sb-53-wiener-apcp-analysis-9.11.pdf",
+     "title": "SB 53 Assembly Privacy analysis",
+     "publisher": "California State Assembly",
+     "date": "2025-09-11",
+     "kind": "primary"
+    },
+    {
+     "url": "https://www.anthropic.com/news/anthropic-is-endorsing-sb-53",
+     "title": "Anthropic is endorsing SB 53",
+     "publisher": "Anthropic",
+     "date": "2025-09-08",
+     "kind": "primary"
+    }
+   ]
+  },
+  {
+   "id": "ny-raise-act",
+   "bill": "New York RAISE Act",
+   "jurisdiction": "NY",
+   "status": "law",
+   "date": "2025-12-19",
+   "purpose": "Require large AI developers to publish safety-protocol information and report incidents.",
+   "covered": "Large frontier developers, as described in the Governor's signing release and in chapter amendment S8828.",
+   "exempt": "The Governor's release describes duties for large AI developers. A full exemption list was not extracted from the chaptered statute in this review.",
+   "thresholds": [
+    {
+     "type": "other",
+     "value": "72-hour incident reporting",
+     "quote": "report incidents to the State within 72 hours of determining that an incident occurred."
+    }
+   ],
+   "requirements": [
+    {
+     "text": "Create and publish information about safety protocols.",
+     "quote": "requires large AI developers to create and publish information about their safety protocols, and report incidents to the State within 72 hours of determining that an incident occurred."
+    }
+   ],
+   "penalties": "The Governor's release states penalties of up to $1 million for a first violation and up to $3 million for subsequent violations.",
+   "costEstimate": null,
+   "effects": {
+    "startups": "Duties described by the Governor apply to large AI developers.",
+    "openSource": "Not separately addressed in the signing releases reviewed here.",
+    "frontierLabs": "Large developers must publish safety-protocol information and report incidents within 72 hours.",
+    "incumbents": "Senator Gounardes's release says a Department of Financial Services office funded by developer fees will enforce the law."
+   },
+   "caseFor": [
+    "TechCrunch reported that after industry lobbying, Governor Hochul proposed changes and later signed the original bill with agreed changes to be made the following year.",
+    "Senator Gounardes's release says the bill passed despite opposition from tech lobbyists and venture capitalists."
+   ],
+   "caseAgainst": [
+    "The Governor's release describes the signed measure together with agreed chapter amendments, including a state oversight office and stated penalty amounts.",
+    "The 72-hour reporting period described by the sponsors is shorter than California SB 53's 15-day period, which Senator Gounardes's release notes."
+   ],
+   "supporters": [
+    {
+     "name": "Andrew Gounardes",
+     "provision": "sponsorship",
+     "source": {
+      "url": "https://web.archive.org/web/20251220120000id_/https://www.nysenate.gov/newsroom/press-releases/2025/andrew-gounardes/landmark-ai-safety-bill-signed-law",
+      "title": "Landmark AI Safety Bill Signed Into Law",
+      "publisher": "Office of Senator Andrew Gounardes",
+      "date": "2025-12-19",
+      "kind": "primary"
+     }
+    }
+   ],
+   "opponents": [
+    {
+     "name": "AI Alliance",
+     "provision": "opposition reported by The Verge",
+     "source": {
+      "url": "https://www.theverge.com/ai-artificial-intelligence/849293/ai-alliance-universities-colleges-funding-ad-campaign-against-raise-act",
+      "title": "New York's landmark AI safety bill",
+      "publisher": "The Verge",
+      "date": "2025-12-23",
+      "kind": "news"
+     }
+    }
+   ],
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/20251220120000id_/https://www.governor.ny.gov/news/governor-hochul-signs-nation-leading-legislation-require-ai-frameworks-ai-frontier-models",
+     "title": "Governor Hochul signs RAISE Act",
+     "publisher": "Office of Governor Kathy Hochul",
+     "date": "2025-12-19",
+     "kind": "primary"
+    },
+    {
+     "url": "https://web.archive.org/web/20251220120000id_/https://www.nysenate.gov/newsroom/press-releases/2025/andrew-gounardes/landmark-ai-safety-bill-signed-law",
+     "title": "Landmark AI Safety Bill Signed Into Law",
+     "publisher": "Office of Senator Andrew Gounardes",
+     "date": "2025-12-19",
+     "kind": "primary"
+    },
+    {
+     "url": "https://techcrunch.com/2025/12/20/new-york-governor-kathy-hochul-signs-raise-act-to-regulate-ai-safety/",
+     "title": "New York governor signs RAISE Act",
+     "publisher": "TechCrunch",
+     "date": "2025-12-20",
+     "kind": "news"
+    }
+   ]
+  },
+  {
+   "id": "co-ai-acts",
+   "bill": "Colorado SB 24-205 and SB 26-189",
+   "jurisdiction": "CO",
+   "status": "SB 24-205 signed; SB 26-189 signed and replaced the prior part",
+   "date": "2026-05-14",
+   "purpose": "SB 24-205 addressed algorithmic discrimination in high-risk AI systems. SB 26-189 repeals and reenacts the part as rules for automated decision-making technology in consequential decisions.",
+   "covered": "SB 24-205 covered developers and deployers of high-risk AI systems. SB 26-189 covers developers and deployers of covered automated decision-making technology used to materially influence a consequential decision.",
+   "exempt": "SB 24-205 included a deployer condition for employers of fewer than fifty full-time equivalent employees who do not train the system on their own data. SB 26-189 provides a sixty-day cure period before the Attorney General may sue, except for knowing or repeated violations.",
+   "thresholds": [
+    {
+     "type": "employees",
+     "value": "fewer than fifty full-time equivalent employees",
+     "quote": "EMPLOYS FEWER THAN FIFTY FULL-TIME EQUIVALENT EMPLOYEES"
+    },
+    {
+     "type": "other",
+     "value": "covered ADMT",
+     "quote": "\"COVERED ADMT\" MEANS AUTOMATED DECISION-MAKING TECHNOLOGY THAT IS USED TO MATERIALLY INFLUENCE A CONSEQUENTIAL DECISION."
+    }
+   ],
+   "requirements": [
+    {
+     "text": "SB 24-205 required developers, on and after February 1, 2026, to use reasonable care against algorithmic discrimination.",
+     "quote": "ON AND AFTER FEBRUARY 1, 2026, A DEVELOPER OF A HIGH-RISK ARTIFICIAL INTELLIGENCE SYSTEM SHALL USE REASONABLE CARE TO PROTECT CONSUMERS FROM ANY KNOWN OR REASONABLY FORESEEABLE RISKS OF ALGORITHMIC DISCRIMINATION"
+    },
+    {
+     "text": "SB 26-189 requires developers, on and after January 1, 2027, to make specified information available to deployers.",
+     "quote": "ON AND AFTER JANUARY 1, 2027, A DEVELOPER SHALL MAKE AVAILABLE TO EACH DEPLOYER OF A COVERED ADMT DEVELOPED BY THE DEVELOPER"
+    }
+   ],
+   "penalties": "SB 24-205 gave the Attorney General exclusive enforcement authority and treated a violation as an unfair trade practice. SB 26-189 allows the Attorney General to sue if a violation is not cured within sixty days.",
+   "costEstimate": "Colorado Legislative Council Staff fiscal note for SB 26-189 as introduced: appropriation of $100,403 to the Department of Law, and state expenditures of $120,596 in FY 2026-27.",
+   "effects": {
+    "startups": "The SB 24-205 small-deployer condition used a fifty-employee test. SB 26-189 applies to covered ADMT in consequential decisions.",
+    "openSource": "Not addressed in the Colorado provisions reviewed here.",
+    "frontierLabs": "These Colorado laws regulate high-risk or automated decision systems in consequential decisions. They are not frontier-model compute laws.",
+    "incumbents": "Developers must provide documentation to deployers under SB 26-189 beginning January 1, 2027."
+   },
+   "caseFor": [
+    "The Colorado Sun reported that lawmakers delayed the SB 24-205 start date to June 30, 2026 after a special-session effort to change the law.",
+    "The Justice Department said on December 23, 2026 that Colorado had repealed its algorithmic discrimination law, and that xAI had challenged the state law."
+   ],
+   "caseAgainst": [
+    "SB 24-205 stated a consumer-protection purpose: reasonable care against known or reasonably foreseeable algorithmic discrimination.",
+    "SB 26-189 keeps Attorney General enforcement, adds a cure period, and applies to consequential decisions on or after January 1, 2027.",
+    "The fiscal note estimate is a state implementation cost, not a compliance-cost estimate for companies."
+   ],
+   "supporters": [],
+   "opponents": [
+    {
+     "name": "xAI",
+     "provision": "challenge to the Colorado algorithmic discrimination law, as described by the Justice Department",
+     "source": {
+      "url": "https://www.justice.gov/opa/pr/justice-department-secures-relief-colorados-algorithmic-discrimination-law",
+      "title": "Justice Department Secures Relief from Colorado's Algorithmic Discrimination Law",
+      "publisher": "U.S. Department of Justice",
+      "date": "2026-12-23",
+      "kind": "primary"
+     }
+    }
+   ],
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://content.leg.colorado.gov/sites/default/files/2024a_205_signed.pdf",
+     "title": "Senate Bill 24-205 signed act",
+     "publisher": "Colorado General Assembly",
+     "date": "2024-05-17",
+     "kind": "primary"
+    },
+    {
+     "url": "https://leg.colorado.gov/bill_files/116432/download",
+     "title": "Senate Bill 26-189 signed act",
+     "publisher": "Colorado General Assembly",
+     "date": "2026-05-14",
+     "kind": "primary"
+    },
+    {
+     "url": "https://leg.colorado.gov/bills/sb26-189",
+     "title": "SB26-189 Automated Decision-Making Technology",
+     "publisher": "Colorado General Assembly",
+     "date": "2026-05-14",
+     "kind": "primary"
+    },
+    {
+     "url": "https://leg.colorado.gov/bill_files/115717/download",
+     "title": "SB 26-189 Fiscal Note",
+     "publisher": "Colorado Legislative Council Staff",
+     "date": "2026-05-04",
+     "kind": "primary"
+    },
+    {
+     "url": "https://www.justice.gov/opa/pr/justice-department-secures-relief-colorados-algorithmic-discrimination-law",
+     "title": "Justice Department Secures Relief from Colorado's Algorithmic Discrimination Law",
+     "publisher": "U.S. Department of Justice",
+     "date": "2026-12-23",
+     "kind": "primary"
+    },
+    {
+     "url": "https://coloradosun.com/2025/08/25/colorado-ai-law-tweak-dies/",
+     "title": "Colorado lawmakers push AI law start date to June 2026",
+     "publisher": "The Colorado Sun",
+     "date": "2025-08-25",
+     "kind": "news"
+    }
+   ]
+  }
+ ],
+ "events": [
+  {
+   "id": "sb1047-anthropic-sia",
+   "date": "2024-07-23",
+   "title": "Anthropic sends SB 1047 support-if-amended letter",
+   "summary": "Anthropic asked the Assembly Appropriations Committee for a list of amendments to SB 1047.",
+   "why": "The letter is the main primary record of Anthropic's requested changes.",
+   "entities": [
+    "anthropic",
+    "scott-wiener"
+   ],
+   "issue": "safety-requirements",
+   "legislation": "California SB 1047",
+   "amount": null,
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/20240727102007id_/https://s3.documentcloud.org/documents/25003075/sia-sb-1047-anthropic.pdf",
+     "title": "RE: SB 1047 (Wiener) - Support If Amended",
+     "publisher": "Anthropic",
+     "date": "2024-07-23",
+     "kind": "primary"
+    }
+   ]
+  },
+  {
+   "id": "sb1047-assembly-amendments",
+   "date": "2024-08-15",
+   "title": "Senator Wiener announces SB 1047 Assembly amendments",
+   "summary": "The author's office described amendments including removal of perjury, elimination of the Frontier Model Division, and a reasonable care standard.",
+   "why": "The release is a primary source that names Anthropic's requests and says not all of them were adopted.",
+   "entities": [
+    "scott-wiener",
+    "anthropic"
+   ],
+   "issue": "safety-requirements",
+   "legislation": "California SB 1047",
+   "amount": null,
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://sd11.senate.ca.gov/news/senator-wieners-groundbreaking-artificial-intelligence-bill-advances-assembly-floor-amendments",
+     "title": "SB 1047 advances with amendments",
+     "publisher": "Office of Senator Scott Wiener",
+     "date": "2024-08-15",
+     "kind": "primary"
+    }
+   ]
+  },
+  {
+   "id": "sb1047-veto",
+   "date": "2024-09-29",
+   "title": "Governor Newsom vetoes SB 1047",
+   "summary": "The Governor returned SB 1047 without a signature.",
+   "why": "The veto ended the 2024 bill. Later California frontier rules were enacted in SB 53.",
+   "entities": [
+    "gavin-newsom",
+    "scott-wiener"
+   ],
+   "issue": "safety-requirements",
+   "legislation": "California SB 1047",
+   "amount": null,
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://www.gov.ca.gov/wp-content/uploads/2024/09/SB-1047-Veto-Message.pdf",
+     "title": "Veto message, SB 1047",
+     "publisher": "Office of the Governor of California",
+     "date": "2024-09-29",
+     "kind": "primary"
+    }
+   ]
+  },
+  {
+   "id": "sb53-anthropic-endorsement",
+   "date": "2025-09-08",
+   "title": "Anthropic endorses California SB 53",
+   "summary": "Anthropic endorsed SB 53 and commented on the compute threshold and disclosure detail.",
+   "why": "The endorsement is a primary statement of Anthropic's position on the 2025 bill.",
+   "entities": [
+    "anthropic"
+   ],
+   "issue": "safety-requirements",
+   "legislation": "California SB 53",
+   "amount": null,
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://www.anthropic.com/news/anthropic-is-endorsing-sb-53",
+     "title": "Anthropic is endorsing SB 53",
+     "publisher": "Anthropic",
+     "date": "2025-09-08",
+     "kind": "primary"
+    }
+   ]
+  },
+  {
+   "id": "sb53-signed",
+   "date": "2025-09-29",
+   "title": "Governor Newsom signs SB 53",
+   "summary": "California enacted the Transparency in Frontier Artificial Intelligence Act.",
+   "why": "SB 53 is the frontier AI law that followed the SB 1047 veto.",
+   "entities": [
+    "gavin-newsom",
+    "scott-wiener"
+   ],
+   "issue": "safety-requirements",
+   "legislation": "California SB 53",
+   "amount": null,
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://www.gov.ca.gov/2025/09/29/governor-newsom-signs-sb-53-advancing-californias-world-leading-artificial-intelligence-industry/",
+     "title": "Governor Newsom signs SB 53",
+     "publisher": "Office of the Governor of California",
+     "date": "2025-09-29",
+     "kind": "primary"
+    }
+   ]
+  },
+  {
+   "id": "raise-signed",
+   "date": "2025-12-19",
+   "title": "Governor Hochul signs the RAISE Act",
+   "summary": "New York signed the RAISE Act with agreed chapter amendments on safety protocols, 72-hour reporting, and oversight.",
+   "why": "The signing release is the primary description of the law as signed.",
+   "entities": [
+    "kathy-hochul",
+    "andrew-gounardes"
+   ],
+   "issue": "safety-requirements",
+   "legislation": "New York RAISE Act",
+   "amount": null,
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/20251220120000id_/https://www.governor.ny.gov/news/governor-hochul-signs-nation-leading-legislation-require-ai-frameworks-ai-frontier-models",
+     "title": "Governor Hochul signs RAISE Act",
+     "publisher": "Office of Governor Kathy Hochul",
+     "date": "2025-12-19",
+     "kind": "primary"
+    }
+   ]
+  },
+  {
+   "id": "illinois-sb315-passed",
+   "date": "2026-05-27",
+   "title": "Illinois lawmakers pass frontier AI accountability bill",
+   "summary": "Capitol News Illinois reported passage of the Illinois bill and support from OpenAI and Anthropic.",
+   "why": "The enacted text is Public Act 104-0538. Company support in this record rests on news reporting.",
+   "entities": [
+    "openai",
+    "anthropic",
+    "technet"
+   ],
+   "issue": "evaluation-auditing",
+   "legislation": "Illinois SB 315",
+   "amount": null,
+   "confidence": "reported",
+   "sources": [
+    {
+     "url": "https://capitolnewsillinois.com/news/illinois-lawmakers-pass-landmark-ai-accountability-bill/",
+     "title": "Illinois lawmakers pass landmark AI accountability bill",
+     "publisher": "Capitol News Illinois",
+     "date": "2026-05-27",
+     "kind": "news"
+    },
+    {
+     "url": "https://ftp.ilga.gov/Public%20Acts/104/104-0538.htm",
+     "title": "Public Act 104-0538",
+     "publisher": "Illinois General Assembly",
+     "date": "2026",
+     "kind": "primary"
+    }
+   ]
+  },
+  {
+   "id": "colorado-sb26189-signed",
+   "date": "2026-05-14",
+   "title": "Colorado SB 26-189 signed",
+   "summary": "The Colorado bill page lists Governor Signed on May 14, 2026. The signed act repeals and reenacts the automated decision-making part, with duties beginning January 1, 2027.",
+   "why": "The signed act replaced the SB 24-205 framework.",
+   "entities": [],
+   "issue": "liability",
+   "legislation": "Colorado SB 26-189",
+   "amount": null,
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://leg.colorado.gov/bills/sb26-189",
+     "title": "SB26-189 Automated Decision-Making Technology",
+     "publisher": "Colorado General Assembly",
+     "date": "2026-05-14",
+     "kind": "primary"
+    },
+    {
+     "url": "https://leg.colorado.gov/bill_files/116432/download",
+     "title": "Senate Bill 26-189 signed act",
+     "publisher": "Colorado General Assembly",
+     "date": "2026-05-14",
+     "kind": "primary"
+    }
+   ]
+  },
+  {
+   "id": "colorado-doj-repeal",
+   "date": "2026-12-23",
+   "title": "Justice Department says Colorado repealed algorithmic discrimination law",
+   "summary": "The Justice Department dismissed its intervention after stating that Colorado had repealed the law xAI had challenged.",
+   "why": "The release is a federal statement about the status of the Colorado law.",
+   "entities": [
+    "us-department-of-justice",
+    "xai",
+    "colorado-department-of-justice"
+   ],
+   "issue": "liability",
+   "legislation": "Colorado SB 24-205",
+   "amount": null,
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://www.justice.gov/opa/pr/justice-department-secures-relief-colorados-algorithmic-discrimination-law",
+     "title": "Justice Department Secures Relief from Colorado's Algorithmic Discrimination Law",
+     "publisher": "U.S. Department of Justice",
+     "date": "2026-12-23",
+     "kind": "primary"
+    }
+   ]
+  },
+  {
+   "id": "ca-eo-n-9-26",
+   "date": "2026-09-18",
+   "title": "Governor Newsom issues AI executive order N-9-26",
+   "summary": "The order directs recommendations on independent verification, a kill switch, and loss-of-control incident reporting.",
+   "why": "The order sets a later process that companies, including OpenAI, addressed in letters.",
+   "entities": [
+    "gavin-newsom"
+   ],
+   "issue": "safety-requirements",
+   "legislation": "California Executive Order N-9-26",
+   "amount": null,
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://www.gov.ca.gov/wp-content/uploads/2026/09/FINAL-N-9-26-AI-EO-9.18.26-SIGNED.pdf",
+     "title": "Executive Order N-9-26",
+     "publisher": "Office of the Governor of California",
+     "date": "2026-09-18",
+     "kind": "primary"
+    }
+   ]
+  },
+  {
+   "id": "texas-traiga",
+   "date": "2025-06",
+   "title": "Texas HB 149 enrolled as the Texas Responsible AI Governance Act",
+   "summary": "The enrolled act takes effect January 1, 2026, gives the Attorney General exclusive enforcement authority, and preempts local AI ordinances.",
+   "why": "No company request letter on TRAIGA was retrieved in this review, so no objective record is included.",
+   "entities": [],
+   "issue": "safety-requirements",
+   "legislation": "Texas HB 149",
+   "amount": null,
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://capitol.texas.gov/tlodocs/89R/billtext/pdf/HB00149F.pdf",
+     "title": "H.B. 149 enrolled",
+     "publisher": "Texas Legislature",
+     "date": "2025-06",
+     "kind": "primary"
+    }
+   ]
+  }
+ ]
+}

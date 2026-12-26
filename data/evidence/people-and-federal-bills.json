@@ -1,0 +1,2826 @@
+{
+  "entities": [
+    {
+      "slug": "craft-ventures",
+      "name": "Craft Ventures",
+      "type": "venture",
+      "summary": "Venture firm co-founded by David Sacks.",
+      "sources": [
+        {
+          "url": "https://www.craftventures.com/team/david-sacks",
+          "title": "David Sacks, Partner",
+          "publisher": "Craft Ventures",
+          "date": "2026",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "foundation-for-american-innovation",
+      "name": "Foundation for American Innovation",
+      "type": "think-tank",
+      "summary": "Think tank where Dean Ball returned after leaving OSTP and remains a nonresident senior fellow.",
+      "sources": [
+        {
+          "url": "https://www.meritalk.com/articles/dean-ball-departs-ostp-returns-to-fai/",
+          "title": "Dean Ball Departs OSTP, Returns to FAI",
+          "publisher": "MeriTalk",
+          "date": "2025-08-11",
+          "kind": "news"
+        }
+      ]
+    },
+    {
+      "slug": "wiley-rein",
+      "name": "Wiley Rein",
+      "type": "lobbying-firm",
+      "summary": "Law firm that hired former FTC official Ian Barlow as of counsel.",
+      "sources": [
+        {
+          "url": "https://www.wiley.law/pressrelease-Wiley-Welcomes-Former-FTC-Deputy-Director-Ian-Barlow-Strengthening-Regulatory-Enforcement-and-Compliance-Capabilities",
+          "title": "Wiley Welcomes Former FTC Deputy Director Ian Barlow",
+          "publisher": "Wiley Rein",
+          "date": "2025-02-11",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "databricks",
+      "name": "Databricks",
+      "type": "company",
+      "summary": "Data and AI company that hired former NTIA Administrator Alan Davidson.",
+      "sources": [
+        {
+          "url": "https://insideaipolicy.com/ai-wire/former-ntia-director-davidson-joins-databricks",
+          "title": "Former NTIA director Davidson joins Databricks",
+          "publisher": "Inside AI Policy",
+          "date": "2025-06-24",
+          "kind": "news"
+        }
+      ]
+    },
+    {
+      "slug": "edgerunner-ai",
+      "name": "EdgeRunner AI",
+      "type": "company",
+      "summary": "Defense AI company whose strategic advisory board includes former Speaker Paul Ryan and former military officers.",
+      "sources": [
+        {
+          "url": "https://www.edgerunnerai.com/news/edgerunner-unveils-strategic-advisory-board-led-by-former-4-star-army-gen-andrew-poppas-and-speaker-of-the-house-paul-ryan",
+          "title": "EdgeRunner Unveils Strategic Advisory Board",
+          "publisher": "EdgeRunner AI",
+          "date": "2026-04-20",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "freshfields",
+      "name": "Freshfields",
+      "type": "lobbying-firm",
+      "summary": "Law firm that hired former FTC Commissioner Christine Wilson as a senior advisor.",
+      "sources": [
+        {
+          "url": "https://www.freshfields.com/en/our-thinking/news/news-search/2024/02/former-ftc-commissioner-christine-wilson-joins-freshfields",
+          "title": "Former FTC Commissioner Christine Wilson joins Freshfields",
+          "publisher": "Freshfields",
+          "date": "2024-02-01",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "wilson-sonsini",
+      "name": "Wilson Sonsini",
+      "type": "lobbying-firm",
+      "summary": "Law firm that hired former FTC Commissioner Maureen Ohlhausen and former DOJ antitrust official Taylor Owings.",
+      "sources": [
+        {
+          "url": "https://news.bloomberglaw.com/business-and-practice/ftc-justice-department-veterans-join-wilson-sonsini-as-partners",
+          "title": "FTC, Justice Department Veterans Join Wilson Sonsini",
+          "publisher": "Bloomberg Law",
+          "date": "2024-01-05",
+          "kind": "news"
+        }
+      ]
+    },
+    {
+      "slug": "public-knowledge",
+      "name": "Public Knowledge",
+      "type": "nonprofit",
+      "summary": "Advocacy group that commented on preemption in the FRONTIER Act.",
+      "sources": [
+        {
+          "url": "https://publicknowledge.org/it-is-time-to-tame-the-ai-frontier/",
+          "title": "It is time to tame the AI frontier",
+          "publisher": "Public Knowledge",
+          "date": "2026",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "food-and-water-watch",
+      "name": "Food and Water Watch",
+      "type": "nonprofit",
+      "summary": "Group that publicized a letter from more than 520 organizations calling for a data center moratorium.",
+      "sources": [
+        {
+          "url": "https://www.foodandwaterwatch.org/press/2026/06/11/500-groups-from-47-states-call-for-nationwide-ai-data-center-moratorium/",
+          "title": "500 groups call for nationwide AI data center moratorium",
+          "publisher": "Food and Water Watch",
+          "date": "2026-06-11",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "tech-oversight-project",
+      "name": "Tech Oversight Project",
+      "type": "nonprofit",
+      "summary": "Group that endorsed the GUARD Act.",
+      "sources": [
+        {
+          "url": "https://techoversight.org/2026/04/30/the-tech-oversight-project-endorses-the-guard-act/",
+          "title": "Tech Oversight Project endorses the GUARD Act",
+          "publisher": "Tech Oversight Project",
+          "date": "2026-04-30",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "personal-ai",
+      "name": "Personal AI",
+      "type": "company",
+      "summary": "AI company that appointed former Representative Will Hurd to its board.",
+      "sources": [
+        {
+          "url": "https://www.personal.ai/news/former-congressman-and-openai-board-member-william-hurd-to-join-personal-ai-board",
+          "title": "Former Congressman and OpenAI Board Member William Hurd to join Personal AI Board",
+          "publisher": "Personal AI",
+          "date": "2024-07-10",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "manatt",
+      "name": "Manatt, Phelps and Phillips",
+      "type": "lobbying-firm",
+      "summary": "Professional services firm that named former FTC Commissioner Julie Brill a national advisor on AI governance and privacy.",
+      "sources": [
+        {
+          "url": "https://www.manatt.com/insights/press-releases/2026/manatt-welcomes-global-ai-governance-privacy-and-consumer-protection-leader",
+          "title": "Manatt Welcomes Global AI Governance, Privacy and Consumer Protection Leader",
+          "publisher": "Manatt",
+          "date": "2026-03-30",
+          "kind": "primary"
+        }
+      ]
+    }
+  ],
+  "positions": [
+    {
+      "entity": "ari",
+      "issue": "preemption",
+      "stance": "oppose",
+      "date": "2026-07-23",
+      "summary": "Americans for Responsible Innovation said the FRONTIER Act's preemption clause continues to leave a serious hole in oversight of AI models.",
+      "quote": "The bill\u2019s preemption clause continues to leave a serious hole in regulatory oversight of AI models.",
+      "speaker": "Brad Carson",
+      "target": "H.R. 9925 FRONTIER Act",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://ari.us/frontier-act-improves-on-prior-proposal-but-requires-critical-changes/",
+          "title": "FRONTIER Act Improves on Prior Proposal, but Requires Critical Changes",
+          "publisher": "Americans for Responsible Innovation",
+          "date": "2026",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "public-knowledge",
+      "issue": "preemption",
+      "stance": "conditional",
+      "date": "2026-08-25",
+      "summary": "Public Knowledge said the introduced FRONTIER Act narrowed preemption to the catastrophic-risk issues the bill addresses, which the group described as the one-to-one preemption it had called for.",
+      "quote": "The preemption has been significantly narrowed to touch only the same catastrophic risk evaluation issues that the bill itself addresses.",
+      "speaker": null,
+      "target": "H.R. 9925 FRONTIER Act",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://publicknowledge.org/it-is-time-to-tame-the-ai-frontier/",
+          "title": "It is time to tame the AI frontier",
+          "publisher": "Public Knowledge",
+          "date": "2026",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "siia",
+      "issue": "kids-safety",
+      "stance": "oppose",
+      "date": "2026-04-30",
+      "summary": "SIIA wrote to Senate Judiciary leaders to convey strong concerns and opposition to S. 3062, the GUARD Act.",
+      "quote": "I am writing to convey strong concerns and opposition to S. 3062",
+      "speaker": null,
+      "target": "S. 3062 GUARD Act",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.siia.net/wp-content/uploads/2026/04/SIIA-Letter-GUARD-Act.pdf",
+          "title": "SIIA letter on S. 3062 GUARD Act",
+          "publisher": "SIIA",
+          "date": "2026-04-30",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "build-american-ai",
+      "issue": "data-centers",
+      "stance": "support",
+      "date": "2026-04-01",
+      "summary": "Build American AI opposed the Sanders-Ocasio-Cortez data center moratorium and said it would hamper startups.",
+      "quote": "This moratorium would further hamper American innovation by kneecaping startups",
+      "speaker": null,
+      "target": "Artificial Intelligence Data Center Moratorium Act",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.buildamericanai.org/blog-posts/the-ai-data-center-moratorium-act-sets-america-up-for-failure",
+          "title": "The AI Data Center Moratorium Act Sets America Up For Failure",
+          "publisher": "Build American AI",
+          "date": "2026-04-01",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "food-and-water-watch",
+      "issue": "data-centers",
+      "stance": "oppose",
+      "date": "2026-06-11",
+      "summary": "Food and Water Watch said more than 520 organizations from 48 states called for a nationwide moratorium on approval and construction of new hyperscale data centers. The page title says 500+ groups from 47 states.",
+      "quote": "more than 520 organizations from 48 states called for the enactment of a full nationwide moratorium on the approval and construction of new hyperscale data centers.",
+      "speaker": null,
+      "target": "nationwide AI data center moratorium",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.foodandwaterwatch.org/press/2026/06/11/500-groups-from-47-states-call-for-nationwide-ai-data-center-moratorium/",
+          "title": "500 groups call for nationwide AI data center moratorium",
+          "publisher": "Food and Water Watch",
+          "date": "2026-06-11",
+          "kind": "primary"
+        }
+      ]
+    }
+  ],
+  "burdens": [
+    {
+      "id": "hr9925-frontier-act",
+      "bill": "H.R. 9925 FRONTIER Act",
+      "jurisdiction": "US",
+      "status": "Introduced 2026-07-23. Obernolte's office announced the introduction. No CBO estimate was found in the sources used for this record.",
+      "date": "2026-07-23",
+      "purpose": "Set federal duties for developers of frontier AI models, including transparency, auditing, and incident reporting, and limit new state obligations in those covered areas.",
+      "covered": "Frontier developers that train frontier models above the compute threshold, with added duties for large and very large frontier developers that also meet revenue and AI-expenditure tests.",
+      "exempt": "The frontier-developer definition does not include an entity that is solely a deployer of the artificial intelligence model. Preemption is subject to the bill's rule of construction.",
+      "thresholds": [
+        {
+          "type": "compute",
+          "value": "greater than 10^26 integer or floating-point operations",
+          "quote": "trained using a quantity of computing power greater than 10-26 integer or floating-point operations"
+        },
+        {
+          "type": "revenue",
+          "value": "large frontier developer: gross revenues over $50,000,000 and at least $1,000,000,000 in AI-related development expenditures",
+          "quote": "had gross revenues in excess of $50,000,000; and (B) incurred not less than $1,000,000,000 in AI- related development expenditures"
+        },
+        {
+          "type": "revenue",
+          "value": "very large frontier developer: gross revenues over $5,000,000,000 and at least $10,000,000,000 in AI-related development expenditures",
+          "quote": "had gross revenues in excess of $5,000,000,000; and (B) incurred not less than $10,000,000,000 in AI- related development expenditures"
+        }
+      ],
+      "requirements": [
+        {
+          "text": "Civil penalty for a frontier developer that violates the section.",
+          "quote": "A frontier developer that violates this section shall be subject to a civil penalty of not more than $1,000,000 per violation."
+        },
+        {
+          "text": "Limits new state substantive obligations on AI developers in covered subject areas.",
+          "quote": "no State or political subdivision of a State may adopt or enforce any law, regulation, order, or other requirement that imposes new substantive obligations on artificial intelligence developers with respect to any Covered Subject Area"
+        }
+      ],
+      "penalties": "Civil penalty of not more than $1,000,000 per violation; each day a violation continues is a separate violation. A person who willfully violates an emergency order may be fined not more than $1,000,000 per violation, imprisoned not more than 10 years, or both.",
+      "costEstimate": null,
+      "effects": {
+        "startups": "The large-developer duties use revenue and spending floors, so smaller developers below those floors face fewer of the added duties. No published compliance-cost estimate was found.",
+        "openSource": "The introduced text does not state a general open-source exemption in the passages reviewed. Deployer-only entities are outside the developer definition.",
+        "frontierLabs": "Labs that train models above the compute threshold and meet the large-developer tests would face the bill's developer duties and penalties.",
+        "incumbents": "Very large developers face the higher revenue and spending tier. Incumbent deployers that do not develop models are outside the developer definition."
+      },
+      "caseFor": [
+        "Americans for Responsible Innovation said the preemption clause continues to leave a serious hole in regulatory oversight of AI models.",
+        "The revenue and spending tests concentrate the heaviest duties on the largest developers."
+      ],
+      "caseAgainst": [
+        "Public Knowledge said the introduced FRONTIER Act narrowed preemption to the catastrophic-risk issues the bill addresses.",
+        "Rep. Obernolte said the bill focuses oversight on the largest developers and most advanced models.",
+        "Charlie Bullock of the Institute for Law and AI called it the best AI safety bill introduced, in any jurisdiction, while noting remaining flaws, as quoted by Rep. Trahan."
+      ],
+      "supporters": [
+        {
+          "name": "Rep. Jay Obernolte",
+          "provision": "introduction of the FRONTIER Act",
+          "source": {
+            "url": "https://obernolte.house.gov/media/press-releases/obernolte-trahan-introduce-bipartisan-frontier-act-strengthen-oversight",
+            "title": "Obernolte, Trahan Introduce Bipartisan FRONTIER Act",
+            "publisher": "Office of Rep. Jay Obernolte",
+            "date": "2026-07-23",
+            "kind": "primary"
+          }
+        },
+        {
+          "name": "Public Knowledge",
+          "provision": "narrowed preemption",
+          "source": {
+            "url": "https://publicknowledge.org/it-is-time-to-tame-the-ai-frontier/",
+            "title": "It is time to tame the AI frontier",
+            "publisher": "Public Knowledge",
+            "date": "2026-08-25",
+            "kind": "primary"
+          }
+        }
+      ],
+      "opponents": [
+        {
+          "name": "Americans for Responsible Innovation",
+          "provision": "preemption clause",
+          "source": {
+            "url": "https://ari.us/frontier-act-improves-on-prior-proposal-but-requires-critical-changes/",
+            "title": "FRONTIER Act Improves on Prior Proposal, but Requires Critical Changes",
+            "publisher": "Americans for Responsible Innovation",
+            "date": "2026",
+            "kind": "primary"
+          }
+        }
+      ],
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr9925ih/html/BILLS-119hr9925ih.htm",
+          "title": "H.R. 9925, FRONTIER Act, introduced text",
+          "publisher": "U.S. Government Publishing Office",
+          "date": "2026-07-23",
+          "kind": "primary"
+        },
+        {
+          "url": "https://obernolte.house.gov/media/press-releases/obernolte-trahan-introduce-bipartisan-frontier-act-strengthen-oversight",
+          "title": "Obernolte, Trahan Introduce Bipartisan FRONTIER Act",
+          "publisher": "Office of Rep. Jay Obernolte",
+          "date": "2026-07-23",
+          "kind": "primary"
+        },
+        {
+          "url": "https://ari.us/frontier-act-improves-on-prior-proposal-but-requires-critical-changes/",
+          "title": "FRONTIER Act Improves on Prior Proposal, but Requires Critical Changes",
+          "publisher": "Americans for Responsible Innovation",
+          "date": "2026",
+          "kind": "primary"
+        },
+        {
+          "url": "https://publicknowledge.org/it-is-time-to-tame-the-ai-frontier/",
+          "title": "It is time to tame the AI frontier",
+          "publisher": "Public Knowledge",
+          "date": "2026",
+          "kind": "primary"
+        },
+        {
+          "url": "https://trahan.house.gov/news/documentsingle.aspx?DocumentID=3825",
+          "title": "What They Are Saying about the FRONTIER Act",
+          "publisher": "Office of Rep. Lori Trahan",
+          "date": "2026",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "s6004-independent-ai-examiner",
+      "bill": "S. 6004 Independent Artificial Intelligence Examiner Act",
+      "jurisdiction": "US",
+      "status": "Sponsor release dated 2026-12-16 says Sen. Kelly introduced the Independent AI Examiner Act. The posted sponsor PDF is marked S. ll and does not show a bill number. Official GPO text was not used.",
+      "date": "2026-12-16",
+      "purpose": "Place federal examiners with developers of the most advanced models and authorize penalties for obstructing examinations or providing false information.",
+      "covered": "Sponsor press release: companies responsible for developing the most advanced AI models. The sponsor PDF defines a covered developer as a nongovernmental entity that, with affiliates, has trained, begun training, or substantially modified a covered model.",
+      "exempt": "No small-business or open-weight exemption was found in the sponsor press release or in the portions of the sponsor PDF reviewed.",
+      "thresholds": [
+        {
+          "type": "compute",
+          "value": "sponsor PDF describes a covered model by computing power; the PDF extraction breaks the exponent across lines, so the statutory figure is not quoted here",
+          "quote": null
+        }
+      ],
+      "requirements": [
+        {
+          "text": "Sponsor says the examiner act would embed federal examiners inside companies developing the most advanced models.",
+          "quote": "Embed federal examiners directly inside companies responsible for developing the most advanced AI models."
+        }
+      ],
+      "penalties": "Sponsor press release: daily civil penalties of up to the greater of $10 million or 1 percent of annual gross revenue for developers that knowingly obstruct examinations or provide false information.",
+      "costEstimate": null,
+      "effects": {
+        "startups": "The press release does not state a startup exemption. No published compliance-cost estimate was found.",
+        "openSource": "No open-weight exclusion was found in the Kelly press release.",
+        "frontierLabs": "Developers of covered models would host examiners and face the stated civil penalties.",
+        "incumbents": "Large developers of covered models are the stated targets of the examiner program."
+      },
+      "caseFor": [
+        "The examiner program would place federal personnel inside covered companies, which can favor firms able to host and staff examinations."
+      ],
+      "caseAgainst": [
+        "Sen. Kelly's release describes an emergency brake to pause training or internal use of a model that poses an urgent national security threat, with Commerce Secretary sign-off and court approval for longer pauses."
+      ],
+      "supporters": [
+        {
+          "name": "Sen. Mark Kelly",
+          "provision": "examiner program and emergency brake",
+          "source": {
+            "url": "https://www.kelly.senate.gov/newsroom/press-releases/kelly-pushes-to-protect-americans-from-most-advanced-ai-models-with-new-legislation/",
+            "title": "Kelly pushes to protect Americans from most advanced AI models",
+            "publisher": "Office of Sen. Mark Kelly",
+            "date": "2026-12",
+            "kind": "primary"
+          }
+        }
+      ],
+      "opponents": [],
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.kelly.senate.gov/newsroom/press-releases/kelly-pushes-to-protect-americans-from-most-advanced-ai-models-with-new-legislation/",
+          "title": "Kelly pushes to protect Americans from most advanced AI models with new legislation",
+          "publisher": "Office of Sen. Mark Kelly",
+          "date": "2026-12",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.kelly.senate.gov/wp-content/uploads/2026/12/Independent-AI-Examiner-Act.pdf",
+          "title": "Independent Artificial Intelligence Examiner Act, sponsor PDF",
+          "publisher": "Office of Sen. Mark Kelly",
+          "date": "2026-12",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.nbcnews.com/politics/congress/sen-mark-kelly-introduces-sweeping-ai-safeguards-rcna614742",
+          "title": "Sen. Mark Kelly introduces sweeping AI safeguards",
+          "publisher": "NBC News",
+          "date": "2026-12",
+          "kind": "news"
+        }
+      ]
+    },
+    {
+      "id": "s5953-frontier-model-visibility",
+      "bill": "S. 5953 Frontier Model Visibility Act",
+      "jurisdiction": "US",
+      "status": "Introduced 2026-12-14 by Sens. Banks and Kim; referred to Senate Commerce.",
+      "date": "2026-12-14",
+      "purpose": "Require covered developers to give the Commerce Department visibility into frontier and near-frontier models that present covered national security risks.",
+      "covered": "A covered developer develops or trains models that the Secretary determines are at or near the frontier or present a covered national security risk, and meets a revenue or expenditure test.",
+      "exempt": "The bill text says it does not authorize the Secretary to regulate the development, release, distribution, modification, or use of open-weight models. Sen. Banks said the legislation applies only to closed models and explicitly excludes open-weight models.",
+      "thresholds": [
+        {
+          "type": "revenue",
+          "value": "annual gross revenues of not less than $500,000,000",
+          "quote": "had annual gross revenues of not less than $500,000,000 during the preceding fiscal year"
+        },
+        {
+          "type": "cost",
+          "value": "not less than $1,000,000,000 in specified model expenditures in the preceding fiscal year",
+          "quote": "incurred not less than $1,000,000,000 in expenditures during the preceding fiscal year"
+        }
+      ],
+      "requirements": [
+        {
+          "text": "The bill does not authorize a license or permit before developing, training, deploying, or operating a model.",
+          "quote": "require a license or permit before developing, training, deploying, or operating a model"
+        },
+        {
+          "text": "The bill does not authorize regulation of open-weight models.",
+          "quote": "regulate the development, release, distribution, modification, or use of open-weight models"
+        }
+      ],
+      "penalties": "A civil penalty may not exceed $5,000,000, except that a knowing and willful violation may not exceed the greater of $5,000,000 or 1 percent of specified model expenditures.",
+      "costEstimate": null,
+      "effects": {
+        "startups": "Developers below the revenue and expenditure tests are outside the covered-developer definition unless designated.",
+        "openSource": "Open-weight models are expressly outside the Secretary's authority to regulate development, release, distribution, modification, or use.",
+        "frontierLabs": "Closed-model developers above the thresholds would face reporting and possible emergency orders tied to covered national security risks.",
+        "incumbents": "Large closed-model developers are the firms most likely to meet the revenue or expenditure tests."
+      },
+      "caseFor": [
+        "The revenue and expenditure tests limit coverage to larger developers."
+      ],
+      "caseAgainst": [
+        "The bill text bars a license requirement and excludes open-weight models from the Secretary's regulatory authority.",
+        "Banks said the bill only applies to closed models."
+      ],
+      "supporters": [
+        {
+          "name": "Sen. Jim Banks",
+          "provision": "closed-model visibility and open-weight exclusion",
+          "source": {
+            "url": "https://www.banks.senate.gov/news/press-releases/sen-banks-kim-introduce-bill-to-improve-visibility-into-frontier-models/",
+            "title": "Senators Banks, Kim Introduce Bill to Improve Visibility into Frontier Models",
+            "publisher": "Office of Sen. Jim Banks",
+            "date": "2026-12-14",
+            "kind": "primary"
+          }
+        }
+      ],
+      "opponents": [],
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119s5953is/html/BILLS-119s5953is.htm",
+          "title": "S. 5953, Frontier Model Visibility Act, introduced text",
+          "publisher": "U.S. Government Publishing Office",
+          "date": "2026-12-14",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.banks.senate.gov/news/press-releases/sen-banks-kim-introduce-bill-to-improve-visibility-into-frontier-models/",
+          "title": "Senators Banks, Kim Introduce Bill to Improve Visibility into Frontier Models",
+          "publisher": "Office of Sen. Jim Banks",
+          "date": "2026-12-14",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "s2937-ai-lead-act",
+      "bill": "S. 2937 AI LEAD Act",
+      "jurisdiction": "US",
+      "status": "Introduced 2025-09-29 by Sen. Durbin; referred to Senate Judiciary. Cosponsors listed in the bill record include Hawley, Welch, King, Blackburn, and Kaine.",
+      "date": "2025-09-29",
+      "purpose": "Create a federal products-liability cause of action when an AI system causes harm.",
+      "covered": "A covered product is an artificial intelligence system.",
+      "exempt": "No compute, revenue, or open-source exemption appears in the definition of covered product reviewed.",
+      "thresholds": [],
+      "requirements": [
+        {
+          "text": "Developer liability where the developer failed to exercise reasonable care in design.",
+          "quote": "the developer failed to exercise reasonable care with respect to the design of the covered product"
+        },
+        {
+          "text": "Strict liability for harm caused by a defective condition.",
+          "quote": "the developer of a covered product shall be strictly liable for harm caused by the defective condition of the covered product"
+        }
+      ],
+      "penalties": "The bill creates a federal products-liability cause of action. Durbin's release says the bill would allow victims to sue when an AI system causes harm.",
+      "costEstimate": null,
+      "effects": {
+        "startups": "The covered-product definition is an AI system, with no size threshold in the definition reviewed, so smaller developers are not carved out by revenue or compute.",
+        "openSource": "No open-source exemption was found in the covered-product definition.",
+        "frontierLabs": "Frontier developers would face the same products-liability theories as other developers of AI systems.",
+        "incumbents": "Incumbent developers of AI systems are covered products' developers under the bill."
+      },
+      "caseFor": [
+        "A liability rule without a size threshold can weigh more heavily on smaller developers that cannot spread litigation cost."
+      ],
+      "caseAgainst": [
+        "Sen. Durbin's release describes the bill as allowing victims to sue AI companies when an AI system causes harm."
+      ],
+      "supporters": [
+        {
+          "name": "Sen. Dick Durbin",
+          "provision": "federal cause of action for AI products liability",
+          "source": {
+            "url": "https://www.durbin.senate.gov/newsroom/press-releases/durbin-hawley-introduce-bill-allowing-victims-to-sue-ai-companies",
+            "title": "Durbin, Hawley Introduce Bill Allowing Victims To Sue AI Companies",
+            "publisher": "Office of Sen. Dick Durbin",
+            "date": "2025-09-29",
+            "kind": "primary"
+          }
+        }
+      ],
+      "opponents": [],
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119s2937is/html/BILLS-119s2937is.htm",
+          "title": "S. 2937, AI LEAD Act, introduced text",
+          "publisher": "U.S. Government Publishing Office",
+          "date": "2025-09-29",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.durbin.senate.gov/newsroom/press-releases/durbin-hawley-introduce-bill-allowing-victims-to-sue-ai-companies",
+          "title": "Durbin, Hawley Introduce Bill Allowing Victims To Sue AI Companies",
+          "publisher": "Office of Sen. Dick Durbin",
+          "date": "2025-09-29",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "s2938-ai-risk-evaluation",
+      "bill": "S. 2938 Artificial Intelligence Risk Evaluation Act of 2025",
+      "jurisdiction": "US",
+      "status": "Introduced 2025-09-29. Hawley's release describes a Department of Energy evaluation program and a deployment prohibition until developers comply. A later hearing date was not reconfirmed from a status page fetched for this file.",
+      "date": "2025-09-29",
+      "purpose": "Require risk evaluation of advanced AI systems and prohibit deployment unless the developer complies.",
+      "covered": "An advanced artificial intelligence system trained using computing power greater than 10^26 operations.",
+      "exempt": "Systems at or below the compute threshold are outside the advanced-system definition, unless the Secretary later changes the definition by rule.",
+      "thresholds": [
+        {
+          "type": "compute",
+          "value": "greater than 10^26 integer or floating-point operations",
+          "quote": "trained using a quantity of computing power greater than 10\\26\\ integer or floating-point operations"
+        }
+      ],
+      "requirements": [
+        {
+          "text": "Deployment prohibition unless the person complies with the evaluation subsection.",
+          "quote": "No person may deploy an advanced artificial intelligence system for use in interstate or foreign commerce unless that person is in compliance with subsection (a)."
+        }
+      ],
+      "penalties": "A person that violates the information or deployment provisions shall be fined not less than $1,000,000 per day of the violation.",
+      "costEstimate": null,
+      "effects": {
+        "startups": "Startups below the compute threshold are outside the advanced-system definition.",
+        "openSource": "The compute definition does not distinguish open and closed models.",
+        "frontierLabs": "Labs training above the compute threshold would need to comply before deployment.",
+        "incumbents": "Incumbent labs training above the threshold are covered on the same compute test."
+      },
+      "caseFor": [
+        "A compute threshold can become easier for well-resourced labs to meet while remaining a barrier or a compliance cost as compute prices change. No cost study was found."
+      ],
+      "caseAgainst": [
+        "Sens. Hawley and Blumenthal described the bill as a risk evaluation program for AI safety concerns related to national security and civil liberties."
+      ],
+      "supporters": [
+        {
+          "name": "Sen. Josh Hawley",
+          "provision": "risk evaluation program",
+          "source": {
+            "url": "https://www.hawley.senate.gov/hawley-blumenthal-introduce-bipartisan-ai-evaluation-legislation-to-put-americans-first/",
+            "title": "Hawley, Blumenthal Introduce Bipartisan AI Evaluation Legislation",
+            "publisher": "Office of Sen. Josh Hawley",
+            "date": "2025-09-29",
+            "kind": "primary"
+          }
+        }
+      ],
+      "opponents": [],
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119s2938is/html/BILLS-119s2938is.htm",
+          "title": "S. 2938, Artificial Intelligence Risk Evaluation Act, introduced text",
+          "publisher": "U.S. Government Publishing Office",
+          "date": "2025-09-29",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.hawley.senate.gov/hawley-blumenthal-introduce-bipartisan-ai-evaluation-legislation-to-put-americans-first/",
+          "title": "Hawley, Blumenthal Introduce Bipartisan AI Evaluation Legislation",
+          "publisher": "Office of Sen. Josh Hawley",
+          "date": "2025-09-29",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "s3062-guard-act",
+      "bill": "S. 3062 GUARD Act",
+      "jurisdiction": "US",
+      "status": "The cited text is the Senate reported print. Hawley said the Judiciary Committee passed the bill unanimously on 2026-04-30.",
+      "date": "2026-05-11",
+      "purpose": "Set rules for AI companions and chatbots used by minors, including age verification and limits on minors' access.",
+      "covered": "A covered entity is any person who makes publicly available to end consumers an artificial intelligence chatbot.",
+      "exempt": "The reported definition reviewed does not state a small-business exemption.",
+      "thresholds": [],
+      "requirements": [
+        {
+          "text": "If a covered entity determines that a user is a minor, it must prohibit the minor from using an AI companion.",
+          "quote": "a covered entity shall prohibit the minor from accessing or using any AI companion made publicly available to end consumers by the covered entity"
+        },
+        {
+          "text": "Reported bill title requires chatbots to implement age verification measures.",
+          "quote": "implement age verification measures"
+        }
+      ],
+      "penalties": "Civil penalty not to exceed $250,000 for each violation. Hawley's release also describes criminal penalties for specified chatbot conduct involving minors.",
+      "costEstimate": null,
+      "effects": {
+        "startups": "Age-verification duties apply to persons who make chatbots publicly available, without a published size exemption in the definition reviewed.",
+        "openSource": "No open-source exemption was found in the covered-entity definition.",
+        "frontierLabs": "Labs that offer consumer chatbots would face the companion and age-verification duties.",
+        "incumbents": "Consumer chatbot operators, including large platforms, are covered entities."
+      },
+      "caseFor": [
+        "Compliance costs for age verification can be harder for smaller chatbot operators to absorb. No cost estimate was found."
+      ],
+      "caseAgainst": [
+        "Sen. Hawley described the bill as protecting children from abusive sexual content and inducement to self-harm.",
+        "The Tech Oversight Project endorsed the GUARD Act."
+      ],
+      "supporters": [
+        {
+          "name": "Sen. Josh Hawley",
+          "provision": "committee passage",
+          "source": {
+            "url": "https://www.hawley.senate.gov/senator-hawleys-guard-act-to-protect-kids-from-ai-chatbots-passes-committee-unanimously/",
+            "title": "Senator Hawley's GUARD Act Passes Committee Unanimously",
+            "publisher": "Office of Sen. Josh Hawley",
+            "date": "2026-04-30",
+            "kind": "primary"
+          }
+        },
+        {
+          "name": "Tech Oversight Project",
+          "provision": "endorsement of the GUARD Act",
+          "source": {
+            "url": "https://techoversight.org/2026/04/30/the-tech-oversight-project-endorses-the-guard-act/",
+            "title": "The Tech Oversight Project Endorses the GUARD Act",
+            "publisher": "Tech Oversight Project",
+            "date": "2026-04-30",
+            "kind": "primary"
+          }
+        }
+      ],
+      "opponents": [
+        {
+          "name": "Software and Information Industry Association",
+          "provision": "opposition to S. 3062",
+          "source": {
+            "url": "https://www.siia.net/wp-content/uploads/2026/04/SIIA-Letter-GUARD-Act.pdf",
+            "title": "SIIA letter on S. 3062 GUARD Act",
+            "publisher": "SIIA",
+            "date": "2026-04-30",
+            "kind": "primary"
+          }
+        }
+      ],
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119s3062rs/html/BILLS-119s3062rs.htm",
+          "title": "S. 3062, GUARD Act, reported text",
+          "publisher": "U.S. Government Publishing Office",
+          "date": "2026-05-11",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.hawley.senate.gov/senator-hawleys-guard-act-to-protect-kids-from-ai-chatbots-passes-committee-unanimously/",
+          "title": "Senator Hawley's GUARD Act Passes Committee Unanimously",
+          "publisher": "Office of Sen. Josh Hawley",
+          "date": "2026-04-30",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.siia.net/wp-content/uploads/2026/04/SIIA-Letter-GUARD-Act.pdf",
+          "title": "SIIA letter on S. 3062 GUARD Act",
+          "publisher": "Software and Information Industry Association",
+          "date": "2026-04-30",
+          "kind": "primary"
+        },
+        {
+          "url": "https://techoversight.org/2026/04/30/the-tech-oversight-project-endorses-the-guard-act/",
+          "title": "The Tech Oversight Project Endorses the GUARD Act",
+          "publisher": "Tech Oversight Project",
+          "date": "2026-04-30",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hr6334-deepfake-liability",
+      "bill": "H.R. 6334 Deepfake Liability Act",
+      "jurisdiction": "US",
+      "status": "Introduced 2025-12-01 by Rep. Auchincloss; referred to House Energy and Commerce.",
+      "date": "2025-12-01",
+      "purpose": "Condition Section 230 protection on a platform duty of care for complaints about cyberstalking and abusive deepfakes, and treat generative-model output as information content in specified circumstances.",
+      "covered": "A covered platform is a website, online service, online application, or mobile application accessible to the public.",
+      "exempt": "The covered-platform definition excludes broadband providers, electronic mail, messaging services, and data storage services.",
+      "thresholds": [],
+      "requirements": [
+        {
+          "text": "The bill amends Section 230 and is headed Duty of Care.",
+          "quote": "Duty of Care"
+        }
+      ],
+      "penalties": "Auchincloss said the bill conditions Section 230's liability shield on a platform duty of care for complaints about cyberstalking and abusive deepfakes.",
+      "costEstimate": null,
+      "effects": {
+        "startups": "Public websites and apps are covered unless they fall in a listed exclusion. No revenue threshold was found.",
+        "openSource": "The bill addresses platforms and generative-model output, not a separate open-source exemption in the passages reviewed.",
+        "frontierLabs": "Labs whose generative models produce deepfakes can be treated as information content providers under the sponsor's description.",
+        "incumbents": "Large consumer platforms are covered unless excluded."
+      },
+      "caseFor": [
+        "A duty-of-care condition on Section 230 applies to covered platforms without a size threshold."
+      ],
+      "caseAgainst": [
+        "Rep. Auchincloss said the bill conditions the Section 230 shield on a duty of care for complaints about cyberstalking and abusive deepfakes."
+      ],
+      "supporters": [
+        {
+          "name": "Rep. Jake Auchincloss",
+          "provision": "Section 230 duty of care",
+          "source": {
+            "url": "https://auchincloss.house.gov/media/press-releases/auchincloss-maloy-introduce-bipartisan-bill-on-section-230-liability-shield",
+            "title": "Auchincloss, Maloy Introduce Bipartisan Bill on Section 230 Liability Shield",
+            "publisher": "Office of Rep. Jake Auchincloss",
+            "date": "2025-12",
+            "kind": "primary"
+          }
+        }
+      ],
+      "opponents": [],
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr6334ih/html/BILLS-119hr6334ih.htm",
+          "title": "H.R. 6334, Deepfake Liability Act, introduced text",
+          "publisher": "U.S. Government Publishing Office",
+          "date": "2025-12-01",
+          "kind": "primary"
+        },
+        {
+          "url": "https://auchincloss.house.gov/media/press-releases/auchincloss-maloy-introduce-bipartisan-bill-on-section-230-liability-shield",
+          "title": "Auchincloss, Maloy Introduce Bipartisan Bill on Section 230 Liability Shield",
+          "publisher": "Office of Rep. Jake Auchincloss",
+          "date": "2025-12",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hr7209-train-act",
+      "bill": "H.R. 7209 TRAIN Act",
+      "jurisdiction": "US",
+      "status": "Introduced 2026-01-22 by Rep. Dean; referred to House Judiciary. Senate companion S. 2455 introduced 2025-07-24 by Sen. Welch.",
+      "date": "2026-01-22",
+      "purpose": "Create an administrative subpoena process so copyright owners can learn which of their works were used to train AI models.",
+      "covered": "A generative artificial intelligence developer that designs, codes, produces, owns, or substantially modifies a generative model.",
+      "exempt": "The developer definition does not include a noncommercial end user of a generative artificial intelligence model.",
+      "thresholds": [],
+      "requirements": [
+        {
+          "text": "Creates an administrative subpoena process for copyright owners to learn which works were used in training.",
+          "quote": "administrative subpoena process to assist copyright owners in determining which of their copyrighted works have been used in the training of artificial intelligence models"
+        },
+        {
+          "text": "Failure to comply with a subpoena creates a rebuttable presumption that the developer made copies.",
+          "quote": "that failure shall provide a rebuttable presumption that the developer made copies of the copyrighted work"
+        }
+      ],
+      "penalties": "Sanctions for bad-faith subpoenas are provided. The main developer consequence reviewed is the rebuttable presumption after noncompliance.",
+      "costEstimate": null,
+      "effects": {
+        "startups": "Any developer of a generative model can receive a subpoena. Noncommercial end users are excluded.",
+        "openSource": "No open-source exemption was found. A person who substantially modifies a model can be a developer.",
+        "frontierLabs": "Frontier developers of generative models are covered developers.",
+        "incumbents": "Incumbent generative-model developers are covered."
+      },
+      "caseFor": [
+        "A subpoena process without a size threshold applies to smaller generative-model developers as well as large labs."
+      ],
+      "caseAgainst": [
+        "Rep. Dean's release lists endorsements from creator groups including RIAA and SAG-AFTRA, describing the bill as protecting creators from unauthorized AI training."
+      ],
+      "supporters": [
+        {
+          "name": "Rep. Madeleine Dean",
+          "provision": "training-data subpoena",
+          "source": {
+            "url": "https://dean.house.gov/2026/1/ean-moran-introduce-bipartisan-bill-to-protect-creators-from-unauthorized-ai-training",
+            "title": "Dean, Moran Introduce Bipartisan Bill to Protect Creators from Unauthorized AI Training",
+            "publisher": "Office of Rep. Madeleine Dean",
+            "date": "2026-01",
+            "kind": "primary"
+          }
+        }
+      ],
+      "opponents": [],
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr7209ih/html/BILLS-119hr7209ih.htm",
+          "title": "H.R. 7209, TRAIN Act, introduced text",
+          "publisher": "U.S. Government Publishing Office",
+          "date": "2026-01-22",
+          "kind": "primary"
+        },
+        {
+          "url": "https://dean.house.gov/2026/1/ean-moran-introduce-bipartisan-bill-to-protect-creators-from-unauthorized-ai-training",
+          "title": "Dean, Moran Introduce Bipartisan Bill to Protect Creators from Unauthorized AI Training",
+          "publisher": "Office of Rep. Madeleine Dean",
+          "date": "2026-01",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hr9442-data-center-moratorium",
+      "bill": "H.R. 9442 Artificial Intelligence Data Center Moratorium Act",
+      "jurisdiction": "US",
+      "status": "Introduced 2026-06-24 by Rep. Ocasio-Cortez; referred to House Energy and Commerce and Foreign Affairs. Senate companion S. 4214 introduced 2026-03-25 by Sen. Sanders.",
+      "date": "2026-06-24",
+      "purpose": "Pause construction of covered AI data centers until specified federal laws are enacted, and apply related export controls on computing hardware.",
+      "covered": "The bill text covers facilities with a maximum rated power capacity or total peak power load in excess of 20 megawatts that also meet rack-power or liquid-cooling conditions.",
+      "exempt": "The definition reviewed does not list a startup exemption. Coverage depends on AI use or the power and cooling tests.",
+      "thresholds": [
+        {
+          "type": "other",
+          "value": "peak power load in excess of 20 megawatts, plus rack power or liquid cooling",
+          "quote": "total peak power load in excess of 20 megawatts"
+        }
+      ],
+      "requirements": [
+        {
+          "text": "The bill would impose a moratorium on construction of new data centers until specified legislation is enacted.",
+          "quote": "moratorium on the construction of new data centers"
+        }
+      ],
+      "penalties": "The Secretary of Energy may issue subpoenas, require interrogatories, conduct inspections, and condition future permitting on compliance.",
+      "costEstimate": null,
+      "effects": {
+        "startups": "Build American AI said the moratorium would hamper startups that lack capital to navigate requirements and would face higher data-processing costs if supply were constrained.",
+        "openSource": "The moratorium targets facilities, not model licenses.",
+        "frontierLabs": "Labs that rely on new large training facilities would face the construction pause.",
+        "incumbents": "Operators planning new facilities above the power threshold would be covered. Existing facilities are treated under the bill's operative dates."
+      },
+      "caseFor": [
+        "Build American AI said the moratorium would hamper startups and could advantage firms that already have capacity."
+      ],
+      "caseAgainst": [
+        "Food and Water Watch said more than 520 organizations called for a nationwide moratorium on new hyperscale data centers, citing community and environmental concerns. That letter predates the House introduction."
+      ],
+      "supporters": [
+        {
+          "name": "Food and Water Watch",
+          "provision": "nationwide data center moratorium",
+          "source": {
+            "url": "https://www.foodandwaterwatch.org/press/2026/06/11/500-groups-from-47-states-call-for-nationwide-ai-data-center-moratorium/",
+            "title": "500 groups from 47 states call for nationwide AI data center moratorium",
+            "publisher": "Food and Water Watch",
+            "date": "2026-06-11",
+            "kind": "primary"
+          }
+        }
+      ],
+      "opponents": [
+        {
+          "name": "Build American AI",
+          "provision": "moratorium",
+          "source": {
+            "url": "https://www.buildamericanai.org/blog-posts/the-ai-data-center-moratorium-act-sets-america-up-for-failure",
+            "title": "The AI Data Center Moratorium Act Sets America Up For Failure",
+            "publisher": "Build American AI",
+            "date": "2026-04-01",
+            "kind": "primary"
+          }
+        }
+      ],
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr9442ih/html/BILLS-119hr9442ih.htm",
+          "title": "H.R. 9442, AI Data Center Moratorium Act, introduced text",
+          "publisher": "U.S. Government Publishing Office",
+          "date": "2026-06-24",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119s4214is/html/BILLS-119s4214is.htm",
+          "title": "S. 4214, AI Data Center Moratorium Act, introduced text",
+          "publisher": "U.S. Government Publishing Office",
+          "date": "2026-03-25",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.buildamericanai.org/blog-posts/the-ai-data-center-moratorium-act-sets-america-up-for-failure",
+          "title": "The AI Data Center Moratorium Act Sets America Up For Failure",
+          "publisher": "Build American AI",
+          "date": "2026-04-01",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.foodandwaterwatch.org/press/2026/06/11/500-groups-from-47-states-call-for-nationwide-ai-data-center-moratorium/",
+          "title": "500 groups call for nationwide AI data center moratorium",
+          "publisher": "Food and Water Watch",
+          "date": "2026-06-11",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "s5889-hawley-data-center-moratorium",
+      "bill": "S. 5889 Moratorium on AI Data Centers Act",
+      "jurisdiction": "US",
+      "status": "Introduced 2026-12-09 by Sen. Hawley; referred to Senate Commerce.",
+      "date": "2026-12-09",
+      "purpose": "Impose a one-year moratorium on AI data centers unless five conditions are met.",
+      "covered": "A facility whose primary purpose is AI training or inference and that has a peak load of 20 megawatts or more.",
+      "exempt": "The AI data center definition excludes facilities owned, operated, or maintained by a covered agency, and other listed exclusions.",
+      "thresholds": [
+        {
+          "type": "other",
+          "value": "20 megawatts or more, and primary purpose AI training or inference",
+          "quote": "total peak power load of 20 megawatts or more"
+        }
+      ],
+      "requirements": [
+        {
+          "text": "One-year moratorium on construction or upgrading of AI data centers.",
+          "quote": "moratorium on the construction or upgrading of artificial intelligence data centers for 1 year"
+        }
+      ],
+      "penalties": "Hawley's release says eminent-domain takings for an AI data center or a related transmission line shall be compensated at 150 percent of fair market value.",
+      "costEstimate": null,
+      "effects": {
+        "startups": "The 20-megawatt test excludes smaller facilities. No separate startup exemption was found.",
+        "openSource": "The bill regulates facilities, not model licenses.",
+        "frontierLabs": "New large training and inference sites would face the one-year pause unless conditions are met.",
+        "incumbents": "Large facility operators planning new sites are covered."
+      },
+      "caseFor": [
+        "A pause on new large facilities can leave existing capacity in place."
+      ],
+      "caseAgainst": [
+        "Sen. Hawley said the bill would impose a one-year moratorium unless data centers meet five conditions, including protections for communities."
+      ],
+      "supporters": [
+        {
+          "name": "Sen. Josh Hawley",
+          "provision": "one-year moratorium with five conditions",
+          "source": {
+            "url": "https://www.hawley.senate.gov/hawley-introduces-ai-data-center-moratorium-bill-to-protect-american-families/",
+            "title": "Hawley Introduces AI Data Center Moratorium Bill",
+            "publisher": "Office of Sen. Josh Hawley",
+            "date": "2026-12-09",
+            "kind": "primary"
+          }
+        }
+      ],
+      "opponents": [],
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119s5889is/html/BILLS-119s5889is.htm",
+          "title": "S. 5889, introduced text",
+          "publisher": "U.S. Government Publishing Office",
+          "date": "2026-12-09",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.hawley.senate.gov/hawley-introduces-ai-data-center-moratorium-bill-to-protect-american-families/",
+          "title": "Hawley Introduces AI Data Center Moratorium Bill",
+          "publisher": "Office of Sen. Josh Hawley",
+          "date": "2026-12-09",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hr8094-foundation-model-transparency",
+      "bill": "H.R. 8094 AI Foundation Model Transparency Act",
+      "jurisdiction": "US",
+      "status": "Introduced 2026-03-26 by Rep. Beyer; referred to House Energy and Commerce.",
+      "date": "2026-03-26",
+      "purpose": "Require transparency disclosures for covered foundation models.",
+      "covered": "Models meeting a high-performance risk test, or with over 10,000,000 monthly users, or downloads, or compute greater than 10^26 operations.",
+      "exempt": "A fully open-source model is exempt from the regulations promulgated by the Commission.",
+      "thresholds": [
+        {
+          "type": "users",
+          "value": "over 10,000,000 monthly users",
+          "quote": "over 10,000,000 monthly users"
+        },
+        {
+          "type": "compute",
+          "value": "greater than 10^26 operations",
+          "quote": "trained using a quantity of computing power greater than 10\\26\\ integer or floating point operations"
+        }
+      ],
+      "requirements": [
+        {
+          "text": "Fully open-source models are exempt from the Commission's regulations.",
+          "quote": "A fully open-source model is exempt from the regulations promulgated by the Commission pursuant to subsection (a)."
+        }
+      ],
+      "penalties": "Penalties are set in the bill. A single dollar figure was not extracted for this record.",
+      "costEstimate": null,
+      "effects": {
+        "startups": "Models below the user, download, compute, and risk tests are outside coverage.",
+        "openSource": "Fully open-source models are exempt from the Commission's regulations under the bill.",
+        "frontierLabs": "High-compute or widely used models would face transparency duties unless fully open-source.",
+        "incumbents": "Widely deployed commercial models are likely to meet the user threshold."
+      },
+      "caseFor": [
+        "The open-source exemption and user threshold can leave closed commercial models with duties that open models do not share."
+      ],
+      "caseAgainst": [
+        "The bill's stated purpose is transparency about foundation models, including training and capabilities."
+      ],
+      "supporters": [],
+      "opponents": [],
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr8094ih/html/BILLS-119hr8094ih.htm",
+          "title": "H.R. 8094, introduced text",
+          "publisher": "U.S. Government Publishing Office",
+          "date": "2026-03-26",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hr11453-ai-safety-commission",
+      "bill": "H.R. 11453 AI Safety Commission Act",
+      "jurisdiction": "US",
+      "status": "Menendez's office said on 2026-12-16 that he introduced the AI Safety Commission Act the previous day. The bill was referred after introduction.",
+      "date": "2026-12-15",
+      "purpose": "Create an independent federal commission to oversee AI, including designation of systemic-risk systems and duties for high-risk systems.",
+      "covered": "High-risk systems include systems intended, marketed, or reasonably foreseeably used to make or substantially influence a consequential decision, and other systems the Commission specifies by rule.",
+      "exempt": "The Commission shall not issue a categorical ban of open-weight models.",
+      "thresholds": [
+        {
+          "type": "capability",
+          "value": "compute may create a rebuttable presumption of systemic risk, but designation cannot rest on compute alone",
+          "quote": "may use a quantitative measure, such as training or inference compute, to create a rebuttable presumption"
+        }
+      ],
+      "requirements": [
+        {
+          "text": "The Commission shall not issue a categorical ban of open-weight models.",
+          "quote": "The Commission shall not issue a categorical ban of open-weight models under this section."
+        }
+      ],
+      "penalties": "Maximum civil penalty is $50,000 per violation per day, or $1,000,000 per day for a knowing violation involving a systemic-risk system, adjusted for inflation.",
+      "costEstimate": null,
+      "effects": {
+        "startups": "High-risk duties can apply based on use in consequential decisions, not only on company size.",
+        "openSource": "The bill bars a categorical ban of open-weight models.",
+        "frontierLabs": "Systems designated as systemic-risk would face the higher daily penalty for knowing violations.",
+        "incumbents": "Deployers and developers of high-risk systems used in consequential decisions are covered."
+      },
+      "caseFor": [
+        "Designation authority concentrated in a new commission can set the terms on which large developers operate."
+      ],
+      "caseAgainst": [
+        "Rep. Menendez described the bill as creating an independent commission to oversee AI, protect families, and compensate harmed consumers.",
+        "The bill bars a categorical ban of open-weight models."
+      ],
+      "supporters": [
+        {
+          "name": "Rep. Rob Menendez",
+          "provision": "independent AI safety commission",
+          "source": {
+            "url": "https://menendez.house.gov/media/press-releases",
+            "title": "Menendez press releases: AI Safety Commission Act",
+            "publisher": "Office of Rep. Rob Menendez",
+            "date": "2026-12",
+            "kind": "primary"
+          }
+        }
+      ],
+      "opponents": [],
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11453ih/html/BILLS-119hr11453ih.htm",
+          "title": "H.R. 11453, AI Safety Commission Act, introduced text",
+          "publisher": "U.S. Government Publishing Office",
+          "date": "2026-12-15",
+          "kind": "primary"
+        },
+        {
+          "url": "https://menendez.house.gov/media/press-releases",
+          "title": "Menendez press releases",
+          "publisher": "Office of Rep. Rob Menendez",
+          "date": "2026-12",
+          "kind": "primary"
+        }
+      ]
+    }
+  ],
+  "moves": [
+    {
+      "person": "Roy Blunt",
+      "direction": "government-to-industry",
+      "governmentRole": "U.S. Senator from Missouri; member, Senate Select Committee on Intelligence",
+      "governmentOrg": "U.S. Senate",
+      "governmentDates": "unknown",
+      "responsibility": "Anthropic says the council will help identify applications for U.S. and allied national security and deepen public-private partnerships.",
+      "privateRole": "Member, National Security and Public Sector Advisory Council",
+      "privateOrg": "anthropic",
+      "privateDates": "2025-08",
+      "issues": [
+        "defense",
+        "safety-requirements"
+      ],
+      "clients": [],
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/news/introducing-the-anthropic-national-security-and-public-sector-advisory-council",
+          "title": "Introducing the Anthropic National Security and Public Sector Advisory Council",
+          "publisher": "Anthropic",
+          "date": "2025-08-27",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.anthropic.com/national-security-and-public-sector-advisory-council",
+          "title": "Anthropic National Security and Public Sector Advisory Council",
+          "publisher": "Anthropic",
+          "date": "2026",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "person": "Richard Fontaine",
+      "direction": "government-to-industry",
+      "governmentRole": "Foreign policy advisor to Senator John McCain",
+      "governmentOrg": "U.S. Senate",
+      "governmentDates": "unknown",
+      "responsibility": "Congressional foreign-policy advising, as described by Anthropic.",
+      "privateRole": "Member, National Security and Public Sector Advisory Council; member, Long-Term Benefit Trust",
+      "privateOrg": "anthropic",
+      "privateDates": "2025-08",
+      "issues": [
+        "defense"
+      ],
+      "clients": [],
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/news/introducing-the-anthropic-national-security-and-public-sector-advisory-council",
+          "title": "Introducing the Anthropic National Security and Public Sector Advisory Council",
+          "publisher": "Anthropic",
+          "date": "2025-08-27",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.anthropic.com/national-security-and-public-sector-advisory-council",
+          "title": "Anthropic National Security and Public Sector Advisory Council",
+          "publisher": "Anthropic",
+          "date": "2026",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "person": "Christopher Fonzone",
+      "direction": "government-to-industry",
+      "governmentRole": "Assistant Attorney General, Office of Legal Counsel; former General Counsel, ODNI",
+      "governmentOrg": "U.S. Department of Justice",
+      "governmentDates": "unknown",
+      "responsibility": "Legal advice at the Justice Department and intelligence community, as described by Anthropic.",
+      "privateRole": "Member, National Security and Public Sector Advisory Council",
+      "privateOrg": "anthropic",
+      "privateDates": "2025-08",
+      "issues": [
+        "defense",
+        "privacy"
+      ],
+      "clients": [],
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/news/introducing-the-anthropic-national-security-and-public-sector-advisory-council",
+          "title": "Introducing the Anthropic National Security and Public Sector Advisory Council",
+          "publisher": "Anthropic",
+          "date": "2025-08-27",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.anthropic.com/national-security-and-public-sector-advisory-council",
+          "title": "Anthropic National Security and Public Sector Advisory Council",
+          "publisher": "Anthropic",
+          "date": "2026",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "person": "Josh Hodges",
+      "direction": "government-to-industry",
+      "governmentRole": "National Security Advisor to Speaker Mike Johnson; former Senior Director for Western Hemisphere Affairs, NSC",
+      "governmentOrg": "U.S. House of Representatives",
+      "governmentDates": "unknown",
+      "responsibility": "Congressional and NSC national-security advising, as described by Anthropic.",
+      "privateRole": "Member, National Security and Public Sector Advisory Council",
+      "privateOrg": "anthropic",
+      "privateDates": "2025-08",
+      "issues": [
+        "defense"
+      ],
+      "clients": [],
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/news/introducing-the-anthropic-national-security-and-public-sector-advisory-council",
+          "title": "Introducing the Anthropic National Security and Public Sector Advisory Council",
+          "publisher": "Anthropic",
+          "date": "2025-08-27",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.anthropic.com/national-security-and-public-sector-advisory-council",
+          "title": "Anthropic National Security and Public Sector Advisory Council",
+          "publisher": "Anthropic",
+          "date": "2026",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "person": "Mike Kuiken",
+      "direction": "government-to-industry",
+      "governmentRole": "National Security Advisor to Senate Majority Leader Chuck Schumer",
+      "governmentOrg": "U.S. Senate",
+      "governmentDates": "unknown",
+      "responsibility": "Senate national-security advising on technology and competitiveness, as described by Anthropic.",
+      "privateRole": "Member, National Security and Public Sector Advisory Council",
+      "privateOrg": "anthropic",
+      "privateDates": "2025-08",
+      "issues": [
+        "defense",
+        "export-controls"
+      ],
+      "clients": [],
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/news/introducing-the-anthropic-national-security-and-public-sector-advisory-council",
+          "title": "Introducing the Anthropic National Security and Public Sector Advisory Council",
+          "publisher": "Anthropic",
+          "date": "2025-08-27",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.anthropic.com/national-security-and-public-sector-advisory-council",
+          "title": "Anthropic National Security and Public Sector Advisory Council",
+          "publisher": "Anthropic",
+          "date": "2026",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "person": "Dave Luber",
+      "direction": "government-to-industry",
+      "governmentRole": "Director of Cybersecurity, National Security Agency; former Executive Director, U.S. Cyber Command",
+      "governmentOrg": "U.S. Cyber Command",
+      "governmentDates": "unknown",
+      "responsibility": "Cybersecurity operations and public-private security partnerships, as described by Anthropic.",
+      "privateRole": "Member, National Security and Public Sector Advisory Council",
+      "privateOrg": "anthropic",
+      "privateDates": "2025-08",
+      "issues": [
+        "defense"
+      ],
+      "clients": [],
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/news/introducing-the-anthropic-national-security-and-public-sector-advisory-council",
+          "title": "Introducing the Anthropic National Security and Public Sector Advisory Council",
+          "publisher": "Anthropic",
+          "date": "2025-08-27",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.anthropic.com/national-security-and-public-sector-advisory-council",
+          "title": "Anthropic National Security and Public Sector Advisory Council",
+          "publisher": "Anthropic",
+          "date": "2026",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "person": "Patrick Shanahan",
+      "direction": "government-to-industry",
+      "governmentRole": "Acting Secretary of Defense; former Deputy Secretary of Defense",
+      "governmentOrg": "U.S. Department of Defense",
+      "governmentDates": "unknown",
+      "responsibility": "Defense acquisition and department leadership, as described by Anthropic.",
+      "privateRole": "Member, National Security and Public Sector Advisory Council",
+      "privateOrg": "anthropic",
+      "privateDates": "2025-08",
+      "issues": [
+        "defense",
+        "procurement"
+      ],
+      "clients": [],
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/news/introducing-the-anthropic-national-security-and-public-sector-advisory-council",
+          "title": "Introducing the Anthropic National Security and Public Sector Advisory Council",
+          "publisher": "Anthropic",
+          "date": "2025-08-27",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.anthropic.com/national-security-and-public-sector-advisory-council",
+          "title": "Anthropic National Security and Public Sector Advisory Council",
+          "publisher": "Anthropic",
+          "date": "2026",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "person": "Jon Tester",
+      "direction": "government-to-industry",
+      "governmentRole": "U.S. Senator from Montana; former Chairman, Appropriations Subcommittee on Defense",
+      "governmentOrg": "U.S. Senate",
+      "governmentDates": "unknown",
+      "responsibility": "Anthropic lists Tester as a former U.S. Senator from Montana and former chairman of the Appropriations Subcommittee on Defense.",
+      "privateRole": "Member, National Security and Public Sector Advisory Council",
+      "privateOrg": "anthropic",
+      "privateDates": "2025-08",
+      "issues": [
+        "defense",
+        "procurement"
+      ],
+      "clients": [],
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/news/introducing-the-anthropic-national-security-and-public-sector-advisory-council",
+          "title": "Introducing the Anthropic National Security and Public Sector Advisory Council",
+          "publisher": "Anthropic",
+          "date": "2025-08-27",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "person": "Bryan P. Fenton",
+      "direction": "government-to-industry",
+      "governmentRole": "Commander, U.S. Special Operations Command",
+      "governmentOrg": "U.S. Department of Defense",
+      "governmentDates": "unknown",
+      "responsibility": "Command of special operations forces, as described by Anthropic.",
+      "privateRole": "Member, National Security and Public Sector Advisory Council",
+      "privateOrg": "anthropic",
+      "privateDates": "unknown",
+      "issues": [
+        "defense"
+      ],
+      "clients": [],
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/national-security-and-public-sector-advisory-council",
+          "title": "Anthropic National Security and Public Sector Advisory Council",
+          "publisher": "Anthropic",
+          "date": "2026",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "person": "Austin Scott Miller",
+      "direction": "government-to-industry",
+      "governmentRole": "Commander, NATO Resolute Support Mission and United States Forces-Afghanistan",
+      "governmentOrg": "U.S. Department of Defense",
+      "governmentDates": "unknown",
+      "responsibility": "Command of U.S. and NATO forces in Afghanistan, as described by Anthropic.",
+      "privateRole": "Member, National Security and Public Sector Advisory Council",
+      "privateOrg": "anthropic",
+      "privateDates": "unknown",
+      "issues": [
+        "defense"
+      ],
+      "clients": [],
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/national-security-and-public-sector-advisory-council",
+          "title": "Anthropic National Security and Public Sector Advisory Council",
+          "publisher": "Anthropic",
+          "date": "2026",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "person": "Chris Liddell",
+      "direction": "government-to-industry",
+      "governmentRole": "Deputy White House Chief of Staff",
+      "governmentOrg": "White House",
+      "governmentDates": "unknown",
+      "responsibility": "White House deputy chief of staff during President Trump's first term, as described by Anthropic.",
+      "privateRole": "Member, Board of Directors",
+      "privateOrg": "anthropic",
+      "privateDates": "2026-02-13",
+      "issues": [
+        "safety-requirements",
+        "defense"
+      ],
+      "clients": [],
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/news/chris-liddell-appointed-anthropic-board",
+          "title": "Chris Liddell appointed to Anthropic's board of directors",
+          "publisher": "Anthropic",
+          "date": "2026-02-13",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "person": "Paul M. Nakasone",
+      "direction": "government-to-industry",
+      "governmentRole": "Commander, U.S. Cyber Command; Director, National Security Agency",
+      "governmentOrg": "U.S. Cyber Command",
+      "governmentDates": "unknown",
+      "responsibility": "OpenAI says he led USCYBERCOM and the National Security Agency.",
+      "privateRole": "Member, Board of Directors; Safety and Security Committee",
+      "privateOrg": "openai",
+      "privateDates": "2024-06-13",
+      "issues": [
+        "defense",
+        "safety-requirements"
+      ],
+      "clients": [],
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://openai.com/index/openai-appoints-retired-us-army-general/",
+          "title": "OpenAI appoints Retired U.S. Army General Paul M. Nakasone to Board of Directors",
+          "publisher": "OpenAI",
+          "date": "2024-06-13",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "person": "Michael Kratsios",
+      "direction": "industry-to-government",
+      "governmentRole": "Director, Office of Science and Technology Policy",
+      "governmentOrg": "White House Office of Science and Technology Policy",
+      "governmentDates": "2025-03-25",
+      "responsibility": "The Senate questionnaire lists Managing Director, Scale AI, 2021-2025, and says he led Scale's business strategy and global affairs. The same questionnaire also says his employment at Scale AI ended on January 17, 2024. The Senate confirmed him as OSTP director on 2025-03-25 by a vote of 74-25.",
+      "privateRole": "Managing Director",
+      "privateOrg": "scale-ai",
+      "privateDates": "2021/2025",
+      "issues": [
+        "safety-requirements",
+        "export-controls",
+        "procurement"
+      ],
+      "clients": [],
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.commerce.senate.gov/wp-content/uploads/media/doc/Kratsios%20SQ%20Redacted.pdf",
+          "title": "Questionnaire for Michael Kratsios, nominee for OSTP Director",
+          "publisher": "U.S. Senate Committee on Commerce, Science, and Transportation",
+          "date": "2025",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00139.htm",
+          "title": "Roll Call Vote 119-1-139: Kratsios confirmation",
+          "publisher": "U.S. Senate",
+          "date": "2025-03-25",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.whitehouse.gov/ostp/michael-kratsios/",
+          "title": "Michael Kratsios, Director of OSTP",
+          "publisher": "The White House",
+          "date": "2026",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "person": "Sriram Krishnan",
+      "direction": "industry-to-government",
+      "governmentRole": "Senior policy advisor for AI",
+      "governmentOrg": "White House Office of Science and Technology Policy",
+      "governmentDates": "2024-12",
+      "responsibility": "TechCrunch reported that Trump confirmed Krishnan, until recently a general partner at Andreessen Horowitz, would serve as senior policy advisor for AI at OSTP and help shape and coordinate AI policy across government. TechCrunch said he left a16z in late November.",
+      "privateRole": "General partner",
+      "privateOrg": "a16z",
+      "privateDates": "2021/2024-11",
+      "issues": [
+        "safety-requirements",
+        "open-source"
+      ],
+      "clients": [],
+      "confidence": "reported",
+      "sources": [
+        {
+          "url": "https://techcrunch.com/2024/12/22/sriram-krishnan-named-trumps-senior-policy-advisor-for-ai/",
+          "title": "Sriram Krishnan named Trump's senior policy advisor for AI",
+          "publisher": "TechCrunch",
+          "date": "2024-12-22",
+          "kind": "news"
+        }
+      ]
+    },
+    {
+      "person": "David Sacks",
+      "direction": "industry-to-government",
+      "governmentRole": "White House AI and Crypto Czar; Chair, President's Council of Advisors on Science and Technology",
+      "governmentOrg": "White House",
+      "governmentDates": "2025",
+      "responsibility": "Craft Ventures says that in 2025 President Trump named Sacks White House AI and Crypto Czar and chair of the President's Council of Advisors on Science and Technology. CNBC reported on 2026-03-26 that Sacks said his special-government-employee czar role had ended and that he would continue as co-chair of PCAST.",
+      "privateRole": "Partner and co-founder",
+      "privateOrg": "craft-ventures",
+      "privateDates": "2017",
+      "issues": [
+        "safety-requirements",
+        "preemption"
+      ],
+      "clients": [],
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.craftventures.com/team/david-sacks",
+          "title": "David Sacks, Partner",
+          "publisher": "Craft Ventures",
+          "date": "2026",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "person": "Dean Ball",
+      "direction": "government-to-industry",
+      "governmentRole": "Senior policy advisor for AI and emerging technology",
+      "governmentOrg": "White House Office of Science and Technology Policy",
+      "governmentDates": "2025",
+      "responsibility": "Ball's biography says he was Senior Policy Advisor for Artificial Intelligence and Emerging Technology at OSTP and the primary staff drafter of America's AI Action Plan. MeriTalk reported he stepped down on 2025-08-11 and was returning to the Foundation for American Innovation.",
+      "privateRole": "Senior fellow, later nonresident senior fellow",
+      "privateOrg": "foundation-for-american-innovation",
+      "privateDates": "2025-08",
+      "issues": [
+        "safety-requirements",
+        "preemption",
+        "open-source"
+      ],
+      "clients": [],
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.deanball.com/",
+          "title": "Dean W. Ball biography",
+          "publisher": "deanball.com",
+          "date": "2026",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.meritalk.com/articles/dean-ball-departs-ostp-returns-to-fai/",
+          "title": "Dean Ball Departs OSTP, Returns to FAI",
+          "publisher": "MeriTalk",
+          "date": "2025-08-11",
+          "kind": "news"
+        }
+      ]
+    },
+    {
+      "person": "Dean Ball",
+      "direction": "government-to-industry",
+      "governmentRole": "Senior policy advisor for AI and emerging technology",
+      "governmentOrg": "White House Office of Science and Technology Policy",
+      "governmentDates": "2025",
+      "responsibility": "Ball wrote that on July 6, 2026 he would join OpenAI as Head of Strategic Futures, a team created to shape frontier AI policy inside the company. His biography lists that OpenAI role.",
+      "privateRole": "Head of Strategic Futures",
+      "privateOrg": "openai",
+      "privateDates": "2026-07-06",
+      "issues": [
+        "safety-requirements",
+        "evaluation-auditing"
+      ],
+      "clients": [],
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.thefai.org/posts/that-untravell-d-world",
+          "title": "That Untravell'd World",
+          "publisher": "Foundation for American Innovation",
+          "date": "2026-06-18",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.deanball.com/",
+          "title": "Dean W. Ball biography",
+          "publisher": "deanball.com",
+          "date": "2026",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "person": "Tarun Chhabra",
+      "direction": "government-to-industry",
+      "governmentRole": "Deputy Assistant to the President and Coordinator for Technology and National Security",
+      "governmentOrg": "National Security Council",
+      "governmentDates": "2021/2025",
+      "responsibility": "Hoover says Chhabra is head of national security policy at Anthropic and previously coordinated U.S. technology-competition strategy on the National Security Council from 2021 to 2025, including artificial intelligence and export controls.",
+      "privateRole": "Head of national security policy",
+      "privateOrg": "anthropic",
+      "privateDates": "unknown",
+      "issues": [
+        "export-controls",
+        "defense",
+        "safety-requirements"
+      ],
+      "clients": [],
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.hoover.org/profiles/tarun-chhabra",
+          "title": "Tarun Chhabra",
+          "publisher": "Hoover Institution",
+          "date": "2026",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "person": "Anne Neuberger",
+      "direction": "government-to-industry",
+      "governmentRole": "Deputy National Security Advisor for Cyber and Emerging Technology; earlier NSA roles",
+      "governmentOrg": "National Security Council",
+      "governmentDates": "unknown",
+      "responsibility": "a16z published Neuberger's statement that she was joining as a general partner and head of global affairs after leadership roles at the National Security Agency and the White House.",
+      "privateRole": "General Partner and Head of Global Affairs",
+      "privateOrg": "a16z",
+      "privateDates": "2026-06-04",
+      "issues": [
+        "defense",
+        "safety-requirements"
+      ],
+      "clients": [],
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://a16z.com/technology-is-security-for-america-and-her-allies/",
+          "title": "Technology is Security, for America and Her Allies",
+          "publisher": "Andreessen Horowitz",
+          "date": "2026-06-04",
+          "kind": "primary"
+        },
+        {
+          "url": "https://a16z.com/author/anne-neuberger/",
+          "title": "Anne Neuberger, Partner at Andreessen Horowitz",
+          "publisher": "Andreessen Horowitz",
+          "date": "2026",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "person": "Lisa Monaco",
+      "direction": "government-to-industry",
+      "governmentRole": "Deputy Attorney General",
+      "governmentOrg": "U.S. Department of Justice",
+      "governmentDates": "unknown",
+      "responsibility": "The University of Chicago Law School page republishes a Law.com report that Microsoft hired Lisa Monaco, who was deputy attorney general in the Biden administration, as president of global affairs.",
+      "privateRole": "President of Global Affairs",
+      "privateOrg": "microsoft",
+      "privateDates": "2025-06",
+      "issues": [
+        "safety-requirements",
+        "defense",
+        "privacy"
+      ],
+      "clients": [],
+      "confidence": "reported",
+      "sources": [
+        {
+          "url": "https://www.law.uchicago.edu/news/lisa-monaco-97-joins-microsoft-president-global-affairs",
+          "title": "Lisa Monaco, '97, Joins Microsoft as President of Global Affairs",
+          "publisher": "University of Chicago Law School",
+          "date": "2025-06-09",
+          "kind": "news"
+        }
+      ]
+    },
+    {
+      "person": "Will Hurd",
+      "direction": "government-to-industry",
+      "governmentRole": "U.S. Representative from Texas; House Intelligence Committee",
+      "governmentOrg": "U.S. House of Representatives",
+      "governmentDates": "2015/2021",
+      "responsibility": "Personal AI said Hurd served as a U.S. Representative from Texas from 2015 to 2021 and, after leaving Congress, joined the OpenAI Board in May 2021.",
+      "privateRole": "Member, Board of Directors",
+      "privateOrg": "openai",
+      "privateDates": "2021-05",
+      "issues": [
+        "safety-requirements",
+        "defense"
+      ],
+      "clients": [],
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.personal.ai/news/former-congressman-and-openai-board-member-william-hurd-to-join-personal-ai-board",
+          "title": "Former Congressman and OpenAI Board Member William Hurd to join Personal AI Board",
+          "publisher": "Personal AI",
+          "date": "2024-07-10",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "person": "Paul Christiano",
+      "direction": "government-to-industry",
+      "governmentRole": "Senior Technical Advisor, Center for AI Standards and Innovation",
+      "governmentOrg": "National Institute of Standards and Technology",
+      "governmentDates": "unknown",
+      "responsibility": "OpenAI said Christiano is a Senior Technical Advisor at CAISI, has worked on evaluating frontier models, and will recuse himself from OpenAI-related matters and model evaluations.",
+      "privateRole": "Member, OpenAI Foundation Board; non-voting observer, OpenAI Group PBC Board",
+      "privateOrg": "openai",
+      "privateDates": "2026-09-09",
+      "issues": [
+        "evaluation-auditing",
+        "safety-requirements"
+      ],
+      "clients": [],
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://openai.com/index/paul-christiano-joins-openai-foundation-board/",
+          "title": "Paul Christiano joins OpenAI Foundation Board",
+          "publisher": "OpenAI",
+          "date": "2026-09-09",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "person": "Ann O'Leary",
+      "direction": "government-to-industry",
+      "governmentRole": "Chief of staff to California Governor Gavin Newsom",
+      "governmentOrg": "State of California",
+      "governmentDates": "unknown",
+      "responsibility": "Bloomberg Law reported that O'Leary joined OpenAI as vice president of global policy after more than four years at Jenner and Block, and that she is the former chief of staff to California Governor Gavin Newsom.",
+      "privateRole": "Vice president of global policy",
+      "privateOrg": "openai",
+      "privateDates": "2026-01-14",
+      "issues": [
+        "safety-requirements",
+        "preemption"
+      ],
+      "clients": [],
+      "confidence": "reported",
+      "sources": [
+        {
+          "url": "https://news.bloomberglaw.com/business-and-practice/openai-recruits-ex-newsom-clinton-adviser-for-global-policy-job",
+          "title": "OpenAI Recruits Ex-Newsom, Clinton Adviser for Global Policy Job",
+          "publisher": "Bloomberg Law",
+          "date": "unknown",
+          "kind": "news"
+        }
+      ]
+    },
+    {
+      "person": "Dina Powell McCormick",
+      "direction": "government-to-industry",
+      "governmentRole": "Deputy National Security Advisor to President Donald Trump",
+      "governmentOrg": "National Security Council",
+      "governmentDates": "unknown",
+      "responsibility": "Meta said Powell McCormick was Deputy National Security Advisor to President Trump and would join Meta as president and vice chairman, working with compute and infrastructure teams.",
+      "privateRole": "President and vice chairman",
+      "privateOrg": "meta-platforms",
+      "privateDates": "2026-01-12",
+      "issues": [
+        "defense",
+        "data-centers"
+      ],
+      "clients": [],
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://about.fb.com/news/2026/01/dina-powell-mccormick-joins-meta/",
+          "title": "Dina Powell McCormick Joins Meta as President and Vice Chairman",
+          "publisher": "Meta",
+          "date": "2026-01-12",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "person": "Ian L. Barlow",
+      "direction": "government-to-industry",
+      "governmentRole": "Deputy Director, FTC Office of Policy Planning; former senior roles including the Bureau of Consumer Protection",
+      "governmentOrg": "Federal Trade Commission",
+      "governmentDates": "unknown",
+      "responsibility": "Wiley said Barlow joined as of counsel after serving as Deputy Director of the FTC Office of Policy Planning, and that his practice would include AI matters.",
+      "privateRole": "Of counsel",
+      "privateOrg": "wiley-rein",
+      "privateDates": "2025-02-11",
+      "issues": [
+        "privacy",
+        "liability",
+        "safety-requirements"
+      ],
+      "clients": [],
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.wiley.law/pressrelease-Wiley-Welcomes-Former-FTC-Deputy-Director-Ian-Barlow-Strengthening-Regulatory-Enforcement-and-Compliance-Capabilities",
+          "title": "Wiley Welcomes Former FTC Deputy Director Ian Barlow",
+          "publisher": "Wiley Rein",
+          "date": "2025-02-11",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "person": "Sihao Huang",
+      "direction": "government-to-industry",
+      "governmentRole": "Senior policy advisor for AI and emerging technology",
+      "governmentOrg": "White House Office of Science and Technology Policy",
+      "governmentDates": "unknown",
+      "responsibility": "CNBC reported that Sihao Huang joined Anthropic in September 2026 as head of frontier compute strategy and was previously a senior policy advisor for AI and emerging technology at OSTP.",
+      "privateRole": "Head of frontier compute strategy",
+      "privateOrg": "anthropic",
+      "privateDates": "2026-09",
+      "issues": [
+        "compute-thresholds",
+        "data-centers",
+        "export-controls"
+      ],
+      "clients": [],
+      "confidence": "reported",
+      "sources": [
+        {
+          "url": "https://www.cnbc.com/2026/10/09/openai-anthropic-poach-trump-officials.html",
+          "title": "OpenAI and Anthropic poach Trump officials",
+          "publisher": "CNBC",
+          "date": "2026-10-09",
+          "kind": "news"
+        }
+      ]
+    },
+    {
+      "person": "Thomas Lind",
+      "direction": "government-to-industry",
+      "governmentRole": "Lead for AI policy, Office of the National Cyber Director",
+      "governmentOrg": "White House Office of the National Cyber Director",
+      "governmentDates": "unknown",
+      "responsibility": "CNBC reported that OpenAI confirmed Thomas Lind, who had led AI policy at the Office of the National Cyber Director, joined to lead cyber and strategic risk on its national security policy team.",
+      "privateRole": "National security policy team, cyber and strategic risk",
+      "privateOrg": "openai",
+      "privateDates": "2026-10",
+      "issues": [
+        "defense",
+        "safety-requirements"
+      ],
+      "clients": [],
+      "confidence": "reported",
+      "sources": [
+        {
+          "url": "https://www.cnbc.com/2026/10/09/openai-anthropic-poach-trump-officials.html",
+          "title": "OpenAI and Anthropic poach Trump officials",
+          "publisher": "CNBC",
+          "date": "2026-10-09",
+          "kind": "news"
+        }
+      ]
+    },
+    {
+      "person": "Sasha Baker",
+      "direction": "government-to-industry",
+      "governmentRole": "Acting Under Secretary of Defense for Policy; Deputy Under Secretary of Defense for Policy",
+      "governmentOrg": "U.S. Department of Defense",
+      "governmentDates": "2022/2025",
+      "responsibility": "The University of Chicago Institute of Politics says Baker is Head of National Security Policy at OpenAI and previously served as Acting Under Secretary of Defense for Policy after Senate confirmation as Deputy Under Secretary in February 2022.",
+      "privateRole": "Head of National Security Policy",
+      "privateOrg": "openai",
+      "privateDates": "unknown",
+      "issues": [
+        "defense",
+        "safety-requirements"
+      ],
+      "clients": [],
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://politics.uchicago.edu/fellows/current-fellows/sasha-baker",
+          "title": "Sasha Baker",
+          "publisher": "University of Chicago Institute of Politics",
+          "date": "2026",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "person": "Katrina Mulligan",
+      "direction": "government-to-industry",
+      "governmentRole": "Chief of staff to the Secretary of the Army; former Principal Deputy Assistant Secretary of Defense for Special Operations",
+      "governmentOrg": "U.S. Department of Defense",
+      "governmentDates": "unknown",
+      "responsibility": "Aspen Security Forum says Mulligan leads national security for OpenAI for Government and most recently served as chief of staff to the Secretary of the Army, and before that as Principal Deputy Assistant Secretary of Defense for Special Operations.",
+      "privateRole": "Head of National Security, OpenAI for Government",
+      "privateOrg": "openai",
+      "privateDates": "unknown",
+      "issues": [
+        "defense",
+        "procurement"
+      ],
+      "clients": [],
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.aspensecurityforum.org/mulligan-katrina/",
+          "title": "Katrina Mulligan",
+          "publisher": "Aspen Security Forum",
+          "date": "2026",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "person": "Jon Tester",
+      "direction": "government-to-industry",
+      "governmentRole": "U.S. Senator from Montana",
+      "governmentOrg": "U.S. Senate",
+      "governmentDates": "unknown",
+      "responsibility": "Montana Free Press reported that Tester confirmed an advisory role with Palantir, said the role was consulting as needed, and said he would not work as a lobbyist. The paper also reported that he has served on an Anthropic advisory council since August 2025.",
+      "privateRole": "Advisor",
+      "privateOrg": "palantir",
+      "privateDates": "2026-11",
+      "issues": [
+        "defense",
+        "procurement",
+        "privacy"
+      ],
+      "clients": [],
+      "confidence": "reported",
+      "sources": [
+        {
+          "url": "https://montanafreepress.org/2026/11/09/tester-takes-advisory-role-palantir/",
+          "title": "Former U.S. Sen. Jon Tester takes advisory role with Palantir",
+          "publisher": "Montana Free Press",
+          "date": "2026-11-09",
+          "kind": "news"
+        }
+      ]
+    },
+    {
+      "person": "Paul D. Ryan",
+      "direction": "government-to-industry",
+      "governmentRole": "Speaker of the U.S. House of Representatives",
+      "governmentOrg": "U.S. House of Representatives",
+      "governmentDates": "2015/2019",
+      "responsibility": "EdgeRunner says advisory board members will provide guidance on go-to-market and technology development for military-specific AI.",
+      "privateRole": "Member, Strategic Advisory Board",
+      "privateOrg": "edgerunner-ai",
+      "privateDates": "2026-04-20",
+      "issues": [
+        "defense"
+      ],
+      "clients": [],
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.edgerunnerai.com/news/edgerunner-unveils-strategic-advisory-board-led-by-former-4-star-army-gen-andrew-poppas-and-speaker-of-the-house-paul-ryan",
+          "title": "EdgeRunner Unveils Strategic Advisory Board",
+          "publisher": "EdgeRunner AI",
+          "date": "2026-04-20",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "person": "Andrew Poppas",
+      "direction": "government-to-industry",
+      "governmentRole": "Commanding General, U.S. Army Forces Command; former Director of the Joint Staff",
+      "governmentOrg": "U.S. Department of Defense",
+      "governmentDates": "unknown",
+      "responsibility": "EdgeRunner lists Poppas as former commanding general of Army Forces Command and former director of the Joint Staff.",
+      "privateRole": "Member, Strategic Advisory Board",
+      "privateOrg": "edgerunner-ai",
+      "privateDates": "2026-04-20",
+      "issues": [
+        "defense"
+      ],
+      "clients": [],
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.edgerunnerai.com/news/edgerunner-unveils-strategic-advisory-board-led-by-former-4-star-army-gen-andrew-poppas-and-speaker-of-the-house-paul-ryan",
+          "title": "EdgeRunner Unveils Strategic Advisory Board",
+          "publisher": "EdgeRunner AI",
+          "date": "2026-04-20",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "person": "William Bill Bender",
+      "direction": "government-to-industry",
+      "governmentRole": "Chief Information Officer, U.S. Air Force",
+      "governmentOrg": "U.S. Department of Defense",
+      "governmentDates": "unknown",
+      "responsibility": "EdgeRunner lists Bender as former Air Force chief information officer.",
+      "privateRole": "Member, Strategic Advisory Board",
+      "privateOrg": "edgerunner-ai",
+      "privateDates": "2026-04-20",
+      "issues": [
+        "defense",
+        "procurement"
+      ],
+      "clients": [],
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.edgerunnerai.com/news/edgerunner-unveils-strategic-advisory-board-led-by-former-4-star-army-gen-andrew-poppas-and-speaker-of-the-house-paul-ryan",
+          "title": "EdgeRunner Unveils Strategic Advisory Board",
+          "publisher": "EdgeRunner AI",
+          "date": "2026-04-20",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "person": "Mike Siegl",
+      "direction": "government-to-industry",
+      "governmentRole": "CENTCOM Director of Logistics and Engineering",
+      "governmentOrg": "U.S. Department of Defense",
+      "governmentDates": "unknown",
+      "responsibility": "EdgeRunner lists Siegl as former CENTCOM director of logistics and engineering.",
+      "privateRole": "Member, Strategic Advisory Board",
+      "privateOrg": "edgerunner-ai",
+      "privateDates": "2026-04-20",
+      "issues": [
+        "defense"
+      ],
+      "clients": [],
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.edgerunnerai.com/news/edgerunner-unveils-strategic-advisory-board-led-by-former-4-star-army-gen-andrew-poppas-and-speaker-of-the-house-paul-ryan",
+          "title": "EdgeRunner Unveils Strategic Advisory Board",
+          "publisher": "EdgeRunner AI",
+          "date": "2026-04-20",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "person": "James Langevin",
+      "direction": "government-to-industry",
+      "governmentRole": "U.S. Representative from Rhode Island",
+      "governmentOrg": "U.S. House of Representatives",
+      "governmentDates": "unknown",
+      "responsibility": "The Boston Globe reported, citing people familiar with the arrangement, that Langevin agreed to join a government advisory board created by OpenAI. Spokespeople for OpenAI and Langevin declined to comment.",
+      "privateRole": "Member, government advisory board",
+      "privateOrg": "openai",
+      "privateDates": "2026-10",
+      "issues": [
+        "safety-requirements",
+        "defense"
+      ],
+      "clients": [],
+      "confidence": "reported",
+      "sources": [
+        {
+          "url": "https://www.bostonglobe.com/2026/10/02/metro/james-langevin-joins-openai-advisory-board-ai-regulation-ri/",
+          "title": "Former congressman James Langevin lands a role advising OpenAI",
+          "publisher": "The Boston Globe",
+          "date": "2026-10-02",
+          "kind": "news"
+        }
+      ],
+      "review": true
+    },
+    {
+      "person": "Alan Davidson",
+      "direction": "government-to-industry",
+      "governmentRole": "Assistant Secretary of Commerce and Administrator, NTIA",
+      "governmentOrg": "U.S. Department of Commerce",
+      "governmentDates": "unknown",
+      "responsibility": "Inside AI Policy reported that Davidson, who led NTIA when it delivered a report on possible AI regulation, joined Databricks as head of government affairs. The article is dated June 24, 2025. The rest of the article is behind a login.",
+      "privateRole": "Head of government affairs",
+      "privateOrg": "databricks",
+      "privateDates": "2025-06",
+      "issues": [
+        "open-source",
+        "safety-requirements"
+      ],
+      "clients": [],
+      "confidence": "reported",
+      "sources": [
+        {
+          "url": "https://insideaipolicy.com/ai-wire/former-ntia-director-davidson-joins-databricks",
+          "title": "Former NTIA director Davidson joins Databricks",
+          "publisher": "Inside AI Policy",
+          "date": "2025-06-24",
+          "kind": "news"
+        }
+      ]
+    },
+    {
+      "person": "Elizabeth Kelly",
+      "direction": "government-to-industry",
+      "governmentRole": "Director, U.S. AI Safety Institute",
+      "governmentOrg": "National Institute of Standards and Technology",
+      "governmentDates": "unknown",
+      "responsibility": "Inside AI Policy reported that Elizabeth Kelly, the first director of NIST's AI Safety Institute, was leading a Beneficial Deployments team at Anthropic, citing her social media. The article is dated May 8, 2025. The rest of the article is behind a login.",
+      "privateRole": "Head of Beneficial Deployments",
+      "privateOrg": "anthropic",
+      "privateDates": "2025-05",
+      "issues": [
+        "evaluation-auditing",
+        "safety-requirements"
+      ],
+      "clients": [],
+      "confidence": "reported",
+      "sources": [
+        {
+          "url": "https://insideaipolicy.com/ai-wire/kelly-nist-ai-safety-institute-leader-under-biden-joins-anthropic",
+          "title": "Kelly, NIST AI Safety Institute leader under Biden, joins Anthropic",
+          "publisher": "Inside AI Policy",
+          "date": "2025-05-08",
+          "kind": "news"
+        }
+      ]
+    },
+    {
+      "person": "Mike Gallagher",
+      "direction": "government-to-industry",
+      "governmentRole": "U.S. Representative from Wisconsin",
+      "governmentOrg": "U.S. House of Representatives",
+      "governmentDates": "unknown",
+      "responsibility": "Bloomberg Law reported that former Representative Mike Gallagher was joining Palantir as head of defense and would report to CEO Alex Karp.",
+      "privateRole": "Head of defense",
+      "privateOrg": "palantir",
+      "privateDates": "2024-08",
+      "issues": [
+        "defense",
+        "export-controls"
+      ],
+      "clients": [],
+      "confidence": "reported",
+      "sources": [
+        {
+          "url": "https://news.bloomberglaw.com/federal-contracting/former-congressman-gallagher-joins-palantir-as-head-of-defense",
+          "title": "Former Congressman Gallagher Joins Palantir as Head of Defense",
+          "publisher": "Bloomberg Law",
+          "date": "2024-08-22",
+          "kind": "news"
+        }
+      ]
+    },
+    {
+      "person": "Julie Brill",
+      "direction": "government-to-industry",
+      "governmentRole": "Commissioner, Federal Trade Commission",
+      "governmentOrg": "Federal Trade Commission",
+      "governmentDates": "unknown",
+      "responsibility": "The Future of Privacy Forum said that after serving six years as an FTC commissioner, Brill joined Microsoft in 2018 as chief privacy officer and later held roles covering responsible AI.",
+      "privateRole": "Chief Privacy Officer and Corporate Vice President",
+      "privateOrg": "microsoft",
+      "privateDates": "2018",
+      "issues": [
+        "privacy",
+        "safety-requirements"
+      ],
+      "clients": [],
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://fpf.org/press-releases/future-of-privacy-forum-honors-julie-brill-with-lifetime-achievement-award/",
+          "title": "Future of Privacy Forum Honors Julie Brill with Lifetime Achievement Award",
+          "publisher": "Future of Privacy Forum",
+          "date": "2025-09-12",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "person": "Mariano-Florentino Cuellar",
+      "direction": "government-to-industry",
+      "governmentRole": "Justice, Supreme Court of California; former White House service",
+      "governmentOrg": "State of California",
+      "governmentDates": "unknown",
+      "responsibility": "Anthropic said Cuellar would lead policy, international engagement, and government relationships, and that he previously served as a California Supreme Court justice and worked in the White House.",
+      "privateRole": "Chief Global Affairs Officer",
+      "privateOrg": "anthropic",
+      "privateDates": "2026-08-04",
+      "issues": [
+        "safety-requirements",
+        "preemption"
+      ],
+      "clients": [],
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/news/tino-cuellar",
+          "title": "Tino Cuellar joins as Chief Global Affairs Officer",
+          "publisher": "Anthropic",
+          "date": "2026-08-04",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "person": "Michael Sellitto",
+      "direction": "government-to-industry",
+      "governmentRole": "Director for Cybersecurity Policy, National Security Council",
+      "governmentOrg": "National Security Council",
+      "governmentDates": "unknown",
+      "responsibility": "FedScoop identifies Sellitto as Anthropic's head of global affairs and says he previously served as director for cybersecurity policy on the National Security Council under the Obama and Trump administrations.",
+      "privateRole": "Head of Global Affairs",
+      "privateOrg": "anthropic",
+      "privateDates": "unknown",
+      "issues": [
+        "defense",
+        "procurement",
+        "safety-requirements"
+      ],
+      "clients": [],
+      "confidence": "reported",
+      "sources": [
+        {
+          "url": "https://fedscoop.com/anthropic-eyes-fedramp-accreditation-in-quest-to-sell-more-ai-to-government/",
+          "title": "Anthropic eyes FedRAMP accreditation in quest to sell more AI to government",
+          "publisher": "FedScoop",
+          "date": "2024-11-20",
+          "kind": "news"
+        }
+      ]
+    },
+    {
+      "person": "Christine Wilson",
+      "direction": "government-to-industry",
+      "governmentRole": "Commissioner, Federal Trade Commission",
+      "governmentOrg": "Federal Trade Commission",
+      "governmentDates": "unknown",
+      "responsibility": "Freshfields said Wilson, a former FTC commissioner, joined as a senior advisor. The release says that after leaving the FTC she founded an organization and then joined the firm.",
+      "privateRole": "Senior advisor, antitrust practice",
+      "privateOrg": "freshfields",
+      "privateDates": "2024-02-01",
+      "issues": [
+        "antitrust",
+        "privacy"
+      ],
+      "clients": [],
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.freshfields.com/en/our-thinking/news/news-search/2024/02/former-ftc-commissioner-christine-wilson-joins-freshfields",
+          "title": "Former FTC Commissioner Christine Wilson joins Freshfields",
+          "publisher": "Freshfields",
+          "date": "2024-02-01",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "person": "Maureen Ohlhausen",
+      "direction": "government-to-industry",
+      "governmentRole": "Commissioner and acting chairman, Federal Trade Commission",
+      "governmentOrg": "Federal Trade Commission",
+      "governmentDates": "unknown",
+      "responsibility": "Bloomberg Law reported that Ohlhausen joined Wilson Sonsini as a partner and previously served as an FTC commissioner and acting chairman. The article does not say she joined directly from the FTC.",
+      "privateRole": "Partner, antitrust and competition practice",
+      "privateOrg": "wilson-sonsini",
+      "privateDates": "2024-01",
+      "issues": [
+        "antitrust",
+        "privacy"
+      ],
+      "clients": [],
+      "confidence": "reported",
+      "sources": [
+        {
+          "url": "https://news.bloomberglaw.com/business-and-practice/ftc-justice-department-veterans-join-wilson-sonsini-as-partners",
+          "title": "FTC, Justice Department Veterans Join Wilson Sonsini as Partners",
+          "publisher": "Bloomberg Law",
+          "date": "2024-01-05",
+          "kind": "news"
+        }
+      ]
+    },
+    {
+      "person": "Taylor Owings",
+      "direction": "government-to-industry",
+      "governmentRole": "Counsel and chief of staff, Antitrust Division",
+      "governmentOrg": "U.S. Department of Justice",
+      "governmentDates": "unknown",
+      "responsibility": "Bloomberg Law reported that Owings joined Wilson Sonsini and previously served as counsel and chief of staff in the Justice Department antitrust division.",
+      "privateRole": "Partner, antitrust and competition practice",
+      "privateOrg": "wilson-sonsini",
+      "privateDates": "2024-01",
+      "issues": [
+        "antitrust"
+      ],
+      "clients": [],
+      "confidence": "reported",
+      "sources": [
+        {
+          "url": "https://news.bloomberglaw.com/business-and-practice/ftc-justice-department-veterans-join-wilson-sonsini-as-partners",
+          "title": "FTC, Justice Department Veterans Join Wilson Sonsini as Partners",
+          "publisher": "Bloomberg Law",
+          "date": "2024-01-05",
+          "kind": "news"
+        }
+      ]
+    },
+    {
+      "person": "Will Hurd",
+      "direction": "government-to-industry",
+      "governmentRole": "U.S. Representative from Texas",
+      "governmentOrg": "U.S. House of Representatives",
+      "governmentDates": "2015/2021",
+      "responsibility": "Personal AI said former Congressman William Hurd joined its board on July 10, 2024, and that he had previously joined the OpenAI Board in May 2021.",
+      "privateRole": "Member, Board of Directors",
+      "privateOrg": "personal-ai",
+      "privateDates": "2024-07-10",
+      "issues": [
+        "privacy",
+        "safety-requirements"
+      ],
+      "clients": [],
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.personal.ai/news/former-congressman-and-openai-board-member-william-hurd-to-join-personal-ai-board",
+          "title": "Former Congressman and OpenAI Board Member William Hurd to join Personal AI Board",
+          "publisher": "Personal AI",
+          "date": "2024-07-10",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "person": "Andy Baker",
+      "direction": "government-to-industry",
+      "governmentRole": "Deputy National Security Advisor to President Donald Trump; National Security Advisor to Vice President JD Vance",
+      "governmentOrg": "National Security Council",
+      "governmentDates": "unknown",
+      "responsibility": "a16z said Baker would advise its Global Affairs mission and portfolio companies on government decision-making and international partnerships, including for companies building AI.",
+      "privateRole": "Advisor, Global Affairs",
+      "privateOrg": "a16z",
+      "privateDates": "2026-11-02",
+      "issues": [
+        "defense",
+        "export-controls"
+      ],
+      "clients": [],
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://a16z.com/welcome-andy-baker/",
+          "title": "Welcome Andy Baker",
+          "publisher": "Andreessen Horowitz",
+          "date": "2026-11-02",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "person": "Edgard Kagan",
+      "direction": "government-to-industry",
+      "governmentRole": "Special Assistant to the President and Senior Director for East Asia and Oceania; later U.S. Ambassador to Malaysia",
+      "governmentOrg": "National Security Council",
+      "governmentDates": "unknown",
+      "responsibility": "a16z said Kagan would advise Global Affairs and portfolio companies, including companies building AI infrastructure, on Indo-Pacific government priorities.",
+      "privateRole": "Advisor, Global Affairs",
+      "privateOrg": "a16z",
+      "privateDates": "2026-11-20",
+      "issues": [
+        "defense",
+        "export-controls"
+      ],
+      "clients": [],
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://a16z.com/welcome-edgard-kagan/",
+          "title": "Welcome Edgard Kagan",
+          "publisher": "Andreessen Horowitz",
+          "date": "2026-11-20",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "person": "Greg Barbaccia",
+      "direction": "industry-to-government",
+      "governmentRole": "U.S. Federal Chief Information Officer and federal chief AI officer",
+      "governmentOrg": "Office of Management and Budget",
+      "governmentDates": "2025-01",
+      "responsibility": "Nextgov reported that Barbaccia joined OMB in January 2025 after a decade at Palantir, and that he served as federal chief information officer and chief AI officer. a16z later said that before his federal service he spent more than a decade at Palantir.",
+      "privateRole": "Palantir roles including head of intelligence and investigations",
+      "privateOrg": "palantir",
+      "privateDates": "unknown",
+      "issues": [
+        "procurement",
+        "defense"
+      ],
+      "clients": [],
+      "confidence": "reported",
+      "sources": [
+        {
+          "url": "https://www.nextgov.com/people/2026/07/greg-barbaccia-return-palantir-after-leaving-government/415149/",
+          "title": "Greg Barbaccia to return to Palantir after leaving government",
+          "publisher": "Nextgov/FCW",
+          "date": "2026-07-31",
+          "kind": "news"
+        },
+        {
+          "url": "https://a16z.com/welcome-col-jeffrey-glover-and-greg-barbaccia/",
+          "title": "Welcome Col. Jeffrey Glover and Greg Barbaccia",
+          "publisher": "Andreessen Horowitz",
+          "date": "2026-10-12",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "person": "Greg Barbaccia",
+      "direction": "government-to-industry",
+      "governmentRole": "U.S. Federal Chief Information Officer",
+      "governmentOrg": "Office of Management and Budget",
+      "governmentDates": "2025-01/2026-08",
+      "responsibility": "a16z said Barbaccia most recently served as U.S. Federal Chief Information Officer and would advise founders on government technology, cybersecurity, defense, and intelligence. FedScoop reported in July 2026 that a White House official confirmed he was headed back to Palantir, and said his start date and exact Palantir role were not yet clear.",
+      "privateRole": "Advisor, American Dynamism and Growth",
+      "privateOrg": "a16z",
+      "privateDates": "2026-10-12",
+      "issues": [
+        "procurement",
+        "defense"
+      ],
+      "clients": [],
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://a16z.com/welcome-col-jeffrey-glover-and-greg-barbaccia/",
+          "title": "Welcome Col. Jeffrey Glover and Greg Barbaccia",
+          "publisher": "Andreessen Horowitz",
+          "date": "2026-10-12",
+          "kind": "primary"
+        },
+        {
+          "url": "https://fedscoop.com/outgoing-federal-cio-greg-barbaccia-will-return-to-palantir/",
+          "title": "Outgoing federal CIO Greg Barbaccia will return to Palantir",
+          "publisher": "FedScoop",
+          "date": "2026-07-31",
+          "kind": "news"
+        }
+      ]
+    },
+    {
+      "person": "Jeffrey Glover",
+      "direction": "government-to-industry",
+      "governmentRole": "Director, Arizona Department of Public Safety",
+      "governmentOrg": "State of Arizona",
+      "governmentDates": "unknown",
+      "responsibility": "a16z said Glover, director of the Arizona Department of Public Safety, would advise companies building for public safety and law enforcement.",
+      "privateRole": "Advisor, American Dynamism and Growth",
+      "privateOrg": "a16z",
+      "privateDates": "2026-10-12",
+      "issues": [
+        "defense",
+        "procurement"
+      ],
+      "clients": [],
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://a16z.com/welcome-col-jeffrey-glover-and-greg-barbaccia/",
+          "title": "Welcome Col. Jeffrey Glover and Greg Barbaccia",
+          "publisher": "Andreessen Horowitz",
+          "date": "2026-10-12",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "person": "Julie Brill",
+      "direction": "government-to-industry",
+      "governmentRole": "Commissioner, Federal Trade Commission",
+      "governmentOrg": "Federal Trade Commission",
+      "governmentDates": "unknown",
+      "responsibility": "Manatt said Brill joined as a National Advisor to work with clients on responsible AI, privacy, and consumer protection, and that she is a former FTC commissioner. Manatt said her most recent role was at Microsoft.",
+      "privateRole": "National Advisor",
+      "privateOrg": "manatt",
+      "privateDates": "2026-03-30",
+      "issues": [
+        "privacy",
+        "safety-requirements"
+      ],
+      "clients": [],
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.manatt.com/insights/press-releases/2026/manatt-welcomes-global-ai-governance-privacy-and-consumer-protection-leader",
+          "title": "Manatt Welcomes Global AI Governance, Privacy and Consumer Protection Leader",
+          "publisher": "Manatt",
+          "date": "2026-03-30",
+          "kind": "primary"
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "frontier-introduced-2026-07-23",
+      "date": "2026-07-23",
+      "title": "Obernolte and Trahan introduce the FRONTIER Act",
+      "summary": "H.R. 9925 was introduced and referred to House Energy and Commerce and Science.",
+      "why": "The bill would place federal duties on frontier developers and limit new state obligations in covered areas.",
+      "entities": [],
+      "issue": "safety-requirements",
+      "legislation": "H.R. 9925",
+      "amount": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://obernolte.house.gov/media/press-releases/obernolte-trahan-introduce-bipartisan-frontier-act-strengthen-oversight",
+          "title": "Obernolte, Trahan Introduce Bipartisan FRONTIER Act",
+          "publisher": "Office of Rep. Jay Obernolte",
+          "date": "2026-07-23",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr9925ih/html/BILLS-119hr9925ih.htm",
+          "title": "H.R. 9925 introduced text",
+          "publisher": "U.S. Government Publishing Office",
+          "date": "2026-07-23",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "guard-reported-2026-05-11",
+      "date": "2026-05-11",
+      "title": "GUARD Act reported and placed on the Senate calendar",
+      "summary": "S. 3062 was placed on the Senate Legislative Calendar under General Orders, Calendar No. 406, after Judiciary reported a substitute.",
+      "why": "The reported bill would set chatbot duties affecting minors.",
+      "entities": [
+        "siia"
+      ],
+      "issue": "kids-safety",
+      "legislation": "S. 3062",
+      "amount": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119s3062rs/html/BILLS-119s3062rs.htm",
+          "title": "S. 3062 reported text",
+          "publisher": "U.S. Government Publishing Office",
+          "date": "2026-05-11",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.hawley.senate.gov/senator-hawleys-guard-act-to-protect-kids-from-ai-chatbots-passes-committee-unanimously/",
+          "title": "GUARD Act passes committee unanimously",
+          "publisher": "Office of Sen. Josh Hawley",
+          "date": "2026-04-30",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "kelly-examiner-bills-2026-12-16",
+      "date": "2026-12-16",
+      "title": "Kelly introduces AI examiner and related bills",
+      "summary": "Sen. Kelly's office said he introduced three AI bills, including the Independent AI Examiner Act, and that the package puts examiners inside AI companies.",
+      "why": "The examiner bill would add on-site federal oversight of covered developers.",
+      "entities": [],
+      "issue": "evaluation-auditing",
+      "legislation": "S. 6004",
+      "amount": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.kelly.senate.gov/newsroom/press-releases/kelly-pushes-to-protect-americans-from-most-advanced-ai-models-with-new-legislation/",
+          "title": "Kelly pushes to protect Americans from most advanced AI models",
+          "publisher": "Office of Sen. Mark Kelly",
+          "date": "2026-12",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "banks-kim-visibility-2026-12-14",
+      "date": "2026-12-14",
+      "title": "Banks and Kim introduce the Frontier Model Visibility Act",
+      "summary": "S. 5953 was introduced and referred to Senate Commerce. Banks said the bill applies only to closed models and excludes open-weight models.",
+      "why": "The bill would require covered developers to give Commerce visibility into frontier models.",
+      "entities": [],
+      "issue": "safety-requirements",
+      "legislation": "S. 5953",
+      "amount": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.banks.senate.gov/news/press-releases/sen-banks-kim-introduce-bill-to-improve-visibility-into-frontier-models/",
+          "title": "Banks, Kim introduce frontier visibility bill",
+          "publisher": "Office of Sen. Jim Banks",
+          "date": "2026-12-14",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119s5953is/html/BILLS-119s5953is.htm",
+          "title": "S. 5953 introduced text",
+          "publisher": "U.S. Government Publishing Office",
+          "date": "2026-12-14",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hawley-moratorium-2026-12-09",
+      "date": "2026-12-09",
+      "title": "Hawley introduces a one-year AI data center moratorium",
+      "summary": "S. 5889 was introduced and referred to Senate Commerce. Hawley said the moratorium lasts one year unless five conditions are met.",
+      "why": "The bill would pause new AI data centers above 20 megawatts unless conditions are met.",
+      "entities": [],
+      "issue": "data-centers",
+      "legislation": "S. 5889",
+      "amount": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.hawley.senate.gov/hawley-introduces-ai-data-center-moratorium-bill-to-protect-american-families/",
+          "title": "Hawley introduces AI data center moratorium bill",
+          "publisher": "Office of Sen. Josh Hawley",
+          "date": "2026-12-09",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "menendez-commission-2026-12-15",
+      "date": "2026-12-15",
+      "title": "Menendez introduces the AI Safety Commission Act",
+      "summary": "Menendez's office said on December 16, 2026 that he had introduced the AI Safety Commission Act the previous day.",
+      "why": "The bill would create an independent commission with authority over high-risk and systemic-risk systems.",
+      "entities": [],
+      "issue": "safety-requirements",
+      "legislation": "H.R. 11453",
+      "amount": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://menendez.house.gov/media/press-releases",
+          "title": "Menendez press releases",
+          "publisher": "Office of Rep. Rob Menendez",
+          "date": "2026-12",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11453ih/html/BILLS-119hr11453ih.htm",
+          "title": "H.R. 11453 introduced text",
+          "publisher": "U.S. Government Publishing Office",
+          "date": "2026-12-15",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "risk-evaluation-hearing-2026-09-30",
+      "date": "2026-09-30",
+      "title": "Senate Homeland Security hearing held on the AI Risk Evaluation Act",
+      "summary": "The bill-status record lists a Homeland Security and Governmental Affairs hearing on S. 2938.",
+      "why": "The hearing is the latest recorded action on the Hawley-Blumenthal evaluation bill.",
+      "entities": [],
+      "issue": "evaluation-auditing",
+      "legislation": "S. 2938",
+      "amount": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119s2938is/html/BILLS-119s2938is.htm",
+          "title": "S. 2938 introduced text",
+          "publisher": "U.S. Government Publishing Office",
+          "date": "2025-09-29",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}

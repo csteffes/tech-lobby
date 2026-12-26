@@ -1,0 +1,4972 @@
+{
+  "entities": [
+    {
+      "slug": "iti",
+      "name": "Information Technology Industry Council",
+      "type": "trade-association",
+      "summary": "ITI is a technology trade association whose public member list includes Amazon, Apple, Google, Meta, Microsoft, NVIDIA, OpenAI, and other technology companies.",
+      "sources": [
+        {
+          "url": "https://www.itic.org/about/membership/iti-members",
+          "title": "ITI Members",
+          "publisher": "Information Technology Industry Council",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "technet",
+      "name": "TechNet",
+      "type": "trade-association",
+      "summary": "TechNet is a technology-industry advocacy network whose archived homepage lists member companies including Amazon, Apple, Google, Meta, NVIDIA, OpenAI, and Salesforce.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20261223230002/https://www.technet.org/",
+          "title": "TechNet homepage (archived)",
+          "publisher": "TechNet",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "bsa",
+      "name": "Business Software Alliance",
+      "type": "trade-association",
+      "summary": "BSA is a software-industry trade association whose archived membership page displays member logos including IBM, Microsoft, OpenAI, Oracle, and Salesforce.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20261105223250/https://www.bsa.org/membership",
+          "title": "Membership (archived)",
+          "publisher": "Business Software Alliance",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "ccia",
+      "name": "Computer & Communications Industry Association",
+      "type": "trade-association",
+      "summary": "CCIA is a trade association for communications and technology firms whose members page lists companies including Amazon, Apple, Google, Intel, and Meta.",
+      "sources": [
+        {
+          "url": "https://ccianet.org/about/members/",
+          "title": "Members",
+          "publisher": "Computer & Communications Industry Association",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "netchoice",
+      "name": "NetChoice",
+      "type": "trade-association",
+      "summary": "NetChoice is a trade association that describes its mission as making the internet safe for free enterprise and free expression, and lists association members including Amazon, Google, Meta, OpenAI, and xAI.",
+      "sources": [
+        {
+          "url": "https://netchoice.org/about/",
+          "title": "About Us",
+          "publisher": "NetChoice",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "chamber-of-progress",
+      "name": "Chamber of Progress",
+      "type": "trade-association",
+      "summary": "Chamber of Progress is a technology-industry coalition that says its work is supported by corporate partners and that partner companies do not sit on its board or vote on its work.",
+      "sources": [
+        {
+          "url": "https://progresschamber.org/partners/",
+          "title": "Partners",
+          "publisher": "Chamber of Progress",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "siia",
+      "name": "Software & Information Industry Association",
+      "type": "trade-association",
+      "summary": "SIIA is a trade association for the software and information industries that publishes AI and chatbot policy materials.",
+      "sources": [
+        {
+          "url": "https://www.siia.net/",
+          "title": "SIIA",
+          "publisher": "Software & Information Industry Association",
+          "date": "2026-12-25",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.siia.net/wp-content/uploads/2026/08/SIIA-Letter-to-Senate-Commerce-on-CHATBOT-Act.pdf",
+          "title": "SIIA Letter to Senate Commerce on CHATBOT Act",
+          "publisher": "Software & Information Industry Association",
+          "date": "2026-08-05",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "us-chamber",
+      "name": "U.S. Chamber of Commerce",
+      "type": "trade-association",
+      "summary": "The U.S. Chamber of Commerce is a business federation whose board of directors includes executives from Amazon, IBM, Meta, and Microsoft.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20261114230819/https://www.uschamber.com/about/governance/board-of-directors",
+          "title": "U.S. Chamber Board of Directors (archived)",
+          "publisher": "U.S. Chamber of Commerce",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "frontier-model-forum",
+      "name": "Frontier Model Forum",
+      "type": "trade-association",
+      "summary": "The Frontier Model Forum is an industry nonprofit that says its current members are Amazon, Anthropic, Google, Meta, Microsoft, OpenAI, NVIDIA, and SpaceXSI.",
+      "sources": [
+        {
+          "url": "https://www.frontiermodelforum.org/membership/",
+          "title": "Membership",
+          "publisher": "Frontier Model Forum",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "nvca",
+      "name": "National Venture Capital Association",
+      "type": "trade-association",
+      "summary": "NVCA is a venture-capital trade association that lists artificial intelligence among its public-policy topics.",
+      "sources": [
+        {
+          "url": "https://nvca.org/",
+          "title": "NVCA",
+          "publisher": "National Venture Capital Association",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "american-innovators-network",
+      "name": "American Innovators Network",
+      "type": "trade-association",
+      "summary": "The American Innovators Network describes itself as a coalition of tech companies and startups backing a national AI framework, and its archived partners page displays logos including a16z, Scale, and Y Combinator.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20260824201051/https://americaninnovatorsnetwork.com/partners/",
+          "title": "Our Partners (archived)",
+          "publisher": "American Innovators Network",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "data-center-coalition",
+      "name": "Data Center Coalition",
+      "type": "trade-association",
+      "summary": "The Data Center Coalition describes itself as the membership association for the data center industry.",
+      "sources": [
+        {
+          "url": "https://www.datacentercoalition.org/about",
+          "title": "About DCC",
+          "publisher": "Data Center Coalition",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "ari",
+      "name": "Americans for Responsible Innovation",
+      "type": "nonprofit",
+      "summary": "Americans for Responsible Innovation is a nonprofit advocacy organization founded in late 2023 by Brad Carson and Eric Gastfriend that works on AI governance.",
+      "sources": [
+        {
+          "url": "https://ari.us/about/",
+          "title": "About Us",
+          "publisher": "Americans for Responsible Innovation",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "cais",
+      "name": "Center for AI Safety",
+      "type": "nonprofit",
+      "summary": "The Center for AI Safety is a nonprofit whose stated mission is to reduce societal-scale risks from artificial intelligence.",
+      "sources": [
+        {
+          "url": "https://safe.ai/about",
+          "title": "About Us",
+          "publisher": "Center for AI Safety",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "encode",
+      "name": "Encode",
+      "type": "nonprofit",
+      "summary": "Encode is an advocacy organization that says it works to make AI serve the American people.",
+      "sources": [
+        {
+          "url": "https://encodeai.org/",
+          "title": "Encode AI",
+          "publisher": "Encode",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "fli",
+      "name": "Future of Life Institute",
+      "type": "nonprofit",
+      "summary": "The Future of Life Institute is a nonprofit that works on risks from advanced technologies, including artificial intelligence.",
+      "sources": [
+        {
+          "url": "https://futureoflife.org/",
+          "title": "Home",
+          "publisher": "Future of Life Institute",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "public-citizen",
+      "name": "Public Citizen",
+      "type": "nonprofit",
+      "summary": "Public Citizen is a nonprofit advocacy organization that maintains a public program on artificial intelligence.",
+      "sources": [
+        {
+          "url": "https://www.citizen.org/",
+          "title": "Public Citizen",
+          "publisher": "Public Citizen",
+          "date": "2026-12-25",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.citizen.org/topic/artificial-intelligence/",
+          "title": "Artificial Intelligence",
+          "publisher": "Public Citizen",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "control-ai",
+      "name": "ControlAI",
+      "type": "nonprofit",
+      "summary": "ControlAI is a nonprofit that says it works to prevent extinction risk from what it calls runaway machine intelligence.",
+      "sources": [
+        {
+          "url": "https://controlai.org/about",
+          "title": "About Us",
+          "publisher": "ControlAI",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "secure-ai-project",
+      "name": "Secure AI Project",
+      "type": "nonprofit",
+      "summary": "The Secure AI Project says it develops and advocates policies intended to reduce risks of severe harm from advanced AI.",
+      "sources": [
+        {
+          "url": "https://www.secureaiproject.org/",
+          "title": "Secure AI Project",
+          "publisher": "Secure AI Project",
+          "date": "2026-12-25",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.secureaiproject.org/about",
+          "title": "About",
+          "publisher": "Secure AI Project",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "eff",
+      "name": "Electronic Frontier Foundation",
+      "type": "nonprofit",
+      "summary": "The Electronic Frontier Foundation is a digital-rights nonprofit that maintains a public program on artificial intelligence.",
+      "sources": [
+        {
+          "url": "https://www.eff.org/",
+          "title": "Electronic Frontier Foundation",
+          "publisher": "Electronic Frontier Foundation",
+          "date": "2026-12-25",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.eff.org/issues/ai",
+          "title": "Artificial Intelligence",
+          "publisher": "Electronic Frontier Foundation",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "mozilla",
+      "name": "Mozilla",
+      "type": "nonprofit",
+      "summary": "Mozilla is a nonprofit-backed technology organization whose about page describes its mission and products.",
+      "sources": [
+        {
+          "url": "https://www.mozilla.org/en-US/about/",
+          "title": "Learn about Mozilla",
+          "publisher": "Mozilla",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "build-american-ai",
+      "name": "Build American AI",
+      "type": "nonprofit",
+      "summary": "Build American AI describes its mission as advancing pro-innovation policies that support U.S. leadership in technology.",
+      "sources": [
+        {
+          "url": "https://www.buildamericanai.org/",
+          "title": "Build American AI",
+          "publisher": "Build American AI",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "public-first-action",
+      "name": "Public First Action",
+      "type": "nonprofit",
+      "summary": "Public First Action is a 501(c)(4) organization that says it educates Americans on AI issues and advances an AI policy agenda supporting safeguards.",
+      "sources": [
+        {
+          "url": "https://publicfirstaction.org/",
+          "title": "Public First Action",
+          "publisher": "Public First Action",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "abundance-institute",
+      "name": "Abundance Institute",
+      "type": "think-tank",
+      "summary": "The Abundance Institute describes itself as a mission-driven nonprofit focused on emerging technologies and the policy barriers they face.",
+      "sources": [
+        {
+          "url": "https://www.abundance.institute/about",
+          "title": "About",
+          "publisher": "Abundance Institute",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "r-street",
+      "name": "R Street Institute",
+      "type": "think-tank",
+      "summary": "The R Street Institute is a public-policy organization that publishes commentary on technology and other issues.",
+      "sources": [
+        {
+          "url": "https://www.rstreet.org/",
+          "title": "R Street Institute",
+          "publisher": "R Street Institute",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "cset",
+      "name": "Center for Security and Emerging Technology",
+      "type": "think-tank",
+      "summary": "CSET is a policy research organization within Georgetown University that analyzes the security implications of emerging technologies.",
+      "sources": [
+        {
+          "url": "https://cset.georgetown.edu/",
+          "title": "Center for Security and Emerging Technology",
+          "publisher": "CSET",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "ifp",
+      "name": "Institute for Progress",
+      "type": "think-tank",
+      "summary": "The Institute for Progress is a think tank focused on innovation policy.",
+      "sources": [
+        {
+          "url": "https://ifp.org/about/",
+          "title": "About",
+          "publisher": "Institute for Progress",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "rand",
+      "name": "RAND Corporation",
+      "type": "think-tank",
+      "summary": "RAND is a research organization that lists artificial intelligence among its topics.",
+      "sources": [
+        {
+          "url": "https://www.rand.org/about.html",
+          "title": "About RAND",
+          "publisher": "RAND Corporation",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "fai",
+      "name": "FAR.AI",
+      "type": "think-tank",
+      "summary": "FAR.AI is an AI security research nonprofit.",
+      "sources": [
+        {
+          "url": "https://www.far.ai/about",
+          "title": "About Us",
+          "publisher": "FAR.AI",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "brookings",
+      "name": "Brookings Institution",
+      "type": "think-tank",
+      "summary": "The Brookings Institution is a public-policy research organization that lists artificial intelligence among its topics.",
+      "sources": [
+        {
+          "url": "https://www.brookings.edu/about-us/",
+          "title": "About Us",
+          "publisher": "Brookings Institution",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "leading-the-future",
+      "name": "Leading the Future",
+      "type": "super-pac",
+      "summary": "Leading the Future is a federal super PAC registered with the FEC on August 15, 2025, that says it supports pro-AI candidates.",
+      "sources": [
+        {
+          "url": "https://www.fec.gov/data/committee/C00916114/",
+          "title": "LEADING THE FUTURE - committee overview",
+          "publisher": "Federal Election Commission",
+          "date": "2026-12-25",
+          "kind": "primary"
+        },
+        {
+          "url": "https://leadingthefuture.com/",
+          "title": "Leading The Future",
+          "publisher": "Leading the Future",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "think-big",
+      "name": "Think Big",
+      "type": "super-pac",
+      "summary": "Think Big is a federal super PAC registered with the FEC on October 15, 2025.",
+      "sources": [
+        {
+          "url": "https://www.fec.gov/data/committee/C00923417/",
+          "title": "THINK BIG - committee overview",
+          "publisher": "Federal Election Commission",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "american-mission",
+      "name": "American Mission",
+      "type": "super-pac",
+      "summary": "American Mission is a federal super PAC registered with the FEC on August 20, 2025.",
+      "sources": [
+        {
+          "url": "https://www.fec.gov/data/committee/C00916692/",
+          "title": "AMERICAN MISSION - committee overview",
+          "publisher": "Federal Election Commission",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "public-first-pac",
+      "name": "Public First",
+      "type": "super-pac",
+      "summary": "Public First is a federal super PAC registered with the FEC on December 12, 2025.",
+      "sources": [
+        {
+          "url": "https://www.fec.gov/data/committee/C00930503/",
+          "title": "PUBLIC FIRST - committee overview",
+          "publisher": "Federal Election Commission",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "jobs-and-democracy-pac",
+      "name": "Jobs and Democracy PAC",
+      "type": "super-pac",
+      "summary": "Jobs and Democracy PAC is a federal super PAC registered with the FEC on November 25, 2025.",
+      "sources": [
+        {
+          "url": "https://www.fec.gov/data/committee/C00928374/",
+          "title": "JOBS AND DEMOCRACY PAC - committee overview",
+          "publisher": "Federal Election Commission",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "defending-our-values-pac",
+      "name": "Defending Our Values PAC",
+      "type": "super-pac",
+      "summary": "Defending Our Values PAC is a federal super PAC registered with the FEC on November 25, 2025.",
+      "sources": [
+        {
+          "url": "https://www.fec.gov/data/committee/C00928390/",
+          "title": "DEFENDING OUR VALUES PAC - committee overview",
+          "publisher": "Federal Election Commission",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "humanity-forward",
+      "name": "Humanity Forward",
+      "type": "nonprofit",
+      "summary": "Humanity Forward says it advances bipartisan approaches to governance and funds partners working on bipartisan cooperation.",
+      "sources": [
+        {
+          "url": "https://www.humanityforward.com/",
+          "title": "Humanity Forward",
+          "publisher": "Humanity Forward",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "american-technology-excellence-project",
+      "name": "American Technology Excellence Project",
+      "type": "super-pac",
+      "summary": "Axios reported that Meta launched a super PAC called the American Technology Excellence Project in September 2025 for state-level races.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20250923151107/https://www.axios.com/2025/09/23/meta-superpac-ai-regulation",
+          "title": "Exclusive: Meta launches super PAC to fight AI regulation",
+          "publisher": "Axios",
+          "date": "2025-09-23",
+          "kind": "news"
+        }
+      ]
+    },
+    {
+      "slug": "mobilizing-economic-transformation",
+      "name": "Mobilizing Economic Transformation Across California",
+      "type": "super-pac",
+      "summary": "Politico reported that Meta planned to launch Mobilizing Economic Transformation Across (Meta) California, a super PAC focused on state candidates and AI regulation.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20250826162220/https://www.politico.com/news/2025/08/26/exclusive-meta-to-launch-california-super-pac-focused-on-ai-00524989",
+          "title": "Meta to launch California super PAC focused on AI",
+          "publisher": "Politico",
+          "date": "2025-08-26",
+          "kind": "news"
+        }
+      ]
+    },
+    {
+      "slug": "openai",
+      "name": "OpenAI",
+      "type": "company",
+      "summary": "OpenAI is an AI company whose structure page says the OpenAI Foundation controls OpenAI Group PBC.",
+      "sources": [
+        {
+          "url": "https://openai.com/our-structure/",
+          "title": "Our structure",
+          "publisher": "OpenAI",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "anthropic",
+      "name": "Anthropic",
+      "type": "company",
+      "summary": "Anthropic is an AI company that has disclosed investments from Amazon and Google and donations to Public First Action.",
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/news/anthropic-amazon",
+          "title": "Expanding access to safer AI with Amazon",
+          "publisher": "Anthropic",
+          "date": "2023-09-25",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.anthropic.com/news/donate-public-first-action",
+          "title": "Anthropic is donating $20 million to Public First Action",
+          "publisher": "Anthropic",
+          "date": "2026-02-12",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "google",
+      "name": "Google",
+      "type": "company",
+      "summary": "Google is a technology company that Anthropic's securities filing describes as an investor under note-purchase agreements.",
+      "sources": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026068676/anthropicpbc-sx1ax1.htm",
+          "title": "Anthropic, PBC Form S-1/A",
+          "publisher": "Anthropic",
+          "date": "2026-11-02",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "meta-platforms",
+      "name": "Meta Platforms",
+      "type": "company",
+      "summary": "Meta Platforms is a technology company whose executives sit on the U.S. Chamber board and whose membership appears on several trade-association lists.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20261114230819/https://www.uschamber.com/about/governance/board-of-directors",
+          "title": "U.S. Chamber Board of Directors (archived)",
+          "publisher": "U.S. Chamber of Commerce",
+          "date": "2026-12-25",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.itic.org/about/membership/iti-members",
+          "title": "ITI Members",
+          "publisher": "Information Technology Industry Council",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "microsoft",
+      "name": "Microsoft",
+      "type": "company",
+      "summary": "Microsoft is a technology company that reported holding roughly 27 percent of OpenAI Group PBC after OpenAI's October 2025 recapitalization.",
+      "sources": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312525256310/msft-ex99_2.htm",
+          "title": "Exhibit 99.2: The next chapter of the Microsoft-OpenAI partnership",
+          "publisher": "Microsoft",
+          "date": "2025-10-28",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "amazon",
+      "name": "Amazon",
+      "type": "company",
+      "summary": "Amazon is a technology company that has announced a series of investments in Anthropic.",
+      "sources": [
+        {
+          "url": "https://www.aboutamazon.com/news/company-news/amazon-invests-additional-5-billion-anthropic-ai",
+          "title": "Amazon announces $5B Anthropic investment, up to $20B more",
+          "publisher": "Amazon",
+          "date": "2026-04-20",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm",
+          "title": "Amazon.com Form 10-K for the year ended December 31, 2025",
+          "publisher": "Amazon",
+          "date": "2026-02-06",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "nvidia",
+      "name": "NVIDIA",
+      "type": "company",
+      "summary": "NVIDIA is a semiconductor company listed as a member of ITI and the Frontier Model Forum.",
+      "sources": [
+        {
+          "url": "https://www.itic.org/about/membership/iti-members",
+          "title": "ITI Members",
+          "publisher": "Information Technology Industry Council",
+          "date": "2026-12-25",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.frontiermodelforum.org/membership/",
+          "title": "Membership",
+          "publisher": "Frontier Model Forum",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "apple",
+      "name": "Apple",
+      "type": "company",
+      "summary": "Apple is a technology company listed as a member of ITI and as a partner of Chamber of Progress.",
+      "sources": [
+        {
+          "url": "https://www.itic.org/about/membership/iti-members",
+          "title": "ITI Members",
+          "publisher": "Information Technology Industry Council",
+          "date": "2026-12-25",
+          "kind": "primary"
+        },
+        {
+          "url": "https://progresschamber.org/partners/",
+          "title": "Partners",
+          "publisher": "Chamber of Progress",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "a16z",
+      "name": "Andreessen Horowitz",
+      "type": "venture",
+      "summary": "Andreessen Horowitz is a venture firm whose affiliated entity A16Z Capital Management LLC reported contributions to Leading the Future.",
+      "sources": [
+        {
+          "url": "https://api.open.fec.gov/v1/schedules/schedule_a/?api_key=DEMO_KEY&committee_id=C00916114&per_page=20&sort=-contribution_receipt_amount&two_year_transaction_period=2026",
+          "title": "FEC Schedule A receipts for committee C00916114",
+          "publisher": "Federal Election Commission",
+          "date": "2026-12-25",
+          "kind": "primary"
+        },
+        {
+          "url": "https://docquery.fec.gov/pdf/490/202601309794816490/202601309794816490_000006.pdf",
+          "title": "LEADING THE FUTURE Schedule A itemized receipts, year-end 2025",
+          "publisher": "Federal Election Commission",
+          "date": "2026-01-30",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "softbank",
+      "name": "SoftBank Group",
+      "type": "venture",
+      "summary": "SoftBank Group is an investment company that announced follow-on investments in OpenAI and is listed as an ITI member.",
+      "sources": [
+        {
+          "url": "https://group.softbank/en/news/press/20250401",
+          "title": "Announcement Regarding Follow-on Investments in OpenAI",
+          "publisher": "SoftBank Group",
+          "date": "2025-04-01",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.itic.org/about/membership/iti-members",
+          "title": "ITI Members",
+          "publisher": "Information Technology Industry Council",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "xai",
+      "name": "xAI",
+      "type": "company",
+      "summary": "xAI is an AI company listed among NetChoice association members.",
+      "sources": [
+        {
+          "url": "https://netchoice.org/about/",
+          "title": "About Us",
+          "publisher": "NetChoice",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "scale-ai",
+      "name": "Scale AI",
+      "type": "company",
+      "summary": "Scale AI is a technology company whose logo appears on the American Innovators Network partners page and whose name appears on an archived TechNet homepage.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20260824201051/https://americaninnovatorsnetwork.com/partners/",
+          "title": "Our Partners (archived)",
+          "publisher": "American Innovators Network",
+          "date": "2026-12-25",
+          "kind": "primary"
+        },
+        {
+          "url": "https://web.archive.org/web/20261223230002/https://www.technet.org/",
+          "title": "TechNet homepage (archived)",
+          "publisher": "TechNet",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "salesforce",
+      "name": "Salesforce",
+      "type": "company",
+      "summary": "Salesforce is a software company listed as a member of ITI and BSA.",
+      "sources": [
+        {
+          "url": "https://www.itic.org/about/membership/iti-members",
+          "title": "ITI Members",
+          "publisher": "Information Technology Industry Council",
+          "date": "2026-12-25",
+          "kind": "primary"
+        },
+        {
+          "url": "https://web.archive.org/web/20261105223250/https://www.bsa.org/membership",
+          "title": "Membership (archived)",
+          "publisher": "Business Software Alliance",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "ibm",
+      "name": "IBM",
+      "type": "company",
+      "summary": "IBM is a technology company listed as an ITI and BSA member and represented on the U.S. Chamber board.",
+      "sources": [
+        {
+          "url": "https://www.itic.org/about/membership/iti-members",
+          "title": "ITI Members",
+          "publisher": "Information Technology Industry Council",
+          "date": "2026-12-25",
+          "kind": "primary"
+        },
+        {
+          "url": "https://web.archive.org/web/20261105223250/https://www.bsa.org/membership",
+          "title": "Membership (archived)",
+          "publisher": "Business Software Alliance",
+          "date": "2026-12-25",
+          "kind": "primary"
+        },
+        {
+          "url": "https://web.archive.org/web/20261114230819/https://www.uschamber.com/about/governance/board-of-directors",
+          "title": "U.S. Chamber Board of Directors (archived)",
+          "publisher": "U.S. Chamber of Commerce",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "intel",
+      "name": "Intel",
+      "type": "company",
+      "summary": "Intel is a semiconductor company listed as a member of ITI and CCIA.",
+      "sources": [
+        {
+          "url": "https://www.itic.org/about/membership/iti-members",
+          "title": "ITI Members",
+          "publisher": "Information Technology Industry Council",
+          "date": "2026-12-25",
+          "kind": "primary"
+        },
+        {
+          "url": "https://ccianet.org/about/members/",
+          "title": "Members",
+          "publisher": "Computer & Communications Industry Association",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "amd",
+      "name": "AMD",
+      "type": "company",
+      "summary": "AMD is a semiconductor company listed as an ITI member.",
+      "sources": [
+        {
+          "url": "https://www.itic.org/about/membership/iti-members",
+          "title": "ITI Members",
+          "publisher": "Information Technology Industry Council",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "oracle",
+      "name": "Oracle",
+      "type": "company",
+      "summary": "Oracle is a software company whose logo appears on BSA's archived membership page.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20261105223250/https://www.bsa.org/membership",
+          "title": "Membership (archived)",
+          "publisher": "Business Software Alliance",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "y-combinator",
+      "name": "Y Combinator",
+      "type": "venture",
+      "summary": "Y Combinator is a startup accelerator whose logo appears on the American Innovators Network partners page.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20260824201051/https://americaninnovatorsnetwork.com/partners/",
+          "title": "Our Partners (archived)",
+          "publisher": "American Innovators Network",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "perplexity",
+      "name": "Perplexity",
+      "type": "company",
+      "summary": "Perplexity is an AI company whose corporate entity Perplex AI Inc. reported a contribution to Leading the Future.",
+      "sources": [
+        {
+          "url": "https://api.open.fec.gov/v1/schedules/schedule_a/?api_key=DEMO_KEY&committee_id=C00916114&per_page=20&sort=-contribution_receipt_amount&two_year_transaction_period=2026",
+          "title": "FEC Schedule A receipts for committee C00916114",
+          "publisher": "Federal Election Commission",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "greg-brockman",
+      "name": "Greg Brockman",
+      "type": "person",
+      "summary": "Greg Brockman is identified in an FEC filing as OpenAI president and co-founder and as a contributor to Leading the Future.",
+      "sources": [
+        {
+          "url": "https://docquery.fec.gov/pdf/490/202601309794816490/202601309794816490_000006.pdf",
+          "title": "LEADING THE FUTURE Schedule A itemized receipts, year-end 2025",
+          "publisher": "Federal Election Commission",
+          "date": "2026-01-30",
+          "kind": "primary"
+        },
+        {
+          "url": "https://openai.com/index/our-views-on-ai-policy-and-political-advocacy/",
+          "title": "Our views on AI policy and political advocacy",
+          "publisher": "OpenAI",
+          "date": "2026-06-01",
+          "kind": "primary"
+        }
+      ],
+      "role": "President and co-founder, OpenAI"
+    },
+    {
+      "slug": "marc-andreessen",
+      "name": "Marc Andreessen",
+      "type": "person",
+      "summary": "Marc Andreessen is identified in FEC records as an Andreessen Horowitz co-founder whose contributions to Leading the Future were reported as memo items tied to A16Z Capital Management.",
+      "sources": [
+        {
+          "url": "https://api.open.fec.gov/v1/schedules/schedule_a/?api_key=DEMO_KEY&committee_id=C00916114&per_page=20&sort=-contribution_receipt_amount&two_year_transaction_period=2026",
+          "title": "FEC Schedule A receipts for committee C00916114",
+          "publisher": "Federal Election Commission",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ],
+      "role": "Co-founder, Andreessen Horowitz"
+    },
+    {
+      "slug": "ben-horowitz",
+      "name": "Ben Horowitz",
+      "type": "person",
+      "summary": "Ben Horowitz is identified in FEC records as an Andreessen Horowitz cofounder and general partner whose contributions to Leading the Future were reported as memo items tied to A16Z Capital Management.",
+      "sources": [
+        {
+          "url": "https://api.open.fec.gov/v1/schedules/schedule_a/?api_key=DEMO_KEY&committee_id=C00916114&per_page=20&sort=-contribution_receipt_amount&two_year_transaction_period=2026",
+          "title": "FEC Schedule A receipts for committee C00916114",
+          "publisher": "Federal Election Commission",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ],
+      "role": "Cofounder and general partner, Andreessen Horowitz"
+    },
+    {
+      "slug": "sam-altman",
+      "name": "Sam Altman",
+      "type": "person",
+      "summary": "Sam Altman is named as OpenAI CEO in SoftBank Group's April 2025 investment announcement.",
+      "sources": [
+        {
+          "url": "https://group.softbank/en/news/press/20250401",
+          "title": "Announcement Regarding Follow-on Investments in OpenAI",
+          "publisher": "SoftBank Group",
+          "date": "2025-04-01",
+          "kind": "primary"
+        }
+      ],
+      "role": "CEO, OpenAI"
+    },
+    {
+      "slug": "dario-amodei",
+      "name": "Dario Amodei",
+      "type": "person",
+      "summary": "Dario Amodei is identified in FEC records as CEO of Anthropic PBC and as a contributor to the Public First super PAC.",
+      "sources": [
+        {
+          "url": "https://api.open.fec.gov/v1/schedules/schedule_a/?api_key=DEMO_KEY&committee_id=C00930503&per_page=20&sort=-contribution_receipt_amount&two_year_transaction_period=2026",
+          "title": "FEC Schedule A receipts for committee C00930503",
+          "publisher": "Federal Election Commission",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ],
+      "role": "CEO, Anthropic"
+    },
+    {
+      "slug": "elon-musk",
+      "name": "Elon Musk",
+      "type": "person",
+      "summary": "Elon Musk is named by the Future of Life Institute as having provided seed funding after FLI's founding in 2014.",
+      "sources": [
+        {
+          "url": "https://futureoflife.org/about-us/finances/",
+          "title": "Finances",
+          "publisher": "Future of Life Institute",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ],
+      "role": "Named by FLI as an early funder"
+    },
+    {
+      "slug": "brad-carson",
+      "name": "Brad Carson",
+      "type": "person",
+      "summary": "Brad Carson is identified by Americans for Responsible Innovation as its president and a co-founder.",
+      "sources": [
+        {
+          "url": "https://ari.us/about/",
+          "title": "About Us",
+          "publisher": "Americans for Responsible Innovation",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ],
+      "role": "President, Americans for Responsible Innovation"
+    },
+    {
+      "slug": "anna-brockman",
+      "name": "Anna Brockman",
+      "type": "person",
+      "summary": "Anna Brockman is identified in an FEC filing as a contributor to Leading the Future.",
+      "sources": [
+        {
+          "url": "https://docquery.fec.gov/pdf/490/202601309794816490/202601309794816490_000006.pdf",
+          "title": "LEADING THE FUTURE Schedule A itemized receipts, year-end 2025",
+          "publisher": "Federal Election Commission",
+          "date": "2026-01-30",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "sneha-revanur",
+      "name": "Sneha Revanur",
+      "type": "person",
+      "summary": "Sneha Revanur is listed by Encode as founder and president.",
+      "sources": [
+        {
+          "url": "https://encodeai.org/who-we-are",
+          "title": "Who we are",
+          "publisher": "Encode",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ],
+      "role": "Founder and President, Encode"
+    },
+    {
+      "slug": "coefficient-giving",
+      "name": "Coefficient Giving",
+      "type": "nonprofit",
+      "summary": "Coefficient Giving is named by Americans for Responsible Innovation as one of the organizations that supports ARI.",
+      "sources": [
+        {
+          "url": "https://ari.us/about/",
+          "title": "About Us",
+          "publisher": "Americans for Responsible Innovation",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "omidyar-network",
+      "name": "Omidyar Network",
+      "type": "nonprofit",
+      "summary": "Omidyar Network is named by Americans for Responsible Innovation as one of the organizations that supports ARI.",
+      "sources": [
+        {
+          "url": "https://ari.us/about/",
+          "title": "About Us",
+          "publisher": "Americans for Responsible Innovation",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "cais-action-fund",
+      "name": "Center for AI Safety Action Fund",
+      "type": "nonprofit",
+      "summary": "The Center for AI Safety Action Fund describes itself as a 501(c)(4) advocacy organization focused on U.S. AI leadership and AI-related national security risks.",
+      "sources": [
+        {
+          "url": "https://action.safe.ai/",
+          "title": "Center for AI Safety Action Fund",
+          "publisher": "Center for AI Safety Action Fund",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "spacexsi",
+      "name": "SpaceXSI",
+      "type": "company",
+      "summary": "The Frontier Model Forum membership page lists SpaceXSI among the forum's current member firms.",
+      "sources": [
+        {
+          "url": "https://www.frontiermodelforum.org/membership/",
+          "title": "Membership",
+          "publisher": "Frontier Model Forum",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "chris-lehane",
+      "name": "Chris Lehane",
+      "type": "person",
+      "role": "Chief Global Affairs Officer, OpenAI",
+      "summary": "An OpenAI post identifies Chris Lehane as Chief Global Affairs Officer at OpenAI.",
+      "sources": [
+        {
+          "url": "https://openai.com/index/ai-policy-window/",
+          "title": "The AI policy window is open. We need to act.",
+          "publisher": "OpenAI",
+          "date": "2026-09-09",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "jack-clark",
+      "name": "Jack Clark",
+      "type": "person",
+      "role": "Co-founder and head of policy, Anthropic",
+      "summary": "Jack Clark's biography page says he is co-founder and head of policy of Anthropic.",
+      "sources": [
+        {
+          "url": "https://jack-clark.net/about/",
+          "title": "About",
+          "publisher": "Import AI",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "david-sacks",
+      "name": "David Sacks",
+      "type": "person",
+      "role": "AI and Crypto Czar",
+      "summary": "A White House release on America's AI Action Plan quotes David Sacks as AI and Crypto Czar.",
+      "sources": [
+        {
+          "url": "https://www.whitehouse.gov/releases/2025/07/white-house-unveils-americas-ai-action-plan/",
+          "title": "White House Unveils America's AI Action Plan",
+          "publisher": "The White House",
+          "date": "2025-07-23",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "michael-kratsios",
+      "name": "Michael Kratsios",
+      "type": "person",
+      "role": "Director, White House Office of Science and Technology Policy",
+      "summary": "The White House OSTP director page identifies Michael Kratsios as Assistant to the President for Science and Technology and director of OSTP.",
+      "sources": [
+        {
+          "url": "https://www.whitehouse.gov/ostp/michael-kratsios/",
+          "title": "The Director",
+          "publisher": "The White House",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "sriram-krishnan",
+      "name": "Sriram Krishnan",
+      "type": "person",
+      "role": "Former Senior Policy Advisor for AI, White House",
+      "summary": "Sriram Krishnan's personal about page says he was the Senior Policy Advisor for AI at the White House and previously held roles at a16z.",
+      "sources": [
+        {
+          "url": "https://sriramk.com/about.html",
+          "title": "About",
+          "publisher": "sriramk.com",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "chris-stewart",
+      "name": "Chris Stewart",
+      "type": "person",
+      "role": "Former U.S. Representative",
+      "summary": "Public First Action says former Representative Chris Stewart and Brad Carson announced plans to form the organization Public First.",
+      "sources": [
+        {
+          "url": "https://publicfirstaction.us/news/chris-stewart-brad-carson-announce-new-organization-and-bipartisan-super-pacs-to-support-ai-safeguards",
+          "title": "Chris Stewart, Brad Carson Announce New Organization and Bipartisan Super PACs to Support AI Safeguards",
+          "publisher": "Public First Action",
+          "date": "2025-11-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "zac-moffatt",
+      "name": "Zac Moffatt",
+      "type": "person",
+      "role": "Global Chair of Communications and Advocacy, Stagwell",
+      "summary": "Stagwell's biography says Zac Moffatt co-launched Leading the Future in 2025.",
+      "sources": [
+        {
+          "url": "https://www.stagwellglobal.com/people/zac-moffatt/",
+          "title": "Zac Moffatt",
+          "publisher": "Stagwell",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "ostp",
+      "name": "White House Office of Science and Technology Policy",
+      "type": "agency",
+      "summary": "The White House Office of Science and Technology Policy is the office whose director page identifies Michael Kratsios as its director.",
+      "sources": [
+        {
+          "url": "https://www.whitehouse.gov/ostp/michael-kratsios/",
+          "title": "The Director",
+          "publisher": "The White House",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "white-house",
+      "name": "The White House",
+      "type": "agency",
+      "summary": "The White House published America's AI Action Plan and identifies officials working on federal AI policy.",
+      "sources": [
+        {
+          "url": "https://www.whitehouse.gov/releases/2025/07/white-house-unveils-americas-ai-action-plan/",
+          "title": "White House Unveils America's AI Action Plan",
+          "publisher": "The White House",
+          "date": "2025-07-23",
+          "kind": "primary"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "from": "amazon",
+      "to": "iti",
+      "kind": "membership",
+      "amount": null,
+      "date": "2026-12-25",
+      "endDate": null,
+      "summary": "ITI's member page, accessed 2026-12-25, lists this organization among ITI members.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.itic.org/about/membership/iti-members",
+          "title": "ITI Members",
+          "publisher": "Information Technology Industry Council",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "amd",
+      "to": "iti",
+      "kind": "membership",
+      "amount": null,
+      "date": "2026-12-25",
+      "endDate": null,
+      "summary": "ITI's member page, accessed 2026-12-25, lists this organization among ITI members.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.itic.org/about/membership/iti-members",
+          "title": "ITI Members",
+          "publisher": "Information Technology Industry Council",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "apple",
+      "to": "iti",
+      "kind": "membership",
+      "amount": null,
+      "date": "2026-12-25",
+      "endDate": null,
+      "summary": "ITI's member page, accessed 2026-12-25, lists this organization among ITI members.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.itic.org/about/membership/iti-members",
+          "title": "ITI Members",
+          "publisher": "Information Technology Industry Council",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "google",
+      "to": "iti",
+      "kind": "membership",
+      "amount": null,
+      "date": "2026-12-25",
+      "endDate": null,
+      "summary": "ITI's member page, accessed 2026-12-25, lists this organization among ITI members.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.itic.org/about/membership/iti-members",
+          "title": "ITI Members",
+          "publisher": "Information Technology Industry Council",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "ibm",
+      "to": "iti",
+      "kind": "membership",
+      "amount": null,
+      "date": "2026-12-25",
+      "endDate": null,
+      "summary": "ITI's member page, accessed 2026-12-25, lists this organization among ITI members.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.itic.org/about/membership/iti-members",
+          "title": "ITI Members",
+          "publisher": "Information Technology Industry Council",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "intel",
+      "to": "iti",
+      "kind": "membership",
+      "amount": null,
+      "date": "2026-12-25",
+      "endDate": null,
+      "summary": "ITI's member page, accessed 2026-12-25, lists this organization among ITI members.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.itic.org/about/membership/iti-members",
+          "title": "ITI Members",
+          "publisher": "Information Technology Industry Council",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "meta-platforms",
+      "to": "iti",
+      "kind": "membership",
+      "amount": null,
+      "date": "2026-12-25",
+      "endDate": null,
+      "summary": "ITI's member page, accessed 2026-12-25, lists this organization among ITI members.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.itic.org/about/membership/iti-members",
+          "title": "ITI Members",
+          "publisher": "Information Technology Industry Council",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "microsoft",
+      "to": "iti",
+      "kind": "membership",
+      "amount": null,
+      "date": "2026-12-25",
+      "endDate": null,
+      "summary": "ITI's member page, accessed 2026-12-25, lists this organization among ITI members.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.itic.org/about/membership/iti-members",
+          "title": "ITI Members",
+          "publisher": "Information Technology Industry Council",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "nvidia",
+      "to": "iti",
+      "kind": "membership",
+      "amount": null,
+      "date": "2026-12-25",
+      "endDate": null,
+      "summary": "ITI's member page, accessed 2026-12-25, lists this organization among ITI members.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.itic.org/about/membership/iti-members",
+          "title": "ITI Members",
+          "publisher": "Information Technology Industry Council",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "openai",
+      "to": "iti",
+      "kind": "membership",
+      "amount": null,
+      "date": "2026-12-25",
+      "endDate": null,
+      "summary": "ITI's member page, accessed 2026-12-25, lists this organization among ITI members.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.itic.org/about/membership/iti-members",
+          "title": "ITI Members",
+          "publisher": "Information Technology Industry Council",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "salesforce",
+      "to": "iti",
+      "kind": "membership",
+      "amount": null,
+      "date": "2026-12-25",
+      "endDate": null,
+      "summary": "ITI's member page, accessed 2026-12-25, lists this organization among ITI members.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.itic.org/about/membership/iti-members",
+          "title": "ITI Members",
+          "publisher": "Information Technology Industry Council",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "softbank",
+      "to": "iti",
+      "kind": "membership",
+      "amount": null,
+      "date": "2026-12-25",
+      "endDate": null,
+      "summary": "ITI's member page, accessed 2026-12-25, lists this organization among ITI members.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.itic.org/about/membership/iti-members",
+          "title": "ITI Members",
+          "publisher": "Information Technology Industry Council",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "anthropic",
+      "to": "iti",
+      "kind": "former-membership",
+      "amount": null,
+      "date": "2026-09-08",
+      "endDate": null,
+      "summary": "Axios reported that Anthropic was ending its ITI membership; ITI's member page accessed 2026-12-25 does not list Anthropic.",
+      "confidence": "reported",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20261115181027/https://www.axios.com/2026/09/08/anthropic-breaks-tech-group-chips",
+          "title": "Scoop: Anthropic breaks from major tech group over chips",
+          "publisher": "Axios",
+          "date": "2026-09-08",
+          "kind": "news"
+        },
+        {
+          "url": "https://www.itic.org/about/membership/iti-members",
+          "title": "ITI Members",
+          "publisher": "Information Technology Industry Council",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ],
+      "review": true
+    },
+    {
+      "from": "amazon",
+      "to": "technet",
+      "kind": "membership",
+      "amount": null,
+      "date": "2026-12-25",
+      "endDate": null,
+      "summary": "An archived TechNet homepage lists this organization among names shown on the site.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20261223230002/https://www.technet.org/",
+          "title": "TechNet homepage (archived)",
+          "publisher": "TechNet",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "apple",
+      "to": "technet",
+      "kind": "membership",
+      "amount": null,
+      "date": "2026-12-25",
+      "endDate": null,
+      "summary": "An archived TechNet homepage lists this organization among names shown on the site.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20261223230002/https://www.technet.org/",
+          "title": "TechNet homepage (archived)",
+          "publisher": "TechNet",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "google",
+      "to": "technet",
+      "kind": "membership",
+      "amount": null,
+      "date": "2026-12-25",
+      "endDate": null,
+      "summary": "An archived TechNet homepage lists this organization among names shown on the site.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20261223230002/https://www.technet.org/",
+          "title": "TechNet homepage (archived)",
+          "publisher": "TechNet",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "meta-platforms",
+      "to": "technet",
+      "kind": "membership",
+      "amount": null,
+      "date": "2026-12-25",
+      "endDate": null,
+      "summary": "An archived TechNet homepage lists this organization among names shown on the site.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20261223230002/https://www.technet.org/",
+          "title": "TechNet homepage (archived)",
+          "publisher": "TechNet",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "nvidia",
+      "to": "technet",
+      "kind": "membership",
+      "amount": null,
+      "date": "2026-12-25",
+      "endDate": null,
+      "summary": "An archived TechNet homepage lists this organization among names shown on the site.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20261223230002/https://www.technet.org/",
+          "title": "TechNet homepage (archived)",
+          "publisher": "TechNet",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "openai",
+      "to": "technet",
+      "kind": "membership",
+      "amount": null,
+      "date": "2026-12-25",
+      "endDate": null,
+      "summary": "An archived TechNet homepage lists this organization among names shown on the site.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20261223230002/https://www.technet.org/",
+          "title": "TechNet homepage (archived)",
+          "publisher": "TechNet",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "salesforce",
+      "to": "technet",
+      "kind": "membership",
+      "amount": null,
+      "date": "2026-12-25",
+      "endDate": null,
+      "summary": "An archived TechNet homepage lists this organization among names shown on the site.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20261223230002/https://www.technet.org/",
+          "title": "TechNet homepage (archived)",
+          "publisher": "TechNet",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "scale-ai",
+      "to": "technet",
+      "kind": "membership",
+      "amount": null,
+      "date": "2026-12-25",
+      "endDate": null,
+      "summary": "An archived TechNet homepage lists this organization among names shown on the site.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20261223230002/https://www.technet.org/",
+          "title": "TechNet homepage (archived)",
+          "publisher": "TechNet",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "ibm",
+      "to": "bsa",
+      "kind": "membership",
+      "amount": null,
+      "date": "2026-12-25",
+      "endDate": null,
+      "summary": "BSA's archived membership page displays a member logo for this company.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20261105223250/https://www.bsa.org/membership",
+          "title": "Membership (archived)",
+          "publisher": "Business Software Alliance",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "microsoft",
+      "to": "bsa",
+      "kind": "membership",
+      "amount": null,
+      "date": "2026-12-25",
+      "endDate": null,
+      "summary": "BSA's archived membership page displays a member logo for this company.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20261105223250/https://www.bsa.org/membership",
+          "title": "Membership (archived)",
+          "publisher": "Business Software Alliance",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "openai",
+      "to": "bsa",
+      "kind": "membership",
+      "amount": null,
+      "date": "2026-12-25",
+      "endDate": null,
+      "summary": "BSA's archived membership page displays a member logo for this company.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20261105223250/https://www.bsa.org/membership",
+          "title": "Membership (archived)",
+          "publisher": "Business Software Alliance",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "oracle",
+      "to": "bsa",
+      "kind": "membership",
+      "amount": null,
+      "date": "2026-12-25",
+      "endDate": null,
+      "summary": "BSA's archived membership page displays a member logo for this company.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20261105223250/https://www.bsa.org/membership",
+          "title": "Membership (archived)",
+          "publisher": "Business Software Alliance",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "salesforce",
+      "to": "bsa",
+      "kind": "membership",
+      "amount": null,
+      "date": "2026-12-25",
+      "endDate": null,
+      "summary": "BSA's archived membership page displays a member logo for this company.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20261105223250/https://www.bsa.org/membership",
+          "title": "Membership (archived)",
+          "publisher": "Business Software Alliance",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "amazon",
+      "to": "ccia",
+      "kind": "membership",
+      "amount": null,
+      "date": "2026-12-25",
+      "endDate": null,
+      "summary": "CCIA's members page lists this company among members.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://ccianet.org/about/members/",
+          "title": "Members",
+          "publisher": "Computer & Communications Industry Association",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "apple",
+      "to": "ccia",
+      "kind": "membership",
+      "amount": null,
+      "date": "2026-12-25",
+      "endDate": null,
+      "summary": "CCIA's members page lists this company among members.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://ccianet.org/about/members/",
+          "title": "Members",
+          "publisher": "Computer & Communications Industry Association",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "google",
+      "to": "ccia",
+      "kind": "membership",
+      "amount": null,
+      "date": "2026-12-25",
+      "endDate": null,
+      "summary": "CCIA's members page lists this company among members.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://ccianet.org/about/members/",
+          "title": "Members",
+          "publisher": "Computer & Communications Industry Association",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "intel",
+      "to": "ccia",
+      "kind": "membership",
+      "amount": null,
+      "date": "2026-12-25",
+      "endDate": null,
+      "summary": "CCIA's members page lists this company among members.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://ccianet.org/about/members/",
+          "title": "Members",
+          "publisher": "Computer & Communications Industry Association",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "meta-platforms",
+      "to": "ccia",
+      "kind": "membership",
+      "amount": null,
+      "date": "2026-12-25",
+      "endDate": null,
+      "summary": "CCIA's members page lists this company among members.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://ccianet.org/about/members/",
+          "title": "Members",
+          "publisher": "Computer & Communications Industry Association",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "amazon",
+      "to": "netchoice",
+      "kind": "membership",
+      "amount": null,
+      "date": "2026-12-25",
+      "endDate": null,
+      "summary": "NetChoice's about page lists this company among association members.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://netchoice.org/about/",
+          "title": "About Us",
+          "publisher": "NetChoice",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "google",
+      "to": "netchoice",
+      "kind": "membership",
+      "amount": null,
+      "date": "2026-12-25",
+      "endDate": null,
+      "summary": "NetChoice's about page lists this company among association members.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://netchoice.org/about/",
+          "title": "About Us",
+          "publisher": "NetChoice",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "meta-platforms",
+      "to": "netchoice",
+      "kind": "membership",
+      "amount": null,
+      "date": "2026-12-25",
+      "endDate": null,
+      "summary": "NetChoice's about page lists this company among association members.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://netchoice.org/about/",
+          "title": "About Us",
+          "publisher": "NetChoice",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "openai",
+      "to": "netchoice",
+      "kind": "membership",
+      "amount": null,
+      "date": "2026-12-25",
+      "endDate": null,
+      "summary": "NetChoice's about page lists this company among association members.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://netchoice.org/about/",
+          "title": "About Us",
+          "publisher": "NetChoice",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "xai",
+      "to": "netchoice",
+      "kind": "membership",
+      "amount": null,
+      "date": "2026-12-25",
+      "endDate": null,
+      "summary": "NetChoice's about page lists this company among association members.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://netchoice.org/about/",
+          "title": "About Us",
+          "publisher": "NetChoice",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "a16z",
+      "to": "chamber-of-progress",
+      "kind": "membership",
+      "amount": null,
+      "date": "2026-12-25",
+      "endDate": null,
+      "summary": "Chamber of Progress lists this organization among its corporate partners and states that partners do not sit on its board or vote on its work.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://progresschamber.org/partners/",
+          "title": "Partners",
+          "publisher": "Chamber of Progress",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "amazon",
+      "to": "chamber-of-progress",
+      "kind": "membership",
+      "amount": null,
+      "date": "2026-12-25",
+      "endDate": null,
+      "summary": "Chamber of Progress lists this organization among its corporate partners and states that partners do not sit on its board or vote on its work.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://progresschamber.org/partners/",
+          "title": "Partners",
+          "publisher": "Chamber of Progress",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "apple",
+      "to": "chamber-of-progress",
+      "kind": "membership",
+      "amount": null,
+      "date": "2026-12-25",
+      "endDate": null,
+      "summary": "Chamber of Progress lists this organization among its corporate partners and states that partners do not sit on its board or vote on its work.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://progresschamber.org/partners/",
+          "title": "Partners",
+          "publisher": "Chamber of Progress",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "google",
+      "to": "chamber-of-progress",
+      "kind": "membership",
+      "amount": null,
+      "date": "2026-12-25",
+      "endDate": null,
+      "summary": "Chamber of Progress lists this organization among its corporate partners and states that partners do not sit on its board or vote on its work.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://progresschamber.org/partners/",
+          "title": "Partners",
+          "publisher": "Chamber of Progress",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "openai",
+      "to": "chamber-of-progress",
+      "kind": "membership",
+      "amount": null,
+      "date": "2026-12-25",
+      "endDate": null,
+      "summary": "Chamber of Progress lists this organization among its corporate partners and states that partners do not sit on its board or vote on its work.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://progresschamber.org/partners/",
+          "title": "Partners",
+          "publisher": "Chamber of Progress",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "build-american-ai",
+      "to": "chamber-of-progress",
+      "kind": "membership",
+      "amount": null,
+      "date": "2026-12-25",
+      "endDate": null,
+      "summary": "Chamber of Progress lists this organization among its corporate partners and states that partners do not sit on its board or vote on its work.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://progresschamber.org/partners/",
+          "title": "Partners",
+          "publisher": "Chamber of Progress",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "amazon",
+      "to": "frontier-model-forum",
+      "kind": "membership",
+      "amount": null,
+      "date": "2026-12-25",
+      "endDate": null,
+      "summary": "The Frontier Model Forum membership page lists this company among current members.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.frontiermodelforum.org/membership/",
+          "title": "Membership",
+          "publisher": "Frontier Model Forum",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "anthropic",
+      "to": "frontier-model-forum",
+      "kind": "membership",
+      "amount": null,
+      "date": "2026-12-25",
+      "endDate": null,
+      "summary": "The Frontier Model Forum membership page lists this company among current members.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.frontiermodelforum.org/membership/",
+          "title": "Membership",
+          "publisher": "Frontier Model Forum",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "google",
+      "to": "frontier-model-forum",
+      "kind": "membership",
+      "amount": null,
+      "date": "2026-12-25",
+      "endDate": null,
+      "summary": "The Frontier Model Forum membership page lists this company among current members.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.frontiermodelforum.org/membership/",
+          "title": "Membership",
+          "publisher": "Frontier Model Forum",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "meta-platforms",
+      "to": "frontier-model-forum",
+      "kind": "membership",
+      "amount": null,
+      "date": "2026-12-25",
+      "endDate": null,
+      "summary": "The Frontier Model Forum membership page lists this company among current members.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.frontiermodelforum.org/membership/",
+          "title": "Membership",
+          "publisher": "Frontier Model Forum",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "microsoft",
+      "to": "frontier-model-forum",
+      "kind": "membership",
+      "amount": null,
+      "date": "2026-12-25",
+      "endDate": null,
+      "summary": "The Frontier Model Forum membership page lists this company among current members.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.frontiermodelforum.org/membership/",
+          "title": "Membership",
+          "publisher": "Frontier Model Forum",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "openai",
+      "to": "frontier-model-forum",
+      "kind": "membership",
+      "amount": null,
+      "date": "2026-12-25",
+      "endDate": null,
+      "summary": "The Frontier Model Forum membership page lists this company among current members.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.frontiermodelforum.org/membership/",
+          "title": "Membership",
+          "publisher": "Frontier Model Forum",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "nvidia",
+      "to": "frontier-model-forum",
+      "kind": "membership",
+      "amount": null,
+      "date": "2026-12-25",
+      "endDate": null,
+      "summary": "The Frontier Model Forum membership page lists this company among current members.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.frontiermodelforum.org/membership/",
+          "title": "Membership",
+          "publisher": "Frontier Model Forum",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "a16z",
+      "to": "american-innovators-network",
+      "kind": "membership",
+      "amount": null,
+      "date": "2026-12-25",
+      "endDate": null,
+      "summary": "The American Innovators Network archived partners page displays this organization's logo among partners.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20260824201051/https://americaninnovatorsnetwork.com/partners/",
+          "title": "Our Partners (archived)",
+          "publisher": "American Innovators Network",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "scale-ai",
+      "to": "american-innovators-network",
+      "kind": "membership",
+      "amount": null,
+      "date": "2026-12-25",
+      "endDate": null,
+      "summary": "The American Innovators Network archived partners page displays this organization's logo among partners.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20260824201051/https://americaninnovatorsnetwork.com/partners/",
+          "title": "Our Partners (archived)",
+          "publisher": "American Innovators Network",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "y-combinator",
+      "to": "american-innovators-network",
+      "kind": "membership",
+      "amount": null,
+      "date": "2026-12-25",
+      "endDate": null,
+      "summary": "The American Innovators Network archived partners page displays this organization's logo among partners.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20260824201051/https://americaninnovatorsnetwork.com/partners/",
+          "title": "Our Partners (archived)",
+          "publisher": "American Innovators Network",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "microsoft",
+      "to": "us-chamber",
+      "kind": "board",
+      "amount": null,
+      "date": "2026-11-14",
+      "endDate": null,
+      "summary": "The U.S. Chamber board page lists Fred Humphries, Jr., Corporate Vice President of U.S. Government Affairs at Microsoft Corporation, among directors.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20261114230819/https://www.uschamber.com/about/governance/board-of-directors",
+          "title": "U.S. Chamber Board of Directors (archived)",
+          "publisher": "U.S. Chamber of Commerce",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "amazon",
+      "to": "us-chamber",
+      "kind": "board",
+      "amount": null,
+      "date": "2026-11-14",
+      "endDate": null,
+      "summary": "The U.S. Chamber board page lists Brian Huseman, Vice President, Public Policy and Community Engagement at Amazon, among directors.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20261114230819/https://www.uschamber.com/about/governance/board-of-directors",
+          "title": "U.S. Chamber Board of Directors (archived)",
+          "publisher": "U.S. Chamber of Commerce",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "meta-platforms",
+      "to": "us-chamber",
+      "kind": "board",
+      "amount": null,
+      "date": "2026-11-14",
+      "endDate": null,
+      "summary": "The U.S. Chamber board page lists Erin Egan, Chief Privacy Officer at Meta Platforms, Inc., among directors.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20261114230819/https://www.uschamber.com/about/governance/board-of-directors",
+          "title": "U.S. Chamber Board of Directors (archived)",
+          "publisher": "U.S. Chamber of Commerce",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "ibm",
+      "to": "us-chamber",
+      "kind": "board",
+      "amount": null,
+      "date": "2026-11-14",
+      "endDate": null,
+      "summary": "The U.S. Chamber board page lists Anne E. Robinson, Senior Vice President and Chief Legal Officer at IBM, among directors.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20261114230819/https://www.uschamber.com/about/governance/board-of-directors",
+          "title": "U.S. Chamber Board of Directors (archived)",
+          "publisher": "U.S. Chamber of Commerce",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "a16z",
+      "to": "leading-the-future",
+      "kind": "funding",
+      "amount": 25000000,
+      "date": "2025-08-22",
+      "endDate": null,
+      "summary": "FEC records show A16Z Capital Management LLC contributed $25,000,000 to Leading the Future on 2025-08-22.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://api.open.fec.gov/v1/schedules/schedule_a/?api_key=DEMO_KEY&committee_id=C00916114&per_page=20&sort=-contribution_receipt_amount&two_year_transaction_period=2026",
+          "title": "FEC Schedule A receipts for committee C00916114",
+          "publisher": "Federal Election Commission",
+          "date": "2026-12-25",
+          "kind": "primary"
+        },
+        {
+          "url": "https://docquery.fec.gov/pdf/490/202601309794816490/202601309794816490_000006.pdf",
+          "title": "LEADING THE FUTURE Schedule A itemized receipts, year-end 2025",
+          "publisher": "Federal Election Commission",
+          "date": "2026-01-30",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "a16z",
+      "to": "leading-the-future",
+      "kind": "funding",
+      "amount": 25000000,
+      "date": "2026-02-11",
+      "endDate": null,
+      "summary": "FEC records show A16Z Capital Management LLC contributed $25,000,000 to Leading the Future on 2026-02-11.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://api.open.fec.gov/v1/schedules/schedule_a/?api_key=DEMO_KEY&committee_id=C00916114&per_page=20&sort=-contribution_receipt_amount&two_year_transaction_period=2026",
+          "title": "FEC Schedule A receipts for committee C00916114",
+          "publisher": "Federal Election Commission",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "greg-brockman",
+      "to": "leading-the-future",
+      "kind": "funding",
+      "amount": 12500000,
+      "date": "2025-09-12",
+      "endDate": null,
+      "summary": "An FEC Schedule A filing lists a $12,500,000 contribution from Greg Brockman to Leading the Future on 2025-09-12, with employer OpenAI.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://docquery.fec.gov/pdf/490/202601309794816490/202601309794816490_000006.pdf",
+          "title": "LEADING THE FUTURE Schedule A itemized receipts, year-end 2025",
+          "publisher": "Federal Election Commission",
+          "date": "2026-01-30",
+          "kind": "primary"
+        },
+        {
+          "url": "https://api.open.fec.gov/v1/schedules/schedule_a/?api_key=DEMO_KEY&committee_id=C00916114&per_page=20&sort=-contribution_receipt_amount&two_year_transaction_period=2026",
+          "title": "FEC Schedule A receipts for committee C00916114",
+          "publisher": "Federal Election Commission",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "anna-brockman",
+      "to": "leading-the-future",
+      "kind": "funding",
+      "amount": 12500000,
+      "date": "2025-09-12",
+      "endDate": null,
+      "summary": "An FEC Schedule A filing lists a $12,500,000 contribution from Anna Brockman to Leading the Future on 2025-09-12.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://docquery.fec.gov/pdf/490/202601309794816490/202601309794816490_000006.pdf",
+          "title": "LEADING THE FUTURE Schedule A itemized receipts, year-end 2025",
+          "publisher": "Federal Election Commission",
+          "date": "2026-01-30",
+          "kind": "primary"
+        },
+        {
+          "url": "https://api.open.fec.gov/v1/schedules/schedule_a/?api_key=DEMO_KEY&committee_id=C00916114&per_page=20&sort=-contribution_receipt_amount&two_year_transaction_period=2026",
+          "title": "FEC Schedule A receipts for committee C00916114",
+          "publisher": "Federal Election Commission",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "marc-andreessen",
+      "to": "leading-the-future",
+      "kind": "funding",
+      "amount": 12500000,
+      "date": "2025-08-22",
+      "endDate": null,
+      "summary": "FEC records list Marc Andreessen contributions as memo items associated with the A16Z Capital Management contributions to Leading the Future.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://api.open.fec.gov/v1/schedules/schedule_a/?api_key=DEMO_KEY&committee_id=C00916114&per_page=20&sort=-contribution_receipt_amount&two_year_transaction_period=2026",
+          "title": "FEC Schedule A receipts for committee C00916114",
+          "publisher": "Federal Election Commission",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "ben-horowitz",
+      "to": "leading-the-future",
+      "kind": "funding",
+      "amount": 12500000,
+      "date": "2025-08-22",
+      "endDate": null,
+      "summary": "FEC records list Benjamin Horowitz contributions as memo items associated with the A16Z Capital Management contributions to Leading the Future.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://api.open.fec.gov/v1/schedules/schedule_a/?api_key=DEMO_KEY&committee_id=C00916114&per_page=20&sort=-contribution_receipt_amount&two_year_transaction_period=2026",
+          "title": "FEC Schedule A receipts for committee C00916114",
+          "publisher": "Federal Election Commission",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "perplexity",
+      "to": "leading-the-future",
+      "kind": "funding",
+      "amount": 100000,
+      "date": "2025-08-22",
+      "endDate": null,
+      "summary": "FEC records show Perplex AI Inc. contributed $100,000 to Leading the Future on 2025-08-22.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://api.open.fec.gov/v1/schedules/schedule_a/?api_key=DEMO_KEY&committee_id=C00916114&per_page=20&sort=-contribution_receipt_amount&two_year_transaction_period=2026",
+          "title": "FEC Schedule A receipts for committee C00916114",
+          "publisher": "Federal Election Commission",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "leading-the-future",
+      "to": "think-big",
+      "kind": "funding",
+      "amount": 5000000,
+      "date": "2025-12-15",
+      "endDate": null,
+      "summary": "FEC records show Leading the Future contributed to Think Big, including $5,000,000 on 2025-12-15 and later transfers in 2026.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://api.open.fec.gov/v1/schedules/schedule_a/?api_key=DEMO_KEY&committee_id=C00923417&per_page=20&sort=-contribution_receipt_amount&two_year_transaction_period=2026",
+          "title": "FEC Schedule A receipts for committee C00923417",
+          "publisher": "Federal Election Commission",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "leading-the-future",
+      "to": "american-mission",
+      "kind": "funding",
+      "amount": 5000000,
+      "date": "2025-12-15",
+      "endDate": null,
+      "summary": "FEC records show Leading the Future contributed to American Mission, including $5,000,000 on 2025-12-15 and later transfers in 2026.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://api.open.fec.gov/v1/schedules/schedule_a/?api_key=DEMO_KEY&committee_id=C00916692&per_page=20&sort=-contribution_receipt_amount&two_year_transaction_period=2026",
+          "title": "FEC Schedule A receipts for committee C00916692",
+          "publisher": "Federal Election Commission",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "anthropic",
+      "to": "public-first-action",
+      "kind": "funding",
+      "amount": 20000000,
+      "date": "2026-02-12",
+      "endDate": null,
+      "summary": "Anthropic said it was contributing $20 million to Public First Action.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/news/donate-public-first-action",
+          "title": "Anthropic is donating $20 million to Public First Action",
+          "publisher": "Anthropic",
+          "date": "2026-02-12",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "anthropic",
+      "to": "public-first-action",
+      "kind": "funding",
+      "amount": 20000000,
+      "date": "2026-07-21",
+      "endDate": null,
+      "summary": "Anthropic said it was contributing an additional $20 million to Public First Action, bringing its stated total support to $40 million.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/news/donation-public-first-action",
+          "title": "Anthropic is donating another $20 million to Public First Action",
+          "publisher": "Anthropic",
+          "date": "2026-07-21",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "public-first-action",
+      "to": "public-first-pac",
+      "kind": "funding",
+      "amount": 1000000,
+      "date": "2026-02-24",
+      "endDate": null,
+      "summary": "FEC records show Public First Action Inc. contributed $1,000,000 to the Public First super PAC on 2026-02-24.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://api.open.fec.gov/v1/schedules/schedule_a/?api_key=DEMO_KEY&committee_id=C00930503&per_page=20&sort=-contribution_receipt_amount&two_year_transaction_period=2026",
+          "title": "FEC Schedule A receipts for committee C00930503",
+          "publisher": "Federal Election Commission",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "dario-amodei",
+      "to": "public-first-pac",
+      "kind": "funding",
+      "amount": 1000000,
+      "date": "2026-05-04",
+      "endDate": null,
+      "summary": "FEC records show Dario Amodei, listed as CEO of Anthropic PBC, contributed $1,000,000 to the Public First super PAC on 2026-05-04.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://api.open.fec.gov/v1/schedules/schedule_a/?api_key=DEMO_KEY&committee_id=C00930503&per_page=20&sort=-contribution_receipt_amount&two_year_transaction_period=2026",
+          "title": "FEC Schedule A receipts for committee C00930503",
+          "publisher": "Federal Election Commission",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "public-first-pac",
+      "to": "jobs-and-democracy-pac",
+      "kind": "funding",
+      "amount": 2000000,
+      "date": "2026-06-12",
+      "endDate": null,
+      "summary": "FEC records show the Public First super PAC contributed to Jobs and Democracy PAC, including $2,000,000 on 2026-06-12.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://api.open.fec.gov/v1/schedules/schedule_a/?api_key=DEMO_KEY&committee_id=C00928374&per_page=20&sort=-contribution_receipt_amount&two_year_transaction_period=2026",
+          "title": "FEC Schedule A receipts for committee C00928374",
+          "publisher": "Federal Election Commission",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "public-first-pac",
+      "to": "defending-our-values-pac",
+      "kind": "funding",
+      "amount": 300000,
+      "date": "2026-02-11",
+      "endDate": null,
+      "summary": "FEC records show the Public First super PAC contributed $300,000 to Defending Our Values PAC on 2026-02-11.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://api.open.fec.gov/v1/schedules/schedule_a/?api_key=DEMO_KEY&committee_id=C00928390&per_page=20&sort=-contribution_receipt_amount&two_year_transaction_period=2026",
+          "title": "FEC Schedule A receipts for committee C00928390",
+          "publisher": "Federal Election Commission",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "public-first-action",
+      "to": "jobs-and-democracy-pac",
+      "kind": "funding",
+      "amount": 3285000,
+      "date": "2026-06-10",
+      "endDate": null,
+      "summary": "FEC records show Public First Action contributed to Jobs and Democracy PAC, including $3,285,000 on 2026-06-10.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://api.open.fec.gov/v1/schedules/schedule_a/?api_key=DEMO_KEY&committee_id=C00928374&per_page=20&sort=-contribution_receipt_amount&two_year_transaction_period=2026",
+          "title": "FEC Schedule A receipts for committee C00928374",
+          "publisher": "Federal Election Commission",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "public-first-action",
+      "to": "defending-our-values-pac",
+      "kind": "funding",
+      "amount": 3000000,
+      "date": "2026-07-16",
+      "endDate": null,
+      "summary": "FEC records show Public First Action contributed to Defending Our Values PAC, including $3,000,000 on 2026-07-16.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://api.open.fec.gov/v1/schedules/schedule_a/?api_key=DEMO_KEY&committee_id=C00928390&per_page=20&sort=-contribution_receipt_amount&two_year_transaction_period=2026",
+          "title": "FEC Schedule A receipts for committee C00928390",
+          "publisher": "Federal Election Commission",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "openai",
+      "to": "leading-the-future",
+      "kind": "affiliation",
+      "amount": null,
+      "date": "2026-06-01",
+      "endDate": null,
+      "summary": "OpenAI said Leading the Future received support from Greg Brockman and Anna Brockman in a personal capacity and that OpenAI does not direct LTF or have visibility into its operations.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://openai.com/index/our-views-on-ai-policy-and-political-advocacy/",
+          "title": "Our views on AI policy and political advocacy",
+          "publisher": "OpenAI",
+          "date": "2026-06-01",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "elon-musk",
+      "to": "fli",
+      "kind": "funding",
+      "amount": null,
+      "date": "2014",
+      "endDate": null,
+      "summary": "FLI says that shortly after its founding in 2014, Elon Musk provided seed funding for an academic grant program in AI safety. The page does not state an amount.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://futureoflife.org/about-us/finances/",
+          "title": "Finances",
+          "publisher": "Future of Life Institute",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "coefficient-giving",
+      "to": "ari",
+      "kind": "funding",
+      "amount": null,
+      "date": "2026-12-25",
+      "endDate": null,
+      "summary": "ARI says it is supported by organizations including Inclusive Abundance Action, Omidyar Network, and Coefficient Giving. The page does not state amounts.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://ari.us/about/",
+          "title": "About Us",
+          "publisher": "Americans for Responsible Innovation",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "microsoft",
+      "to": "openai",
+      "kind": "ownership",
+      "amount": null,
+      "date": "2025-10-28",
+      "endDate": null,
+      "summary": "Microsoft said that after OpenAI's recapitalization it held an investment in OpenAI Group PBC valued at approximately $135 billion, representing roughly 27 percent on an as-converted diluted basis.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312525256310/msft-ex99_2.htm",
+          "title": "Exhibit 99.2: The next chapter of the Microsoft-OpenAI partnership",
+          "publisher": "Microsoft",
+          "date": "2025-10-28",
+          "kind": "primary"
+        },
+        {
+          "url": "https://openai.com/index/next-chapter-of-microsoft-openai-partnership/",
+          "title": "The next chapter of the Microsoft-OpenAI partnership",
+          "publisher": "OpenAI",
+          "date": "2025-10-28",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "amazon",
+      "to": "anthropic",
+      "kind": "ownership",
+      "amount": null,
+      "date": "2023-09-25",
+      "endDate": null,
+      "summary": "Anthropic said Amazon would invest up to $4 billion and take a minority stake; Amazon later said it completed a $4 billion investment and announced further investments.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/news/anthropic-amazon",
+          "title": "Expanding access to safer AI with Amazon",
+          "publisher": "Anthropic",
+          "date": "2023-09-25",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.aboutamazon.com/news/company-news/amazon-anthropic-ai-investment",
+          "title": "Amazon completes $4B Anthropic investment to advance generative AI",
+          "publisher": "Amazon",
+          "date": "2024-03-27",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.aboutamazon.com/news/company-news/amazon-invests-additional-5-billion-anthropic-ai",
+          "title": "Amazon announces $5B Anthropic investment, up to $20B more",
+          "publisher": "Amazon",
+          "date": "2026-04-20",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "amazon",
+      "to": "anthropic",
+      "kind": "funding",
+      "amount": 5000000000,
+      "date": "2026-04-20",
+      "endDate": null,
+      "summary": "Amazon said it would invest $5 billion in Anthropic and up to an additional $20 billion, in addition to $8 billion previously invested.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.aboutamazon.com/news/company-news/amazon-invests-additional-5-billion-anthropic-ai",
+          "title": "Amazon announces $5B Anthropic investment, up to $20B more",
+          "publisher": "Amazon",
+          "date": "2026-04-20",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "google",
+      "to": "anthropic",
+      "kind": "ownership",
+      "amount": 10000000000,
+      "date": "2026-05",
+      "endDate": null,
+      "summary": "Anthropic's S-1/A describes note-purchase agreements with Google and states that Google invested $10.0 billion in Anthropic's Series H financing in May 2026.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026068676/anthropicpbc-sx1ax1.htm",
+          "title": "Anthropic, PBC Form S-1/A",
+          "publisher": "Anthropic",
+          "date": "2026-11-02",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "softbank",
+      "to": "openai",
+      "kind": "funding",
+      "amount": 2200000000,
+      "date": "2024-09",
+      "endDate": null,
+      "summary": "SoftBank said it had invested USD 2.2 billion in OpenAI through SoftBank Vision Fund 2 since September 2024 and agreed to follow-on investments of up to USD 40.0 billion.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://group.softbank/en/news/press/20250401",
+          "title": "Announcement Regarding Follow-on Investments in OpenAI",
+          "publisher": "SoftBank Group",
+          "date": "2025-04-01",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "softbank",
+      "to": "openai",
+      "kind": "ownership",
+      "amount": null,
+      "date": "2025-04-01",
+      "endDate": null,
+      "summary": "SoftBank's April 2025 announcement describes follow-on investments in OpenAI and names OpenAI as a partner; the release does not state a post-transaction ownership percentage.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://group.softbank/en/news/press/20250401",
+          "title": "Announcement Regarding Follow-on Investments in OpenAI",
+          "publisher": "SoftBank Group",
+          "date": "2025-04-01",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "greg-brockman",
+      "to": "openai",
+      "kind": "employment",
+      "amount": null,
+      "date": "2025-09-12",
+      "endDate": null,
+      "summary": "An FEC filing lists Greg Brockman's employer as OpenAI and occupation as president and co-founder.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://docquery.fec.gov/pdf/490/202601309794816490/202601309794816490_000006.pdf",
+          "title": "LEADING THE FUTURE Schedule A itemized receipts, year-end 2025",
+          "publisher": "Federal Election Commission",
+          "date": "2026-01-30",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "sam-altman",
+      "to": "openai",
+      "kind": "employment",
+      "amount": null,
+      "date": "2025-04-01",
+      "endDate": null,
+      "summary": "SoftBank's investment announcement names Sam Altman as CEO of OpenAI.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://group.softbank/en/news/press/20250401",
+          "title": "Announcement Regarding Follow-on Investments in OpenAI",
+          "publisher": "SoftBank Group",
+          "date": "2025-04-01",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "dario-amodei",
+      "to": "anthropic",
+      "kind": "employment",
+      "amount": null,
+      "date": "2026-05-04",
+      "endDate": null,
+      "summary": "FEC records list Dario Amodei's employer as Anthropic PBC and occupation as CEO.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://api.open.fec.gov/v1/schedules/schedule_a/?api_key=DEMO_KEY&committee_id=C00930503&per_page=20&sort=-contribution_receipt_amount&two_year_transaction_period=2026",
+          "title": "FEC Schedule A receipts for committee C00930503",
+          "publisher": "Federal Election Commission",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "marc-andreessen",
+      "to": "a16z",
+      "kind": "employment",
+      "amount": null,
+      "date": "2025-08-22",
+      "endDate": null,
+      "summary": "FEC records list Marc Andreessen's employer as Andreessen Horowitz and occupation as co-founder.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://api.open.fec.gov/v1/schedules/schedule_a/?api_key=DEMO_KEY&committee_id=C00916114&per_page=20&sort=-contribution_receipt_amount&two_year_transaction_period=2026",
+          "title": "FEC Schedule A receipts for committee C00916114",
+          "publisher": "Federal Election Commission",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "ben-horowitz",
+      "to": "a16z",
+      "kind": "employment",
+      "amount": null,
+      "date": "2025-08-22",
+      "endDate": null,
+      "summary": "FEC records list Benjamin Horowitz's employer as Andreessen Horowitz and occupation as cofounder and GP.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://api.open.fec.gov/v1/schedules/schedule_a/?api_key=DEMO_KEY&committee_id=C00916114&per_page=20&sort=-contribution_receipt_amount&two_year_transaction_period=2026",
+          "title": "FEC Schedule A receipts for committee C00916114",
+          "publisher": "Federal Election Commission",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "brad-carson",
+      "to": "ari",
+      "kind": "employment",
+      "amount": null,
+      "date": "2023",
+      "endDate": null,
+      "summary": "ARI says it was founded by Brad Carson, who serves as president.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://ari.us/about/",
+          "title": "About Us",
+          "publisher": "Americans for Responsible Innovation",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "sneha-revanur",
+      "to": "encode",
+      "kind": "employment",
+      "amount": null,
+      "date": "2026-12-25",
+      "endDate": null,
+      "summary": "Encode lists Sneha Revanur as founder and president.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://encodeai.org/who-we-are",
+          "title": "Who we are",
+          "publisher": "Encode",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "brad-carson",
+      "to": "ari",
+      "kind": "affiliation",
+      "amount": null,
+      "date": "2026-12-25",
+      "endDate": null,
+      "summary": "ARI identifies Brad Carson as president.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://ari.us/about/",
+          "title": "About Us",
+          "publisher": "Americans for Responsible Innovation",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "omidyar-network",
+      "to": "ari",
+      "kind": "funding",
+      "amount": null,
+      "date": "2026-12-25",
+      "endDate": null,
+      "summary": "ARI says it is supported by Omidyar Network, among other organizations. The page does not state an amount.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://ari.us/about/",
+          "title": "About Us",
+          "publisher": "Americans for Responsible Innovation",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "spacexsi",
+      "to": "frontier-model-forum",
+      "kind": "membership",
+      "amount": null,
+      "date": "2026-12-25",
+      "endDate": null,
+      "summary": "The Frontier Model Forum membership page lists SpaceXSI among current members. The page uses the name SpaceXSI.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.frontiermodelforum.org/membership/",
+          "title": "Membership",
+          "publisher": "Frontier Model Forum",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "a16z",
+      "to": "openai",
+      "kind": "ownership",
+      "amount": null,
+      "date": "2026-12-25",
+      "endDate": null,
+      "summary": "Andreessen Horowitz's investment list includes OpenAI among investments made in vehicles managed by a16z. The page does not state the size of the stake.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://a16z.com/investment-list/",
+          "title": "Investment List",
+          "publisher": "Andreessen Horowitz",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "a16z",
+      "to": "xai",
+      "kind": "ownership",
+      "amount": null,
+      "date": "2026-12-25",
+      "endDate": null,
+      "summary": "Andreessen Horowitz's investment list includes xAI among investments made in vehicles managed by a16z. The page does not state the size of the stake.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://a16z.com/investment-list/",
+          "title": "Investment List",
+          "publisher": "Andreessen Horowitz",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "chris-lehane",
+      "to": "openai",
+      "kind": "employment",
+      "amount": null,
+      "date": "2026-09-09",
+      "endDate": null,
+      "summary": "An OpenAI post bylines Chris Lehane as Chief Global Affairs Officer at OpenAI.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://openai.com/index/ai-policy-window/",
+          "title": "The AI policy window is open. We need to act.",
+          "publisher": "OpenAI",
+          "date": "2026-09-09",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "jack-clark",
+      "to": "anthropic",
+      "kind": "employment",
+      "amount": null,
+      "date": "2026-12-25",
+      "endDate": null,
+      "summary": "Jack Clark's biography page says he is co-founder and head of policy of Anthropic.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://jack-clark.net/about/",
+          "title": "About",
+          "publisher": "Import AI",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "david-sacks",
+      "to": "white-house",
+      "kind": "employment",
+      "amount": null,
+      "date": "2025-07-23",
+      "endDate": null,
+      "summary": "A White House release identifies David Sacks as AI and Crypto Czar.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.whitehouse.gov/releases/2025/07/white-house-unveils-americas-ai-action-plan/",
+          "title": "White House Unveils America's AI Action Plan",
+          "publisher": "The White House",
+          "date": "2025-07-23",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "michael-kratsios",
+      "to": "ostp",
+      "kind": "employment",
+      "amount": null,
+      "date": "2026-12-25",
+      "endDate": null,
+      "summary": "The White House OSTP page identifies Michael Kratsios as director of the Office of Science and Technology Policy.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.whitehouse.gov/ostp/michael-kratsios/",
+          "title": "The Director",
+          "publisher": "The White House",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "sriram-krishnan",
+      "to": "white-house",
+      "kind": "former-employment",
+      "amount": null,
+      "date": "2026-12-25",
+      "endDate": null,
+      "summary": "Sriram Krishnan's about page says he was the Senior Policy Advisor for AI at the White House.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://sriramk.com/about.html",
+          "title": "About",
+          "publisher": "sriramk.com",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "sriram-krishnan",
+      "to": "a16z",
+      "kind": "former-employment",
+      "amount": null,
+      "date": "2026-12-25",
+      "endDate": null,
+      "summary": "Sriram Krishnan's about page says he previously held roles at a16z.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://sriramk.com/about.html",
+          "title": "About",
+          "publisher": "sriramk.com",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "chris-stewart",
+      "to": "public-first-action",
+      "kind": "affiliation",
+      "amount": null,
+      "date": "2025-11-25",
+      "endDate": null,
+      "summary": "Public First Action's announcement says Chris Stewart and Brad Carson announced plans to form the organization.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://publicfirstaction.us/news/chris-stewart-brad-carson-announce-new-organization-and-bipartisan-super-pacs-to-support-ai-safeguards",
+          "title": "Chris Stewart, Brad Carson Announce New Organization and Bipartisan Super PACs to Support AI Safeguards",
+          "publisher": "Public First Action",
+          "date": "2025-11-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "brad-carson",
+      "to": "public-first-action",
+      "kind": "affiliation",
+      "amount": null,
+      "date": "2025-11-25",
+      "endDate": null,
+      "summary": "Public First Action's announcement says Brad Carson and Chris Stewart announced plans to form the organization.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://publicfirstaction.us/news/chris-stewart-brad-carson-announce-new-organization-and-bipartisan-super-pacs-to-support-ai-safeguards",
+          "title": "Chris Stewart, Brad Carson Announce New Organization and Bipartisan Super PACs to Support AI Safeguards",
+          "publisher": "Public First Action",
+          "date": "2025-11-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "zac-moffatt",
+      "to": "leading-the-future",
+      "kind": "affiliation",
+      "amount": null,
+      "date": "2025",
+      "endDate": null,
+      "summary": "Stagwell's biography says Zac Moffatt co-launched Leading the Future in 2025.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.stagwellglobal.com/people/zac-moffatt/",
+          "title": "Zac Moffatt",
+          "publisher": "Stagwell",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "meta-platforms",
+      "to": "american-technology-excellence-project",
+      "kind": "funding",
+      "amount": null,
+      "date": "2025-09-23",
+      "endDate": null,
+      "summary": "Axios reported that Meta launched the American Technology Excellence Project and that a Meta spokesperson said the company was investing in the tens of millions. The report does not give a precise amount.",
+      "confidence": "reported",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20250923151107/https://www.axios.com/2025/09/23/meta-superpac-ai-regulation",
+          "title": "Exclusive: Meta launches super PAC to fight AI regulation",
+          "publisher": "Axios",
+          "date": "2025-09-23",
+          "kind": "news"
+        }
+      ]
+    },
+    {
+      "from": "meta-platforms",
+      "to": "mobilizing-economic-transformation",
+      "kind": "affiliation",
+      "amount": null,
+      "date": "2025-08-26",
+      "endDate": null,
+      "summary": "Politico reported that Meta planned to launch Mobilizing Economic Transformation Across (Meta) California. The report described an initial spending commitment as imprecise.",
+      "confidence": "reported",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20250826162220/https://www.politico.com/news/2025/08/26/exclusive-meta-to-launch-california-super-pac-focused-on-ai-00524989",
+          "title": "Meta to launch California super PAC focused on AI",
+          "publisher": "Politico",
+          "date": "2025-08-26",
+          "kind": "news"
+        }
+      ]
+    },
+    {
+      "from": "cais-action-fund",
+      "to": "cais",
+      "kind": "affiliation",
+      "amount": null,
+      "date": "2026-12-25",
+      "endDate": null,
+      "summary": "The Action Fund homepage identifies the organization as the Center for AI Safety (CAIS) Action Fund.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://action.safe.ai/",
+          "title": "Center for AI Safety Action Fund",
+          "publisher": "Center for AI Safety Action Fund",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "from": "anthropic",
+      "to": "iti",
+      "kind": "former-membership",
+      "amount": null,
+      "date": "2026-12-26",
+      "endDate": null,
+      "summary": "ITI's member page, accessed 2026-12-26, does not list Anthropic. The page does list Amazon, Google, Microsoft, Meta and Nvidia. The page does not say when or why Anthropic stopped being listed.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.itic.org/about/membership/iti-members",
+          "title": "ITI Members",
+          "publisher": "Information Technology Industry Council",
+          "date": "2026-12-26",
+          "kind": "primary"
+        }
+      ]
+    }
+  ],
+  "disagreements": [
+    {
+      "entity": "anthropic",
+      "organization": "iti",
+      "issue": "export-controls",
+      "date": "2026-09-08",
+      "summary": "Axios reported that Anthropic was ending its ITI membership because it supported three chip-export bills that ITI had urged Congress to remove from the defense bill. An ITI spokesperson, as quoted by Axios, said Anthropic cited the membership's consensus against advancing those bills.",
+      "confidence": "reported",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20261115181027/https://www.axios.com/2026/09/08/anthropic-breaks-tech-group-chips",
+          "title": "Scoop: Anthropic breaks from major tech group over chips",
+          "publisher": "Axios",
+          "date": "2026-09-08",
+          "kind": "news"
+        }
+      ],
+      "review": true
+    }
+  ],
+  "positions": [
+    {
+      "entity": "ari",
+      "issue": "preemption",
+      "stance": "oppose",
+      "date": "2026-12-25",
+      "summary": "ARI recommends opposing preemption of state AI rules until strong federal guardrails exist.",
+      "quote": "Oppose pre-emption of state-level AI regulations until and unless strong federal guardrails provide adequate safeguards.",
+      "speaker": null,
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://ari.us/our-priorities/",
+          "title": "Our Priorities",
+          "publisher": "Americans for Responsible Innovation",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "ari",
+      "issue": "export-controls",
+      "stance": "support",
+      "date": "2026-12-25",
+      "summary": "ARI recommends strengthening U.S. export controls on advanced semiconductors and model weights.",
+      "quote": "Strengthen the US export control regime on advanced semiconductors and model weights to prevent China from developing and disseminating advanced AI capabilities.",
+      "speaker": null,
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://ari.us/our-priorities/",
+          "title": "Our Priorities",
+          "publisher": "Americans for Responsible Innovation",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "ari",
+      "issue": "copyright",
+      "stance": "oppose",
+      "date": "2026-12-25",
+      "summary": "ARI recommends allowing creators to opt out of having their work included in AI training datasets.",
+      "quote": "Allow content creators to quickly and easily opt out of having their work product included in datasets used to train AI models.",
+      "speaker": null,
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://ari.us/our-priorities/",
+          "title": "Our Priorities",
+          "publisher": "Americans for Responsible Innovation",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "ari",
+      "issue": "data-centers",
+      "stance": "support",
+      "date": "2026-12-25",
+      "summary": "ARI recommends permitting reform to make it easier to build data centers and related energy production.",
+      "quote": "Reform our permitting system to make it easier to build our data centers and the energy production needed to power the AI revolution.",
+      "speaker": null,
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://ari.us/our-priorities/",
+          "title": "Our Priorities",
+          "publisher": "Americans for Responsible Innovation",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "ari",
+      "issue": "kids-safety",
+      "stance": "support",
+      "date": "2026-12-25",
+      "summary": "ARI recommends requiring disclosure when automated systems such as chatbots impersonate humans.",
+      "quote": "Promote public trust by requiring disclosure when automated systems (e.g. chatbots) impersonate humans.",
+      "speaker": null,
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://ari.us/our-priorities/",
+          "title": "Our Priorities",
+          "publisher": "Americans for Responsible Innovation",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "ari",
+      "issue": "safety-requirements",
+      "stance": "support",
+      "date": "2026-12-25",
+      "summary": "ARI's priorities page calls for a governance framework; its about page says the mission is to help policymakers develop a framework that protects the public while fostering innovation.",
+      "quote": "Help U.S. policymakers develop a thoughtful governance framework for rapidly advancing technologies that protects the public from harm while continuing to foster innovation.",
+      "speaker": null,
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://ari.us/about/",
+          "title": "About Us",
+          "publisher": "Americans for Responsible Innovation",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "technet",
+      "issue": "copyright",
+      "stance": "support",
+      "date": "2026-01",
+      "summary": "TechNet's 2026 federal principles say existing copyright principles, including fair use, should continue to apply to AI training.",
+      "quote": "Federal agencies should reaffirm that existing copyright principles — particularly the fair use doctrine — remain technology-neutral and continue to apply when AI systems use data for transformative purposes such as model training, research, or model evaluation.",
+      "speaker": null,
+      "target": "2026 TechNet Federal Policy Principles",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20260126181540/https://www.technet.org/wp-content/uploads/2026/01/2026-TechNet-Federal-Policy-Principles.pdf",
+          "title": "2026 TechNet Federal Policy Principles (archived)",
+          "publisher": "TechNet",
+          "date": "2026-01",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "technet",
+      "issue": "evaluation-auditing",
+      "stance": "conditional",
+      "date": "2026-01",
+      "summary": "TechNet says any AI audit requirements should be reasonable, outcome-based, and focused on systems deployed in the market.",
+      "quote": "Any proposed AI audit requirements need to be reasonable, outcome-based, and focused on AI-based systems that are deployed in the market.",
+      "speaker": null,
+      "target": "2026 TechNet Federal Policy Principles",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20260126181540/https://www.technet.org/wp-content/uploads/2026/01/2026-TechNet-Federal-Policy-Principles.pdf",
+          "title": "2026 TechNet Federal Policy Principles (archived)",
+          "publisher": "TechNet",
+          "date": "2026-01",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "technet",
+      "issue": "privacy",
+      "stance": "support",
+      "date": "2026-01",
+      "summary": "TechNet says it supports federal privacy frameworks with organizational accountability and consumer privacy rights.",
+      "quote": "Reasonable frameworks that set out organizational accountability as well as clear privacy rights for consumers, including rights to access, correct, delete, and port their data with reasonable limitations that take into account technical and privacy limitations.",
+      "speaker": null,
+      "target": "2026 TechNet Federal Policy Principles",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20260126181540/https://www.technet.org/wp-content/uploads/2026/01/2026-TechNet-Federal-Policy-Principles.pdf",
+          "title": "2026 TechNet Federal Policy Principles (archived)",
+          "publisher": "TechNet",
+          "date": "2026-01",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "technet",
+      "issue": "preemption",
+      "stance": "support",
+      "date": "2026-01",
+      "summary": "TechNet's 2026 principles call for federal preemption of state AI laws alongside a risk-based approach.",
+      "quote": "A consistent risk-based approach, accompanied by federal preemption of state laws and regulations, is needed to provide clear national guidance and to prevent a patchwork of differing state laws that could impede innovation and progress.",
+      "speaker": null,
+      "target": "2026 TechNet Federal Policy Principles",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20260126181540/https://www.technet.org/wp-content/uploads/2026/01/2026-TechNet-Federal-Policy-Principles.pdf",
+          "title": "2026 TechNet Federal Policy Principles (archived)",
+          "publisher": "TechNet",
+          "date": "2026-01",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "technet",
+      "issue": "safety-requirements",
+      "stance": "conditional",
+      "date": "2026-01",
+      "summary": "TechNet says policymakers should leverage existing laws and adopt a risk-based approach, and that disclosure requirements should apply only to high-risk applications lacking existing regulatory structure.",
+      "quote": "Regulations requiring enhanced disclosures for users or regulators should apply only to high- risk applications that lack existing regulatory structure",
+      "speaker": null,
+      "target": "2026 TechNet Federal Policy Principles",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20260126181540/https://www.technet.org/wp-content/uploads/2026/01/2026-TechNet-Federal-Policy-Principles.pdf",
+          "title": "2026 TechNet Federal Policy Principles (archived)",
+          "publisher": "TechNet",
+          "date": "2026-01",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "us-chamber",
+      "issue": "preemption",
+      "stance": "support",
+      "date": "2026",
+      "summary": "The Chamber's 2026 technology priorities say Congress should prevent states from enacting sweeping AI laws that affect other states.",
+      "quote": "Congress must pass legislation that prevents states from doing Congress’s job and enacting sweeping AI laws that impact other states.",
+      "speaker": null,
+      "target": "U.S. Chamber Technology Priorities - 2026",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20260216015415/https://www.uschamber.com/program/chamber-technology-engagement-center/priorities-2026",
+          "title": "U.S. Chamber Technology Priorities - 2026 (archived)",
+          "publisher": "U.S. Chamber of Commerce",
+          "date": "2026",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "us-chamber",
+      "issue": "licensing",
+      "stance": "oppose",
+      "date": "2026",
+      "summary": "The Chamber says Congress should resist top-down regulations that require permission to innovate.",
+      "quote": "Congress should draw upon the lessons and conditions that enabled the digital internet-based economy to flourish and resist the urge to implement top-down and one-size fits-all regulations that require permission to innovate.",
+      "speaker": null,
+      "target": "U.S. Chamber Technology Priorities - 2026",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20260216015415/https://www.uschamber.com/program/chamber-technology-engagement-center/priorities-2026",
+          "title": "U.S. Chamber Technology Priorities - 2026 (archived)",
+          "publisher": "U.S. Chamber of Commerce",
+          "date": "2026",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "us-chamber",
+      "issue": "open-source",
+      "stance": "support",
+      "date": "2026",
+      "summary": "The Chamber says policymakers should recognize the value of open-source AI and refrain from new regulations that inhibit its development and distribution.",
+      "quote": "Policymakers should take a balanced view to recognize the value of open-source AI and refrain from enacting new regulations that inhibit its development and distribution.",
+      "speaker": null,
+      "target": "U.S. Chamber Technology Priorities - 2026",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20260216015415/https://www.uschamber.com/program/chamber-technology-engagement-center/priorities-2026",
+          "title": "U.S. Chamber Technology Priorities - 2026 (archived)",
+          "publisher": "U.S. Chamber of Commerce",
+          "date": "2026",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "us-chamber",
+      "issue": "privacy",
+      "stance": "support",
+      "date": "2026",
+      "summary": "The Chamber says Congress must pass national privacy legislation.",
+      "quote": "Congress must pass national privacy legislation that protects all Americans equally.",
+      "speaker": null,
+      "target": "U.S. Chamber Technology Priorities - 2026",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20260216015415/https://www.uschamber.com/program/chamber-technology-engagement-center/priorities-2026",
+          "title": "U.S. Chamber Technology Priorities - 2026 (archived)",
+          "publisher": "U.S. Chamber of Commerce",
+          "date": "2026",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "us-chamber",
+      "issue": "data-centers",
+      "stance": "support",
+      "date": "2026",
+      "summary": "The Chamber's 2026 priorities include defending data centers and describing them as vital to AI leadership.",
+      "quote": "Defending Data Centers Data centers power everything from e-commerce, payment systems, social media, and entertainment.",
+      "speaker": null,
+      "target": "U.S. Chamber Technology Priorities - 2026",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20260216015415/https://www.uschamber.com/program/chamber-technology-engagement-center/priorities-2026",
+          "title": "U.S. Chamber Technology Priorities - 2026 (archived)",
+          "publisher": "U.S. Chamber of Commerce",
+          "date": "2026",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "us-chamber",
+      "issue": "safety-requirements",
+      "stance": "oppose",
+      "date": "2026",
+      "summary": "The Chamber says governments should rely on existing laws and voluntary standards rather than one-size-fits-all AI rules.",
+      "quote": "Instead, the federal and state governments should rely upon existing laws and voluntary standards to combat harms facilitated by AI such as fraud.",
+      "speaker": null,
+      "target": "U.S. Chamber Technology Priorities - 2026",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20260216015415/https://www.uschamber.com/program/chamber-technology-engagement-center/priorities-2026",
+          "title": "U.S. Chamber Technology Priorities - 2026 (archived)",
+          "publisher": "U.S. Chamber of Commerce",
+          "date": "2026",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "siia",
+      "issue": "privacy",
+      "stance": "support",
+      "date": "2026-01",
+      "summary": "SIIA's CHAT SAFE principles say Congress should first pass a comprehensive consumer privacy bill.",
+      "quote": "While we believe that Congress, first and foremost, needs to pass a comprehensive consumer privacy bill to ensure privacy protections for all Americans and that could address AI including chatbots, we do understand the additional interest in policies targeting AI chatbots.",
+      "speaker": null,
+      "target": "CHAT SAFE Principles",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.siia.net/wp-content/uploads/2026/01/CHAT-SAFE.pdf",
+          "title": "CHAT SAFE Principles",
+          "publisher": "Software & Information Industry Association",
+          "date": "2026-01",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "siia",
+      "issue": "kids-safety",
+      "stance": "conditional",
+      "date": "2026-08-05",
+      "summary": "SIIA told the Senate Commerce Committee it shares the goal of protecting minors but is concerned that certain CHATBOT Act provisions would undermine that goal.",
+      "quote": "SIIA shares the Committee’s critical goal of protecting minors from harmful online content and ensuring safe digital environments. We are concerned that certain provisions of the CHATBOT Act will undermine those efforts and introduce unintended consequences.",
+      "speaker": null,
+      "target": "S. 4407 CHATBOT Act",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.siia.net/wp-content/uploads/2026/08/SIIA-Letter-to-Senate-Commerce-on-CHATBOT-Act.pdf",
+          "title": "SIIA Letter to Senate Commerce on CHATBOT Act",
+          "publisher": "Software & Information Industry Association",
+          "date": "2026-08-05",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "siia",
+      "issue": "kids-safety",
+      "stance": "support",
+      "date": "2026-01",
+      "summary": "SIIA's CHAT SAFE principles call for safeguards for companion chatbots, including additional guardrails for known children.",
+      "quote": "Additional guardrails, or reasonable measures to protect, are necessary for certain populations such as known children.",
+      "speaker": null,
+      "target": "CHAT SAFE Principles",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.siia.net/wp-content/uploads/2026/01/CHAT-SAFE.pdf",
+          "title": "CHAT SAFE Principles",
+          "publisher": "Software & Information Industry Association",
+          "date": "2026-01",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "netchoice",
+      "issue": "safety-requirements",
+      "stance": "oppose",
+      "date": "2026-12-25",
+      "summary": "NetChoice says policymakers should not create a complex regulatory scheme for AI and should instead prioritize transparency, accountability, and security.",
+      "quote": "Rather than create a complex, confusing, and burdensome regulatory scheme for AI development, policymakers should prioritize 3 key principles: Transparency Accountability Security",
+      "speaker": null,
+      "target": "Responsible AI Principles",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://netchoice.org/responsible-ai-principles-to-maintain-americas-tech-dominance/",
+          "title": "Responsible AI Principles to Maintain America's Tech Dominance",
+          "publisher": "NetChoice",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "netchoice",
+      "issue": "liability",
+      "stance": "conditional",
+      "date": "2026-12-25",
+      "summary": "NetChoice says AI is a tool subject to existing consumer-protection, privacy, and data-security laws.",
+      "quote": "AI is a tool. Therefore, it is subject to the appropriate existing laws and regulations surrounding consumer protection, privacy, and data security.",
+      "speaker": null,
+      "target": "Responsible AI Principles",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://netchoice.org/responsible-ai-principles-to-maintain-americas-tech-dominance/",
+          "title": "Responsible AI Principles to Maintain America's Tech Dominance",
+          "publisher": "NetChoice",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "netchoice",
+      "issue": "privacy",
+      "stance": "support",
+      "date": "2026-12-25",
+      "summary": "NetChoice's AI principles say AI tools must keep user data secure.",
+      "quote": "Security AI tools must keep user data secure, and sensitive information should not be used for retaining or retraining AI.",
+      "speaker": null,
+      "target": "Responsible AI Principles",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://netchoice.org/responsible-ai-principles-to-maintain-americas-tech-dominance/",
+          "title": "Responsible AI Principles to Maintain America's Tech Dominance",
+          "publisher": "NetChoice",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "iti",
+      "issue": "safety-requirements",
+      "stance": "support",
+      "date": "2026-12-07",
+      "summary": "ITI released a federal frontier AI safety framework that it describes as a targeted, risk-based approach to catastrophic risks.",
+      "quote": "The framework outlines a targeted, risk-based approach for future federal legislation addressing catastrophic risks from frontier AI.",
+      "speaker": null,
+      "target": "ITI federal frontier AI safety framework",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.itic.org/news-events/news-releases/iti-outlines-new-federal-frontier-ai-safety-framework",
+          "title": "ITI Outlines New Federal Frontier AI Safety Framework",
+          "publisher": "Information Technology Industry Council",
+          "date": "2026-12-07",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "iti",
+      "issue": "preemption",
+      "stance": "support",
+      "date": "2026-12-07",
+      "summary": "ITI's framework release says it creates one national approach rather than fragmented state-level regulations.",
+      "quote": "The framework promotes transparency and accountability, leverages technical standards, and creates one national approach rather than fragmented state-level regulations.",
+      "speaker": null,
+      "target": "ITI federal frontier AI safety framework",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.itic.org/news-events/news-releases/iti-outlines-new-federal-frontier-ai-safety-framework",
+          "title": "ITI Outlines New Federal Frontier AI Safety Framework",
+          "publisher": "Information Technology Industry Council",
+          "date": "2026-12-07",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "public-first-action",
+      "issue": "safety-requirements",
+      "stance": "support",
+      "date": "2026-12-25",
+      "summary": "Public First Action says it advances an AI policy agenda supporting safeguards.",
+      "quote": "Public First Action is a bipartisan organization designed to educate Americans on key AI issues and advance an AI policy agenda supporting safeguards.",
+      "speaker": null,
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://publicfirstaction.org/",
+          "title": "Public First Action",
+          "publisher": "Public First Action",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "public-first-action",
+      "issue": "export-controls",
+      "stance": "support",
+      "date": "2026-12-25",
+      "summary": "Public First Action lists strengthening U.S. export controls on advanced semiconductors among its priorities.",
+      "quote": "Public First Action prioritizes issues including safeguards for children, workers, and the public, strengthening US export controls on advanced semiconductors, transparency for leading AI labs, and mitigating major AI risks",
+      "speaker": null,
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://publicfirstaction.org/",
+          "title": "Public First Action",
+          "publisher": "Public First Action",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "public-first-action",
+      "issue": "kids-safety",
+      "stance": "support",
+      "date": "2026-12-25",
+      "summary": "Public First Action lists safeguards for children among its priority issues.",
+      "quote": "Public First Action prioritizes issues including safeguards for children, workers, and the public, strengthening US export controls on advanced semiconductors, transparency for leading AI labs, and mitigating major AI risks",
+      "speaker": null,
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://publicfirstaction.org/",
+          "title": "Public First Action",
+          "publisher": "Public First Action",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "public-first-action",
+      "issue": "preemption",
+      "stance": "oppose",
+      "date": "2026-12-25",
+      "summary": "Public First Action says it supports state and local AI legislation and opposes federal efforts to freeze state progress without adequate federal safeguards.",
+      "quote": "Public First Action strongly supports the work of state and local legislatures to address emerging AI issues and opposes federal efforts to freeze state progress without adequate federal safeguards.",
+      "speaker": null,
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://publicfirstaction.org/",
+          "title": "Public First Action",
+          "publisher": "Public First Action",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "anthropic",
+      "issue": "safety-requirements",
+      "stance": "support",
+      "date": "2026-02-12",
+      "summary": "Anthropic wrote that it agrees the government is not doing enough to regulate the use of AI, in the post announcing its Public First Action contribution.",
+      "quote": "Recent polling finds that 69% of Americans think the government is “not doing enough to regulate the use of AI.” We agree.",
+      "speaker": null,
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/news/donate-public-first-action",
+          "title": "Anthropic is donating $20 million to Public First Action",
+          "publisher": "Anthropic",
+          "date": "2026-02-12",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "anthropic",
+      "issue": "export-controls",
+      "stance": "support",
+      "date": "2026-07-21",
+      "summary": "Anthropic said it supports tightening export controls on advanced chips and semiconductor manufacturing equipment.",
+      "quote": "To ensure continued American AI leadership, we support policy efforts to tighten export controls on advanced chips and semiconductor manufacturing equipment and to curb illicit model access and distillation attacks, so that democracies’ best technologies are not used to advance authoritarian AI.",
+      "speaker": null,
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/news/donation-public-first-action",
+          "title": "Anthropic is donating another $20 million to Public First Action",
+          "publisher": "Anthropic",
+          "date": "2026-07-21",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "anthropic",
+      "issue": "evaluation-auditing",
+      "stance": "support",
+      "date": "2026-07-21",
+      "summary": "Anthropic said frontier developers should submit models that pose catastrophic risk to independent evaluation.",
+      "quote": "Frontier AI developers should have to test models that pose catastrophic risk, be transparent to the public about their findings, submit them to independent evaluation, and maintain a robust security program.",
+      "speaker": null,
+      "target": "Anthropic Advanced AI Framework",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/news/donation-public-first-action",
+          "title": "Anthropic is donating another $20 million to Public First Action",
+          "publisher": "Anthropic",
+          "date": "2026-07-21",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "anthropic",
+      "issue": "preemption",
+      "stance": "conditional",
+      "date": "2026-02-12",
+      "summary": "Anthropic said Public First Action would oppose preemption of state laws unless Congress enacts stronger safeguards.",
+      "quote": "Supporting a robust federal AI governance framework — and opposing preemption of state laws unless Congress enacts stronger safeguards",
+      "speaker": null,
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/news/donate-public-first-action",
+          "title": "Anthropic is donating $20 million to Public First Action",
+          "publisher": "Anthropic",
+          "date": "2026-02-12",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "secure-ai-project",
+      "issue": "safety-requirements",
+      "stance": "support",
+      "date": "2026-12-25",
+      "summary": "The Secure AI Project says current transparency laws leave companies to decide how to respond to dangerous capabilities and do not require third-party assessment.",
+      "quote": "However, these are just transparency laws, and companies determine for themselves how they respond in the event of determining that their systems possess dangerous capabilities, as many of them now have.",
+      "speaker": null,
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.secureaiproject.org/about",
+          "title": "About",
+          "publisher": "Secure AI Project",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "secure-ai-project",
+      "issue": "evaluation-auditing",
+      "stance": "support",
+      "date": "2026-12-25",
+      "summary": "The Secure AI Project says none of the cited state laws require a third party to assess whether an AI company's work presents a danger to the public.",
+      "quote": "Moreover, none of these laws require a third party to assess whether an AI company’s work presents a danger to the public, or task a government agency with the responsibility and authority to intervene if and when such a danger exists.",
+      "speaker": null,
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.secureaiproject.org/about",
+          "title": "About",
+          "publisher": "Secure AI Project",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "control-ai",
+      "issue": "licensing",
+      "stance": "support",
+      "date": "2026-12-25",
+      "summary": "ControlAI says it consulted on the first U.S. bill to ban what it calls runaway machine intelligence.",
+      "quote": "In less than two years, we have briefed over 300 congressional offices and consulted on the first bill to ban runaway machine intelligence ever introduced in the U.S. Congress .",
+      "speaker": null,
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://controlai.org/about",
+          "title": "About Us",
+          "publisher": "ControlAI",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "control-ai",
+      "issue": "safety-requirements",
+      "stance": "support",
+      "date": "2026-12-25",
+      "summary": "ControlAI says it works to prevent extinction risk from runaway machine intelligence and has briefed lawmakers on that issue.",
+      "quote": "ControlAI is a non-profit working to prevent the risk of human extinction posed by runaway machine intelligence.",
+      "speaker": null,
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://controlai.org/about",
+          "title": "About Us",
+          "publisher": "ControlAI",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "build-american-ai",
+      "issue": "safety-requirements",
+      "stance": "no-position",
+      "date": "2026-12-25",
+      "summary": "Build American AI's homepage states a pro-innovation mission and does not, on that page, state a position on binding safety duties.",
+      "quote": "Our mission is to advance pro-innovation policies that build trust in technology, boost America’s competitiveness, and ensure U.S. leadership in the transformative technologies of tomorrow.",
+      "speaker": null,
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.buildamericanai.org/",
+          "title": "Build American AI",
+          "publisher": "Build American AI",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "leading-the-future",
+      "issue": "safety-requirements",
+      "stance": "no-position",
+      "date": "2026-12-25",
+      "summary": "Leading the Future's homepage describes support for pro-AI candidates and an AI innovation policy agenda without stating a position on binding safety duties.",
+      "quote": "Leading The Future is focused on advancing a positive, forward-looking agenda for AI innovation in Washington, D.C. and across the states, proactively engaging in the political process by identifying, maintaining, and growing pro-AI candidates in order to support an AI innovation policy agenda at the state and federal level.",
+      "speaker": null,
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://leadingthefuture.com/",
+          "title": "Leading The Future",
+          "publisher": "Leading the Future",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "chamber-of-progress",
+      "issue": "safety-requirements",
+      "stance": "no-position",
+      "date": "2026-12-25",
+      "summary": "Chamber of Progress maintains an artificial intelligence issues page; the fetched page text did not state a clear stance on binding frontier safety duties.",
+      "quote": null,
+      "speaker": null,
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://progresschamber.org/issues/artificial-intelligence/",
+          "title": "Artificial Intelligence",
+          "publisher": "Chamber of Progress",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "cais",
+      "issue": "safety-requirements",
+      "stance": "support",
+      "date": "2026-12-25",
+      "summary": "CAIS says its mission is to reduce societal-scale risks from artificial intelligence.",
+      "quote": "Our mission is to reduce societal-scale risks from artificial intelligence.",
+      "speaker": null,
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://safe.ai/about",
+          "title": "About Us",
+          "publisher": "Center for AI Safety",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "fli",
+      "issue": "safety-requirements",
+      "stance": "support",
+      "date": "2026-12-25",
+      "summary": "FLI's finances page describes AI safety work and says the organization does not accept donations from companies seeking to build artificial general intelligence.",
+      "quote": "FLI does not accept donations from Big Tech, or from companies seeking to build artificial general intelligence.",
+      "speaker": null,
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://futureoflife.org/about-us/finances/",
+          "title": "Finances",
+          "publisher": "Future of Life Institute",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "openai",
+      "issue": "safety-requirements",
+      "stance": "support",
+      "date": "2026-06-01",
+      "summary": "OpenAI said it supports thoughtful regulation, rigorous testing of powerful AI systems, and strong safety standards.",
+      "quote": "We support thoughtful regulation, rigorous testing of powerful AI systems, strong safety standards, public accountability, and broad access to AI’s benefits.",
+      "speaker": null,
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://openai.com/index/our-views-on-ai-policy-and-political-advocacy/",
+          "title": "Our views on AI policy and political advocacy",
+          "publisher": "OpenAI",
+          "date": "2026-06-01",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "openai",
+      "issue": "evaluation-auditing",
+      "stance": "support",
+      "date": "2026-06-01",
+      "summary": "OpenAI said it supports rigorous testing of powerful AI systems.",
+      "quote": "We support thoughtful regulation, rigorous testing of powerful AI systems, strong safety standards, public accountability, and broad access to AI’s benefits.",
+      "speaker": null,
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://openai.com/index/our-views-on-ai-policy-and-political-advocacy/",
+          "title": "Our views on AI policy and political advocacy",
+          "publisher": "OpenAI",
+          "date": "2026-06-01",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "encode",
+      "issue": "safety-requirements",
+      "stance": "support",
+      "date": "2026-12-25",
+      "summary": "Encode says AI can enable bioweapons, hurt children, and erode liberty, and that it fights to make AI work for the American people.",
+      "quote": "We fight to make AI work for the American people.",
+      "speaker": null,
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://encodeai.org/",
+          "title": "Encode AI",
+          "publisher": "Encode",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "eff",
+      "issue": "copyright",
+      "stance": "no-position",
+      "date": "2026-12-25",
+      "summary": "EFF maintains an AI and Fair Use topic page; the fetched issues page lists that topic without stating a single organizational stance in the extracted text.",
+      "quote": null,
+      "speaker": null,
+      "target": "AI and Fair Use",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.eff.org/issues/ai",
+          "title": "Artificial Intelligence",
+          "publisher": "Electronic Frontier Foundation",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "public-citizen",
+      "issue": "privacy",
+      "stance": "support",
+      "date": "2026-12-25",
+      "summary": "Public Citizen's AI topic page includes a call titled Don't Let Big Tech Write Our Digital Privacy Laws.",
+      "quote": "Don’t Let Big Tech Write Our Digital Privacy Laws",
+      "speaker": null,
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.citizen.org/topic/artificial-intelligence/",
+          "title": "Artificial Intelligence",
+          "publisher": "Public Citizen",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "abundance-institute",
+      "issue": "safety-requirements",
+      "stance": "no-position",
+      "date": "2026-12-25",
+      "summary": "The Abundance Institute describes a mission of creating space for emerging technologies; the fetched about page does not state a stance on binding frontier safety duties.",
+      "quote": "The Abundance Institute is a mission-driven nonprofit focused on creating space for emerging technologies to grow, thrive, and have a chance to reach their full potential.",
+      "speaker": null,
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.abundance.institute/about",
+          "title": "About",
+          "publisher": "Abundance Institute",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "ifp",
+      "issue": "procurement",
+      "stance": "no-position",
+      "date": "2026-12-25",
+      "summary": "IFP describes itself as a think tank focused on innovation policy; the fetched about page does not state a stance on faster federal AI procurement.",
+      "quote": "The Institute for Progress (IFP) is a non-partisan think tank focused on innovation policy.",
+      "speaker": null,
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://ifp.org/about/",
+          "title": "About",
+          "publisher": "Institute for Progress",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "data-center-coalition",
+      "issue": "data-centers",
+      "stance": "support",
+      "date": "2026-12-25",
+      "summary": "The Data Center Coalition describes itself as the membership association for the data center industry and says it advocates for policies that support that community.",
+      "quote": "The Data Center Coalition ® (DCC) is the membership association for the data center industry.",
+      "speaker": null,
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.datacentercoalition.org/about",
+          "title": "About DCC",
+          "publisher": "Data Center Coalition",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "frontier-model-forum",
+      "issue": "safety-requirements",
+      "stance": "support",
+      "date": "2026-12-25",
+      "summary": "The Frontier Model Forum says it is dedicated to advancing the safe development and deployment of frontier AI systems.",
+      "quote": "The Frontier Model Forum is an industry non-profit dedicated to advancing the safe development and deployment of frontier AI systems.",
+      "speaker": null,
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.frontiermodelforum.org/membership/",
+          "title": "Membership",
+          "publisher": "Frontier Model Forum",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "american-innovators-network",
+      "issue": "preemption",
+      "stance": "support",
+      "date": "2026-12-25",
+      "summary": "AIN says it is bringing companies and startups together to back a national AI framework.",
+      "quote": "We’re bringing together leading tech companies and startups to back a national AI framework that unleashes innovation and sets clear, pro-growth rules.",
+      "speaker": null,
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20260824201051/https://americaninnovatorsnetwork.com/partners/",
+          "title": "Our Partners (archived)",
+          "publisher": "American Innovators Network",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "nvca",
+      "issue": "safety-requirements",
+      "stance": "no-position",
+      "date": "2026-12-25",
+      "summary": "NVCA's homepage lists artificial intelligence among public-policy topics; the fetched page does not state a stance on binding frontier safety duties.",
+      "quote": null,
+      "speaker": null,
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://nvca.org/",
+          "title": "NVCA",
+          "publisher": "National Venture Capital Association",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "cais-action-fund",
+      "issue": "export-controls",
+      "stance": "support",
+      "date": "2026-12-25",
+      "summary": "The CAIS Action Fund says it supports strengthening enforcement of AI chip export controls.",
+      "quote": "Strengthening enforcement of AI chip export controls to protect U.S. national security, including establishing a public-private foundation to support the Bureau of Industry and Security's (BIS) activities in enforcing these controls.",
+      "speaker": null,
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://action.safe.ai/work",
+          "title": "Action Fund Policy Priorities",
+          "publisher": "Center for AI Safety Action Fund",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "cais-action-fund",
+      "issue": "safety-requirements",
+      "stance": "support",
+      "date": "2026-12-25",
+      "summary": "The CAIS Action Fund says it supports safeguards to mitigate national security risks from advanced AI systems.",
+      "quote": "Safeguards : Implementing robust measures to mitigate national security risks.",
+      "speaker": null,
+      "target": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://action.safe.ai/work",
+          "title": "Action Fund Policy Priorities",
+          "publisher": "Center for AI Safety Action Fund",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "softbank-openai-follow-on-2025",
+      "date": "2025-04-01",
+      "title": "SoftBank announces follow-on OpenAI investment of up to $40 billion",
+      "summary": "SoftBank Group said it entered a definitive agreement to make follow-on investments of up to USD 40.0 billion in OpenAI, after having invested USD 2.2 billion through Vision Fund 2 since September 2024.",
+      "why": "The announcement documents a large investor relationship between SoftBank and OpenAI.",
+      "entities": [
+        "softbank",
+        "openai"
+      ],
+      "issue": null,
+      "legislation": null,
+      "amount": 40000000000,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://group.softbank/en/news/press/20250401",
+          "title": "Announcement Regarding Follow-on Investments in OpenAI",
+          "publisher": "SoftBank Group",
+          "date": "2025-04-01",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "ltf-registered-2025",
+      "date": "2025-08-15",
+      "title": "Leading the Future registers as a federal super PAC",
+      "summary": "FEC records list Leading the Future as a super PAC with registration date August 15, 2025.",
+      "why": "The registration is the start of a federal committee that later reported large contributions from a16z and Greg Brockman.",
+      "entities": [
+        "leading-the-future"
+      ],
+      "issue": null,
+      "legislation": null,
+      "amount": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.fec.gov/data/committee/C00916114/",
+          "title": "LEADING THE FUTURE - committee overview",
+          "publisher": "Federal Election Commission",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "a16z-ltf-2025",
+      "date": "2025-08-22",
+      "title": "A16Z Capital Management contributes $25 million to Leading the Future",
+      "summary": "An FEC Schedule A filing lists a $25,000,000 contribution from A16Z Capital Management, LLC to Leading the Future on August 22, 2025.",
+      "why": "The filing documents a major funding relationship between an a16z entity and the super PAC.",
+      "entities": [
+        "a16z",
+        "leading-the-future"
+      ],
+      "issue": null,
+      "legislation": null,
+      "amount": 25000000,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://docquery.fec.gov/pdf/490/202601309794816490/202601309794816490_000006.pdf",
+          "title": "LEADING THE FUTURE Schedule A itemized receipts, year-end 2025",
+          "publisher": "Federal Election Commission",
+          "date": "2026-01-30",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "brockman-ltf-2025",
+      "date": "2025-09-12",
+      "title": "Greg Brockman contributes $12.5 million to Leading the Future",
+      "summary": "An FEC Schedule A filing lists a $12,500,000 contribution from Greg Brockman, with employer OpenAI, to Leading the Future on September 12, 2025.",
+      "why": "The filing documents a personal contribution by OpenAI's president to the super PAC.",
+      "entities": [
+        "greg-brockman",
+        "leading-the-future",
+        "openai"
+      ],
+      "issue": null,
+      "legislation": null,
+      "amount": 12500000,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://docquery.fec.gov/pdf/490/202601309794816490/202601309794816490_000006.pdf",
+          "title": "LEADING THE FUTURE Schedule A itemized receipts, year-end 2025",
+          "publisher": "Federal Election Commission",
+          "date": "2026-01-30",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "microsoft-openai-recap-2025",
+      "date": "2025-10-28",
+      "title": "Microsoft reports roughly 27 percent stake in OpenAI Group PBC",
+      "summary": "Microsoft said that following OpenAI's recapitalization it held an investment in OpenAI Group PBC valued at approximately $135 billion, representing roughly 27 percent on an as-converted diluted basis.",
+      "why": "The disclosure documents Microsoft's ownership stake in OpenAI.",
+      "entities": [
+        "microsoft",
+        "openai"
+      ],
+      "issue": null,
+      "legislation": null,
+      "amount": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312525256310/msft-ex99_2.htm",
+          "title": "Exhibit 99.2: The next chapter of the Microsoft-OpenAI partnership",
+          "publisher": "Microsoft",
+          "date": "2025-10-28",
+          "kind": "primary"
+        },
+        {
+          "url": "https://openai.com/index/next-chapter-of-microsoft-openai-partnership/",
+          "title": "The next chapter of the Microsoft-OpenAI partnership",
+          "publisher": "OpenAI",
+          "date": "2025-10-28",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "anthropic-pfa-20m-2026",
+      "date": "2026-02-12",
+      "title": "Anthropic announces $20 million contribution to Public First Action",
+      "summary": "Anthropic said it was contributing $20 million to Public First Action, a bipartisan 501(c)(4).",
+      "why": "The announcement documents a funding relationship between Anthropic and Public First Action.",
+      "entities": [
+        "anthropic",
+        "public-first-action"
+      ],
+      "issue": "safety-requirements",
+      "legislation": null,
+      "amount": 20000000,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/news/donate-public-first-action",
+          "title": "Anthropic is donating $20 million to Public First Action",
+          "publisher": "Anthropic",
+          "date": "2026-02-12",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "a16z-ltf-2026",
+      "date": "2026-02-11",
+      "title": "A16Z Capital Management contributes another $25 million to Leading the Future",
+      "summary": "FEC records show A16Z Capital Management LLC contributed $25,000,000 to Leading the Future on February 11, 2026.",
+      "why": "The filing documents a second large contribution from the a16z entity to the super PAC.",
+      "entities": [
+        "a16z",
+        "leading-the-future"
+      ],
+      "issue": null,
+      "legislation": null,
+      "amount": 25000000,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://api.open.fec.gov/v1/schedules/schedule_a/?api_key=DEMO_KEY&committee_id=C00916114&per_page=20&sort=-contribution_receipt_amount&two_year_transaction_period=2026",
+          "title": "FEC Schedule A receipts for committee C00916114",
+          "publisher": "Federal Election Commission",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "amazon-anthropic-5b-2026",
+      "date": "2026-04-20",
+      "title": "Amazon announces $5 billion Anthropic investment, up to $20 billion more",
+      "summary": "Amazon said it would invest $5 billion in Anthropic and up to an additional $20 billion, in addition to $8 billion previously invested.",
+      "why": "The announcement documents Amazon's continuing investment relationship with Anthropic.",
+      "entities": [
+        "amazon",
+        "anthropic"
+      ],
+      "issue": null,
+      "legislation": null,
+      "amount": 5000000000,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.aboutamazon.com/news/company-news/amazon-invests-additional-5-billion-anthropic-ai",
+          "title": "Amazon announces $5B Anthropic investment, up to $20B more",
+          "publisher": "Amazon",
+          "date": "2026-04-20",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "amodei-public-first-2026",
+      "date": "2026-05-04",
+      "title": "Dario Amodei contributes $1 million to Public First",
+      "summary": "FEC records show Dario Amodei, listed as CEO of Anthropic PBC, contributed $1,000,000 to the Public First super PAC on May 4, 2026.",
+      "why": "The filing documents a personal contribution by Anthropic's CEO to a super PAC in the Public First network.",
+      "entities": [
+        "dario-amodei",
+        "anthropic",
+        "public-first-pac"
+      ],
+      "issue": null,
+      "legislation": null,
+      "amount": 1000000,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://api.open.fec.gov/v1/schedules/schedule_a/?api_key=DEMO_KEY&committee_id=C00930503&per_page=20&sort=-contribution_receipt_amount&two_year_transaction_period=2026",
+          "title": "FEC Schedule A receipts for committee C00930503",
+          "publisher": "Federal Election Commission",
+          "date": "2026-12-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "google-anthropic-series-h-2026",
+      "date": "2026-05",
+      "title": "Anthropic filing reports Google $10 billion Series H investment",
+      "summary": "Anthropic's S-1/A says that in May 2026 Google invested $10.0 billion in the company's Series H redeemable convertible preferred stock financing.",
+      "why": "The filing documents Google's investment relationship with Anthropic.",
+      "entities": [
+        "google",
+        "anthropic"
+      ],
+      "issue": null,
+      "legislation": null,
+      "amount": 10000000000,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026068676/anthropicpbc-sx1ax1.htm",
+          "title": "Anthropic, PBC Form S-1/A",
+          "publisher": "Anthropic",
+          "date": "2026-11-02",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "openai-ltf-statement-2026",
+      "date": "2026-06-01",
+      "title": "OpenAI says it has not donated to super PACs",
+      "summary": "OpenAI said it had not made donations to any super PACs and that Greg and Anna Brockman's engagement with Leading the Future was in a personal capacity.",
+      "why": "The statement distinguishes the company's stated political activity from contributions by its president.",
+      "entities": [
+        "openai",
+        "greg-brockman",
+        "leading-the-future"
+      ],
+      "issue": null,
+      "legislation": null,
+      "amount": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://openai.com/index/our-views-on-ai-policy-and-political-advocacy/",
+          "title": "Our views on AI policy and political advocacy",
+          "publisher": "OpenAI",
+          "date": "2026-06-01",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "anthropic-pfa-additional-20m-2026",
+      "date": "2026-07-21",
+      "title": "Anthropic announces another $20 million to Public First Action",
+      "summary": "Anthropic said it was contributing an additional $20 million to Public First Action, bringing its stated total support to $40 million.",
+      "why": "The announcement documents a second disclosed Anthropic contribution to Public First Action.",
+      "entities": [
+        "anthropic",
+        "public-first-action"
+      ],
+      "issue": "safety-requirements",
+      "legislation": null,
+      "amount": 20000000,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/news/donation-public-first-action",
+          "title": "Anthropic is donating another $20 million to Public First Action",
+          "publisher": "Anthropic",
+          "date": "2026-07-21",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "anthropic-leaves-iti-2026",
+      "date": "2026-09-08",
+      "title": "Axios reports Anthropic is leaving ITI over chip-export bills",
+      "summary": "Axios reported that Anthropic was ending its ITI membership over the group's opposition to three chip-export bills that Anthropic supported.",
+      "why": "The report documents a public split between a company and a trade association on export-control legislation.",
+      "entities": [
+        "anthropic",
+        "iti"
+      ],
+      "issue": "export-controls",
+      "legislation": "NDAA",
+      "amount": null,
+      "confidence": "reported",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20261115181027/https://www.axios.com/2026/09/08/anthropic-breaks-tech-group-chips",
+          "title": "Scoop: Anthropic breaks from major tech group over chips",
+          "publisher": "Axios",
+          "date": "2026-09-08",
+          "kind": "news"
+        }
+      ],
+      "review": true
+    },
+    {
+      "id": "iti-frontier-framework-2026",
+      "date": "2026-12-07",
+      "title": "ITI releases a federal frontier AI safety framework",
+      "summary": "ITI published a framework that it said lays out contours for a federal frontier AI safety law and one national approach rather than fragmented state-level regulations.",
+      "why": "The release is a documented association position on federal AI safety legislation.",
+      "entities": [
+        "iti"
+      ],
+      "issue": "safety-requirements",
+      "legislation": null,
+      "amount": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.itic.org/news-events/news-releases/iti-outlines-new-federal-frontier-ai-safety-framework",
+          "title": "ITI Outlines New Federal Frontier AI Safety Framework",
+          "publisher": "Information Technology Industry Council",
+          "date": "2026-12-07",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "public-first-announced-2025",
+      "date": "2025-11-25",
+      "title": "Carson and Stewart announce Public First and affiliated super PACs",
+      "summary": "Public First Action published a statement that Brad Carson and Chris Stewart planned to form Public First and two super PACs focused on AI safeguards.",
+      "why": "The announcement describes a political network organized around AI safeguards.",
+      "entities": [
+        "public-first-action",
+        "brad-carson",
+        "chris-stewart"
+      ],
+      "issue": "safety-requirements",
+      "legislation": null,
+      "amount": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://publicfirstaction.us/news/chris-stewart-brad-carson-announce-new-organization-and-bipartisan-super-pacs-to-support-ai-safeguards",
+          "title": "Chris Stewart, Brad Carson Announce New Organization and Bipartisan Super PACs to Support AI Safeguards",
+          "publisher": "Public First Action",
+          "date": "2025-11-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "meta-atep-2025",
+      "date": "2025-09-23",
+      "title": "Axios reports Meta launched the American Technology Excellence Project",
+      "summary": "Axios reported that Meta launched a super PAC called the American Technology Excellence Project focused on state races.",
+      "why": "The report describes a Meta-backed political committee focused on state AI and tech policy.",
+      "entities": [
+        "meta-platforms",
+        "american-technology-excellence-project"
+      ],
+      "issue": "preemption",
+      "legislation": null,
+      "amount": null,
+      "confidence": "reported",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20250923151107/https://www.axios.com/2025/09/23/meta-superpac-ai-regulation",
+          "title": "Exclusive: Meta launches super PAC to fight AI regulation",
+          "publisher": "Axios",
+          "date": "2025-09-23",
+          "kind": "news"
+        }
+      ]
+    },
+    {
+      "id": "meta-california-pac-2025",
+      "date": "2025-08-26",
+      "title": "Politico reports Meta planned a California AI super PAC",
+      "summary": "Politico reported that Meta planned to launch Mobilizing Economic Transformation Across (Meta) California to back state candidates.",
+      "why": "The report describes a California political committee tied to Meta and AI regulation.",
+      "entities": [
+        "meta-platforms",
+        "mobilizing-economic-transformation"
+      ],
+      "issue": "safety-requirements",
+      "legislation": null,
+      "amount": null,
+      "confidence": "reported",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20250826162220/https://www.politico.com/news/2025/08/26/exclusive-meta-to-launch-california-super-pac-focused-on-ai-00524989",
+          "title": "Meta to launch California super PAC focused on AI",
+          "publisher": "Politico",
+          "date": "2025-08-26",
+          "kind": "news"
+        }
+      ]
+    }
+  ]
+}

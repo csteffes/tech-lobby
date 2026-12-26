@@ -1,0 +1,2889 @@
+{
+  "entities": [
+    {
+      "slug": "white-house",
+      "name": "The White House",
+      "type": "agency",
+      "summary": "The executive office of the President of the United States.",
+      "sources": [
+        {
+          "url": "https://www.whitehouse.gov/releases/2026/03/president-donald-j-trump-unveils-national-ai-legislative-framework/",
+          "title": "President Donald J. Trump unveils national AI legislative framework",
+          "publisher": "The White House",
+          "date": "2026-03-20",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "department-of-justice",
+      "name": "U.S. Department of Justice",
+      "type": "agency",
+      "summary": "The federal department that includes the Office of the Attorney General.",
+      "sources": [
+        {
+          "url": "https://www.justice.gov/opa/pr/justice-department-intervenes-xai-lawsuit-challenging-colorados-algorithmic-discrimination",
+          "title": "Justice Department intervenes in xAI lawsuit challenging Colorado algorithmic discrimination law",
+          "publisher": "U.S. Department of Justice",
+          "date": "2025",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "federal-trade-commission",
+      "name": "Federal Trade Commission",
+      "type": "agency",
+      "summary": "The federal agency that enforces Section 5 of the FTC Act.",
+      "sources": [
+        {
+          "url": "https://www.federalregister.gov/documents/full_text/html/2026/07/07/2026-13628.html",
+          "title": "FTC proposed policy statement",
+          "publisher": "Federal Register",
+          "date": "2026-07-07",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "marsha-blackburn",
+      "name": "Marsha Blackburn",
+      "type": "person",
+      "summary": "United States senator from Tennessee.",
+      "role": "U.S. Senator",
+      "sources": [
+        {
+          "url": "https://www.blackburn.senate.gov/2025/7/technology/video-blackburn-leads-effort-to-remove-ai-moratorium-from-big-beautiful-bill-protecting-tennessee-creators-kids-from-harm",
+          "title": "Blackburn leads effort to remove AI moratorium",
+          "publisher": "Office of Sen. Marsha Blackburn",
+          "date": "2025-07-01",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "ted-cruz",
+      "name": "Ted Cruz",
+      "type": "person",
+      "summary": "United States senator from Texas and chair of the Senate Commerce Committee in 2025.",
+      "role": "U.S. Senator",
+      "sources": [
+        {
+          "url": "https://www.govinfo.gov/content/pkg/CREC-2025-06-28/html/CREC-2025-06-28-pt1-PgS4022-4.htm",
+          "title": "Congressional Record, Senate amendment 2602",
+          "publisher": "U.S. Government Publishing Office",
+          "date": "2025-06-28",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "maria-cantwell",
+      "name": "Maria Cantwell",
+      "type": "person",
+      "summary": "United States senator from Washington and ranking member of the Senate Commerce Committee.",
+      "role": "U.S. Senator",
+      "sources": [
+        {
+          "url": "https://www.commerce.senate.gov/press/dem/release/senate-strikes-ai-moratorium-from-budget-reconciliation-bill-in-overwhelming-99-1-vote-202",
+          "title": "Senate strikes AI moratorium from budget reconciliation bill",
+          "publisher": "Senate Committee on Commerce, Science, and Transportation",
+          "date": "2025-07-01",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "marjorie-taylor-greene",
+      "name": "Marjorie Taylor Greene",
+      "type": "person",
+      "summary": "United States representative from Georgia in 2025.",
+      "role": "U.S. Representative",
+      "sources": [
+        {
+          "url": "https://www.foxnews.com/politics/marjorie-taylor-greene-sounds-alarm-over-ai-provision-one-big-beautiful-bill-act-i-would-have-voted-no-i-had-known",
+          "title": "Marjorie Taylor Greene sounds alarm over AI provision",
+          "publisher": "Fox News",
+          "date": "2025-06-04",
+          "kind": "news"
+        }
+      ]
+    },
+    {
+      "slug": "ron-desantis",
+      "name": "Ron DeSantis",
+      "type": "person",
+      "summary": "Governor of Florida.",
+      "role": "Governor of Florida",
+      "sources": [
+        {
+          "url": "https://www.washingtonexaminer.com/policy/technology/3908559/desantis-ai-regulation-proposal-trump-warns-states-defer-authorities/",
+          "title": "DeSantis rolls out AI regulation proposal, breaking from Trump",
+          "publisher": "Washington Examiner",
+          "date": "2025-12-05",
+          "kind": "news"
+        }
+      ]
+    },
+    {
+      "slug": "sam-altman",
+      "name": "Sam Altman",
+      "type": "person",
+      "summary": "Chief executive of OpenAI.",
+      "role": "CEO, OpenAI",
+      "sources": [
+        {
+          "url": "https://www.techpolicy.press/transcript-sam-altman-testifies-at-us-senate-hearing-on-ai-competitiveness/",
+          "title": "Transcript: Sam Altman testifies at Senate hearing on AI competitiveness",
+          "publisher": "Tech Policy Press",
+          "date": "2025-05-08",
+          "kind": "news"
+        }
+      ]
+    },
+    {
+      "slug": "dario-amodei",
+      "name": "Dario Amodei",
+      "type": "person",
+      "summary": "Chief executive of Anthropic.",
+      "role": "CEO, Anthropic",
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/news/statement-dario-amodei-american-ai-leadership",
+          "title": "A statement from Dario Amodei on Anthropic's commitment to American AI leadership",
+          "publisher": "Anthropic",
+          "date": "2025-10-21",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "sarah-huckabee-sanders",
+      "name": "Sarah Huckabee Sanders",
+      "type": "person",
+      "summary": "Governor of Arkansas.",
+      "role": "Governor of Arkansas",
+      "sources": [
+        {
+          "url": "https://governor.arkansas.gov/news_post/sanders-leads-republican-governors-to-call-on-congress-to-remove-ai-regulatory-moratorium-from-one-b",
+          "title": "Sanders leads Republican governors to call on Congress to remove AI regulatory moratorium",
+          "publisher": "Office of the Governor of Arkansas",
+          "date": "2025-06-27",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "steve-scalise",
+      "name": "Steve Scalise",
+      "type": "person",
+      "summary": "House majority leader.",
+      "role": "House Majority Leader",
+      "sources": [
+        {
+          "url": "https://www.nationalreview.com/news/trump-backed-congressional-push-to-halt-state-ai-regulations-falls-short",
+          "title": "Trump-backed congressional push to halt state AI regulations falls short",
+          "publisher": "National Review",
+          "date": "2025-12",
+          "kind": "news"
+        }
+      ]
+    },
+    {
+      "slug": "thom-tillis",
+      "name": "Thom Tillis",
+      "type": "person",
+      "summary": "United States senator from North Carolina.",
+      "role": "U.S. Senator",
+      "sources": [
+        {
+          "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00363.htm",
+          "title": "Senate roll call vote 363",
+          "publisher": "U.S. Senate",
+          "date": "2025-07-01",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "state-attorneys-general",
+      "name": "State attorneys general coalitions",
+      "type": "agency",
+      "summary": "Groups of state attorneys general who wrote Congress about state AI authority.",
+      "sources": [
+        {
+          "url": "https://oag.ca.gov/system/files/attachments/press-docs/2025.05.15-Letter-to-Congress-re-Proposed-AI-Preemption-_FINAL.pdf",
+          "title": "State attorneys general letter on proposed AI preemption",
+          "publisher": "California Department of Justice",
+          "date": "2025-05-16",
+          "kind": "primary"
+        },
+        {
+          "url": "https://oag.ca.gov/system/files/attachments/press-docs/Letter%20to%20Congress%20AI%20Moratorium_FINAL%20%28corrected%29.pdf",
+          "title": "36 state attorneys general letter on AI moratorium",
+          "publisher": "California Department of Justice",
+          "date": "2025-11-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "republican-governors",
+      "name": "Republican governors letter signers",
+      "type": "committee",
+      "summary": "Republican governors who signed a June 27, 2025 letter asking Congress to strip the AI provision.",
+      "sources": [
+        {
+          "url": "https://www.rga.org/wp-content/uploads/2025/06/FINAL-Joint-Governors-Letter-on-OBBB-AI-Protections-06.27.25.pdf",
+          "title": "Joint governors letter on OBBB AI protections",
+          "publisher": "Republican Governors Association",
+          "date": "2025-06-27",
+          "kind": "primary"
+        },
+        {
+          "url": "https://governor.arkansas.gov/news_post/sanders-leads-republican-governors-to-call-on-congress-to-remove-ai-regulatory-moratorium-from-one-b",
+          "title": "Sanders leads Republican governors to call on Congress to remove AI regulatory moratorium",
+          "publisher": "Office of the Governor of Arkansas",
+          "date": "2025-06-27",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "business-moratorium-signers",
+      "name": "Business sign-on letter organizations",
+      "type": "trade-association",
+      "summary": "Business organizations that signed a June 2025 letter asking Congress to keep a 10-year AI moratorium.",
+      "sources": [
+        {
+          "url": "https://usblackchambers.org/wp-content/uploads/2025/09/AI-Moratorium-Sign-on-Letter-v2.pdf",
+          "title": "Business sign-on letter on the AI moratorium",
+          "publisher": "U.S. Black Chambers and co-signers",
+          "date": "2025-06-27",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "jay-obernolte",
+      "name": "Jay Obernolte",
+      "type": "person",
+      "summary": "United States representative from California.",
+      "role": "U.S. Representative",
+      "sources": [
+        {
+          "url": "https://www.govinfo.gov/app/details/BILLS-119hr9925ih",
+          "title": "H.R. 9925 content details",
+          "publisher": "U.S. Government Publishing Office",
+          "date": "2026-07-23",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "slug": "lori-trahan",
+      "name": "Lori Trahan",
+      "type": "person",
+      "summary": "United States representative from Massachusetts.",
+      "role": "U.S. Representative",
+      "sources": [
+        {
+          "url": "https://www.govinfo.gov/app/details/BILLS-119hr9925ih",
+          "title": "H.R. 9925 content details",
+          "publisher": "U.S. Government Publishing Office",
+          "date": "2026-07-23",
+          "kind": "primary"
+        }
+      ]
+    }
+  ],
+  "positions": [
+    {
+      "entity": "openai",
+      "issue": "preemption",
+      "stance": "support",
+      "date": "2025-03-13",
+      "summary": "OpenAI asked that state legislation not undermine U.S. AI leadership and sought liability protections that include preemption of certain state rules, while noting that federal preemption would require an act of Congress.",
+      "quote": "Guarantee that state-based legislation does not undermine America's innovation lead on AI.",
+      "speaker": "Christopher Lehane",
+      "target": "OSTP/NSF AI Action Plan RFI",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://cdn.openai.com/global-affairs/ostp-rfi/ec680b75-d539-4653-b297-8bcf6e5f7686/openai-response-ostp-nsf-rfi-notice-request-for-information-on-the-development-of-an-artificial-intelligence-ai-action-plan.pdf",
+          "title": "OpenAI response to the AI Action Plan RFI",
+          "publisher": "OpenAI",
+          "date": "2025-03-13",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "google",
+      "issue": "preemption",
+      "stance": "support",
+      "date": "2025-03-13",
+      "summary": "Google asked the administration to support federal preemption of state laws that affect frontier AI models.",
+      "quote": "supporting federal preemption of state-level laws that affect frontier AI models.",
+      "speaker": "Google",
+      "target": "OSTP/NSF AI Action Plan RFI",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.gstatic.com/marketing-cms/3d/c5/e0e75d1f413c9299a1a1cbd122e9/response-us-ai-action-plan.pdf",
+          "title": "Google response to the AI Action Plan RFI",
+          "publisher": "Google",
+          "date": "2025-03-13",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "meta-platforms",
+      "issue": "preemption",
+      "stance": "support",
+      "date": "2025-03-14",
+      "summary": "Meta recommended federal preemption of state laws that conflict with the administration's stated AI agenda.",
+      "quote": "Supporting federal preemption of state laws that conflict with the Administration's pro-innovation agenda.",
+      "speaker": "Meta Platforms",
+      "target": "OSTP/NSF AI Action Plan RFI",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://files.nitrd.gov/90-fr-9088/Meta-AI-RFI-2025.pdf",
+          "title": "Comments of Meta Platforms on the AI Action Plan",
+          "publisher": "Meta",
+          "date": "2025-03-14",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "amazon",
+      "issue": "preemption",
+      "stance": "conditional",
+      "date": "2025-03",
+      "summary": "Amazon described a growing patchwork of state AI rules as a risk to U.S. industry and said states may fill a gap if the federal government does not set a governing vision.",
+      "quote": "the growing patchwork of approaches to AI regulation across the U.S. states, which has the potential to create a significant headwind for US innovation",
+      "speaker": "Amazon",
+      "target": "OSTP/NSF AI Action Plan RFI",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://files.nitrd.gov/90-fr-9088/Amazon-AI-RFI-2025.pdf",
+          "title": "Comments of Amazon on the AI Action Plan",
+          "publisher": "Amazon",
+          "date": "2025-03",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "a16z",
+      "issue": "preemption",
+      "stance": "support",
+      "date": "2025-03-14",
+      "summary": "a16z said the federal government, rather than individual states, should lead regulation of a national AI model market, while leaving states a role in policing harmful conduct.",
+      "quote": "the federal government–not individual states–must lead in promoting and regulating a national AI market.",
+      "speaker": "a16z",
+      "target": "OSTP/NSF AI Action Plan RFI",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://a16z.com/a16zs-recommendations-for-the-national-ai-action-plan/",
+          "title": "a16z recommendations for the national AI action plan",
+          "publisher": "Andreessen Horowitz",
+          "date": "2025-03-14",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "microsoft",
+      "issue": "preemption",
+      "stance": "conditional",
+      "date": "2025-05-08",
+      "summary": "At a Senate Commerce hearing, Microsoft president Brad Smith said giving the federal government the ability to lead would help the industry, after other witnesses were asked about a pause on state AI rules or federal preemption.",
+      "quote": "giving the federal government the ability to lead, especially in the areas around product safety and pre-release reviews and the like, would help this industry grow.",
+      "speaker": "Brad Smith",
+      "target": "Senate Commerce hearing, May 8, 2025",
+      "confidence": "reported",
+      "sources": [
+        {
+          "url": "https://www.techpolicy.press/transcript-sam-altman-testifies-at-us-senate-hearing-on-ai-competitiveness/",
+          "title": "Transcript: Sam Altman testifies at Senate hearing on AI competitiveness",
+          "publisher": "Tech Policy Press",
+          "date": "2025-05-08",
+          "kind": "news"
+        }
+      ]
+    },
+    {
+      "entity": "anthropic",
+      "issue": "preemption",
+      "stance": "mixed",
+      "date": "2025-10-21",
+      "summary": "Anthropic CEO Dario Amodei wrote that the company opposed the 10-year moratorium and that a uniform federal approach is preferable to a patchwork of state laws.",
+      "quote": "Our longstanding position has been that a uniform federal approach is preferable to a patchwork of state laws.",
+      "speaker": "Dario Amodei",
+      "target": "H.R. 1 AI moratorium",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/news/statement-dario-amodei-american-ai-leadership",
+          "title": "A statement from Dario Amodei on Anthropic's commitment to American AI leadership",
+          "publisher": "Anthropic",
+          "date": "2025-10-21",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "iti",
+      "issue": "preemption",
+      "stance": "support",
+      "date": "2025-05-21",
+      "summary": "ITI told a House subcommittee that a patchwork of state AI laws could jeopardize national AI priorities and pointed to the reconciliation text.",
+      "quote": "We appreciate the recognition that a patchwork of state laws on AI could jeopardize national AI priorities in the reconciliation text that advanced out of the Committee last week.",
+      "speaker": "ITI",
+      "target": "H.R. 1 reconciliation text",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.itic.org/documents/artificial-intelligence/ITIE%26CAIMoratoriumLetterfortheRecord.pdf",
+          "title": "ITI letter for the record on the AI moratorium",
+          "publisher": "Information Technology Industry Council",
+          "date": "2025-05-21",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "netchoice",
+      "issue": "preemption",
+      "stance": "support",
+      "date": "2025-06",
+      "summary": "NetChoice urged Congress to keep the 10-year moratorium on state AI regulations in the reconciliation bill.",
+      "quote": "I am writing to urge you to support the 10-year moratorium on state artificial intelligence regulations that is included in the budget reconciliation bill currently under consideration.",
+      "speaker": "NetChoice",
+      "target": "H.R. 1",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://netchoice.org/wp-content/uploads/2025/06/NetChoice-Letter-of-Support-for-AI-Moratorium.pdf",
+          "title": "NetChoice letter of support for the AI moratorium",
+          "publisher": "NetChoice",
+          "date": "2025-06",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "siia",
+      "issue": "preemption",
+      "stance": "support",
+      "date": "2025",
+      "summary": "SIIA said it supports national, uniform rules for AI governance and described the Senate proposal as a first step toward a national policy.",
+      "quote": "We support national, uniform rules for AI governance in the US.",
+      "speaker": "Paul Lekas",
+      "target": "Senate AI state moratorium proposal",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.siia.net/policies/siia-statement-on-proposed-ai-state-moratorium/",
+          "title": "SIIA statement on proposed AI state moratorium",
+          "publisher": "Software and Information Industry Association",
+          "date": "2025",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "business-moratorium-signers",
+      "issue": "preemption",
+      "stance": "support",
+      "date": "2025-06-27",
+      "summary": "Business organizations asked congressional leaders to keep a 10-year moratorium on state AI legislation.",
+      "quote": "urge you to keep the provision establishing a 10-year moratorium on state-level legislation regulating artificial intelligence (AI).",
+      "speaker": "Signatory organizations",
+      "target": "H.R. 1",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://usblackchambers.org/wp-content/uploads/2025/09/AI-Moratorium-Sign-on-Letter-v2.pdf",
+          "title": "Business sign-on letter on the AI moratorium",
+          "publisher": "U.S. Black Chambers and co-signers",
+          "date": "2025-06-27",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "state-attorneys-general",
+      "issue": "preemption",
+      "stance": "oppose",
+      "date": "2025-05-16",
+      "summary": "State attorneys general opposed a House committee amendment imposing a 10-year prohibition on state enforcement of AI laws.",
+      "quote": "The impact of such a broad moratorium would be sweeping and wholly destructive of reasonable state efforts to prevent known harms associated with AI.",
+      "speaker": "State attorneys general",
+      "target": "H.R. 1 House committee text",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://oag.ca.gov/system/files/attachments/press-docs/2025.05.15-Letter-to-Congress-re-Proposed-AI-Preemption-_FINAL.pdf",
+          "title": "State attorneys general letter on proposed AI preemption",
+          "publisher": "California Department of Justice",
+          "date": "2025-05-16",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "state-attorneys-general",
+      "issue": "preemption",
+      "stance": "oppose",
+      "date": "2025-11-25",
+      "summary": "Thirty-six state attorneys general reiterated opposition to a moratorium on state AI laws.",
+      "quote": "The undersigned 36 state attorneys general write to reiterate our opposition to a moratorium on state laws addressing artificial intelligence.",
+      "speaker": "36 state attorneys general",
+      "target": "Proposed AI moratorium",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://oag.ca.gov/system/files/attachments/press-docs/Letter%20to%20Congress%20AI%20Moratorium_FINAL%20%28corrected%29.pdf",
+          "title": "36 state attorneys general letter on AI moratorium",
+          "publisher": "California Department of Justice",
+          "date": "2025-11-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "republican-governors",
+      "issue": "preemption",
+      "stance": "oppose",
+      "date": "2025-06-27",
+      "summary": "Republican governors asked congressional leaders to strip the AI provision and said they could not support a provision that takes away state powers.",
+      "quote": "we cannot support a provision that takes away states' powers to protect our citizens.",
+      "speaker": "Republican governors",
+      "target": "H.R. 1",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.rga.org/wp-content/uploads/2025/06/FINAL-Joint-Governors-Letter-on-OBBB-AI-Protections-06.27.25.pdf",
+          "title": "Joint governors letter on OBBB AI protections",
+          "publisher": "Republican Governors Association",
+          "date": "2025-06-27",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "sarah-huckabee-sanders",
+      "issue": "preemption",
+      "stance": "oppose",
+      "date": "2025-06-27",
+      "summary": "Arkansas Governor Sarah Huckabee Sanders led Republican governors asking Congress to remove the 10-year AI moratorium.",
+      "quote": "Sanders led a group of 17 Republican governors to send a letter to Senate Majority Leader John Thune and Speaker of the House of Representatives Mike Johnson to remove the 10-year artificial intelligence (AI) regulatory moratorium",
+      "speaker": "Office of the Governor of Arkansas",
+      "target": "H.R. 1",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://governor.arkansas.gov/news_post/sanders-leads-republican-governors-to-call-on-congress-to-remove-ai-regulatory-moratorium-from-one-b",
+          "title": "Sanders leads Republican governors to call on Congress to remove AI regulatory moratorium",
+          "publisher": "Office of the Governor of Arkansas",
+          "date": "2025-06-27",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "encode",
+      "issue": "preemption",
+      "stance": "oppose",
+      "date": "2025-06-30",
+      "summary": "A coalition letter circulated by Encode opposed the updated Senate AI state-law moratorium, including the shortened five-year timeline.",
+      "quote": "Historical precedent shows that 'temporary' federal moratoria can easily become permanent.",
+      "speaker": "Coalition signers",
+      "target": "Senate amendment 2602",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://encodeai.org/wp-content/uploads/2025/06/Coalition-Letter_-Oppose-the-Updated-AI-Moratorium.pdf",
+          "title": "Coalition letter opposing the updated AI moratorium",
+          "publisher": "Encode AI",
+          "date": "2025-06-30",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "ari",
+      "issue": "preemption",
+      "stance": "oppose",
+      "date": "2025-07-01",
+      "summary": "Americans for Responsible Innovation described the Senate vote as removing a proposed 10-year ban on state AI laws.",
+      "quote": "the Senate voted to pass an amendment removing a proposed 10-year AI moratorium from the budget and reconciliation bill.",
+      "speaker": "Americans for Responsible Innovation",
+      "target": "S.Amdt. 2814",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://ari.us/senate-votes-down-ai-law-moratorium-in-reconciliation-bill/",
+          "title": "Senate votes down AI law moratorium in reconciliation bill",
+          "publisher": "Americans for Responsible Innovation",
+          "date": "2025-07-01",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "marsha-blackburn",
+      "issue": "preemption",
+      "stance": "conditional",
+      "date": "2025-07-01",
+      "summary": "Blackburn said states should not be blocked from regulating AI until Congress passes federally preemptive legislation such as the Kids Online Safety Act and a privacy framework.",
+      "quote": "Until Congress passes federally preemptive legislation like the Kids Online Safety Act and an online privacy framework, we can't block states from standing in the gap to protect vulnerable Americans from harm",
+      "speaker": "Marsha Blackburn",
+      "target": "H.R. 1 AI moratorium",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.blackburn.senate.gov/2025/7/technology/video-blackburn-leads-effort-to-remove-ai-moratorium-from-big-beautiful-bill-protecting-tennessee-creators-kids-from-harm",
+          "title": "Blackburn leads effort to remove AI moratorium",
+          "publisher": "Office of Sen. Marsha Blackburn",
+          "date": "2025-07-01",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "marsha-blackburn",
+      "issue": "preemption",
+      "stance": "conditional",
+      "date": "2025-07-07",
+      "summary": "After the Senate strike vote, Blackburn wrote that states have a right to act until Congress passes federally preemptive laws.",
+      "quote": "Until Congress passes federally preemptive legislation like my bipartisan Kids Online Safety Act, the NO FAKES ACT, and an online privacy framework to protect consumers' data, these states have every right to take action to protect their residents.",
+      "speaker": "Marsha Blackburn",
+      "target": "H.R. 1",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.blackburn.senate.gov/2025/7/technology/on-ai-congress-just-provided-a-huge-win-for-children-creators-and-conservatives",
+          "title": "On AI, Congress just provided a huge win for children, creators, and conservatives",
+          "publisher": "Office of Sen. Marsha Blackburn",
+          "date": "2025-07-07",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "ted-cruz",
+      "issue": "preemption",
+      "stance": "support",
+      "date": "2025-06",
+      "summary": "Cruz's office said in early June that his proposal aimed to prevent states from regulating AI in a way his office compared with EU-style rules. Ars Technica reported that Cruz later joined the vote against the provision.",
+      "quote": "Cruz's office said in early June that his proposal aimed to prevent states \"from strangling AI deployment with EU-style regulation.\"",
+      "speaker": "Cruz office, as reported by Ars Technica",
+      "target": "Senate AI pause in H.R. 1",
+      "confidence": "reported",
+      "sources": [
+        {
+          "url": "https://arstechnica.com/tech-policy/2025/07/ted-cruz-gives-up-on-ai-law-moratorium-joins-99-1-vote-against-his-own-plan/",
+          "title": "Ted Cruz plan to punish states that regulate AI shot down in 99-1 vote",
+          "publisher": "Ars Technica",
+          "date": "2025-07-01",
+          "kind": "news"
+        }
+      ]
+    },
+    {
+      "entity": "maria-cantwell",
+      "issue": "preemption",
+      "stance": "oppose",
+      "date": "2025-07-01",
+      "summary": "Cantwell said the Senate vote showed the chamber would not override state consumer protection laws.",
+      "quote": "The Senate came together tonight to say that we can't just run over good state consumer protection laws",
+      "speaker": "Maria Cantwell",
+      "target": "S.Amdt. 2814",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.commerce.senate.gov/press/dem/release/senate-strikes-ai-moratorium-from-budget-reconciliation-bill-in-overwhelming-99-1-vote-202",
+          "title": "Senate strikes AI moratorium from budget reconciliation bill",
+          "publisher": "Senate Committee on Commerce, Science, and Transportation",
+          "date": "2025-07-01",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "marjorie-taylor-greene",
+      "issue": "preemption",
+      "stance": "oppose",
+      "date": "2025-06-04",
+      "summary": "Greene said she opposed the House AI provision and would have voted against the bill if she had known it was included. She had voted yes on House passage.",
+      "quote": "I am adamantly OPPOSED to this and it is a violation of state rights and I would have voted NO if I had known this was in there",
+      "speaker": "Marjorie Taylor Greene",
+      "target": "H.R. 1",
+      "confidence": "reported",
+      "sources": [
+        {
+          "url": "https://www.foxnews.com/politics/marjorie-taylor-greene-sounds-alarm-over-ai-provision-one-big-beautiful-bill-act-i-would-have-voted-no-i-had-known",
+          "title": "Marjorie Taylor Greene sounds alarm over AI provision",
+          "publisher": "Fox News",
+          "date": "2025-06-04",
+          "kind": "news"
+        }
+      ]
+    },
+    {
+      "entity": "ron-desantis",
+      "issue": "preemption",
+      "stance": "oppose",
+      "date": "2025-12-05",
+      "summary": "The Washington Examiner reported that DeSantis released a state AI proposal that did not follow the president's call for a 10-year federal moratorium.",
+      "quote": "ignoring President Donald Trump's calls for a 10-year federal moratorium on state AI laws.",
+      "speaker": "Washington Examiner, describing DeSantis",
+      "target": "Florida AI proposal",
+      "confidence": "reported",
+      "sources": [
+        {
+          "url": "https://www.washingtonexaminer.com/policy/technology/3908559/desantis-ai-regulation-proposal-trump-warns-states-defer-authorities/",
+          "title": "DeSantis rolls out AI regulation proposal, breaking from Trump",
+          "publisher": "Washington Examiner",
+          "date": "2025-12-05",
+          "kind": "news"
+        }
+      ]
+    },
+    {
+      "entity": "sam-altman",
+      "issue": "preemption",
+      "stance": "no-position",
+      "date": "2023-05-16",
+      "summary": "In 2023 Senate testimony, Altman said the government might consider licensing and testing for models above a capability threshold. The quoted remarks do not address state AI laws.",
+      "quote": "the U.S. Government might consider a combination of licensing and testing requirements for development and release of AI models above a threshold of capabilities.",
+      "speaker": "Sam Altman",
+      "target": "Senate Judiciary hearing, May 16, 2023",
+      "confidence": "reported",
+      "sources": [
+        {
+          "url": "https://www.techpolicy.press/transcript-senate-judiciary-subcommittee-hearing-on-oversight-of-ai/",
+          "title": "Transcript: Senate Judiciary subcommittee hearing on oversight of AI",
+          "publisher": "Tech Policy Press",
+          "date": "2023-05-16",
+          "kind": "news"
+        }
+      ]
+    },
+    {
+      "entity": "sam-altman",
+      "issue": "preemption",
+      "stance": "support",
+      "date": "2025-05-08",
+      "summary": "At a May 2025 Senate hearing, Altman said complying with 50 sets of state rules would be difficult and that one federal approach sounded preferable.",
+      "quote": "I'm not sure what a 10 year learning period means, but I think having one federal approach focused on light touch and even playing field sounds great to me.",
+      "speaker": "Sam Altman",
+      "target": "Senate Commerce hearing, May 8, 2025",
+      "confidence": "reported",
+      "sources": [
+        {
+          "url": "https://www.techpolicy.press/transcript-sam-altman-testifies-at-us-senate-hearing-on-ai-competitiveness/",
+          "title": "Transcript: Sam Altman testifies at Senate hearing on AI competitiveness",
+          "publisher": "Tech Policy Press",
+          "date": "2025-05-08",
+          "kind": "news"
+        }
+      ]
+    },
+    {
+      "entity": "white-house",
+      "issue": "preemption",
+      "stance": "support",
+      "date": "2025-12-16",
+      "summary": "Executive Order 14365 said a national framework must forbid state laws that conflict with the order's policy and directed a litigation task force to challenge certain state AI laws.",
+      "quote": "The resulting framework must forbid State laws that conflict with the policy set forth in this order.",
+      "speaker": "Executive Order 14365",
+      "target": "Ensuring a National Policy Framework for Artificial Intelligence",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.govinfo.gov/content/pkg/FR-2025-12-16/html/2025-23092.htm",
+          "title": "Ensuring a National Policy Framework for Artificial Intelligence",
+          "publisher": "Federal Register",
+          "date": "2025-12-16",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "white-house",
+      "issue": "preemption",
+      "stance": "support",
+      "date": "2026-03-20",
+      "summary": "The White House legislative recommendations said Congress should preempt state AI laws that impose undue burdens, while listing areas that should not be preempted.",
+      "quote": "Congress should preempt state AI laws that impose undue burdens to ensure a minimally burdensome national standard consistent with these recommendations, not fifty discordant ones.",
+      "speaker": "The White House",
+      "target": "National Policy Framework for Artificial Intelligence",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.whitehouse.gov/wp-content/uploads/2026/03/03.20.26-National-Policy-Framework-for-Artificial-Intelligence-Legislative-Recommendations.pdf",
+          "title": "National Policy Framework for Artificial Intelligence legislative recommendations",
+          "publisher": "The White House",
+          "date": "2026-03-20",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "federal-trade-commission",
+      "issue": "preemption",
+      "stance": "conditional",
+      "date": "2026-07-07",
+      "summary": "A Federal Register notice of a proposed FTC policy statement said state law is impliedly preempted to the extent it conflicts with a federal regulatory scheme.",
+      "quote": "State law is impliedly preempted to the extent it conflicts with a Federal regulatory scheme.",
+      "speaker": "Federal Trade Commission",
+      "target": "Proposed FTC policy statement",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.federalregister.gov/documents/full_text/html/2026/07/07/2026-13628.html",
+          "title": "FTC proposed policy statement",
+          "publisher": "Federal Register",
+          "date": "2026-07-07",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "department-of-justice",
+      "issue": "preemption",
+      "stance": "conditional",
+      "date": "2025",
+      "summary": "The Justice Department intervened against Colorado's algorithmic discrimination law on Equal Protection grounds. The release does not cite a federal statute that preempts state AI laws.",
+      "quote": "the Colorado law violates the Equal Protection Clause of the Fourteenth Amendment",
+      "speaker": "U.S. Department of Justice",
+      "target": "Colorado algorithmic discrimination law",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.justice.gov/opa/pr/justice-department-intervenes-xai-lawsuit-challenging-colorados-algorithmic-discrimination",
+          "title": "Justice Department intervenes in xAI lawsuit challenging Colorado algorithmic discrimination law",
+          "publisher": "U.S. Department of Justice",
+          "date": "2025",
+          "kind": "primary"
+        }
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "openai-state-legislation-not-undermine-ai-lead",
+      "entity": "openai",
+      "issue": "preemption",
+      "request": "Guarantee that state-based legislation does not undermine America's innovation lead on AI, including liability protections with preemption of certain state frontier-model rules.",
+      "date": "2025-03-13",
+      "vehicle": "OSTP/NSF AI Action Plan RFI",
+      "recipients": [
+        "Office of Science and Technology Policy",
+        "National Science Foundation"
+      ],
+      "supporters": [],
+      "opponents": [],
+      "requestQuote": "Guarantee that state-based legislation does not undermine America's innovation lead on AI.",
+      "originalText": null,
+      "finalText": null,
+      "amendments": [],
+      "textOutcome": "unknown",
+      "stage": "none",
+      "outcomeSummary": "The comment was filed. H.R. 1 as enacted did not include a state AI moratorium. The record in this file does not show that the comment changed enacted text.",
+      "causation": "The filing documents a request. It does not document that OpenAI obtained a legislative change.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://cdn.openai.com/global-affairs/ostp-rfi/ec680b75-d539-4653-b297-8bcf6e5f7686/openai-response-ostp-nsf-rfi-notice-request-for-information-on-the-development-of-an-artificial-intelligence-ai-action-plan.pdf",
+          "title": "OpenAI response to the AI Action Plan RFI",
+          "publisher": "OpenAI",
+          "date": "2025-03-13",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+          "title": "Public Law 119-21",
+          "publisher": "U.S. Government Publishing Office",
+          "date": "2025-07-04",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "google-federal-preemption-frontier-state-laws",
+      "entity": "google",
+      "issue": "preemption",
+      "request": "Support federal preemption of state-level laws that affect frontier AI models.",
+      "date": "2025-03-13",
+      "vehicle": "OSTP/NSF AI Action Plan RFI",
+      "recipients": [
+        "Office of Science and Technology Policy",
+        "National Science Foundation"
+      ],
+      "supporters": [],
+      "opponents": [],
+      "requestQuote": "supporting federal preemption of state-level laws that affect frontier AI models.",
+      "originalText": null,
+      "finalText": null,
+      "amendments": [],
+      "textOutcome": "unknown",
+      "stage": "none",
+      "outcomeSummary": "Google's comment asked for federal preemption of state laws affecting frontier models. No enacted statute in this record adopted that request.",
+      "causation": "The comment documents the request. Alignment with later White House recommendations is not evidence that Google caused those recommendations.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.gstatic.com/marketing-cms/3d/c5/e0e75d1f413c9299a1a1cbd122e9/response-us-ai-action-plan.pdf",
+          "title": "Google response to the AI Action Plan RFI",
+          "publisher": "Google",
+          "date": "2025-03-13",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "meta-federal-preemption-conflicting-state-laws",
+      "entity": "meta-platforms",
+      "issue": "preemption",
+      "request": "Support federal preemption of state laws that conflict with the administration's pro-innovation agenda.",
+      "date": "2025-03-14",
+      "vehicle": "OSTP/NSF AI Action Plan RFI",
+      "recipients": [
+        "Office of Science and Technology Policy",
+        "National Science Foundation"
+      ],
+      "supporters": [],
+      "opponents": [],
+      "requestQuote": "Supporting federal preemption of state laws that conflict with the Administration's pro-innovation agenda.",
+      "originalText": null,
+      "finalText": null,
+      "amendments": [],
+      "textOutcome": "unknown",
+      "stage": "none",
+      "outcomeSummary": "Meta's comment asked for federal preemption of conflicting state laws. The enacted reconciliation law did not include the House moratorium.",
+      "causation": "The comment documents the request. It does not document influence on later bills or orders.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://files.nitrd.gov/90-fr-9088/Meta-AI-RFI-2025.pdf",
+          "title": "Comments of Meta Platforms on the AI Action Plan",
+          "publisher": "Meta",
+          "date": "2025-03-14",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+          "title": "Public Law 119-21",
+          "publisher": "U.S. Government Publishing Office",
+          "date": "2025-07-04",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "a16z-federal-lead-national-ai-model-market",
+      "entity": "a16z",
+      "issue": "preemption",
+      "request": "Establish federal leadership in regulating a national AI model market rather than leaving that role to individual states.",
+      "date": "2025-03-14",
+      "vehicle": "OSTP/NSF AI Action Plan RFI",
+      "recipients": [
+        "Office of Science and Technology Policy"
+      ],
+      "supporters": [],
+      "opponents": [],
+      "requestQuote": "the federal government–not individual states–must lead in promoting and regulating a national AI market.",
+      "originalText": null,
+      "finalText": null,
+      "amendments": [],
+      "textOutcome": "unknown",
+      "stage": "none",
+      "outcomeSummary": "a16z published this recommendation. The record here does not show a statute adopting it.",
+      "causation": "The post documents a16z's request. It does not document a legislative result caused by a16z.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://a16z.com/a16zs-recommendations-for-the-national-ai-action-plan/",
+          "title": "a16z recommendations for the national AI action plan",
+          "publisher": "Andreessen Horowitz",
+          "date": "2025-03-14",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "netchoice-keep-10-year-moratorium",
+      "entity": "netchoice",
+      "issue": "preemption",
+      "request": "Keep the 10-year moratorium on state AI regulations in the budget reconciliation bill.",
+      "date": "2025-06",
+      "vehicle": "H.R. 1",
+      "recipients": [
+        "United States Congress"
+      ],
+      "supporters": [
+        "iti"
+      ],
+      "opponents": [
+        "state-attorneys-general",
+        "encode"
+      ],
+      "requestQuote": "urge you to support the 10-year moratorium on state artificial intelligence regulations that is included in the budget reconciliation bill currently under consideration.",
+      "originalText": "no State or political subdivision thereof may enforce, during the 10-year period beginning on the date of the enactment of this Act, any law or regulation of that State or a political subdivision thereof limiting, restricting, or otherwise regulating artificial intelligence models, artificial intelligence systems, or automated decision systems entered into interstate commerce.",
+      "finalText": null,
+      "amendments": [
+        {
+          "date": "2025-07-01",
+          "text": "Senate amendment 2814 struck the Senate AI section. The enrolled bill does not contain the House moratorium."
+        }
+      ],
+      "textOutcome": "rejected",
+      "stage": "law",
+      "outcomeSummary": "The House-passed bill contained a 10-year enforcement bar. Public Law 119-21 does not contain that bar.",
+      "causation": "NetChoice asked Congress to keep the provision. The Senate removed the related section. The record does not show that NetChoice's letter determined the outcome.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://netchoice.org/wp-content/uploads/2025/06/NetChoice-Letter-of-Support-for-AI-Moratorium.pdf",
+          "title": "NetChoice letter of support for the AI moratorium",
+          "publisher": "NetChoice",
+          "date": "2025-06",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr1eh/html/BILLS-119hr1eh.htm",
+          "title": "H.R. 1 engrossed in House",
+          "publisher": "U.S. Government Publishing Office",
+          "date": "2025-05-22",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+          "title": "Public Law 119-21",
+          "publisher": "U.S. Government Publishing Office",
+          "date": "2025-07-04",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00363.htm",
+          "title": "Senate roll call vote 363",
+          "publisher": "U.S. Senate",
+          "date": "2025-07-01",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "iti-recognize-state-ai-patchwork",
+      "entity": "iti",
+      "issue": "preemption",
+      "request": "Address the risk that a patchwork of state AI laws could jeopardize national AI priorities, as ITI said the committee reconciliation text recognized.",
+      "date": "2025-05-21",
+      "vehicle": "H.R. 1 reconciliation text",
+      "recipients": [
+        "House Energy and Commerce Subcommittee on Commerce, Manufacturing, and Trade"
+      ],
+      "supporters": [
+        "netchoice"
+      ],
+      "opponents": [
+        "state-attorneys-general"
+      ],
+      "requestQuote": "The technology industry is increasingly concerned about the growing number of state legislative proposals to regulate AI.",
+      "originalText": null,
+      "finalText": null,
+      "amendments": [],
+      "textOutcome": "rejected",
+      "stage": "law",
+      "outcomeSummary": "ITI's letter supported the committee text's treatment of state AI laws. The enacted law omitted the moratorium.",
+      "causation": "The letter documents ITI's position. It does not document that ITI caused the committee text or the later removal.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.itic.org/documents/artificial-intelligence/ITIE%26CAIMoratoriumLetterfortheRecord.pdf",
+          "title": "ITI letter for the record on the AI moratorium",
+          "publisher": "Information Technology Industry Council",
+          "date": "2025-05-21",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+          "title": "Public Law 119-21",
+          "publisher": "U.S. Government Publishing Office",
+          "date": "2025-07-04",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "white-house-congress-preempt-undue-state-ai-laws",
+      "entity": "white-house",
+      "issue": "preemption",
+      "request": "Congress should preempt state AI laws that impose undue burdens and set a national standard.",
+      "date": "2026-03-20",
+      "vehicle": "White House legislative recommendations",
+      "recipients": [
+        "United States Congress"
+      ],
+      "supporters": [],
+      "opponents": [],
+      "requestQuote": "Congress should preempt state AI laws that impose undue burdens to ensure a minimally burdensome national standard consistent with these recommendations, not fifty discordant ones.",
+      "originalText": null,
+      "finalText": null,
+      "amendments": [],
+      "textOutcome": "pending",
+      "stage": "none",
+      "outcomeSummary": "The recommendations were published in March 2026. FY2027 NDAA texts reviewed for this file do not contain a state AI preemption clause, and those bills had not become law as of the December 2026 votes recorded here.",
+      "causation": "The White House document states a legislative request. This file does not show that Congress enacted that request.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.whitehouse.gov/wp-content/uploads/2026/03/03.20.26-National-Policy-Framework-for-Artificial-Intelligence-Legislative-Recommendations.pdf",
+          "title": "National Policy Framework for Artificial Intelligence legislative recommendations",
+          "publisher": "The White House",
+          "date": "2026-03-20",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr8800eh/html/BILLS-119hr8800eh.htm",
+          "title": "H.R. 8800 engrossed in House",
+          "publisher": "U.S. Government Publishing Office",
+          "date": "2026-07-22",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11244ih/html/BILLS-119hr11244ih.htm",
+          "title": "H.R. 11244 introduced",
+          "publisher": "U.S. Government Publishing Office",
+          "date": "2026-12-08",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119s4784rs/html/BILLS-119s4784rs.htm",
+          "title": "S. 4784 reported in Senate",
+          "publisher": "U.S. Government Publishing Office",
+          "date": "2026-06-15",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "anthropic-uniform-federal-standard-not-moratorium",
+      "entity": "anthropic",
+      "issue": "preemption",
+      "request": "Adopt a uniform federal AI standard, while opposing the 10-year moratorium that Amodei said would block state action without a federal alternative.",
+      "date": "2025-10-21",
+      "vehicle": "Public statement after H.R. 1",
+      "recipients": [
+        "United States Congress"
+      ],
+      "supporters": [],
+      "opponents": [],
+      "requestQuote": "Our longstanding position has been that a uniform federal approach is preferable to a patchwork of state laws.",
+      "originalText": null,
+      "finalText": null,
+      "amendments": [],
+      "textOutcome": "unknown",
+      "stage": "none",
+      "outcomeSummary": "Amodei restated a preference for a uniform federal approach and opposition to the moratorium after the Senate vote. No enacted federal AI preemption statute is recorded here.",
+      "causation": "The statement documents Anthropic's position. It does not document that Anthropic caused the Senate vote.",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/news/statement-dario-amodei-american-ai-leadership",
+          "title": "A statement from Dario Amodei on Anthropic's commitment to American AI leadership",
+          "publisher": "Anthropic",
+          "date": "2025-10-21",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00363.htm",
+          "title": "Senate roll call vote 363",
+          "publisher": "U.S. Senate",
+          "date": "2025-07-01",
+          "kind": "primary"
+        }
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "hr1-rh-vs-eh-moratorium",
+      "title": "House reported text and House-passed text of the AI moratorium",
+      "issue": "preemption",
+      "entity": null,
+      "left": {
+        "label": "H.R. 1 reported in House, sec. 43201(c)",
+        "date": "2025-05",
+        "text": "no State or political subdivision thereof may enforce any law or regulation regulating artificial intelligence models, artificial intelligence systems, or automated decision systems during the 10-year period beginning on the date of the enactment of this Act.",
+        "source": {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr1rh/html/BILLS-119hr1rh.htm",
+          "title": "H.R. 1 reported in House",
+          "publisher": "U.S. Government Publishing Office",
+          "date": "2025-05",
+          "kind": "primary"
+        }
+      },
+      "right": {
+        "label": "H.R. 1 engrossed in House",
+        "date": "2025-05-22",
+        "text": "no State or political subdivision thereof may enforce, during the 10-year period beginning on the date of the enactment of this Act, any law or regulation of that State or a political subdivision thereof limiting, restricting, or otherwise regulating artificial intelligence models, artificial intelligence systems, or automated decision systems entered into interstate commerce.",
+        "source": {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr1eh/html/BILLS-119hr1eh.htm",
+          "title": "H.R. 1 engrossed in House",
+          "publisher": "U.S. Government Publishing Office",
+          "date": "2025-05-22",
+          "kind": "primary"
+        }
+      },
+      "change": "other",
+      "authorship": "not-documented",
+      "authorshipNote": "The two GovInfo prints differ in wording. This file does not identify who drafted the change.",
+      "note": "The House-passed text limits the bar to laws of that state or subdivision and to systems entered into interstate commerce, and adds the words limiting, restricting, or otherwise regulating.",
+      "confidence": "verified"
+    },
+    {
+      "id": "house-moratorium-vs-senate-bead-pause",
+      "title": "House 10-year moratorium and Senate BEAD-conditioned pause",
+      "issue": "preemption",
+      "entity": null,
+      "left": {
+        "label": "H.R. 1 engrossed in House",
+        "date": "2025-05-22",
+        "text": "no State or political subdivision thereof may enforce, during the 10-year period beginning on the date of the enactment of this Act, any law or regulation of that State or a political subdivision thereof limiting, restricting, or otherwise regulating artificial intelligence models, artificial intelligence systems, or automated decision systems entered into interstate commerce.",
+        "source": {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr1eh/html/BILLS-119hr1eh.htm",
+          "title": "H.R. 1 engrossed in House",
+          "publisher": "U.S. Government Publishing Office",
+          "date": "2025-05-22",
+          "kind": "primary"
+        }
+      },
+      "right": {
+        "label": "Senate amendment 2360 temporary pause",
+        "date": "2025-06-28",
+        "text": "may enforce, during the 10-year period beginning on the date of enactment of this subsection, any law or regulation of that eligible entity or a political subdivision thereof limiting, restricting, or otherwise regulating artificial intelligence models, artificial intelligence systems, or automated decision systems entered into interstate commerce.",
+        "source": {
+          "url": "https://www.govinfo.gov/content/pkg/CREC-2025-06-28/html/CREC-2025-06-28-pt1-PgS3687-2.htm",
+          "title": "Congressional Record, Senate amendment 2360",
+          "publisher": "U.S. Government Publishing Office",
+          "date": "2025-06-28",
+          "kind": "primary"
+        }
+      },
+      "change": "enforcement",
+      "authorship": "not-documented",
+      "authorshipNote": "The Senate print ties the pause to BEAD funds. Authorship of the rewrite is not established by the Record excerpt alone.",
+      "note": "The House text bars every state. The Senate text applies to an eligible entity that receives the specified funds.",
+      "confidence": "verified"
+    },
+    {
+      "id": "senate-10-year-vs-5-year-pause",
+      "title": "Senate 10-year pause and Blackburn-Cruz 5-year substitute",
+      "issue": "preemption",
+      "entity": "ted-cruz",
+      "left": {
+        "label": "Senate amendment 2360, 10-year pause",
+        "date": "2025-06-28",
+        "text": "may enforce, during the 10-year period beginning on the date of enactment of this subsection, any law or regulation of that eligible entity or a political subdivision thereof",
+        "source": {
+          "url": "https://www.govinfo.gov/content/pkg/CREC-2025-06-28/html/CREC-2025-06-28-pt1-PgS3687-2.htm",
+          "title": "Congressional Record, Senate amendment 2360",
+          "publisher": "U.S. Government Publishing Office",
+          "date": "2025-06-28",
+          "kind": "primary"
+        }
+      },
+      "right": {
+        "label": "Senate amendment 2602, 5-year pause",
+        "date": "2025-06-28",
+        "text": "may enforce, during the 5-year period beginning on the date of enactment of this subsection, any law or regulation of that eligible entity or a political subdivision thereof limiting, restricting, or otherwise regulating artificial intelligence models, artificial intelligence systems, or automated decision systems entered into interstate commerce.",
+        "source": {
+          "url": "https://www.govinfo.gov/content/pkg/CREC-2025-06-28/html/CREC-2025-06-28-pt1-PgS4022-4.htm",
+          "title": "Congressional Record, Senate amendment 2602",
+          "publisher": "U.S. Government Publishing Office",
+          "date": "2025-06-28",
+          "kind": "primary"
+        }
+      },
+      "change": "deadline",
+      "authorship": "documented",
+      "authorshipNote": "The Congressional Record identifies amendment 2602 as submitted by Blackburn for herself and Cruz.",
+      "note": "The substitute shortens the period from 10 years to 5 years. The Daily Digest later records amendment 2602 as withdrawn.",
+      "confidence": "verified"
+    },
+    {
+      "id": "google-comment-vs-white-house-framework",
+      "title": "Google Action Plan comment and White House preemption recommendation",
+      "issue": "preemption",
+      "entity": "google",
+      "left": {
+        "label": "Google OSTP comment",
+        "date": "2025-03-13",
+        "text": "supporting federal preemption of state-level laws that affect frontier AI models.",
+        "source": {
+          "url": "https://www.gstatic.com/marketing-cms/3d/c5/e0e75d1f413c9299a1a1cbd122e9/response-us-ai-action-plan.pdf",
+          "title": "Google response to the AI Action Plan RFI",
+          "publisher": "Google",
+          "date": "2025-03-13",
+          "kind": "primary"
+        }
+      },
+      "right": {
+        "label": "White House legislative recommendations",
+        "date": "2026-03-20",
+        "text": "Congress should preempt state AI laws that impose undue burdens to ensure a minimally burdensome national standard consistent with these recommendations, not fifty discordant ones.",
+        "source": {
+          "url": "https://www.whitehouse.gov/wp-content/uploads/2026/03/03.20.26-National-Policy-Framework-for-Artificial-Intelligence-Legislative-Recommendations.pdf",
+          "title": "National Policy Framework for Artificial Intelligence legislative recommendations",
+          "publisher": "The White House",
+          "date": "2026-03-20",
+          "kind": "primary"
+        }
+      },
+      "change": "other",
+      "authorship": "not-documented",
+      "authorshipNote": "Both documents discuss federal preemption. Neither document says the White House text was taken from Google's comment.",
+      "note": "Google's comment is limited to frontier AI models. The White House recommendation refers to state AI laws that impose undue burdens and also lists subjects that should not be preempted.",
+      "confidence": "verified"
+    },
+    {
+      "id": "house-moratorium-vs-gaaia-preemption",
+      "title": "House 10-year moratorium and Great American AI Act discussion draft",
+      "issue": "preemption",
+      "entity": null,
+      "left": {
+        "label": "H.R. 1 engrossed in House",
+        "date": "2025-05-22",
+        "text": "limiting, restricting, or otherwise regulating artificial intelligence models, artificial intelligence systems, or automated decision systems entered into interstate commerce.",
+        "source": {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr1eh/html/BILLS-119hr1eh.htm",
+          "title": "H.R. 1 engrossed in House",
+          "publisher": "U.S. Government Publishing Office",
+          "date": "2025-05-22",
+          "kind": "primary"
+        }
+      },
+      "right": {
+        "label": "Great American AI Act discussion draft preemption",
+        "date": "2026-06-02",
+        "text": "No State or political subdivision 23 thereof may establish, continue in effect, or enforce any 24 law or regulation specifically regulating the development 25 of any artificial intelligence model.",
+        "source": {
+          "url": "https://trahan.house.gov/uploadedfiles/the_great_american_ai_act_discussion_draft.pdf",
+          "title": "Great American AI Act discussion draft",
+          "publisher": "Office of Rep. Lori Trahan",
+          "date": "2026-06-02",
+          "kind": "primary"
+        }
+      },
+      "change": "other",
+      "authorship": "not-documented",
+      "authorshipNote": "The draft is posted by Rep. Trahan's office. This comparison does not assign drafting credit beyond that posting.",
+      "note": "The House moratorium covered laws regulating models, systems, or automated decision systems. The discussion draft's preemption sentence is limited to laws specifically regulating model development, and the draft separately says it does not preempt laws of general applicability or post-deployment rules.",
+      "confidence": "verified"
+    },
+    {
+      "id": "house-moratorium-vs-frontier-preemption",
+      "title": "House moratorium and FRONTIER Act preemption",
+      "issue": "preemption",
+      "entity": null,
+      "left": {
+        "label": "H.R. 1 reported text moratorium",
+        "date": "2025-05",
+        "text": "no State or political subdivision thereof may enforce any law or regulation regulating artificial intelligence models, artificial intelligence systems, or automated decision systems during the 10-year period beginning on the date of the enactment of this Act.",
+        "source": {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr1rh/html/BILLS-119hr1rh.htm",
+          "title": "H.R. 1 reported in House",
+          "publisher": "U.S. Government Publishing Office",
+          "date": "2025-05",
+          "kind": "primary"
+        }
+      },
+      "right": {
+        "label": "H.R. 9925 preemption subsection",
+        "date": "2026-07-23",
+        "text": "no State or political subdivision of a State may adopt or enforce any law, regulation, order, or other requirement that imposes new substantive obligations on artificial intelligence developers with respect to any Covered Subject Area.",
+        "source": {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr9925ih/html/BILLS-119hr9925ih.htm",
+          "title": "H.R. 9925 introduced",
+          "publisher": "U.S. Government Publishing Office",
+          "date": "2026-07-23",
+          "kind": "primary"
+        }
+      },
+      "change": "other",
+      "authorship": "not-documented",
+      "authorshipNote": "GovInfo lists Obernolte as the sponsor of H.R. 9925. The comparison does not claim the FRONTIER text was copied from H.R. 1.",
+      "note": "The moratorium was a time-limited enforcement bar. The FRONTIER bill preempts new substantive obligations on developers in defined covered subject areas and includes a rule of construction preserving some state authority.",
+      "confidence": "verified"
+    }
+  ],
+  "timelines": [
+    {
+      "id": "blackburn-moratorium-2025",
+      "title": "Blackburn and the 2025 AI moratorium",
+      "subject": "marsha-blackburn",
+      "subjectType": "politician",
+      "issue": "preemption",
+      "shift": "From co-sponsoring a five-year substitute to offering the amendment that struck the Senate AI section.",
+      "events": [
+        {
+          "date": "2025-06-28",
+          "kind": "sponsorship",
+          "text": "The Congressional Record prints amendment 2602 as submitted by Blackburn for herself and Cruz, replacing the Senate AI section with a five-year pause.",
+          "quote": "Strike section 40012 and insert the following:",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://www.govinfo.gov/content/pkg/CREC-2025-06-28/html/CREC-2025-06-28-pt1-PgS4022-4.htm",
+              "title": "Congressional Record, Senate amendment 2602",
+              "publisher": "U.S. Government Publishing Office",
+              "date": "2025-06-28",
+              "kind": "primary"
+            }
+          ]
+        },
+        {
+          "date": "2025-06-30",
+          "kind": "amendment",
+          "text": "The Record prints amendment 2814, proposed by Blackburn with Cantwell, Collins, Merkley, Marshall, and Blumenthal, striking section 40012. The Daily Digest records amendment 2602 as withdrawn.",
+          "quote": "Strike section 40012.",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://www.govinfo.gov/content/pkg/CREC-2025-06-30/html/CREC-2025-06-30-pt1-PgS4089.htm",
+              "title": "Congressional Record, Senate amendment 2814",
+              "publisher": "U.S. Government Publishing Office",
+              "date": "2025-06-30",
+              "kind": "primary"
+            },
+            {
+              "url": "https://www.govinfo.gov/content/pkg/CREC-2025-06-30/pdf/CREC-2025-06-30-dailydigest.pdf",
+              "title": "Congressional Record Daily Digest, June 30, 2025",
+              "publisher": "U.S. Government Publishing Office",
+              "date": "2025-06-30",
+              "kind": "primary"
+            }
+          ]
+        },
+        {
+          "date": "2025-07-01",
+          "kind": "vote",
+          "text": "The Senate agreed to amendment 2814, 99 yeas to 1 nay. Blackburn voted yea.",
+          "quote": "Vote Counts: YEAs 99 NAYs 1",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00363.htm",
+              "title": "Senate roll call vote 363",
+              "publisher": "U.S. Senate",
+              "date": "2025-07-01",
+              "kind": "primary"
+            }
+          ]
+        },
+        {
+          "date": "2025-07-01",
+          "kind": "statement",
+          "text": "Blackburn said Congress should not block states until it passes federally preemptive legislation.",
+          "quote": "Until Congress passes federally preemptive legislation like the Kids Online Safety Act and an online privacy framework, we can't block states from standing in the gap to protect vulnerable Americans from harm",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://www.blackburn.senate.gov/2025/7/technology/video-blackburn-leads-effort-to-remove-ai-moratorium-from-big-beautiful-bill-protecting-tennessee-creators-kids-from-harm",
+              "title": "Blackburn leads effort to remove AI moratorium",
+              "publisher": "Office of Sen. Marsha Blackburn",
+              "date": "2025-07-01",
+              "kind": "primary"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cruz-moratorium-2025",
+      "title": "Cruz and the Senate AI pause",
+      "subject": "ted-cruz",
+      "subjectType": "politician",
+      "issue": "preemption",
+      "shift": "From a Senate pause tied to broadband funds to a yea vote on the amendment that struck the section.",
+      "events": [
+        {
+          "date": "2025-06",
+          "kind": "statement",
+          "text": "Ars Technica reported that Cruz's office said the proposal aimed to prevent states from strangling AI deployment with EU-style regulation.",
+          "quote": "Cruz's office said in early June that his proposal aimed to prevent states \"from strangling AI deployment with EU-style regulation.\"",
+          "confidence": "reported",
+          "sources": [
+            {
+              "url": "https://arstechnica.com/tech-policy/2025/07/ted-cruz-gives-up-on-ai-law-moratorium-joins-99-1-vote-against-his-own-plan/",
+              "title": "Ted Cruz plan to punish states that regulate AI shot down in 99-1 vote",
+              "publisher": "Ars Technica",
+              "date": "2025-07-01",
+              "kind": "news"
+            }
+          ]
+        },
+        {
+          "date": "2025-06-28",
+          "kind": "sponsorship",
+          "text": "Amendment 2602, a five-year substitute, was submitted by Blackburn for herself and Cruz.",
+          "quote": "Mrs. BLACKBURN (for herself and Mr. Cruz)",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://www.govinfo.gov/content/pkg/CREC-2025-06-28/html/CREC-2025-06-28-pt1-PgS4022-4.htm",
+              "title": "Congressional Record, Senate amendment 2602",
+              "publisher": "U.S. Government Publishing Office",
+              "date": "2025-06-28",
+              "kind": "primary"
+            }
+          ]
+        },
+        {
+          "date": "2025-07-01",
+          "kind": "vote",
+          "text": "Cruz voted yea on amendment 2814, which struck the AI section.",
+          "quote": "Cruz (R-TX), Yea",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00363.htm",
+              "title": "Senate roll call vote 363",
+              "publisher": "U.S. Senate",
+              "date": "2025-07-01",
+              "kind": "primary"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "greene-hr1-vote-and-statement",
+      "title": "Greene's House vote and later statement",
+      "subject": "marjorie-taylor-greene",
+      "subjectType": "politician",
+      "issue": "preemption",
+      "shift": "From a yea vote on House passage of H.R. 1 to a public statement opposing the AI provision.",
+      "events": [
+        {
+          "date": "2025-05-22",
+          "kind": "vote",
+          "text": "The House clerk records Greene of Georgia as voting yea on passage of H.R. 1.",
+          "quote": "Greene (GA) Greene (GA) Republican Georgia GA Yea",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://clerk.house.gov/Votes/2025145",
+              "title": "House roll call 145",
+              "publisher": "Office of the Clerk, U.S. House of Representatives",
+              "date": "2025-05-22",
+              "kind": "primary"
+            }
+          ]
+        },
+        {
+          "date": "2025-06-04",
+          "kind": "statement",
+          "text": "Fox News reported Greene's statement that she opposed the AI section and would have voted no if she had known it was in the bill.",
+          "quote": "I am adamantly OPPOSED to this and it is a violation of state rights and I would have voted NO if I had known this was in there",
+          "confidence": "reported",
+          "sources": [
+            {
+              "url": "https://www.foxnews.com/politics/marjorie-taylor-greene-sounds-alarm-over-ai-provision-one-big-beautiful-bill-act-i-would-have-voted-no-i-had-known",
+              "title": "Marjorie Taylor Greene sounds alarm over AI provision",
+              "publisher": "Fox News",
+              "date": "2025-06-04",
+              "kind": "news"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "desantis-state-proposal-2025",
+      "title": "DeSantis and the federal moratorium",
+      "subject": "ron-desantis",
+      "subjectType": "politician",
+      "issue": "preemption",
+      "shift": null,
+      "events": [
+        {
+          "date": "2025-12-05",
+          "kind": "statement",
+          "text": "The Washington Examiner reported that DeSantis released a Florida AI proposal while the president was calling for a 10-year federal moratorium, and that Scalise said the fiscal 2026 defense bill would not include the moratorium.",
+          "quote": "House Majority Leader Steve Scalise (R-LA) confirmed the fiscal 2026 National Defense Authorization Act would not include the moratorium.",
+          "confidence": "reported",
+          "sources": [
+            {
+              "url": "https://www.washingtonexaminer.com/policy/technology/3908559/desantis-ai-regulation-proposal-trump-warns-states-defer-authorities/",
+              "title": "DeSantis rolls out AI regulation proposal, breaking from Trump",
+              "publisher": "Washington Examiner",
+              "date": "2025-12-05",
+              "kind": "news"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "altman-2023-and-2025",
+      "title": "Altman testimony in 2023 and 2025",
+      "subject": "sam-altman",
+      "subjectType": "executive",
+      "issue": "preemption",
+      "shift": "From 2023 remarks about licensing powerful models to 2025 remarks favoring one federal approach over 50 state rule sets.",
+      "events": [
+        {
+          "date": "2023-05-16",
+          "kind": "testimony",
+          "text": "A published transcript of the May 16, 2023 Senate hearing quotes Altman on licensing and testing for models above a capability threshold.",
+          "quote": "the U.S. Government might consider a combination of licensing and testing requirements for development and release of AI models above a threshold of capabilities.",
+          "confidence": "reported",
+          "sources": [
+            {
+              "url": "https://www.techpolicy.press/transcript-senate-judiciary-subcommittee-hearing-on-oversight-of-ai/",
+              "title": "Transcript: Senate Judiciary subcommittee hearing on oversight of AI",
+              "publisher": "Tech Policy Press",
+              "date": "2023-05-16",
+              "kind": "news"
+            }
+          ]
+        },
+        {
+          "date": "2025-05-08",
+          "kind": "testimony",
+          "text": "A published transcript of the May 8, 2025 Senate Commerce hearing quotes Altman saying one federal approach sounded preferable to a 10-year learning period on state rules.",
+          "quote": "I think having one federal approach focused on light touch and even playing field sounds great to me.",
+          "confidence": "reported",
+          "sources": [
+            {
+              "url": "https://www.techpolicy.press/transcript-sam-altman-testifies-at-us-senate-hearing-on-ai-competitiveness/",
+              "title": "Transcript: Sam Altman testifies at Senate hearing on AI competitiveness",
+              "publisher": "Tech Policy Press",
+              "date": "2025-05-08",
+              "kind": "news"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "anthropic-moratorium-and-federal-standard",
+      "title": "Anthropic on the moratorium and a federal standard",
+      "subject": "anthropic",
+      "subjectType": "company",
+      "issue": "preemption",
+      "shift": null,
+      "events": [
+        {
+          "date": "2025-10-21",
+          "kind": "statement",
+          "text": "Amodei wrote that Anthropic disagreed with the 10-year moratorium and prefers a uniform federal approach to a patchwork of state laws.",
+          "quote": "the 10-year moratorium on state-level AI laws, which would have blocked any action without offering a federal alternative.",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://www.anthropic.com/news/statement-dario-amodei-american-ai-leadership",
+              "title": "A statement from Dario Amodei on Anthropic's commitment to American AI leadership",
+              "publisher": "Anthropic",
+              "date": "2025-10-21",
+              "kind": "primary"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "white-house-preemption-2025-2026",
+      "title": "White House actions on state AI laws",
+      "subject": "white-house",
+      "subjectType": "bill",
+      "issue": "preemption",
+      "shift": null,
+      "events": [
+        {
+          "date": "2025-12-16",
+          "kind": "action",
+          "text": "The Federal Register published Executive Order 14365, which calls for a national framework that forbids conflicting state laws and creates a litigation task force.",
+          "quote": "The resulting framework must forbid State laws that conflict with the policy set forth in this order.",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://www.govinfo.gov/content/pkg/FR-2025-12-16/html/2025-23092.htm",
+              "title": "Ensuring a National Policy Framework for Artificial Intelligence",
+              "publisher": "Federal Register",
+              "date": "2025-12-16",
+              "kind": "primary"
+            }
+          ]
+        },
+        {
+          "date": "2026-03-20",
+          "kind": "statement",
+          "text": "The White House published legislative recommendations asking Congress to preempt state AI laws that impose undue burdens.",
+          "quote": "Congress should preempt state AI laws that impose undue burdens to ensure a minimally burdensome national standard consistent with these recommendations, not fifty discordant ones.",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://www.whitehouse.gov/wp-content/uploads/2026/03/03.20.26-National-Policy-Framework-for-Artificial-Intelligence-Legislative-Recommendations.pdf",
+              "title": "National Policy Framework for Artificial Intelligence legislative recommendations",
+              "publisher": "The White House",
+              "date": "2026-03-20",
+              "kind": "primary"
+            }
+          ]
+        },
+        {
+          "date": "2026-06-05",
+          "kind": "action",
+          "text": "The Federal Register published Executive Order 14409 on advanced AI innovation and security. The published text does not set a moratorium on state AI laws.",
+          "quote": "It is the policy of the United States to promote AI innovation and security by working collaboratively with the private sector",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://www.federalregister.gov/documents/full_text/text/2026/06/05/2026-11415.txt",
+              "title": "Promoting Advanced Artificial Intelligence Innovation and Security",
+              "publisher": "Federal Register",
+              "date": "2026-06-05",
+              "kind": "primary"
+            }
+          ]
+        },
+        {
+          "date": "2026-10-02",
+          "kind": "action",
+          "text": "The Federal Register published Executive Order 14434 on terminology for Super Intelligence. The published text does not preempt state AI laws.",
+          "quote": "the executive branch shall use the terms \"Super Intelligence\" and \"SI\" in place of \"Artificial Intelligence\" and \"AI\"",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://www.federalregister.gov/documents/full_text/text/2026/10/02/2026-20321.txt",
+              "title": "Inaugurating the Era of Super Intelligence",
+              "publisher": "Federal Register",
+              "date": "2026-10-02",
+              "kind": "primary"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "provisions": [
+    {
+      "id": "state-ai-moratorium",
+      "name": "Federal limits on state AI laws",
+      "issue": "preemption",
+      "summary": "In 2025 the House reconciliation bill barred state enforcement of AI laws for 10 years. The Senate replaced that bar with a funding-conditioned pause, then struck the section 99-1. Public Law 119-21 does not contain the moratorium. Later bills and orders revisited federal limits on state AI laws. FY2027 defense bills reviewed here do not contain a state AI preemption clause.",
+      "status": "removed",
+      "steps": [
+        {
+          "date": "2025-05-11",
+          "vehicle": "House Energy and Commerce reconciliation print",
+          "jurisdiction": "US",
+          "kind": "omnibus",
+          "text": "Chairman Guthrie released reconciliation text to be marked up on May 13, 2025.",
+          "excerpt": null,
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://energycommerce.house.gov/news/documentsingle.aspx?DocumentID=10546",
+              "title": "Chairman Guthrie introduces budget reconciliation text to be marked up",
+              "publisher": "House Committee on Energy and Commerce",
+              "date": "2025-05-11",
+              "kind": "primary"
+            }
+          ]
+        },
+        {
+          "date": "2025-05-14",
+          "vehicle": "House Energy and Commerce markup",
+          "jurisdiction": "US",
+          "kind": "report",
+          "text": "IAPP reported that the committee advanced the moratorium early Wednesday by 29-24.",
+          "excerpt": null,
+          "confidence": "reported",
+          "sources": [
+            {
+              "url": "https://iapp.org/news/a/proposed-federal-moratorium-on-us-state-level-ai-regulation-passes-house-committee",
+              "title": "Proposed federal moratorium on state-level AI regulation passes House committee",
+              "publisher": "IAPP",
+              "date": "2025-05-14",
+              "kind": "news"
+            }
+          ]
+        },
+        {
+          "date": "2025-05",
+          "vehicle": "H.R. 1",
+          "jurisdiction": "US",
+          "kind": "omnibus",
+          "text": "The House reported print includes a 10-year bar on state enforcement of laws regulating AI models, systems, or automated decision systems.",
+          "excerpt": "no State or political subdivision thereof may enforce any law or regulation regulating artificial intelligence models, artificial intelligence systems, or automated decision systems during the 10-year period beginning on the date of the enactment of this Act.",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr1rh/html/BILLS-119hr1rh.htm",
+              "title": "H.R. 1 reported in House",
+              "publisher": "U.S. Government Publishing Office",
+              "date": "2025-05",
+              "kind": "primary"
+            }
+          ]
+        },
+        {
+          "date": "2025-05-22",
+          "vehicle": "H.R. 1",
+          "jurisdiction": "US",
+          "kind": "passed",
+          "text": "The House passed H.R. 1, 215-214. The engrossed text keeps a 10-year bar, limited to laws limiting, restricting, or otherwise regulating covered systems entered into interstate commerce.",
+          "excerpt": "no State or political subdivision thereof may enforce, during the 10-year period beginning on the date of the enactment of this Act, any law or regulation of that State or a political subdivision thereof limiting, restricting, or otherwise regulating artificial intelligence models, artificial intelligence systems, or automated decision systems entered into interstate commerce.",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr1eh/html/BILLS-119hr1eh.htm",
+              "title": "H.R. 1 engrossed in House",
+              "publisher": "U.S. Government Publishing Office",
+              "date": "2025-05-22",
+              "kind": "primary"
+            },
+            {
+              "url": "https://clerk.house.gov/Votes/2025145",
+              "title": "House roll call 145",
+              "publisher": "Office of the Clerk, U.S. House of Representatives",
+              "date": "2025-05-22",
+              "kind": "primary"
+            }
+          ]
+        },
+        {
+          "date": "2025-06-28",
+          "vehicle": "S.Amdt. 2360 to H.R. 1",
+          "jurisdiction": "US",
+          "kind": "amendment",
+          "text": "The Senate substitute printed a temporary pause for eligible entities that receive specified BEAD funds.",
+          "excerpt": "may enforce, during the 10-year period beginning on the date of enactment of this subsection, any law or regulation of that eligible entity or a political subdivision thereof limiting, restricting, or otherwise regulating artificial intelligence models, artificial intelligence systems, or automated decision systems entered into interstate commerce.",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://www.govinfo.gov/content/pkg/CREC-2025-06-28/html/CREC-2025-06-28-pt1-PgS3687-2.htm",
+              "title": "Congressional Record, Senate amendment 2360",
+              "publisher": "U.S. Government Publishing Office",
+              "date": "2025-06-28",
+              "kind": "primary"
+            }
+          ]
+        },
+        {
+          "date": "2025-06-28",
+          "vehicle": "S.Amdt. 2602 to H.R. 1",
+          "jurisdiction": "US",
+          "kind": "amendment",
+          "text": "Blackburn and Cruz submitted a substitute that shortened the pause to five years. The Daily Digest later lists the amendment as withdrawn.",
+          "excerpt": "no eligible entity or political subdivision thereof to which funds made available under subsection (b)(5)(A) are obligated on or after the date of enactment of this subsection may enforce, during the 5-year period beginning on the date of enactment of this subsection, any law or regulation of that eligible entity or a political subdivision thereof limiting, restricting, or otherwise regulating artificial intelligence models, artificial intelligence systems, or automated decision systems entered into interstate commerce.",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://www.govinfo.gov/content/pkg/CREC-2025-06-28/html/CREC-2025-06-28-pt1-PgS4022-4.htm",
+              "title": "Congressional Record, Senate amendment 2602",
+              "publisher": "U.S. Government Publishing Office",
+              "date": "2025-06-28",
+              "kind": "primary"
+            },
+            {
+              "url": "https://www.govinfo.gov/content/pkg/CREC-2025-06-30/pdf/CREC-2025-06-30-dailydigest.pdf",
+              "title": "Congressional Record Daily Digest, June 30, 2025",
+              "publisher": "U.S. Government Publishing Office",
+              "date": "2025-06-30",
+              "kind": "primary"
+            }
+          ]
+        },
+        {
+          "date": "2025-07-01",
+          "vehicle": "S.Amdt. 2814 to H.R. 1",
+          "jurisdiction": "US",
+          "kind": "removed",
+          "text": "The Senate agreed, 99-1, to amendment 2814, which strikes section 40012. Tillis cast the only nay vote.",
+          "excerpt": "Strike section 40012.",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://www.govinfo.gov/content/pkg/CREC-2025-06-30/html/CREC-2025-06-30-pt1-PgS4089.htm",
+              "title": "Congressional Record, Senate amendment 2814",
+              "publisher": "U.S. Government Publishing Office",
+              "date": "2025-06-30",
+              "kind": "primary"
+            },
+            {
+              "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00363.htm",
+              "title": "Senate roll call vote 363",
+              "publisher": "U.S. Senate",
+              "date": "2025-07-01",
+              "kind": "primary"
+            },
+            {
+              "url": "https://www.govinfo.gov/content/pkg/CREC-2025-06-30/pdf/CREC-2025-06-30-dailydigest.pdf",
+              "title": "Congressional Record Daily Digest, June 30, 2025",
+              "publisher": "U.S. Government Publishing Office",
+              "date": "2025-06-30",
+              "kind": "primary"
+            }
+          ]
+        },
+        {
+          "date": "2025-07-01",
+          "vehicle": "H.R. 1",
+          "jurisdiction": "US",
+          "kind": "passed",
+          "text": "The Senate passed H.R. 1 as amended, 50-50, with the vice president voting yea. The Senate-passed print's remaining moratorium headings concern Medicare and Medicaid rules, not state AI laws.",
+          "excerpt": null,
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00372.htm",
+              "title": "Senate roll call vote 372",
+              "publisher": "U.S. Senate",
+              "date": "2025-07-01",
+              "kind": "primary"
+            },
+            {
+              "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr1eas/html/BILLS-119hr1eas.htm",
+              "title": "H.R. 1 engrossed amendment Senate",
+              "publisher": "U.S. Government Publishing Office",
+              "date": "2025-07-01",
+              "kind": "primary"
+            }
+          ]
+        },
+        {
+          "date": "2025-07-04",
+          "vehicle": "Public Law 119-21",
+          "jurisdiction": "US",
+          "kind": "law",
+          "text": "H.R. 1 was approved on July 4, 2025, as Public Law 119-21. The public-law text does not contain the House AI moratorium sentence.",
+          "excerpt": null,
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+              "title": "Public Law 119-21",
+              "publisher": "U.S. Government Publishing Office",
+              "date": "2025-07-04",
+              "kind": "primary"
+            },
+            {
+              "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr1enr/html/BILLS-119hr1enr.htm",
+              "title": "H.R. 1 enrolled",
+              "publisher": "U.S. Government Publishing Office",
+              "date": "2025-07",
+              "kind": "primary"
+            }
+          ]
+        },
+        {
+          "date": "2025-09-16",
+          "vehicle": "H.R. 5388",
+          "jurisdiction": "US",
+          "kind": "reintroduced",
+          "text": "H.R. 5388 was introduced with a five-year moratorium preempting certain state laws that restrict AI models and systems in interstate commerce.",
+          "excerpt": "no State or political subdivision thereof may enforce, during the 5-year period beginning on the date of the enactment of this Act, any law or regulation of that State or a political subdivision thereof limiting, restricting, or otherwise regulating artificial intelligence models, artificial intelligence systems, or automated decision systems entered into interstate commerce.",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr5388ih/html/BILLS-119hr5388ih.htm",
+              "title": "H.R. 5388 introduced",
+              "publisher": "U.S. Government Publishing Office",
+              "date": "2025-09-16",
+              "kind": "primary"
+            },
+            {
+              "url": "https://www.govinfo.gov/app/details/BILLS-119hr5388ih",
+              "title": "H.R. 5388 content details",
+              "publisher": "U.S. Government Publishing Office",
+              "date": "2025-09-16",
+              "kind": "primary"
+            }
+          ]
+        },
+        {
+          "date": "2025-11-25",
+          "vehicle": "Proposed NDAA language",
+          "jurisdiction": "US",
+          "kind": "ndaa",
+          "text": "Thirty-six state attorneys general wrote to oppose a moratorium on state AI laws. A New York attorney general release, not re-fetched for a quote here, described the letter as opposing NDAA language. The letter text itself opposes a moratorium.",
+          "excerpt": null,
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://oag.ca.gov/system/files/attachments/press-docs/Letter%20to%20Congress%20AI%20Moratorium_FINAL%20%28corrected%29.pdf",
+              "title": "36 state attorneys general letter on AI moratorium",
+              "publisher": "California Department of Justice",
+              "date": "2025-11-25",
+              "kind": "primary"
+            }
+          ]
+        },
+        {
+          "date": "2025-12-03",
+          "vehicle": "FY2026 NDAA",
+          "jurisdiction": "US",
+          "kind": "ndaa",
+          "text": "News reports said House Majority Leader Scalise said AI preemption would not be included in the defense bill and that Republicans were looking at other vehicles.",
+          "excerpt": null,
+          "confidence": "reported",
+          "sources": [
+            {
+              "url": "https://arstechnica.com/tech-policy/2025/12/republicans-once-again-thwart-trumps-push-to-block-state-ai-laws/",
+              "title": "Republicans drop Trump-ordered block on state AI laws from defense bill",
+              "publisher": "Ars Technica",
+              "date": "2025-12-03",
+              "kind": "news"
+            },
+            {
+              "url": "https://www.nationalreview.com/news/trump-backed-congressional-push-to-halt-state-ai-regulations-falls-short",
+              "title": "Trump-backed congressional push to halt state AI regulations falls short",
+              "publisher": "National Review",
+              "date": "2025-12",
+              "kind": "news"
+            },
+            {
+              "url": "https://statescoop.com/state-ai-law-moratorium-omitted-2026-defense-bill-trump-eo/",
+              "title": "State AI law moratorium omitted from 2026 defense bill",
+              "publisher": "StateScoop",
+              "date": "2025-12-08",
+              "kind": "news"
+            }
+          ]
+        },
+        {
+          "date": "2025-12-16",
+          "vehicle": "Executive Order 14365",
+          "jurisdiction": "US",
+          "kind": "executive-order",
+          "text": "The order calls for a national framework that forbids conflicting state AI laws, a litigation task force, a Commerce evaluation of state laws, and BEAD funding conditions.",
+          "excerpt": "The resulting framework must forbid State laws that conflict with the policy set forth in this order.",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://www.govinfo.gov/content/pkg/FR-2025-12-16/html/2025-23092.htm",
+              "title": "Ensuring a National Policy Framework for Artificial Intelligence",
+              "publisher": "Federal Register",
+              "date": "2025-12-16",
+              "kind": "primary"
+            }
+          ]
+        },
+        {
+          "date": "2026-03-20",
+          "vehicle": "White House legislative recommendations",
+          "jurisdiction": "US",
+          "kind": "report",
+          "text": "The White House asked Congress to preempt state AI laws that impose undue burdens, with listed exceptions.",
+          "excerpt": "Congress should preempt state AI laws that impose undue burdens to ensure a minimally burdensome national standard consistent with these recommendations, not fifty discordant ones.",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://www.whitehouse.gov/wp-content/uploads/2026/03/03.20.26-National-Policy-Framework-for-Artificial-Intelligence-Legislative-Recommendations.pdf",
+              "title": "National Policy Framework for Artificial Intelligence legislative recommendations",
+              "publisher": "The White House",
+              "date": "2026-03-20",
+              "kind": "primary"
+            }
+          ]
+        },
+        {
+          "date": "2026-06-02",
+          "vehicle": "Great American AI Act discussion draft",
+          "jurisdiction": "US",
+          "kind": "standalone",
+          "text": "The discussion draft preempts state laws specifically regulating development of an AI model and states that the section ceases to have effect 3 years after enactment unless reauthorized.",
+          "excerpt": "No State or political subdivision 23 thereof may establish, continue in effect, or enforce any 24 law or regulation specifically regulating the development 25 of any artificial intelligence model.",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://trahan.house.gov/uploadedfiles/the_great_american_ai_act_discussion_draft.pdf",
+              "title": "Great American AI Act discussion draft",
+              "publisher": "Office of Rep. Lori Trahan",
+              "date": "2026-06-02",
+              "kind": "primary"
+            }
+          ]
+        },
+        {
+          "date": "2026-07-22",
+          "vehicle": "H.R. 8800",
+          "jurisdiction": "US",
+          "kind": "ndaa",
+          "text": "The House passed the FY2027 NDAA, 216-212. A search of the engrossed text found no state AI moratorium and no clause barring states from enforcing AI laws.",
+          "excerpt": null,
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr8800eh/html/BILLS-119hr8800eh.htm",
+              "title": "H.R. 8800 engrossed in House",
+              "publisher": "U.S. Government Publishing Office",
+              "date": "2026-07-22",
+              "kind": "primary"
+            },
+            {
+              "url": "https://clerk.house.gov/Votes/2026278/",
+              "title": "House roll call 278",
+              "publisher": "Office of the Clerk, U.S. House of Representatives",
+              "date": "2026-07-22",
+              "kind": "primary"
+            }
+          ]
+        },
+        {
+          "date": "2026-07-23",
+          "vehicle": "H.R. 9925",
+          "jurisdiction": "US",
+          "kind": "standalone",
+          "text": "The FRONTIER Act was introduced with a preemption subsection covering new substantive obligations on developers in defined subject areas.",
+          "excerpt": "no State or political subdivision of a State may adopt or enforce any law, regulation, order, or other requirement that imposes new substantive obligations on artificial intelligence developers with respect to any Covered Subject Area.",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr9925ih/html/BILLS-119hr9925ih.htm",
+              "title": "H.R. 9925 introduced",
+              "publisher": "U.S. Government Publishing Office",
+              "date": "2026-07-23",
+              "kind": "primary"
+            },
+            {
+              "url": "https://www.govinfo.gov/app/details/BILLS-119hr9925ih",
+              "title": "H.R. 9925 content details",
+              "publisher": "U.S. Government Publishing Office",
+              "date": "2026-07-23",
+              "kind": "primary"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-03",
+          "vehicle": "FRONTIER discussion draft 2.0",
+          "jurisdiction": "US",
+          "kind": "standalone",
+          "text": "The later discussion draft says the act shall not be construed to preempt a state law that is at least as protective, with listed exceptions.",
+          "excerpt": "shall be construed to preempt any law, 18 regulation, order, or requirement of a State that is at least 19 as protective of persons or property, including personal 20 data, as the provisions of this Act",
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://trahan.house.gov/uploadedfiles/frontier_2.0.pdf",
+              "title": "FRONTIER Act discussion draft 2.0",
+              "publisher": "Office of Rep. Lori Trahan",
+              "date": "2026-12-03",
+              "kind": "primary"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-08",
+          "vehicle": "H.R. 11244",
+          "jurisdiction": "US",
+          "kind": "ndaa",
+          "text": "The introduced FY2027 NDAA text contains preemption language on other subjects. A search found no clause preempting or pausing state AI laws.",
+          "excerpt": null,
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11244ih/html/BILLS-119hr11244ih.htm",
+              "title": "H.R. 11244 introduced",
+              "publisher": "U.S. Government Publishing Office",
+              "date": "2026-12-08",
+              "kind": "primary"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-16",
+          "vehicle": "H.R. 11244",
+          "jurisdiction": "US",
+          "kind": "ndaa",
+          "text": "The House failed to pass H.R. 11244 under suspension of the rules, 205-216.",
+          "excerpt": null,
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://clerk.house.gov/Votes/2026366",
+              "title": "House roll call 366",
+              "publisher": "Office of the Clerk, U.S. House of Representatives",
+              "date": "2026-12-16",
+              "kind": "primary"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "vehicle": "S. 4784",
+          "jurisdiction": "US",
+          "kind": "ndaa",
+          "text": "The Senate rejected cloture on the motion to proceed to S. 4784, 56-42. The reported Senate text was searched and did not contain a state AI preemption clause.",
+          "excerpt": null,
+          "confidence": "verified",
+          "sources": [
+            {
+              "url": "https://www.govinfo.gov/content/pkg/BILLS-119s4784rs/html/BILLS-119s4784rs.htm",
+              "title": "S. 4784 reported in Senate",
+              "publisher": "U.S. Government Publishing Office",
+              "date": "2026-06-15",
+              "kind": "primary"
+            },
+            {
+              "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00340.htm",
+              "title": "Senate roll call vote 340",
+              "publisher": "U.S. Senate",
+              "date": "2026-12-20",
+              "kind": "primary"
+            }
+          ]
+        }
+      ],
+      "supporters": [
+        "openai",
+        "google",
+        "meta-platforms",
+        "a16z",
+        "iti",
+        "netchoice",
+        "siia",
+        "ted-cruz",
+        "white-house"
+      ],
+      "opponents": [
+        "state-attorneys-general",
+        "republican-governors",
+        "encode",
+        "ari",
+        "marsha-blackburn",
+        "maria-cantwell",
+        "marjorie-taylor-greene",
+        "anthropic"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "ostp-comments-seek-preemption-2025",
+      "date": "2025-03",
+      "title": "AI companies file Action Plan comments on state AI laws",
+      "summary": "OpenAI, Google, and Meta filed comments asking for limits on state AI legislation or federal preemption. Amazon described a state patchwork as a competitive risk.",
+      "why": "These filings are early 2025 company requests on the preemption issue.",
+      "entities": [
+        "openai",
+        "google",
+        "meta-platforms",
+        "amazon"
+      ],
+      "issue": "preemption",
+      "legislation": null,
+      "amount": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://cdn.openai.com/global-affairs/ostp-rfi/ec680b75-d539-4653-b297-8bcf6e5f7686/openai-response-ostp-nsf-rfi-notice-request-for-information-on-the-development-of-an-artificial-intelligence-ai-action-plan.pdf",
+          "title": "OpenAI response to the AI Action Plan RFI",
+          "publisher": "OpenAI",
+          "date": "2025-03-13",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.gstatic.com/marketing-cms/3d/c5/e0e75d1f413c9299a1a1cbd122e9/response-us-ai-action-plan.pdf",
+          "title": "Google response to the AI Action Plan RFI",
+          "publisher": "Google",
+          "date": "2025-03-13",
+          "kind": "primary"
+        },
+        {
+          "url": "https://files.nitrd.gov/90-fr-9088/Meta-AI-RFI-2025.pdf",
+          "title": "Comments of Meta Platforms on the AI Action Plan",
+          "publisher": "Meta",
+          "date": "2025-03-14",
+          "kind": "primary"
+        },
+        {
+          "url": "https://files.nitrd.gov/90-fr-9088/Amazon-AI-RFI-2025.pdf",
+          "title": "Comments of Amazon on the AI Action Plan",
+          "publisher": "Amazon",
+          "date": "2025-03",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "house-committee-advances-moratorium",
+      "date": "2025-05-14",
+      "title": "House committee advances 10-year state AI moratorium",
+      "summary": "IAPP reported that House Energy and Commerce advanced the moratorium 29-24 after a markup that began May 13.",
+      "why": "This placed the enforcement bar in the reconciliation package.",
+      "entities": [],
+      "issue": "preemption",
+      "legislation": "H.R. 1",
+      "amount": null,
+      "confidence": "reported",
+      "sources": [
+        {
+          "url": "https://iapp.org/news/a/proposed-federal-moratorium-on-us-state-level-ai-regulation-passes-house-committee",
+          "title": "Proposed federal moratorium on state-level AI regulation passes House committee",
+          "publisher": "IAPP",
+          "date": "2025-05-14",
+          "kind": "news"
+        },
+        {
+          "url": "https://energycommerce.house.gov/news/documentsingle.aspx?DocumentID=10546",
+          "title": "Chairman Guthrie introduces budget reconciliation text to be marked up",
+          "publisher": "House Committee on Energy and Commerce",
+          "date": "2025-05-11",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "ags-oppose-house-moratorium",
+      "date": "2025-05-16",
+      "title": "State attorneys general oppose the House AI moratorium",
+      "summary": "A letter posted by the California attorney general opposed the committee amendment's 10-year prohibition.",
+      "why": "State enforcement officers put opposition on the congressional record before House passage.",
+      "entities": [
+        "state-attorneys-general"
+      ],
+      "issue": "preemption",
+      "legislation": "H.R. 1",
+      "amount": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://oag.ca.gov/system/files/attachments/press-docs/2025.05.15-Letter-to-Congress-re-Proposed-AI-Preemption-_FINAL.pdf",
+          "title": "State attorneys general letter on proposed AI preemption",
+          "publisher": "California Department of Justice",
+          "date": "2025-05-16",
+          "kind": "primary"
+        },
+        {
+          "url": "https://coag.gov/press-releases/attorney-general-phil-weiser-bipartisan-ag-letter-congress-artificial-intelligence-regulations-5-16-25/",
+          "title": "Weiser co-leads bipartisan AG letter on AI regulations",
+          "publisher": "Colorado Attorney General",
+          "date": "2025-05-16",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "house-passes-hr1-with-moratorium",
+      "date": "2025-05-22",
+      "title": "House passes H.R. 1 with a 10-year AI moratorium",
+      "summary": "The House passed the bill 215-214. The engrossed text bars state enforcement of covered AI laws for 10 years.",
+      "why": "This was the furthest the 10-year House moratorium advanced.",
+      "entities": [],
+      "issue": "preemption",
+      "legislation": "H.R. 1",
+      "amount": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://clerk.house.gov/Votes/2025145",
+          "title": "House roll call 145",
+          "publisher": "Office of the Clerk, U.S. House of Representatives",
+          "date": "2025-05-22",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr1eh/html/BILLS-119hr1eh.htm",
+          "title": "H.R. 1 engrossed in House",
+          "publisher": "U.S. Government Publishing Office",
+          "date": "2025-05-22",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "greene-opposes-ai-provision",
+      "date": "2025-06-04",
+      "title": "Greene says she would have voted no on the AI provision",
+      "summary": "Fox News reported that Greene opposed the House AI section after voting for the bill.",
+      "why": "A member of the House majority publicly opposed the provision after passage.",
+      "entities": [
+        "marjorie-taylor-greene"
+      ],
+      "issue": "preemption",
+      "legislation": "H.R. 1",
+      "amount": null,
+      "confidence": "reported",
+      "sources": [
+        {
+          "url": "https://www.foxnews.com/politics/marjorie-taylor-greene-sounds-alarm-over-ai-provision-one-big-beautiful-bill-act-i-would-have-voted-no-i-had-known",
+          "title": "Marjorie Taylor Greene sounds alarm over AI provision",
+          "publisher": "Fox News",
+          "date": "2025-06-04",
+          "kind": "news"
+        },
+        {
+          "url": "https://clerk.house.gov/Votes/2025145",
+          "title": "House roll call 145",
+          "publisher": "Office of the Clerk, U.S. House of Representatives",
+          "date": "2025-05-22",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "governors-ask-to-strip-provision",
+      "date": "2025-06-27",
+      "title": "Republican governors ask Congress to strip the AI provision",
+      "summary": "A governors' letter asked leadership to strip the provision. Arkansas said 17 Republican governors signed.",
+      "why": "Governors from the president's party asked Congress to drop the state-law limit.",
+      "entities": [
+        "republican-governors",
+        "sarah-huckabee-sanders"
+      ],
+      "issue": "preemption",
+      "legislation": "H.R. 1",
+      "amount": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.rga.org/wp-content/uploads/2025/06/FINAL-Joint-Governors-Letter-on-OBBB-AI-Protections-06.27.25.pdf",
+          "title": "Joint governors letter on OBBB AI protections",
+          "publisher": "Republican Governors Association",
+          "date": "2025-06-27",
+          "kind": "primary"
+        },
+        {
+          "url": "https://governor.arkansas.gov/news_post/sanders-leads-republican-governors-to-call-on-congress-to-remove-ai-regulatory-moratorium-from-one-b",
+          "title": "Sanders leads Republican governors to call on Congress to remove AI regulatory moratorium",
+          "publisher": "Office of the Governor of Arkansas",
+          "date": "2025-06-27",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "senate-prints-bead-pause",
+      "date": "2025-06-28",
+      "title": "Senate text ties a 10-year AI pause to broadband funds",
+      "summary": "Amendment 2360 conditions a 10-year enforcement pause on receipt of specified BEAD funds.",
+      "why": "The Senate vehicle differed from the House moratorium.",
+      "entities": [
+        "ted-cruz"
+      ],
+      "issue": "preemption",
+      "legislation": "H.R. 1",
+      "amount": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.govinfo.gov/content/pkg/CREC-2025-06-28/html/CREC-2025-06-28-pt1-PgS3687-2.htm",
+          "title": "Congressional Record, Senate amendment 2360",
+          "publisher": "U.S. Government Publishing Office",
+          "date": "2025-06-28",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "blackburn-cruz-five-year-substitute",
+      "date": "2025-06-28",
+      "title": "Blackburn and Cruz file a five-year AI pause",
+      "summary": "Amendment 2602 would replace the Senate AI section with a five-year pause and listed exceptions. It was later withdrawn.",
+      "why": "The printed substitute is the documented narrower version of the Senate pause.",
+      "entities": [
+        "marsha-blackburn",
+        "ted-cruz"
+      ],
+      "issue": "preemption",
+      "legislation": "S.Amdt. 2602",
+      "amount": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.govinfo.gov/content/pkg/CREC-2025-06-28/html/CREC-2025-06-28-pt1-PgS4022-4.htm",
+          "title": "Congressional Record, Senate amendment 2602",
+          "publisher": "U.S. Government Publishing Office",
+          "date": "2025-06-28",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.govinfo.gov/content/pkg/CREC-2025-06-30/pdf/CREC-2025-06-30-dailydigest.pdf",
+          "title": "Congressional Record Daily Digest, June 30, 2025",
+          "publisher": "U.S. Government Publishing Office",
+          "date": "2025-06-30",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "senate-strikes-ai-section-99-1",
+      "date": "2025-07-01",
+      "title": "Senate strikes the AI section, 99-1",
+      "summary": "Amendment 2814 struck section 40012. The vote was 99-1, with Tillis voting nay.",
+      "why": "The vote removed the Senate AI pause from the reconciliation bill.",
+      "entities": [
+        "marsha-blackburn",
+        "maria-cantwell",
+        "thom-tillis",
+        "ted-cruz"
+      ],
+      "issue": "preemption",
+      "legislation": "S.Amdt. 2814",
+      "amount": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00363.htm",
+          "title": "Senate roll call vote 363",
+          "publisher": "U.S. Senate",
+          "date": "2025-07-01",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.govinfo.gov/content/pkg/CREC-2025-06-30/html/CREC-2025-06-30-pt1-PgS4089.htm",
+          "title": "Congressional Record, Senate amendment 2814",
+          "publisher": "U.S. Government Publishing Office",
+          "date": "2025-06-30",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.govinfo.gov/content/pkg/CREC-2025-06-30/pdf/CREC-2025-06-30-dailydigest.pdf",
+          "title": "Congressional Record Daily Digest, June 30, 2025",
+          "publisher": "U.S. Government Publishing Office",
+          "date": "2025-06-30",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "public-law-119-21-omits-moratorium",
+      "date": "2025-07-04",
+      "title": "Reconciliation law is signed without the AI moratorium",
+      "summary": "Public Law 119-21 was approved July 4, 2025. Its text does not include the House moratorium on state AI laws.",
+      "why": "The main 2025 legislative vehicle became law without the preemption clause.",
+      "entities": [],
+      "issue": "preemption",
+      "legislation": "Public Law 119-21",
+      "amount": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+          "title": "Public Law 119-21",
+          "publisher": "U.S. Government Publishing Office",
+          "date": "2025-07-04",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hr5388-five-year-moratorium",
+      "date": "2025-09-16",
+      "title": "H.R. 5388 proposes a five-year state AI moratorium",
+      "summary": "The introduced bill would bar enforcement of certain state AI laws for five years.",
+      "why": "A standalone bill carried a shorter version of the House moratorium after reconciliation.",
+      "entities": [],
+      "issue": "preemption",
+      "legislation": "H.R. 5388",
+      "amount": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr5388ih/html/BILLS-119hr5388ih.htm",
+          "title": "H.R. 5388 introduced",
+          "publisher": "U.S. Government Publishing Office",
+          "date": "2025-09-16",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.govinfo.gov/app/details/BILLS-119hr5388ih",
+          "title": "H.R. 5388 content details",
+          "publisher": "U.S. Government Publishing Office",
+          "date": "2025-09-16",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "ags-reiterate-opposition-november-2025",
+      "date": "2025-11-25",
+      "title": "Thirty-six attorneys general oppose an AI moratorium",
+      "summary": "The letter reiterates opposition to a moratorium on state AI laws.",
+      "why": "State attorneys general restated opposition as Congress considered other vehicles.",
+      "entities": [
+        "state-attorneys-general"
+      ],
+      "issue": "preemption",
+      "legislation": null,
+      "amount": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://oag.ca.gov/system/files/attachments/press-docs/Letter%20to%20Congress%20AI%20Moratorium_FINAL%20%28corrected%29.pdf",
+          "title": "36 state attorneys general letter on AI moratorium",
+          "publisher": "California Department of Justice",
+          "date": "2025-11-25",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "fy2026-ndaa-omits-preemption",
+      "date": "2025-12",
+      "title": "Reports say AI preemption was left out of the FY2026 NDAA",
+      "summary": "Ars Technica, National Review, and StateScoop reported that the defense bill text did not include the state AI moratorium and that Scalise said the NDAA was not the vehicle.",
+      "why": "After reconciliation, the defense bill was discussed as a possible vehicle and was reported to omit the provision.",
+      "entities": [
+        "steve-scalise"
+      ],
+      "issue": "preemption",
+      "legislation": "FY2026 NDAA",
+      "amount": null,
+      "confidence": "reported",
+      "sources": [
+        {
+          "url": "https://arstechnica.com/tech-policy/2025/12/republicans-once-again-thwart-trumps-push-to-block-state-ai-laws/",
+          "title": "Republicans drop Trump-ordered block on state AI laws from defense bill",
+          "publisher": "Ars Technica",
+          "date": "2025-12-03",
+          "kind": "news"
+        },
+        {
+          "url": "https://www.nationalreview.com/news/trump-backed-congressional-push-to-halt-state-ai-regulations-falls-short",
+          "title": "Trump-backed congressional push to halt state AI regulations falls short",
+          "publisher": "National Review",
+          "date": "2025-12",
+          "kind": "news"
+        },
+        {
+          "url": "https://statescoop.com/state-ai-law-moratorium-omitted-2026-defense-bill-trump-eo/",
+          "title": "State AI law moratorium omitted from 2026 defense bill",
+          "publisher": "StateScoop",
+          "date": "2025-12-08",
+          "kind": "news"
+        },
+        {
+          "url": "https://www.washingtonexaminer.com/policy/technology/3908559/desantis-ai-regulation-proposal-trump-warns-states-defer-authorities/",
+          "title": "DeSantis rolls out AI regulation proposal, breaking from Trump",
+          "publisher": "Washington Examiner",
+          "date": "2025-12-05",
+          "kind": "news"
+        }
+      ]
+    },
+    {
+      "id": "eo-14365-national-ai-framework",
+      "date": "2025-12-16",
+      "title": "Executive order seeks a national AI framework and challenges state laws",
+      "summary": "Executive Order 14365 directs a litigation task force, a Commerce review of state AI laws, and BEAD funding conditions.",
+      "why": "The order is the main executive action aimed at state AI laws after Congress did not enact the moratorium.",
+      "entities": [
+        "white-house",
+        "department-of-justice"
+      ],
+      "issue": "preemption",
+      "legislation": "Executive Order 14365",
+      "amount": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.govinfo.gov/content/pkg/FR-2025-12-16/html/2025-23092.htm",
+          "title": "Ensuring a National Policy Framework for Artificial Intelligence",
+          "publisher": "Federal Register",
+          "date": "2025-12-16",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "white-house-asks-congress-to-preempt",
+      "date": "2026-03-20",
+      "title": "White House asks Congress to preempt burdensome state AI laws",
+      "summary": "Legislative recommendations say Congress should preempt state AI laws that impose undue burdens, with listed exceptions.",
+      "why": "The recommendations are the administration's written request to Congress after the December order.",
+      "entities": [
+        "white-house"
+      ],
+      "issue": "preemption",
+      "legislation": null,
+      "amount": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.whitehouse.gov/wp-content/uploads/2026/03/03.20.26-National-Policy-Framework-for-Artificial-Intelligence-Legislative-Recommendations.pdf",
+          "title": "National Policy Framework for Artificial Intelligence legislative recommendations",
+          "publisher": "The White House",
+          "date": "2026-03-20",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.whitehouse.gov/releases/2026/03/president-donald-j-trump-unveils-national-ai-legislative-framework/",
+          "title": "President Donald J. Trump unveils national AI legislative framework",
+          "publisher": "The White House",
+          "date": "2026-03-20",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "gaaia-draft-three-year-preemption",
+      "date": "2026-06-02",
+      "title": "Discussion draft proposes preemption of state model-development laws",
+      "summary": "The Great American AI Act discussion draft bars state laws specifically regulating AI model development. Roll Call reported a three-year sunset.",
+      "why": "A bipartisan House draft revived a narrower preemption proposal in 2026.",
+      "entities": [
+        "jay-obernolte",
+        "lori-trahan"
+      ],
+      "issue": "preemption",
+      "legislation": "Great American AI Act discussion draft",
+      "amount": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://trahan.house.gov/uploadedfiles/the_great_american_ai_act_discussion_draft.pdf",
+          "title": "Great American AI Act discussion draft",
+          "publisher": "Office of Rep. Lori Trahan",
+          "date": "2026-06-02",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.rollcall.com/2026/06/04/bipartisan-ai-draft-proposes-three-year-preemption-of-state-laws/",
+          "title": "Bipartisan AI draft proposes three-year preemption of state laws",
+          "publisher": "Roll Call",
+          "date": "2026-06-04",
+          "kind": "news"
+        }
+      ]
+    },
+    {
+      "id": "house-passes-fy2027-ndaa-without-ai-preemption",
+      "date": "2026-07-22",
+      "title": "House passes FY2027 NDAA without a state AI preemption clause",
+      "summary": "H.R. 8800 passed 216-212. The engrossed text does not contain a state AI moratorium or preemption clause.",
+      "why": "The House defense bill was a possible vehicle and, as passed, did not carry the provision.",
+      "entities": [],
+      "issue": "preemption",
+      "legislation": "H.R. 8800",
+      "amount": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://clerk.house.gov/Votes/2026278/",
+          "title": "House roll call 278",
+          "publisher": "Office of the Clerk, U.S. House of Representatives",
+          "date": "2026-07-22",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr8800eh/html/BILLS-119hr8800eh.htm",
+          "title": "H.R. 8800 engrossed in House",
+          "publisher": "U.S. Government Publishing Office",
+          "date": "2026-07-22",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "frontier-act-introduced",
+      "date": "2026-07-23",
+      "title": "FRONTIER Act introduced with developer-focused preemption",
+      "summary": "H.R. 9925 preempts new state obligations on developers in defined covered subject areas.",
+      "why": "The introduced bill is a 2026 statutory preemption proposal distinct from the 2025 moratorium.",
+      "entities": [
+        "jay-obernolte",
+        "lori-trahan"
+      ],
+      "issue": "preemption",
+      "legislation": "H.R. 9925",
+      "amount": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr9925ih/html/BILLS-119hr9925ih.htm",
+          "title": "H.R. 9925 introduced",
+          "publisher": "U.S. Government Publishing Office",
+          "date": "2026-07-23",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.govinfo.gov/app/details/BILLS-119hr9925ih",
+          "title": "H.R. 9925 content details",
+          "publisher": "U.S. Government Publishing Office",
+          "date": "2026-07-23",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "fy2027-ndaa-fails-without-ai-preemption",
+      "date": "2026-12-16",
+      "title": "Negotiated FY2027 NDAA fails in the House",
+      "summary": "H.R. 11244 failed under suspension, 205-216. The introduced text does not preempt state AI laws.",
+      "why": "The year-end defense vehicle did not enact AI preemption.",
+      "entities": [],
+      "issue": "preemption",
+      "legislation": "H.R. 11244",
+      "amount": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://clerk.house.gov/Votes/2026366",
+          "title": "House roll call 366",
+          "publisher": "Office of the Clerk, U.S. House of Representatives",
+          "date": "2026-12-16",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11244ih/html/BILLS-119hr11244ih.htm",
+          "title": "H.R. 11244 introduced",
+          "publisher": "U.S. Government Publishing Office",
+          "date": "2026-12-08",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "senate-cloture-fails-s4784",
+      "date": "2026-12-20",
+      "title": "Senate cloture fails on S. 4784",
+      "summary": "Cloture on the motion to proceed to the Senate FY2027 NDAA failed 56-42. The reported text does not contain a state AI preemption clause.",
+      "why": "The Senate defense vehicle also did not advance, and its reported text did not include the provision.",
+      "entities": [],
+      "issue": "preemption",
+      "legislation": "S. 4784",
+      "amount": null,
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00340.htm",
+          "title": "Senate roll call vote 340",
+          "publisher": "U.S. Senate",
+          "date": "2026-12-20",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119s4784rs/html/BILLS-119s4784rs.htm",
+          "title": "S. 4784 reported in Senate",
+          "publisher": "U.S. Government Publishing Office",
+          "date": "2026-06-15",
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.meritalk.com/articles/senate-fails-to-advance-fy-2027-ndaa/",
+          "title": "Senate fails to advance FY 2027 NDAA",
+          "publisher": "MeriTalk",
+          "date": "2026-12",
+          "kind": "news"
+        }
+      ]
+    }
+  ]
+}

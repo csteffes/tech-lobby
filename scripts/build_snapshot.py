@@ -1,19 +1,45 @@
 #!/usr/bin/env python3
-"""Classify downloaded LDA filings and write the Congress Tracker snapshot."""
+"""Classify downloaded LDA filings and write the Congress Tracker snapshot.
+
+Inputs, all written by scripts/ingest_lda.py:
+  filings.jsonl  every filing whose specific-issue text matched an AI term
+  tracked.jsonl  every filing naming a tracked organization, whether or not it mentions AI
+  ld203.jsonl    LD-203 contribution reports filed by tracked organizations
+
+Rules that matter for the numbers:
+  - amendments are collapsed before anything else, so a superseded report never counts
+  - a filing counts as AI only when its specific-issue text says so
+  - a tracked organization's quarterly total is its all-issue total for that quarter,
+    taken from its in-house report when one exists, and only in quarters where at least
+    one of its filings discussed AI
+  - in-house expenses already include outside-firm fees, so the two are never added
+"""
 
 from __future__ import annotations
 
 import html
 import json
+import os
 import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-RAW_PATH = Path("/tmp/lda-ingest/filings.jsonl")
-META_PATH = Path("/tmp/lda-ingest/meta.json")
-STATE_PATH = Path("/tmp/lda-ingest/state.json")
+CACHE = Path(os.environ.get("LDA_CACHE", ROOT / ".cache" / "lda"))
+RAW_PATH = CACHE / "filings.jsonl"
+TRACKED_PATH = CACHE / "tracked.jsonl"
+LD203_PATH = CACHE / "ld203.jsonl"
+META_PATH = CACHE / "meta.json"
+ENTITIES_PATH = ROOT / "data" / "entities.json"
 OUT_PATH = ROOT / "data" / "snapshot.json"
+LOBBY_PATH = ROOT / "data" / "lobbying.json"
+BILLS_PATH = ROOT / "data" / "bills.json"
+
+BILL_REF = re.compile(
+    r"\b(H\.?\s?R\.?|S\.|H\.?\s?J\.?\s?Res\.?|S\.?\s?J\.?\s?Res\.?|H\.?\s?Res\.?|S\.?\s?Res\.?|H\.?\s?Con\.?\s?Res\.?|S\.?\s?Con\.?\s?Res\.?)\s?(\d{1,5})\b"
+)
+BILL_KIND = {"HR": "hr", "S": "s", "HJRES": "hjres", "SJRES": "sjres", "HRES": "hres", "SRES": "sres", "HCONRES": "hconres", "SCONRES": "sconres"}
+REGISTRY_TYPE = {"company": "tech-company", "venture": "venture", "trade-association": "tech-association", "nonprofit": "nonprofit"}
 
 PERIODS = [
     ("2025-q1", 2025, "first_quarter", "2025 Q1"),
@@ -289,10 +315,21 @@ def title_case_org(name: str) -> str:
     return " ".join(out)
 
 
+REGISTRY = [
+    (re.compile(item["match"], re.I), item["slug"], item["name"], REGISTRY_TYPE.get(item["type"], "other"))
+    for item in (json.loads(ENTITIES_PATH.read_text()) if ENTITIES_PATH.exists() else [])
+    if item.get("match")
+]
+
+
 def canonicalize_company(raw_name: str) -> tuple[str, str, str | None]:
     """Return (canonical_key, display_name, forced_org_type)."""
     cleaned = normalize_raw_name(raw_name)
     upper = cleaned.upper()
+
+    for pattern, slug, name, kind in REGISTRY:
+        if pattern.search(cleaned):
+            return (slug, name, kind)
 
     for pattern, canonical_name, forced_type in CANONICAL_RULES:
         if pattern.search(upper):
@@ -355,11 +392,39 @@ def classify_org(
 
 
 def filing_text(filing: dict) -> str:
-    parts = [clean_text(filing.get("client_description"))]
+    """Specific-issue text only. The client's general description is not a lobbying issue."""
+    parts = []
     for activity in filing.get("activities") or []:
-        parts.append(clean_text(activity.get("issue")))
         parts.append(clean_text(activity.get("description")))
     return "\n".join(parts)
+
+
+def read_jsonl(path: Path) -> list[dict]:
+    if not path.exists():
+        return []
+    with path.open(encoding="utf-8") as handle:
+        return [json.loads(line) for line in handle if line.strip()]
+
+
+def collapse_amendments(filings: list[dict]) -> list[dict]:
+    """Keep the latest report for each registrant, client, year and quarter."""
+    latest: dict[tuple, dict] = {}
+    for filing in filings:
+        key = (filing.get("registrant_id"), filing.get("client_id"), filing.get("filing_year"), filing.get("filing_period"))
+        current = latest.get(key)
+        if current is None or (filing.get("dt_posted") or "") >= (current.get("dt_posted") or ""):
+            latest[key] = filing
+    return list(latest.values())
+
+
+def bill_refs(text: str, known: set[str]) -> list[str]:
+    found = []
+    for prefix, number in BILL_REF.findall(text):
+        kind = BILL_KIND.get(re.sub(r"[.\s]", "", prefix).upper())
+        slug = f"{kind}{int(number)}"
+        if kind and slug in known and slug not in found:
+            found.append(slug)
+    return found
 
 
 def match_categories(text: str) -> list[str]:
@@ -399,120 +464,101 @@ def period_id(year: int, period: str) -> str | None:
     return None
 
 
+def annotate(filing: dict, known_bills: set[str]) -> dict:
+    income = money(filing.get("income"))
+    expenses = money(filing.get("expenses"))
+    amount, kind = (expenses, "expenses") if expenses is not None else ((income, "income") if income is not None else (None, None))
+    entities = set()
+    lobbyists = {}
+    text = []
+    for activity in filing.get("activities") or []:
+        for ent in activity.get("entities") or []:
+            if clean_text(ent):
+                entities.add(clean_text(ent))
+        for person in activity.get("lobbyists") or []:
+            if person.get("name"):
+                lobbyists[person["name"]] = person
+        text.append(clean_text(activity.get("description")))
+    slug, display, forced = canonicalize_company(filing.get("client_name") or "")
+    return {
+        **filing,
+        "period_id": period_id(int(filing["filing_year"]), filing["filing_period"]),
+        "categories": match_categories(filing_text(filing)),
+        "amount": amount,
+        "amount_kind": kind,
+        "company_slug": slug,
+        "company_display": display,
+        "forced_type": forced,
+        "lobbied_house": "HOUSE OF REPRESENTATIVES" in entities,
+        "lobbied_senate": "SENATE" in entities,
+        "agencies": sorted(entities - {"HOUSE OF REPRESENTATIVES", "SENATE"}),
+        "lobbyists": list(lobbyists.values()),
+        "bills": bill_refs(" ".join(text), known_bills),
+    }
+
+
+def quarter_total(rows: list[dict]) -> tuple[float, str, int]:
+    """All-issue quarterly total: in-house expenses when the organization filed them, else firm income."""
+    expense_rows = [r for r in rows if r["amount_kind"] == "expenses"]
+    if expense_rows:
+        return sum(r["amount"] for r in expense_rows), "expenses", len(expense_rows)
+    income_rows = [r for r in rows if r["amount_kind"] == "income"]
+    return sum(r["amount"] for r in income_rows), "income", len(income_rows)
+
+
+def pct(now: float, before: float) -> float | None:
+    return round(((now - before) / before) * 100, 1) if before > 0 else None
+
+
 def main() -> None:
     if not RAW_PATH.exists():
-        raise SystemExit(f"missing raw filings at {RAW_PATH}")
+        raise SystemExit(f"missing raw filings at {RAW_PATH}; run scripts/ingest_lda.py")
 
-    filings = []
-    with RAW_PATH.open(encoding="utf-8") as handle:
-        for line in handle:
-            if line.strip():
-                filings.append(json.loads(line))
+    known_bills = {b["slug"] for b in json.loads(BILLS_PATH.read_text())["bills"]} if BILLS_PATH.exists() else set()
+    ai_rows = read_jsonl(RAW_PATH)
+    tracked_rows = read_jsonl(TRACKED_PATH)
+    retrieved_at = json.loads(META_PATH.read_text()).get("retrieved_at") if META_PATH.exists() else None
+    retrieved_at = retrieved_at or (ai_rows[0].get("retrieved_at") if ai_rows else None)
 
-    retrieved_at = None
-    if META_PATH.exists():
-        retrieved_at = json.loads(META_PATH.read_text()).get("retrieved_at")
-    if not retrieved_at and filings:
-        retrieved_at = filings[0].get("retrieved_at")
-
-    completed_periods = None
-    if STATE_PATH.exists() and not META_PATH.exists():
-        completed_periods = set(json.loads(STATE_PATH.read_text()).get("done") or [])
-
-    classified = []
-    for filing in filings:
-        pid = period_id(int(filing["filing_year"]), filing["filing_period"])
-        if not pid:
+    # Amendments first: the latest report for a registrant, client and quarter replaces earlier ones.
+    collapsed = collapse_amendments([*ai_rows, *tracked_rows])
+    seen_uuid = set()
+    annotated = []
+    for filing in collapsed:
+        if filing["filing_uuid"] in seen_uuid:
             continue
-        if completed_periods is not None:
-            key = f"{filing['filing_year']}:{filing['filing_period']}"
-            if key not in completed_periods:
-                continue
-        categories = match_categories(filing_text(filing))
-        if not categories:
-            continue
-        income = money(filing.get("income"))
-        expenses = money(filing.get("expenses"))
-        if expenses is not None:
-            amount = expenses
-            amount_kind = "expenses"
-        elif income is not None:
-            amount = income
-            amount_kind = "income"
-        else:
-            amount = None
-            amount_kind = None
+        seen_uuid.add(filing["filing_uuid"])
+        row = annotate(filing, known_bills)
+        if row["period_id"]:
+            annotated.append(row)
 
-        raw_entities = []
-        for activity in filing.get("activities") or []:
-            for ent in activity.get("entities") or []:
-                cleaned_ent = clean_text(ent)
-                if cleaned_ent:
-                    raw_entities.append(cleaned_ent)
-        entity_set = set(raw_entities)
-        lobbied_house = "HOUSE OF REPRESENTATIVES" in entity_set
-        lobbied_senate = "SENATE" in entity_set
-        agencies = sorted(
-            {
-                ent
-                for ent in entity_set
-                if ent not in ("HOUSE OF REPRESENTATIVES", "SENATE")
-            }
-        )
-
-        slug, display_name, forced_type = canonicalize_company(filing.get("client_name") or "")
-
-        classified.append(
-            {
-                **filing,
-                "period_id": pid,
-                "categories": categories,
-                "amount": amount,
-                "amount_kind": amount_kind,
-                "excerpt": excerpt_for(filing, categories),
-                "company_slug": slug,
-                "company_display": display_name,
-                "forced_type": forced_type,
-                "lobbied_house": lobbied_house,
-                "lobbied_senate": lobbied_senate,
-                "agencies": agencies,
-            }
-        )
-
-    # Deduplicate amendments per (registrant_id, client_id, year, period)
-    latest: dict[tuple, dict] = {}
-    for filing in classified:
-        key = (
-            filing.get("registrant_id"),
-            filing.get("client_id"),
-            filing.get("filing_year"),
-            filing.get("filing_period"),
-        )
-        current = latest.get(key)
-        if current is None or (filing.get("dt_posted") or "") >= (current.get("dt_posted") or ""):
-            latest[key] = filing
-    kept = list(latest.values())
+    kept = [r for r in annotated if r["categories"]]
+    for r in kept:
+        r["excerpt"] = excerpt_for(r, r["categories"])
 
     present_periods = [
         {"id": pid, "year": year, "period": period, "label": label}
         for pid, year, period, label in PERIODS
-        if any(filing["period_id"] == pid for filing in kept)
+        if any(r["period_id"] == pid for r in kept)
     ]
     period_ids = [p["id"] for p in present_periods]
-    latest_period = period_ids[-1] if period_ids else PERIODS[-1][0]
+    latest_period = period_ids[-1]
     prior_period = period_ids[-2] if len(period_ids) >= 2 else None
-    yoy_period = (
-        f"{int(latest_period[:4]) - 1}{latest_period[4:]}"
-        if f"{int(latest_period[:4]) - 1}{latest_period[4:]}" in period_ids
-        else None
-    )
-    first_period = period_ids[0] if period_ids else latest_period
-    trailing4_periods = set(period_ids[-4:])
+    yoy_candidate = f"{int(latest_period[:4]) - 1}{latest_period[4:]}"
+    yoy_period = yoy_candidate if yoy_candidate in period_ids else None
+    first_period = period_ids[0]
+    trailing4 = set(period_ids[-4:])
 
-    # Group all kept filings by canonical company_slug to resolve orgType & company profiles
+    # Every filing of a tracked organization, AI or not, grouped by quarter.
+    registry_slugs = {slug for _, slug, _, _ in REGISTRY}
+    all_by_company: dict[str, dict[str, list[dict]]] = defaultdict(lambda: defaultdict(list))
+    for r in annotated:
+        if r["company_slug"] in registry_slugs:
+            all_by_company[r["company_slug"]][r["period_id"]].append(r)
+
     by_company: dict[str, list[dict]] = defaultdict(list)
-    for filing in kept:
-        by_company[filing["company_slug"]].append(filing)
+    for r in kept:
+        by_company[r["company_slug"]].append(r)
 
     company_meta: dict[str, dict] = {}
     company_quarters: dict[tuple[str, str], dict] = {}
@@ -520,8 +566,7 @@ def main() -> None:
     for slug, rows in by_company.items():
         forced_type = next((r["forced_type"] for r in rows if r["forced_type"]), None)
         display_name = rows[0]["company_display"]
-        descriptions = []
-        seen_desc = set()
+        descriptions, seen_desc = [], set()
         for r in rows:
             d = clean_text(r.get("client_description"))
             if d and d.lower() not in seen_desc:
@@ -532,10 +577,8 @@ def main() -> None:
             for a in r.get("activities") or []:
                 if a.get("code"):
                     issue_codes[a["code"]] += 1
-
         org_type = classify_org(display_name, forced_type, descriptions, issue_codes)
 
-        # Group by period to reconcile self-filed expenses vs outside-firm income without double counting
         by_p: dict[str, list[dict]] = defaultdict(list)
         for r in rows:
             by_p[r["period_id"]].append(r)
@@ -545,98 +588,65 @@ def main() -> None:
             prows = by_p.get(pid)
             if not prows:
                 continue
-            expense_rows = [r for r in prows if r["amount_kind"] == "expenses" and r["amount"] is not None]
-            income_rows = [r for r in prows if r["amount_kind"] == "income" and r["amount"] is not None]
-            if expense_rows:
-                # Prefer self-filed expenses, which already include outside-firm fees under LDA rules
-                amount = sum(r["amount"] for r in expense_rows)
-                basis = "expenses"
-            else:
-                amount = sum(r["amount"] for r in income_rows)
-                basis = "income"
-
-            p_cats = sorted({cat for r in prows for cat in r["categories"]})
-            p_house = any(r["lobbied_house"] for r in prows)
-            p_senate = any(r["lobbied_senate"] for r in prows)
-
+            amount, basis, counted = quarter_total(prows)
+            full = False
+            # Tracked organizations: use every filing of the quarter, so a quarter is never
+            # measured on an outside firm's fee just because the in-house report omitted AI.
+            if slug in registry_slugs and all_by_company[slug].get(pid):
+                amount, basis, counted = quarter_total(all_by_company[slug][pid])
+                full = True
             entry = {
                 "amount": round(amount, 2),
                 "filingCount": len(prows),
+                "countedFilings": counted,
                 "basis": basis,
-                "categories": p_cats,
-                "lobbiedHouse": p_house,
-                "lobbiedSenate": p_senate,
+                "fullQuarter": full,
+                "categories": sorted({c for r in prows for c in r["categories"]}),
+                "lobbiedHouse": any(r["lobbied_house"] for r in prows),
+                "lobbiedSenate": any(r["lobbied_senate"] for r in prows),
+                "bills": sorted({b for r in prows for b in r["bills"]}),
             }
             period_summary[pid] = entry
-            company_quarters[(slug, pid)] = {
-                "slug": slug,
-                "name": display_name,
-                "orgType": org_type,
-                "periodId": pid,
-                **entry,
-            }
+            company_quarters[(slug, pid)] = {"slug": slug, "name": display_name, "orgType": org_type, "periodId": pid, **entry}
 
-        latest_amt = period_summary.get(latest_period, {}).get("amount", 0.0)
-        prior_amt = period_summary.get(prior_period, {}).get("amount", 0.0) if prior_period else 0.0
-        yoy_amt = period_summary.get(yoy_period, {}).get("amount", 0.0) if yoy_period else 0.0
-        first_amt = period_summary.get(first_period, {}).get("amount", 0.0)
-        trailing4_amt = round(
-            sum(entry["amount"] for pid, entry in period_summary.items() if pid in trailing4_periods),
-            2,
-        )
-        all_amt = round(sum(entry["amount"] for entry in period_summary.values()), 2)
+        def amount_at(pid: str | None) -> float:
+            return period_summary.get(pid, {}).get("amount", 0.0) if pid else 0.0
 
-        qoq_delta = round(latest_amt - prior_amt, 2) if prior_period else None
-        qoq_pct = round(((latest_amt - prior_amt) / prior_amt) * 100, 1) if prior_amt > 0 else None
-        yoy_pct = round(((latest_amt - yoy_amt) / yoy_amt) * 100, 1) if yoy_amt > 0 else None
-        period_growth_pct = (
-            round(((latest_amt - first_amt) / first_amt) * 100, 1)
-            if first_amt > 0 and latest_period != first_period
-            else None
-        )
+        def comparable(a: str | None, b: str | None) -> bool:
+            """Two quarters compare only when both totals rest on the same reporting basis."""
+            if not a or not b or a not in period_summary or b not in period_summary:
+                return False
+            return period_summary[a]["basis"] == period_summary[b]["basis"]
+
+        latest_amt, prior_amt = amount_at(latest_period), amount_at(prior_period)
+        yoy_amt, first_amt = amount_at(yoy_period), amount_at(first_period)
 
         agency_counter: Counter[str] = Counter()
         firm_amounts: dict[str, dict] = {}
-        aliases = sorted({clean_text(r.get("client_name")) for r in rows if clean_text(r.get("client_name"))})
-
+        lobbyist_names: set[str] = set()
         for r in rows:
             for ag in r["agencies"]:
                 agency_counter[ag] += 1
+            for person in r["lobbyists"]:
+                lobbyist_names.add(person["name"])
             if r["amount_kind"] == "income":
                 reg_name = clean_text(r.get("registrant_name")) or "Unknown firm"
-                if reg_name not in firm_amounts:
-                    firm_amounts[reg_name] = {"name": reg_name, "amount": 0.0, "filingCount": 0}
-                firm_amounts[reg_name]["amount"] += r["amount"] or 0.0
-                firm_amounts[reg_name]["filingCount"] += 1
+                firm = firm_amounts.setdefault(reg_name, {"name": reg_name, "amount": 0.0, "filingCount": 0})
+                firm["amount"] += r["amount"] or 0.0
+                firm["filingCount"] += 1
 
-        top_firms = sorted(
-            [
-                {"name": item["name"], "amount": round(item["amount"], 2), "filingCount": item["filingCount"]}
-                for item in firm_amounts.values()
-            ],
-            key=lambda item: (item["amount"], item["filingCount"]),
-            reverse=True,
-        )[:12]
-
-        all_cats = sorted({cat for r in rows for cat in r["categories"]})
+        best_desc = next((d for d in descriptions if not re.search(r"government affairs|lobbying firm|public affairs firm", d, re.I)), "")
+        best_desc = best_desc or (descriptions[0] if descriptions else "")
         lobbied_house = any(r["lobbied_house"] for r in rows)
         lobbied_senate = any(r["lobbied_senate"] for r in rows)
-
-        best_desc = ""
-        for d in descriptions:
-            if not re.search(r"government affairs|lobbying firm|public affairs firm", d, re.I):
-                best_desc = d
-                break
-        if not best_desc and descriptions:
-            best_desc = descriptions[0]
 
         company_meta[slug] = {
             "slug": slug,
             "name": display_name,
             "orgType": org_type,
             "description": best_desc,
-            "aliases": aliases[:8],
-            "categories": all_cats,
+            "aliases": sorted({clean_text(r.get("client_name")) for r in rows if clean_text(r.get("client_name"))})[:8],
+            "categories": sorted({c for r in rows for c in r["categories"]}),
             "lobbiedHouse": lobbied_house,
             "lobbiedSenate": lobbied_senate,
             "lobbiedCongress": lobbied_house or lobbied_senate,
@@ -644,139 +654,154 @@ def main() -> None:
             "priorAmount": round(prior_amt, 2),
             "yoyAmount": round(yoy_amt, 2),
             "firstAmount": round(first_amt, 2),
-            "trailing4Amount": trailing4_amt,
-            "allPeriodAmount": all_amt,
-            "qoqDelta": qoq_delta,
-            "qoqPct": qoq_pct,
-            "yoyPct": yoy_pct,
-            "periodGrowthPct": period_growth_pct,
+            "trailing4Amount": round(sum(e["amount"] for pid, e in period_summary.items() if pid in trailing4), 2),
+            "allPeriodAmount": round(sum(e["amount"] for e in period_summary.values()), 2),
+            "qoqDelta": round(latest_amt - prior_amt, 2) if comparable(latest_period, prior_period) else None,
+            "qoqPct": pct(latest_amt, prior_amt) if comparable(latest_period, prior_period) else None,
+            "yoyPct": pct(latest_amt, yoy_amt) if comparable(latest_period, yoy_period) else None,
+            "periodGrowthPct": pct(latest_amt, first_amt) if latest_period != first_period and comparable(latest_period, first_period) else None,
             "filingCount": len(rows),
             "activeQuarters": len(period_summary),
             "outsideFirmCount": len(firm_amounts),
+            "lobbyistCount": len(lobbyist_names),
             "topAgencies": [name for name, _ in agency_counter.most_common(6)],
-            "firms": top_firms,
+            "bills": sorted({b for r in rows for b in r["bills"]}),
+            "firms": sorted(
+                [{"name": f["name"], "amount": round(f["amount"], 2), "filingCount": f["filingCount"]} for f in firm_amounts.values()],
+                key=lambda f: (f["amount"], f["filingCount"]),
+                reverse=True,
+            )[:12],
             "byPeriod": period_summary,
         }
 
-    # Build scoped category totals: tech-company, tech-all (tech-company + tech-association), all
     scopes = {
-        "tech-company": {"tech-company"},
-        "tech-all": {"tech-company", "tech-association"},
-        "all": {"tech-company", "tech-association", "other"},
+        "tech-company": {"tech-company", "venture"},
+        "tech-all": {"tech-company", "venture", "tech-association"},
+        "all": {"tech-company", "venture", "tech-association", "nonprofit", "other"},
     }
-
     totals_by_scope: dict[str, list[dict]] = {}
-    for scope_key, allowed_types in scopes.items():
-        scope_totals = []
-        for category in CATEGORIES:
-            prior_slugs: set[str] | None = None
-            for pid in period_ids:
-                matching_companies = [
-                    row
-                    for row in company_quarters.values()
-                    if row["periodId"] == pid
-                    and row["orgType"] in allowed_types
-                    and category["id"] in row["categories"]
-                ]
-                matching_filings = [
-                    r
-                    for r in kept
-                    if r["period_id"] == pid
-                    and company_meta[r["company_slug"]]["orgType"] in allowed_types
-                    and category["id"] in r["categories"]
-                ]
-                current_slugs = {row["slug"] for row in matching_companies}
-                new_clients = len(current_slugs - prior_slugs) if prior_slugs is not None else 0
-                prior_slugs = current_slugs
+    for scope_key, allowed in scopes.items():
+        totals, prior_slugs = [], None
+        for pid in period_ids:
+            rows = [q for q in company_quarters.values() if q["periodId"] == pid and q["orgType"] in allowed]
+            filings_here = [r for r in kept if r["period_id"] == pid and company_meta[r["company_slug"]]["orgType"] in allowed]
+            slugs = {q["slug"] for q in rows}
+            congress = [q for q in rows if q["lobbiedHouse"] or q["lobbiedSenate"]]
+            totals.append(
+                {
+                    "categoryId": "ai",
+                    "periodId": pid,
+                    "amount": round(sum(q["amount"] for q in rows), 2),
+                    "clientCount": len(rows),
+                    "filingCount": len(filings_here),
+                    "congressAmount": round(sum(q["amount"] for q in congress), 2),
+                    "congressClientCount": len(congress),
+                    "newClientCount": len(slugs - prior_slugs) if prior_slugs is not None else 0,
+                }
+            )
+            prior_slugs = slugs
+        totals_by_scope[scope_key] = totals
 
-                congress_companies = [
-                    row for row in matching_companies if row["lobbiedHouse"] or row["lobbiedSenate"]
-                ]
-                scope_totals.append(
-                    {
-                        "categoryId": category["id"],
-                        "periodId": pid,
-                        "amount": round(sum(row["amount"] for row in matching_companies), 2),
-                        "clientCount": len(matching_companies),
-                        "filingCount": len(matching_filings),
-                        "congressAmount": round(sum(row["amount"] for row in congress_companies), 2),
-                        "congressClientCount": len(congress_companies),
-                        "newClientCount": new_clients,
-                    }
-                )
-        totals_by_scope[scope_key] = scope_totals
+    agency_counts: Counter[str] = Counter()
+    for r in kept:
+        if company_meta[r["company_slug"]]["orgType"] in ("tech-company", "venture"):
+            agency_counts.update(r["agencies"])
 
-    # Category-level top agencies (across all periods, for tech companies)
-    category_agencies: dict[str, list[str]] = {}
-    for category in CATEGORIES:
-        ag_count: Counter[str] = Counter()
-        for r in kept:
-            if category["id"] in r["categories"] and company_meta[r["company_slug"]]["orgType"] == "tech-company":
-                for ag in r["agencies"]:
-                    ag_count[ag] += 1
-        category_agencies[category["id"]] = [name for name, _ in ag_count.most_common(6)]
+    snapshot_filings = [
+        {
+            "uuid": r["filing_uuid"],
+            "companySlug": r["company_slug"],
+            "companyName": company_meta[r["company_slug"]]["name"],
+            "orgType": company_meta[r["company_slug"]]["orgType"],
+            "clientName": clean_text(r.get("client_name")) or company_meta[r["company_slug"]]["name"],
+            "registrantName": clean_text(r.get("registrant_name")) or "Unknown registrant",
+            "periodId": r["period_id"],
+            "posted": r.get("dt_posted"),
+            "amount": r["amount"],
+            "amountKind": r["amount_kind"],
+            "categories": r["categories"],
+            "lobbiedHouse": r["lobbied_house"],
+            "lobbiedSenate": r["lobbied_senate"],
+            "agencies": r["agencies"][:4],
+            "excerpt": r["excerpt"],
+            "bills": r["bills"],
+            "documentUrl": r.get("document_url") or f"https://lda.gov/filings/public/filing/{r['filing_uuid']}/print/",
+        }
+        for r in sorted(kept, key=lambda r: r.get("dt_posted") or "", reverse=True)
+    ]
 
-    # Compact filings list
-    snapshot_filings = []
-    for filing in sorted(kept, key=lambda row: (row.get("dt_posted") or ""), reverse=True):
-        meta = company_meta[filing["company_slug"]]
-        snapshot_filings.append(
-            {
-                "uuid": filing["filing_uuid"],
-                "companySlug": meta["slug"],
-                "companyName": meta["name"],
-                "orgType": meta["orgType"],
-                "clientName": clean_text(filing.get("client_name")) or meta["name"],
-                "registrantName": clean_text(filing.get("registrant_name")) or "Unknown registrant",
-                "periodId": filing["period_id"],
-                "posted": filing.get("dt_posted"),
-                "amount": filing["amount"],
-                "amountKind": filing["amount_kind"],
-                "categories": filing["categories"],
-                "lobbiedHouse": filing["lobbied_house"],
-                "lobbiedSenate": filing["lobbied_senate"],
-                "agencies": filing["agencies"][:4],
-                "excerpt": filing["excerpt"],
-                "documentUrl": filing.get("document_url")
-                or f"https://lda.gov/filings/public/filing/{filing['filing_uuid']}/print/",
-            }
-        )
-
-    companies_sorted = sorted(
-        company_meta.values(),
-        key=lambda c: (c["latestAmount"], c["trailing4Amount"], c["allPeriodAmount"]),
-        reverse=True,
-    )
-
+    companies_sorted = sorted(company_meta.values(), key=lambda c: (c["latestAmount"], c["trailing4Amount"], c["allPeriodAmount"]), reverse=True)
     snapshot = {
         "retrievedAt": retrieved_at,
         "sourceName": "LDA.gov, U.S. Senate Office of Public Records",
         "sourceUrl": "https://lda.gov/",
         "citation": "Senate Office of Public Records cannot vouch for the data or analyses derived from these data after the data have been retrieved from LDA.gov.",
+        "amountNote": "All-issue lobbying total for the quarter, on filings that discuss AI. LD-2 reports do not split dollars by issue.",
         "periods": present_periods,
         "latestPeriodId": latest_period,
-        "categories": [
-            {
-                "id": category["id"],
-                "name": category["name"],
-                "shortName": category["shortName"],
-                "summary": category["summary"],
-                "topAgencies": category_agencies[category["id"]],
-            }
-            for category in CATEGORIES
-        ],
+        "categories": [{**{k: c[k] for k in ("id", "name", "shortName", "summary")}, "topAgencies": [n for n, _ in agency_counts.most_common(6)]} for c in CATEGORIES],
         "totalsByScope": totals_by_scope,
         "companies": companies_sorted,
         "filings": snapshot_filings,
         "filingCount": len(snapshot_filings),
     }
-
-    OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUT_PATH.write_text(json.dumps(snapshot, ensure_ascii=False))
+
+    # Lobbyists and covered positions, for the revolving-door pages.
+    people: dict[str, dict] = {}
+    for r in annotated:
+        for person in r["lobbyists"]:
+            key = person["name"].upper()
+            entry = people.setdefault(key, {"name": person["name"].title(), "covered": [], "clients": {}, "periods": set(), "aiFilings": 0})
+            if person.get("covered") and person["covered"] not in entry["covered"]:
+                entry["covered"].append(person["covered"])
+            client = entry["clients"].setdefault(r["company_slug"], {"slug": r["company_slug"], "name": r["company_display"], "registrants": set(), "ai": False})
+            client["registrants"].add(clean_text(r.get("registrant_name")))
+            client["ai"] = client["ai"] or bool(r["categories"])
+            entry["periods"].add(r["period_id"])
+            entry["aiFilings"] += 1 if r["categories"] else 0
+    lobbyists = sorted(
+        (
+            {
+                "name": p["name"],
+                "covered": p["covered"],
+                "clients": [{**c, "registrants": sorted(x for x in c["registrants"] if x)} for c in p["clients"].values()],
+                "periods": sorted(p["periods"]),
+                "aiFilings": p["aiFilings"],
+            }
+            for p in people.values()
+            if p["covered"] or p["aiFilings"]
+        ),
+        key=lambda p: p["name"],
+    )
+
+    contributions = []
+    for row in read_jsonl(LD203_PATH):
+        for item in row.get("items") or []:
+            contributions.append(
+                {
+                    "entity": row.get("entity"),
+                    "filer": row.get("lobbyist") or row.get("registrant_name"),
+                    "filerType": row.get("filer_type"),
+                    "period": f"{row.get('filing_year')} {row.get('filing_period')}",
+                    "type": item.get("type"),
+                    "payee": item.get("payee"),
+                    "honoree": item.get("honoree"),
+                    "amount": money(item.get("amount")),
+                    "date": item.get("date"),
+                    "url": row.get("document_url"),
+                }
+            )
+    # The same gift is reported by the registrant and again by the lobbyist; keep one.
+    unique = {}
+    for c in contributions:
+        unique.setdefault((c["entity"], c["payee"], c["honoree"], c["amount"], c["date"]), c)
+    LOBBY_PATH.write_text(json.dumps({"lobbyists": lobbyists, "contributions": sorted(unique.values(), key=lambda c: c["date"] or "", reverse=True)}, ensure_ascii=False))
+
     print(
         f"wrote {OUT_PATH} filings={len(snapshot_filings)} companies={len(companies_sorted)} "
-        f"tech_companies={sum(1 for c in companies_sorted if c['orgType'] == 'tech-company')} "
-        f"tech_assocs={sum(1 for c in companies_sorted if c['orgType'] == 'tech-association')}"
+        f"lobbyists={len(lobbyists)} contributions={len(unique)} "
+        f"types={dict(Counter(c['orgType'] for c in companies_sorted))}"
     )
 
 

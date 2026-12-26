@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { CompanyIdentity } from "@/components/company-logo";
+import { FollowButton } from "@/components/follow-button";
 import { EmptyNote, PageHeading, Pill, SourceLink, StagePill, Stat } from "@/components/ui-bits";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import {
@@ -52,6 +53,7 @@ async function PersonContent({ params }: { params: Promise<{ slug: string }> }) 
             </>
           ) : null}
         </PageHeading>
+        <FollowButton kind="person" slug={person.slug} name={person.name} />
       </div>
 
       <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">

@@ -3,6 +3,10 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { CompanyLogo } from "@/components/company-logo";
 import { FilingSearch } from "@/components/filing-search";
+import { FollowButton } from "@/components/follow-button";
+import { OrgLink } from "@/components/org-link";
+import { Quote, Sources } from "@/components/sources";
+import { Pill } from "@/components/ui-bits";
 import { TrendBars } from "@/components/trend-bars";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -32,6 +36,9 @@ import {
   periodLabel,
   snapshot,
 } from "@/lib/snapshot";
+import { evidence, issueName, kindLabel, outcomeLabel, positionsFor, relationshipsFor, stanceLabel } from "@/lib/evidence";
+import { executives, fec } from "@/lib/fec";
+import { bills as allBills } from "@/lib/congress";
 
 export default function CompanyPage({
   params,
@@ -49,6 +56,145 @@ export default function CompanyPage({
       <CompanyContent params={params} />
     </Suspense>
   );
+}
+
+function CompanyEvidence({ slug, name, bills }: { slug: string; name: string; bills: string[] }) {
+  const positions = positionsFor(slug);
+  const objectives = evidence.objectives.filter((o) => o.entity === slug);
+  const links = relationshipsFor(slug);
+  const pac = fec.companyPacSummaries.find((p) => p.entity === slug);
+  const pacGifts = fec.companyPacGifts.filter((g) => g.entity === slug);
+  const employees = fec.employeeGifts[slug];
+  const executives = fec.executiveGifts.filter((g) => g.person && executivesOf(slug).has(g.person));
+  if (!positions.length && !objectives.length && !links.length && !pac && !employees && !bills.length) return null;
+
+  return (
+    <>
+      {positions.length ? (
+        <Card>
+          <CardHeader>
+            <CardTitle>Documented positions</CardTitle>
+            <CardDescription>Statements by {name} itself. Membership in a trade group is not treated as a position.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            {positions.map((p, i) => (
+              <div key={i} className="space-y-1.5">
+                <div className="flex flex-wrap items-center gap-2">
+                  <Pill tone={p.stance === "support" ? "good" : p.stance === "oppose" ? "bad" : "info"}>{stanceLabel(p.stance)}</Pill>
+                  <span className="text-sm font-medium">{issueName(p.issue)}</span>
+                  <span className="text-xs text-muted-foreground">{p.date}</span>
+                </div>
+                <p className="text-sm leading-6">{p.summary}</p>
+                <Quote text={p.quote} speaker={p.speaker} />
+                <Sources sources={p.sources} />
+              </div>
+            ))}
+          </CardContent>
+        </Card>
+      ) : null}
+
+      {objectives.length ? (
+        <Card>
+          <CardHeader>
+            <CardTitle>Policy requests</CardTitle>
+            <CardDescription>Specific changes asked for, and what the record shows afterward.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-2">
+            {objectives.map((o) => (
+              <p key={o.id} className="text-sm">
+                <Link href={`/objectives/${o.id}`} className="font-medium underline-offset-2 hover:underline">
+                  {o.request}
+                </Link>{" "}
+                <span className="text-muted-foreground">
+                  {o.vehicle} · {outcomeLabel(o.textOutcome)}
+                </span>
+              </p>
+            ))}
+          </CardContent>
+        </Card>
+      ) : null}
+
+      {bills.length ? (
+        <Card>
+          <CardHeader>
+            <CardTitle>Bills named in its filings</CardTitle>
+            <CardDescription>Naming a bill shows it was lobbied on. It does not show support or opposition.</CardDescription>
+          </CardHeader>
+          <CardContent className="flex flex-wrap gap-2">
+            {bills.map((b) => (
+              <Link key={b} href={`/bills/${b}`} className="rounded-md border px-2 py-1 text-xs hover:border-foreground/40">
+                {allBills.find((bill) => bill.slug === b)?.label ?? b}
+              </Link>
+            ))}
+          </CardContent>
+        </Card>
+      ) : null}
+
+      {pac || employees || executives.length ? (
+        <Card>
+          <CardHeader>
+            <CardTitle>Campaign money, kept separate from lobbying</CardTitle>
+            <CardDescription>
+              PAC gifts, employee contributions and executive contributions are different kinds of money. None of them is a lobbying expenditure.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-2 text-sm">
+            {pac ? (
+              <p>
+                <a href={pac.url} className="font-medium underline-offset-2 hover:underline" target="_blank" rel="noreferrer">
+                  {pac.name}
+                </a>{" "}
+                raised {formatMoney(pac.receipts ?? 0)} and gave {formatMoney(pacGifts.reduce((s, g) => s + g.amount, 0))} to federal candidates in itemized gifts this cycle.
+              </p>
+            ) : null}
+            {employees ? (
+              <p>
+                Itemized contributions from people who reported {name} as their employer: {formatMoney(employees.amount)} across {employees.count} contributions
+                {employees.namedExecutives ? `, of which ${formatMoney(employees.namedExecutives)} came from named executives` : ""}.
+              </p>
+            ) : null}
+            {executives.slice(0, 8).map((g, i) => (
+              <p key={i} className="text-muted-foreground">
+                {g.person}: {formatMoney(g.amount)} to {g.committeeName} on {g.date}.{" "}
+                <a href={g.sourceUrl} target="_blank" rel="noreferrer" className="underline-offset-2 hover:underline">
+                  FEC record
+                </a>
+              </p>
+            ))}
+          </CardContent>
+        </Card>
+      ) : null}
+
+      {links.length ? (
+        <Card>
+          <CardHeader>
+            <CardTitle>Relationships</CardTitle>
+            <CardDescription>
+              <Link href="/network" className="underline-offset-2 hover:underline">
+                Explore the network
+              </Link>
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-2">
+            {links.map((r, i) => {
+              const other = r.from === slug ? r.to : r.from;
+              return (
+                <p key={i} className="text-sm">
+                  <span className="text-muted-foreground">{kindLabel(r.kind)}</span> <OrgLink slug={other} className="font-medium underline-offset-2 hover:underline" />
+                  {r.amount != null ? ` · ${formatMoney(r.amount)}` : ""}
+                  <span className="block text-muted-foreground">{r.summary}</span>
+                </p>
+              );
+            })}
+          </CardContent>
+        </Card>
+      ) : null}
+    </>
+  );
+}
+
+function executivesOf(slug: string): Set<string> {
+  return new Set(executives.filter((e) => e.org === slug).map((e) => e.slug));
 }
 
 async function CompanyContent({
@@ -91,6 +237,7 @@ async function CompanyContent({
           <Badge variant="outline">{orgTypeLabel(company.orgType)}</Badge>
           {company.lobbiedHouse ? <Badge variant="secondary">Lobbied House</Badge> : null}
           {company.lobbiedSenate ? <Badge variant="secondary">Lobbied Senate</Badge> : null}
+          <FollowButton kind="org" slug={company.slug} name={company.name} />
         </div>
         {company.description ? (
           <p className="max-w-3xl text-muted-foreground">{company.description}</p>
@@ -231,6 +378,8 @@ async function CompanyContent({
           </CardContent>
         </Card>
       ) : null}
+
+      <CompanyEvidence slug={company.slug} name={company.name} bills={company.bills ?? []} />
 
       {/* Filings */}
       <Card>

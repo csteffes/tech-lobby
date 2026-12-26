@@ -1,4 +1,5 @@
 import { bills, formatDay, registerDocs } from "@/lib/congress";
+import { evidence, orgName } from "@/lib/evidence";
 import { entityName, fec } from "@/lib/fec";
 import { formatMoney } from "@/lib/format";
 import { snapshot } from "@/lib/snapshot";
@@ -6,7 +7,7 @@ import { snapshot } from "@/lib/snapshot";
 export type FeedItem = {
   id: string;
   date: string;
-  kind: "lobbying" | "campaign" | "legislation" | "vote" | "regulation";
+  kind: "lobbying" | "campaign" | "legislation" | "vote" | "regulation" | "policy";
   title: string;
   summary: string;
   why: string;
@@ -23,6 +24,7 @@ const KIND_LABEL: Record<FeedItem["kind"], string> = {
   legislation: "Legislation",
   vote: "Vote",
   regulation: "Federal Register",
+  policy: "Policy development",
 };
 
 export function kindLabel(kind: FeedItem["kind"]): string {
@@ -124,6 +126,25 @@ export function feedItems(): FeedItem[] {
       legislation: null,
       amount: null,
       source: { label: "Federal Register", url: doc.url },
+      href: null,
+    });
+  }
+
+  // Curated policy developments, each with its own sources.
+  for (const event of evidence.events) {
+    const source = event.sources[0];
+    if (!source) continue;
+    items.push({
+      id: `ev-${event.id}`,
+      date: event.date.length === 7 ? `${event.date}-01` : event.date.length === 4 ? `${event.date}-01-01` : event.date,
+      kind: "policy",
+      title: event.title,
+      summary: event.summary,
+      why: event.why,
+      entities: event.entities.map((slug) => ({ slug, name: orgName(slug) })),
+      legislation: null,
+      amount: event.amount,
+      source: { label: source.publisher ? `${source.publisher}: ${source.title}` : source.title, url: source.url },
       href: null,
     });
   }
