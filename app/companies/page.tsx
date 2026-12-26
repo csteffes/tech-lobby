@@ -37,7 +37,7 @@ async function CompaniesContent({
   const params = await searchParams;
   const latestLabel = periodLabel(snapshot.latestPeriodId);
 
-  const techCompanies = snapshot.companies.filter((c) => c.orgType === "tech-company");
+  const techCompanies = snapshot.companies.filter((c) => c.orgType === "tech-company" || c.orgType === "venture");
   const congressTechAllTime = techCompanies.filter((c) => c.lobbiedCongress);
   const congressTechLatest = techCompanies.filter((c) => {
     const entry = c.byPeriod[snapshot.latestPeriodId];
@@ -102,28 +102,28 @@ async function CompaniesContent({
           Top organizations lobbying Congress on AI
         </h1>
         <p className="text-muted-foreground">
-          Consolidated parent-company totals from AI-related in-house expense reports and
-          outside lobbying firms. Filter by House or Senate contact and timeframe, or sort
-          by fastest-growing spenders.
+          All-issue lobbying totals for organizations whose filings discuss AI, from in-house expense
+          reports and outside lobbying firms. Filter by House or Senate contact and timeframe, or sort
+          by fastest-growing totals.
         </p>
       </section>
 
       <section className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
         <Card>
           <CardHeader>
-            <CardDescription>Congress AI spend ({latestLabel})</CardDescription>
+            <CardDescription>Congress lobbying total ({latestLabel})</CardDescription>
             <CardTitle className="text-2xl tabular-nums sm:text-3xl">
               {formatCompactMoney(latestTotal)}
             </CardTitle>
           </CardHeader>
           <CardContent className="text-xs text-muted-foreground">
-            {congressTechLatest.length} tech companies contacted Congress
+            {congressTechLatest.length} tech companies and venture firms contacted Congress
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader>
-            <CardDescription>Trailing 4-quarter AI spend</CardDescription>
+            <CardDescription>Trailing 4-quarter lobbying total</CardDescription>
             <CardTitle className="text-2xl tabular-nums sm:text-3xl">
               {formatCompactMoney(trailing4Total)}
             </CardTitle>
@@ -135,7 +135,7 @@ async function CompaniesContent({
 
         <Card className="col-span-2 md:col-span-1">
           <CardHeader>
-            <CardDescription>Fastest-growing AI spender</CardDescription>
+            <CardDescription>Fastest-growing lobbying total</CardDescription>
             <CardTitle className="text-2xl">
               {fastestGrower ? (
                 <CompanyIdentity

@@ -1,6 +1,6 @@
 export type CategoryId = "ai";
 
-export type OrgType = "tech-company" | "tech-association" | "other";
+export type OrgType = "tech-company" | "venture" | "tech-association" | "nonprofit" | "other";
 export type ScopeId = "tech-company" | "tech-all" | "all";
 
 export type Period = {
@@ -36,6 +36,10 @@ export type CompanyPeriodSummary = {
   categories: CategoryId[];
   lobbiedHouse: boolean;
   lobbiedSenate: boolean;
+  /** True when the total uses every filing of the quarter, not only those that mention AI. */
+  fullQuarter?: boolean;
+  countedFilings?: number;
+  bills?: string[];
 };
 
 export type CompanyFirm = {
@@ -70,6 +74,8 @@ export type CompanyProfile = {
   topAgencies: string[];
   firms: CompanyFirm[];
   byPeriod: Record<string, CompanyPeriodSummary>;
+  lobbyistCount?: number;
+  bills?: string[];
 };
 
 export type Filing = {
@@ -89,6 +95,7 @@ export type Filing = {
   agencies: string[];
   excerpt: string;
   documentUrl: string;
+  bills?: string[];
 };
 
 export type Snapshot = {
@@ -113,7 +120,7 @@ export const SCOPE_OPTIONS: { id: ScopeId; label: string; description: string }[
   {
     id: "tech-company",
     label: "Tech companies",
-    description: "Technology companies whose filings discuss artificial intelligence.",
+    description: "Technology companies and venture firms whose filings discuss artificial intelligence.",
   },
   {
     id: "tech-all",
@@ -154,7 +161,9 @@ export function formatSignedPct(value: number | null | undefined): string | null
 
 export function orgTypeLabel(orgType: OrgType): string {
   if (orgType === "tech-company") return "Tech company";
+  if (orgType === "venture") return "Venture firm";
   if (orgType === "tech-association") return "Tech trade group";
+  if (orgType === "nonprofit") return "Advocacy group";
   return "Other organization";
 }
 

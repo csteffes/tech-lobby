@@ -83,11 +83,12 @@ export function CompaniesTable({
 
     const matching = companies
       .filter((company) => {
-        if (scope === "tech-company" && company.orgType !== "tech-company") return false;
+        if (scope === "tech-company" && company.orgType !== "tech-company" && company.orgType !== "venture") return false;
         if (scope === "tech-association" && company.orgType !== "tech-association") return false;
         if (
           scope === "tech-all" &&
           company.orgType !== "tech-company" &&
+          company.orgType !== "venture" &&
           company.orgType !== "tech-association"
         ) {
           return false;
@@ -201,7 +202,7 @@ export function CompaniesTable({
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <ScrollRow wrap>
             {[
-              { id: "tech-company" as const, label: "Tech companies" },
+              { id: "tech-company" as const, label: "Tech companies & venture firms" },
               { id: "tech-association" as const, label: "Tech trade groups" },
               { id: "tech-all" as const, label: "Tech + trade groups" },
               { id: "all" as const, label: "All organizations" },
@@ -280,7 +281,7 @@ export function CompaniesTable({
             aria-label="Sort by"
             className="h-10 rounded-lg border border-input bg-background px-3 text-sm text-foreground"
           >
-            <option value="spend">Sort: Highest spend</option>
+            <option value="spend">Sort: Highest total</option>
             <option value="qoq-delta">Sort: Biggest QoQ $ jump</option>
             <option value="yoy-pct">Sort: Fastest YoY growth (%)</option>
             <option value="growth-7q">Sort: Fastest 7-quarter growth (%)</option>
@@ -292,7 +293,7 @@ export function CompaniesTable({
           <span>
             Showing <strong className="text-foreground">{Math.min(limit, rows.length)}</strong> of{" "}
             <strong className="text-foreground">{rows.length.toLocaleString()}</strong> organizations ·{" "}
-            {windowLabel} combined spend:{" "}
+            {windowLabel} combined total:{" "}
             <strong className="text-foreground">{formatCompactMoney(totalDisplayedSpend)}</strong>
           </span>
           {(sortBy === "yoy-pct" || sortBy === "growth-7q") ? (
@@ -427,7 +428,7 @@ export function CompaniesTable({
                           {growthText} vs 25 Q1
                         </p>
                       ) : (
-                        <p className="mt-1 text-[11px] text-muted-foreground">New since 25 Q1</p>
+                        <p className="mt-1 text-[11px] text-muted-foreground">No comparable 25 Q1</p>
                       )}
                     </TableCell>
                     <TableCell className="hidden align-top md:table-cell">

@@ -133,18 +133,18 @@ async function HomeContent({
           </h1>
           <p className="text-[15px] leading-6 text-muted-foreground">
             Who is spending to shape artificial intelligence policy in Congress, and how
-            that spending is moving. A filing is included when its specific-issue text
-            discusses AI, machine learning, generative models, or large language models.
-            Default figures isolate technology companies so broad trade groups do not
-            crowd out the rankings.
+            that spending is moving. A filing counts when its specific-issue text
+            discusses AI. Each dollar figure is the organization&apos;s total lobbying spending
+            on every issue that quarter, because federal reports do not split dollars by
+            issue. Default figures cover technology companies and venture firms.
           </p>
         </div>
         {hasData ? (
           <dl className="divide-y divide-border">
             <div className="flex items-baseline justify-between gap-4 py-3">
               <dt className="min-w-0 text-sm text-muted-foreground">
-                <span className="sm:hidden">Congress AI spend</span>
-                <span className="hidden sm:inline">{scopeLabel(scope)} lobbying Congress on AI</span>
+                <span className="sm:hidden">Congress lobbying total</span>
+                <span className="hidden sm:inline">{scopeLabel(scope)} lobbying Congress, AI filings</span>
                 <span className="mt-0.5 block text-xs">{periodLabel(periodId)}</span>
               </dt>
               <dd className="shrink-0 font-heading text-2xl font-extrabold tabular-nums">
@@ -162,7 +162,7 @@ async function HomeContent({
             </div>
             <div className="flex items-baseline justify-between gap-4 py-3">
               <dt className="min-w-0 text-sm text-muted-foreground">
-                Spend vs 2025 Q1
+                Total vs 2025 Q1
                 <span className="mt-0.5 block text-xs">{scopeLabel(scope)}</span>
               </dt>
               <dd className="shrink-0 font-heading text-2xl font-extrabold tabular-nums text-emerald-700">
@@ -193,7 +193,7 @@ async function HomeContent({
           <section className="grid gap-6 border-b border-border pb-6 sm:grid-cols-2">
             <div>
               <p className="text-sm text-muted-foreground">
-                #1 AI spender lobbying Congress · {periodLabel(periodId)}
+                #1 lobbying total among AI filers contacting Congress · {periodLabel(periodId)}
               </p>
               <div className="mt-1">
                 {topSpender ? (
@@ -219,7 +219,7 @@ async function HomeContent({
             </div>
             <div>
               <p className="text-sm text-muted-foreground">
-                Fastest riser among AI spenders of at least $250K
+                Fastest riser among organizations reporting at least $250K
               </p>
               <div className="mt-1">
                 {fastestMover ? (
@@ -240,7 +240,7 @@ async function HomeContent({
                 </p>
               ) : (
                 <p className="mt-1 text-sm text-muted-foreground">
-                  No company in this view has a 2025 Q1 baseline and at least $250K this quarter.
+                  No organization in this view has a comparable 2025 Q1 total and at least $250K this quarter.
                 </p>
               )}
             </div>
@@ -256,8 +256,8 @@ async function HomeContent({
                 </span>
               </CardTitle>
               <CardDescription>
-                Quarterly {scopeLabel(scope).toLowerCase()} spend on filings that discuss
-                artificial intelligence. {qoqText ? `${qoqText} vs prior quarter` : "First quarter in the snapshot"}
+                Quarterly {scopeLabel(scope).toLowerCase()} lobbying totals, all issues, for
+                organizations whose filings discuss artificial intelligence. {qoqText ? `${qoqText} vs prior quarter` : "First quarter in the snapshot"}
                 {yoyText ? ` · ${yoyText} YoY` : ""}.
               </CardDescription>
             </CardHeader>
@@ -304,9 +304,9 @@ async function HomeContent({
                 Major AI companies over time
               </CardTitle>
               <CardDescription>
-                Quarterly AI lobbying spend for OpenAI, Google, Anthropic, SpaceX, Meta,
-                Amazon, Nvidia, and Microsoft from 2025 Q1 through{" "}
-                {periodLabel(snapshot.latestPeriodId)}. SpaceX’s matched AI filings begin
+                Quarterly all-issue lobbying totals for OpenAI, Google, Anthropic, SpaceX, Meta,
+                Amazon, Nvidia, and Microsoft, in quarters when their filings discussed AI, from 2025 Q1 through{" "}
+                {periodLabel(snapshot.latestPeriodId)}. SpaceX’s filings first discuss AI
                 in 2026 Q2.
               </CardDescription>
             </CardHeader>
@@ -323,12 +323,12 @@ async function HomeContent({
             <CardHeader className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <CardTitle className="font-heading text-xl sm:text-2xl">
-                  Top {scopeLabel(scope).toLowerCase()} lobbying Congress on AI in{" "}
+                  Top {scopeLabel(scope).toLowerCase()} contacting Congress on AI filings in{" "}
                   {periodLabel(periodId)}
                 </CardTitle>
                 <CardDescription>
-                  Ranked by quarterly spend on AI-related filings that directly contacted
-                  the U.S. House of Representatives or Senate.
+                  Ranked by quarterly all-issue lobbying totals, counting only filings that discuss AI and
+                  report contact with the U.S. House of Representatives or Senate.
                 </CardDescription>
               </div>
               <Link
@@ -386,7 +386,7 @@ async function HomeContent({
                               {growth}
                             </span>
                           ) : (
-                            <span className="text-xs text-muted-foreground">New</span>
+                            <span className="text-xs text-muted-foreground">Not comparable</span>
                           )}
                         </TableCell>
                       </TableRow>
@@ -418,8 +418,7 @@ async function HomeContent({
           <p className="text-sm text-muted-foreground">
             Latest snapshot covers {snapshot.periods.map((period) => period.label).join(", ")} and{" "}
             {snapshot.filingCount.toLocaleString()} AI-matched filings across{" "}
-            {snapshot.companies.length.toLocaleString()} consolidated organizations. Amounts
-            use each organization&apos;s reconciled quarterly total on filings that mention AI,
+            {snapshot.companies.length.toLocaleString()} consolidated organizations. Amounts are each organization&apos;s reconciled quarterly total on every issue,
             because LD-2 reports do not split dollars by issue.{" "}
             <a href="/method" className="underline underline-offset-2">
               How the totals are built

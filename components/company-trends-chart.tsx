@@ -110,7 +110,7 @@ export function CompanyTrendsChart({
             height={viewH}
             className="h-auto w-full select-none"
             role="img"
-            aria-label="Quarterly AI lobbying spend for major companies"
+            aria-label="Quarterly lobbying totals for major companies"
             onMouseLeave={() => setHoveredPeriodIdx(null)}
           >
             {ticks.map((tick, idx) => {
@@ -277,7 +277,7 @@ export function CompanyTrendsChart({
                         ? "First AI quarter"
                         : first && activeIdx < firstIdx
                           ? "No AI filing yet"
-                          : "No matched AI spend"}
+                          : "No AI filing this quarter"}
                   </p>
                 </div>
                 <div className="flex h-7 w-12 items-end gap-0.5 sm:w-16">

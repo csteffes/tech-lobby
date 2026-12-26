@@ -101,7 +101,7 @@ async function CompanyContent({
       <section className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
         <Card>
           <CardHeader>
-            <CardDescription>{latestLabel} AI spend</CardDescription>
+            <CardDescription>{latestLabel} lobbying total, all issues</CardDescription>
             <CardTitle className="text-2xl tabular-nums sm:text-3xl">
               {formatMoney(company.latestAmount)}
             </CardTitle>
@@ -152,10 +152,10 @@ async function CompanyContent({
       {/* Quarterly spend chart */}
       <Card>
         <CardHeader>
-          <CardTitle>Quarterly AI lobbying spend</CardTitle>
+          <CardTitle>Quarterly lobbying total, all issues</CardTitle>
           <CardDescription>
-            Reconciled parent-organization spend on filings that discuss AI. When the organization
-            files its own in-house expense report, outside-firm income is not added on top.
+            The organization&apos;s total lobbying spending on every issue, counted in quarters when its filings
+            discuss AI. When the organization files its own in-house expense report, outside-firm income is not added on top.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -171,7 +171,7 @@ async function CompanyContent({
         <CardHeader>
           <CardTitle>Chambers &amp; federal agencies contacted</CardTitle>
           <CardDescription>
-            Government entities reported on AI-matched LD-2 lobbying activities.
+            Government entities reported on LD-2 lobbying activities that discuss AI.
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-wrap gap-2">
@@ -200,7 +200,7 @@ async function CompanyContent({
           <CardHeader>
             <CardTitle>Outside lobbying firms retained</CardTitle>
             <CardDescription>
-              Reported income on AI filings across matched quarters (2025 Q1 – {latestLabel}). Where{" "}
+              Reported income on filings that discuss AI, across (2025 Q1 – {latestLabel}). Where{" "}
               {company.name} self-files total lobbying expenses, these firm contracts are
               already included inside its quarterly expense total.
             </CardDescription>

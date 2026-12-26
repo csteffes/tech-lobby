@@ -95,8 +95,8 @@ export function categoryTrendSummary(
 
 export function matchesScope(orgType: CompanyProfile["orgType"], scope: ScopeId): boolean {
   if (scope === "all") return true;
-  if (scope === "tech-all") return orgType === "tech-company" || orgType === "tech-association";
-  return orgType === "tech-company";
+  if (scope === "tech-all") return orgType === "tech-company" || orgType === "venture" || orgType === "tech-association";
+  return orgType === "tech-company" || orgType === "venture";
 }
 
 export function companiesInScope(scope: ScopeId): CompanyProfile[] {
