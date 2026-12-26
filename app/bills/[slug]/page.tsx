@@ -20,12 +20,15 @@ import {
   votesForBill,
 } from "@/lib/congress";
 import { BillFilings } from "@/components/bill-filings";
+import { visibleTies } from "@/lib/bill-tie-preview";
+import { billTies, extraNames, tiePreview } from "@/lib/bill-ties";
 import { billClients, heldFilingsForBill, quarterOf } from "@/lib/filing-bills";
 import { billTextVersion } from "@/lib/policy-passages";
 import { companyBySlug, snapshot } from "@/lib/snapshot";
 import { directoryFilters, type DirectoryParams } from "@/lib/directory";
 import { withQuery } from "@/lib/query";
 import { LoadingState } from "@/components/loading-state";
+import { BillTechTies } from "./tech-ties";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -87,10 +90,22 @@ async function BillContent({ params, searchParams }: Props) {
   const steps = versions[slug] ?? [];
 
   const clients = billClients(slug);
+  const ties = billTies(bill, clients);
+  const preview = tiePreview(ties);
+  const byFirm = new Map(ties.map(tie => [tie.slug, tie]));
   const origin = query.client && clients.has(query.client) ? companyBySlug(query.client) : null;
   const profileHref = (client: string) => withQuery(`/companies/${client}`, {
     ...(client === origin?.slug ? directoryFilters(query) : { window: "all", chamber: "any" }),
     tab: "bills",
+  });
+  // Match the directory's full list, including firms beyond the logo preview.
+  const firms = visibleTies(preview, false).slugs.map(id => {
+    const company = companyBySlug(id);
+    return {
+      ...byFirm.get(id)!,
+      name: company?.name ?? extraNames[id],
+      href: company && (clients.has(id) ? profileHref(id) : `/companies/${id}`),
+    };
   });
   const lobbyists = snapshot.companies.flatMap((company) => {
     const filings = clients.get(company.slug);
@@ -112,6 +127,9 @@ async function BillContent({ params, searchParams }: Props) {
         <div className="flex flex-wrap items-center gap-2 text-sm">
           <StagePill stage={bill.stage} />
           {bill.vehicle ? <Pill tone="info">Large bill tracked for AI provisions</Pill> : null}
+          <a href="#tech-ties" className="font-medium text-primary underline-offset-2 hover:underline">
+            Tech ties{ties.length ? ` (${ties.length})` : ""}
+          </a>
           <SourceLink href={bill.url}>Congress.gov record</SourceLink>
           <FollowButton kind="bill" slug={bill.slug} name={`${bill.label} ${bill.title}`} />
         </div>
@@ -159,6 +177,14 @@ async function BillContent({ params, searchParams }: Props) {
           <CardContent className="text-sm leading-6">{bill.summary}</CardContent>
         </Card>
       ) : null}
+
+      <BillTechTies
+        key={slug}
+        firms={firms}
+        direct={preview.direct}
+        nonprofit={preview.nonprofit}
+        pending={Boolean(pending)}
+      />
 
       {outgoing.length + incoming.length + companions.length > 0 ? (
         <Card>

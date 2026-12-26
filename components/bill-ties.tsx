@@ -19,7 +19,7 @@ const localMarks = new Set(["8vc", "greylock", "sv-angel", "perplexity", "tiktok
   "farsight-studios", "accrete-ai-government", "bria-artificial-intelligence",
   "magicschool-ai", "rego-payment-architectures", "x-corp"]);
 
-function Mark({ slug, name }: { slug: string; name: string }) {
+export function BillTieMark({ slug, name }: { slug: string; name: string }) {
   const size = "size-8 [&_img]:p-0.5";
   if (localMarks.has(slug) || slug === "ampere-computing-employer") {
     const ext = slug === "ampere-computing-employer" ? ".ico" : ".png";
@@ -49,7 +49,7 @@ export function BillTieMarks({ bill, ties, names, selection, choose }: Props) {
             aria-label={names[slug] + " · " + context + " · " + bill.label}
             aria-expanded={selection === slug} aria-controls={"ties-" + bill.slug}
             onClick={() => choose(selection === slug ? null : slug)}>
-            <Mark slug={slug} name={names[slug]} />
+            <BillTieMark slug={slug} name={names[slug]} />
           </button>
         ))}
         {additional > 0 && (
@@ -65,13 +65,14 @@ export function BillTieMarks({ bill, ties, names, selection, choose }: Props) {
 
 type Evidence = TechTie["records"][number];
 
-function Sources({ sources }: { sources: Evidence["sources"] }) {
+function Sources({ sources, showAll }: { sources: Evidence["sources"]; showAll: boolean }) {
   const links = sources.map(({ label, url }, index) => (
     <a key={index} className="inline-flex items-baseline gap-0.5 text-xs font-medium text-primary underline-offset-2 hover:underline"
       target="_blank" rel="noopener noreferrer" href={url}>
       {label}<ArrowUpRight size={12} className="shrink-0" aria-hidden />
     </a>
   ));
+  if (showAll) return <div className="mt-1 flex flex-wrap gap-x-5 gap-y-2 py-1">{links}</div>;
   return sources.length > 3 ? (
     <details className="mt-1 text-xs">
       <summary className="w-fit font-medium text-primary">View {sources.length} records</summary>
@@ -80,14 +81,14 @@ function Sources({ sources }: { sources: Evidence["sources"] }) {
   ) : <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1">{links}</div>;
 }
 
-function Connection({ record }: { record: Evidence }) {
+export function BillTieRecord({ record, showAllSources = false }: { record: Evidence; showAllSources?: boolean }) {
   return (
     <div className="grid gap-1 py-3 text-[13px] leading-5 sm:grid-cols-[9rem_1fr] sm:gap-3">
       <span className="font-semibold">{record.kind}</span>
       <div>
         {record.role && <p className="font-medium text-muted-foreground">{record.role}</p>}
         <p>{record.text}</p>
-        <Sources sources={record.sources} />
+        <Sources sources={record.sources} showAll={showAllSources} />
       </div>
     </div>
   );
@@ -139,12 +140,12 @@ export function BillTiePanel({ bill, ties, names, selection, choose }: Props) {
       {error ? <p role="alert" className="py-2 text-sm">Couldn’t load records.{" "}
         <button type="button" className="text-primary underline" onClick={() => { setError(false); setAttempt(a => a + 1); }}>Try again</button></p>
         : !visibleRows ? <p role="status" className="py-3 text-sm">Loading records…</p>
-        : active ? <div className="divide-y border-t">{active.records.map((record, i) => <Connection key={i} record={record} />)}</div>
+        : active ? <div className="divide-y border-t">{active.records.map((record, i) => <BillTieRecord key={i} record={record} />)}</div>
         : <div className="grid border-t sm:grid-cols-2 sm:gap-x-6">
             {visibleRows.map(row => (
               <button key={row.slug} type="button" onClick={() => choose(row.slug)}
                 className="flex items-center gap-2 border-b py-2 text-left text-[13px] last:border-0 hover:text-primary">
-                <Mark slug={row.slug} name={names[row.slug]} />
+                <BillTieMark slug={row.slug} name={names[row.slug]} />
                 <span><span className="block font-semibold">{names[row.slug]}</span>
                   <span className="text-xs text-muted-foreground">{[...new Set(row.records.map(r => r.kind))].join(" · ")}</span>
                 </span>
