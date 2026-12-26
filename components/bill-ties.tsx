@@ -65,6 +65,20 @@ export function BillTieMarks({ bill, ties, names, selection, choose }: Props) {
 
 type Evidence = TechTie["records"][number];
 
+export function connectionLabel({ kind }: Evidence) {
+  if (kind === "PAC") return "PAC contributions";
+  if (kind === "Executive") return "Executive contributions";
+  if (kind === "Employees") return "Employee contributions";
+  if (kind === "Nonprofit") return "Nonprofit ties";
+  return kind;
+}
+
+export function tieSummary(records: Evidence[]) {
+  const kinds = [...new Set(records.map(connectionLabel))];
+  const count = new Set(records.flatMap(record => record.sources.map(source => source.url))).size;
+  return { kinds: kinds.join(" · "), count };
+}
+
 function Sources({ sources, showAll }: { sources: Evidence["sources"]; showAll: boolean }) {
   const links = sources.map(({ label, url }, index) => (
     <a key={index} className="inline-flex items-baseline gap-0.5 text-xs font-medium text-primary underline-offset-2 hover:underline"

@@ -2,6 +2,7 @@ import { coLeads, employeeSamples, endorsements, interests, publicKnowledge, rel
 import { formatDay, legislatorById, type Bill, type Legislator } from "@/lib/congress";
 import { entities, executives, fec, superPacBySlug } from "@/lib/fec";
 import { billClients } from "@/lib/filing-bills";
+import type { Filing } from "@/lib/format";
 import { publicFirstTransfers } from "@/lib/nonprofit-election-receipts";
 import { electionMoney } from "@/lib/nonprofit-election";
 import { giftsForNonprofit } from "@/lib/nonprofit-gifts";
@@ -159,7 +160,7 @@ function nonprofitRecords(bill: Bill, clients: ReturnType<typeof billClients>, a
   }
 }
 
-function group(tie: TechTie) {
+export function tieGroup(tie: TechTie) {
   if (tie.records.some(r => r.kind === "Lobbying" || r.kind === "Endorsement")) return 0;
   return tie.records.some(r => r.kind === "Nonprofit") ? 1 : 2;
 }
@@ -167,8 +168,19 @@ function group(tie: TechTie) {
 // A restricted nonprofit grant or an outside group's independent spending
 // is not a contribution to a lawmaker.
 function overlap(tie: TechTie) {
-  return group(tie) === 0 && tie.records.some(r =>
+  return tieGroup(tie) === 0 && tie.records.some(r =>
     ["PAC", "Executive", "Employees", "Financial disclosure"].includes(r.kind));
+}
+
+export function lobbyingRecord(bill: Bill, filings: Filing[]) {
+  const count = new Set(filings.map(f => f.periodId)).size;
+  const record: RecordItem = {
+    kind: "Lobbying",
+    text: filings.length + (filings.length === 1 ? " report names " : " reports name ") + bill.label +
+      " across " + count + (count === 1 ? " quarter." : " quarters.") + " No bill-specific dollar amount is reported.",
+    sources: filings.map(f => link(periodLabel(f.periodId) + " · " + f.registrantName, f.documentUrl)),
+  };
+  return { count, record };
 }
 
 export function billTies(bill: Bill, clients = billClients(bill.slug)): TechTie[] {
@@ -182,14 +194,9 @@ export function billTies(bill: Bill, clients = billClients(bill.slug)): TechTie[
   };
   for (const [slug, filings] of clients) {
     if (!tech.has(slug)) continue;
-    const count = new Set(filings.map(f => f.periodId)).size;
+    const { count, record } = lobbyingRecord(bill, filings);
     quarters.set(slug, count);
-    add(slug, {
-      kind: "Lobbying",
-      text: filings.length + (filings.length === 1 ? " report names " : " reports name ") + bill.label +
-        " across " + count + (count === 1 ? " quarter." : " quarters.") + " No bill-specific dollar amount is reported.",
-      sources: filings.map(f => link(periodLabel(f.periodId) + " · " + f.registrantName, f.documentUrl)),
-    });
+    add(slug, record);
   }
   for (const item of endorsements) {
     if (!item.bills.includes(bill.slug)) continue;
@@ -227,7 +234,7 @@ export function billTies(bill: Bill, clients = billClients(bill.slug)): TechTie[
   const has = (tie: TechTie, kind: Kind) => Number(tie.records.some(r => r.kind === kind));
   const largest = (tie: TechTie) => Math.max(...tie.records.map(r => r.campaignAmount ?? 0));
   return [...byCompany.values()].sort((a, b) =>
-    group(a) - group(b) || Number(overlap(b)) - Number(overlap(a)) ||
+    tieGroup(a) - tieGroup(b) || Number(overlap(b)) - Number(overlap(a)) ||
     has(b, "Financial disclosure") - has(a, "Financial disclosure") ||
     breadth(b) - breadth(a) || has(b, "Endorsement") - has(a, "Endorsement") ||
     (quarters.get(b.slug) ?? 0) - (quarters.get(a.slug) ?? 0) ||
@@ -239,7 +246,7 @@ export function tiePreview(ties: TechTie[]): TiePreview {
   return {
     slugs: ties.map(t => t.slug),
     overlaps: ties.filter(overlap).length,
-    direct: ties.filter(t => group(t) === 0).length,
-    nonprofit: ties.filter(t => group(t) === 1).length,
+    direct: ties.filter(t => tieGroup(t) === 0).length,
+    nonprofit: ties.filter(t => tieGroup(t) === 1).length,
   };
 }

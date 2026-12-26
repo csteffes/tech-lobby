@@ -7,6 +7,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { shareCard, shareMetadata } from "@/lib/share-card";
 import { BillFilings } from "@/components/bill-filings";
+import { BillTieMark } from "@/components/bill-ties";
 import { CompanyLogo } from "@/components/company-logo";
 import { CompanyProfileTabs, type CompanyTabId } from "@/components/company-profile-tabs";
 import { FilingSearch } from "@/components/filing-search";
@@ -21,6 +22,7 @@ import { SourceLink } from "@/components/ui-bits";
 import { TrendBars } from "@/components/trend-bars";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { datedByQuarter, profileCampaignTies, profileHistory, profilePolicy } from "@/lib/company-profile";
+import { billOnlyFirms, companyBillTies } from "@/lib/company-bill-ties";
 import { billBySlug } from "@/lib/congress";
 import { directoryPeriods } from "@/lib/directory";
 import { isOrganization, issueName, kindLabel, latestPolicySource, relationshipsFor, stanceLabel } from "@/lib/evidence";
@@ -31,6 +33,7 @@ import { formatMoney, formatSignedPct, orgTypeLabel } from "@/lib/format";
 import { withQuery } from "@/lib/query";
 import { companyBySlug, periodLabel, snapshot, type CompanyProfile } from "@/lib/snapshot";
 import { CongressTies } from "./congress-ties";
+import { BillConnections } from "./bill-connections";
 import { cycle } from "@/app/people/campaign-ties";
 
 type PageProps = {
@@ -41,11 +44,17 @@ type Policy = ReturnType<typeof profilePolicy>;
 type History = ReturnType<typeof profileHistory>;
 
 export function generateStaticParams() {
-  return snapshot.companies.map(({ slug }) => ({ slug }));
+  return [...snapshot.companies.map(({ slug }) => ({ slug })), ...Array.from(billOnlyFirms.keys(), slug => ({ slug }))];
 }
 
 export async function generateMetadata({ params }: PageProps) {
-  const card = shareCard("companies", (await params).slug);
+  const { slug } = await params;
+  const name = billOnlyFirms.get(slug);
+  if (name) return {
+    title: `${name} · Bill connections · Lobbied`,
+    description: `Explore documented connections between ${name} and bills in the 119th Congress, with links to the original records.`,
+  };
+  const card = shareCard("companies", slug);
   if (!card) notFound();
   return shareMetadata(card);
 }
@@ -96,9 +105,41 @@ function PositionsPanel({ policy, filters }: { policy: Policy; filters: History[
   );
 }
 
-function BillsPanel({ history }: { history: History }) {
-  const bills = [...billsByFilingGroup(history.filings)].sort((a, b) => b[1].length - a[1].length);
+function BillOverview({ slug, href }: { slug: string; href: string }) {
+  const rows = companyBillTies(slug);
   return (
+    <section className="border-t pt-4 text-sm" aria-labelledby="bill-overview">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 id="bill-overview" className="home-heading">Bill connections</h2>
+        {rows.length > 0 && <Link href={href} className="home-link">
+          {rows.length === 1 ? "View connection and sources" : `View all ${rows.length} connections`} →
+        </Link>}
+      </div>
+      {!rows.length ? <p className="mt-1 text-muted-foreground">
+        We found no bill connections in the 119th Congress records reviewed.
+      </p> : <>
+        <p className="mt-1 text-xs text-muted-foreground">119th Congress · Bills and resolutions across all reporting periods</p>
+        <dl className="mt-4 grid gap-3 sm:grid-cols-3 sm:gap-6">
+          {[
+            ["Bill activity", "Lobbying report or public endorsement"],
+            ["Via a nonprofit", "Nonprofit activity with no direct firm activity on record"],
+            ["Lawmaker only", "Financial records involving a sponsor or co-lead"],
+          ].map(([label, note], group) => (
+            <div key={label} className="grid grid-cols-[auto_1fr] items-center gap-x-3 sm:not-first:border-l sm:not-first:pl-5">
+              <dt className="col-start-2 font-semibold">{label}</dt>
+              <dd className="col-start-1 row-span-2 row-start-1 min-w-10 font-heading text-2xl font-bold tabular-nums sm:min-w-0">{rows.filter(row => row.group === group).length}</dd>
+              <dd className="col-start-2 text-xs leading-5 text-muted-foreground">{note}</dd>
+            </div>
+          ))}
+        </dl>
+      </>}
+    </section>
+  );
+}
+
+function BillsPanel({ history, company }: { history: History; company: CompanyProfile }) {
+  const bills = [...billsByFilingGroup(history.filings)].sort((a, b) => b[1].length - a[1].length);
+  const disclosures = (
     <section>
       <h2 className="font-heading text-xl font-semibold">Bills named in disclosures · {history.label}</h2>
       <p className="mt-1 text-sm leading-6 text-muted-foreground">
@@ -118,6 +159,18 @@ function BillsPanel({ history }: { history: History }) {
         })}
       </ul>
     </section>
+  );
+  if (company.orgType === "tech-association" || company.orgType === "nonprofit") return disclosures;
+  return (
+    <div className="space-y-5">
+      <details className="rounded-md border px-3 text-sm">
+        <summary className="cursor-pointer py-3 font-medium">
+          {bills.length} {bills.length === 1 ? "measure" : "measures"} named in selected filings · {history.label}
+        </summary>
+        <div className="border-t py-3">{disclosures}</div>
+      </details>
+      <BillConnections key={company.slug} slug={company.slug} rows={companyBillTies(company.slug)} filters={history.filters} />
+    </div>
   );
 }
 
@@ -200,7 +253,8 @@ function RelationshipsPanel({ slug }: { slug: string }) {
   );
 }
 
-function ProfileOverview({ campaign, history, policy, href }: {
+function ProfileOverview({ company, campaign, history, policy, href }: {
+  company: CompanyProfile;
   campaign: ReturnType<typeof profileCampaignTies>;
   history: History;
   policy: Policy;
@@ -289,6 +343,8 @@ function ProfileOverview({ campaign, history, policy, href }: {
           </div>
         )}
       </section>
+      {(company.orgType === "tech-company" || company.orgType === "venture" || companyBillTies(company.slug).length > 0) &&
+        <BillOverview slug={company.slug} href={href("bills")} />}
       {campaign && <CongressTies campaign={campaign} />}
       <section className="grid gap-6 border-t pt-5 md:grid-cols-[2fr_1fr] md:gap-9">
         <div className="min-w-0 space-y-4">
@@ -344,7 +400,22 @@ function ProfileOverview({ campaign, history, policy, href }: {
 async function CompanyContent({ params, searchParams }: PageProps) {
   const [{ slug }, raw] = await Promise.all([params, searchParams]);
   const company = companyBySlug(slug);
-  if (!company) notFound();
+  if (!company) {
+    const name = billOnlyFirms.get(slug);
+    if (!name) notFound();
+    return (
+      <main className="page-shell gap-5 [overflow-wrap:anywhere]">
+        <Link href="/bills" className="text-sm text-muted-foreground hover:text-foreground">← All AI bills</Link>
+        <div className="space-y-2 border-b pb-5">
+          <h1 className="flex items-center gap-3 font-heading text-3xl font-extrabold">
+            <BillTieMark slug={slug} name={name} />{name}
+          </h1>
+          <p className="text-sm text-muted-foreground">This firm appears in the bill records. We have no separate lobbying profile for it.</p>
+        </div>
+        <BillConnections key={slug} slug={slug} rows={companyBillTies(slug)} />
+      </main>
+    );
+  }
   const query = Object.fromEntries(Object.entries(raw).map(([key, value]) => [key, Array.isArray(value) ? value[0] : value]));
   const history = profileHistory(company, query);
   const { filters, label, filings, firms } = history;
@@ -393,9 +464,9 @@ async function CompanyContent({ params, searchParams }: PageProps) {
       <CompanyProfileTabs
         requested={query.tab}
         href={profileUrl}
-        overview={<ProfileOverview campaign={campaign} history={history} policy={policy} href={profileUrl} />}
+        overview={<ProfileOverview company={company} campaign={campaign} history={history} policy={policy} href={profileUrl} />}
         positions={<PositionsPanel policy={policy} filters={filters} />}
-        bills={<BillsPanel history={history} />}
+        bills={<BillsPanel history={history} company={company} />}
         relationships={
           <div className="space-y-6">
             <CompanyGifts slug={slug} />

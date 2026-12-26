@@ -93,9 +93,9 @@ async function BillContent({ params, searchParams }: Props) {
   const ties = billTies(bill, clients);
   const preview = tiePreview(ties);
   const byFirm = new Map(ties.map(tie => [tie.slug, tie]));
-  const origin = query.client && clients.has(query.client) ? companyBySlug(query.client) : null;
+  const origin = query.client && (clients.has(query.client) || byFirm.has(query.client)) ? query.client : null;
   const profileHref = (client: string) => withQuery(`/companies/${client}`, {
-    ...(client === origin?.slug ? directoryFilters(query) : { window: "all", chamber: "any" }),
+    ...(client === origin ? directoryFilters(query) : { window: "all", chamber: "any" }),
     tab: "bills",
   });
   // Match the directory's full list, including firms beyond the logo preview.
@@ -104,7 +104,7 @@ async function BillContent({ params, searchParams }: Props) {
     return {
       ...byFirm.get(id)!,
       name: company?.name ?? extraNames[id],
-      href: company && (clients.has(id) ? profileHref(id) : `/companies/${id}`),
+      href: profileHref(id),
     };
   });
   const lobbyists = snapshot.companies.flatMap((company) => {
@@ -118,7 +118,7 @@ async function BillContent({ params, searchParams }: Props) {
     <main className="page-shell gap-6 [overflow-wrap:anywhere]">
       <div className="space-y-2">
         <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
-          {origin ? <Link href={profileHref(origin.slug)} className="hover:text-foreground">← {origin.name}</Link> : null}
+          {origin ? <Link href={profileHref(origin)} className="hover:text-foreground">← {companyBySlug(origin)?.name ?? extraNames[origin]}</Link> : null}
           <Link href={back} className="hover:text-foreground">← {back === "/bills" ? "All AI bills" : "Back to results"}</Link>
         </div>
         <PageHeading eyebrow={`${bill.label} · 119th Congress`} title={bill.title}>

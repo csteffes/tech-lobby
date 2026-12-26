@@ -3,24 +3,15 @@
 import { ChevronDown, Search } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { BillTieMark, BillTieRecord } from "@/components/bill-ties";
+import { BillTieMark, BillTieRecord, connectionLabel, tieSummary } from "@/components/bill-ties";
 import type { TechTie, TiePreview } from "@/lib/bill-ties";
 
 type Firm = TechTie & { name: string; href?: string };
 type Props = Pick<TiePreview, "direct" | "nonprofit"> & { firms: Firm[]; pending: boolean };
 
-function connectionLabel({ kind }: TechTie["records"][number]) {
-  if (kind === "PAC") return "PAC contributions";
-  if (kind === "Executive") return "Executive contributions";
-  if (kind === "Employees") return "Employee contributions";
-  if (kind === "Nonprofit") return "Nonprofit ties";
-  return kind;
-}
-
 function FirmRow({ firm, open, toggle }: { firm: Firm; open: boolean; toggle: () => void }) {
   const { name, slug, records, href } = firm;
-  const kinds = [...new Set(records.map(connectionLabel))];
-  const count = new Set(records.flatMap(record => record.sources.map(source => source.url))).size;
+  const { kinds, count } = tieSummary(records);
   const id = "tech-tie-" + slug;
   return (
     <li>
@@ -29,7 +20,7 @@ function FirmRow({ firm, open, toggle }: { firm: Firm; open: boolean; toggle: ()
         <BillTieMark slug={slug} name={name} />
         <span className="font-semibold">{name}</span>
         <span className="col-span-3 col-start-2 row-start-2 text-xs leading-5 text-muted-foreground md:col-auto md:row-auto md:text-[13px]">
-          {kinds.join(" · ")}
+          {kinds}
         </span>
         <span className="text-xs font-medium whitespace-nowrap text-primary sm:text-[13px]" title="Distinct source links">
           {count} {count === 1 ? "source" : "sources"}
