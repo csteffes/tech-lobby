@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { CompanyIdentity } from "@/components/company-logo";
 import { Delta } from "@/components/delta";
 import { EmptyNote } from "@/components/ui-bits";
@@ -48,6 +49,7 @@ export type CompanyRowItem = {
       filingCount: number;
       lobbiedHouse: boolean;
       lobbiedSenate: boolean;
+      basis?: "income" | "expenses";
     }
   >;
 };
@@ -63,19 +65,36 @@ export function CompaniesTable({
   latestPeriodId,
   initialScope = "tech-company",
   initialSort = "spend",
+  initialPeriod,
 }: {
   companies: CompanyRowItem[];
   periods: Period[];
   latestPeriodId: string;
   initialScope?: ScopeFilter;
   initialSort?: SortId;
+  initialPeriod?: string;
 }) {
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
   const [scope, setScope] = useState<ScopeFilter>(initialScope);
-  const [windowId, setWindowId] = useState<WindowId>("latest");
+  const [windowId, setWindowId] = useState<WindowId>(initialPeriod ?? "latest");
   const [chamber, setChamber] = useState<ChamberFilter>("congress");
   const [sortBy, setSortBy] = useState<SortId>(initialSort);
   const [query, setQuery] = useState("");
   const [limit, setLimit] = useState(50);
+
+  useEffect(() => {
+    const params = new URLSearchParams(searchParams.toString());
+    if (scope === "tech-company") params.delete("scope");
+    else params.set("scope", scope);
+    if (!windowId || windowId === "latest" || windowId === latestPeriodId) params.delete("period");
+    else params.set("period", windowId);
+    if (sortBy === "spend") params.delete("sort");
+    else params.set("sort", sortBy);
+    const qs = params.toString();
+    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+  }, [scope, windowId, sortBy, latestPeriodId, pathname, router, searchParams]);
 
   const latestLabel =
     periods.find((p) => p.id === latestPeriodId)?.label ?? latestPeriodId;

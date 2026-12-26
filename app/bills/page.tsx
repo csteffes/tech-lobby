@@ -40,6 +40,7 @@ export default function BillsPage() {
     });
 
   const moved = rows.filter((row) => row.stage !== "introduced").length;
+  const defaultCount = rows.filter((row) => row.lobbyists > 0 || row.stage !== "introduced").length;
   const law = rows.filter((row) => row.stage === "law").length;
   const vehicles = bills.filter((bill) => bill.vehicle);
   const intoVehicles = migrations.filter((item) => item.toVehicle && !item.companion);
@@ -60,6 +61,9 @@ export default function BillsPage() {
         <Stat label="Carried into larger bills" value={intoVehicles.length} note="Text matched inside defense or budget bills" href="#carried" />
       </section>
 
+      <p className="text-sm text-muted-foreground">
+        The default list shows {defaultCount.toLocaleString()} bills named in lobbying filings or with meaningful legislative progress, out of {rows.length.toLocaleString()} AI bills. All bills is one click away.
+      </p>
       <BillExplorer rows={rows} />
 
       <Card id="carried">

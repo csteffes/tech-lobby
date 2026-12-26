@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { CompanyLogo } from "@/components/company-logo";
 import { Delta } from "@/components/delta";
-import { formatCompactMoney, type Period } from "@/lib/format";
+import { formatCompactMoney, formatMoney, type Period } from "@/lib/format";
 
 export type CompanyTrendSeries = {
   slug: string;
@@ -14,6 +14,7 @@ export type CompanyTrendSeries = {
     periodId: string;
     label: string;
     amount: number;
+    reported: boolean;
   }[];
 };
 
@@ -28,6 +29,7 @@ export function CompanyTrendsChart({
 }) {
   const [focusedSlug, setFocusedSlug] = useState<string | null>(null);
   const [hoveredPeriodIdx, setHoveredPeriodIdx] = useState<number | null>(null);
+  const [activeSlug, setActiveSlug] = useState<string | null>(null);
   const [plotWidth, setPlotWidth] = useState(720);
   const chartRef = useRef<HTMLDivElement | null>(null);
   const plotRef = useRef<HTMLDivElement | null>(null);
@@ -152,11 +154,18 @@ export function CompanyTrendsChart({
             {series.map((company) => {
               const isDimmed = focusedSlug !== null && focusedSlug !== company.slug;
               const isFocused = focusedSlug === company.slug;
+              let started = false;
               const pathD = company.points
-                .map(
-                  (point, idx) =>
-                    `${idx === 0 ? "M" : "L"} ${xFor(idx).toFixed(1)} ${yFor(point.amount).toFixed(1)}`,
-                )
+                .map((point, idx) => {
+                  if (!point.reported) {
+                    started = false;
+                    return "";
+                  }
+                  const command = started ? "L" : "M";
+                  started = true;
+                  return `${command} ${xFor(idx).toFixed(1)} ${yFor(point.amount).toFixed(1)}`;
+                })
+                .filter(Boolean)
                 .join(" ");
               return (
                 <g
@@ -172,7 +181,8 @@ export function CompanyTrendsChart({
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   />
-                  {company.points.map((point, idx) => (
+                  {company.points.map((point, idx) =>
+                    point.reported ? (
                     <circle
                       key={point.periodId}
                       cx={xFor(idx)}
@@ -182,7 +192,8 @@ export function CompanyTrendsChart({
                       stroke="#ffffff"
                       strokeWidth={idx === activeIdx ? 1.5 : 0.8}
                     />
-                  ))}
+                    ) : null,
+                  )}
                 </g>
               );
             })}
@@ -220,90 +231,67 @@ export function CompanyTrendsChart({
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
+      <ul className="flex flex-wrap gap-x-3 gap-y-2">
         {rankedAtActive.map((company) => {
-          const point = company.points[activeIdx];
-          const prior = activeIdx > 0 ? company.points[activeIdx - 1] : undefined;
-          const qoqPct =
-            prior && prior.amount > 0 && point
-              ? ((point.amount - prior.amount) / prior.amount) * 100
-              : null;
-          const firstIdx = company.points.findIndex((item) => item.amount > 0);
-          const first = firstIdx >= 0 ? company.points[firstIdx] : undefined;
-          const sinceStartPct =
-            first &&
-            point &&
-            firstIdx >= 0 &&
-            activeIdx > firstIdx &&
-            first.amount > 0
-              ? ((point.amount - first.amount) / first.amount) * 100
-              : null;
           const isSelected = focusedSlug === company.slug;
-          const maxAmount = Math.max(...company.points.map((item) => item.amount), 1);
-
           return (
-            <button
-              key={company.slug}
-              type="button"
-              onClick={() => {
-                setFocusedSlug(isSelected ? null : company.slug);
-                chartRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-              }}
-              aria-pressed={isSelected}
-              className={
-                isSelected
-                  ? "flex min-h-[7.5rem] cursor-pointer flex-col gap-2 rounded-xl border border-foreground/30 bg-muted/70 px-2.5 py-2.5 text-left sm:px-3"
-                  : "flex min-h-[7.5rem] cursor-pointer flex-col gap-2 rounded-xl border border-border/70 bg-card px-2.5 py-2.5 text-left hover:bg-muted/40 sm:px-3"
-              }
-            >
-              <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex min-w-0 items-center gap-1.5 sm:gap-2">
-                  <CompanyLogo slug={company.slug} name={company.name} />
-                  <span className="truncate text-sm font-medium text-foreground">{company.name}</span>
-                </span>
-                <span
-                  className="h-2.5 w-2.5 shrink-0 rounded-full"
-                  style={{ backgroundColor: company.color }}
-                />
-              </div>
-              <div className="flex items-end justify-between gap-2">
-                <div className="min-w-0">
-                  <p className="text-sm font-semibold tabular-nums text-foreground sm:text-base">
-                    {point && point.amount > 0 ? formatCompactMoney(point.amount) : "No AI filing"}
-                  </p>
-                  <p className="text-xs text-muted-foreground">
-                    {qoqPct != null
-                      ? <><Delta pct={qoqPct} /> vs prior</>
-                      : point && point.amount > 0
-                        ? "First AI quarter"
-                        : first && activeIdx < firstIdx
-                          ? "No AI filing yet"
-                          : "No AI filing this quarter"}
-                  </p>
-                </div>
-                <div className="flex h-7 w-12 items-end gap-0.5 sm:w-16">
-                  {company.points.map((item) => (
-                    <span
-                      key={item.periodId}
-                      className="flex-1 rounded-t-[2px]"
-                      style={{
-                        height: `${item.amount > 0 ? Math.max(14, (item.amount / maxAmount) * 100) : 6}%`,
-                        backgroundColor: company.color,
-                        opacity: item.periodId === activePeriod?.id ? 1 : 0.35,
-                      }}
-                    />
-                  ))}
-                </div>
-              </div>
-              {sinceStartPct != null ? (
-                <p className="text-xs">
-                  <Delta pct={sinceStartPct} /> since start
-                </p>
-              ) : null}
-            </button>
+            <li key={company.slug}>
+              <button
+                type="button"
+                onClick={() => {
+                  setFocusedSlug(isSelected ? null : company.slug);
+                  setActiveSlug(company.slug);
+                }}
+                onMouseEnter={() => setActiveSlug(company.slug)}
+                onFocus={() => setActiveSlug(company.slug)}
+                aria-pressed={isSelected}
+                className={
+                  isSelected
+                    ? "inline-flex items-center gap-1.5 border-b-2 border-foreground py-1 text-sm font-medium text-foreground"
+                    : "inline-flex items-center gap-1.5 border-b-2 border-transparent py-1 text-sm text-muted-foreground hover:text-foreground"
+                }
+              >
+                <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: company.color }} />
+                <CompanyLogo slug={company.slug} name={company.name} />
+                {company.name}
+              </button>
+            </li>
           );
         })}
-      </div>
+      </ul>
+
+      {(() => {
+        const inspectSlug = focusedSlug ?? activeSlug;
+        const company = series.find((item) => item.slug === inspectSlug) ?? rankedAtActive[0];
+        if (!company) return null;
+        const point = company.points[activeIdx];
+        const prior = activeIdx > 0 ? company.points[activeIdx - 1] : undefined;
+        const qoqPct =
+          prior?.reported && point?.reported && prior.amount > 0
+            ? ((point.amount - prior.amount) / prior.amount) * 100
+            : null;
+        const amountLabel = !point?.reported
+          ? "No AI filing this quarter"
+            : point.amount === 0
+            ? "Reported $0"
+            : formatMoney(point.amount);
+        return (
+          <p className="text-sm text-muted-foreground">
+            <span className="font-medium text-foreground">{company.name}</span>
+            {" · "}
+            {amountLabel}
+            {qoqPct != null ? (
+              <>
+                {" · "}
+                <Delta pct={qoqPct} /> vs prior quarter
+              </>
+            ) : prior && point?.reported && prior.reported && prior.amount <= 0 ? (
+              " · prior quarter is not a usable baseline"
+            ) : null}
+            {focusedSlug ? " · tap again to show every company" : " · tap a company to isolate its trend"}
+          </p>
+        );
+      })()}
     </div>
   );
 }

@@ -21,6 +21,7 @@ export type BillRow = {
 };
 
 const FILTERS = [
+  { id: "default", label: "Lobbied or moving" },
   { id: "all", label: "All bills" },
   { id: "moved", label: "Moved past introduction" },
   { id: "passed", label: "Passed a chamber" },
@@ -31,12 +32,13 @@ const FILTERS = [
 
 export function BillExplorer({ rows }: { rows: BillRow[] }) {
   const [query, setQuery] = useState("");
-  const [filter, setFilter] = useState<(typeof FILTERS)[number]["id"]>("all");
+  const [filter, setFilter] = useState<(typeof FILTERS)[number]["id"]>("default");
   const [limit, setLimit] = useState(40);
 
   const visible = useMemo(() => {
     const needle = query.trim().toLowerCase();
     return rows.filter((row) => {
+      if (filter === "default" && row.lobbyists === 0 && row.stage === "introduced") return false;
       if (filter === "moved" && row.stage === "introduced") return false;
       if (filter === "passed" && !row.stage.startsWith("passed") && !["law", "vetoed", "to-president"].includes(row.stage)) return false;
       if (filter === "law" && row.stage !== "law") return false;

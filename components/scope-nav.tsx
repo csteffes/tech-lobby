@@ -7,19 +7,31 @@ export function ScopeNav({
   scope,
   periodId,
   basePath,
+  extra,
 }: {
   scope: ScopeId;
   periodId?: string;
   basePath: string;
+  extra?: Record<string, string | undefined>;
 }) {
   return (
     <ScrollRow wrap>
       {SCOPE_OPTIONS.map((option) => {
         const active = option.id === scope;
+        const href = (() => {
+          const base = buildHref(basePath, { period: periodId, scope: option.id });
+          if (!extra) return base;
+          const url = new URL(base, "http://lobbied.local");
+          for (const [key, value] of Object.entries(extra)) {
+            if (value) url.searchParams.set(key, value);
+          }
+          const qs = url.searchParams.toString();
+          return qs ? `${basePath}?${qs}` : basePath;
+        })();
         return (
           <Link
             key={option.id}
-            href={buildHref(basePath, { period: periodId, scope: option.id })}
+            href={href}
             title={option.description}
             className={
               active
