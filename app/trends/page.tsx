@@ -152,7 +152,9 @@ async function TrendsContent({ searchParams }: { searchParams: Promise<{ scope?:
                 <div key={item.month} className="flex h-full min-w-7 flex-1 flex-col items-center justify-end gap-1 lg:min-w-0">
                   <span className="text-[10px] tabular-nums text-muted-foreground">{item.count}</span>
                   <div className="w-full rounded-sm bg-[#1f5fff]" style={{ height: `${Math.max(4, (item.count / maxMonth) * 112)}px` }} />
-                  <span className="h-3 text-[10px] whitespace-nowrap text-muted-foreground">
+                  <span
+                    className={`h-3 text-[10px] whitespace-nowrap text-muted-foreground ${index === 0 ? "self-start" : index === months.length - 1 ? "self-end" : ""}`}
+                  >
                     {index % 3 === 0 ? item.month.slice(2) : ""}
                   </span>
                 </div>
