@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { BillExplorer, type BillRow } from "@/components/bill-explorer";
 import { LoadingState } from "@/components/loading-state";
 import { isStandaloneBill } from "@/lib/dashboard";
+import { billTies, extraNames, tiePreview } from "@/lib/bill-ties";
 import { STAGE_LABEL, STAGE_ORDER, bills, billsRetrievedAt, formatDay, legislatorById, migrations, partyLetter } from "@/lib/congress";
 import { billClients, quarterOf } from "@/lib/filing-bills";
 import { billTextVersion } from "@/lib/policy-passages";
@@ -15,6 +16,7 @@ export const metadata = {
 export default function BillsPage() {
   const rows: BillRow[] = bills.map((bill) => {
     const sponsor = legislatorById(bill.sponsor);
+    const clients = billClients(bill.slug);
     const shared = migrations.filter((item) => !item.companion &&
       (item.from === bill.slug || (!item.toVehicle && item.to === bill.slug))).map((item) => {
       const forward = item.from === bill.slug;
@@ -42,14 +44,16 @@ export default function BillsPage() {
       dateLabel: formatDay(bill.latestAction.date),
       latestText: bill.latestAction.text,
       pending: Boolean(bill.introduced && quarterOf(bill.introduced) > snapshot.latestPeriodId),
-      clients: [...billClients(bill.slug).keys()],
+      clients: [...clients.keys()],
+      ties: tiePreview(billTies(bill, clients)),
+      introduced: formatDay(bill.introduced),
       shared,
     };
   });
 
   const stages = [...STAGE_ORDER].reverse().filter((id) => rows.some((row) => row.stage === id))
     .map((id) => ({ id, label: id === "introduced" ? "Introduced only" : STAGE_LABEL[id] }));
-  const names = Object.fromEntries(snapshot.companies.map((company) => [company.slug, company.name]));
+  const names = { ...extraNames, ...Object.fromEntries(snapshot.companies.map((company) => [company.slug, company.name])) };
 
   return (
     <main className="page-shell gap-3 sm:gap-5">

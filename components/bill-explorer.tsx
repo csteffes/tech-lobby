@@ -5,6 +5,9 @@ import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { ChevronDown, Search } from "lucide-react";
 import { PartyMark } from "@/components/party-mark";
+import { BillTieMarks, BillTiePanel } from "@/components/bill-ties";
+import type { TiePreview } from "@/lib/bill-ties";
+import { visibleTies } from "@/lib/bill-tie-preview";
 import { billMatchesQuery, billSearchKey, billSearchText } from "@/lib/bill-search";
 import type { Bill } from "@/lib/congress";
 import { withQuery } from "@/lib/query";
@@ -18,16 +21,18 @@ export type BillRow = Pick<Bill, "slug" | "label" | "title" | "officialTitle" | 
   latestText: string;
   pending: boolean;
   clients: string[];
+  ties: TiePreview;
+  introduced: string;
   shared: { larger: boolean; slug: string; label: string; version: string; date: string; absent: boolean }[];
 };
 
 const modes = [
   ["all", "All bills"], ["named", "Named in filings"], ["shared", "Shared wording"],
 ];
-const grid = "grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 md:grid-cols-[minmax(0,1fr)_18%_16%_12%]";
+const grid = "grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 md:grid-cols-[minmax(0,1fr)_16%_14%_10.5rem_4.5rem] lg:grid-cols-[minmax(0,1fr)_16%_14%_12rem_5.5rem]";
 const select = "h-11 min-w-0 rounded-md border border-input bg-background px-2 text-sm";
 const pageSize = 30;
-const defaults = { q: "", stage: "", sort: "clients", view: "all", kind: "bills" };
+const defaults = { q: "", stage: "", sort: "clients", view: "all", kind: "bills", overlap: "" };
 
 type Props = {
   rows: BillRow[];
@@ -39,8 +44,13 @@ export function BillExplorer({ rows, stages, names }: Props) {
   const params = useSearchParams();
   const [limit, setLimit] = useState(pageSize);
   const [q, setQuery] = useState(params.get("q") ?? "");
+  const [overlap, setOverlap] = useState(params.get("overlap") === "1" ? "1" : "");
   useEffect(() => {
-    const restore = () => setQuery(new URLSearchParams(window.location.search).get("q") ?? "");
+    const restore = () => {
+      const query = new URLSearchParams(window.location.search);
+      setQuery(query.get("q") ?? "");
+      setOverlap(query.get("overlap") === "1" ? "1" : "");
+    };
     window.addEventListener("popstate", restore);
     return () => window.removeEventListener("popstate", restore);
   }, []);
@@ -49,7 +59,7 @@ export function BillExplorer({ rows, stages, names }: Props) {
   const view = params.get("view") === "related" ? "related" : modes.find(([key]) => key === params.get("view"))?.[0] ?? "all";
   const comparing = view === "shared" || view === "related";
   const kind = ["larger", "resolutions"].find((key) => key === params.get("kind")) ?? "bills";
-  const filters = { q, stage, sort, view, kind };
+  const filters = { q, stage, sort, view, kind, overlap };
 
   function urlFor(next: typeof filters) {
     const changed = Object.entries(next).filter(([key, value]) => value !== defaults[key as keyof typeof defaults]);
@@ -58,6 +68,7 @@ export function BillExplorer({ rows, stages, names }: Props) {
   function update(change: Partial<typeof filters>) {
     const path = urlFor({ ...filters, ...change });
     if (change.q !== undefined) setQuery(change.q);
+    if (change.overlap !== undefined) setOverlap(change.overlap);
     if (Object.keys(change).length === 1 && change.q !== undefined) window.history.replaceState(null, "", path);
     else window.history.pushState(null, "", path);
     setLimit(pageSize);
@@ -69,13 +80,19 @@ export function BillExplorer({ rows, stages, names }: Props) {
   const citation = billSearchKey(q);
   const exact = rows.find((r) => r.slug === citation);
   const term = billSearchText(q);
+  const focusFirm = term && Object.keys(names).find(id => billSearchText(names[id]) === term || billSearchText(id) === term ||
+    (term === "a16z" && id === "a16z-andreessen-horowitz"));
   const matches = rows.filter((r) => {
     if (exact ? r !== exact : r.kind !== kind) return false;
     if (stage && stage !== r.stage) return false;
+    if (overlap && !r.ties.overlaps) return false;
     if (view === "named" && !r.clients.length) return false;
     if (comparing && !r.shared.some((match) => match.larger === (view === "shared"))) return false;
-    return billMatchesQuery(r, q) || (term && (billSearchText(r.sponsor).includes(term) ||
-      r.clients.some((id) => billSearchText(names[id] ?? id).includes(term))));
+    if (billMatchesQuery(r, q) || (term && billSearchText(r.sponsor).includes(term))) return true;
+    if (!term) return false;
+    const firms = overlap ? r.ties.slugs.slice(0, r.ties.overlaps) : [...r.clients, ...r.ties.slugs];
+    return firms.some(id => (view !== "named" || r.clients.includes(id)) &&
+      (id === focusFirm || billSearchText(names[id] ?? id).includes(term)));
   }).sort((a, b) => (sort === "clients" ? b.clients.length - a.clients.length : 0) ||
     b.latestDate.localeCompare(a.latestDate) || a.slug.localeCompare(b.slug));
 
@@ -83,7 +100,7 @@ export function BillExplorer({ rows, stages, names }: Props) {
   const unit = scope === "resolutions" ? "resolution" : scope === "larger" ? "larger bill" : "bill";
   const current = urlFor(filters);
   const returned = current === "/bills" ? undefined : current;
-  const named = matches.filter((r) => r.clients.length > 0).length;
+  const named = matches.filter(r => focusFirm ? r.clients.includes(focusFirm) : r.clients.length > 0).length;
   const stageNames = Object.fromEntries(stages.map(({ id, label }) => [id, label]));
 
   return (
@@ -98,7 +115,7 @@ export function BillExplorer({ rows, stages, names }: Props) {
         <label className="col-span-full flex h-11 min-w-0 items-center gap-2 rounded-md border border-input px-3 focus-within:ring-2 focus-within:ring-ring md:col-span-1">
           <Search size={18} aria-hidden className="shrink-0 text-muted-foreground" />
           <input type="search" value={q}
-            aria-label="Search by bill, sponsor or client" placeholder="Bill, sponsor or client"
+            aria-label="Search by bill, sponsor, client or firm" placeholder="Bill, sponsor, client or firm"
             onChange={(e) => update({ q: e.target.value })}
             className="h-full min-w-0 flex-1 text-base outline-none md:text-sm" />
         </label>
@@ -128,6 +145,7 @@ export function BillExplorer({ rows, stages, names }: Props) {
           {matches.length} {unit}{matches.length === 1 ? "" : "s"}
           {view === "shared" ? " with shared wording in larger bills" :
             view === "related" ? " sharing wording with another standalone bill" : view === "named" ? " named in filings" :
+            focusFirm ? <> · {named} in this firm’s filings</> :
             <> · {named} named<span className="hidden min-[380px]:inline"> in filings</span></>}
         </p>
         {comparing ? (
@@ -146,17 +164,47 @@ export function BillExplorer({ rows, stages, names }: Props) {
         )}
         {returned && <button type="button" onClick={() => update(defaults)} className="min-h-8 shrink-0 font-medium text-primary hover:underline">Clear all</button>}
       </div>
-      <p className="text-xs leading-5 text-muted-foreground">
-        Clients count once per bill. A mention doesn’t establish support or opposition.
-        {comparing && " Wording can appear in either order and may change before enactment."}
+      <div className="flex flex-wrap items-start justify-between gap-x-2 text-xs leading-5 text-muted-foreground">
+        <div className="min-w-0 flex-1 basis-36">
+          <p className="hidden pt-1 sm:block">
+            Select a logo for sources. A connection alone doesn’t establish support, bill funding or influence.
+          </p>
+          <details className="max-w-2xl">
+            <summary className="w-fit py-1 font-medium hover:text-foreground">How we rank ties</summary>
+            <p className="pb-1">
+              We show up to four firms whose lobbying reports name the bill or whose public endorsements we verified.
+              We prioritize firms with financial ties to a sponsor or documented co-lead. If we find only indirect records, we label them separately.
+              An exact company search highlights that firm. Select a logo for sources or the + count for all matches.
+            </p>
+            <p className="py-1">
+              “Bill + financial ties” requires both bill activity and a lawmaker’s financial disclosure or campaign contributions from an affiliated PAC, executive or employees.
+              We rank financial disclosures first, then the number of evidence types, endorsements, quarters reported and the largest single PAC or executive total. Remaining ties sort alphabetically.
+            </p>
+            <p className="py-1">
+              Clients count once per bill. We match 2025–26 campaigns by FEC candidate ID. Employee, household, nonprofit, position and co-lead coverage is selective.
+              We don’t attribute outside spending or a nonprofit’s position to its donors. Missing records don’t rule out a connection.
+            </p>
+          </details>
+        </div>
+        <label className="flex min-h-8 cursor-pointer items-center gap-2 font-medium text-foreground">
+          <input type="checkbox" checked={Boolean(overlap)} onChange={e => update({ overlap: e.target.checked ? "1" : "" })}
+            className="size-3.5 accent-primary" />
+          Bill + financial ties
+        </label>
+      </div>
+      <p className="text-xs leading-5 text-muted-foreground sm:hidden">
+        Tap a logo for sources. Ties alone don’t prove support, bill funding or influence.
       </p>
+      {comparing && <p className="text-xs text-muted-foreground">Wording can appear in either order and may change before enactment.</p>}
       <div>
         <div className={grid + " max-md:hidden rounded-md bg-muted px-3 py-2 text-xs font-medium text-muted-foreground"} aria-hidden>
-          <span>Bill &amp; sponsor</span><span>Current stage</span><span>Last action</span><span className="text-right">Clients</span>
+          <span>Bill &amp; sponsor</span><span>Current stage</span><span>Last action</span><span>Tech ties</span><span className="text-right">Clients</span>
         </div>
         <ul className="divide-y border-y md:border-t-0">
           {matches.slice(0, limit).map((row) => (
-            <BillItem key={row.slug} row={row} larger={view !== "related"} names={names} stage={stageNames[row.stage]} returned={returned} term={term} />
+            <BillItem key={row.slug + ":" + overlap + ":" + focusFirm} row={row}
+              ties={visibleTies(row.ties, Boolean(overlap), focusFirm)}
+              larger={view !== "related"} names={names} stage={stageNames[row.stage]} returned={returned} term={term} />
           ))}
         </ul>
         {matches.length === 0 && <p className="py-6 text-center text-sm text-muted-foreground">No matches. Try another search or clear the filters.</p>}
@@ -170,10 +218,12 @@ export function BillExplorer({ rows, stages, names }: Props) {
   );
 }
 
-function BillItem({ row, larger, names, stage, returned, term }: {
+function BillItem({ row, ties, larger, names, stage, returned, term }: {
+  ties: ReturnType<typeof visibleTies>;
   row: BillRow; larger: boolean; names: Props["names"]; stage: string; returned?: string; term: string;
 }) {
   const [open, setOpen] = useState(false);
+  const [selection, setSelection] = useState<string | null>(null);
   const href = withQuery("/bills/" + row.slug, { from: returned });
   const count = row.clients.length;
   const clients = open ? [...row.clients].sort((a, b) => {
@@ -199,15 +249,20 @@ function BillItem({ row, larger, names, stage, returned, term }: {
         <time className="col-start-2 row-start-2 text-right text-xs text-muted-foreground md:col-start-auto md:row-start-auto md:text-left md:text-[13px]" dateTime={row.latestDate}>
           <span className="sr-only">Last action </span>{row.dateLabel}
         </time>
+        <BillTieMarks bill={row} ties={ties} names={names} selection={selection}
+          choose={slug => { setSelection(slug); setOpen(false); }} />
         {count ? <button type="button" className="col-start-2 row-start-1 flex min-h-11 items-center justify-end gap-1 self-start font-semibold text-primary hover:underline md:col-start-auto md:row-start-auto md:self-center"
           aria-expanded={open} aria-controls={"clients-" + row.slug}
-          onClick={() => setOpen(!open)}>
+          onClick={() => { setOpen(!open); setSelection(null); }}>
           {count} <span className="text-xs font-medium md:sr-only">{count === 1 ? "client" : "clients"}</span>
           <span className="sr-only"> for {row.label}</span>
           <ChevronDown size={15} className={open ? "rotate-180" : ""} aria-hidden />
         </button> : <span className="col-start-2 row-start-1 max-w-24 justify-self-end text-right text-xs text-muted-foreground md:col-start-auto md:row-start-auto">
           {row.pending ? "Awaiting filings" : "No match"}
         </span>}
+      </div>
+      <div id={"ties-" + row.slug} hidden={!selection}>
+        {selection && <BillTiePanel bill={row} ties={ties} names={names} selection={selection} choose={setSelection} />}
       </div>
       {row.shared.filter((match) => match.larger === larger).map((match) => (
         <Link className="mt-1.5 block text-xs font-medium leading-5 text-primary hover:underline" key={match.slug}
