@@ -304,7 +304,10 @@
     "domain": "cookgroup.com",
     "source": "https://www.cookgroup.com/content/themes/cook-group/img/logo.svg"
   },
-  "the-mcentee-group": null,
+  "the-mcentee-group": {
+    "domain": "mcenteegrp.com",
+    "source": "https://www.john-mcentee.com/img/logo-nav.webp"
+  },
   "toggle-ai": {
     "domain": "toggle.net",
     "source": "https://toggle.net/toggle-logo-square-small.png"
