@@ -4,6 +4,7 @@ import { CompaniesTable } from "@/components/companies-table";
 import { LoadingState } from "@/components/loading-state";
 import { PageHeading } from "@/components/ui-bits";
 import { directoryFilters, directoryPeriods, directoryRows, type DirectoryParams } from "@/lib/directory";
+import { companyDashboard } from "@/lib/company-dashboard";
 import { withQuery } from "@/lib/query";
 import { snapshot } from "@/lib/snapshot";
 
@@ -42,6 +43,7 @@ async function CompaniesContent({ searchParams }: Props) {
       </div>
       <CompaniesTable
         rows={directoryRows(filters)}
+        dashboard={companyDashboard(filters)}
         filters={filters}
         periods={snapshot.periods}
         range={periods.map((item) => item.label)}

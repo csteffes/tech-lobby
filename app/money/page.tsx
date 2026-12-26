@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { CompanyIdentity } from "@/components/company-logo";
-import { PartyMark } from "@/components/party-mark";
-import { PageHeading, SourceLink, Stat } from "@/components/ui-bits";
+import { MoneyExplorer } from "@/components/money-explorer";
+import { PageHeading, SourceLink } from "@/components/ui-bits";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { formatDay, legislators } from "@/lib/congress";
@@ -22,7 +22,21 @@ const memberByFec = new Map(legislators.flatMap((person) => person.fec.map((id) 
 
 export default function MoneyPage() {
   const totals = networkTotals();
-  const races = fec.independentExpenditures.slice(0, 30);
+  const races = fec.independentExpenditures.map((row) => {
+    const person = row.candidateId ? memberByFec.get(row.candidateId) : undefined;
+    return {
+      candidateId: row.candidateId,
+      name: person?.name ?? row.candidate,
+      member: person ? { slug: person.slug, id: person.id } : undefined,
+      seat: seatLabel(row),
+      party: row.party || person?.party || "",
+      committee: row.committee,
+      committeeName: entityName(row.committee),
+      amount: row.amount,
+      side: row.side,
+      sourceUrl: row.sourceUrl,
+    };
+  });
   const receipts = fec.superPacReceipts.filter((r) => r.amount >= 100_000).slice(0, 30);
   const orgGifts = fec.orgGifts.filter((g) => g.amount >= 25_000).slice(0, 25);
   const execTotals = executives
@@ -45,25 +59,19 @@ export default function MoneyPage() {
 
   return (
     <main className="page-shell gap-6">
-      <PageHeading eyebrow={`Federal Election Commission · 2025–2026 cycle · bulk data of ${formatDay(fec.retrievedAt)}`} title="Campaign money">
-        Follow super PAC spending and see who funds campaigns. Personal contributions, corporate gifts and PAC
-        transfers are separate from lobbying expenses. These records alone can’t explain a vote.{" "}
+      <PageHeading eyebrow={`FEC · 2025–26 cycle · ${formatDay(fec.retrievedAt)}`} title="Campaign money">
+        AI super PAC spending supports or opposes candidates. Campaigns don’t receive these payments.{" "}
         <Link href="/nonprofits" className="text-primary">Explore nonprofit funding</Link>.
       </PageHeading>
 
-      <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Stat label="Super PAC spending for candidates" value={formatCompactMoney(totals.support)} note="Itemized independent expenditures" />
-        <Stat label="Super PAC spending against candidates" value={formatCompactMoney(totals.oppose)} note="Itemized independent expenditures" />
-        <Stat label="Super PACs tracked" value={fec.superPacs.length} note="Committees funded by AI investors and companies" />
-        <Stat label="Money raised from outside the network" value={formatCompactMoney(totals.outsideReceipts)} note="Transfers between these committees excluded" />
-      </section>
+      <MoneyExplorer rows={races} />
 
       <Card>
         <CardHeader>
-          <CardTitle>Super PACs</CardTitle>
+          <CardTitle>Super PACs · full cycle</CardTitle>
           <CardDescription>
-            Committee summaries show funds raised and independent spending for or against candidates.
-            Transfers between these PACs are excluded from the outside funding total.
+            The {fec.superPacs.length} tracked committees raised {formatCompactMoney(totals.outsideReceipts)} from outside the network.
+            This total excludes transfers between them. Committee summaries cover the full cycle through the dates shown.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -93,64 +101,6 @@ export default function MoneyPage() {
                   <TableCell className="hidden text-right text-muted-foreground sm:table-cell">{formatDay(pac.through)}</TableCell>
                 </TableRow>
               ))}
-            </TableBody>
-          </Table>
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardHeader>
-          <CardTitle>Where the super PACs spent</CardTitle>
-          <CardDescription>
-            Independent expenditures are spending for or against a candidate that the campaign does not coordinate.
-            Totals drop filings that were later replaced by an amendment.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Candidate</TableHead>
-                <TableHead className="hidden sm:table-cell">Committee</TableHead>
-                <TableHead>Side</TableHead>
-                <TableHead className="text-right">Amount</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {races.map((item) => {
-                const member = item.candidateId ? memberByFec.get(item.candidateId) : undefined;
-                return (
-                  <TableRow key={`${item.committeeId}-${item.candidateId}-${item.side}-${item.candidate}`}>
-                    <TableCell className="wrap-anywhere whitespace-normal max-sm:px-1 max-sm:text-[13px]">
-                      <span className="inline-flex items-center gap-2">
-                        <PartyMark party={member?.party ?? item.party} />
-                        {member ? (
-                          <Link href={`/people/${member.slug}`} className="font-medium underline-offset-2 hover:underline">
-                            {member.name}
-                          </Link>
-                        ) : (
-                          <span className="font-medium">{item.candidate}</span>
-                        )}
-                      </span>
-                      <span className="block text-xs text-muted-foreground">
-                        {seatLabel(item)} · {item.party.slice(0, 3)}
-                        <span className="sm:hidden"> · {entityName(item.committee)}</span>
-                      </span>
-                    </TableCell>
-                    <TableCell className="hidden sm:table-cell">
-                      <Link href={`/money/${item.committee}`} className="underline-offset-2 hover:underline">
-                        {entityName(item.committee)}
-                      </Link>
-                    </TableCell>
-                    <TableCell>
-                      <span className="text-xs">{item.side === "support" ? "For" : "Against"}</span>
-                    </TableCell>
-                    <TableCell className="text-right tabular-nums max-sm:px-1 max-sm:text-xs">
-                      <SourceLink href={item.sourceUrl}><Amount value={item.amount} /></SourceLink>
-                    </TableCell>
-                  </TableRow>
-                );
-              })}
             </TableBody>
           </Table>
         </CardContent>

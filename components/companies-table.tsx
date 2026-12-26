@@ -2,11 +2,13 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
+import { CompanyDashboard } from "@/components/company-dashboard";
+import type { CompanyDashboardData } from "@/lib/company-dashboard";
 import { CompanyIdentity } from "@/components/company-logo";
 import { Delta } from "@/components/delta";
 import { Input } from "@/components/ui/input";
 import type { DirectoryFilters, DirectoryRow } from "@/lib/directory";
-import { formatCompactMoney, formatMoney, formatRankedMoney, type Period } from "@/lib/format";
+import { formatMoney, formatRankedMoney, type Period } from "@/lib/format";
 import { withQuery } from "@/lib/query";
 
 const PAGE_SIZE = 50;
@@ -14,11 +16,13 @@ const selectStyle = "h-10 w-full min-w-0 rounded-md border border-input bg-backg
 
 export function CompaniesTable({
   rows,
+  dashboard,
   filters,
   periods,
   range,
 }: {
   rows: DirectoryRow[];
+  dashboard: CompanyDashboardData;
   filters: DirectoryFilters;
   periods: Period[];
   range: string[];
@@ -65,7 +69,9 @@ export function CompaniesTable({
 
   return (
     <section aria-label="Company rankings" aria-busy={pending} className="min-w-0 space-y-3">
-      <fieldset disabled={pending} className="grid min-w-0 grid-cols-2 gap-2 border-t pt-4 sm:grid-cols-3 lg:grid-cols-[1.5fr_1.3fr_1fr_0.85fr_1fr_1.2fr]">
+      <CompanyDashboard data={dashboard} context={profileContext} range={rangeLabel}
+        select={(id) => update("period", id)} />
+      <fieldset disabled={pending} className="grid min-w-0 grid-cols-2 gap-2 pt-2 sm:grid-cols-3 lg:grid-cols-[1.5fr_1.3fr_1fr_0.85fr_1fr_1.2fr]">
         <legend className="sr-only">Search, filter and sort organizations</legend>
         <Input
           type="search"
@@ -105,7 +111,7 @@ export function CompaniesTable({
       </fieldset>
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-sm text-muted-foreground">
         <p aria-live="polite">
-          <strong className="text-foreground">{matching.some((row) => row.reported) ? formatCompactMoney(total) : "No reported total"}</strong> across{" "}
+          <strong className="text-foreground">{matching.some((row) => row.reported) ? formatRankedMoney(total) : "No reported total"}</strong> across{" "}
           {matching.length.toLocaleString()} {matching.length === 1 ? "organization" : "organizations"} · {rangeLabel}
         </p>
         <p className="text-xs">Both chambers unless noted.</p>

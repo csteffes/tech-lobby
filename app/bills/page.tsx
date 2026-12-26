@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { BillExplorer, type BillRow } from "@/components/bill-explorer";
-import { PageHeading, Stat } from "@/components/ui-bits";
+import { PageHeading } from "@/components/ui-bits";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { bills, billsRetrievedAt, formatDay, legislatorById, migrations, partyLetter } from "@/lib/congress";
+import { isStandaloneBill } from "@/lib/dashboard";
+import { STAGE_LABEL, STAGE_ORDER, bills, billsRetrievedAt, formatDay, legislatorById, migrations, partyLetter } from "@/lib/congress";
 import { billClientCount } from "@/lib/filing-bills";
 
 export const metadata = {
@@ -26,6 +27,7 @@ export default function BillsPage() {
         label: bill.label,
         title: bill.title,
         stage: bill.stage,
+        resolution: !isStandaloneBill(bill),
         sponsor: sponsor ? `${sponsor.name} (${partyLetter(sponsor.party)}-${sponsor.state})` : (bill.sponsorName ?? ""),
         sponsorParty: sponsor?.party ?? null,
         latestDate: formatDay(bill.latestAction.date),
@@ -35,30 +37,20 @@ export default function BillsPage() {
       };
     });
 
-  const moved = rows.filter((row) => row.stage !== "introduced").length;
-  const law = rows.filter((row) => row.stage === "law").length;
   const vehicles = bills.filter((bill) => bill.vehicle);
   const intoVehicles = migrations.filter((item) => item.toVehicle && !item.companion);
 
   return (
     <main className="page-shell gap-6">
       <PageHeading eyebrow={`119th Congress · records retrieved ${formatDay(billsRetrievedAt)}`} title="AI bills in Congress">
-        Follow bills that name AI or that the Library of Congress tags for AI and describe it in the title or summary.
-        Counts show distinct clients whose lobbying filings name each bill.
+        Track AI legislation and the organizations naming it in lobbying filings. A mention alone doesn’t establish support or opposition.
       </PageHeading>
 
-      <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Stat label="AI bills" value={rows.length.toLocaleString()} note="House and Senate, all bill types" />
-        <Stat label="Moved past introduction" value={moved} note="Reported, passed or enacted" />
-        <Stat label="Became law" value={law} note="Standalone AI bills" />
-        <Stat label="Carried into larger bills" value={intoVehicles.length} note="Text matched inside defense or budget bills" href="#carried" />
-      </section>
-
-      <BillExplorer rows={rows} />
+      <BillExplorer rows={rows} stages={[...STAGE_ORDER].reverse().map((id) => ({ id, label: STAGE_LABEL[id] }))} />
 
       <Card id="carried">
         <CardHeader>
-          <CardTitle>Where standalone bills ended up</CardTitle>
+          <CardTitle>Text matches in larger bills ({intoVehicles.length})</CardTitle>
           <CardDescription>
             These passages also appear in defense or budget bills. A text match alone can’t show who proposed the change.{" "}
             <Link href="/provisions" className="text-primary hover:underline">Follow individual provisions</Link>
@@ -102,7 +94,7 @@ export default function BillsPage() {
       </Card>
 
       <p className="text-xs text-muted-foreground">
-        Bill status, sponsors and votes from{" "}
+        Includes bills naming AI and AI-tagged bills describing it in the title or summary. Bill status, sponsors and votes from{" "}
         <a className="underline underline-offset-2" href="https://www.govinfo.gov/bulkdata/BILLSTATUS/119">
           GovInfo BILLSTATUS
         </a>
