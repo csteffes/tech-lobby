@@ -1,5 +1,5 @@
 import { legislators, type Legislator } from "@/lib/congress";
-import { entities, entityBySlug, executives, fec, type Entity } from "@/lib/fec";
+import { entities, entityBySlug, executives, fec, seatLabel as raceLabel, type Entity } from "@/lib/fec";
 
 type Contribution = {
   donor: string;
@@ -12,21 +12,21 @@ type Contribution = {
 
 export type CompanyTie = { company: Entity; amount: number; gifts: Contribution[] };
 
-const members = new Map(legislators.filter((p) => p.current).flatMap((p) =>
+const members = new Map(legislators.flatMap((p) =>
   p.fec.map((id) => [id, p] as const)));
-const byMember = new Map<Legislator, Map<string, CompanyTie>>();
+const byMember = new Map<string, Map<string, CompanyTie>>();
 const committees = new Map(fec.companyPacSummaries.map((pac) => [pac.committeeId, pac]));
 const officers = new Map(executives.map((person) => [person.slug, person]));
 
 // One member may run for more than one office. Match candidate IDs first,
 // then combine contributions by congressional member and company affiliation.
 function add(member: Legislator, company: Entity, gift: Contribution) {
-  const ties = byMember.get(member) ?? new Map<string, CompanyTie>();
+  const ties = byMember.get(member.id) ?? new Map<string, CompanyTie>();
   const tie = ties.get(company.slug) ?? { company, amount: 0, gifts: [] };
   tie.gifts.push(gift);
   tie.amount = (Math.round(tie.amount * 100) + Math.round(gift.amount * 100)) / 100;
   ties.set(company.slug, tie);
-  byMember.set(member, ties);
+  byMember.set(member.id, ties);
 }
 
 for (const gift of fec.companyPacGifts) {
@@ -40,7 +40,7 @@ for (const gift of fec.companyPacGifts) {
   source.searchParams.set("recipient_name", member.last);
   add(member, company, {
     donor: company.name + " PAC", kind: "PAC", amount: gift.amount, date: gift.last,
-    source: source.href, detail: pac.name,
+    source: source.href, detail: `${pac.name} · ${raceLabel(gift)} · ${gift.count} ${gift.count === 1 ? "entry" : "entries"}`,
   });
 }
 
@@ -67,13 +67,30 @@ export const campaignCompanies = entities.filter((e) => e.type === "company" &&
   (e.fec.length || executives.some((officer) => officer.org === e.slug)))
   .sort((a, b) => a.name.localeCompare(b.name, "en"));
 
+export function contributionSplit(tie: CompanyTie) {
+  const pac = tie.gifts.reduce((sum, gift) => gift.kind === "PAC" ? sum + Math.round(gift.amount * 100) : sum, 0);
+  return { pac: pac / 100, personal: (Math.round(tie.amount * 100) - pac) / 100 };
+}
+
+// Profiles also cover former members. Only the directory ranks sitting members.
+export function memberCompanyTies(memberId: string) {
+  const ties = [...(byMember.get(memberId)?.values() ?? [])].filter((tie) => tie.amount > 0)
+    .sort((a, b) => b.amount - a.amount || a.company.name.localeCompare(b.company.name, "en"));
+  let rank = 1;
+  return ties.map((tie, i) => {
+    if (i && ties[i - 1].amount !== tie.amount) rank = i + 1;
+    const tied = tie.amount === ties[i - 1]?.amount || tie.amount === ties[i + 1]?.amount;
+    return { ...tie, ...contributionSplit(tie), rank, tied };
+  });
+}
+
 export function campaignRecipients(company: string) {
-  const rows = [...byMember].flatMap(([member, ties]) => {
-    const selected = ties.get(company);
-    if (!selected || selected.amount <= 0) return [];
-    const others = [...ties.values()].filter((t) => t !== selected && t.amount > 0)
-      .sort((a, b) => b.amount - a.amount || a.company.name.localeCompare(b.company.name, "en"));
-    return [{ member, selected, others }];
+  const rows = legislators.flatMap((member) => {
+    if (!member.current || !byMember.get(member.id)?.has(company)) return [];
+    const ties = memberCompanyTies(member.id);
+    const selected = ties.find((tie) => tie.company.slug === company);
+    if (!selected) return [];
+    return [{ member, selected, others: ties.filter((tie) => tie !== selected) }];
   }).sort((a, b) => b.selected.amount - a.selected.amount ||
     a.member.last.localeCompare(b.member.last, "en") || a.member.name.localeCompare(b.member.name, "en"));
   const cutoff = rows[4]?.selected.amount ?? 0;

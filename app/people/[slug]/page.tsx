@@ -24,6 +24,8 @@ import { companySlugForEntity } from "@/lib/evidence";
 import { entityName, independentForCandidate, pacGiftsForCandidate, seatLabel as raceLabel } from "@/lib/fec";
 import { formatMoney } from "@/lib/format";
 import { LoadingState } from "@/components/loading-state";
+import { memberCompanyTies } from "@/lib/campaign-ties";
+import { MemberCompanyTies } from "./company-ties";
 
 export function generateStaticParams() {
   return legislators.map(({ slug }) => ({ slug }));
@@ -55,7 +57,10 @@ async function PersonContent({ params }: { params: Promise<{ slug: string }> }) 
   const resolutions = [...authored, ...joined].filter((b) => !b.vehicle && !isStandaloneBill(b));
   const votes = votesForMember(person.id);
   const outside = person.fec.flatMap((id) => independentForCandidate(id));
-  const pacGifts = person.fec.flatMap((id) => pacGiftsForCandidate(id)).sort((a, b) => b.amount - a.amount);
+  const ties = memberCompanyTies(person.id);
+  const pacGifts = person.fec.flatMap((id) => pacGiftsForCandidate(id))
+    .filter((gift) => !ties.some((tie) => tie.company.slug === gift.entity))
+    .sort((a, b) => b.amount - a.amount);
   const raceNote = (side: "support" | "oppose") => {
     const races = [...new Set(outside.filter(row => row.side === side).map(raceLabel))];
     return [...races, "2025–26 cycle, itemized"].join(" · ");
@@ -99,6 +104,7 @@ async function PersonContent({ params }: { params: Promise<{ slug: string }> }) 
         <Stat label="Super PAC spending against" value={formatMoney(oppose)} note={raceNote("oppose")} />
       </section>
 
+      <MemberCompanyTies member={person} ties={ties} />
       <MemberLobbyingLinks id={person.id} />
       <RecordLinks links={electionLinksForCandidate(person.fec)} heading="Related campaign records" />
 
@@ -116,7 +122,7 @@ async function PersonContent({ params }: { params: Promise<{ slug: string }> }) 
       {outside.length > 0 || pacGifts.length > 0 ? (
         <Card>
           <CardHeader>
-            <CardTitle>Campaign money from tracked PACs</CardTitle>
+            <CardTitle>Other PAC activity</CardTitle>
             <CardDescription>
               Super PAC spending is independent of the campaign. PAC contributions go to the campaign. Neither shows why the money was given.
             </CardDescription>

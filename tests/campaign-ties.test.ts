@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { campaignCompanies, campaignRecipients } from "../lib/campaign-ties";
+import { campaignCompanies, campaignRecipients, memberCompanyTies } from "../lib/campaign-ties";
+import { legislatorBySlug, legislators } from "../lib/congress";
 import { fec } from "../lib/fec";
 
 describe("campaign ties on the Congress page", () => {
@@ -46,5 +47,53 @@ describe("campaign ties on the Congress page", () => {
     }
     assert.deepEqual(campaignRecipients("nvidia"), []);
     assert.deepEqual(campaignRecipients("unknown"), []);
+  });
+});
+
+describe("tech company ties on member profiles", () => {
+  const tiesFor = (slug: string) => memberCompanyTies(legislatorBySlug(slug)!.id);
+
+  it("reconciles ranked company totals to the source records on every profile", () => {
+    for (const member of legislators) {
+      const ties = memberCompanyTies(member.id);
+      assert.equal(new Set(ties.map((tie) => tie.company.slug)).size, ties.length);
+      ties.forEach((tie, i) => {
+        assert.ok(tie.company.type === "company" && tie.amount > 0);
+        assert.equal(tie.rank, 1 + ties.filter((other) => other.amount > tie.amount).length);
+        assert.equal(tie.tied, ties.some((other) => other !== tie && other.amount === tie.amount));
+        if (i) assert.ok(ties[i - 1].amount >= tie.amount);
+        const pac = fec.companyPacGifts.filter((g) => member.fec.includes(g.candidateId) && g.entity === tie.company.slug)
+          .reduce((sum, g) => sum + Math.round(g.amount * 100), 0);
+        assert.equal(tie.pac, pac / 100);
+        assert.equal(Math.round((tie.pac + tie.personal) * 100), Math.round(tie.amount * 100));
+      });
+    }
+  });
+
+  it("uses the full recipient list, includes adjustments and keeps tied companies accessible", () => {
+    const smith = tiesFor("adam-smith");
+    assert.deepEqual(smith.map((tie) => tie.rank), [1, 2, 3, 4, 5, 5]);
+    assert.deepEqual(smith.slice(4).map((tie) => tie.company.slug), ["anthropic", "google"]);
+    const microsoft = tiesFor("dan-sullivan").find((tie) => tie.company.slug === "microsoft")!;
+    assert.deepEqual([microsoft.pac, microsoft.personal, microsoft.amount], [10000, 400, 10400]);
+    assert.ok(microsoft.gifts.some((gift) => gift.amount === -6600));
+    const google = tiesFor("kevin-hern").find((tie) => tie.company.slug === "google")!;
+    assert.equal(google.pac, 3000);
+    assert.equal(google.gifts.length, 2);
+  });
+
+  it("keeps profiles and the company directory consistent while limiting directory ranks to sitting members", () => {
+    for (const { slug } of campaignCompanies) {
+      for (const row of campaignRecipients(slug)) {
+        assert.ok(row.member.current);
+        const ties = memberCompanyTies(row.member.id);
+        assert.deepEqual(row.selected, ties.find((t) => t.company.slug === slug));
+        assert.deepEqual(row.others, ties.filter((t) => t.company.slug !== slug));
+      }
+    }
+    assert.ok(tiesFor("markwayne-mullin").length > 0);
+    assert.equal(tiesFor("maria-cantwell").length, 1);
+    assert.deepEqual(tiesFor("amy-klobuchar"), []);
+    assert.deepEqual(tiesFor("darline-graham"), []);
   });
 });

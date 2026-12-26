@@ -13,7 +13,7 @@ import { withQuery } from "@/lib/query";
 export type CampaignQuery = { company?: string; ties?: string };
 type Recipient = ReturnType<typeof campaignRecipients>[number];
 const featured = ["microsoft", "anthropic", "google", "openai"];
-const cycle = `${fec.cycle - 1}–${String(fec.cycle).slice(-2)}`;
+export const cycle = `${fec.cycle - 1}–${String(fec.cycle).slice(-2)}`;
 const heading = "font-heading text-base font-bold";
 const disclosure = "flex min-h-11 cursor-pointer list-none items-center gap-2 [&::-webkit-details-marker]:hidden";
 const chevron = "mr-1 shrink-0 text-muted-foreground transition-transform motion-reduce:transition-none";
@@ -27,7 +27,7 @@ function Evidence({ url, amount, label }: { url: string; amount: number; label: 
   );
 }
 
-function Donors({ tie }: { tie: CompanyTie }) {
+export function Donors({ tie }: { tie: CompanyTie }) {
   return (
     <ul className="divide-y text-sm">
       {tie.gifts.map((gift, i) => (
@@ -35,7 +35,7 @@ function Donors({ tie }: { tie: CompanyTie }) {
           <div className="min-w-0">
             <p className="font-semibold">{gift.donor}</p>
             <p className="text-xs leading-5 text-muted-foreground">
-              {gift.kind === "Personal" ? "Personal contribution" : "PAC contributions"}
+              {gift.amount < 0 ? "Adjustment" : gift.kind === "Personal" ? "Personal contribution" : "PAC contributions"}
               {gift.date && ` · ${gift.kind === "PAC" ? "Latest " : ""}${formatDay(gift.date)}`}
             </p>
             <p className="mt-0.5 text-[11px] leading-4 text-muted-foreground wrap-anywhere">{gift.detail}</p>
@@ -101,10 +101,19 @@ function OutsideSpending({ member }: Pick<Recipient, "member">) {
   );
 }
 
+export function ContributionBar({ tie, peak }: { tie: Recipient["selected"]; peak: number }) {
+  const pac = Math.max(0, Math.min(tie.pac, tie.amount));
+  return (
+    <span aria-hidden className="flex h-1.5 overflow-hidden rounded-xs bg-primary/10">
+      <span className="bg-primary" style={{ width: (pac / peak * 100) + "%" }} />
+      <span className="bg-[#79a5fb]" style={{ width: ((tie.amount - pac) / peak * 100) + "%" }} />
+    </span>
+  );
+}
+
 function MemberRow({ row, peak, tied }: { row: Recipient; peak: number; tied: boolean }) {
   const { member, selected, others, rank } = row;
-  const pac = selected.gifts.filter((gift) => gift.kind === "PAC").reduce((sum, gift) => sum + gift.amount, 0);
-  const personal = Math.round((selected.amount - pac) * 100) / 100;
+  const { pac, personal } = selected;
   return (
     <li>
       <details name="campaign-recipient" className="group/member">
@@ -122,10 +131,7 @@ function MemberRow({ row, peak, tied }: { row: Recipient; peak: number; tied: bo
               {pac > 0 && <span><span aria-hidden className="mr-1 inline-block size-2 rounded-sm bg-primary" />PAC {electionMoney(pac)}</span>}
               {personal !== 0 && <span><span aria-hidden className="mr-1 inline-block size-2 rounded-sm bg-[#79a5fb]" />Personal {electionMoney(personal)}</span>}
             </span>
-            <span aria-hidden className="flex h-1.5 overflow-hidden rounded-xs bg-primary/10">
-              <span className="bg-primary" style={{ width: (Math.min(pac, selected.amount) / peak * 100) + "%" }} />
-              {personal > 0 && <span className="bg-[#79a5fb]" style={{ width: (personal / peak * 100) + "%" }} />}
-            </span>
+            <ContributionBar tie={selected} peak={peak} />
           </span>
           <strong className="shrink-0 text-right sm:w-24">{electionMoney(selected.amount)}</strong>
           <ChevronDown size={16} aria-hidden className={chevron + " group-open/member:rotate-180"} />
