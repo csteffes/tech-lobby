@@ -1,9 +1,18 @@
 #!/usr/bin/env python3
-"""Download LDA filings whose specific-issue text matches AI lobbying terms."""
+"""Download Lobbying Disclosure Act records from LDA.gov.
+
+Three passes, all resumable:
+  1. every LD-1/LD-2 whose specific-issue text matches an AI term
+  2. every LD-1/LD-2 naming a tracked organization, AI or not, so that
+     all-issue totals exist for quarters where AI was not mentioned
+  3. LD-203 contribution reports for the tracked organizations
+Set LDA_API_KEY to raise the anonymous limit of 15 requests per minute.
+"""
 
 from __future__ import annotations
 
 import json
+import os
 import time
 import urllib.error
 import urllib.parse
@@ -11,8 +20,12 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-OUT_DIR = Path("/tmp/lda-ingest")
+ROOT = Path(__file__).resolve().parents[1]
+OUT_DIR = Path(os.environ.get("LDA_CACHE", ROOT / ".cache" / "lda"))
 RAW_PATH = OUT_DIR / "filings.jsonl"
+TRACKED_PATH = OUT_DIR / "tracked.jsonl"
+LD203_PATH = OUT_DIR / "ld203.jsonl"
+ENTITIES_PATH = ROOT / "data" / "entities.json"
 STATE_PATH = OUT_DIR / "state.json"
 LOG_PATH = OUT_DIR / "ingest.log"
 
@@ -42,7 +55,10 @@ PERIODS = [
 ]
 
 BASE = "https://lda.gov/api/v1/filings/"
-MIN_INTERVAL = 4.4
+CONTRIBUTIONS = "https://lda.gov/api/v1/contributions/"
+API_KEY = os.environ.get("LDA_API_KEY")
+MIN_INTERVAL = 0.6 if API_KEY else 4.1
+TRACKED_YEARS = [2026, 2025, 2024, 2023]
 UA = "CongressTracker/0.1 (research snapshot; contact via project)"
 
 
@@ -56,7 +72,7 @@ def log(msg: str) -> None:
 def load_state() -> dict:
     if STATE_PATH.exists():
         return json.loads(STATE_PATH.read_text())
-    return {"done": [], "seen": []}
+    return {"done": []}
 
 
 def save_state(state: dict) -> None:
@@ -64,7 +80,10 @@ def save_state(state: dict) -> None:
 
 
 def fetch(url: str) -> dict:
-    req = urllib.request.Request(url, headers={"Accept": "application/json", "User-Agent": UA})
+    headers = {"Accept": "application/json", "User-Agent": UA}
+    if API_KEY:
+        headers["Authorization"] = f"Token {API_KEY}"
+    req = urllib.request.Request(url, headers=headers)
     while True:
         try:
             with urllib.request.urlopen(req, timeout=60) as resp:
@@ -96,6 +115,25 @@ def compact(filing: dict) -> dict:
                 "issue": activity.get("general_issue_code_display"),
                 "description": activity.get("description") or "",
                 "entities": [e.get("name") for e in (activity.get("government_entities") or []) if e.get("name")],
+                "lobbyists": [
+                    {
+                        "id": person.get("id"),
+                        "name": " ".join(
+                            part
+                            for part in (
+                                person.get("first_name"),
+                                person.get("middle_name"),
+                                person.get("last_name"),
+                                person.get("suffix_display"),
+                            )
+                            if part
+                        ),
+                        "covered": entry.get("covered_position"),
+                        "new": bool(entry.get("new")),
+                    }
+                    for entry in activity.get("lobbyists") or []
+                    for person in [entry.get("lobbyist") or {}]
+                ],
             }
         )
     return {
@@ -118,70 +156,110 @@ def compact(filing: dict) -> dict:
     }
 
 
-def main() -> None:
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    state = load_state()
-    seen = set(state.get("seen") or [])
-    done = set(tuple(item) for item in state.get("done") or [])
-    last = 0.0
-    retrieved_at = datetime.now(timezone.utc).date().isoformat()
+def compact_contribution(row: dict) -> dict:
+    registrant = row.get("registrant") or {}
+    lobbyist = row.get("lobbyist") or {}
+    return {
+        "filing_uuid": row.get("filing_uuid"),
+        "filing_type": row.get("filing_type"),
+        "filing_year": row.get("filing_year"),
+        "filing_period": row.get("filing_period"),
+        "filer_type": row.get("filer_type"),
+        "dt_posted": row.get("dt_posted"),
+        "document_url": row.get("filing_document_url"),
+        "registrant_id": registrant.get("id"),
+        "registrant_name": registrant.get("name"),
+        "lobbyist": " ".join(p for p in (lobbyist.get("first_name"), lobbyist.get("last_name")) if p) or None,
+        "pacs": row.get("pacs") or [],
+        "items": [
+            {
+                "type": item.get("contribution_type_display"),
+                "contributor": item.get("contributor_name"),
+                "payee": item.get("payee_name"),
+                "honoree": item.get("honoree_name"),
+                "amount": item.get("amount"),
+                "date": item.get("date"),
+            }
+            for item in row.get("contribution_items") or []
+        ],
+    }
 
-    for year, period in PERIODS:
-        key = f"{year}:{period}"
-        if key in done or (year, period) in done:
-            log(f"skip {key}")
-            continue
-        page = 1
-        total_pages = None
+
+class Session:
+    def __init__(self) -> None:
+        self.state = load_state()
+        self.done = set(self.state.get("done") or [])
+        self.last = 0.0
+        self.retrieved_at = datetime.now(timezone.utc).date().isoformat()
+
+    def pull(self, key: str, base: str, params: dict[str, str], path: Path, shape) -> None:
+        if key in self.done:
+            return
+        page, rows = 1, []
         while True:
-            wait = MIN_INTERVAL - (time.time() - last)
+            wait = MIN_INTERVAL - (time.time() - self.last)
             if wait > 0:
                 time.sleep(wait)
-            params = {
-                "filing_year": str(year),
-                "filing_period": period,
-                "filing_specific_lobbying_issues": QUERY,
-                "page": str(page),
-                "page_size": "25",
-            }
-            url = BASE + "?" + urllib.parse.urlencode(params)
-            last = time.time()
+            url = base + "?" + urllib.parse.urlencode({**params, "page": str(page), "page_size": "25"})
+            self.last = time.time()
             data = fetch(url)
-            count = int(data.get("count") or 0)
-            total_pages = max(1, (count + 24) // 25)
-            results = data.get("results") or []
-            new = 0
-            with RAW_PATH.open("a", encoding="utf-8") as fh:
-                for filing in results:
-                    uid = filing.get("filing_uuid")
-                    if not uid or uid in seen:
-                        continue
-                    seen.add(uid)
-                    row = compact(filing)
-                    row["retrieved_at"] = retrieved_at
-                    fh.write(json.dumps(row, ensure_ascii=False) + "\n")
-                    new += 1
-            state["seen"] = sorted(seen)
-            save_state(state)
-            log(f"{key} page {page}/{total_pages} got {len(results)} new {new} unique {len(seen)}")
-            if page >= total_pages or not data.get("next"):
+            rows.extend({**shape(item), "retrieved_at": self.retrieved_at} for item in data.get("results") or [])
+            total = max(1, (int(data.get("count") or 0) + 24) // 25)
+            if page % 10 == 0 or page >= total:
+                log(f"{key} page {page}/{total}")
+            if page >= total or not data.get("next"):
                 break
             page += 1
-        done.add(key)
-        state["done"] = sorted(done)
-        state["seen"] = sorted(seen)
-        save_state(state)
-        log(f"finished {key}")
+        with path.open("a", encoding="utf-8") as handle:
+            for row in rows:
+                handle.write(json.dumps(row, ensure_ascii=False) + "\n")
+        self.done.add(key)
+        save_state({"done": sorted(self.done)})
+
+
+def main() -> None:
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    session = Session()
+
+    for year, period in PERIODS:
+        session.pull(
+            f"ai:{year}:{period}",
+            BASE,
+            {"filing_year": str(year), "filing_period": period, "filing_specific_lobbying_issues": QUERY},
+            RAW_PATH,
+            compact,
+        )
+
+    entities = json.loads(ENTITIES_PATH.read_text()) if ENTITIES_PATH.exists() else []
+    for entity in entities:
+        for term in entity.get("lda") or []:
+            for year in TRACKED_YEARS:
+                session.pull(
+                    f"client:{term}:{year}",
+                    BASE,
+                    {"filing_year": str(year), "client_name": term},
+                    TRACKED_PATH,
+                    lambda row, slug=entity["slug"]: {**compact(row), "entity": slug},
+                )
+            if entity.get("ld203"):
+                for year in (2026, 2025):
+                    session.pull(
+                        f"ld203:{term}:{year}",
+                        CONTRIBUTIONS,
+                        {"filing_year": str(year), "registrant_name": term},
+                        LD203_PATH,
+                        lambda row, slug=entity["slug"]: {**compact_contribution(row), "entity": slug},
+                    )
 
     meta = {
-        "retrieved_at": retrieved_at,
-        "source": "https://lda.gov/api/v1/filings/",
+        "retrieved_at": session.retrieved_at,
+        "source": BASE,
         "query": QUERY,
-        "unique_filings": len(seen),
         "periods": [f"{y}:{p}" for y, p in PERIODS],
+        "tracked": [e["slug"] for e in entities],
     }
     (OUT_DIR / "meta.json").write_text(json.dumps(meta, indent=2))
-    log(f"complete unique={len(seen)}")
+    log("complete")
 
 
 if __name__ == "__main__":

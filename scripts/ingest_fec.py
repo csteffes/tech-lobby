@@ -1,0 +1,378 @@
+"""Build data/fec.json from FEC bulk files for the 2025-2026 cycle.
+
+Keeps the categories the FEC keeps apart, apart:
+  superPacs      receipts and independent expenditures of tracked AI super PACs
+  companyPacs    corporate PAC contributions to candidates (type 24K)
+  orgGifts       contributions made in an organization's own name (super PACs only, by law)
+  execGifts      contributions of the named executives in data/executives.json
+  employeeGifts  totals from individuals who listed a tracked company as employer
+
+Transfers between two tracked super PACs are reported separately and are never
+added to outside receipts, so the same dollar is counted once.
+"""
+
+from __future__ import annotations
+
+import csv
+import io
+import json
+import os
+import re
+import urllib.request
+import zipfile
+from collections import defaultdict
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+CACHE = Path(os.environ.get("FEC_CACHE", ROOT / ".cache" / "fec"))
+BASE = "https://www.fec.gov/files/bulk-downloads/2026/"
+FILES = ["cm26.zip", "cn26.zip", "webk26.zip", "pas226.zip", "oth26.zip", "indiv26.zip", "independent_expenditure_2026.csv"]
+OUT = ROOT / "data" / "fec.json"
+
+# A contribution row is superseded when the same transaction is reported again in an amendment.
+EARMARK_MEMO = re.compile(r"earmark", re.I)
+
+
+def download() -> None:
+    CACHE.mkdir(parents=True, exist_ok=True)
+    for name in FILES:
+        target = CACHE / name
+        if target.exists() and not os.environ.get("FEC_REFRESH"):
+            continue
+        print("downloading", name)
+        urllib.request.urlretrieve(BASE + name, target)
+
+
+def rows(archive: str, member_hint: str | None = None):
+    with zipfile.ZipFile(CACHE / archive) as zf:
+        names = [n for n in zf.namelist() if "/" not in n]
+        name = next((n for n in names if member_hint and member_hint in n), names[0])
+        with zf.open(name) as raw:
+            for line in io.TextIOWrapper(raw, encoding="latin-1", newline="\n"):
+                yield line.rstrip("\r\n").split("|")
+
+
+def number(value: str | None) -> float:
+    try:
+        return float(value or 0)
+    except ValueError:
+        return 0.0
+
+
+def iso(value: str) -> str | None:
+    """FEC bulk dates are MMDDYYYY, DD-MON-YY or MM/DD/YYYY."""
+    for fmt in ("%m%d%Y", "%d-%b-%y", "%m/%d/%Y"):
+        try:
+            return datetime.strptime(value.strip().title(), fmt).date().isoformat()
+        except ValueError:
+            continue
+    return None
+
+
+def person_case(name: str) -> str:
+    last, _, rest = name.partition(",")
+    ordered = f"{rest.strip()} {last.strip()}".strip()
+    ordered = re.sub(r"\b(MR|MRS|MS|DR|HON)\.?\b", "", ordered, flags=re.I)
+    return re.sub(r"\s+", " ", ordered).strip().title()
+
+
+def filing_url(image: str) -> str:
+    return f"https://docquery.fec.gov/cgi-bin/fecimg/?{image}"
+
+
+def committee_url(cid: str) -> str:
+    return f"https://www.fec.gov/data/committee/{cid}/?cycle=2026"
+
+
+def main() -> None:
+    download()
+    entities = json.loads((ROOT / "data" / "entities.json").read_text())
+    executives = json.loads((ROOT / "data" / "executives.json").read_text())
+
+    fec_owner = {cid: e for e in entities for cid in e["fec"]}
+    super_pacs = {cid: e for cid, e in fec_owner.items() if e["type"] == "super-pac"}
+    corp_pacs = {cid: e for cid, e in fec_owner.items() if e["type"] != "super-pac"}
+    companies = [(e, re.compile(e["match"], re.I)) for e in entities if e.get("match")]
+
+    committees = {p[0]: {"name": p[1], "type": p[9], "party": p[10], "candidate": p[14]} for p in rows("cm26.zip")}
+    candidates = {
+        p[0]: {"name": person_case(p[1]), "party": p[2], "state": p[4], "office": p[5], "district": p[6]}
+        for p in rows("cn26.zip")
+    }
+    summary = {}
+    for p in rows("webk26.zip"):
+        if p[0] in super_pacs or p[0] in corp_pacs:
+            summary[p[0]] = {
+                "receipts": number(p[5]),
+                "disbursements": number(p[7]),
+                "independentExpenditures": number(p[23]),
+                "cashOnHand": number(p[20]),
+                "through": iso(p[-1]),
+            }
+
+    # Independent expenditures, tracked super PACs only
+    with (CACHE / "independent_expenditure_2026.csv").open(encoding="latin-1") as handle:
+        ie_rows = [r for r in csv.DictReader(handle) if r["spe_id"] in super_pacs]
+    # An amendment replaces the filing it names, and everything that filing named before it.
+    superseded = {r["prev_file_num"] for r in ie_rows if r["prev_file_num"]}
+    expenditures = defaultdict(lambda: {"amount": 0.0, "count": 0, "first": None, "last": None, "images": []})
+    for r in ie_rows:
+        if r["file_num"] in superseded:
+            continue
+        cand_id = r["cand_id"]
+        if not cand_id:
+            surname = r["cand_name"].split(",")[0].lower()
+            cand_id = next(
+                (
+                    o["cand_id"]
+                    for o in ie_rows
+                    if o["cand_id"]
+                    and o["cand_name"].split(",")[0].lower() == surname
+                    and o["can_office_state"] == r["can_office_state"]
+                    and o["can_office_dis"] == r["can_office_dis"]
+                ),
+                "",
+            )
+        amount = number(r["exp_amo"])
+        item = expenditures[(r["spe_id"], cand_id, r["sup_opp"])]
+        item["amount"] += amount
+        item["count"] += 1
+        date = iso(r["dissem_dt"]) or iso(r["exp_date"])
+        if date:
+            item["first"] = min(filter(None, [item["first"], date]))
+            item["last"] = max(filter(None, [item["last"], date]))
+        item["name"] = person_case(r["cand_name"])
+        item["party"] = r["cand_pty_aff"].title()
+        item["seat"] = (r["can_office_state"], r["can_office_dis"], r["can_office"])
+        item["images"].append((amount, r["image_num"]))
+
+    independent = []
+    for (cid, cand, side), item in expenditures.items():
+        if item["amount"] <= 0:
+            continue
+        known = candidates.get(cand, {})
+        state, district, office = item["seat"]
+        independent.append(
+            {
+                "committeeId": cid,
+                "committee": super_pacs[cid]["slug"],
+                "candidateId": cand or None,
+                "candidate": known.get("name") or item["name"],
+                "party": known.get("party") or item["party"][:3].upper(),
+                "state": state,
+                "district": district,
+                "office": office,
+                "side": "support" if side == "S" else "oppose",
+                "amount": round(item["amount"], 2),
+                "count": item["count"],
+                "first": item["first"],
+                "last": item["last"],
+                "sourceUrl": f"https://www.fec.gov/data/independent-expenditures/?committee_id={cid}&cycle=2026"
+                + (f"&candidate_id={cand}" if cand else ""),
+                "topFilingUrl": filing_url(max(item["images"])[1]),
+            }
+        )
+    independent.sort(key=lambda r: -r["amount"])
+
+    # Corporate PAC contributions to candidates
+    pac_gifts = defaultdict(lambda: {"amount": 0.0, "count": 0, "last": None})
+    for p in rows("pas226.zip"):
+        if p[0] in corp_pacs and p[5] == "24K" and p[16]:
+            item = pac_gifts[(p[0], p[16])]
+            item["amount"] += number(p[14])
+            item["count"] += 1
+            item["last"] = max(filter(None, [item["last"], iso(p[13])]), default=None)
+    company_pacs = []
+    for (cid, cand), item in pac_gifts.items():
+        if item["amount"] <= 0:
+            continue
+        known = candidates.get(cand)
+        if not known:
+            continue
+        company_pacs.append(
+            {
+                "committeeId": cid,
+                "entity": corp_pacs[cid]["slug"],
+                "candidateId": cand,
+                "candidate": known["name"],
+                "party": known["party"],
+                "state": known["state"],
+                "district": known["district"],
+                "office": known["office"],
+                "amount": round(item["amount"], 2),
+                "count": item["count"],
+                "last": item["last"],
+                "sourceUrl": f"https://www.fec.gov/data/disbursements/?committee_id={cid}&two_year_transaction_period=2026&recipient_name={known['name'].split()[-1]}",
+            }
+        )
+    company_pacs.sort(key=lambda r: -r["amount"])
+
+    # Money into the tracked super PACs from other committees
+    transfers = defaultdict(lambda: {"amount": 0.0, "count": 0, "last": None})
+    for p in rows("oth26.zip"):
+        # receipt side only (transaction types 10-19), so a transfer is not read twice
+        if p[0] in super_pacs and p[5][:1] == "1" and p[18] != "X":
+            item = transfers[(p[0], p[15] or p[7])]
+            item["amount"] += number(p[14])
+            item["count"] += 1
+            item["name"] = p[7]
+            item["last"] = max(filter(None, [item["last"], iso(p[13])]), default=None)
+
+    executive_patterns = [
+        (x, re.compile(x["match"], re.I), re.compile(x["employerMatch"], re.I)) for x in executives
+    ]
+    employer_hint = re.compile("|".join(e["match"] for e, _ in companies), re.I)
+    exec_hint = re.compile("|".join(x["match"] for x in executives), re.I)
+
+    super_receipts = []
+    exec_gifts = []
+    employee = defaultdict(lambda: {"amount": 0.0, "count": 0, "toSuperPacs": 0.0, "toCandidates": 0.0, "toPartyOther": 0.0, "toOwnPac": 0.0})
+    org_gifts = []
+    seen = 0
+    for p in rows("indiv26.zip", "itcont"):
+        seen += 1
+        cid, form, image, kind, entity_type, name, employer, occupation = p[0], p[3], p[4], p[5], p[6], p[7], p[11], p[12]
+        amount = number(p[14])
+        memo = p[18] == "X"
+        if cid in super_pacs and not memo:
+            super_receipts.append(
+                {
+                    "committeeId": cid,
+                    "committee": super_pacs[cid]["slug"],
+                    "contributor": name,
+                    "entityType": entity_type,
+                    "employer": employer,
+                    "occupation": occupation,
+                    "amount": amount,
+                    "date": iso(p[13]),
+                    "sourceUrl": filing_url(image),
+                }
+            )
+        if entity_type in ("ORG", "CCM", "COM", "PAC") or entity_type == "":
+            if amount >= 5000 and not memo and employer_hint.search(name):
+                owner = next((e for e, rx in companies if rx.search(name)), None)
+                if owner:
+                    org_gifts.append(
+                        {
+                            "entity": owner["slug"],
+                            "contributor": name,
+                            "committeeId": cid,
+                            "committeeName": committees.get(cid, {}).get("name", cid),
+                            "committeeType": committees.get(cid, {}).get("type"),
+                            "amount": amount,
+                            "date": iso(p[13]),
+                            "sourceUrl": filing_url(image),
+                        }
+                    )
+            continue
+        # Type 15E/24T memo lines and conduit totals repeat money already itemized elsewhere.
+        if memo or kind in ("24T", "24I"):
+            continue
+        if exec_hint.search(name):
+            for person, name_rx, employer_rx in executive_patterns:
+                if name_rx.search(name) and employer_rx.search(f"{employer} {occupation}"):
+                    exec_gifts.append(
+                        {
+                            "person": person["slug"],
+                            "committeeId": cid,
+                            "committeeName": committees.get(cid, {}).get("name", cid),
+                            "committeeType": committees.get(cid, {}).get("type"),
+                            "candidateId": committees.get(cid, {}).get("candidate") or None,
+                            "reportedEmployer": employer,
+                            "amount": amount,
+                            "date": iso(p[13]),
+                            "sourceUrl": filing_url(image),
+                        }
+                    )
+        if employer and employer_hint.search(employer):
+            owner = next((e for e, rx in companies if rx.search(employer)), None)
+            if owner:
+                info = committees.get(cid, {})
+                item = employee[owner["slug"]]
+                item["amount"] += amount
+                item["count"] += 1
+                if cid in owner["fec"]:
+                    item["toOwnPac"] += amount
+                elif info.get("type") in ("O", "U", "V", "W"):
+                    item["toSuperPacs"] += amount
+                elif info.get("type") in ("H", "S", "P"):
+                    item["toCandidates"] += amount
+                else:
+                    item["toPartyOther"] += amount
+    print("individual rows read", seen)
+
+    merged = defaultdict(lambda: {"amount": 0.0, "count": 0, "last": None, "best": 0.0})
+    for r in super_receipts:
+        item = merged[(r["committeeId"], r["contributor"])]
+        item["amount"] += r["amount"]
+        item["count"] += 1
+        item["last"] = max(filter(None, [item["last"], r["date"]]), default=None)
+        item.update({k: r[k] for k in ("committee", "entityType", "employer", "occupation")})
+        if r["amount"] >= item["best"]:
+            item["best"], item["sourceUrl"] = r["amount"], r["sourceUrl"]
+    receipts = [
+        {
+            "committeeId": cid,
+            "committee": item["committee"],
+            "contributor": name if item["entityType"] != "IND" else person_case(name),
+            "kind": "individual" if item["entityType"] == "IND" else "organization",
+            "employer": item["employer"].title() if item["entityType"] == "IND" and item["employer"] else None,
+            "amount": round(item["amount"], 2),
+            "count": item["count"],
+            "last": item["last"],
+            "sourceUrl": item["sourceUrl"],
+        }
+        for (cid, name), item in merged.items()
+        if item["amount"] > 0
+    ]
+    receipts += [
+        {
+            "committeeId": cid,
+            "committee": super_pacs[cid]["slug"],
+            "contributor": item["name"],
+            "kind": "tracked-committee" if source in super_pacs else "committee",
+            "fromEntity": super_pacs[source]["slug"] if source in super_pacs else None,
+            "employer": None,
+            "amount": round(item["amount"], 2),
+            "count": item["count"],
+            "last": item["last"],
+            "sourceUrl": f"https://www.fec.gov/data/receipts/?committee_id={cid}&two_year_transaction_period=2026",
+        }
+        for (cid, source), item in transfers.items()
+        if item["amount"] > 0
+    ]
+    receipts.sort(key=lambda r: -r["amount"])
+
+    result = {
+        "retrievedAt": datetime.fromtimestamp((CACHE / "indiv26.zip").stat().st_mtime, timezone.utc).date().isoformat(),
+        "cycle": 2026,
+        "source": "https://www.fec.gov/data/browse-data/?tab=bulk-data",
+        "superPacs": [
+            {
+                "committeeId": cid,
+                "slug": e["slug"],
+                "name": e["name"],
+                "url": committee_url(cid),
+                "itemizedIndependentExpenditures": round(sum(r["amount"] for r in independent if r["committeeId"] == cid), 2),
+                **summary.get(cid, {}),
+            }
+            for cid, e in super_pacs.items()
+        ],
+        "companyPacSummaries": [
+            {"committeeId": cid, "entity": e["slug"], "name": committees.get(cid, {}).get("name", cid), "url": committee_url(cid), **summary.get(cid, {})}
+            for cid, e in corp_pacs.items()
+        ],
+        "independentExpenditures": independent,
+        "superPacReceipts": receipts,
+        "companyPacGifts": company_pacs,
+        "orgGifts": sorted(org_gifts, key=lambda r: -r["amount"]),
+        "executiveGifts": sorted(exec_gifts, key=lambda r: -r["amount"]),
+        "employeeGifts": {k: {a: (round(b, 2) if isinstance(b, float) else b) for a, b in v.items()} for k, v in employee.items()},
+    }
+    OUT.write_text(json.dumps(result, ensure_ascii=False, indent=0))
+    print("wrote", OUT, {k: len(v) for k, v in result.items() if isinstance(v, (list, dict))})
+
+
+if __name__ == "__main__":
+    main()

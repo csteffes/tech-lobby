@@ -1,0 +1,18 @@
+[
+  { "slug": "greg-brockman", "name": "Greg Brockman", "org": "openai", "match": "^BROCKMAN, (GREG|ANNA)", "employerMatch": "OPENAI|OPEN AI|INVESTOR|SELF|NOT EMPLOYED|RETIRED|HOMEMAKER|PRESIDENT", "note": "Includes gifts by Anna Brockman, his spouse." },
+  { "slug": "sam-altman", "name": "Sam Altman", "org": "openai", "match": "^ALTMAN, SAM", "employerMatch": "OPENAI|OPEN AI|Y COMBINATOR|SELF|INVESTOR|CEO" },
+  { "slug": "dario-amodei", "name": "Dario Amodei", "org": "anthropic", "match": "^AMODEI, DARIO", "employerMatch": "." },
+  { "slug": "daniela-amodei", "name": "Daniela Amodei", "org": "anthropic", "match": "^AMODEI, DANIELA", "employerMatch": "." },
+  { "slug": "marc-andreessen", "name": "Marc Andreessen", "org": "a16z", "match": "^ANDREESSEN, MARC", "employerMatch": "." },
+  { "slug": "ben-horowitz", "name": "Ben Horowitz", "org": "a16z", "match": "^HOROWITZ, BEN", "employerMatch": "A16Z|ANDREESSEN|AH CAPITAL|HOROWITZ|VENTURE" },
+  { "slug": "elon-musk", "name": "Elon Musk", "org": "spacex", "match": "^MUSK, ELON", "employerMatch": "." },
+  { "slug": "alex-karp", "name": "Alex Karp", "org": "palantir", "match": "^KARP, ALEX", "employerMatch": "PALANTIR" },
+  { "slug": "joe-lonsdale", "name": "Joe Lonsdale", "org": "palantir", "match": "^LONSDALE, (JOE|JOSEPH)", "employerMatch": "8VC|PALANTIR|EIGHT|SELF|INVESTOR", "note": "Palantir co-founder and 8VC managing partner." },
+  { "slug": "jensen-huang", "name": "Jensen Huang", "org": "nvidia", "match": "^HUANG, (JENSEN|JEN-HSUN|JEN HSUN)", "employerMatch": "NVIDIA" },
+  { "slug": "satya-nadella", "name": "Satya Nadella", "org": "microsoft", "match": "^NADELLA, SATYA", "employerMatch": "MICROSOFT" },
+  { "slug": "brad-smith", "name": "Brad Smith", "org": "microsoft", "match": "^SMITH, (BRAD|BRADFORD)", "employerMatch": "MICROSOFT" },
+  { "slug": "reid-hoffman", "name": "Reid Hoffman", "org": "greylock", "match": "^HOFFMAN, REID", "employerMatch": ".", "note": "Greylock partner and former OpenAI board member." },
+  { "slug": "ron-conway", "name": "Ron Conway", "org": "sv-angel", "match": "^CONWAY, (RON|RONALD)", "employerMatch": "SV ANGEL|INVEST" },
+  { "slug": "sundar-pichai", "name": "Sundar Pichai", "org": "google", "match": "^PICHAI, SUNDAR", "employerMatch": "GOOGLE|ALPHABET" },
+  { "slug": "mark-zuckerberg", "name": "Mark Zuckerberg", "org": "meta-platforms", "match": "^ZUCKERBERG, MARK", "employerMatch": "META|FACEBOOK|CHAN" }
+]

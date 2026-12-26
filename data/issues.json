@@ -1,0 +1,18 @@
+[
+  { "slug": "preemption", "name": "Federal preemption", "proposition": "Congress should block or override state AI laws.", "support": "Wants federal law to override state AI laws", "oppose": "Wants states to stay free to regulate AI" },
+  { "slug": "open-source", "name": "Open-source AI", "proposition": "Open-weight models should be free of special restrictions.", "support": "Against special limits on open models", "oppose": "Wants limits on some open models" },
+  { "slug": "safety-requirements", "name": "AI safety requirements", "proposition": "Frontier developers should face binding safety or transparency duties.", "support": "Backs binding duties", "oppose": "Opposes binding duties" },
+  { "slug": "licensing", "name": "Model licensing", "proposition": "Powerful models should need a government license or approval.", "support": "Backs licensing or approval", "oppose": "Opposes licensing or approval" },
+  { "slug": "compute-thresholds", "name": "Compute thresholds", "proposition": "Rules should apply based on how much computing power trained a model.", "support": "Backs compute-based triggers", "oppose": "Opposes compute-based triggers" },
+  { "slug": "export-controls", "name": "Chip export controls", "proposition": "The U.S. should keep or tighten limits on selling advanced AI chips abroad.", "support": "Backs keeping or tightening limits", "oppose": "Wants looser limits" },
+  { "slug": "copyright", "name": "Copyright and training data", "proposition": "Training AI on copyrighted work should be allowed without permission or payment.", "support": "Says training is or should be lawful without a license", "oppose": "Wants permission or payment" },
+  { "slug": "liability", "name": "AI liability", "proposition": "Developers should be legally liable for harms their models cause.", "support": "Backs developer liability", "oppose": "Wants limits on developer liability" },
+  { "slug": "privacy", "name": "Data privacy", "proposition": "Congress should pass a national privacy law.", "support": "Backs a national privacy law", "oppose": "Opposes a national privacy law" },
+  { "slug": "procurement", "name": "Government procurement", "proposition": "Agencies should buy and use commercial AI faster.", "support": "Backs faster federal adoption", "oppose": "Wants more limits first" },
+  { "slug": "defense", "name": "Defense uses", "proposition": "AI companies should supply models for military use.", "support": "Backs supplying the military", "oppose": "Refuses or limits military use" },
+  { "slug": "data-centers", "name": "Data center development", "proposition": "Government should speed up permits for AI data centers.", "support": "Backs faster permitting", "oppose": "Wants limits or pauses" },
+  { "slug": "energy", "name": "Energy and infrastructure", "proposition": "Government should expand power supply and grid access for AI.", "support": "Backs faster power and grid buildout", "oppose": "Wants limits or cost protections first" },
+  { "slug": "antitrust", "name": "Competition and antitrust", "proposition": "Competition enforcers should act against concentration in AI.", "support": "Backs stronger enforcement", "oppose": "Opposes stronger enforcement" },
+  { "slug": "evaluation-auditing", "name": "Evaluation and auditing", "proposition": "Independent testing or audits of advanced models should be required.", "support": "Backs required testing or audits", "oppose": "Prefers voluntary testing" },
+  { "slug": "kids-safety", "name": "Kids and chatbots", "proposition": "The law should set safety rules for minors using AI chatbots.", "support": "Backs safety rules for minors", "oppose": "Opposes the proposed rules" }
+]
