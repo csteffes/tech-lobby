@@ -75,11 +75,11 @@ async function TrendsContent({ searchParams }: { searchParams: Promise<{ scope?:
 
       <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Stat
-          label={`${scopeLabel(scope)} lobbying total, all AI filers`}
+          label={`${scopeLabel(scope)}, all AI filers`}
           value={formatCompactMoney(board.amount)}
           note={
             <>
-              <Change pct={board.amountPct} /> · includes filings that did not report House or Senate contact
+              <Change pct={board.amountPct} /> · broader than the Congress-contact total
             </>
           }
         />

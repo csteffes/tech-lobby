@@ -265,7 +265,9 @@ async function HomeContent({
               ) : null}
             </div>
             <div>
-              <p className="text-sm text-muted-foreground">Fastest-growing · at least $250K this quarter</p>
+              <p className="text-sm text-muted-foreground">
+                Fastest-growing since {periodLabel(firstPeriodId)} · at least $250K in {periodLabel(periodId)}
+              </p>
               <div className="mt-2">
                 {fastestMover ? (
                   <CompanyIdentity
