@@ -94,6 +94,8 @@ export type Filing = {
   lobbiedSenate: boolean;
   agencies: string[];
   excerpt: string;
+  matchedPhrase?: string;
+  selfFiled?: boolean | null;
   documentUrl: string;
   bills?: string[];
 };
@@ -119,7 +121,7 @@ export const CATEGORY_COLORS: Record<CategoryId, string> = {
 export const SCOPE_OPTIONS: { id: ScopeId; label: string; description: string }[] = [
   {
     id: "tech-company",
-    label: "Tech & VC",
+    label: "Tech",
     description: "Technology companies and venture firms whose filings discuss artificial intelligence.",
   },
   {
@@ -183,5 +185,8 @@ export function scopeLabel(scope: ScopeId): string {
 
 export function formatDateShort(iso: string | null | undefined): string {
   if (!iso) return "";
-  return iso.slice(0, 10);
+  const match = /^(\d{4})-(\d{2})(?:-(\d{2}))?/.exec(iso);
+  if (!match) return iso;
+  return new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3] ?? 1)))
+    .toLocaleDateString("en-US", { month: "short", day: match[3] ? "numeric" : undefined, year: "numeric", timeZone: "UTC" });
 }

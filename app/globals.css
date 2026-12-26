@@ -204,3 +204,29 @@
     text-underline-offset: 0.16em;
   }
 }
+
+
+@media (max-width: 640px) {
+  .exact-value .exact-caption { font-size: 12px; }
+}
+/* Keep the rounded figure stable when a reader taps it for the exact amount. */
+.exact-value { position: relative; display: inline-block; max-width: 100%; }
+.exact-value > button { cursor: pointer; font: inherit; letter-spacing: inherit; }
+.exact-value > button:hover { color: var(--primary); }
+.exact-caption {
+  position: absolute; top: calc(100% + 4px); left: 0; z-index: 12;
+  border-radius: 5px; background: var(--foreground); color: var(--background);
+  font: 500 13px/1.4 var(--font-public-sans), sans-serif; letter-spacing: 0;
+  padding: 6px 10px; width: max-content; max-width: min(190px, 44vw);
+}
+.dash-metrics > div:last-child .exact-caption { right: 0; left: auto; }
+.dash-metrics > div:nth-child(2) .exact-caption { left: 50%; transform: translateX(-50%); }
+main p a.text-primary, main a[target="_blank"].text-primary {
+  text-decoration-line: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
+  text-underline-offset: 3px;
+}
+main a:hover { text-decoration-color: currentColor; }
+:where(main button, main summary, main a, main input, main select):focus-visible {
+  outline: 2px solid var(--primary); outline-offset: 3px;
+}

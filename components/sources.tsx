@@ -1,3 +1,4 @@
+import { formatDateShort } from "@/lib/format";
 import { SourceLink } from "@/components/ui-bits";
 import type { Source } from "@/lib/evidence";
 
@@ -9,7 +10,7 @@ export function Sources({ sources }: { sources: Source[] | undefined }) {
         <SourceLink key={`${source.url}-${index}`} href={source.url}>
           {source.publisher ? `${source.publisher}: ` : ""}
           {source.title || "Source"}
-          {source.date && source.date !== "unknown" ? ` (${source.date})` : ""}
+          {source.date && source.date !== "unknown" ? ` (${formatDateShort(source.date)})` : ""}
         </SourceLink>
       ))}
     </p>

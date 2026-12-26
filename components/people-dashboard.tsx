@@ -25,7 +25,7 @@ export function PeopleDashboard({ people, leaders, filters, onSelect, clear }: P
     ...participation(people.filter((p) => p.party?.startsWith(label) && p.chamber === house)),
   })));
   return (
-    <Dashboard context={<>
+    <Dashboard chartLabel="Participation and leading sponsors" context={<>
       <span>{[people.length + " sitting members", ...selected].join(" · ")}</span>
       {selected.length > 0 && <button type="button" onClick={clear}>Reset filters</button>}
     </>} metrics={[
@@ -47,7 +47,7 @@ export function PeopleDashboard({ people, leaders, filters, onSelect, clear }: P
               </button>
               {cells.filter((cell) => cell.label === label).map((cell) => (
                 <button key={cell.name} type="button" className="dash-share" data-tip={cell.detail}
-                  aria-label={`${cell.name}, ${cell.detail}`} disabled={!cell.total}
+                  aria-label={[cell.percent, cell.name, cell.detail].join(", ")} disabled={!cell.total}
                   aria-pressed={label === party && cell.house === chamber}
                   onClick={() => label === party && cell.house === chamber ? onSelect("all", "all") : onSelect(label, cell.house)}>
                   {cell.percent}

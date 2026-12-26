@@ -5,8 +5,10 @@ Downloads are cached in .cache/quotes. A quote passes when each passage between
 " ... " appears in the text of at least one cited source, ignoring case,
 whitespace, curly quotes and dashes. PDFs are read with pypdf. Sources that could
 not be downloaded are reported as unreachable, which is not the same as a quote
-being absent. Writes data/quote-report.json.
+being absent. Writes data/quote-report.json. Pass --changed to check only new
+quotations, changed URLs and previously unreachable records.
 """
+import argparse
 import glob
 import hashlib
 import io
@@ -16,6 +18,7 @@ import re
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
+from html.parser import HTMLParser
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE = os.path.join(ROOT, ".cache/quotes")
@@ -41,8 +44,8 @@ def fetch(url):
     h = hashlib.sha1(url.encode()).hexdigest()
     path = os.path.join(CACHE, h)
     meta = path + ".code"
-    if os.path.exists(path) and os.path.exists(meta) and os.path.getsize(path) > 0:
-        return open(meta).read().strip(), path
+    if os.path.exists(path) and os.path.exists(meta) and os.path.getsize(path) > 0 and open(meta).read().strip() == "200":
+        return "200", path
     ua = "CongressTracker research (public records check)" if "sec.gov" in url else UA
     # A cached failure is retried; a cached success is reused.
     if os.path.exists(meta) and open(meta).read().strip() != "200":
@@ -57,6 +60,26 @@ def fetch(url):
 
 
 TEXT = {}
+
+
+class VisibleText(HTMLParser):
+    """Read text split across markup, including one-line-per-row legislative documents."""
+    def __init__(self):
+        super().__init__()
+        self.parts = []
+        self.hidden = 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ("script", "style", "noscript"):
+            self.hidden += 1
+
+    def handle_endtag(self, tag):
+        if tag in ("script", "style", "noscript"):
+            self.hidden = max(0, self.hidden - 1)
+
+    def handle_data(self, data):
+        if not self.hidden:
+            self.parts.append(data)
 
 
 def text_of(url):
@@ -81,7 +104,10 @@ def text_of(url):
                     x.decompose()
                 s = soup.get_text(" ") + " " + s
             except Exception:
-                pass
+                parser = VisibleText()
+                parser.feed(s)
+                parser.close()
+                s = " ".join(parser.parts) + " " + s
             import html
             text = html.unescape(s)
         if text is not None:
@@ -127,13 +153,23 @@ def collect():
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--changed", action="store_true")
+    args = parser.parse_args()
     quotes = collect()
-    urls = sorted({u for s in quotes.values() for u in s})
-    print(f"{len(quotes)} quotes, {len(urls)} sources", flush=True)
+    path = os.path.join(ROOT, "data/quote-report.json")
+    prior = json.load(open(path))["quotes"] if args.changed and os.path.exists(path) else {}
+    pending = {q: us for q, us in quotes.items()
+               if prior.get(q, {}).get("sources") != sorted(us) or prior[q]["status"] == "unreachable"}
+    urls = sorted({u for s in pending.values() for u in s})
+    print(f"{len(pending)} quotes, {len(urls)} sources", flush=True)
     with ThreadPoolExecutor(8) as pool:
         list(pool.map(text_of, urls))
     report = {}
     for q, us in quotes.items():
+        if q not in pending:
+            report[q] = prior[q]
+            continue
         parts = [p for p in q.split(" ... ") if p.strip()]
         texts = [(u,) + text_of(u) for u in us]
         readable = [(u, t) for u, code, t in texts if t]
@@ -156,7 +192,7 @@ def main():
     counts = {}
     for r in report.values():
         counts[r["status"]] = counts.get(r["status"], 0) + 1
-    json.dump({"counts": counts, "quotes": report}, open(os.path.join(ROOT, "data/quote-report.json"), "w"),
+    json.dump({"counts": counts, "quotes": report}, open(path, "w"),
               indent=1, ensure_ascii=False)
     print(counts)
     for q, r in report.items():

@@ -1,3 +1,4 @@
+import { ExactValue } from "@/components/exact-value";
 import Link from "next/link";
 import { Suspense } from "react";
 import { CompanyIdentity } from "@/components/company-logo";
@@ -10,7 +11,7 @@ import { TrendsTable } from "@/components/trends-table";
 import { PageHeading } from "@/components/ui-bits";
 import { companyGrowthPct } from "@/lib/comparability";
 import { directoryPeriods, hasReportedAmount, matchesChamber, resolveChamber } from "@/lib/directory";
-import { formatCompactMoney, formatMoney, formatRankedMoney, SCOPE_OPTIONS } from "@/lib/format";
+import { formatCompactMoney, formatMoney, formatRankedMoney, scopeLabel, SCOPE_OPTIONS } from "@/lib/format";
 import { withQuery } from "@/lib/query";
 import { companyBySlug, previousPeriodId, resolvePeriod, resolveScope, snapshot } from "@/lib/snapshot";
 import { billIntroductions, resolveTrendWindow, TREND_WINDOWS, trendBoard } from "@/lib/trends";
@@ -40,7 +41,7 @@ async function TrendsContent({ searchParams }: Props) {
   const requested = resolveTrendWindow(params.window);
   const window = requested === "trailing4" && history.length < 4 ? "qoq" : requested;
   const board = trendBoard(scope, window, period, chamber);
-  const context = { period, scope, chamber, window: window === "trailing4" ? window : undefined };
+  const context = { period, scope, chamber, window: window === "trailing4" || window === "all" ? window : undefined };
   const link = (field: string, value: string) => withQuery("/trends", { period, scope, chamber, window, [field]: value });
   const leaders = board.movers.filter((row) => row.reported).sort((a, b) => b.amount - a.amount).slice(0, 8);
   const largest = leaders[0]?.amount || 1;
@@ -81,11 +82,11 @@ async function TrendsContent({ searchParams }: Props) {
           Compare all-issue lobbying totals for organizations whose filings mention AI.
         </PageHeading>
         <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-          <FilterSelect label="Organizations" value={scope} options={[...SCOPE_OPTIONS, { id: "tech-association", label: "Trade groups only" }].map((item) => ({
+          <FilterSelect label="Organizations" value={scope} options={[...SCOPE_OPTIONS, { id: "tech-association", label: "Trade groups" }].map((item) => ({
             value: item.id, label: item.label, href: link("scope", item.id),
           }))} />
           <FilterSelect label="Contact" value={chamber} options={[
-            ["any", "Any branch"], ["congress", "Congress"], ["house", "House"], ["senate", "Senate"],
+            ["any", "All contacts"], ["congress", "Congress"], ["house", "House"], ["senate", "Senate"],
           ].map(([value, label]) => ({ value, label, href: link("chamber", value) }))} />
           <FilterSelect label="Ending quarter" value={period} options={[...snapshot.periods].reverse().map((item) => ({
             value: item.id, label: item.label, href: link("period", item.id),
@@ -98,8 +99,12 @@ async function TrendsContent({ searchParams }: Props) {
 
       <section className="grid items-center gap-5 border-y py-5 md:grid-cols-[2fr_3fr]">
         <div className="space-y-2">
-          <h2 className="font-medium">{board.currentLabel}</h2>
-          <p className="font-heading text-5xl font-extrabold tracking-tight" title={formatMoney(board.amount)}>{formatCompactMoney(board.amount)}</p>
+          <h2 className="text-sm font-medium">
+            {scope === "tech-association" ? "Trade groups" : scopeLabel(scope)}
+            {" · "}{({ congress: "Congress", any: "All contacts", house: "House", senate: "Senate" })[chamber]}
+            {" · "}{board.currentLabel}
+          </h2>
+          <p className="font-heading text-5xl font-extrabold tracking-tight" title={formatMoney(board.amount)}><ExactValue detail={formatMoney(board.amount)}>{formatCompactMoney(board.amount)}</ExactValue></p>
           {board.windowsComplete ? (
             <p className="text-sm"><Delta pct={board.amountPct} /> vs {board.priorLabel}</p>
           ) : (
@@ -109,7 +114,7 @@ async function TrendsContent({ searchParams }: Props) {
             </p>
           )}
           <p className="text-sm text-muted-foreground">
-            {board.clients.toLocaleString()} organizations with positive totals · {board.filings.toLocaleString()} matched filings
+            {board.movers.length.toLocaleString()} organizations · {board.clients.toLocaleString()} with positive totals · {board.filings.toLocaleString()} filings
           </p>
           <Link href={withQuery("/companies", context)} className="inline-block text-sm font-medium text-primary hover:underline">
             View organization rankings

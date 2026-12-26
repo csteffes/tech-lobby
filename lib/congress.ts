@@ -24,6 +24,8 @@ export type Bill = {
   label: string;
   title: string;
   officialTitle: string;
+  aliases?: string[];
+  inclusionReason?: string;
   introduced: string | null;
   sponsor: string | null;
   sponsorName: string | null;
@@ -32,6 +34,7 @@ export type Bill = {
   policyArea: string | null;
   subjects: string[];
   summary: string;
+  summaryExcerpt?: boolean;
   actions: BillAction[];
   votes: BillVoteRef[];
   amendments: Amendment[];
@@ -204,7 +207,7 @@ export function partyLetter(party: string | null | undefined): string {
 export function seatLabel(person: Legislator): string {
   const party = partyLetter(person.party);
   if (person.chamber === "Senate") return `${party}-${person.state}, Senate`;
-  return `${party}-${person.state}-${person.district ?? ""}, House`;
+  return `${party}-${person.state}${person.district ? "-" + person.district : " at-large"}, House`;
 }
 
 export function formatDay(iso: string | null | undefined): string {
@@ -218,4 +221,16 @@ export function formatDay(iso: string | null | undefined): string {
     day: day ? "numeric" : undefined,
     timeZone: "UTC",
   });
+}
+
+// Preserve public links after removing unrelated "generative" substring matches.
+const excludedMeasures = new Set(["hres1117", "hr7779", "hr7635", "hr6852", "hr4296", "hr3729", "hr3166", "hr2085"]);
+export function excludedMeasure(slug: string) {
+  if (!excludedMeasures.has(slug)) return null;
+  const resolution = slug.startsWith("hres");
+  const number = slug.replace(/^\D+/, "");
+  return {
+    label: (resolution ? "H.Res. " : "H.R. ") + number,
+    url: `https://www.congress.gov/bill/119th-congress/${resolution ? "house-resolution" : "house-bill"}/${number}`,
+  };
 }

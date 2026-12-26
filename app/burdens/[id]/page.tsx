@@ -1,3 +1,5 @@
+import { researchMetadata } from "@/lib/research-card";
+import { formatDateShort } from "@/lib/format";
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
@@ -20,7 +22,7 @@ async function BurdenPage({ params }: { params: Promise<{ id: string }> }) {
       <Link href="/burdens" className="text-sm text-muted-foreground hover:text-foreground">
         ← All bills
       </Link>
-      <PageHeading eyebrow={`${b.jurisdiction} · ${b.date}`} title={b.bill}>
+      <PageHeading eyebrow={`${b.jurisdiction} · ${formatDateShort(b.date)}`} title={b.bill}>
         {b.status}
       </PageHeading>
 
@@ -140,6 +142,10 @@ async function BurdenPage({ params }: { params: Promise<{ id: string }> }) {
       <Sources sources={b.sources} />
     </main>
   );
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
+  return researchMetadata("burdens", (await params).id);
 }
 
 export default function Page({ params }: { params: Promise<{ id: string }> }) {

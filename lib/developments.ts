@@ -22,6 +22,7 @@ export function quarterOverview(period: string, scope: ScopeId) {
     amount, prior, points,
     pct: growthPct(amount, before),
     count: rows.length,
+    positive: rows.filter(row => row.amount > 0).length,
     leaders: rows.slice(0, 5),
     highlight: mover ?? rows[0],
   };

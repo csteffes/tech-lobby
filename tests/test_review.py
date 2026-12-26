@@ -1,0 +1,34 @@
+import unittest
+
+from scripts.build_snapshot import canonicalize_company, annotate, excerpt_for
+from scripts.ingest_fec import committee_summary
+
+
+class DisclosureReview(unittest.TestCase):
+    def test_cash_is_not_debt(self):
+        row = [""] * 28
+        for index, value in [(5, "1100"), (12, "800"), (19, "300"), (20, "15"), (23, "633"), (-1, "11232026")]:
+            row[index] = value
+        self.assertEqual(committee_summary(row), {
+            "receipts": 1100, "disbursements": 800, "cashOnHand": 300,
+            "through": "2026-11-23", "independentExpenditures": 633,
+        })
+        row[19] = ""
+        self.assertIsNone(committee_summary(row)["cashOnHand"])
+
+    def test_match_is_in_the_issue_not_the_client_description(self):
+        filing = {"filing_year": 2026, "filing_period": "third_quarter",
+                  "client_description": "AI company", "activities": [{"description": "Cybersecurity"}]}
+        self.assertEqual(annotate(filing, {})["categories"], [])
+        filing["activities"].append({"description": "policy " * 90 + "machine learning requirements"})
+        result = annotate(filing, {})
+        self.assertEqual(result["categories"], ["ai"])
+        self.assertIn("machine learning", excerpt_for(result, result["categories"]))
+
+    def test_names_resolve_to_one_profile(self):
+        for left, right in [
+            ("SIIA", "Software & Information Industry Association"),
+            ("BSA Business Software Alliance", "BSA | The Software Alliance"),
+            ("ASCAP", "American Society of Composers, Authors and Publishers"),
+        ]:
+            self.assertEqual(canonicalize_company(left)[0], canonicalize_company(right)[0])

@@ -4,15 +4,21 @@ const nextConfig: NextConfig = {
   // Keep previously shared profiles and their preview images working after consolidation.
   async redirects() {
     const aliases = {
+      siia: "software-information-industry-association-siia",
+      "bsa-business-software-alliance": "bsa-the-software-alliance",
+      "american-society-of-composers-authors-and-publishers": "american-society-of-composers-authors-and-publishers-ascap",
+      ari: "americans-for-responsible-innovation",
+      palantir: "palantir-technologies",
       "communications-workers-of-america-cwa": "communications-workers-of-america",
       "general-catalyst-group-management": "general-catalyst",
       "lightspeed-management-company": "lightspeed",
       "lightspeed-venture-partners": "lightspeed",
     };
-    return Object.entries(aliases).flatMap(([old, current]) => [
+    const previews = [{ source: "/feed/:id/opengraph-image", destination: "/share/feed/:id.jpg", permanent: false }];
+    return previews.concat(Object.entries(aliases).flatMap(([old, current]) => [
       { source: "/companies/" + old, destination: "/companies/" + current, permanent: true },
       { source: "/share/companies/" + old + ".jpg", destination: "/share/companies/" + current + ".jpg", permanent: true },
-    ]);
+    ]));
   },
   // The image route reads the matching logo from disk without a network fetch.
   outputFileTracingIncludes: {

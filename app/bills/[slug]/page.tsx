@@ -10,6 +10,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import {
   billBySlug,
   bills,
+  excludedMeasure,
   formatDay,
   legislatorById,
   migrationsFrom,
@@ -19,7 +20,7 @@ import {
   votesForBill,
 } from "@/lib/congress";
 import { BillFilings } from "@/components/bill-filings";
-import { billClients } from "@/lib/filing-bills";
+import { billClients, heldFilingsForBill, quarterOf } from "@/lib/filing-bills";
 import { billTextVersion } from "@/lib/policy-passages";
 import { companyBySlug, snapshot } from "@/lib/snapshot";
 import { directoryFilters, type DirectoryParams } from "@/lib/directory";
@@ -28,7 +29,7 @@ import { LoadingState } from "@/components/loading-state";
 
 type Props = {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<DirectoryParams & { client?: string }>;
+  searchParams: Promise<DirectoryParams & { client?: string; from?: string }>;
 };
 
 export function generateStaticParams() {
@@ -36,7 +37,10 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props) {
-  const card = shareCard("bills", (await params).slug);
+  const { slug } = await params;
+  const removed = excludedMeasure(slug);
+  if (removed) return { title: removed.label + " · Outside AI coverage · Lobbied", robots: { index: false } };
+  const card = shareCard("bills", slug);
   if (!card) notFound();
   return shareMetadata(card);
 }
@@ -52,7 +56,22 @@ export default function BillPage(props: Props) {
 async function BillContent({ params, searchParams }: Props) {
   const [{ slug }, query] = await Promise.all([params, searchParams]);
   const bill = billBySlug(slug);
-  if (!bill) notFound();
+  if (!bill) {
+    const removed = excludedMeasure(slug);
+    if (!removed) notFound();
+    return (
+      <main className="page-shell gap-5">
+        <Link href="/bills" className="text-sm text-primary">← AI bills in Congress</Link>
+        <PageHeading eyebrow="119th Congress" title={removed.label}>
+          An earlier title search matched this measure in error. It is excluded from AI bill counts.{" "}
+          <SourceLink href={removed.url}>View the official record on Congress.gov</SourceLink>
+        </PageHeading>
+      </main>
+    );
+  }
+  const back = typeof query.from === "string" && query.from.startsWith("/bills?") ? query.from : "/bills";
+  const pending = bill.introduced && quarterOf(bill.introduced) > snapshot.latestPeriodId;
+  const held = heldFilingsForBill(slug);
 
   const sponsor = legislatorById(bill.sponsor);
   const cosponsors = bill.cosponsors.map((c) => legislatorById(c.id)).filter((p) => p != null);
@@ -85,7 +104,7 @@ async function BillContent({ params, searchParams }: Props) {
       <div className="space-y-2">
         <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
           {origin ? <Link href={profileHref(origin.slug)} className="hover:text-foreground">← {origin.name}</Link> : null}
-          <Link href="/bills" className="hover:text-foreground">← All AI bills</Link>
+          <Link href={back} className="hover:text-foreground">← {back === "/bills" ? "All AI bills" : "Back to results"}</Link>
         </div>
         <PageHeading eyebrow={`${bill.label} · 119th Congress`} title={bill.title}>
           {bill.officialTitle !== bill.title ? bill.officialTitle : null}
@@ -110,16 +129,32 @@ async function BillContent({ params, searchParams }: Props) {
           note={sponsor ? `${partyLetter(sponsor.party)}-${sponsor.state}` : undefined}
           href={sponsor ? `/people/${sponsor.slug}` : undefined}
         />
-        <Stat label="Cosponsors" value={cosponsors.length} note={Object.entries(parties).map(([k, v]) => `${v} ${k}`).join(" · ") || "None"} />
-        <Stat label="Introduced" value={<span className="text-lg sm:text-xl">{formatDay(bill.introduced)}</span>} note={bill.committees[0]} />
-        <Stat label="Named in lobbying filings" value={lobbyists.length} note={`Clients since ${snapshot.periods[0]?.label}`} href="#lobbying" />
+        <Stat label="Cosponsors" value={cosponsors.length} href={cosponsors.length ? "#cosponsors" : undefined} note={Object.entries(parties).map(([k, v]) => `${v} ${k}`).join(" · ") || "None"} />
+        <Stat label="Introduced" value={<span className="text-lg sm:text-xl">{formatDay(bill.introduced)}</span>} />
+        <Stat label="Clients naming this bill" value={pending ? <span className="text-base">Awaiting filings</span> : lobbyists.length} note={`Through ${snapshot.periods.at(-1)?.label}`} href="#lobbying" />
       </section>
+
+      {cosponsors.length > 0 && (
+        <details id="cosponsors" className="text-sm">
+          <summary className="cursor-pointer font-medium text-primary">{cosponsors.length === 1 ? "View cosponsor" : `View all ${cosponsors.length} cosponsors`}</summary>
+          <ul className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            {cosponsors.map((person) => (
+              <li key={person.id}>
+                <Link className="inline-flex items-center gap-1.5 hover:underline" href={`/people/${person.slug}`}>
+                  <PartyMark party={person.party} />{person.name} ({partyLetter(person.party)}-{person.state})
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
 
       {bill.summary ? (
         <Card>
           <CardHeader>
             <CardTitle>What the bill does</CardTitle>
-            <CardDescription>Summary by the Congressional Research Service, as published on Congress.gov.</CardDescription>
+            <CardDescription>{bill.summaryExcerpt ? "Excerpt from the Congressional Research Service summary." : "Summary by the Congressional Research Service."}{" "}
+              <SourceLink href={bill.url + "/summary"}>Full summary on Congress.gov</SourceLink></CardDescription>
           </CardHeader>
           <CardContent className="text-sm leading-6">{bill.summary}</CardContent>
         </Card>
@@ -128,9 +163,9 @@ async function BillContent({ params, searchParams }: Props) {
       {outgoing.length + incoming.length + companions.length > 0 ? (
         <Card>
           <CardHeader>
-            <CardTitle>Shared language across bills</CardTitle>
+            <CardTitle>Shared legislative wording</CardTitle>
             <CardDescription>
-              Compare matching passages with other bills. Shared wording alone cannot establish who wrote it.
+              Version dates show when the wording appeared. A match alone cannot establish who wrote it or which bill came first.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-5">
@@ -140,23 +175,44 @@ async function BillContent({ params, searchParams }: Props) {
               const from = billTextVersion(item.from, item.fromUrl, item.fromVersion);
               const to = billTextVersion(item.to, item.toUrl, item.toVersion);
               return (
-                <div key={`${item.from}-${item.to}`} className="rounded-lg border border-border p-3">
+                <div id={`shared-${other?.slug}`} key={`${item.from}-${item.to}`} className="scroll-mt-20 rounded-lg border border-border p-3">
                   <p className="text-sm">
                     Similar wording in{" "}
                     <Link href={`/bills/${other?.slug}`} className="font-semibold underline-offset-2 hover:underline">
                       {other?.label} {other?.title}
                     </Link>
-                    {isOut ? `, in ${item.carriedIn.map((v) => v.name.toLowerCase()).join(", ")}.` : "."}
-                    {isOut && item.absentFrom.length > 0
-                      ? ` Absent from ${item.absentFrom.map((v) => v.name.toLowerCase()).join(", ")}.`
-                      : ""}
                   </p>
+                  <p className="mt-1 text-sm leading-6">
+                    <SourceLink href={item.fromUrl}>{item.fromLabel} · {from.label} · {formatDay(from.date)}</SourceLink>
+                    {" and "}
+                    <SourceLink href={item.toUrl}>{item.toLabel} · {to.label} · {formatDay(to.date)}</SourceLink>
+                  </p>
+                  {item.absentFrom.some((v) => v.code === "enr") && (
+                    <p className="mt-1 text-sm font-semibold">
+                      No match in the <SourceLink href={item.absentFrom.find((v) => v.code === "enr")!.url}>
+                        enrolled text of {item.toLabel}
+                      </SourceLink>.
+                    </p>
+                  )}
+                  {item.absentFrom.some((v) => v.code !== "enr") && (
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      No match in {item.toLabel} versions · {item.absentFrom.filter((v) => v.code !== "enr").map((v) => v.name).join(", ")}
+                    </p>
+                  )}
+                  <details className="mt-2 text-xs text-muted-foreground">
+                    <summary className="cursor-pointer">How we compared these versions</summary>
+                    <p className="mt-2 leading-5">{Math.round(item.share * 100)}% of eligible eight-word sequences in {item.fromLabel}
+                      {" "}matched {item.toLabel} in the strongest version pairing ({item.matchedRuns} of {item.totalRuns}).
+                      Common wording and boilerplate sections are excluded. Section percentages use the same method.</p>
+                    <p className="mt-2">Versions of {item.toLabel} with a match · {item.carriedIn.map((v) => v.name).join(", ")}</p>
+                  </details>
                   {item.sections.map((section) => (
                     <details key={section.from + section.to} className="mt-2">
                       <summary className="cursor-pointer text-xs font-medium text-muted-foreground">
-                        {section.from} → {section.to} · {Math.round(section.share * 100)}% shared wording
+                        {section.from} and {section.to}
                       </summary>
                       <div className="mt-3">
+                        <p className="mb-2 text-xs text-muted-foreground">{Math.round(section.share * 100)}% of eligible eight-word sequences from this {item.fromLabel} section matched somewhere in {item.toLabel}. Selected passages below.</p>
                         <TextDiff
                           before={{ ...from, label: `${item.fromLabel} · ${from.label}`, text: section.fromText }}
                           after={{ ...to, label: `${item.toLabel} · ${to.label}`, text: section.toText }}
@@ -238,7 +294,7 @@ async function BillContent({ params, searchParams }: Props) {
         </CardHeader>
         <CardContent>
           {!lobbyists.length ? (
-            <EmptyNote>No matching disclosures in the filings we track.</EmptyNote>
+            <EmptyNote>{pending ? "This measure was introduced after the latest reporting quarter. Awaiting filings." : "No matching disclosures in the filings we track."}</EmptyNote>
           ) : (
             <ul className="divide-y divide-border">
               {lobbyists.map(({ company, filings }) => (
@@ -252,6 +308,23 @@ async function BillContent({ params, searchParams }: Props) {
         </CardContent>
       </Card>
 
+      {held.length > 0 && (
+        <details className="text-sm">
+          <summary className="cursor-pointer font-medium">References excluded from client counts ({held.length})</summary>
+          <p className="mt-2 text-xs leading-5 text-muted-foreground">
+            Congress reuses measure numbers. These references conflict with the introduction date, reporting quarter or title.
+            They remain available for review.
+          </p>
+          <ul className="mt-2 divide-y text-xs">
+            {held.map(({ filing, reason }) => (
+              <li key={filing.uuid} className="py-2 leading-5">
+                <SourceLink href={filing.documentUrl}>{filing.clientName} · {filing.registrantName}</SourceLink>
+                {" · "}{formatDay(filing.posted)} · {reason}
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
       {votes.length > 0 ? (
         <Card>
           <CardHeader>
@@ -281,7 +354,7 @@ async function BillContent({ params, searchParams }: Props) {
           </CardHeader>
           <CardContent>
             <ul className="divide-y divide-border text-sm">
-              {bill.amendments.slice(0, 25).map((amendment) => {
+              {bill.amendments.map((amendment) => {
                 const person = legislatorById(amendment.sponsor);
                 return (
                   <li key={amendment.number} className="py-2">
@@ -313,7 +386,7 @@ async function BillContent({ params, searchParams }: Props) {
         </CardHeader>
         <CardContent>
           <ol className="space-y-2 text-sm">
-            {bill.actions.slice(0, 30).map((action, index) => (
+            {bill.actions.map((action, index) => (
               <li key={index} className="grid grid-cols-[5.5rem_1fr] gap-3">
                 <span className="text-xs text-muted-foreground tabular-nums">{formatDay(action.date)}</span>
                 <span>{action.text}</span>
@@ -323,6 +396,7 @@ async function BillContent({ params, searchParams }: Props) {
         </CardContent>
       </Card>
 
+      {bill.inclusionReason && <p className="text-xs text-muted-foreground">Why we track this measure · {bill.inclusionReason}</p>}
       {bill.versions.length > 0 ? (
         <p className="text-xs text-muted-foreground">
           Text versions:{" "}

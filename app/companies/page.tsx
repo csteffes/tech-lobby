@@ -33,11 +33,11 @@ async function CompaniesContent({ searchParams }: Props) {
     <main className="page-shell gap-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <PageHeading title="Companies">
-          Figures cover all lobbying issues in quarters when an organization’s filings mention AI.
+          All-issue lobbying in quarters with AI disclosures. Tech includes venture firms.
         </PageHeading>
         <nav aria-label="Related lobbying data" className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-primary">
           <Link className="hover:underline" href={withQuery("/firms", context)}>Lobbying firms</Link>
-          <Link className="hover:underline" href={withQuery("/trends", { ...context, window: window === "trailing4" ? window : undefined })}>Trends</Link>
+          <Link className="hover:underline" href={withQuery("/trends", { ...context, window: window === "quarter" ? undefined : window })}>Trends</Link>
           <Link className="hover:underline" href={withQuery("/filings", context)}>Filings</Link>
         </nav>
       </div>

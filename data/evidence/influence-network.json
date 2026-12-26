@@ -3553,7 +3553,8 @@
           "date": "2026-12-25",
           "kind": "primary"
         }
-      ]
+      ],
+      "review": "The cited passage does not establish support for chatbot-specific safety rules for minors."
     },
     {
       "entity": "ari",
@@ -3833,7 +3834,8 @@
           "date": "2026-08-05",
           "kind": "primary"
         }
-      ]
+      ],
+      "proposal": "chatbot-act"
     },
     {
       "entity": "siia",
@@ -4013,7 +4015,8 @@
           "date": "2026-12-25",
           "kind": "primary"
         }
-      ]
+      ],
+      "review": "The cited passage does not establish support for chatbot-specific safety rules for minors."
     },
     {
       "entity": "public-first-action",
@@ -4293,7 +4296,8 @@
           "date": "2026-12-25",
           "kind": "primary"
         }
-      ]
+      ],
+      "review": "A restriction on donations does not establish a position on binding safety duties."
     },
     {
       "entity": "openai",

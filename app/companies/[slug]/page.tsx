@@ -1,3 +1,4 @@
+import { formatDateShort } from "@/lib/format";
 import Link from "next/link";
 import { CompanyGifts, Supplement } from "@/components/nonprofit-links";
 import { nonprofitBySlug, nonprofitHref } from "@/lib/nonprofits";
@@ -79,7 +80,7 @@ function PositionsPanel({ policy, filters }: { policy: Policy; filters: History[
           <ul className="mt-4 divide-y border-y">
             {positions.map((p, i) => (
               <li key={i} className="space-y-2 py-4 text-sm">
-                <p className="font-medium">{issueName(p.issue)} · {stanceLabel(p.stance)} <span className="font-normal text-muted-foreground">· {p.date}</span></p>
+                <p className="font-medium">{issueName(p.issue)} · {stanceLabel(p.stance)} <span className="font-normal text-muted-foreground">· {formatDateShort(p.date)}</span></p>
                 <p className="max-w-3xl leading-6">{p.summary}</p>
                 <Quote text={p.quote} speaker={p.speaker} />
                 <Sources sources={p.sources} />
@@ -151,7 +152,7 @@ function MoneyPanel({ slug, name }: { slug: string; name: string }) {
         ) : null}
         {executives.slice(0, 8).map((g, i) => (
           <p key={i} className="text-muted-foreground">
-            {g.person}: {formatMoney(g.amount)} to {g.committeeName} on {g.date}.{" "}
+            {g.person}: {formatMoney(g.amount)} to {g.committeeName} on {formatDateShort(g.date)}.{" "}
             <a href={g.sourceUrl} target="_blank" rel="noreferrer" className="underline-offset-2 hover:underline">
               FEC record
             </a>
@@ -171,7 +172,7 @@ function RelationshipsPanel({ slug }: { slug: string }) {
       <CardHeader>
         <CardTitle>Relationships</CardTitle>
         <CardDescription>
-          <Link href="/network" className="underline-offset-2 hover:underline">
+          <Link href="/network#network" className="underline-offset-2 hover:underline">
             Explore the network
           </Link>
         </CardDescription>
@@ -183,7 +184,7 @@ function RelationshipsPanel({ slug }: { slug: string }) {
             <div key={i} className="space-y-1 text-sm">
               <span className="text-muted-foreground">{kindLabel(r.kind)}</span> <OrgLink slug={other} className="font-medium underline-offset-2 hover:underline" />
               {r.amount != null ? ` · ${formatMoney(r.amount)}` : ""}
-              {r.date ? <span className="text-xs text-muted-foreground"> · {r.date}{r.endDate ? ` – ${r.endDate}` : ""}</span> : null}
+              {r.date ? <span className="text-xs text-muted-foreground"> · {formatDateShort(r.date)}{r.endDate ? ` – ${formatDateShort(r.endDate)}` : ""}</span> : null}
               <p className="text-muted-foreground">{r.summary}</p>
               <Sources sources={r.sources} />
             </div>
@@ -201,7 +202,7 @@ function executivesOf(slug: string): Set<string> {
 function ProfileOverview({ history, policy, href }: {
   history: History;
   policy: Policy;
-  href: (tab: CompanyTabId) => string;
+  href: (tab: CompanyTabId, options?: Record<string, string>) => string;
 }) {
   const { filters, amount, label, filings, firms, contacts, amounts, qoq, yoy, growth } = history;
   const request = policy.requests[0];
@@ -220,14 +221,14 @@ function ProfileOverview({ history, policy, href }: {
       <section className="grid gap-5 text-sm leading-6 lg:grid-cols-[1fr_1.45fr_1fr] lg:gap-8">
         <div className="space-y-2">
           <h2 className={sectionTitle}>How much</h2>
-          <p className="text-xs text-muted-foreground">Federal lobbying · {label}</p>
+          <p className="text-xs text-muted-foreground">All contacts · {label}</p>
           {amount != null ? (
             <p className="font-heading text-3xl font-semibold tracking-tight tabular-nums">{formatMoney(amount)}</p>
           ) : (
             <p>{filings.length ? "No exact amount" : "No matching disclosure."}</p>
           )}
           {filters.window === "quarter" && qoq != null ? (
-            <p className="text-sm tabular-nums">{formatSignedPct(qoq)} vs. prior quarter</p>
+            <p className="text-sm tabular-nums">{formatSignedPct(qoq)} vs {amounts.at(-2)?.label}</p>
           ) : null}
           <p className="max-w-sm text-xs leading-5 text-muted-foreground">
             Total across all issues in quarters with AI disclosures. Outside fees already included in expenses count once.
@@ -236,12 +237,20 @@ function ProfileOverview({ history, policy, href }: {
           <Link href={href("filings")} scroll={false} className="text-xs font-medium text-primary hover:underline">
             {filings.length} matching {filings.length === 1 ? "filing" : "filings"} →
           </Link>
+          {history.allContactCount > filings.length && (
+            <p className="text-xs leading-5 text-muted-foreground">
+              The contact filter narrows the list. Totals include other filings in qualifying quarters.{" "}
+              <Link href={href("filings", { chamber: "any" })} className="text-primary">
+                View all {history.allContactCount} filings
+              </Link>
+            </p>
+          )}
         </div>
         {request ? (
           <>
             <div className="space-y-2">
               <h2 className={sectionTitle}>What they wanted</h2>
-              <p className="text-xs leading-5 text-muted-foreground">{request.date} · {request.vehicle}</p>
+              <p className="text-xs leading-5 text-muted-foreground">{formatDateShort(request.date)} · {request.vehicle}</p>
               <Link href={requestUrl} className="block font-medium underline-offset-2 hover:underline">
                 {request.request}
               </Link>
@@ -262,7 +271,7 @@ function ProfileOverview({ history, policy, href }: {
             <h2 className={sectionTitle}>{position ? "Documented position" : "Policy coverage"}</h2>
             {position ? (
               <>
-                <p className="text-xs text-muted-foreground">{position.date} · {issueName(position.issue)} · {stanceLabel(position.stance)}</p>
+                <p className="text-xs text-muted-foreground">{formatDateShort(position.date)} · {issueName(position.issue)} · {stanceLabel(position.stance)}</p>
                 <p className="max-w-2xl">{position.summary}</p>
                 <Sources sources={position.sources} />
                 {policyLink}
@@ -362,9 +371,9 @@ async function CompanyContent({ params, searchParams }: PageProps) {
           }),
         }))} />
         <FilterSelect compact label="Reporting window" value={filters.window} options={[
-          { value: "quarter", label: "Quarter" },
-          ...(directoryPeriods(filters.period, "trailing4").length ? [{ value: "trailing4", label: "Trailing 4 quarters" }] : []),
-          { value: "all", label: "Since first quarter" },
+          { value: "quarter", label: "One quarter" },
+          ...(directoryPeriods(filters.period, "trailing4").length ? [{ value: "trailing4", label: "Last 4 quarters" }] : []),
+          { value: "all", label: "Since Q1 2025" },
         ].map(({ value, label }) => ({ value, label, href: profileUrl(query.tab, { window: value }) }))} />
         <FilterSelect compact label="Reported contacts" value={filters.chamber} options={[
           { value: "any", label: "All contacts" },

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Record 119th Congress AI bills named in outside-firm lobbying filings.
+"""Record 119th Congress AI bills named in in-house and outside-firm disclosures.
 
 The site snapshot keeps only a short excerpt of each filing. Bill numbers often
 sit later in the specific-issue text, so this reads the cached LDA filings and
@@ -9,41 +9,22 @@ writes the bill slugs found on each snapshot filing.
 from __future__ import annotations
 
 import json
-import re
 from pathlib import Path
+
+if __package__:
+    from .bill_references import review_refs
+else:
+    from bill_references import review_refs
 
 ROOT = Path(__file__).resolve().parents[1]
 SNAPSHOT = ROOT / "data" / "snapshot.json"
 BILLS = ROOT / "data" / "bills.json"
+HELD = ROOT / "data" / "held-bill-references.json"
 OUT = ROOT / "data" / "firm-filing-bills.json"
 CACHES = [
     ROOT / ".cache" / "lda" / "filings.jsonl",
     ROOT / ".cache" / "lda" / "tracked.jsonl",
 ]
-
-BILL_REF = re.compile(
-    r"\b(H\.?\s?R\.?|S\.|H\.?\s?J\.?\s?Res\.?|S\.?\s?J\.?\s?Res\.?|H\.?\s?Res\.?|S\.?\s?Res\.?|H\.?\s?Con\.?\s?Res\.?|S\.?\s?Con\.?\s?Res\.?)\s?(\d{1,5})\b"
-)
-BILL_KIND = {
-    "HR": "hr",
-    "S": "s",
-    "HJRES": "hjres",
-    "SJRES": "sjres",
-    "HRES": "hres",
-    "SRES": "sres",
-    "HCONRES": "hconres",
-    "SCONRES": "sconres",
-}
-
-
-def bill_refs(text: str, known: set[str]) -> list[str]:
-    found: list[str] = []
-    for prefix, number in BILL_REF.findall(text or ""):
-        kind = BILL_KIND.get(re.sub(r"[.\s]", "", prefix).upper())
-        slug = f"{kind}{int(number)}"
-        if kind and slug in known and slug not in found:
-            found.append(slug)
-    return found
 
 
 def filing_text(row: dict) -> str:
@@ -56,10 +37,11 @@ def filing_text(row: dict) -> str:
 
 def main() -> None:
     snapshot = json.loads(SNAPSHOT.read_text())
-    known = {bill["slug"] for bill in json.loads(BILLS.read_text())["bills"]}
+    known = {bill["slug"]: bill for bill in json.loads(BILLS.read_text())["bills"]}
     wanted = {filing["uuid"] for filing in snapshot["filings"]}
-    found: dict[str, list[str]] = {}
-
+    saved = json.loads(OUT.read_text()) if OUT.exists() else {}
+    held = json.loads(HELD.read_text()) if HELD.exists() else {}
+    texts = {}
     for cache in CACHES:
         if not cache.exists():
             continue
@@ -67,22 +49,26 @@ def main() -> None:
             for line in handle:
                 row = json.loads(line)
                 uuid = row.get("filing_uuid")
-                if uuid not in wanted or uuid in found:
-                    continue
-                refs = bill_refs(filing_text(row), known)
-                if refs:
-                    found[uuid] = refs
+                if uuid in wanted:
+                    texts[uuid] = filing_text(row)
 
+    accepted, review = {}, {}
     for filing in snapshot["filings"]:
         uuid = filing["uuid"]
-        if uuid in found:
-            continue
-        refs = bill_refs(filing.get("excerpt") or "", known)
-        if refs:
-            found[uuid] = refs
+        prior = {}
+        if uuid not in texts:
+            # Never replace full-text identifiers with a partial excerpt.
+            prior = dict.fromkeys(filing.get("bills", saved.get(uuid, [])))
+            prior.update(held.get(uuid, {}))
+        refs = review_refs(texts.get(uuid, filing.get("excerpt")), known, filing["posted"], filing["periodId"], prior)
+        if any(not reason for reason in refs.values()):
+            accepted[uuid] = [slug for slug, reason in refs.items() if not reason]
+        if any(refs.values()):
+            review[uuid] = {slug: reason for slug, reason in refs.items() if reason}
 
-    OUT.write_text(json.dumps(found, indent=2, sort_keys=True) + "\n")
-    print(f"wrote {len(found)} filings with bill references to {OUT}")
+    for path, data in [(OUT, accepted), (HELD, review)]:
+        path.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")
+        print(f"wrote {len(data)} filings to {path}")
 
 
 if __name__ == "__main__":

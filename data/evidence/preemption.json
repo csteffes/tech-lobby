@@ -416,7 +416,8 @@
           "date": "2025-05-08",
           "kind": "news"
         }
-      ]
+      ],
+      "sourceType": "Testimony via transcript"
     },
     {
       "entity": "anthropic",
@@ -436,7 +437,8 @@
           "date": "2025-10-21",
           "kind": "primary"
         }
-      ]
+      ],
+      "proposal": "state-ai-moratorium"
     },
     {
       "entity": "iti",
@@ -456,7 +458,8 @@
           "date": "2025-05-21",
           "kind": "primary"
         }
-      ]
+      ],
+      "proposal": "state-ai-moratorium"
     },
     {
       "entity": "netchoice",
@@ -476,7 +479,8 @@
           "date": "2025-06",
           "kind": "primary"
         }
-      ]
+      ],
+      "proposal": "state-ai-moratorium"
     },
     {
       "entity": "siia",
@@ -496,7 +500,8 @@
           "date": "2025",
           "kind": "primary"
         }
-      ]
+      ],
+      "proposal": "state-ai-moratorium"
     },
     {
       "entity": "business-moratorium-signers",
@@ -516,7 +521,9 @@
           "date": "2025-06-27",
           "kind": "primary"
         }
-      ]
+      ],
+      "sourceType": "Signed letter",
+      "proposal": "state-ai-moratorium"
     },
     {
       "entity": "state-attorneys-general",
@@ -536,7 +543,9 @@
           "date": "2025-05-16",
           "kind": "primary"
         }
-      ]
+      ],
+      "sourceType": "Signed letter",
+      "proposal": "state-ai-moratorium"
     },
     {
       "entity": "state-attorneys-general",
@@ -556,7 +565,8 @@
           "date": "2025-11-25",
           "kind": "primary"
         }
-      ]
+      ],
+      "sourceType": "Signed letter"
     },
     {
       "entity": "republican-governors",
@@ -576,7 +586,9 @@
           "date": "2025-06-27",
           "kind": "primary"
         }
-      ]
+      ],
+      "sourceType": "Signed letter",
+      "proposal": "state-ai-moratorium"
     },
     {
       "entity": "sarah-huckabee-sanders",
@@ -596,7 +608,8 @@
           "date": "2025-06-27",
           "kind": "primary"
         }
-      ]
+      ],
+      "proposal": "state-ai-moratorium"
     },
     {
       "entity": "encode",
@@ -616,7 +629,9 @@
           "date": "2025-06-30",
           "kind": "primary"
         }
-      ]
+      ],
+      "sourceType": "Signed letter",
+      "proposal": "state-ai-moratorium"
     },
     {
       "entity": "ari",
@@ -636,7 +651,8 @@
           "date": "2025-07-01",
           "kind": "primary"
         }
-      ]
+      ],
+      "proposal": "state-ai-moratorium"
     },
     {
       "entity": "marsha-blackburn",
@@ -656,7 +672,8 @@
           "date": "2025-07-01",
           "kind": "primary"
         }
-      ]
+      ],
+      "proposal": "state-ai-moratorium"
     },
     {
       "entity": "marsha-blackburn",
@@ -676,12 +693,13 @@
           "date": "2025-07-07",
           "kind": "primary"
         }
-      ]
+      ],
+      "proposal": "state-ai-moratorium"
     },
     {
       "entity": "ted-cruz",
       "issue": "preemption",
-      "stance": "support",
+      "stance": "mixed",
       "date": "2025-06",
       "summary": "Cruz's office said in early June that his proposal aimed to prevent states from regulating AI in a way his office compared with EU-style rules. Ars Technica reported that Cruz later joined the vote against the provision.",
       "quote": "Cruz's office said in early June that his proposal aimed to prevent states \"from strangling AI deployment with EU-style regulation.\"",
@@ -696,7 +714,8 @@
           "date": "2025-07-01",
           "kind": "news"
         }
-      ]
+      ],
+      "proposal": "state-ai-moratorium"
     },
     {
       "entity": "maria-cantwell",
@@ -716,7 +735,8 @@
           "date": "2025-07-01",
           "kind": "primary"
         }
-      ]
+      ],
+      "proposal": "state-ai-moratorium"
     },
     {
       "entity": "marjorie-taylor-greene",
@@ -736,7 +756,8 @@
           "date": "2025-06-04",
           "kind": "news"
         }
-      ]
+      ],
+      "proposal": "state-ai-moratorium"
     },
     {
       "entity": "ron-desantis",
@@ -776,7 +797,8 @@
           "date": "2023-05-16",
           "kind": "news"
         }
-      ]
+      ],
+      "sourceType": "Testimony via transcript"
     },
     {
       "entity": "sam-altman",
@@ -796,7 +818,8 @@
           "date": "2025-05-08",
           "kind": "news"
         }
-      ]
+      ],
+      "sourceType": "Testimony via transcript"
     },
     {
       "entity": "white-house",

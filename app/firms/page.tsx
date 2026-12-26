@@ -36,7 +36,7 @@ async function FirmsContent({ searchParams }: Props) {
     firm.income == null ? total : (total ?? 0) + firm.income, null);
   const link = (field: string, value: string) => withQuery("/firms", { ...filters, [field]: value });
   const windows = [["quarter", "One quarter"], ["all", `Since ${snapshot.periods[0]?.label}`]];
-  if (directoryPeriods(period, "trailing4").length) windows.push(["trailing4", "Trailing 4 quarters"]);
+  if (directoryPeriods(period, "trailing4").length) windows.push(["trailing4", "Last 4 quarters"]);
 
   return (
     <main className="page-shell gap-5">
@@ -47,11 +47,11 @@ async function FirmsContent({ searchParams }: Props) {
       </PageHeading>
       <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
         <FilterSelect label="Clients" value={scope} options={[
-          ["tech-company", "Tech & venture firms"], ["tech-association", "Tech trade groups"],
+          ["tech-company", "Tech"], ["tech-association", "Trade groups"],
           ["tech-all", "Tech + trade groups"], ["all", "All organizations"],
         ].map(([value, label]) => ({ value, label, href: link("scope", value) }))} />
         <FilterSelect label="Contact" value={chamber} options={[
-          ["any", "Any branch"], ["congress", "Congress"], ["house", "House"], ["senate", "Senate"],
+          ["any", "All contacts"], ["congress", "Congress"], ["house", "House"], ["senate", "Senate"],
         ].map(([value, label]) => ({ value, label, href: link("chamber", value) }))} />
         <FilterSelect label="Ending quarter" value={period} options={[...snapshot.periods].reverse().map((item) => ({
           value: item.id, label: item.label, href: link("period", item.id),

@@ -1,4 +1,4 @@
-import { billSearchKey } from "@/lib/bill-search";
+import { billSearchKey, billMatchesQuery } from "@/lib/bill-search";
 import { bills, legislators, stageLabel } from "@/lib/congress";
 import { issues } from "@/lib/evidence";
 import { firmsForScope } from "@/lib/firms";
@@ -81,7 +81,7 @@ export function searchSite(query: string, limitPerType = 6): SearchGroup[] {
     }));
 
   const billHits: SearchHit[] = bills
-    .filter((bill) => bill.slug.startsWith(billKey) || includes(`${bill.label} ${bill.title} ${bill.number} ${bill.slug}`, needle))
+    .filter((bill) => billMatchesQuery(bill, needle))
     .sort((a, b) => Number(b.slug === billKey || b.number === needle) - Number(a.slug === billKey || a.number === needle))
     .slice(0, limitPerType)
     .map((bill) => ({

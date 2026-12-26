@@ -11,6 +11,7 @@ const GROUPS = [
   {
     title: "Policy",
     items: [
+      { href: "/feed", title: "AI policy feed", text: "Follow the latest filings, bills, votes and policy decisions." },
       { href: "/compare", title: "Compare positions", text: "See where organizations disagree and read their statements." },
       { href: "/objectives", title: "Objectives and outcomes", text: "Compare requests with the decisions that followed." },
       { href: "/timelines", title: "Position histories", text: "Trace how companies changed their positions." },
@@ -28,7 +29,7 @@ const GROUPS = [
     title: "Relationships",
     items: [
       { href: "/nonprofits", title: "Nonprofit funding", text: "See who funds nonprofits and explore their lobbying and political activity." },
-      { href: "/network", title: "Influence network", text: "Explore funding, membership and employment ties." },
+      { href: "/network", title: "Follow the money", text: "Compare funding behind two PACs in the same race and explore the influence network." },
       { href: "/door", title: "Revolving door", text: "Track moves between government and the AI industry." },
     ],
   },

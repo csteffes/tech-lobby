@@ -1,5 +1,5 @@
 const AI_MATCH =
-  /artificial intelligence|machine learning|generative ai|large language models?|foundation models?|\bAI\b/gi;
+  /artificial intelligence|machine learning|generative ai|large language models?|foundation models?|\bllms?\b|\bAI\b/gi;
 
 export type ExcerptPart = { text: string; match: boolean };
 

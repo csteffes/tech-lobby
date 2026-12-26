@@ -1,3 +1,4 @@
+import { formatDateShort } from "@/lib/format";
 import { Suspense } from "react";
 import { PageHeading } from "@/components/ui-bits";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -43,7 +44,7 @@ async function MethodContent({
     <main className="page-shell gap-6">
       <PageHeading title="How we count">
         We use federal lobbying reports from <a href={snapshot.sourceUrl} className="text-primary underline underline-offset-2">LDA.gov</a>
-        {snapshot.retrievedAt ? `, retrieved ${snapshot.retrievedAt}` : ""}. Each total covers all issues in the report.
+        {snapshot.retrievedAt ? `, retrieved ${formatDateShort(snapshot.retrievedAt)}` : ""}. Each total covers all issues in the report.
       </PageHeading>
 
       <Card className="max-w-3xl">
@@ -69,7 +70,7 @@ async function MethodContent({
           </p>
           <p>
             Chamber filters select organizations by contact and keep their full quarterly total.
-            Filing counts include only disclosures that meet the filter. Trends counts organizations with positive totals.
+            Filing counts include only disclosures that meet the filter. Trends distinguishes all filers from those with positive totals.
           </p>
         </CardContent>
       </Card>
@@ -90,9 +91,11 @@ async function MethodContent({
           <p>
             Lobbied searches the specific-issue text and keeps a filing when
             that text mentions artificial intelligence, machine learning, generative AI,
-            large language models, foundation models, or the standalone term AI. The
+            large language models (LLM or LLMs), foundation models, or the standalone term AI. The
             dollar figure attached to the organization is its reconciled quarterly total
-            on those AI-matched filings.
+            on those AI-matched filings. A mention in the client description alone does not qualify.
+            We checked the full issue text for Q3 2026. Earlier excerpts may omit the match, so each
+            record links to the original report.
           </p>
         </CardContent>
       </Card>
@@ -132,7 +135,7 @@ async function MethodContent({
         </CardHeader>
         <CardContent className="space-y-3 text-sm leading-6 text-muted-foreground">
           <p>
-            Tech on the homepage covers technology companies and venture firms, the same group labeled Tech &amp; VC in the directory.
+            Tech on the homepage covers technology companies and venture firms, the same group labeled Tech in the directory.
             All organizations also includes trade groups, other businesses, universities and nonprofits.
             The directory lets you explore tech trade groups separately or alongside tech companies and venture firms.
           </p>
@@ -183,11 +186,13 @@ async function MethodContent({
         </CardHeader>
         <CardContent className="space-y-3 text-sm leading-6 text-muted-foreground">
           <p>
-            Campaign figures come from Federal Election Commission bulk files for the 2025–2026 cycle. Super PAC
+            Campaign figures come from Federal Election Commission bulk files for the 2025–26 cycle. Super PAC
             independent expenditures drop filings that a later amendment replaced. Transfers between tracked
-            committees are shown once and are not added again when the receiving committee spends the money.
-            Corporate PAC gifts to candidates, contributions by people who list a company as employer, and
-            contributions by named executives are reported separately from each other and from lobbying totals.
+            committees are identified by FEC committee ID and excluded from outside receipts. The cash figure
+            is the closing balance at the end of the reporting period in the{" "}
+            <a className="text-primary" href="https://www.fec.gov/campaign-finance-data/pac-and-party-summary-file-description/">FEC committee summary</a>.
+            We report PAC contributions separately from lobbying. Employee totals may include named executives,
+            so adding the two categories would double count gifts.
           </p>
           <p>
             A committee&apos;s summary total and the sum of its itemized records can differ. When they do, the

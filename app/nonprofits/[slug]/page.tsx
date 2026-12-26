@@ -1,3 +1,4 @@
+import { researchMetadata } from "@/lib/research-card";
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -22,13 +23,8 @@ export function generateStaticParams() {
   return nonprofits.map(({ slug }) => ({ slug }));
 }
 
-export async function generateMetadata({ params }: Props) {
-  const org = nonprofitBySlug((await params).slug);
-  if (!org) notFound();
-  return {
-    title: org.name + " · Nonprofit funding · Lobbied",
-    description: "Funding disclosures, federal lobbying and political activity for " + org.name + ".",
-  };
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  return researchMetadata("nonprofits", (await params).slug);
 }
 
 export default function Profile(props: Props) {
@@ -69,7 +65,7 @@ async function ProfileContent({ params, searchParams }: Props) {
             <a href="#lobbying" className="home-link md:hidden">AI lobbying ↓</a>
             <a href="#election" className="home-link">Campaign records ↓</a>
             {companyBySlug(slug) && (
-              <Link className="home-link" href={"/companies/" + slug + "?window=all&chamber=any"}>Lobbying trends →</Link>
+              <Link className="home-link" href={"/companies/" + slug + "?window=all&chamber=any"}>Lobbying trends · all years →</Link>
             )}
           </div>
         </div>

@@ -1,17 +1,40 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type ReactNode } from "react";
-import { ChartNoAxesColumn, TableProperties } from "lucide-react";
+import { ExactValue } from "@/components/exact-value";
+import { useId, useState, type ReactNode } from "react";
+import { ChartNoAxesColumn, TableProperties, ChevronDown, SlidersHorizontal } from "lucide-react";
 import "./dashboard.css";
 
 type Metric = { label: string; value: string | number; detail?: string };
 
-export function Dashboard({ context, metrics, children }: {
+export function DirectoryTools({ search, count, label, children }: {
+  search: ReactNode; count: number; label: string; children: ReactNode;
+}) {
+  const [open, setOpen] = useState(false);
+  const id = useId();
+  return (
+    <div className="directory-tools">
+      {search}
+      <button type="button" className="directory-switch" aria-expanded={open}
+        aria-controls={id} onClick={() => setOpen(!open)}>
+        <SlidersHorizontal size={15} aria-hidden /> Filters{count ? ' (' + count + ')' : ''}
+      </button>
+      <div id={id} role="group" aria-label={label} className="directory-options min-w-0" data-open={open}>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+export function Dashboard({ context, metrics, children, chartLabel = "Explore charts" }: {
+  chartLabel?: string;
   context: ReactNode;
   metrics: Metric[];
   children: ReactNode;
 }) {
+  const [open, setOpen] = useState(false);
+  const id = useId();
   return (
     <section className="dash" aria-label="Dashboard">
       <div className="dash-context" aria-live="polite">{context}</div>
@@ -19,11 +42,13 @@ export function Dashboard({ context, metrics, children }: {
         {metrics.map(({ label, value, detail }) => (
           <div key={label}>
             <dt>{label}</dt>
-            <dd title={detail}>{value}{detail && <span className="sr-only"> ({detail})</span>}</dd>
+            <dd>{detail ? <ExactValue detail={detail}>{value}</ExactValue> : value}</dd>
           </div>
         ))}
       </dl>
-      <div className="dash-plots">{children}</div>
+      <button type="button" className="dash-expand" aria-expanded={open} aria-controls={id}
+        onClick={() => setOpen(!open)}>{chartLabel}<ChevronDown size={17} aria-hidden /></button>
+      <div id={id} className="dash-plots">{children}</div>
     </section>
   );
 }
@@ -96,11 +121,11 @@ export function Ranking({ title, unit, rows, empty, max }: {
               }} />
             </span>
             <strong>{row.display ?? row.value.toLocaleString("en-US")}</strong>
+            <span className="sr-only"> · {row.detail}</span>
           </>;
           const props = {
             className: "dash-rank",
             "data-tip": row.detail,
-            "aria-label": `${row.name}, ${row.detail}`,
           };
           return <li key={row.key}>
             {row.href ? <Link {...props} href={row.href}>{content}</Link> :

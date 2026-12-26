@@ -13,6 +13,7 @@ export function BillFilings({ filings }: { filings: Filing[] }) {
           <li key={f.uuid}>
             {periodLabel(f.periodId)} · {isOutsideFirmFiling(f) ? "Outside firm" : "In-house"} ·{" "}
             <SourceLink href={f.documentUrl}>{f.registrantName}</SourceLink>
+            {f.clientName !== f.registrantName && f.clientName !== f.companyName && <> · Filed for {f.clientName}</>}
           </li>
         ))}
       </ul>

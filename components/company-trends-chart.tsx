@@ -259,7 +259,7 @@ export function CompanyTrendsChart({
             <Link href={withQuery(`/companies/${company.slug}`, { period: activePeriod?.id, scope, chamber })}
               className="font-medium text-primary hover:underline">{company.name}</Link>
             {" · "}{point?.reported ? formatMoney(point.amount) : "No matching filing"}
-            {point?.qoqPct != null ? <> · <Delta pct={point.qoqPct} /> QoQ</> : null}
+            {point?.qoqPct != null && activeIdx > 0 ? <> · <Delta pct={point.qoqPct} /> vs {periods[activeIdx - 1].label}</> : null}
           </p>
         ) : null}
       </div>

@@ -1,21 +1,12 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
+import { followKey, parseFollows, type Follow } from "@/lib/watchlist";
+
+export type { Follow } from "@/lib/watchlist";
 
 const KEY = "congress-tracker-follows";
 const EVENT = "congress-tracker-follows-changed";
-
-export type Follow = { kind: string; slug: string; name: string };
-
-function read(): Follow[] {
-  try {
-    const raw = localStorage.getItem(KEY);
-    const parsed = raw ? JSON.parse(raw) : [];
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
-}
 
 function subscribe(callback: () => void) {
   window.addEventListener(EVENT, callback);
@@ -26,43 +17,52 @@ function subscribe(callback: () => void) {
   };
 }
 
-let snapshotCache = "[]";
 function getSnapshot() {
-  const raw = localStorage.getItem(KEY) ?? "[]";
-  if (raw !== snapshotCache) snapshotCache = raw;
-  return snapshotCache;
-}
-
-export function useFollows(): Follow[] {
-  const raw = useSyncExternalStore(subscribe, getSnapshot, () => "[]");
   try {
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
+    return localStorage.getItem(KEY) ?? "[]";
   } catch {
-    return [];
+    return "[]";
   }
 }
 
-export function FollowButton({ kind, slug, name }: Follow) {
+export function useFollows() {
+  const raw = useSyncExternalStore(subscribe, getSnapshot, () => "[]");
+  return useMemo(() => parseFollows(raw), [raw]);
+}
+
+export function FollowButton({ kind, slug, name, href, compact = false }: Follow & { compact?: boolean }) {
   const follows = useFollows();
-  const on = follows.some((f) => f.kind === kind && f.slug === slug);
+  const [failed, setFailed] = useState(false);
+  const key = followKey({ kind, slug });
+  const on = follows.some((f) => followKey(f) === key);
+  function toggle() {
+    try {
+      const current = parseFollows(getSnapshot());
+      const next = current.some((f) => followKey(f) === key)
+        ? current.filter((f) => followKey(f) !== key)
+        : [...current, { kind, slug, name, href }];
+      localStorage.setItem(KEY, JSON.stringify(next));
+      window.dispatchEvent(new Event(EVENT));
+      setFailed(false);
+    } catch {
+      setFailed(true);
+    }
+  }
   return (
-    <button
-      type="button"
-      aria-pressed={on}
-      onClick={() => {
-        const current = read();
-        const next = on ? current.filter((f) => !(f.kind === kind && f.slug === slug)) : [...current, { kind, slug, name }];
-        localStorage.setItem(KEY, JSON.stringify(next));
-        window.dispatchEvent(new Event(EVENT));
-      }}
-      className={
-        on
-          ? "rounded-md border border-foreground bg-foreground px-2.5 py-1 text-xs font-semibold text-background"
-          : "rounded-md border border-border px-2.5 py-1 text-xs font-semibold hover:border-foreground/40"
-      }
-    >
-      {on ? "Following" : "Follow"}
-    </button>
+    <>
+      <button
+        type="button"
+        aria-pressed={on}
+        aria-label={(on ? "Unfollow " : "Follow ") + name}
+        title={on ? "Unfollow " + name : undefined}
+        onClick={toggle}
+        className={compact
+          ? "text-left text-[13px] font-medium text-primary hover:underline pointer-coarse:min-h-11"
+          : "shrink-0 rounded-md border px-2.5 py-1 text-xs font-semibold hover:border-foreground/40 aria-pressed:border-foreground aria-pressed:bg-foreground aria-pressed:text-background"}
+      >
+        {on ? "Following" : "Follow"}{compact && " " + name}
+      </button>
+      {failed && <span role="alert" className="text-xs">This browser blocked watchlist storage.</span>}
+    </>
   );
 }

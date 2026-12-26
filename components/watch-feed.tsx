@@ -1,71 +1,55 @@
 "use client";
 
 import Link from "next/link";
+import { FeedList } from "@/components/feed-list";
 import { FollowButton, useFollows } from "@/components/follow-button";
+import { followKey, savedHref, type Follow } from "@/lib/watchlist";
 
-export type WatchItem = {
-  id: string;
-  date: string;
-  title: string;
-  summary: string;
-  href: string;
-  keys: string[];
-};
-
-export function WatchFeed({ items, suggestions }: { items: WatchItem[]; suggestions: { kind: string; slug: string; name: string }[] }) {
+export function WatchFeed({ suggestions, overrides }: { suggestions: Follow[]; overrides: Record<string, string> }) {
   const follows = useFollows();
-  const keys = new Set(follows.map((f) => `${f.kind}:${f.slug}`));
-  const matched = items.filter((item) => item.keys.some((k) => keys.has(k)));
+  const keys = new Set(follows.map(followKey));
+  const available = suggestions.filter((s) => !keys.has(followKey(s)));
+  const profiles = (entries: Follow[]) => (
+    <ul className="mt-3 flex flex-wrap gap-2">
+      {entries.map((entry) => (
+        <li key={followKey(entry)} className="flex max-w-full items-center gap-2 rounded-md border px-2.5 py-1.5 text-sm">
+          <Link href={savedHref(entry, overrides)} className="min-w-0 font-medium text-primary hover:underline wrap-anywhere">
+            {entry.name}
+          </Link>
+          <FollowButton {...entry} />
+        </li>
+      ))}
+    </ul>
+  );
 
   return (
-    <div className="space-y-6">
-      <section className="space-y-2">
-        <h2 className="font-heading text-xl font-extrabold">Following</h2>
-        {follows.length === 0 ? (
-          <p className="text-sm text-muted-foreground">Nothing followed yet. Follow an organization, bill, issue or provision and its developments appear here.</p>
-        ) : (
-          <ul className="flex flex-wrap gap-2">
-            {follows.map((f) => (
-              <li key={`${f.kind}:${f.slug}`} className="flex items-center gap-2 rounded-md border px-2 py-1 text-sm">
-                <span>{f.name}</span>
-                <FollowButton {...f} />
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
-
-      <section className="space-y-2">
-        <h2 className="font-heading text-xl font-extrabold">Add</h2>
-        <ul className="flex flex-wrap gap-2">
-          {suggestions
-            .filter((s) => !keys.has(`${s.kind}:${s.slug}`))
-            .map((s) => (
-              <li key={`${s.kind}:${s.slug}`} className="flex items-center gap-2 rounded-md border px-2 py-1 text-sm">
-                <span>{s.name}</span>
-                <FollowButton {...s} />
-              </li>
-            ))}
-        </ul>
-      </section>
-
-      <section className="space-y-2">
-        <h2 className="font-heading text-xl font-extrabold">Developments</h2>
-        {follows.length > 0 && matched.length === 0 ? (
-          <p className="text-sm text-muted-foreground">No recorded developments match what you follow.</p>
-        ) : null}
-        <ul className="divide-y rounded-xl border">
-          {matched.slice(0, 100).map((item) => (
-            <li key={item.id} className="px-4 py-3">
-              <p className="text-xs text-muted-foreground">{item.date}</p>
-              <Link href={item.href} className="text-sm font-semibold underline-offset-2 hover:underline">
-                {item.title}
-              </Link>
-              <p className="text-sm text-muted-foreground">{item.summary}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
+    <div className="mt-5 space-y-6">
+      {follows.length ? (
+        <>
+          <details open={follows.length <= 5}>
+            <summary className="w-fit cursor-pointer font-semibold">Following ({follows.length})</summary>
+            {profiles(follows)}
+          </details>
+          <section aria-labelledby="watch-updates">
+            <h2 id="watch-updates" className="font-heading text-xl font-extrabold">Latest updates</h2>
+            <p className="mt-1 text-[13px] text-muted-foreground">Member updates include sponsorships, cosponsorships, selected votes and tracked independent spending.</p>
+            <FeedList watch />
+          </section>
+        </>
+      ) : (
+        <p className="border-y py-4 text-sm">Follow a company, member of Congress, bill, issue or provision to see its updates here.</p>
+      )}
+      {available.length > 0 && (
+        <details open={!follows.length} className="border-t pt-4">
+          <summary className="w-fit cursor-pointer font-semibold">Suggested follows</summary>
+          {profiles(available)}
+        </details>
+      )}
+      <nav className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-primary" aria-label="Find more to follow">
+        <Link className="hover:underline" href="/companies">Browse companies</Link>
+        <Link className="hover:underline" href="/people">Browse Congress</Link>
+        <Link className="hover:underline" href="/bills">Browse bills</Link>
+      </nav>
     </div>
   );
 }

@@ -35,6 +35,28 @@
           "date": "2025-01-13",
           "kind": "primary"
         }
+      ],
+      "proposal": "ai-diffusion-rule"
+    },
+    {
+      "entity": "nvidia",
+      "issue": "export-controls",
+      "proposal": "ai-diffusion-rule",
+      "stance": "oppose",
+      "date": "2025-01-13",
+      "summary": "Nvidia opposed the AI Diffusion Rule, arguing that restrictions on widely available technology would weaken U.S. competitiveness.",
+      "quote": "the new Biden rules would only weaken America’s global competitiveness",
+      "speaker": "Ned Finkle",
+      "target": "AI Diffusion Rule",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://blogs.nvidia.com/blog/ai-policy/",
+          "title": "Statement on the AI Diffusion Rule",
+          "publisher": "Nvidia",
+          "date": "2025-01-13",
+          "kind": "primary"
+        }
       ]
     },
     {
@@ -55,7 +77,8 @@
           "date": "2025-01-05",
           "kind": "primary"
         }
-      ]
+      ],
+      "proposal": "ai-diffusion-rule"
     },
     {
       "entity": "microsoft",
@@ -75,7 +98,8 @@
           "date": "2025-02-27",
           "kind": "primary"
         }
-      ]
+      ],
+      "proposal": "ai-diffusion-rule"
     },
     {
       "entity": "openai",
@@ -102,18 +126,18 @@
       "issue": "export-controls",
       "stance": "conditional",
       "date": "2025-03-13",
-      "summary": "TechCrunch reported that Google's AI Action Plan proposal called for balanced export controls and said Biden-era rules could burden U.S. cloud providers. Google's own PDF was not retrieved in this session.",
-      "quote": "protect national security while enabling U.S. exports and global business operations",
+      "summary": "Google supported export controls for national security and warned that the AI Diffusion Rule could place disproportionate burdens on U.S. cloud providers.",
+      "quote": "Export controls can play an important role in supporting national security",
       "speaker": null,
       "target": "OSTP AI Action Plan RFI",
-      "confidence": "reported",
+      "confidence": "verified",
       "sources": [
         {
-          "url": "https://techcrunch.com/2025/03/13/google-calls-for-weakened-copyright-and-export-rules-in-ai-policy-proposal/",
-          "title": "Google calls for weakened copyright and export rules in AI policy proposal",
-          "publisher": "TechCrunch",
+          "url": "https://files.nitrd.gov/90-fr-9088/Google-RFI-2025.pdf#page=4",
+          "title": "AI Action Plan response, pp. 3–4",
+          "publisher": "Google",
           "date": "2025-03-13",
-          "kind": "news"
+          "kind": "primary"
         }
       ]
     },
@@ -155,7 +179,8 @@
           "date": "2025-04-15",
           "kind": "primary"
         }
-      ]
+      ],
+      "proposal": "ai-diffusion-rule"
     },
     {
       "entity": "anthropic",
@@ -182,14 +207,15 @@
           "date": "2025-04-30",
           "kind": "primary"
         }
-      ]
+      ],
+      "proposal": "ai-diffusion-rule"
     },
     {
       "entity": "nvidia",
       "issue": "export-controls",
       "stance": "oppose",
       "date": "2025-05-07",
-      "summary": "After the diffusion rule was rescinded, Nvidia welcomed the administration's change in AI export policy.",
+      "summary": "Nvidia welcomed plans to drop the AI Diffusion Rule. In January, it had argued that the rule would harm innovation and economic growth.",
       "quote": "We welcome the Administration's leadership and new direction on AI policy",
       "speaker": "Nvidia spokesperson",
       "target": "AI Diffusion Rule rescission",
@@ -201,8 +227,17 @@
           "publisher": "CNBC",
           "date": "2025-05-07",
           "kind": "news"
+        },
+        {
+          "url": "https://blogs.nvidia.com/blog/ai-policy/",
+          "title": "Statement on the AI Diffusion Rule",
+          "publisher": "Nvidia",
+          "date": "2025-01-13",
+          "kind": "primary"
         }
-      ]
+      ],
+      "sourceType": "Quoted statement in reporting",
+      "proposal": "ai-diffusion-rule"
     },
     {
       "entity": "amd",
@@ -222,7 +257,8 @@
           "date": "2025-04-15",
           "kind": "primary"
         }
-      ]
+      ],
+      "proposal": "mi308-licenses"
     },
     {
       "entity": "amd",
@@ -242,7 +278,9 @@
           "date": "2025-07-15",
           "kind": "news"
         }
-      ]
+      ],
+      "sourceType": "Quoted statement in reporting",
+      "proposal": "mi308-licenses"
     },
     {
       "entity": "nvidia",
@@ -262,14 +300,16 @@
           "date": "2025-09-04",
           "kind": "news"
         }
-      ]
+      ],
+      "sourceType": "Quoted statement in reporting",
+      "proposal": "gain-ai-act"
     },
     {
       "entity": "nvidia",
       "issue": "export-controls",
       "stance": "oppose",
       "date": "2025-09-06",
-      "summary": "Nvidia said GAIN AI addressed a problem that does not exist and would restrict competition.",
+      "summary": "Nvidia said it already served U.S. customers first and argued the bill would restrict competition worldwide.",
       "quote": "We never deprive American customers in order to serve the rest of the world. In trying to solve a problem that does not exist, the proposed bill would restrict competition worldwide in any industry that uses mainstream computing chips.",
       "speaker": "Nvidia statement",
       "target": "GAIN AI Act",
@@ -282,14 +322,16 @@
           "date": "2025-09-06",
           "kind": "news"
         }
-      ]
+      ],
+      "sourceType": "Quoted statement in reporting",
+      "proposal": "gain-ai-act"
     },
     {
       "entity": "microsoft",
       "issue": "export-controls",
       "stance": "support",
       "date": "2025-11-15",
-      "summary": "A Wall Street Journal report reprinted by Mint said Microsoft was supporting legislation to limit Nvidia exports, identified in the article as the Gain AI Act. A Microsoft primary statement was not retrieved.",
+      "summary": "The Wall Street Journal reported that Microsoft backed the bill to prioritize U.S. orders before chipmakers could sell to China and other restricted markets.",
       "quote": "Amazon.com is joining Microsoft in supporting legislation that threatens to further limit Nvidia’s ability to export to China",
       "speaker": null,
       "target": "GAIN AI Act",
@@ -298,18 +340,19 @@
         {
           "url": "https://www.livemint.com/companies/amazon-and-microsoft-back-effort-that-would-restrict-nvidia-s-exports-to-china-11763135985728.html",
           "title": "Amazon and Microsoft back effort that would restrict Nvidia’s exports to China",
-          "publisher": "Mint, reprinting The Wall Street Journal",
+          "publisher": "The Wall Street Journal via Mint",
           "date": "2025-11-15",
           "kind": "news"
         }
-      ]
+      ],
+      "proposal": "gain-ai-act"
     },
     {
       "entity": "amazon",
       "issue": "export-controls",
       "stance": "support",
       "date": "2025-11-15",
-      "summary": "The same reprinted report said Amazon was joining Microsoft in supporting the legislation. The fetched page excerpt does not include Amazon's own statement.",
+      "summary": "The Wall Street Journal reported that Amazon’s cloud division privately told Senate staff it supported the GAIN AI Act.",
       "quote": "Amazon.com is joining Microsoft in supporting legislation that threatens to further limit Nvidia’s ability to export to China",
       "speaker": null,
       "target": "GAIN AI Act",
@@ -318,11 +361,12 @@
         {
           "url": "https://www.livemint.com/companies/amazon-and-microsoft-back-effort-that-would-restrict-nvidia-s-exports-to-china-11763135985728.html",
           "title": "Amazon and Microsoft back effort that would restrict Nvidia’s exports to China",
-          "publisher": "Mint, reprinting The Wall Street Journal",
+          "publisher": "The Wall Street Journal via Mint",
           "date": "2025-11-15",
           "kind": "news"
         }
-      ]
+      ],
+      "proposal": "gain-ai-act"
     },
     {
       "entity": "nvidia",
@@ -342,7 +386,9 @@
           "date": "2026-01-14",
           "kind": "news"
         }
-      ]
+      ],
+      "sourceType": "Quoted statement in reporting",
+      "proposal": "h200-licenses"
     },
     {
       "entity": "anthropic",
@@ -382,7 +428,8 @@
           "date": "2026-02-27",
           "kind": "primary"
         }
-      ]
+      ],
+      "proposal": "chip-security-act"
     },
     {
       "entity": "oracle",
@@ -402,7 +449,8 @@
           "date": "2026-06-03",
           "kind": "primary"
         }
-      ]
+      ],
+      "proposal": "remote-access-security-act"
     },
     {
       "entity": "iti",
@@ -429,14 +477,15 @@
           "date": "2026-09-03",
           "kind": "primary"
         }
-      ]
+      ],
+      "proposal": "chip-security-package"
     },
     {
       "entity": "anthropic",
       "issue": "export-controls",
       "stance": "support",
       "date": "2026-11",
-      "summary": "Dario Amodei's November 2026 essay urged Congress to pass MATCH, AI OVERWATCH, and Chip Security as part of the NDAA. The page dates the essay November 2026 without a day.",
+      "summary": "Dario Amodei urged Congress to include the MATCH, AI OVERWATCH and Chip Security acts in the defense authorization bill.",
       "quote": "which would strengthen chip and semiconductor equipment controls.",
       "speaker": "Dario Amodei",
       "target": "MATCH Act, AI OVERWATCH Act, Chip Security Act",
@@ -449,7 +498,8 @@
           "date": "2026-11",
           "kind": "primary"
         }
-      ]
+      ],
+      "proposal": "chip-security-package"
     },
     {
       "entity": "siia",
@@ -489,7 +539,8 @@
           "date": "2026-12-18",
           "kind": "primary"
         }
-      ]
+      ],
+      "proposal": "chip-security-package"
     }
   ],
   "objectives": [
@@ -535,9 +586,9 @@
       "id": "nvidia-oppose-gain-ai",
       "entity": "nvidia",
       "issue": "export-controls",
-      "request": "Nvidia opposed the GAIN AI Act and said the diffusion rule should not be revived.",
+      "request": "Nvidia opposed the GAIN AI Act, which would have required priority access for U.S. buyers of advanced chips.",
       "date": "2025-09-04",
-      "vehicle": "GAIN AI Act / FY2026 NDAA",
+      "vehicle": "GAIN AI Act in the FY2026 defense bill",
       "recipients": [
         "Congress"
       ],
@@ -545,7 +596,7 @@
       "opponents": [
         "nvidia"
       ],
-      "requestQuote": "The AI Diffusion Rule was a self-defeating policy, based on doomer science fiction, and should not be revived.",
+      "requestQuote": "Our sales to customers worldwide do not deprive U.S. customers of anything",
       "originalText": "This subtitle may be cited as the ``Guaranteeing Access and Innovation for National Artificial Intelligence Act of 2025'' or the ``GAIN AI Act of 2025''.",
       "finalText": null,
       "amendments": [
@@ -556,8 +607,8 @@
       ],
       "textOutcome": "rejected",
       "stage": "law",
-      "outcomeSummary": "GAIN AI was in the Senate-passed FY2026 NDAA and was not in Public Law 119-60. Standalone H.R. 5885 and S. 3150 did not advance past referral.",
-      "causation": "The record shows Nvidia opposed GAIN AI and that GAIN AI was not enacted. It does not show that Nvidia caused that outcome.",
+      "outcomeSummary": "The Senate included the GAIN AI Act in its defense bill. The final defense bill, S. 1071, became Public Law 119-60 on December 18, 2025, without the GAIN AI provision.",
+      "causation": "The record does not establish whether Nvidia influenced the removal of the provision.",
       "confidence": "reported",
       "sources": [
         {
@@ -578,25 +629,27 @@
           "url": "https://www.govinfo.gov/content/pkg/BILLS-119s1071enr/html/BILLS-119s1071enr.htm",
           "title": "S. 1071, NDAA FY2026, enrolled",
           "publisher": "Government Publishing Office",
-          "date": "2025-12-18",
+          "date": null,
           "kind": "primary"
         },
         {
-          "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s1071.xml",
-          "title": "BILLSTATUS S. 1071",
+          "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ60/html/PLAW-119publ60.htm",
+          "title": "Public Law 119-60, FY2026 defense authorization",
           "publisher": "Government Publishing Office",
           "date": "2025-12-18",
           "kind": "primary"
         }
-      ]
+      ],
+      "textSubject": "GAIN AI provision",
+      "stageSubject": "FY2026 defense bill"
     },
     {
       "id": "microsoft-amazon-support-gain-ai",
       "entity": "microsoft",
       "issue": "export-controls",
-      "request": "Reported support for the GAIN AI Act, which would limit certain chip exports.",
+      "request": "The Wall Street Journal reported that Microsoft and Amazon supported the GAIN AI Act, which would prioritize U.S. chip buyers.",
       "date": "2025-11-15",
-      "vehicle": "GAIN AI Act",
+      "vehicle": "GAIN AI Act in the FY2026 defense bill",
       "recipients": [
         "Congress"
       ],
@@ -612,8 +665,8 @@
       "finalText": null,
       "amendments": [],
       "textOutcome": "rejected",
-      "stage": "passed-chamber",
-      "outcomeSummary": "News reporting said Microsoft and Amazon supported GAIN AI. The Senate passed an NDAA containing GAIN AI; the enacted law did not include it.",
+      "stage": "law",
+      "outcomeSummary": "The Senate included the GAIN AI Act in its defense bill. The final defense bill, S. 1071, became Public Law 119-60 on December 18, 2025, without the GAIN AI provision.",
       "causation": "Support is documented only in news reporting. The record does not show that Microsoft or Amazon caused the Senate inclusion or the later omission.",
       "confidence": "reported",
       "sources": [
@@ -635,10 +688,19 @@
           "url": "https://www.govinfo.gov/content/pkg/BILLS-119s1071enr/html/BILLS-119s1071enr.htm",
           "title": "S. 1071, NDAA FY2026, enrolled",
           "publisher": "Government Publishing Office",
+          "date": null,
+          "kind": "primary"
+        },
+        {
+          "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ60/html/PLAW-119publ60.htm",
+          "title": "Public Law 119-60, FY2026 defense authorization",
+          "publisher": "Government Publishing Office",
           "date": "2025-12-18",
           "kind": "primary"
         }
-      ]
+      ],
+      "stageSubject": "FY2026 defense bill",
+      "textSubject": "GAIN AI provision"
     },
     {
       "id": "iti-reject-ndaa-export-amendments",

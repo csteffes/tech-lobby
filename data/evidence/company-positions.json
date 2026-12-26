@@ -185,20 +185,23 @@
       "issue": "evaluation-auditing",
       "stance": "support",
       "date": "2026-10-20",
-      "summary": "OpenAI told Governor Newsom that California should require annual independent compliance audits of frontier developers.",
-      "quote": "California should require annual independent compliance audits to verify that frontier developers comply with their safety 2 1455 3rd Street San Francisco, CA 94158 frameworks and meet their transparency obligations.",
+      "summary": "OpenAI urged California to require annual audits of how frontier labs follow their safety plans and meet transparency rules.",
+      "quote": "California should therefore begin with annual independent compliance audits of safety frameworks and transparency reports",
       "speaker": "Chan Park",
       "target": "California frontier AI rules",
       "confidence": "verified",
       "sources": [
         {
-          "url": "https://cdn.openai.com/pdf/openai-letter-to-governor-newsom-20261020.pdf",
-          "title": "OpenAI letter to Governor Newsom",
+          "url": "https://cdn.openai.com/pdf/openai-letter-to-governor-newsom-20261020.pdf#page=5",
+          "title": "Letter to Gov. Newsom, p. 5",
           "publisher": "OpenAI",
           "date": "2026-10-20",
           "kind": "primary"
         }
-      ]
+      ],
+      "label": "Mandatory",
+      "sourceType": "Company letter",
+      "proposal": "independent-audits"
     },
     {
       "entity": "openai",
@@ -218,7 +221,8 @@
           "date": "2026-05-13",
           "kind": "primary"
         }
-      ]
+      ],
+      "proposal": "kids-online-safety-act"
     },
     {
       "entity": "openai",
@@ -832,15 +836,15 @@
       "issue": "privacy",
       "stance": "support",
       "date": "2025-03-13",
-      "summary": "Google asked the Administration to support a national approach to privacy, citing state-level fragmentation.",
+      "summary": "Google backed a national privacy framework to reduce uncertainty from differing state rules.",
       "quote": "the Administration should support a national approach to privacy",
       "speaker": null,
       "target": "OSTP/NSF AI Action Plan RFI",
       "confidence": "verified",
       "sources": [
         {
-          "url": "https://files.nitrd.gov/90-fr-9088/Google-RFI-2025.pdf",
-          "title": "Google response to the AI Action Plan RFI",
+          "url": "https://files.nitrd.gov/90-fr-9088/Google-RFI-2025.pdf#page=5",
+          "title": "AI Action Plan response, p. 5",
           "publisher": "Google",
           "date": "2025-03-13",
           "kind": "primary"
@@ -870,7 +874,7 @@
     {
       "entity": "google",
       "issue": "evaluation-auditing",
-      "stance": "oppose",
+      "stance": "conditional",
       "date": "2025-03-13",
       "summary": "Google’s Action Plan comment recommended that Commerce and NIST create voluntary technical evaluations for major AI risks.",
       "quote": "creating voluntary technical evaluations for major AI risks",
@@ -885,7 +889,8 @@
           "date": "2025-03-13",
           "kind": "primary"
         }
-      ]
+      ],
+      "label": "Voluntary"
     },
     {
       "entity": "google",
@@ -930,29 +935,32 @@
     {
       "entity": "google",
       "issue": "evaluation-auditing",
-      "stance": "oppose",
+      "stance": "conditional",
       "date": "2026-06-25",
-      "summary": "Google’s June 2026 paper described an independent, federally overseen organization that would verify independent, voluntary audits of the most advanced frontier models.",
-      "quote": "verify independent, voluntary audits, similar to how other critical sectors are managed.",
+      "summary": "Google proposed voluntary audits of safety procedures first. It left room for mandatory audits of frontier models once technical standards mature.",
+      "quote": "AI labs could be required to submit frontier models to substantive audits performed by independent auditors.",
       "speaker": null,
       "target": null,
       "confidence": "verified",
       "sources": [
+        {
+          "url": "https://www.gstatic.com/marketing-cms/2f/c2/2f29fd1c44cfa0e7dd69fea9eec2/a-pragmatic-approach-to-ai-governance-in-america.pdf#page=11",
+          "title": "AI governance paper, p. 11",
+          "publisher": "Google",
+          "date": "2026-06",
+          "kind": "primary"
+        },
         {
           "url": "https://blog.google/company-news/outreach-and-initiatives/public-policy/white-paper-ai-regulation/",
           "title": "Read our white paper on a pragmatic approach to AI governance in America",
           "publisher": "Google",
           "date": "2026-06-25",
           "kind": "primary"
-        },
-        {
-          "url": "https://www.gstatic.com/marketing-cms/2f/c2/2f29fd1c44cfa0e7dd69fea9eec2/a-pragmatic-approach-to-ai-governance-in-america.pdf",
-          "title": "A Pragmatic Approach to AI Governance in America",
-          "publisher": "Google",
-          "date": "2026-06",
-          "kind": "primary"
         }
-      ]
+      ],
+      "label": "Voluntary first",
+      "sourceType": "Company paper",
+      "proposal": "independent-audits"
     },
     {
       "entity": "google",
@@ -1159,7 +1167,8 @@
           "date": "2026-07-24",
           "kind": "primary"
         }
-      ]
+      ],
+      "sourceType": "Signed letter"
     },
     {
       "entity": "microsoft",
@@ -1206,15 +1215,15 @@
       "issue": "privacy",
       "stance": "support",
       "date": "2025-03",
-      "summary": "Microsoft said it has advocated for a comprehensive federal privacy law since 2005.",
-      "quote": "Microsoft has advocated for a comprehensive federal privacy law since 2005",
+      "summary": "Microsoft called for Congress to pass a comprehensive privacy law giving consumers rights over their personal information.",
+      "quote": "it is critical that Congress pass a comprehensive federal privacy law.",
       "speaker": null,
       "target": "OSTP/NSF AI Action Plan RFI",
       "confidence": "verified",
       "sources": [
         {
-          "url": "https://files.nitrd.gov/90-fr-9088/Microsoft-AI-RFI-2025.pdf",
-          "title": "Microsoft comments on the AI Action Plan RFI",
+          "url": "https://files.nitrd.gov/90-fr-9088/Microsoft-AI-RFI-2025.pdf#page=8",
+          "title": "AI Action Plan response, p. 8",
           "publisher": "Microsoft",
           "date": "2025-03",
           "kind": "primary"
@@ -1266,7 +1275,7 @@
       "issue": "open-source",
       "stance": "support",
       "date": "2026-07-24",
-      "summary": "Microsoft published an open-weights letter, which it hosts, saying the response to misuse risk is not to prohibit open weights.",
+      "summary": "Microsoft signed a joint letter urging policymakers to address misuse risks without prohibiting open-weight models.",
       "quote": "the right response to this risk is not to prohibit open weights.",
       "speaker": null,
       "target": "Open Weights and American AI Leadership letter",
@@ -1286,7 +1295,8 @@
           "date": "2026-07-24",
           "kind": "primary"
         }
-      ]
+      ],
+      "sourceType": "Signed letter"
     },
     {
       "entity": "microsoft",
@@ -1451,7 +1461,7 @@
     {
       "entity": "amazon",
       "issue": "evaluation-auditing",
-      "stance": "oppose",
+      "stance": "conditional",
       "date": "2025-03",
       "summary": "Amazon recommended that the administration keep government capacity to evaluate advanced models for national security risks with the private sector on a voluntary basis.",
       "quote": "collaborate with the private sector on a voluntary basis to evaluate advanced models for potential national security risks.",
@@ -1466,7 +1476,8 @@
           "date": "2025-03",
           "kind": "primary"
         }
-      ]
+      ],
+      "label": "Voluntary"
     },
     {
       "entity": "amazon",
@@ -1626,14 +1637,15 @@
           "date": "2026-07-24",
           "kind": "primary"
         }
-      ]
+      ],
+      "sourceType": "Signed letter"
     },
     {
       "entity": "nvidia",
       "issue": "open-source",
       "stance": "support",
       "date": "2026-07-24",
-      "summary": "NVIDIA’s open-weights paper, matching the July 2026 letter text, said policymakers should avoid premature restrictions on open models.",
+      "summary": "Nvidia signed a joint letter urging policymakers to avoid premature restrictions on open-weight models.",
       "quote": "keeping the frontier plural by avoiding premature restrictions on open models that stifle competition or drive innovation overseas.",
       "speaker": null,
       "target": "Open Weights and American AI Leadership",
@@ -1646,7 +1658,8 @@
           "date": "2026-07-24",
           "kind": "primary"
         }
-      ]
+      ],
+      "sourceType": "Signed letter"
     },
     {
       "entity": "nvidia",
@@ -1766,7 +1779,8 @@
           "date": "2026-07-24",
           "kind": "primary"
         }
-      ]
+      ],
+      "sourceType": "Signed letter"
     },
     {
       "entity": "ibm",
@@ -1826,7 +1840,8 @@
           "date": "2025-02-28",
           "kind": "primary"
         }
-      ]
+      ],
+      "proposal": "independent-audits"
     },
     {
       "entity": "ibm",
@@ -1886,7 +1901,8 @@
           "date": "2026-07-24",
           "kind": "primary"
         }
-      ]
+      ],
+      "sourceType": "Signed letter"
     },
     {
       "entity": "xai",
@@ -2013,7 +2029,8 @@
           "date": "2026-07-24",
           "kind": "primary"
         }
-      ]
+      ],
+      "sourceType": "Signed letter"
     },
     {
       "entity": "google",
@@ -2033,7 +2050,8 @@
           "date": "2026-07-24",
           "kind": "primary"
         }
-      ]
+      ],
+      "sourceType": "Signed letter"
     },
     {
       "entity": "openai",
@@ -2053,7 +2071,8 @@
           "date": "2026-07-24",
           "kind": "primary"
         }
-      ]
+      ],
+      "sourceType": "Signed letter"
     },
     {
       "entity": "microsoft",
@@ -2073,7 +2092,8 @@
           "date": "2025-03",
           "kind": "primary"
         }
-      ]
+      ],
+      "review": "The TAKE IT DOWN Act addresses intimate imagery and does not establish a position on chatbot protections for minors."
     }
   ],
   "objectives": [

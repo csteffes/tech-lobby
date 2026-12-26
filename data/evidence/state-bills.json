@@ -265,7 +265,9 @@
      "date": "2024-07-23",
      "kind": "primary"
     }
-   ]
+   ],
+   "sourceType": "Company letter",
+   "proposal": "california-sb-1047"
   },
   {
    "entity": "anthropic",
@@ -285,7 +287,9 @@
      "date": "2024-08-21",
      "kind": "primary"
     }
-   ]
+   ],
+   "sourceType": "Company letter",
+   "proposal": "california-sb-1047"
   },
   {
    "entity": "openai",
@@ -305,7 +309,9 @@
      "date": "2024-08-21",
      "kind": "primary"
     }
-   ]
+   ],
+   "sourceType": "Company letter",
+   "proposal": "california-sb-1047"
   },
   {
    "entity": "meta-platforms",
@@ -325,7 +331,8 @@
      "date": "2024-06-25",
      "kind": "primary"
     }
-   ]
+   ],
+   "sourceType": "Company letter"
   },
   {
    "entity": "y-combinator",
@@ -345,14 +352,15 @@
      "date": "2024-06-20",
      "kind": "primary"
     }
-   ]
+   ],
+   "proposal": "california-sb-1047"
   },
   {
    "entity": "a16z",
    "issue": "safety-requirements",
    "stance": "oppose",
    "date": "2024-07-01",
-   "summary": "Senator Wiener wrote to Y Combinator and a16z responding to statements those organizations had made about SB 1047. The a16z statement itself was not retrieved in this review.",
+   "summary": "Senator Wiener described a16z’s objections to SB 1047 in his response to the firm and Y Combinator.",
    "quote": null,
    "speaker": "Scott Wiener",
    "target": "California SB 1047",
@@ -365,7 +373,9 @@
      "date": "2024-07-01",
      "kind": "primary"
     }
-   ]
+   ],
+   "sourceType": "Legislator’s response",
+   "proposal": "california-sb-1047"
   },
   {
    "entity": "scott-wiener",
@@ -385,7 +395,8 @@
      "date": "2024-08-15",
      "kind": "primary"
     }
-   ]
+   ],
+   "proposal": "california-sb-1047"
   },
   {
    "entity": "gavin-newsom",
@@ -405,7 +416,8 @@
      "date": "2024-09-29",
      "kind": "primary"
     }
-   ]
+   ],
+   "proposal": "california-sb-1047"
   },
   {
    "entity": "anthropic",
@@ -425,7 +437,8 @@
      "date": "2025-09-08",
      "kind": "primary"
     }
-   ]
+   ],
+   "proposal": "california-sb-53"
   },
   {
    "entity": "anthropic",
@@ -465,7 +478,8 @@
      "date": "2025-08-12",
      "kind": "primary"
     }
-   ]
+   ],
+   "sourceType": "Company letter"
   },
   {
    "entity": "openai",
@@ -485,7 +499,9 @@
      "date": "2026-10-20",
      "kind": "primary"
     }
-   ]
+   ],
+   "sourceType": "Company letter",
+   "proposal": "independent-audits"
   },
   {
    "entity": "openai",
@@ -505,7 +521,8 @@
      "date": "2026-10-20",
      "kind": "primary"
     }
-   ]
+   ],
+   "sourceType": "Company letter"
   },
   {
    "entity": "chamber-of-progress",
@@ -525,7 +542,9 @@
      "date": "2025-09-11",
      "kind": "primary"
     }
-   ]
+   ],
+   "sourceType": "Committee analysis",
+   "proposal": "california-sb-53"
   },
   {
    "entity": "silicon-valley-leadership-group",
@@ -545,7 +564,9 @@
      "date": "2025-09-11",
      "kind": "primary"
     }
-   ]
+   ],
+   "sourceType": "Committee analysis",
+   "proposal": "california-sb-53"
   },
   {
    "entity": "calchamber",
@@ -565,7 +586,9 @@
      "date": "2025-09-11",
      "kind": "primary"
     }
-   ]
+   ],
+   "sourceType": "Committee analysis",
+   "proposal": "california-sb-53"
   },
   {
    "entity": "ccia",
@@ -585,7 +608,9 @@
      "date": "2025-09-11",
      "kind": "primary"
     }
-   ]
+   ],
+   "sourceType": "Committee analysis",
+   "proposal": "california-sb-53"
   },
   {
    "entity": "technet",
@@ -605,7 +630,9 @@
      "date": "2025-09-11",
      "kind": "primary"
     }
-   ]
+   ],
+   "sourceType": "Committee analysis",
+   "proposal": "california-sb-53"
   },
   {
    "entity": "encode",
@@ -625,7 +652,9 @@
      "date": "2025-09-11",
      "kind": "primary"
     }
-   ]
+   ],
+   "sourceType": "Committee analysis",
+   "proposal": "california-sb-53"
   },
   {
    "entity": "secure-ai-project",
@@ -645,7 +674,9 @@
      "date": "2025-09-11",
      "kind": "primary"
     }
-   ]
+   ],
+   "sourceType": "Committee analysis",
+   "proposal": "california-sb-53"
   },
   {
    "entity": "fli",
@@ -665,7 +696,9 @@
      "date": "2025-09-11",
      "kind": "primary"
     }
-   ]
+   ],
+   "sourceType": "Committee analysis",
+   "proposal": "california-sb-53"
   },
   {
    "entity": "gavin-newsom",
@@ -685,7 +718,8 @@
      "date": "2025-09-29",
      "kind": "primary"
     }
-   ]
+   ],
+   "proposal": "california-sb-53"
   },
   {
    "entity": "kathy-hochul",
@@ -705,7 +739,8 @@
      "date": "2025-12-19",
      "kind": "primary"
     }
-   ]
+   ],
+   "proposal": "new-york-raise-act"
   },
   {
    "entity": "openai",
@@ -725,7 +760,8 @@
      "date": "2026-05-27",
      "kind": "news"
     }
-   ]
+   ],
+   "proposal": "illinois-sb-315"
   },
   {
    "entity": "anthropic",
@@ -745,12 +781,13 @@
      "date": "2026-05-27",
      "kind": "news"
     }
-   ]
+   ],
+   "proposal": "illinois-sb-315"
   },
   {
    "entity": "technet",
    "issue": "evaluation-auditing",
-   "stance": "oppose",
+   "stance": "conditional",
    "date": "2026-05-27",
    "summary": "Capitol News Illinois reported that third-party audits in the Illinois bill remained a point of contention for TechNet.",
    "quote": "a provision that is still a point of contention for some industry stakeholders, including TechNet, a coalition of tech executives across the industry.",
@@ -785,7 +822,8 @@
      "date": "2025-12-23",
      "kind": "news"
     }
-   ]
+   ],
+   "proposal": "new-york-raise-act"
   }
  ],
  "objectives": [

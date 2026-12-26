@@ -18,6 +18,30 @@
   "label": "anthropic-leaves-iti"
  },
  {
+  "file": "company-positions.json",
+  "kind": "positions",
+  "reason": "held for review",
+  "label": "microsoft kids-safety"
+ },
+ {
+  "file": "influence-network.json",
+  "kind": "positions",
+  "reason": "held for review",
+  "label": "ari kids-safety"
+ },
+ {
+  "file": "influence-network.json",
+  "kind": "positions",
+  "reason": "held for review",
+  "label": "public-first-action kids-safety"
+ },
+ {
+  "file": "influence-network.json",
+  "kind": "positions",
+  "reason": "held for review",
+  "label": "fli safety-requirements"
+ },
+ {
   "file": "influence-network.json",
   "kind": "relationships",
   "reason": "held for review",

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { formatDateShort } from "@/lib/format";
 import { PartyMark } from "@/components/party-mark";
 import { SourceLink } from "@/components/ui-bits";
 import { billLabel, legislatorById } from "@/lib/congress";
@@ -68,7 +69,7 @@ function Report({ filing, expanded }: { filing: NonprofitFiling; expanded: boole
       <div className="space-y-3 pb-4">
         <p className="text-[13px] text-muted-foreground">
           {amountKind === "income" ? "Firm income" : "Client expenses"} across all issues
-          {filing.terminationDate && " · Engagement ended " + filing.terminationDate}
+          {filing.terminationDate && " · Engagement ended " + formatDateShort(filing.terminationDate)}
         </p>
         {ai.map((a, i) => <Issue key={i} activity={a} />)}
         {!activities.length && <p>No lobbying activity reported.</p>}

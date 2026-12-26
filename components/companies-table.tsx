@@ -2,13 +2,14 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
+import { DirectoryTools } from "@/components/dashboard";
 import { CompanyDashboard } from "@/components/company-dashboard";
 import type { CompanyDashboardData } from "@/lib/company-dashboard";
 import { CompanyIdentity } from "@/components/company-logo";
 import { Delta } from "@/components/delta";
 import { Input } from "@/components/ui/input";
 import type { DirectoryFilters, DirectoryRow } from "@/lib/directory";
-import { formatMoney, formatRankedMoney, type Period } from "@/lib/format";
+import { formatMoney, formatCompactMoney, formatRankedMoney, type Period } from "@/lib/format";
 import { withQuery } from "@/lib/query";
 
 const PAGE_SIZE = 50;
@@ -37,7 +38,7 @@ export function CompaniesTable({
   const single = window === "quarter";
   const growth = sort === "growth-7q" || sort === "yoy-pct";
   const showChange = single && index > 0 && sort !== "filings";
-  const changeLabel = sort === "growth-7q" ? `vs ${first}` : sort === "yoy-pct" ? "YoY" : "QoQ";
+  const changeLabel = sort === "growth-7q" ? `vs ${first}` : sort === "yoy-pct" ? "vs " + periods[index - 4]?.label : "vs " + periods[index - 1]?.label;
   const rangeLabel = range.length > 1 ? `${range[0]} – ${range[range.length - 1]}` : range[0];
   const needle = query.trim().toLowerCase();
   const matching = needle ? rows.filter((row) =>
@@ -69,29 +70,29 @@ export function CompaniesTable({
 
   return (
     <section aria-label="Company rankings" aria-busy={pending} className="min-w-0 space-y-3">
-      <CompanyDashboard data={dashboard} context={profileContext} range={rangeLabel}
-        select={(id) => update("period", id)} />
-      <fieldset disabled={pending} className="grid min-w-0 grid-cols-2 gap-2 pt-2 sm:grid-cols-3 lg:grid-cols-[1.5fr_1.3fr_1fr_0.85fr_1fr_1.2fr]">
-        <legend className="sr-only">Search, filter and sort organizations</legend>
+      <DirectoryTools label="Filter and sort organizations"
+        count={[scope !== "tech-company", chamber !== "congress", window !== "quarter", sort !== "spend", index !== periods.length - 1].filter(Boolean).length}
+        search={
         <Input
           type="search"
           value={query}
           onChange={(event) => { setQuery(event.target.value); setLimit(PAGE_SIZE); }}
           placeholder="Find an organization"
           aria-label="Filter companies"
-          className="col-span-2 h-10 min-w-0 sm:col-span-1"
+          className="min-w-0"
         />
+        }>
         <select aria-label="Organizations" className={selectStyle} value={scope} onChange={(event) => update("scope", event.target.value)}>
-          <option value="tech-company">Tech &amp; VC</option>
+          <option value="tech-company">Tech</option>
           <option value="tech-association">Trade groups</option>
-          <option value="tech-all">Tech + groups</option>
+          <option value="tech-all">Tech + trade groups</option>
           <option value="all">All organizations</option>
         </select>
         <select aria-label="Chamber" className={selectStyle} value={chamber} onChange={(event) => update("chamber", event.target.value)}>
           <option value="congress">Congress</option>
           <option value="house">House</option>
           <option value="senate">Senate</option>
-          <option value="any">Any branch</option>
+          <option value="any">All contacts</option>
         </select>
         <select aria-label={single ? "Quarter" : "Ending quarter"} className={selectStyle} value={period} onChange={(event) => update("period", event.target.value)}>
           {[...periods].reverse().map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
@@ -108,12 +109,14 @@ export function CompaniesTable({
           <option value="yoy-pct" disabled={!single || index < 4}>Annual growth %</option>
           <option value="growth-7q" disabled={!single || index < 1}>Growth % since {first}</option>
         </select>
-      </fieldset>
+      </DirectoryTools>
+      <CompanyDashboard data={dashboard} context={profileContext} range={rangeLabel}
+        select={(id) => update("period", id)} />
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-sm text-muted-foreground">
-        <p aria-live="polite">
-          <strong className="text-foreground">{matching.some((row) => row.reported) ? formatRankedMoney(total) : "No reported total"}</strong> across{" "}
+        {(needle || growth || sort === "qoq-delta") && matching.length ? <p aria-live="polite">
+          <strong className="text-foreground">{matching.some((row) => row.reported) ? formatCompactMoney(total) : "No reported total"}</strong> across{" "}
           {matching.length.toLocaleString()} {matching.length === 1 ? "organization" : "organizations"} · {rangeLabel}
-        </p>
+        </p> : null}
         <p className="text-xs">Both chambers unless noted.</p>
       </div>
       {growth || sort === "qoq-delta" ? (
@@ -128,7 +131,7 @@ export function CompaniesTable({
               <th className="w-9 py-2 font-medium sm:w-14">Rank</th>
               <th className="font-medium">Organization</th>
               <th className="hidden w-20 text-right font-medium sm:table-cell">Filings</th>
-              <th className="w-24 text-right font-medium sm:w-32">Total</th>
+              <th className="w-28 text-right font-medium sm:w-32">All issues</th>
               {showChange ? <th className="hidden w-28 text-right font-medium sm:table-cell">{changeLabel}</th> : null}
             </tr>
           </thead>

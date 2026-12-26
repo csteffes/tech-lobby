@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { formatDateShort } from "@/lib/format";
 import { Pill } from "@/components/ui-bits";
 import { Sources } from "@/components/sources";
 
@@ -129,7 +130,7 @@ export function NetworkExplorer({
                   {name(other)}
                 </button>
                 {edge.amount ? <span className="text-sm tabular-nums">{edge.amount}</span> : null}
-                {edge.date ? <span className="text-xs text-muted-foreground">{edge.date}</span> : null}
+                {edge.date ? <span className="text-xs text-muted-foreground">{formatDateShort(edge.date)}</span> : null}
               </div>
               <p className="text-sm leading-6 text-muted-foreground">{edge.summary}</p>
               <Sources sources={edge.sources} />

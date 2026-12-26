@@ -1,3 +1,5 @@
+import { researchMetadata } from "@/lib/research-card";
+import { formatDateShort } from "@/lib/format";
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
@@ -35,7 +37,7 @@ async function TimelinePage({ params }: { params: Promise<{ id: string }> }) {
           <li key={i} className="relative space-y-1.5">
             <span className="absolute -left-[25px] mt-1.5 size-2.5 rounded-full bg-foreground" aria-hidden />
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs text-muted-foreground">{e.date}</span>
+              <span className="text-xs text-muted-foreground">{formatDateShort(e.date)}</span>
               <Pill>{e.kind}</Pill>
             </div>
             <p className="text-sm leading-6">{e.text}</p>
@@ -49,6 +51,10 @@ async function TimelinePage({ params }: { params: Promise<{ id: string }> }) {
       </p>
     </main>
   );
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
+  return researchMetadata("timelines", (await params).id);
 }
 
 export default function Page({ params }: { params: Promise<{ id: string }> }) {

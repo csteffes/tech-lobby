@@ -47,15 +47,15 @@ async function FilingsContent({ searchParams }: Props) {
           value: p.id, label: p.label, href: href({ period: p.id }),
         }))} />
         <FilterSelect label="Organizations" value={scope} options={[
-          ...SCOPE_OPTIONS, { id: "tech-association", label: "Trade groups only" },
+          ...SCOPE_OPTIONS, { id: "tech-association", label: "Trade groups" },
         ].map(({ id, label }) => ({
           value: id, label, href: href({ scope: id }),
         }))} />
         <FilterSelect label="Contact" value={chamber} options={[
-          ["any", "All filings"], ["congress", "Congress"], ["house", "House"], ["senate", "Senate"],
+          ["any", "All contacts"], ["congress", "Congress"], ["house", "House"], ["senate", "Senate"],
         ].map(([id, label]) => ({ value: id, label, href: href({ chamber: id }) }))} />
         <FilterSelect label="Period" value={window} options={[
-          ["quarter", "One quarter"], ["trailing4", "Last 4 quarters"], ["all", "Since first quarter"],
+          ["quarter", "One quarter"], ["trailing4", "Last 4 quarters"], ["all", "Since Q1 2025"],
         ].filter(([id]) => directoryPeriods(period, id).length).map(([id, label]) => ({
           value: id, label, href: href({ window: id }),
         }))} />

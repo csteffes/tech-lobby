@@ -1,0 +1,129 @@
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+import { GET } from "../app/feed.xml/route";
+import { POST } from "../app/feed/updates/route";
+import { bills, legislatorById, votes } from "../lib/congress";
+import { evidence } from "../lib/evidence";
+import { billClients } from "../lib/filing-bills";
+import { feedDate, feedItems, feedItemById, feedPage, PAGE_SIZE } from "../lib/feed";
+import { snapshot } from "../lib/snapshot";
+import { parseFollows, savedHref } from "../lib/watchlist";
+
+const all = feedItems();
+function record(id: string) {
+  const item = feedItemById(id);
+  assert.ok(item, "Missing " + id);
+  return item;
+}
+
+describe("activity feed", () => {
+  it("includes every dated filing, including missing amounts, without duplicate IDs", () => {
+    const expected = snapshot.filings.filter((f) => f.periodId === snapshot.latestPeriodId && f.posted);
+    const actual = all.filter((i) => i.kind === "lobbying");
+    assert.equal(actual.length, expected.length);
+    assert.equal(new Set(all.map((i) => i.id)).size, all.length);
+    for (const filing of expected) {
+      const row = record("lda-" + filing.uuid);
+      assert.equal(row.date, filing.posted!.slice(0, 10));
+      assert.equal(row.source.url, filing.documentUrl);
+      assert.ok(row.keys.includes("org:" + filing.companySlug));
+      if (filing.amount == null) assert.doesNotMatch(row.title, /\$0\b/);
+    }
+  });
+  it("separates outside firm income from all-issue expenses and cumulative campaign spending", () => {
+    const mercury = record("lda-62cac228-b504-4184-94fd-bffbb3e0cb0e");
+    assert.match(mercury.title, /Mercury.*\$50,000.*income.*OpenAI/);
+    assert.match(mercury.details.join(" "), /\$1,530,000.*across all issues.*Do not add/);
+    assert.ok(mercury.links.some((link) => link.url.includes("81e83fa3-9a11-4cbd-be37-3032cb4696f4")));
+    const spending = record("ie-C00923417-H8NY25105-support");
+    assert.match(spending.title, /support.*Morelle.*\$985,529/);
+    assert.match(spending.summary, /13 expenditures.*Jun 9.*Oct 26/);
+    assert.ok(spending.keys.includes("person:joseph-d-morelle"));
+  });
+  it("merges actions, retains the original URLs and counts only checked lobbying clients", () => {
+    const vote = record("bill-s4784-2026-12-20");
+    assert.equal(vote, record("ev-senate-cloture-fails-s4784"));
+    assert.equal(vote.status, "Senate vote 340");
+    assert.ok(vote.sources.some((s) => s.url.endsWith("_00340.htm")));
+    assert.ok(vote.summary.includes(billClients("s4784").size + " lobbying clients"));
+    assert.match(vote.details[0], /does not establish/);
+    assert.equal(record("ev-hr11244-fails"), record("ev-fy2027-ndaa-fails-without-ai-preemption"));
+    assert.equal(record("ev-frontier-act-introduced"), record("bill-hr9925-2026-07-23"));
+    assert.equal(record("ev-h200-rule"), record("fr-2026-00789"));
+    assert.equal(record("ev-brockman-ltf-2025"), record("rcpt-C00916114-Greg Brockman"));
+    assert.equal(record("ev-brockman-ltf-2025"), record("rcpt-C00916114-Greg%20Brockman"));
+    assert.equal(feedItemById("bad%"), undefined);
+    assert.notEqual(record("ev-brockman-ltf-2025"), record("rcpt-C00916114-Anna Brockman"));
+    for (const event of evidence.events) {
+      if (!event.sources.length) continue;
+      const item = record("ev-" + event.id);
+      for (const source of event.sources) assert.ok(item.sources.some((s) => s.url === source.url), event.id);
+      assert.equal(item.date, event.date);
+    }
+    for (const bill of bills) {
+      if (!bill.latestAction.date || !bill.summary) continue;
+      const item = record("bill-" + bill.slug + "-" + bill.latestAction.date);
+      assert.ok([item.title, item.summary, ...item.details].some((text) => text.includes(bill.summary)), bill.slug);
+    }
+  });
+  it("keeps month precision and uses the deadline in the official notice", () => {
+    assert.equal(feedDate(record("ev-google-anthropic-series-h-2026").date), "May 2026");
+    const notice = record("fr-2026-23539");
+    assert.match(notice.summary, /Jan 19, 2027 at 10 a.m. ET/);
+    assert.ok(notice.source.url.includes("FR-2026-11-19"));
+  });
+  it("normalizes punctuation and finds bill references outside the tracked bill collection", () => {
+    assert.deepEqual(feedPage({ q: "S4784" }), feedPage({ q: "s. 4784" }));
+    assert.equal(feedPage({ q: "S4784" }).rows[0].status, "Senate vote 340");
+    assert.equal(feedPage({ q: "6088" }).rows[0].id, "ev-trump-says-will-sign");
+    assert.ok(feedPage({ q: "hr 8800", kind: "lobbying" }).total > 0);
+  });
+  it("serves bounded, non-overlapping pages without shipping the search index or vote rosters", async () => {
+    const first = feedPage();
+    const request = (body: unknown) => POST(new Request("https://lobbied.org/feed/updates", {
+      method: "POST", body: JSON.stringify(body),
+    }));
+    const response = await request({ offset: PAGE_SIZE });
+    assert.equal(response.status, 200);
+    assert.match(response.headers.get("cache-control")!, /no-store/);
+    assert.equal(first.rows.length, PAGE_SIZE);
+    assert.ok(JSON.stringify(first).length < 100_000);
+    assert.ok(first.rows.every((row) => !("keys" in row || "terms" in row || "matches" in row)));
+    const next = await response.json() as typeof first;
+    assert.equal(next.rows[0].id, all[PAGE_SIZE].id);
+    assert.equal((await request({ following: ["__proto__"] })).status, 400);
+    assert.equal((await request({ offset: -1 })).status, 400);
+    assert.equal((await request({ kind: "unknown" })).status, 400);
+  });
+  it("keeps complete source coverage and stable identifiers in RSS", async () => {
+    const xml = await (await GET(new Request("https://lobbied.org/feed.xml"))).text();
+    assert.equal(xml.match(/<item>/g)?.length, 60);
+    assert.doesNotMatch(xml, /Invalid Date|Why it matters:/);
+    assert.match(xml, /<guid isPermaLink="false">/);
+    assert.match(xml, /vote_119_2_00340.htm/);
+    assert.match(xml, /BILLS-119s6088enr/);
+  });
+});
+
+describe("watchlist", () => {
+  it("matches a newly introduced bill by sponsor, dated cosponsorships and individual roll calls", () => {
+    const following = ["person:greg-landsman"];
+    const result = feedPage({ following, q: "H.R. 11497" });
+    assert.ok(result.rows.some((row) => row.matched?.includes("Greg Landsman · Bill sponsor")));
+    assert.ok(feedPage({ following }).rows.some((row) => row.matched?.some((r) => r.includes("cosponsor"))));
+    const vote = votes[0];
+    const member = Object.keys(vote.members).map(legislatorById).find(Boolean)!;
+    const item = record("vote-" + vote.id);
+    assert.ok(item.matches["person:" + member.slug].includes(vote.members[member.id]));
+    assert.equal(feedPage({ following: [] }).total, 0);
+    assert.ok(feedPage({ following: ["provision:ai-overwatch"] }).total > 0);
+  });
+  it("preserves legacy saves, deduplicates rows and links to the correct kind of profile", () => {
+    const member = { kind: "person", slug: "greg-landsman", name: "Greg Landsman" };
+    assert.deepEqual(parseFollows(JSON.stringify([member, null, {}, member])), [member]);
+    assert.deepEqual(parseFollows("not JSON"), []);
+    assert.equal(savedHref({ ...member, href: "//another.site" }, {}), "/people/greg-landsman");
+    assert.equal(savedHref({ kind: "org", name: "Think Big", slug: "think-big" },
+      { "org:think-big": "/money/think-big" }), "/money/think-big");
+  });
+});

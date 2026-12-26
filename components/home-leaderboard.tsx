@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ExactValue } from "@/components/exact-value";
 import { CompanyLogo } from "@/components/company-logo";
 import { Delta } from "@/components/delta";
 import type { DirectoryRow } from "@/lib/directory";
@@ -38,7 +39,7 @@ export function HomeLeaderboard({ rows, period, prior, scope, count }: {
                   {name}
                 </Link>
               </th>
-              <td title={formatMoney(amount)} className="font-bold">{formatRankedMoney(amount)}</td>
+              <td className="font-bold [&_.exact-caption]:right-0 [&_.exact-caption]:left-auto"><ExactValue detail={formatMoney(amount)}>{formatRankedMoney(amount)}</ExactValue></td>
               {prior && <td aria-label={pct === null ? "No comparable prior quarter" : undefined}><Delta pct={pct} /></td>}
             </tr>
           ))}

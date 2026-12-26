@@ -3,7 +3,8 @@ import logos from "@/data/company-logos.json";
 import { billBySlug, legislatorBySlug, stageLabel } from "@/lib/congress";
 import { companyBySlug, snapshot } from "@/lib/snapshot";
 
-export type ShareSection = "companies" | "bills" | "people";
+export type ShareSection = "companies" | "bills" | "people"
+  | "objectives" | "timelines" | "provisions" | "burdens" | "nonprofits" | "money" | "feed" | "firms";
 
 export type ShareCard = {
   section: ShareSection;
@@ -16,7 +17,7 @@ export type ShareCard = {
   party?: string | null;
 };
 
-function shorten(text: string, limit: number) {
+export function shorten(text: string, limit: number) {
   if (text.length <= limit) return text;
   const end = text.lastIndexOf(" ", limit - 1);
   return text.slice(0, end > 0 ? end : limit - 1).replace(/[.,]+$/, "") + "…";
@@ -68,7 +69,7 @@ export function shareCard(section: string, slug: string): ShareCard | undefined 
 
 export function shareMetadata(card: ShareCard): Metadata {
   const { section, slug, title, description, headline, detail } = card;
-  const path = `/${section}/${slug}`;
+  const path = `/${section}/${encodeURIComponent(slug)}`;
   const image = {
     url: `/share${path}.jpg`,
     type: "image/jpeg", width: 1200, height: 630,
@@ -77,6 +78,7 @@ export function shareMetadata(card: ShareCard): Metadata {
   return {
     title: (section === "bills" ? title : headline) + " · Lobbied",
     description,
+    alternates: { canonical: path },
     openGraph: { type: "website", siteName: "Lobbied", title, description, url: path, images: [image] },
     twitter: { card: "summary_large_image", title, description, images: [image] },
   };

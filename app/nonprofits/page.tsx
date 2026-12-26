@@ -30,7 +30,8 @@ async function Directory({ searchParams }: { searchParams: NonprofitQuery }) {
       <Link href="/research" className="home-link self-start">← Research</Link>
       <PageHeading title="Nonprofit funding">
         See who funds each group and explore its lobbying and political activity.
-        Each profile links to the original records and explains what they establish.
+        Each profile links to the original records.{" "}
+        <Link className="home-link" href="/network#funding">Follow the money →</Link>
       </PageHeading>
       <section aria-label="Nonprofit profiles">
         <NonprofitPeriod year={year} />

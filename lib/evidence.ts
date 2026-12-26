@@ -9,6 +9,10 @@ export type EvidenceEntity = { slug: string; name: string; type: string; summary
 export type Position = {
   entity: string;
   issue: string;
+  /** Reviewed proposals within a broad policy issue have separate histories. */
+  proposal?: string;
+  label?: string;
+  sourceType?: string;
   stance: "support" | "oppose" | "conditional" | "mixed" | "no-position";
   date: string;
   summary: string;
@@ -33,6 +37,8 @@ export type Objective = {
   finalText: string | null;
   amendments: { date: string; text: string }[];
   textOutcome: "adopted" | "partial" | "rejected" | "withdrawn" | "pending" | "unknown";
+  textSubject?: string;
+  stageSubject?: string;
   stage: string;
   outcomeSummary: string;
   causation: string;
@@ -255,6 +261,11 @@ export function positionedOrgs(): { slug: string; name: string; count: number }[
   const counts = new Map<string, number>();
   for (const p of evidence.latestPositions) counts.set(p.entity, (counts.get(p.entity) ?? 0) + 1);
   return [...counts.entries()]
-    .map(([slug, count]) => ({ slug, name: orgName(slug), count }))
+    .map(([slug, count]) => ({
+      slug,
+      // The campaign-finance registry uses “cais” for the separate Action Fund.
+      name: slug === "cais" ? evidenceEntityIndex.get(slug)?.name ?? orgName(slug) : orgName(slug),
+      count,
+    }))
     .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
 }

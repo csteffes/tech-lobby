@@ -76,6 +76,8 @@ def check(kind, r):
     if kind == "positions":
         if r.get("stance") not in ("support", "oppose", "conditional", "mixed", "no-position"):
             return "bad stance"
+        if "proposal" in r and not re.fullmatch("[a-z0-9]+(-[a-z0-9]+)*", str(r["proposal"])):
+            return "bad proposal"
         if not r.get("summary"):
             return "missing summary"
     if kind == "objectives":
@@ -166,13 +168,16 @@ def main():
                 rec["_file"] = name
                 merged[kind].append(rec)
 
-    # Latest position per entity and issue, for the comparison grid.
+    # Keep separate proposals under the same issue. Silence about a topic on
+    # a later page is not evidence of a change to a documented position.
     latest = {}
     for p in merged["positions"]:
-        k = (p["entity"], p["issue"])
+        if p["stance"] == "no-position":
+            continue
+        k = (p["entity"], p["issue"], p.get("proposal", ""))
         if k not in latest or str(p.get("date", "")) > str(latest[k].get("date", "")):
             latest[k] = p
-    merged["latestPositions"] = sorted(latest.values(), key=lambda p: (p["entity"], p["issue"]))
+    merged["latestPositions"] = [latest[k] for k in sorted(latest)]
     merged["meta"] = {
         "files": [os.path.basename(f) for f in files],
         "quotesChecked": REPORT is not None,

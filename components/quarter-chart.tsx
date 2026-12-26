@@ -18,7 +18,7 @@ export function QuarterChart({ points, period, scope }: {
             href={withQuery("/", { period: id, scope: scopeParam(scope) })}
             key={id}
             scroll={false}
-            aria-label={label}
+            aria-label={quarter + " ’" + String(year).slice(-2) + ", " + formatMoney(amount)}
             aria-current={id === period ? "true" : undefined}
             title={label}
             className="group flex min-w-0 flex-1 flex-col justify-end gap-1 text-center text-[11px] text-muted-foreground aria-current:font-bold aria-current:text-foreground"

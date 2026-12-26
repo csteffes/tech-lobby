@@ -10,6 +10,7 @@ import { PartyMark } from "@/components/party-mark";
 import { EmptyNote, PageHeading, Pill, SourceLink, StagePill, Stat } from "@/components/ui-bits";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import {
+  billLabel,
   billsCosponsoredBy,
   billsSponsoredBy,
   formatDay,
@@ -18,7 +19,9 @@ import {
   seatLabel,
   votesForMember,
 } from "@/lib/congress";
-import { entityName, independentForCandidate, pacGiftsForCandidate } from "@/lib/fec";
+import { isStandaloneBill } from "@/lib/dashboard";
+import { companySlugForEntity } from "@/lib/evidence";
+import { entityName, independentForCandidate, pacGiftsForCandidate, seatLabel as raceLabel } from "@/lib/fec";
 import { formatMoney } from "@/lib/format";
 import { LoadingState } from "@/components/loading-state";
 
@@ -45,11 +48,18 @@ async function PersonContent({ params }: { params: Promise<{ slug: string }> }) 
   const person = legislatorBySlug(slug);
   if (!person) notFound();
 
-  const sponsored = billsSponsoredBy(person.id).filter((b) => !b.vehicle);
-  const cosponsored = billsCosponsoredBy(person.id).filter((b) => !b.vehicle);
+  const authored = billsSponsoredBy(person.id);
+  const joined = billsCosponsoredBy(person.id);
+  const sponsored = authored.filter(isStandaloneBill);
+  const cosponsored = joined.filter(isStandaloneBill);
+  const resolutions = [...authored, ...joined].filter((b) => !b.vehicle && !isStandaloneBill(b));
   const votes = votesForMember(person.id);
   const outside = person.fec.flatMap((id) => independentForCandidate(id));
   const pacGifts = person.fec.flatMap((id) => pacGiftsForCandidate(id)).sort((a, b) => b.amount - a.amount);
+  const raceNote = (side: "support" | "oppose") => {
+    const races = [...new Set(outside.filter(row => row.side === side).map(raceLabel))];
+    return [...races, "2025–26 cycle, itemized"].join(" · ");
+  };
   const support = outside.filter((o) => o.side === "support").reduce((s, o) => s + o.amount, 0);
   const oppose = outside.filter((o) => o.side === "oppose").reduce((s, o) => s + o.amount, 0);
 
@@ -70,12 +80,14 @@ async function PersonContent({ params }: { params: Promise<{ slug: string }> }) 
         >
           {person.chamber} member since {person.since}
           {person.current ? "" : ` · left office ${formatDay(person.termEnd)}`}. <SourceLink href={person.url}>Congress.gov</SourceLink>
-          {person.fec[0] ? (
-            <>
+          {person.fec.map((id) => (
+            <span key={id}>
               {" · "}
-              <SourceLink href={`https://www.fec.gov/data/candidate/${person.fec[0]}/?cycle=2026`}>FEC candidate record</SourceLink>
-            </>
-          ) : null}
+              <SourceLink href={`https://www.fec.gov/data/candidate/${id}/?cycle=2026`}>
+                FEC {id.startsWith("S") ? "Senate" : id.startsWith("H") ? "House" : "presidential"} record
+              </SourceLink>
+            </span>
+          ))}
         </PageHeading>
         <FollowButton kind="person" slug={person.slug} name={person.name} />
       </div>
@@ -83,8 +95,8 @@ async function PersonContent({ params }: { params: Promise<{ slug: string }> }) 
       <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Stat label="AI bills sponsored" value={sponsored.length} />
         <Stat label="AI bills cosponsored" value={cosponsored.length} />
-        <Stat label="Super PAC spending for" value={formatMoney(support)} note="2026 cycle, itemized" />
-        <Stat label="Super PAC spending against" value={formatMoney(oppose)} note="2026 cycle, itemized" />
+        <Stat label="Super PAC spending for" value={formatMoney(support)} note={raceNote("support")} />
+        <Stat label="Super PAC spending against" value={formatMoney(oppose)} note={raceNote("oppose")} />
       </section>
 
       <MemberLobbyingLinks id={person.id} />
@@ -104,23 +116,22 @@ async function PersonContent({ params }: { params: Promise<{ slug: string }> }) 
       {outside.length > 0 || pacGifts.length > 0 ? (
         <Card>
           <CardHeader>
-            <CardTitle>Campaign money connected to AI companies</CardTitle>
+            <CardTitle>Campaign money from tracked PACs</CardTitle>
             <CardDescription>
-              Super PAC spending is independent of the campaign. Corporate PAC gifts go to the campaign within legal
-              limits. Neither shows why the money was given.
+              Super PAC spending is independent of the campaign. PAC contributions go to the campaign. Neither shows why the money was given.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             {outside.length > 0 ? (
               <ul className="divide-y divide-border text-sm">
                 {outside.map((item) => (
-                  <li key={item.committeeId + item.side} className="flex items-center justify-between gap-3 py-2">
+                  <li key={item.committeeId + item.candidateId + item.side} className="flex items-center justify-between gap-3 py-2">
                     <span>
-                      <Link href={`/money/${item.committee}`} className="font-medium underline-offset-2 hover:underline">
+                      <Link href={`/money/${item.committee}`} className="inline-flex min-h-7 items-center font-medium underline-offset-2 hover:underline">
                         {entityName(item.committee)}
                       </Link>
-                      <span className="block text-xs text-muted-foreground">
-                        {formatDay(item.first)} – {formatDay(item.last)} · <SourceLink href={item.sourceUrl}>FEC records</SourceLink>
+                      <span className="block text-xs text-muted-foreground [&_a]:inline-flex [&_a]:min-h-7 [&_a]:items-center">
+                        {raceLabel(item)} · {formatDay(item.first)} – {formatDay(item.last)} · <SourceLink href={item.sourceUrl}>FEC records</SourceLink>
                       </span>
                     </span>
                     <span className="text-right">
@@ -133,11 +144,15 @@ async function PersonContent({ params }: { params: Promise<{ slug: string }> }) 
             ) : null}
             {pacGifts.length > 0 ? (
               <div>
-                <p className="mb-2 text-xs font-semibold text-muted-foreground">Corporate PAC gifts, 2025–2026</p>
+                <p className="mb-2 text-xs font-semibold text-muted-foreground">PAC contributions to candidates, 2025–26</p>
                 <ul className="divide-y divide-border">
                   {pacGifts.map((gift) => (
-                    <li key={gift.committeeId} className="flex items-center justify-between gap-3 py-2">
-                      <CompanyIdentity slug={gift.entity} name={`${entityName(gift.entity)} PAC`} href={`/companies/${gift.entity}`} />
+                    <li key={gift.committeeId + gift.candidateId} className="flex items-center justify-between gap-3 py-2">
+                      <div className="min-w-0">
+                        <CompanyIdentity slug={gift.entity} name={`${entityName(gift.entity)} PAC`}
+                          href={`/companies/${companySlugForEntity(gift.entity) ?? gift.entity}?tab=money`} />
+                        <span className="text-xs text-muted-foreground">{raceLabel(gift)}</span>
+                      </div>
                       <SourceLink href={gift.sourceUrl}>{formatMoney(gift.amount)}</SourceLink>
                     </li>
                   ))}
@@ -160,9 +175,9 @@ async function PersonContent({ params }: { params: Promise<{ slug: string }> }) 
               {votes.map(({ vote, position }) => (
                 <li key={vote.id + (vote.amendment ?? "")} className="flex items-start justify-between gap-3 py-2">
                   <span>
-                    <Link href={`/bills/${vote.bill}`} className="font-medium underline-offset-2 hover:underline">
+                    <Link href={`/bills/${vote.bill}`} className="inline-flex min-h-7 items-center font-medium underline-offset-2 hover:underline">
                       {vote.amendment ? `${vote.amendment} to ` : ""}
-                      {vote.bill.toUpperCase()}
+                      {billLabel(vote.bill)}
                     </Link>
                     <span className="block text-xs text-muted-foreground">
                       {vote.amendment ? vote.purpose : vote.question} · {formatDay(vote.date)} · {vote.result} {vote.yes}–{vote.no} ·{" "}
@@ -189,7 +204,7 @@ async function PersonContent({ params }: { params: Promise<{ slug: string }> }) 
               <ul className="divide-y divide-border text-sm">
                 {sponsored.map((bill) => (
                   <li key={bill.slug} className="py-2">
-                    <Link href={`/bills/${bill.slug}`} className="font-medium underline-offset-2 hover:underline">
+                    <Link href={`/bills/${bill.slug}`} className="inline-flex min-h-7 items-center font-medium underline-offset-2 hover:underline">
                       {bill.label}
                     </Link>{" "}
                     {bill.title}
@@ -211,9 +226,9 @@ async function PersonContent({ params }: { params: Promise<{ slug: string }> }) 
               <EmptyNote>None in this Congress.</EmptyNote>
             ) : (
               <ul className="divide-y divide-border text-sm">
-                {cosponsored.slice(0, 40).map((bill) => (
+                {cosponsored.map((bill) => (
                   <li key={bill.slug} className="py-2">
-                    <Link href={`/bills/${bill.slug}`} className="font-medium underline-offset-2 hover:underline">
+                    <Link href={`/bills/${bill.slug}`} className="inline-flex min-h-7 items-center font-medium underline-offset-2 hover:underline">
                       {bill.label}
                     </Link>{" "}
                     {bill.title}
@@ -224,6 +239,20 @@ async function PersonContent({ params }: { params: Promise<{ slug: string }> }) 
           </CardContent>
         </Card>
       </section>
+      {resolutions.length > 0 && (
+        <section className="space-y-3 border-t pt-4">
+          <h2 className="font-heading text-lg font-semibold">AI resolutions ({resolutions.length})</h2>
+          <p className="text-xs text-muted-foreground">Resolutions are separate from the standalone bill counts above.</p>
+          <ul className="space-y-2 text-sm">
+            {resolutions.map((bill) => (
+              <li key={bill.slug}>
+                {bill.sponsor === person.id ? "Sponsored" : "Cosponsored"}{" "}
+                <Link href={`/bills/${bill.slug}`} className="font-medium text-primary hover:underline">{bill.label}</Link> · {bill.title}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </main>
   );
 }

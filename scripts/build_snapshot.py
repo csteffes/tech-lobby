@@ -24,6 +24,11 @@ import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
+if __package__:
+    from .bill_references import bill_refs
+else:
+    from bill_references import bill_refs
+
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = Path(os.environ.get("LDA_CACHE", ROOT / ".cache" / "lda"))
 RAW_PATH = CACHE / "filings.jsonl"
@@ -35,10 +40,6 @@ OUT_PATH = ROOT / "data" / "snapshot.json"
 LOBBY_PATH = ROOT / "data" / "lobbying.json"
 BILLS_PATH = ROOT / "data" / "bills.json"
 
-BILL_REF = re.compile(
-    r"\b(H\.?\s?R\.?|S\.|H\.?\s?J\.?\s?Res\.?|S\.?\s?J\.?\s?Res\.?|H\.?\s?Res\.?|S\.?\s?Res\.?|H\.?\s?Con\.?\s?Res\.?|S\.?\s?Con\.?\s?Res\.?)\s?(\d{1,5})\b"
-)
-BILL_KIND = {"HR": "hr", "S": "s", "HJRES": "hjres", "SJRES": "sjres", "HRES": "hres", "SRES": "sres", "HCONRES": "hconres", "SCONRES": "sconres"}
 REGISTRY_TYPE = {"company": "tech-company", "venture": "venture", "trade-association": "tech-association", "nonprofit": "nonprofit"}
 
 PERIODS = [
@@ -224,7 +225,7 @@ CANONICAL_RULES: list[tuple[re.Pattern[str], str, str]] = [
     (re.compile(r"^CRYPTO COUNCIL FOR INNOVATION\b"), "Crypto Council for Innovation", "tech-association"),
     (re.compile(r"^THE DIGITAL CHAMBER\b|^CHAMBER OF DIGITAL COMMERCE\b"), "The Digital Chamber", "tech-association"),
     (re.compile(r"^AUTONOMOUS VEHICLE INDUSTRY ASSOCIATION\b"), "Autonomous Vehicle Industry Association", "tech-association"),
-    (re.compile(r"^AMERICANS FOR RESPONSIBLE INNOVATION\b"), "Americans for Responsible Innovation", "tech-association"),
+    (re.compile(r"^AMERICANS FOR RESPONSIBLE INNOVATION\b"), "Americans for Responsible Innovation", "nonprofit"),
     (re.compile(r"^THE AI POLICY NETWORK\b"), "The AI Policy Network", "tech-association"),
     (re.compile(r"^COMPETITIVE CARRIERS ASSOCIATION\b"), "Competitive Carriers Association", "tech-association"),
     (re.compile(r"^NATIONAL TELECOMMUNICATIONS COOPERATIVE\b|^NTCA\b"), "NTCA - The Rural Broadband Association", "tech-association"),
@@ -311,7 +312,7 @@ def title_case_org(name: str) -> str:
     out = []
     for idx, word in enumerate(words):
         stripped = word.strip(".,()\"'")
-        if stripped in acronyms or (len(stripped) <= 3 and stripped.isalpha() and stripped not in {"THE", "AND", "FOR", "INC", "LTD"}):
+        if stripped in acronyms or (word.lower() not in small and len(stripped) <= 3 and stripped.isalpha() and stripped not in {"THE", "AND", "FOR", "INC", "LTD"}):
             out.append(word)
         elif idx > 0 and word.lower() in small:
             out.append(word.lower())
@@ -331,6 +332,9 @@ def canonicalize_company(raw_name: str) -> tuple[str, str, str | None]:
     """Return (canonical_key, display_name, forced_org_type)."""
     cleaned = normalize_raw_name(raw_name)
     upper = cleaned.upper()
+
+    if re.search(r"\bASCAP\b|AMERICAN SOCIETY OF COMPOSERS,? AUTHORS", upper):
+        return ("american-society-of-composers-authors-and-publishers-ascap", "American Society of Composers, Authors and Publishers (ASCAP)", "other")
 
     for pattern, slug, name, kind in REGISTRY:
         if pattern.search(cleaned):
@@ -422,16 +426,6 @@ def collapse_amendments(filings: list[dict]) -> list[dict]:
     return list(latest.values())
 
 
-def bill_refs(text: str, known: set[str]) -> list[str]:
-    found = []
-    for prefix, number in BILL_REF.findall(text):
-        kind = BILL_KIND.get(re.sub(r"[.\s]", "", prefix).upper())
-        slug = f"{kind}{int(number)}"
-        if kind and slug in known and slug not in found:
-            found.append(slug)
-    return found
-
-
 def match_categories(text: str) -> list[str]:
     hits = []
     for category_id, patterns in COMPILED:
@@ -458,7 +452,9 @@ def excerpt_for(filing: dict, categories: list[str]) -> str:
     if not chosen and descriptions:
         chosen = descriptions[0]
     if len(chosen) > 260:
-        return chosen[:257].rstrip() + "..."
+        match = next((m for rx in patterns if (m := rx.search(chosen))), None)
+        start = max(0, min((match.start() if match else 0) - 90, len(chosen) - 254))
+        return ("…" if start else "") + chosen[start:start + 254].strip() + ("…" if start + 254 < len(chosen) else "")
     return chosen
 
 
@@ -469,7 +465,7 @@ def period_id(year: int, period: str) -> str | None:
     return None
 
 
-def annotate(filing: dict, known_bills: set[str]) -> dict:
+def annotate(filing: dict, known_bills: dict) -> dict:
     income = money(filing.get("income"))
     expenses = money(filing.get("expenses"))
     amount, kind = (expenses, "expenses") if expenses is not None else ((income, "income") if income is not None else (None, None))
@@ -498,7 +494,8 @@ def annotate(filing: dict, known_bills: set[str]) -> dict:
         "lobbied_senate": "SENATE" in entities,
         "agencies": sorted(entities - {"HOUSE OF REPRESENTATIVES", "SENATE"}),
         "lobbyists": list(lobbyists.values()),
-        "bills": bill_refs(" ".join(text), known_bills),
+        "bills": bill_refs(" ".join(text), known_bills, filing.get("dt_posted"),
+                           period_id(int(filing["filing_year"]), filing["filing_period"])),
     }
 
 
@@ -519,7 +516,7 @@ def main() -> None:
     if not RAW_PATH.exists():
         raise SystemExit(f"missing raw filings at {RAW_PATH}; run scripts/ingest_lda.py")
 
-    known_bills = {b["slug"] for b in json.loads(BILLS_PATH.read_text())["bills"]} if BILLS_PATH.exists() else set()
+    known_bills = {b["slug"]: b for b in json.loads(BILLS_PATH.read_text())["bills"]} if BILLS_PATH.exists() else {}
     ai_rows = read_jsonl(RAW_PATH)
     tracked_rows = read_jsonl(TRACKED_PATH)
     retrieved_at = json.loads(META_PATH.read_text()).get("retrieved_at") if META_PATH.exists() else None
@@ -729,6 +726,8 @@ def main() -> None:
             "lobbiedSenate": r["lobbied_senate"],
             "agencies": r["agencies"][:4],
             "excerpt": r["excerpt"],
+            "selfFiled": r.get("self_filed"),
+            "matchedPhrase": next(m.group() for _, patterns in COMPILED for rx in patterns if (m := rx.search(r["excerpt"]))),
             "bills": r["bills"],
             "documentUrl": r.get("document_url") or f"https://lda.gov/filings/public/filing/{r['filing_uuid']}/print/",
         }

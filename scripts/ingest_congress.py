@@ -17,7 +17,7 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 import zipfile
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,7 +27,7 @@ TYPES = ["hr", "s", "hjres", "sjres", "hconres", "sconres", "hres", "sres"]
 UA = {"User-Agent": "congress-tracker/1.0 (public research)"}
 
 AI_TITLE = re.compile(
-    r"artificial intelligence|(?<![A-Za-z.])A\.?I\.?(?![A-Za-z])|machine learning|deep ?fake|generative|large language model|foundation model|"
+    r"artificial intelligence|(?<![A-Za-z.])A\.?I\.?(?![A-Za-z])|machine learning|deep ?fake|\bgenerative (?:AI|artificial intelligence|models?)\b|large language model|foundation model|"
     r"frontier model|chatbot|algorithmic|automated decision|data center|chip security|OVERWATCH|GAIN AI|FRONTIER Act|digital replica|NO FAKES|remote access security",
     re.I,
 )
@@ -97,7 +97,7 @@ def parse_bill(root: ET.Element, kind: str) -> dict | None:
     summaries = [s for s in bill.findall("summaries/summary")]
     summary = plain(summaries[-1].findtext("text") or summaries[-1].findtext("cdata/text")) if summaries else ""
     subjects = [e.text or "" for e in bill.findall(".//legislativeSubjects/item/name")]
-    named = any(AI_TITLE.search(t) for t in [official, *titles])
+    named = next((m for t in [official, *titles] if (m := AI_TITLE.search(t))), None)
     tagged = bool(AI_SUBJECT & set(subjects)) and AI_BODY.search(" ".join([official, *titles, summary]))
     if slug not in VEHICLES and not named and not tagged:
         return None
@@ -147,6 +147,9 @@ def parse_bill(root: ET.Element, kind: str) -> dict | None:
         if "Short Title" in (t.findtext("titleType") or "") and "portion" not in (t.findtext("titleType") or "").lower()
     ]
     display = next((t for t in short if t), None) or official
+    # Congress.gov's principal title for the enacted S. 146 is the familiar short name.
+    if slug == "s146":
+        display = official
     return {
         "slug": slug,
         "type": kind,
@@ -154,6 +157,10 @@ def parse_bill(root: ET.Element, kind: str) -> dict | None:
         "label": f"{LABEL[kind]} {number}",
         "title": display,
         "officialTitle": official,
+        "aliases": sorted(set(titles) - {"", display, official}),
+        "inclusionReason": ("Large bill tracked for AI provisions" if slug in VEHICLES else
+                            f"Title mentions “{named.group().strip()}”" if named else
+                            "Artificial intelligence subject and related title or summary"),
         "introduced": bill.findtext("introducedDate"),
         "sponsor": sponsor.findtext("bioguideId") if sponsor is not None else None,
         "sponsorName": sponsor.findtext("fullName") if sponsor is not None else None,
@@ -165,10 +172,11 @@ def parse_bill(root: ET.Element, kind: str) -> dict | None:
         "committees": sorted({c.findtext("name") or "" for c in bill.findall("committees/item")} - {""}),
         "policyArea": bill.findtext("policyArea/name"),
         "subjects": subjects[:25],
-        "summary": summary[:2400],
-        "actions": sorted(actions, key=lambda a: a["date"] or "", reverse=True)[:60],
+        "summary": summary if len(summary) <= 2400 else summary[:2400].rsplit(". ", 1)[0] + ".",
+        "summaryExcerpt": len(summary) > 2400,
+        "actions": sorted(actions, key=lambda a: a["date"] or "", reverse=True),
         "votes": votes,
-        "amendments": amendments[:60],
+        "amendments": amendments,
         "versions": sorted(
             [
                 {
@@ -226,6 +234,17 @@ def vote_record(url: str) -> dict | None:
     }
 
 
+def chamber_since(terms: list[dict]) -> str:
+    """Start of this spell in the current chamber. Allow for adjournment between terms."""
+    first = terms[-1]
+    for previous in reversed(terms[:-1]):
+        gap = date.fromisoformat(first["start"]) - date.fromisoformat(previous["end"])
+        if previous["type"] != first["type"] or gap.days > 31:
+            break
+        first = previous
+    return first["start"][:4]
+
+
 def federal_register() -> list[dict]:
     """Presidential documents and rules whose title names AI, since January 2025."""
     title_terms = re.compile(
@@ -259,7 +278,11 @@ def federal_register() -> list[dict]:
                         "url": doc["html_url"],
                         "agencies": [a.get("name") for a in doc.get("agencies") or [] if a.get("name")],
                         "abstract": (doc.get("abstract") or "")[:600],
-                        "commentsClose": doc.get("comments_close_on"),
+                        # Published notice corrects impossible pre-publication API date.
+                        # https://www.govinfo.gov/content/pkg/FR-2026-11-19/html/2026-23539.htm
+                        "commentsClose": ("2027-01-19" if doc["document_number"] == "2026-23539"
+                                          and doc.get("comments_close_on") == "2026-01-19"
+                                          else doc.get("comments_close_on")),
                         "docket": (doc.get("docket_ids") or [None])[0],
                     }
                 )
@@ -310,7 +333,7 @@ def main() -> None:
                 "state": term["state"],
                 "district": term.get("district"),
                 "chamber": "Senate" if term["type"] == "sen" else "House",
-                "since": person["terms"][0]["start"][:4],
+                "since": chamber_since(person["terms"]),
                 "termEnd": term["end"],
                 "current": person in current,
                 "committees": by_committee.get(ids["bioguide"], []),

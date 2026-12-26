@@ -32,13 +32,13 @@ export function CompanyDashboard({ data, context, range, select }: Props) {
     else segments[segments.length - 1].push(`${x(i)},${y(amount)}`);
   });
   const end = trend.find((p) => p.id === context.period)?.label;
-  const scope = { "tech-company": "Tech & VC", "tech-association": "Trade groups", "tech-all": "Tech + groups", all: "All organizations" }[context.scope];
-  const chamber = { house: "House", senate: "Senate", congress: "Congress", any: "Any branch" }[context.chamber];
+  const scope = { "tech-company": "Tech", "tech-association": "Trade groups", "tech-all": "Tech + trade groups", all: "All organizations" }[context.scope];
+  const chamber = { house: "House", senate: "Senate", congress: "Congress", any: "All contacts" }[context.chamber];
   return (
-    <Dashboard context={`${scope} · ${chamber} · ${range}`} metrics={[
-      { label: "Lobbying spending", value: total == null ? "—" : formatRankedMoney(total), detail: formatMoney(total) },
+    <Dashboard chartLabel="Quarterly trend and biggest increases" context={`${scope} · ${chamber} · ${range}`} metrics={[
+      { label: "All issues", value: total == null ? "—" : formatCompactMoney(total), detail: formatMoney(total) },
       { label: "Organizations", value: count.toLocaleString("en-US") },
-      { label: context.window ? "Ending quarter YoY" : "Year-over-year change",
+      { label: context.window ? "Last quarter vs last year" : "vs Q" + context.period.slice(-1) + " " + (Number(context.period.slice(0, 4)) - 1),
         value: growth == null ? "—" : `${growth > 0 ? "+" : ""}${growth.toFixed(1)}%`,
         detail: growth == null ? "No prior-year comparison" : "Same quarter last year" },
     ]}>
@@ -64,7 +64,7 @@ export function CompanyDashboard({ data, context, range, select }: Props) {
           </svg>
           {trend.map((point) => (
             <button key={point.id} type="button" aria-pressed={point.selected}
-              aria-label={`${point.label}, ${formatMoney(point.amount)}`} data-tip={formatMoney(point.amount)}
+              aria-label={point.id.slice(-2).toUpperCase() + " ’" + point.id.slice(2, 4) + ", " + formatMoney(point.amount)} data-tip={formatMoney(point.amount)}
               onClick={() => select(point.id)}>
               {point.amount !== null && <span className="dash-dot" style={{ top: y(point.amount) + "%" }} />}
               <span className="dash-quarter">{point.id.slice(-2).toUpperCase()} ’{point.id.slice(2, 4)}</span>
@@ -72,7 +72,7 @@ export function CompanyDashboard({ data, context, range, select }: Props) {
           ))}
         </div> : <p className="dash-empty">No reported amounts.</p>}
       </Chart>
-      <Ranking title="Biggest increases" unit={`${end} vs. prior quarter`}
+      <Ranking title="Biggest increases" unit={trend.findIndex(p => p.selected) > 0 ? end + " vs " + trend[trend.findIndex(p => p.selected) - 1].label : "First quarter"}
         empty="No comparable increases for this quarter."
         rows={increases.map(({ slug, name, delta }) => ({
           key: slug, name, mark: <CompanyLogo slug={slug} name={name} />,

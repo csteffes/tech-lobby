@@ -1,125 +1,225 @@
 "use client";
 
-import { useMemo, useState } from "react";
 import Link from "next/link";
-import { Input } from "@/components/ui/input";
-import { ScrollRow } from "@/components/scroll-row";
-import type { FeedItem } from "@/lib/feed";
-import { specificWhy } from "@/lib/feed-why";
+import { ArrowUpRight, Search, Share2 } from "lucide-react";
+import { useEffect, useState } from "react";
+import { FollowButton, useFollows } from "@/components/follow-button";
+import { feedDate, feedHref, feedKinds, kindLabel, type FeedCoverage, type FeedResults, type FeedRow, type FeedSource, type FeedTarget } from "@/lib/feed-display";
+import { followKey } from "@/lib/watchlist";
 
-const KINDS = [
-  { id: "all", label: "Everything" },
-  { id: "lobbying", label: "Lobbying" },
-  { id: "campaign", label: "Campaign money" },
-  { id: "legislation", label: "Legislation" },
-  { id: "regulation", label: "Federal Register" },
-  { id: "policy", label: "Policy" },
-] as const;
+const action = "inline-flex items-center gap-0.5 text-[13px] font-medium text-primary hover:underline underline-offset-2 pointer-coarse:min-h-11";
+const toolbar = "flex flex-wrap items-center gap-x-4 gap-y-1";
 
-function day(iso: string) {
-  return new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+function Sources({ links }: { links: FeedSource[] }) {
+  return links.map(({ label, url }) => url.startsWith("/") ? (
+    <Link prefetch={false} key={url} href={url} className={action}>{label}</Link>
+  ) : (
+    <a key={url} href={url} target="_blank" rel="noreferrer" className={action}>
+      {label}<ArrowUpRight aria-hidden size={13} className="shrink-0" />
+    </a>
+  ));
 }
 
-export function FeedList({ items }: { items: FeedItem[] }) {
-  const [kind, setKind] = useState<(typeof KINDS)[number]["id"]>("all");
-  const [query, setQuery] = useState("");
-  const [limit, setLimit] = useState(30);
-  const [copied, setCopied] = useState<string | null>(null);
+function profileLabel(t: FeedTarget) {
+  if (t.kind === "bill") return "View bill";
+  if (t.href.startsWith("/money/")) return "Committee profile";
+  if (t.href.startsWith("/companies/")) return "Company profile";
+  return t.name;
+}
 
-  const visible = useMemo(() => {
-    const needle = query.trim().toLowerCase();
-    return items.filter((item) => {
-      if (kind !== "all" && item.kind !== kind) return false;
-      if (!needle) return true;
-      return `${item.title} ${item.summary} ${item.entities.map((e) => e.name).join(" ")} ${item.legislation?.label ?? ""}`
-        .toLowerCase()
-        .includes(needle);
-    });
-  }, [items, kind, query]);
-
-  async function share(item: FeedItem) {
-    const url = `${window.location.origin}/feed/${encodeURIComponent(item.id)}`;
-    if (navigator.share) {
-      await navigator.share({ title: item.title, url }).catch(() => undefined);
-      return;
-    }
-    await navigator.clipboard?.writeText(url).catch(() => undefined);
-    setCopied(item.id);
-  }
-
+function Profile({ entry, primary = false }: { entry: FeedTarget; primary?: boolean }) {
   return (
-    <div className="space-y-4">
-      <div className="flex flex-col gap-3 border-y border-border py-3 sm:flex-row sm:items-center sm:justify-between">
-        <ScrollRow wrap>
-          {KINDS.map((option) => (
-            <button
-              key={option.id}
-              type="button"
-              onClick={() => {
-                setKind(option.id);
-                setLimit(30);
-              }}
-              className={
-                kind === option.id
-                  ? "border-b-2 border-foreground py-2 text-sm font-semibold whitespace-nowrap text-foreground"
-                  : "border-b-2 border-transparent py-2 text-sm font-semibold whitespace-nowrap text-muted-foreground hover:text-foreground"
-              }
-            >
-              {option.label}
-            </button>
-          ))}
-        </ScrollRow>
-        <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search the feed" aria-label="Search the feed" className="h-10 sm:max-w-xs" />
-      </div>
+    <div className="inline-flex min-w-0 flex-wrap items-center gap-x-4">
+      <Link prefetch={false} href={entry.href} className={action}>{primary ? profileLabel(entry) : entry.name}</Link>
+      <FollowButton {...entry} compact />
+    </div>
+  );
+}
 
-      {visible.length === 0 ? (
-        <p className="rounded-lg border border-dashed px-4 py-8 text-center text-sm text-muted-foreground">Nothing matches.</p>
-      ) : (
-        <ol className="space-y-3">
-          {visible.slice(0, limit).map((item) => (
-            <li key={item.id} id={item.id} className="rounded-xl border border-border bg-card p-3 sm:p-4">
-              <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-                <time dateTime={item.date}>{day(item.date)}</time>
-                <span className="rounded-md border border-border px-1.5 py-0.5 font-medium">{item.kind === "vote" ? "Vote" : KINDS.find((k) => k.id === item.kind)?.label}</span>
-                {item.legislation ? (
-                  <Link href={`/bills/${item.legislation.slug}`} className="underline underline-offset-2">
-                    {item.legislation.label}
-                  </Link>
-                ) : null}
-              </div>
-              <h2 className="mt-1.5 text-[15px] leading-6 font-semibold">
-                <Link href={`/feed/${encodeURIComponent(item.id)}`} className="underline-offset-2 hover:underline">
-                  {item.title}
-                </Link>
-              </h2>
-              <p className="mt-1 line-clamp-3 text-sm leading-6 text-muted-foreground">{item.summary}</p>
-              {specificWhy(item.why) ? (
-                <p className="mt-1 text-xs leading-5 text-muted-foreground">
-                  <span className="font-medium text-foreground">Why it matters:</span> {specificWhy(item.why)}
-                </p>
-              ) : null}
-              <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
-                {item.href ? (
-                  <Link href={item.href} className="text-primary underline-offset-2 hover:underline">
-                    Open record
-                  </Link>
-                ) : null}
-                <a href={item.source.url} target="_blank" rel="noreferrer" className="text-primary underline-offset-2 hover:underline">
-                  {item.source.label}
-                </a>
-                <button type="button" onClick={() => share(item)} className="text-muted-foreground underline-offset-2 hover:underline">
-                  {copied === item.id ? "Link copied" : "Share"}
-                </button>
-              </div>
-            </li>
-          ))}
-        </ol>
-      )}
-      {visible.length > limit ? (
-        <button type="button" onClick={() => setLimit((v) => v + 40)} className="w-full rounded-lg bg-muted px-4 py-2 text-xs font-medium hover:bg-muted/80">
-          Show more ({visible.length - limit} remaining)
+function Share({ row }: { row: FeedRow }) {
+  const [status, setStatus] = useState("");
+  async function copy() {
+    const url = window.location.origin + feedHref(row.id);
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: row.title, url });
+        return;
+      } catch (error) {
+        if (error instanceof Error && error.name === "AbortError") return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      setStatus("Copied");
+      window.setTimeout(() => setStatus(""), 2200);
+    } catch {
+      setStatus(url);
+    }
+  }
+  if (status.startsWith("http")) return <input aria-label="Share this link" readOnly value={status} onFocus={(e) => e.target.select()} className="max-w-full border p-1 text-xs" />;
+  return (
+    <button type="button" onClick={copy} className="inline-flex items-center gap-1.5 text-[13px] text-muted-foreground hover:text-primary pointer-coarse:min-h-11" aria-live="polite">
+      <Share2 size={13} aria-hidden />{status || "Share"}
+    </button>
+  );
+}
+
+export function FeedArticle({ row, detail = false }: { row: FeedRow; detail?: boolean }) {
+  const [primary, ...others] = row.targets;
+  const reference = row.reference ?? row.legislation?.label;
+  const hasMore = !!(row.details.length || others.length || row.links.length);
+  const monthOnly = row.date.length === 7;
+  return (
+    <article className="grid min-w-0 grid-cols-[auto_1fr] items-baseline gap-x-2 gap-y-1.5 py-5 wrap-anywhere min-[550px]:grid-cols-[74px_1fr] min-[550px]:py-6">
+      <time dateTime={row.date} className="text-[12px] font-semibold text-muted-foreground min-[550px]:row-span-2 min-[550px]:text-sm">
+        <span className="min-[550px]:hidden">{feedDate(row.date)}</span>
+        <span className="hidden min-[550px]:block">{feedDate(row.date, true)}
+          {!monthOnly && <span className="block text-xs font-normal">{row.date.slice(0, 4)}</span>}
+        </span>
+      </time>
+      <div className="flex flex-wrap items-baseline gap-x-1.5 text-[12px] font-medium text-muted-foreground sm:text-[13px]">
+        <span>{kindLabel(row.kind)}</span>
+        {reference && <span>· {reference}</span>}
+        <span className={row.status === "Reported" ? "text-amber-800" : ""}>· {row.status}</span>
+      </div>
+      <div className="col-span-2 min-w-0 min-[550px]:col-span-1 min-[550px]:col-start-2">
+        {detail ? (
+          <h1 className="font-heading text-2xl leading-tight font-extrabold tracking-tight sm:text-3xl">{row.title}</h1>
+        ) : (
+          <h2 className="font-heading text-[18px] leading-[1.32] font-bold tracking-[-0.015em]">
+            <Link href={feedHref(row.id)} prefetch={false} className="hover:underline underline-offset-2">{row.title}</Link>
+          </h2>
+        )}
+        <p className="mt-1.5 text-[15px] leading-6 text-foreground/80">{row.summary}</p>
+        {row.matched?.map((reason) => <p key={reason} className="mt-1 text-sm font-medium">{reason}</p>)}
+        <div className={"mt-2.5 " + toolbar}>
+          <Sources links={row.sources} />
+          {primary && <Profile entry={primary} primary />}
+          <Share row={row} />
+        </div>
+        {hasMore && (
+          <details open={detail || undefined} className="mt-1.5">
+            <summary className="w-fit cursor-pointer py-1 text-[13px] font-semibold text-primary hover:underline pointer-coarse:py-3">
+              {row.detailLabel || (row.kind === "legislation" ? "Bill details" : "More details")}
+            </summary>
+            <div className="mt-1.5 space-y-2 border-l-2 border-primary/25 pl-3 text-sm leading-relaxed text-foreground/85">
+              {row.details[0] && <p>{row.details[0]}</p>}
+              {row.links.length > 0 && <div className={toolbar}><Sources links={row.links} /></div>}
+              {row.details.slice(1).map((text, i) => <p key={i}>{text}</p>)}
+              {others.length > 0 && <div className="grid gap-1">{others.map((entry) => <Profile key={followKey(entry)} entry={entry} />)}</div>}
+            </div>
+          </details>
+        )}
+      </div>
+    </article>
+  );
+}
+
+function Coverage({ coverage }: { coverage: FeedCoverage[] }) {
+  return (
+    <details className="group">
+      <summary className="w-fit cursor-pointer py-2 text-[13px] text-muted-foreground hover:text-foreground">Coverage &amp; dates</summary>
+      <dl className="mb-4 grid gap-3 border-l-2 pl-4 text-[13px] leading-5 text-muted-foreground">
+        {coverage.map(({ kind, scope, latest, retrieved }) => (
+          <div key={kind}>
+            <dt className="font-semibold text-foreground">{kindLabel(kind)} · Latest {feedDate(latest)}{retrieved && " · Retrieved " + feedDate(retrieved)}</dt>
+            <dd>{scope}</dd>
+          </div>
+        ))}
+      </dl>
+    </details>
+  );
+}
+
+const empty: FeedResults = { rows: [], total: 0 };
+
+function Results({ query, first, coverage }: { query: string; first?: FeedResults; coverage?: FeedCoverage[] }) {
+  const [results, setResults] = useState(first);
+  const [offset, setOffset] = useState(0);
+  const [failed, setFailed] = useState(false);
+  const [retry, setRetry] = useState(0);
+  const loading = !results || (offset > 0 && offset === results.rows.length);
+  // This component is keyed by the filter string. Switching filters cancels
+  // in-flight pages, resets pagination and immediately restores the SSR page.
+  useEffect(() => {
+    if (first && offset === 0) return;
+    const controller = new AbortController();
+    const timeout = setTimeout(async () => {
+      try {
+        const response = await fetch("/feed/updates", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ...JSON.parse(query), offset }), signal: controller.signal,
+        });
+        if (!response.ok) throw new Error("Unable to load feed");
+        const next: FeedResults = await response.json();
+        if (!controller.signal.aborted) setResults((prev) =>
+          offset && prev ? { ...next, rows: [...prev.rows, ...next.rows] } : next);
+      } catch {
+        if (!controller.signal.aborted) setFailed(true);
+      }
+    }, offset ? 0 : 160);
+    return () => {
+      clearTimeout(timeout);
+      controller.abort();
+    };
+  }, [first, query, offset, retry]);
+  const { rows, total } = results ?? empty;
+  return (
+    <>
+      <div className="mt-1 flex flex-wrap items-start justify-between gap-x-2 border-b text-[13px] text-muted-foreground">
+        <p role="status" className="py-2">{failed ? "Couldn’t load updates." : loading ? "Loading updates…" :
+          total ? total.toLocaleString("en-US") + (total === 1 ? " update" : " updates") + " · Newest first" : "No matching updates."}</p>
+        {failed && <button type="button" className={action} onClick={() => { setFailed(false); setRetry(retry + 1); }}>Try again</button>}
+        {coverage && <Coverage coverage={coverage} />}
+      </div>
+      <ol className="divide-y">
+        {rows.map((row) => <li id={row.id} key={row.id}><FeedArticle row={row} /></li>)}
+      </ol>
+      {total > rows.length && !failed && (
+        <button type="button" className="w-full rounded-md border py-3 text-sm font-semibold hover:bg-muted" disabled={loading} onClick={() => setOffset(rows.length)}>
+          {loading ? "Loading…" : "Show more (" + (total - rows.length).toLocaleString("en-US") + " remaining)"}
         </button>
-      ) : null}
+      )}
+    </>
+  );
+}
+
+export function FeedList({ initial, coverage, watch = false }: {
+  initial?: FeedResults; coverage?: FeedCoverage[]; watch?: boolean;
+}) {
+  const follows = useFollows();
+  const [following, setFollowing] = useState(watch);
+  const [q, setQuery] = useState("");
+  const [kind, setKind] = useState("");
+  const query = JSON.stringify({ q: q.trim(), kind, following: following ? follows.map(followKey) : undefined });
+  return (
+    <div className="mt-2">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+        {!watch && <div className="flex gap-5">
+          {["All", "Following"].map((label, i) => (
+            <button key={label} type="button" aria-pressed={following === Boolean(i)} onClick={() => setFollowing(Boolean(i))}
+              className="min-h-11 border-b-2 border-transparent text-sm font-semibold text-muted-foreground aria-pressed:border-primary aria-pressed:text-primary">{label}</button>
+          ))}
+        </div>}
+        <div className="flex w-full gap-2 sm:w-auto sm:grow sm:justify-end">
+          <label className="relative flex min-w-0 grow items-center sm:max-w-72">
+            <Search aria-hidden size={16} className="pointer-events-none absolute left-3 text-muted-foreground" />
+            <input type="search" maxLength={300} value={q} onChange={(e) => setQuery(e.target.value)} placeholder="Search feed" aria-label="Search feed"
+              className="h-11 w-full min-w-0 rounded-md border pr-2 pl-9 text-base sm:h-10 sm:text-sm" />
+          </label>
+          <select aria-label="Filter by type" value={kind} onChange={(e) => setKind(e.target.value)}
+            className="h-11 w-[42%] max-w-40 min-w-0 rounded-md border bg-background px-2 text-sm sm:h-10 sm:w-40">
+            <option value="">All types</option>
+            {Object.entries(feedKinds).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+          </select>
+        </div>
+      </div>
+      {(kind || q) && <button type="button" className={action + " py-2"} onClick={() => { setQuery(""); setKind(""); }}>Clear filters</button>}
+      {following && !follows.length ? (
+        <p className="mt-2 border-t py-5 text-sm">Follow companies, bills or members to see their updates. <Link href="/watch" className={action}>Find suggestions →</Link></p>
+      ) : (
+        <Results key={query} query={query} first={!following && !q.trim() && !kind ? initial : undefined} coverage={coverage} />
+      )}
     </div>
   );
 }

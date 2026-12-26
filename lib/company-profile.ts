@@ -47,12 +47,13 @@ export function profileHistory(company: CompanyProfile, params: DirectoryParams)
     if (!isOutsideFirmFiling(f)) continue;
     const name = f.registrantName.trim() || "Unknown firm";
     const firm = firms.get(name) ?? { name, amount: null, filingCount: 0 };
-    if (f.amount != null) firm.amount = (firm.amount ?? 0) + f.amount;
+    if (f.amountKind === "income" && f.amount != null) firm.amount = (firm.amount ?? 0) + f.amount;
     firm.filingCount++;
     firms.set(name, firm);
   }
   return {
     filters,
+    allContactCount: filingsForCompany(company.slug).filter((f) => selectedIds.has(f.periodId)).length,
     amounts,
     amount: sum(selected),
     label: rangeLabel(selected),

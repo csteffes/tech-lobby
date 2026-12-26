@@ -58,9 +58,11 @@ export function firmSlug(name: string): string {
 }
 
 export function isOutsideFirmFiling(filing: Filing): boolean {
+  if (filing.selfFiled != null) return !filing.selfFiled;
   if (filing.amountKind === "expenses") return false;
   if (filing.amountKind === "income") return true;
-  return filing.registrantName.trim().toUpperCase() !== filing.clientName.trim().toUpperCase();
+  const key = (name: string) => name.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  return key(filing.registrantName) !== key(filing.clientName);
 }
 
 type FirmWindow = Pick<DirectoryFilters, "period" | "window" | "chamber">;

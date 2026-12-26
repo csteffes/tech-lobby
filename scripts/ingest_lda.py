@@ -147,6 +147,7 @@ def compact(filing: dict) -> dict:
         "expenses": filing.get("expenses"),
         "document_url": filing.get("filing_document_url"),
         "client_id": client.get("id"),
+        "self_filed": client.get("client_self_select"),
         "client_name": client.get("name"),
         "client_state": client.get("state"),
         "client_description": client.get("general_description") or client.get("description"),

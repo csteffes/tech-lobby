@@ -10,9 +10,9 @@
 "url": "https://www.fec.gov/data/committee/C00916114/?cycle=2026",
 "itemizedIndependentExpenditures": 0,
 "receipts": 76021919.08,
-"disbursements": 75100000.0,
+"disbursements": 52275749.76,
 "independentExpenditures": 0.0,
-"cashOnHand": 0.0,
+"cashOnHand": 23746169.32,
 "through": "2026-11-23"
 },
 {
@@ -22,9 +22,9 @@
 "url": "https://www.fec.gov/data/committee/C00923417/?cycle=2026",
 "itemizedIndependentExpenditures": 18787298.15,
 "receipts": 25027804.81,
-"disbursements": 500000.0,
+"disbursements": 24154724.48,
 "independentExpenditures": 18787298.15,
-"cashOnHand": 0.0,
+"cashOnHand": 873080.33,
 "through": "2026-11-23"
 },
 {
@@ -34,9 +34,9 @@
 "url": "https://www.fec.gov/data/committee/C00916692/?cycle=2026",
 "itemizedIndependentExpenditures": 16313398.24,
 "receipts": 23984491.65,
-"disbursements": 250000.0,
+"disbursements": 19673469.02,
 "independentExpenditures": 16313398.24,
-"cashOnHand": 0.0,
+"cashOnHand": 4311022.63,
 "through": "2026-11-23"
 },
 {
@@ -46,9 +46,9 @@
 "url": "https://www.fec.gov/data/committee/C00930503/?cycle=2026",
 "itemizedIndependentExpenditures": 0,
 "receipts": 4910655.0,
-"disbursements": 3910655.0,
+"disbursements": 4694825.78,
 "independentExpenditures": 0.0,
-"cashOnHand": 0.0,
+"cashOnHand": 215829.22,
 "through": "2026-11-23"
 },
 {
@@ -58,9 +58,9 @@
 "url": "https://www.fec.gov/data/committee/C00928374/?cycle=2026",
 "itemizedIndependentExpenditures": 16563646.7,
 "receipts": 21025723.37,
-"disbursements": 337110.0,
+"disbursements": 20970375.72,
 "independentExpenditures": 18474781.49,
-"cashOnHand": 0.0,
+"cashOnHand": 55347.65,
 "through": "2026-11-23"
 },
 {
@@ -70,9 +70,9 @@
 "url": "https://www.fec.gov/data/committee/C00928390/?cycle=2026",
 "itemizedIndependentExpenditures": 7880855.1,
 "receipts": 8466067.63,
-"disbursements": 211000.0,
+"disbursements": 8414202.58,
 "independentExpenditures": 7880855.1,
-"cashOnHand": 0.0,
+"cashOnHand": 51865.05,
 "through": "2026-11-23"
 }
 ],
@@ -83,9 +83,9 @@
 "name": "ANTHROPIC PBC POLITICAL ACTION COMMITTEE",
 "url": "https://www.fec.gov/data/committee/C00946111/?cycle=2026",
 "receipts": 440840.7,
-"disbursements": 437284.34,
+"disbursements": 315920.27,
 "independentExpenditures": 0.0,
-"cashOnHand": 0.0,
+"cashOnHand": 124920.43,
 "through": "2026-11-23"
 },
 {
@@ -94,9 +94,9 @@
 "name": "GOOGLE LLC NETPAC",
 "url": "https://www.fec.gov/data/committee/C00428623/?cycle=2026",
 "receipts": 1726671.79,
-"disbursements": 1725671.78,
+"disbursements": 2151734.07,
 "independentExpenditures": 0.0,
-"cashOnHand": 0.0,
+"cashOnHand": 1801767.51,
 "through": "2026-11-23"
 },
 {
@@ -105,9 +105,9 @@
 "name": "META PLATFORMS, INC. PAC",
 "url": "https://www.fec.gov/data/committee/C00502906/?cycle=2026",
 "receipts": 494243.55,
-"disbursements": 472107.77,
+"disbursements": 354551.71,
 "independentExpenditures": 0.0,
-"cashOnHand": 0.0,
+"cashOnHand": 219834.53,
 "through": "2026-11-23"
 },
 {
@@ -116,9 +116,9 @@
 "name": "MICROSOFT CORPORATION STAKEHOLDERS VOLUNTARY PAC - MSVPAC",
 "url": "https://www.fec.gov/data/committee/C00227546/?cycle=2026",
 "receipts": 1496127.08,
-"disbursements": 1485127.08,
+"disbursements": 1589144.53,
 "independentExpenditures": 0.0,
-"cashOnHand": 0.0,
+"cashOnHand": 199907.8,
 "through": "2026-11-23"
 },
 {
@@ -127,9 +127,9 @@
 "name": "AMAZON.COM SERVICES LLC SEPARATE SEGREGATED FUND (AMAZON PAC)",
 "url": "https://www.fec.gov/data/committee/C00360354/?cycle=2026",
 "receipts": 1491757.05,
-"disbursements": 1474257.05,
+"disbursements": 1613144.55,
 "independentExpenditures": 0.0,
-"cashOnHand": 0.0,
+"cashOnHand": 539786.97,
 "through": "2026-11-23"
 },
 {
@@ -138,9 +138,9 @@
 "name": "NVIDIA CORPORATION EMPLOYEES FEDERAL POLITICAL ACTION COMMITTEE (NVPAC)",
 "url": "https://www.fec.gov/data/committee/C00960070/?cycle=2026",
 "receipts": 288221.4,
-"disbursements": 280763.94,
+"disbursements": 6311.03,
 "independentExpenditures": 0.0,
-"cashOnHand": 0.0,
+"cashOnHand": 281910.37,
 "through": "2026-11-23"
 },
 {
@@ -149,9 +149,9 @@
 "name": "SPACE EXPLORATION TECHNOLOGIES CORP. PAC",
 "url": "https://www.fec.gov/data/committee/C00411116/?cycle=2026",
 "receipts": 3806088.72,
-"disbursements": 3580976.92,
+"disbursements": 3857821.0,
 "independentExpenditures": 0.0,
-"cashOnHand": 0.0,
+"cashOnHand": 1665805.14,
 "through": "2026-11-23"
 },
 {
@@ -160,9 +160,9 @@
 "name": "EMPLOYEES OF PALANTIR TECHNOLOGIES INC. PAC",
 "url": "https://www.fec.gov/data/committee/C00498691/?cycle=2026",
 "receipts": 101698.82,
-"disbursements": 93748.82,
+"disbursements": 116471.82,
 "independentExpenditures": 0.0,
-"cashOnHand": 0.0,
+"cashOnHand": 54540.07,
 "through": "2026-11-23"
 },
 {
@@ -171,9 +171,9 @@
 "name": "ORACLE AMERICA, INC. POLITICAL ACTION COMMITTEE (ORACLE PAC)",
 "url": "https://www.fec.gov/data/committee/C00323048/?cycle=2026",
 "receipts": 355420.42,
-"disbursements": 345929.82,
+"disbursements": 365720.35,
 "independentExpenditures": 0.0,
-"cashOnHand": 0.0,
+"cashOnHand": 29301.83,
 "through": "2026-11-23"
 },
 {
@@ -182,9 +182,9 @@
 "name": "SCALE AI, INC. PAC (SCALE PAC)",
 "url": "https://www.fec.gov/data/committee/C00800186/?cycle=2026",
 "receipts": 0.0,
-"disbursements": 0.0,
+"disbursements": null,
 "independentExpenditures": 0.0,
-"cashOnHand": 0.0,
+"cashOnHand": null,
 "through": null
 },
 {
@@ -193,9 +193,9 @@
 "name": "AMERICANS FOR RESPONSIBLE INNOVATION LTD. POLITICAL ACTION COMMITTEE (ARI PAC)",
 "url": "https://www.fec.gov/data/committee/C00893883/?cycle=2026",
 "receipts": 433620.29,
-"disbursements": 430475.0,
+"disbursements": 419718.78,
 "independentExpenditures": 0.0,
-"cashOnHand": 0.0,
+"cashOnHand": 13901.51,
 "through": "2026-11-23"
 },
 {
@@ -215,9 +215,9 @@
 "name": "THE AI POLICY NETWORK INC AIPN PAC INC",
 "url": "https://www.fec.gov/data/committee/C00904532/?cycle=2026",
 "receipts": 141500.0,
-"disbursements": 140000.0,
+"disbursements": 91562.59,
 "independentExpenditures": 0.0,
-"cashOnHand": 0.0,
+"cashOnHand": 49937.41,
 "through": "2026-11-23"
 }
 ],
@@ -1377,24 +1377,28 @@
 {
 "committeeId": "C00923417",
 "committee": "think-big",
-"contributor": "LEADING THE FUTURE",
-"kind": "organization",
+"contributor": "Leading the Future",
+"kind": "tracked-committee",
 "employer": null,
 "amount": 24500000.0,
 "count": 6,
 "last": "2026-09-14",
-"sourceUrl": "https://docquery.fec.gov/cgi-bin/fecimg/?202601309794859767"
+"sourceUrl": "https://www.fec.gov/data/receipts/?committee_id=C00923417&two_year_transaction_period=2026&contributor_id=C00916114",
+"fromEntity": "leading-the-future",
+"contributorId": "C00916114"
 },
 {
 "committeeId": "C00916692",
 "committee": "american-mission",
-"contributor": "LEADING THE FUTURE",
-"kind": "organization",
+"contributor": "Leading the Future",
+"kind": "tracked-committee",
 "employer": null,
 "amount": 22500000.0,
 "count": 5,
 "last": "2026-08-03",
-"sourceUrl": "https://docquery.fec.gov/cgi-bin/fecimg/?202601309794868430"
+"sourceUrl": "https://www.fec.gov/data/receipts/?committee_id=C00916692&two_year_transaction_period=2026&contributor_id=C00916114",
+"fromEntity": "leading-the-future",
+"contributorId": "C00916114"
 },
 {
 "committeeId": "C00928374",

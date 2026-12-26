@@ -53,7 +53,7 @@ export function SourceLink({ href, children }: { href: string; children?: React.
       href={href}
       target="_blank"
       rel="noreferrer"
-      className="text-primary underline-offset-2 hover:underline"
+      className="text-primary underline decoration-primary/40 underline-offset-[3px] hover:decoration-current"
     >
       {children ?? "Source"}
     </a>

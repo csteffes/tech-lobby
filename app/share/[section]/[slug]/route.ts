@@ -1,9 +1,11 @@
+import { researchCard } from "@/lib/research-card";
 import { shareCard } from "@/lib/share-card";
 import { renderShareImage } from "@/lib/share-image";
 
 export async function GET(_request: Request, context: { params: Promise<{ section: string; slug: string }> }) {
   const { section, slug } = await context.params;
-  const card = slug.endsWith(".jpg") && shareCard(section, slug.slice(0, -4));
+  const key = slug.slice(0, -4);
+  const card = slug.endsWith(".jpg") && (shareCard(section, key) ?? researchCard(section, key));
   if (!card) return new Response(null, { status: 404 });
 
   const image = await renderShareImage(card);

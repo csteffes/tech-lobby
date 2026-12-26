@@ -1,3 +1,4 @@
+import { FundingComparison } from "@/components/funding-comparison";
 import Link from "next/link";
 import { NetworkExplorer, type NetEdge, type NetNode } from "@/components/network-explorer";
 import { PageHeading } from "@/components/ui-bits";
@@ -6,7 +7,7 @@ import { nonprofitForEntity, nonprofitHref } from "@/lib/nonprofits";
 import { formatMoney } from "@/lib/format";
 
 export const metadata = {
-  title: "Influence network · Lobbied",
+  title: "Follow the money · Lobbied",
   description: "Documented funding, membership, employment and campaign relationships among AI companies, funders, associations, nonprofits and political committees.",
 };
 
@@ -36,10 +37,20 @@ export default function NetworkPage() {
 
   return (
     <main className="page-shell gap-6">
-      <PageHeading title="Who funds, joins and employs whom">
-        Explore documented funding, membership, jobs and campaign spending. A member may disagree with a trade group’s positions.
-      </PageHeading>
-      <Link href="/nonprofits" className="home-link">Explore nonprofit funding →</Link>
+      <div id="funding" className="scroll-mt-24">
+        <PageHeading title="Follow the money">
+          See who funded a political committee and which candidates it backed or opposed.
+          Open each record to check the amounts and dates.
+        </PageHeading>
+      </div>
+      <FundingComparison />
+      <div className="mt-4 space-y-2" id="network">
+        <h2 className="font-heading text-2xl font-extrabold">Explore the influence network</h2>
+        <p className="text-sm leading-6 text-muted-foreground">
+          Look up funding, membership and employment ties. A member may disagree with a trade group’s positions.{" "}
+          <Link href="/nonprofits" className="home-link">Explore nonprofit funding →</Link>
+        </p>
+      </div>
       <NetworkExplorer nodes={nodes} edges={edges} disagreements={disagreements} initial={initial} />
       <p className="max-w-3xl text-xs leading-5 text-muted-foreground">
         Coverage is partial. Amounts appear only when a filing or organization discloses them.

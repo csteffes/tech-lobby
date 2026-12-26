@@ -88,6 +88,18 @@ def committee_url(cid: str) -> str:
     return f"https://www.fec.gov/data/committee/{cid}/?cycle=2026"
 
 
+# One-based columns 13, 20 and 24 in the PAC and party summary file.
+# https://www.fec.gov/campaign-finance-data/pac-and-party-summary-file-description/
+def committee_summary(row):
+    return {
+        "receipts": number(row[5]),
+        "disbursements": number(row[12]) if row[12] else None,
+        "independentExpenditures": number(row[23]),
+        "cashOnHand": number(row[19]) if row[19] else None,
+        "through": iso(row[-1]),
+    }
+
+
 def main() -> None:
     download()
     entities = json.loads((ROOT / "data" / "entities.json").read_text())
@@ -107,13 +119,7 @@ def main() -> None:
     summary = {}
     for p in rows("webk26.zip"):
         if p[0] in super_pacs or p[0] in corp_pacs:
-            summary[p[0]] = {
-                "receipts": number(p[5]),
-                "disbursements": number(p[7]),
-                "independentExpenditures": number(p[23]),
-                "cashOnHand": number(p[20]),
-                "through": iso(p[-1]),
-            }
+            summary[p[0]] = committee_summary(p)
 
     # Independent expenditures, tracked super PACs only
     with (CACHE / "independent_expenditure_2026.csv").open(encoding="latin-1") as handle:
@@ -245,6 +251,7 @@ def main() -> None:
                     "committeeId": cid,
                     "committee": super_pacs[cid]["slug"],
                     "contributor": name,
+                    "contributorId": p[15],
                     "entityType": entity_type,
                     "employer": employer,
                     "occupation": occupation,
@@ -312,7 +319,19 @@ def main() -> None:
     print("individual rows read", seen)
 
     merged = defaultdict(lambda: {"amount": 0.0, "count": 0, "last": None, "best": 0.0})
+    itemized_transfers = defaultdict(lambda: {"amount": 0.0, "count": 0, "last": None})
     for r in super_receipts:
+        # Some committee receipts also appear on the itemized contribution file.
+        # Prefer the committee report if it covers the same sender/recipient pair.
+        pair = (r["committeeId"], r["contributorId"])
+        if pair[1] in super_pacs:
+            if pair not in transfers:
+                item = itemized_transfers[pair]
+                item["name"] = super_pacs[pair[1]]["name"]
+                item["amount"] += r["amount"]
+                item["count"] += 1
+                item["last"] = max(filter(None, [item["last"], r["date"]]), default=None)
+            continue
         item = merged[(r["committeeId"], r["contributor"])]
         item["amount"] += r["amount"]
         item["count"] += 1
@@ -335,22 +354,35 @@ def main() -> None:
         for (cid, name), item in merged.items()
         if item["amount"] > 0
     ]
+    transfers.update(itemized_transfers)
     receipts += [
         {
             "committeeId": cid,
             "committee": super_pacs[cid]["slug"],
-            "contributor": item["name"],
+            "contributor": super_pacs[source]["name"] if source in super_pacs else item["name"],
+            "contributorId": source if source in committees else None,
             "kind": "tracked-committee" if source in super_pacs else "committee",
             "fromEntity": super_pacs[source]["slug"] if source in super_pacs else None,
             "employer": None,
             "amount": round(item["amount"], 2),
             "count": item["count"],
             "last": item["last"],
-            "sourceUrl": f"https://www.fec.gov/data/receipts/?committee_id={cid}&two_year_transaction_period=2026",
+            "sourceUrl": f"https://www.fec.gov/data/receipts/?committee_id={cid}&two_year_transaction_period=2026" + (f"&contributor_id={source}" if source in committees else ""),
         }
         for (cid, source), item in transfers.items()
         if item["amount"] > 0
     ]
+    # Schedule A confirmed these two pairs (6 + 5 receipts). A missing ID on
+    # the old bulk extract cannot be resolved by the contributor name alone.
+    reviewed = {("C00923417", "202601309794859767"): (6, 24500000),
+                ("C00916692", "202601309794868430"): (5, 22500000)}
+    for row in receipts:
+        pair = (row["committeeId"], row["sourceUrl"].split("?")[-1])
+        if row["contributor"] == "LEADING THE FUTURE" and pair in reviewed:
+            if reviewed[pair] != (row["count"], row["amount"]):
+                raise ValueError("Reconcile changed Leading the Future receipts with FEC Schedule A")
+            row.update(kind="tracked-committee", contributorId="C00916114", fromEntity="leading-the-future",
+                       contributor="Leading the Future", sourceUrl=f"https://www.fec.gov/data/receipts/?committee_id={pair[0]}&two_year_transaction_period=2026&contributor_id=C00916114")
     receipts.sort(key=lambda r: -r["amount"])
 
     result = {

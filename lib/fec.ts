@@ -10,9 +10,9 @@ export type SuperPac = {
   url: string;
   itemizedIndependentExpenditures: number;
   receipts?: number;
-  disbursements?: number;
+  disbursements?: number | null;
   independentExpenditures?: number;
-  cashOnHand?: number;
+  cashOnHand?: number | null;
   through?: string | null;
 };
 export type IndependentExpenditure = {
@@ -36,6 +36,7 @@ export type SuperPacReceipt = {
   committeeId: string;
   committee: string;
   contributor: string;
+  contributorId?: string | null;
   kind: "individual" | "organization" | "committee" | "tracked-committee";
   fromEntity?: string | null;
   employer: string | null;
@@ -107,7 +108,7 @@ type FecData = {
   cycle: number;
   source: string;
   superPacs: SuperPac[];
-  companyPacSummaries: { committeeId: string; entity: string; name: string; url: string; receipts?: number; disbursements?: number; through?: string | null }[];
+  companyPacSummaries: { committeeId: string; entity: string; name: string; url: string; receipts?: number; disbursements?: number | null; through?: string | null }[];
   independentExpenditures: IndependentExpenditure[];
   superPacReceipts: SuperPacReceipt[];
   companyPacGifts: PacGift[];
@@ -115,6 +116,11 @@ type FecData = {
   executiveGifts: ExecutiveGift[];
   employeeGifts: Record<string, EmployeeGifts>;
 };
+
+export function employerName(value: string | null) {
+  return value?.replace(/\bOpenai\b/gi, "OpenAI").replace(/\bPbc\b/gi, "PBC")
+    .replace(/\bSv Angel\b/gi, "SV Angel").replace(/Deepmind/gi, "DeepMind") ?? null;
+}
 
 const raw = fecJson as unknown as FecData;
 export const fec: FecData = { ...raw, superPacReceipts: reviewedSuperPacReceipts(raw.superPacReceipts) };
@@ -130,7 +136,7 @@ export function entityBySlug(slug: string): Entity | undefined {
 }
 
 export function entityName(slug: string): string {
-  return entityIndex.get(slug)?.name ?? slug;
+  return entityIndex.get(slug)?.name ?? ({ greylock: "Greylock", "sv-angel": "SV Angel" } as Record<string, string>)[slug] ?? slug;
 }
 
 export function superPacBySlug(slug: string): SuperPac | undefined {
@@ -157,5 +163,10 @@ export function networkTotals() {
   const oppose = fec.independentExpenditures.filter((i) => i.side === "oppose").reduce((s, i) => s + i.amount, 0);
   const reported = fec.superPacs.reduce((s, p) => s + (p.independentExpenditures ?? 0), 0);
   const outside = fec.superPacReceipts.filter((r) => r.kind !== "tracked-committee").reduce((s, r) => s + r.amount, 0);
-  return { support, oppose, itemized: support + oppose, reported, outsideReceipts: outside };
+  const transfers = fec.superPacReceipts.filter((r) => r.kind === "tracked-committee").reduce((s, r) => s + r.amount, 0);
+  const dollars = (value: number) => Math.round(value * 100) / 100;
+  return {
+    support: dollars(support), oppose: dollars(oppose), transfers: dollars(transfers),
+    itemized: dollars(support + oppose), reported: dollars(reported), outsideReceipts: dollars(outside),
+  };
 }

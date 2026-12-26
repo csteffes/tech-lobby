@@ -1,3 +1,4 @@
+import { formatDateShort } from "@/lib/format";
 import Link from "next/link";
 import { Suspense } from "react";
 import { MethodLink } from "@/components/method-link";
@@ -11,7 +12,7 @@ export function SiteFooter() {
         <Logo size="sm" className="mb-1" />
         <p>
           Lobbying reports retrieved{" "}
-          {snapshot.retrievedAt ?? "on the latest snapshot date"} from{" "}
+          {formatDateShort(snapshot.retrievedAt) || "on the latest snapshot date"} from{" "}
           <a className="underline underline-offset-2" href={snapshot.sourceUrl}>
             {snapshot.sourceName}
           </a>

@@ -1,3 +1,4 @@
+import { researchMetadata } from "@/lib/research-card";
 import Link from "next/link";
 import { Supplement } from "@/components/nonprofit-links";
 import { FirmElection } from "@/components/nonprofit-election";
@@ -12,7 +13,7 @@ import { billBySlug, billLabel, stageLabel } from "@/lib/congress";
 import { directoryPeriods, type DirectoryParams } from "@/lib/directory";
 import { issueName, outcomeLabel } from "@/lib/evidence";
 import { filingsForFirm, firmBySlug, firmFilters, firmsForScope, objectivesForFirm } from "@/lib/firms";
-import { formatMoney, formatRankedMoney, orgTypeLabel, scopeLabel } from "@/lib/format";
+import { formatDateShort, formatMoney, formatRankedMoney, orgTypeLabel, scopeLabel } from "@/lib/format";
 import { withQuery } from "@/lib/query";
 import { periodLabel, snapshot } from "@/lib/snapshot";
 import { LoadingState } from "@/components/loading-state";
@@ -24,11 +25,7 @@ export function generateStaticParams() {
 type Props = { params: Promise<{ slug: string }>; searchParams: Promise<DirectoryParams> };
 
 export async function generateMetadata({ params }: Props) {
-  const { slug } = await params;
-  const firm = firmBySlug(slug);
-  return {
-    title: firm ? `${firm.name} · Lobbied` : "Lobbying firm · Lobbied",
-  };
+  return researchMetadata("firms", (await params).slug);
 }
 
 export default function FirmPage(props: Props) {
@@ -62,7 +59,7 @@ async function FirmContent({ params, searchParams }: Props) {
   const periods = directoryPeriods(period, window);
   const latest = periodLabel(period);
   const dates = periods.length > 1 ? `${periods[0].label} – ${latest}` : latest;
-  const contact = { congress: "Congress", house: "House", senate: "Senate", any: "Any branch" }[chamber];
+  const contact = { congress: "Congress", house: "House", senate: "Senate", any: "All contacts" }[chamber];
   const clients = scope === "tech-association" ? "Tech trade groups" : scopeLabel(scope);
   const trend = periods.map((item) => ({
     periodId: item.id,
@@ -173,7 +170,7 @@ async function FirmContent({ params, searchParams }: Props) {
               <li key={objective.id} className="space-y-2 py-3">
                 <div className="flex flex-wrap items-center gap-2">
                   {requesterHref ? <Link href={requesterHref} className="font-medium hover:underline">{requesterName}</Link> : requesterName}
-                  <span className="text-xs text-muted-foreground">{objective.date} · {issueName(objective.issue)}</span>
+                  <span className="text-xs text-muted-foreground">{formatDateShort(objective.date)} · {issueName(objective.issue)}</span>
                   {!historical ? <Pill>{outcomeLabel(objective.textOutcome)}</Pill> : null}
                 </div>
                 <Link href={`/objectives/${objective.id}`} className="block text-primary hover:underline">{objective.request}</Link>

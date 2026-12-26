@@ -1,3 +1,4 @@
+import { formatDateShort } from "@/lib/format";
 import Link from "next/link";
 import { PageHeading, Pill } from "@/components/ui-bits";
 import { evidence } from "@/lib/evidence";
@@ -18,8 +19,8 @@ export default function BurdensPage() {
           <li key={b.id} className="space-y-1 py-4">
             <div className="flex flex-wrap items-center gap-2">
               <Pill>{b.jurisdiction}</Pill>
-              <span className="text-xs text-muted-foreground">{b.date}</span>
-              {b.thresholds.length ? <span className="text-xs text-muted-foreground">{b.thresholds.length} thresholds</span> : null}
+              <span className="text-xs text-muted-foreground">{formatDateShort(b.date)}</span>
+              {b.thresholds.length ? <span className="text-xs text-muted-foreground">{b.thresholds.length} {b.thresholds.length === 1 ? "threshold" : "thresholds"}</span> : null}
             </div>
             <Link href={`/burdens/${b.id}`} className="block text-sm font-semibold underline-offset-2 hover:underline">
               {b.bill}

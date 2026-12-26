@@ -24,11 +24,11 @@ export function reviewedSuperPacReceipts(rows: SuperPacReceipt[]): SuperPacRecei
     // image on a bulk row, or the exact filter used by a previous merge.
     const payer = row.contributor.toUpperCase().replace(/[^A-Z]/g, "");
     const action = payer === "PUBLICFIRSTACTION" || payer === "PUBLICFIRSTACTIONINC";
-    const transfer = row.fromEntity === "public-first-pac" || payer === "PUBLICFIRST";
+    const transfer = row.contributorId === "C00930503" || row.fromEntity === "public-first-pac" || payer === "PUBLICFIRST";
     if (!action && !transfer) return true;
     const source = action ? publicFirstReceipts : publicFirstTransfers;
     const imageMatch = source.some((r) => r.recipientId === row.committeeId && row.sourceUrl.endsWith("?" + r.image));
-    return !imageMatch && row.sourceUrl !== receiptUrl(row.committeeId, transfer);
+    return !(transfer && row.contributorId === "C00930503") && !imageMatch && row.sourceUrl !== receiptUrl(row.committeeId, transfer);
   });
   for (const committeeId of reviewed) {
     const committee = committees.get(committeeId);
@@ -41,6 +41,7 @@ export function reviewedSuperPacReceipts(rows: SuperPacReceipt[]): SuperPacRecei
         committeeId, committee,
         contributor: transfer ? "Public First" : "Public First Action",
         kind: transfer ? "tracked-committee" : "organization",
+        contributorId: transfer ? "C00930503" : null,
         fromEntity: transfer ? "public-first-pac" : null,
         employer: null,
         amount: totalReceipts(matches), count: matches.length,

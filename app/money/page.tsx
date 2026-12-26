@@ -1,3 +1,5 @@
+import { electionMoney } from "@/lib/nonprofit-election";
+import { ExactValue } from "@/components/exact-value";
 import Link from "next/link";
 import { CompanyIdentity } from "@/components/company-logo";
 import { MoneyExplorer } from "@/components/money-explorer";
@@ -6,7 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { formatDay, legislators } from "@/lib/congress";
 import { companySlugForEntity } from "@/lib/evidence";
-import { entityName, executives, fec, networkTotals, seatLabel } from "@/lib/fec";
+import { employerName, entityName, executives, fec, networkTotals, seatLabel } from "@/lib/fec";
 import { formatCompactMoney, formatMoney, formatRankedMoney } from "@/lib/format";
 
 function Amount({ value }: { value?: number | null }) {
@@ -15,7 +17,7 @@ function Amount({ value }: { value?: number | null }) {
 
 export const metadata = {
   title: "Campaign money · Lobbied",
-  description: "AI super PAC spending, donors, corporate PAC gifts and executive contributions, each kept separate.",
+  description: "AI super PAC spending, donors, PAC contributions and executive contributions, each kept separate.",
 };
 
 const memberByFec = new Map(legislators.flatMap((person) => person.fec.map((id) => [id, person] as const)));
@@ -61,17 +63,20 @@ export default function MoneyPage() {
     <main className="page-shell gap-6">
       <PageHeading eyebrow={`FEC · 2025–26 cycle · ${formatDay(fec.retrievedAt)}`} title="Campaign money">
         AI super PAC spending supports or opposes candidates. Campaigns don’t receive these payments.{" "}
-        <Link href="/nonprofits" className="text-primary">Explore nonprofit funding</Link>.
+        <Link href="/network#funding" className="home-link whitespace-nowrap">Follow the money →</Link>
       </PageHeading>
 
       <MoneyExplorer rows={races} />
 
       <Card>
         <CardHeader>
-          <CardTitle>Super PACs · full cycle</CardTitle>
+          <CardTitle>Super PACs · 2025–26 cycle</CardTitle>
           <CardDescription>
-            The {fec.superPacs.length} tracked committees raised {formatCompactMoney(totals.outsideReceipts)} from outside the network.
-            This total excludes transfers between them. Committee summaries cover the full cycle through the dates shown.
+            The {fec.superPacs.length} committees reported{" "}
+            <ExactValue detail={electionMoney(totals.outsideReceipts)}>{formatCompactMoney(totals.outsideReceipts)}</ExactValue>
+            {" "}in itemized receipts from outside this group. This excludes{" "}
+            <ExactValue detail={electionMoney(totals.transfers)}>{formatCompactMoney(totals.transfers)}</ExactValue>
+            {" "}in transfers between them. Each committee’s own total below includes transfers.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -88,10 +93,10 @@ export default function MoneyPage() {
               {fec.superPacs.map((pac) => (
                 <TableRow key={pac.committeeId}>
                   <TableCell className="wrap-anywhere whitespace-normal max-sm:px-1 max-sm:text-[13px]">
-                    <Link href={`/money/${pac.slug}`} className="font-medium underline-offset-2 hover:underline">
+                    <Link href={`/money/${pac.slug}`} className="inline-flex min-h-7 items-center font-medium text-primary underline-offset-2 hover:underline">
                       {pac.name}
                     </Link>
-                    <span className="block text-xs text-muted-foreground">
+                    <span className="block text-xs text-muted-foreground [&_a]:inline-flex [&_a]:min-h-7 [&_a]:items-center">
                       <SourceLink href={pac.url}>FEC {pac.committeeId}</SourceLink>
                       <span className="block sm:hidden">Through {formatDay(pac.through)}</span>
                     </span>
@@ -103,13 +108,17 @@ export default function MoneyPage() {
               ))}
             </TableBody>
           </Table>
+          <p className="mt-4 text-sm leading-6 text-muted-foreground">
+            Committee summaries report {formatRankedMoney(totals.reported)} in independent spending.
+            The candidate chart uses {formatRankedMoney(totals.itemized)} in itemized spending that can be broken down by race.
+          </p>
         </CardContent>
       </Card>
 
       <Card>
         <CardHeader>
-          <CardTitle>Who funds the super PACs</CardTitle>
-          <CardDescription>Itemized receipts of $100,000 or more by source, including reported in-kind support. Each amount links to FEC records.</CardDescription>
+          <CardTitle>Largest itemized receipts by source</CardTitle>
+          <CardDescription>Up to 30 sources of $100,000 or more, including in-kind support and transfers. Open an amount for the FEC record.</CardDescription>
         </CardHeader>
         <CardContent>
           <Table>
@@ -124,15 +133,17 @@ export default function MoneyPage() {
               {receipts.map((item) => (
                 <TableRow key={`${item.committeeId}-${item.contributor}`}>
                   <TableCell className="wrap-anywhere whitespace-normal max-sm:px-1 max-sm:text-[13px]">
-                    {item.contributor === "Public First Action" ? (
+                    {item.fromEntity && item.kind === "tracked-committee" ? (
+                      <Link className="font-medium text-primary hover:underline" href={"/money/" + item.fromEntity}>{entityName(item.fromEntity)}</Link>
+                    ) : item.contributor === "Public First Action" ? (
                       <Link href="/nonprofits/public-first-action#election" className="font-medium text-primary hover:underline">{item.contributor}</Link>
                     ) : <span className="font-medium">{item.contributor}</span>}
                     <span className="block text-xs text-muted-foreground">
-                      {item.kind === "individual" ? item.employer ?? "Individual" : item.kind === "tracked-committee" ? "Transfer from a tracked committee" : "Organization"}
+                      {item.kind === "individual" ? employerName(item.employer) ?? "Individual" : item.kind === "tracked-committee" ? "Transfer from a tracked committee" : "Organization"}
                       <span className="sm:hidden"> · {entityName(item.committee)}</span>
                     </span>
                   </TableCell>
-                  <TableCell className="hidden sm:table-cell">{entityName(item.committee)}</TableCell>
+                  <TableCell className="hidden sm:table-cell"><Link href={"/money/" + item.committee} className="text-primary hover:underline">{entityName(item.committee)}</Link></TableCell>
                   <TableCell className="text-right tabular-nums max-sm:px-1 max-sm:text-xs">
                     <SourceLink href={item.sourceUrl}><Amount value={item.amount} /></SourceLink>
                   </TableCell>
@@ -146,9 +157,9 @@ export default function MoneyPage() {
       <section className="grid gap-6 lg:grid-cols-2">
         <Card>
           <CardHeader>
-            <CardTitle>Corporate PAC gifts to candidates</CardTitle>
+            <CardTitle>PAC contributions to candidates</CardTitle>
             <CardDescription>
-              These gifts come from corporate PACs funded by eligible contributors, separately from the companies’ own funds.
+              These contributions come from the PACs associated with each organization. They are separate from independent spending.
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -180,7 +191,7 @@ export default function MoneyPage() {
                     <span className="font-medium tabular-nums"><Amount value={person.total} /></span>
                   </div>
                   <p className="text-xs text-muted-foreground">
-                    {entityName(person.org)} · {person.gifts} gifts
+                    {entityName(person.org)} · {person.gifts} {person.gifts === 1 ? "gift" : "gifts"}
                     {person.top ? ` · largest ${formatMoney(person.top.amount)} to ${person.top.committeeName}` : ""}
                     {person.note ? ` · ${person.note}` : ""}
                   </p>
@@ -193,7 +204,7 @@ export default function MoneyPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Gifts made in a company&apos;s own name</CardTitle>
+          <CardTitle>Contributions from organizations</CardTitle>
           <CardDescription>
             Gifts of at least $25,000 to committees from tracked organizations, excluding their PACs.
           </CardDescription>
@@ -265,7 +276,7 @@ export default function MoneyPage() {
       </Card>
 
       <p className="text-xs text-muted-foreground">
-        <SourceLink href={fec.source}>FEC bulk data</SourceLink> · 2025–2026 cycle. These records cover campaign money.
+        <SourceLink href={fec.source}>FEC bulk data</SourceLink> · 2025–26 cycle. These records cover campaign money.
         They exclude charitable giving.
       </p>
     </main>

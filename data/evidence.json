@@ -2225,6 +2225,29 @@
      "kind": "primary"
     }
    ],
+   "proposal": "ai-diffusion-rule",
+   "_file": "chips.json"
+  },
+  {
+   "entity": "nvidia",
+   "issue": "export-controls",
+   "proposal": "ai-diffusion-rule",
+   "stance": "oppose",
+   "date": "2025-01-13",
+   "summary": "Nvidia opposed the AI Diffusion Rule, arguing that restrictions on widely available technology would weaken U.S. competitiveness.",
+   "quote": "the new Biden rules would only weaken America’s global competitiveness",
+   "speaker": "Ned Finkle",
+   "target": "AI Diffusion Rule",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://blogs.nvidia.com/blog/ai-policy/",
+     "title": "Statement on the AI Diffusion Rule",
+     "publisher": "Nvidia",
+     "date": "2025-01-13",
+     "kind": "primary"
+    }
+   ],
    "_file": "chips.json"
   },
   {
@@ -2246,6 +2269,7 @@
      "kind": "primary"
     }
    ],
+   "proposal": "ai-diffusion-rule",
    "_file": "chips.json"
   },
   {
@@ -2267,6 +2291,7 @@
      "kind": "primary"
     }
    ],
+   "proposal": "ai-diffusion-rule",
    "_file": "chips.json"
   },
   {
@@ -2295,18 +2320,18 @@
    "issue": "export-controls",
    "stance": "conditional",
    "date": "2025-03-13",
-   "summary": "TechCrunch reported that Google's AI Action Plan proposal called for balanced export controls and said Biden-era rules could burden U.S. cloud providers. Google's own PDF was not retrieved in this session.",
-   "quote": "protect national security while enabling U.S. exports and global business operations",
+   "summary": "Google supported export controls for national security and warned that the AI Diffusion Rule could place disproportionate burdens on U.S. cloud providers.",
+   "quote": "Export controls can play an important role in supporting national security",
    "speaker": null,
    "target": "OSTP AI Action Plan RFI",
-   "confidence": "reported",
+   "confidence": "verified",
    "sources": [
     {
-     "url": "https://techcrunch.com/2025/03/13/google-calls-for-weakened-copyright-and-export-rules-in-ai-policy-proposal/",
-     "title": "Google calls for weakened copyright and export rules in AI policy proposal",
-     "publisher": "TechCrunch",
+     "url": "https://files.nitrd.gov/90-fr-9088/Google-RFI-2025.pdf#page=4",
+     "title": "AI Action Plan response, pp. 3–4",
+     "publisher": "Google",
      "date": "2025-03-13",
-     "kind": "news"
+     "kind": "primary"
     }
    ],
    "_file": "chips.json"
@@ -2351,6 +2376,7 @@
      "kind": "primary"
     }
    ],
+   "proposal": "ai-diffusion-rule",
    "_file": "chips.json"
   },
   {
@@ -2379,6 +2405,7 @@
      "kind": "primary"
     }
    ],
+   "proposal": "ai-diffusion-rule",
    "_file": "chips.json"
   },
   {
@@ -2386,7 +2413,7 @@
    "issue": "export-controls",
    "stance": "oppose",
    "date": "2025-05-07",
-   "summary": "After the diffusion rule was rescinded, Nvidia welcomed the administration's change in AI export policy.",
+   "summary": "Nvidia welcomed plans to drop the AI Diffusion Rule. In January, it had argued that the rule would harm innovation and economic growth.",
    "quote": "We welcome the Administration's leadership and new direction on AI policy",
    "speaker": "Nvidia spokesperson",
    "target": "AI Diffusion Rule rescission",
@@ -2398,8 +2425,17 @@
      "publisher": "CNBC",
      "date": "2025-05-07",
      "kind": "news"
+    },
+    {
+     "url": "https://blogs.nvidia.com/blog/ai-policy/",
+     "title": "Statement on the AI Diffusion Rule",
+     "publisher": "Nvidia",
+     "date": "2025-01-13",
+     "kind": "primary"
     }
    ],
+   "sourceType": "Quoted statement in reporting",
+   "proposal": "ai-diffusion-rule",
    "_file": "chips.json"
   },
   {
@@ -2421,6 +2457,7 @@
      "kind": "primary"
     }
    ],
+   "proposal": "mi308-licenses",
    "_file": "chips.json"
   },
   {
@@ -2442,6 +2479,8 @@
      "kind": "news"
     }
    ],
+   "sourceType": "Quoted statement in reporting",
+   "proposal": "mi308-licenses",
    "_file": "chips.json"
   },
   {
@@ -2463,6 +2502,8 @@
      "kind": "news"
     }
    ],
+   "sourceType": "Quoted statement in reporting",
+   "proposal": "gain-ai-act",
    "_file": "chips.json"
   },
   {
@@ -2470,7 +2511,7 @@
    "issue": "export-controls",
    "stance": "oppose",
    "date": "2025-09-06",
-   "summary": "Nvidia said GAIN AI addressed a problem that does not exist and would restrict competition.",
+   "summary": "Nvidia said it already served U.S. customers first and argued the bill would restrict competition worldwide.",
    "quote": "We never deprive American customers in order to serve the rest of the world. In trying to solve a problem that does not exist, the proposed bill would restrict competition worldwide in any industry that uses mainstream computing chips.",
    "speaker": "Nvidia statement",
    "target": "GAIN AI Act",
@@ -2484,6 +2525,8 @@
      "kind": "news"
     }
    ],
+   "sourceType": "Quoted statement in reporting",
+   "proposal": "gain-ai-act",
    "_file": "chips.json"
   },
   {
@@ -2491,7 +2534,7 @@
    "issue": "export-controls",
    "stance": "support",
    "date": "2025-11-15",
-   "summary": "A Wall Street Journal report reprinted by Mint said Microsoft was supporting legislation to limit Nvidia exports, identified in the article as the Gain AI Act. A Microsoft primary statement was not retrieved.",
+   "summary": "The Wall Street Journal reported that Microsoft backed the bill to prioritize U.S. orders before chipmakers could sell to China and other restricted markets.",
    "quote": "Amazon.com is joining Microsoft in supporting legislation that threatens to further limit Nvidia’s ability to export to China",
    "speaker": null,
    "target": "GAIN AI Act",
@@ -2500,11 +2543,12 @@
     {
      "url": "https://www.livemint.com/companies/amazon-and-microsoft-back-effort-that-would-restrict-nvidia-s-exports-to-china-11763135985728.html",
      "title": "Amazon and Microsoft back effort that would restrict Nvidia’s exports to China",
-     "publisher": "Mint, reprinting The Wall Street Journal",
+     "publisher": "The Wall Street Journal via Mint",
      "date": "2025-11-15",
      "kind": "news"
     }
    ],
+   "proposal": "gain-ai-act",
    "_file": "chips.json"
   },
   {
@@ -2512,7 +2556,7 @@
    "issue": "export-controls",
    "stance": "support",
    "date": "2025-11-15",
-   "summary": "The same reprinted report said Amazon was joining Microsoft in supporting the legislation. The fetched page excerpt does not include Amazon's own statement.",
+   "summary": "The Wall Street Journal reported that Amazon’s cloud division privately told Senate staff it supported the GAIN AI Act.",
    "quote": "Amazon.com is joining Microsoft in supporting legislation that threatens to further limit Nvidia’s ability to export to China",
    "speaker": null,
    "target": "GAIN AI Act",
@@ -2521,11 +2565,12 @@
     {
      "url": "https://www.livemint.com/companies/amazon-and-microsoft-back-effort-that-would-restrict-nvidia-s-exports-to-china-11763135985728.html",
      "title": "Amazon and Microsoft back effort that would restrict Nvidia’s exports to China",
-     "publisher": "Mint, reprinting The Wall Street Journal",
+     "publisher": "The Wall Street Journal via Mint",
      "date": "2025-11-15",
      "kind": "news"
     }
    ],
+   "proposal": "gain-ai-act",
    "_file": "chips.json"
   },
   {
@@ -2547,6 +2592,8 @@
      "kind": "news"
     }
    ],
+   "sourceType": "Quoted statement in reporting",
+   "proposal": "h200-licenses",
    "_file": "chips.json"
   },
   {
@@ -2589,6 +2636,7 @@
      "kind": "primary"
     }
    ],
+   "proposal": "chip-security-act",
    "_file": "chips.json"
   },
   {
@@ -2610,6 +2658,7 @@
      "kind": "primary"
     }
    ],
+   "proposal": "remote-access-security-act",
    "_file": "chips.json"
   },
   {
@@ -2638,6 +2687,7 @@
      "kind": "primary"
     }
    ],
+   "proposal": "chip-security-package",
    "_file": "chips.json"
   },
   {
@@ -2645,7 +2695,7 @@
    "issue": "export-controls",
    "stance": "support",
    "date": "2026-11",
-   "summary": "Dario Amodei's November 2026 essay urged Congress to pass MATCH, AI OVERWATCH, and Chip Security as part of the NDAA. The page dates the essay November 2026 without a day.",
+   "summary": "Dario Amodei urged Congress to include the MATCH, AI OVERWATCH and Chip Security acts in the defense authorization bill.",
    "quote": "which would strengthen chip and semiconductor equipment controls.",
    "speaker": "Dario Amodei",
    "target": "MATCH Act, AI OVERWATCH Act, Chip Security Act",
@@ -2659,6 +2709,7 @@
      "kind": "primary"
     }
    ],
+   "proposal": "chip-security-package",
    "_file": "chips.json"
   },
   {
@@ -2701,6 +2752,7 @@
      "kind": "primary"
     }
    ],
+   "proposal": "chip-security-package",
    "_file": "chips.json"
   },
   {
@@ -2897,20 +2949,23 @@
    "issue": "evaluation-auditing",
    "stance": "support",
    "date": "2026-10-20",
-   "summary": "OpenAI told Governor Newsom that California should require annual independent compliance audits of frontier developers.",
-   "quote": "California should require annual independent compliance audits to verify that frontier developers comply with their safety 2 1455 3rd Street San Francisco, CA 94158 frameworks and meet their transparency obligations.",
+   "summary": "OpenAI urged California to require annual audits of how frontier labs follow their safety plans and meet transparency rules.",
+   "quote": "California should therefore begin with annual independent compliance audits of safety frameworks and transparency reports",
    "speaker": "Chan Park",
    "target": "California frontier AI rules",
    "confidence": "verified",
    "sources": [
     {
-     "url": "https://cdn.openai.com/pdf/openai-letter-to-governor-newsom-20261020.pdf",
-     "title": "OpenAI letter to Governor Newsom",
+     "url": "https://cdn.openai.com/pdf/openai-letter-to-governor-newsom-20261020.pdf#page=5",
+     "title": "Letter to Gov. Newsom, p. 5",
      "publisher": "OpenAI",
      "date": "2026-10-20",
      "kind": "primary"
     }
    ],
+   "label": "Mandatory",
+   "sourceType": "Company letter",
+   "proposal": "independent-audits",
    "_file": "company-positions.json"
   },
   {
@@ -2932,6 +2987,7 @@
      "kind": "primary"
     }
    ],
+   "proposal": "kids-online-safety-act",
    "_file": "company-positions.json"
   },
   {
@@ -3576,15 +3632,15 @@
    "issue": "privacy",
    "stance": "support",
    "date": "2025-03-13",
-   "summary": "Google asked the Administration to support a national approach to privacy, citing state-level fragmentation.",
+   "summary": "Google backed a national privacy framework to reduce uncertainty from differing state rules.",
    "quote": "the Administration should support a national approach to privacy",
    "speaker": null,
    "target": "OSTP/NSF AI Action Plan RFI",
    "confidence": "verified",
    "sources": [
     {
-     "url": "https://files.nitrd.gov/90-fr-9088/Google-RFI-2025.pdf",
-     "title": "Google response to the AI Action Plan RFI",
+     "url": "https://files.nitrd.gov/90-fr-9088/Google-RFI-2025.pdf#page=5",
+     "title": "AI Action Plan response, p. 5",
      "publisher": "Google",
      "date": "2025-03-13",
      "kind": "primary"
@@ -3616,7 +3672,7 @@
   {
    "entity": "google",
    "issue": "evaluation-auditing",
-   "stance": "oppose",
+   "stance": "conditional",
    "date": "2025-03-13",
    "summary": "Google’s Action Plan comment recommended that Commerce and NIST create voluntary technical evaluations for major AI risks.",
    "quote": "creating voluntary technical evaluations for major AI risks",
@@ -3632,6 +3688,7 @@
      "kind": "primary"
     }
    ],
+   "label": "Voluntary",
    "_file": "company-positions.json"
   },
   {
@@ -3679,29 +3736,32 @@
   {
    "entity": "google",
    "issue": "evaluation-auditing",
-   "stance": "oppose",
+   "stance": "conditional",
    "date": "2026-06-25",
-   "summary": "Google’s June 2026 paper described an independent, federally overseen organization that would verify independent, voluntary audits of the most advanced frontier models.",
-   "quote": "verify independent, voluntary audits, similar to how other critical sectors are managed.",
+   "summary": "Google proposed voluntary audits of safety procedures first. It left room for mandatory audits of frontier models once technical standards mature.",
+   "quote": "AI labs could be required to submit frontier models to substantive audits performed by independent auditors.",
    "speaker": null,
    "target": null,
    "confidence": "verified",
    "sources": [
+    {
+     "url": "https://www.gstatic.com/marketing-cms/2f/c2/2f29fd1c44cfa0e7dd69fea9eec2/a-pragmatic-approach-to-ai-governance-in-america.pdf#page=11",
+     "title": "AI governance paper, p. 11",
+     "publisher": "Google",
+     "date": "2026-06",
+     "kind": "primary"
+    },
     {
      "url": "https://blog.google/company-news/outreach-and-initiatives/public-policy/white-paper-ai-regulation/",
      "title": "Read our white paper on a pragmatic approach to AI governance in America",
      "publisher": "Google",
      "date": "2026-06-25",
      "kind": "primary"
-    },
-    {
-     "url": "https://www.gstatic.com/marketing-cms/2f/c2/2f29fd1c44cfa0e7dd69fea9eec2/a-pragmatic-approach-to-ai-governance-in-america.pdf",
-     "title": "A Pragmatic Approach to AI Governance in America",
-     "publisher": "Google",
-     "date": "2026-06",
-     "kind": "primary"
     }
    ],
+   "label": "Voluntary first",
+   "sourceType": "Company paper",
+   "proposal": "independent-audits",
    "_file": "company-positions.json"
   },
   {
@@ -3919,6 +3979,7 @@
      "kind": "primary"
     }
    ],
+   "sourceType": "Signed letter",
    "_file": "company-positions.json"
   },
   {
@@ -3968,15 +4029,15 @@
    "issue": "privacy",
    "stance": "support",
    "date": "2025-03",
-   "summary": "Microsoft said it has advocated for a comprehensive federal privacy law since 2005.",
-   "quote": "Microsoft has advocated for a comprehensive federal privacy law since 2005",
+   "summary": "Microsoft called for Congress to pass a comprehensive privacy law giving consumers rights over their personal information.",
+   "quote": "it is critical that Congress pass a comprehensive federal privacy law.",
    "speaker": null,
    "target": "OSTP/NSF AI Action Plan RFI",
    "confidence": "verified",
    "sources": [
     {
-     "url": "https://files.nitrd.gov/90-fr-9088/Microsoft-AI-RFI-2025.pdf",
-     "title": "Microsoft comments on the AI Action Plan RFI",
+     "url": "https://files.nitrd.gov/90-fr-9088/Microsoft-AI-RFI-2025.pdf#page=8",
+     "title": "AI Action Plan response, p. 8",
      "publisher": "Microsoft",
      "date": "2025-03",
      "kind": "primary"
@@ -4031,7 +4092,7 @@
    "issue": "open-source",
    "stance": "support",
    "date": "2026-07-24",
-   "summary": "Microsoft published an open-weights letter, which it hosts, saying the response to misuse risk is not to prohibit open weights.",
+   "summary": "Microsoft signed a joint letter urging policymakers to address misuse risks without prohibiting open-weight models.",
    "quote": "the right response to this risk is not to prohibit open weights.",
    "speaker": null,
    "target": "Open Weights and American AI Leadership letter",
@@ -4052,6 +4113,7 @@
      "kind": "primary"
     }
    ],
+   "sourceType": "Signed letter",
    "_file": "company-positions.json"
   },
   {
@@ -4225,7 +4287,7 @@
   {
    "entity": "amazon",
    "issue": "evaluation-auditing",
-   "stance": "oppose",
+   "stance": "conditional",
    "date": "2025-03",
    "summary": "Amazon recommended that the administration keep government capacity to evaluate advanced models for national security risks with the private sector on a voluntary basis.",
    "quote": "collaborate with the private sector on a voluntary basis to evaluate advanced models for potential national security risks.",
@@ -4241,6 +4303,7 @@
      "kind": "primary"
     }
    ],
+   "label": "Voluntary",
    "_file": "company-positions.json"
   },
   {
@@ -4409,6 +4472,7 @@
      "kind": "primary"
     }
    ],
+   "sourceType": "Signed letter",
    "_file": "company-positions.json"
   },
   {
@@ -4416,7 +4480,7 @@
    "issue": "open-source",
    "stance": "support",
    "date": "2026-07-24",
-   "summary": "NVIDIA’s open-weights paper, matching the July 2026 letter text, said policymakers should avoid premature restrictions on open models.",
+   "summary": "Nvidia signed a joint letter urging policymakers to avoid premature restrictions on open-weight models.",
    "quote": "keeping the frontier plural by avoiding premature restrictions on open models that stifle competition or drive innovation overseas.",
    "speaker": null,
    "target": "Open Weights and American AI Leadership",
@@ -4430,6 +4494,7 @@
      "kind": "primary"
     }
    ],
+   "sourceType": "Signed letter",
    "_file": "company-positions.json"
   },
   {
@@ -4556,6 +4621,7 @@
      "kind": "primary"
     }
    ],
+   "sourceType": "Signed letter",
    "_file": "company-positions.json"
   },
   {
@@ -4619,6 +4685,7 @@
      "kind": "primary"
     }
    ],
+   "proposal": "independent-audits",
    "_file": "company-positions.json"
   },
   {
@@ -4682,6 +4749,7 @@
      "kind": "primary"
     }
    ],
+   "sourceType": "Signed letter",
    "_file": "company-positions.json"
   },
   {
@@ -4815,6 +4883,7 @@
      "kind": "primary"
     }
    ],
+   "sourceType": "Signed letter",
    "_file": "company-positions.json"
   },
   {
@@ -4836,6 +4905,7 @@
      "kind": "primary"
     }
    ],
+   "sourceType": "Signed letter",
    "_file": "company-positions.json"
   },
   {
@@ -4857,27 +4927,7 @@
      "kind": "primary"
     }
    ],
-   "_file": "company-positions.json"
-  },
-  {
-   "entity": "microsoft",
-   "issue": "kids-safety",
-   "stance": "conditional",
-   "date": "2025-03",
-   "summary": "Microsoft urged Congress to pass the TAKE IT DOWN Act, which addresses nonconsensual intimate imagery, including AI-generated content. That is a content rule affecting minors and others, not a general chatbot-safety statute.",
-   "quote": "We urge Congress to pass and the President to sign the TAKE IT DOWN Act into law.",
-   "speaker": null,
-   "target": "TAKE IT DOWN Act",
-   "confidence": "verified",
-   "sources": [
-    {
-     "url": "https://files.nitrd.gov/90-fr-9088/Microsoft-AI-RFI-2025.pdf",
-     "title": "Microsoft comments on the AI Action Plan RFI",
-     "publisher": "Microsoft",
-     "date": "2025-03",
-     "kind": "primary"
-    }
-   ],
+   "sourceType": "Signed letter",
    "_file": "company-positions.json"
   },
   {
@@ -4950,27 +5000,6 @@
    "date": "2026-12-25",
    "summary": "ARI recommends permitting reform to make it easier to build data centers and related energy production.",
    "quote": "Reform our permitting system to make it easier to build our data centers and the energy production needed to power the AI revolution.",
-   "speaker": null,
-   "target": null,
-   "confidence": "verified",
-   "sources": [
-    {
-     "url": "https://ari.us/our-priorities/",
-     "title": "Our Priorities",
-     "publisher": "Americans for Responsible Innovation",
-     "date": "2026-12-25",
-     "kind": "primary"
-    }
-   ],
-   "_file": "influence-network.json"
-  },
-  {
-   "entity": "ari",
-   "issue": "kids-safety",
-   "stance": "support",
-   "date": "2026-12-25",
-   "summary": "ARI recommends requiring disclosure when automated systems such as chatbots impersonate humans.",
-   "quote": "Promote public trust by requiring disclosure when automated systems (e.g. chatbots) impersonate humans.",
    "speaker": null,
    "target": null,
    "confidence": "verified",
@@ -5277,6 +5306,7 @@
      "kind": "primary"
     }
    ],
+   "proposal": "chatbot-act",
    "_file": "influence-network.json"
   },
   {
@@ -5432,27 +5462,6 @@
    "stance": "support",
    "date": "2026-12-25",
    "summary": "Public First Action lists strengthening U.S. export controls on advanced semiconductors among its priorities.",
-   "quote": "Public First Action prioritizes issues including safeguards for children, workers, and the public, strengthening US export controls on advanced semiconductors, transparency for leading AI labs, and mitigating major AI risks",
-   "speaker": null,
-   "target": null,
-   "confidence": "verified",
-   "sources": [
-    {
-     "url": "https://publicfirstaction.org/",
-     "title": "Public First Action",
-     "publisher": "Public First Action",
-     "date": "2026-12-25",
-     "kind": "primary"
-    }
-   ],
-   "_file": "influence-network.json"
-  },
-  {
-   "entity": "public-first-action",
-   "issue": "kids-safety",
-   "stance": "support",
-   "date": "2026-12-25",
-   "summary": "Public First Action lists safeguards for children among its priority issues.",
    "quote": "Public First Action prioritizes issues including safeguards for children, workers, and the public, strengthening US export controls on advanced semiconductors, transparency for leading AI labs, and mitigating major AI risks",
    "speaker": null,
    "target": null,
@@ -5735,27 +5744,6 @@
      "url": "https://safe.ai/about",
      "title": "About Us",
      "publisher": "Center for AI Safety",
-     "date": "2026-12-25",
-     "kind": "primary"
-    }
-   ],
-   "_file": "influence-network.json"
-  },
-  {
-   "entity": "fli",
-   "issue": "safety-requirements",
-   "stance": "support",
-   "date": "2026-12-25",
-   "summary": "FLI's finances page describes AI safety work and says the organization does not accept donations from companies seeking to build artificial general intelligence.",
-   "quote": "FLI does not accept donations from Big Tech, or from companies seeking to build artificial general intelligence.",
-   "speaker": null,
-   "target": null,
-   "confidence": "verified",
-   "sources": [
-    {
-     "url": "https://futureoflife.org/about-us/finances/",
-     "title": "Finances",
-     "publisher": "Future of Life Institute",
      "date": "2026-12-25",
      "kind": "primary"
     }
@@ -6054,6 +6042,7 @@
      "kind": "primary"
     }
    ],
+   "proposal": "frontier-act",
    "_file": "people-and-federal-bills.json"
   },
   {
@@ -6075,6 +6064,7 @@
      "kind": "primary"
     }
    ],
+   "proposal": "frontier-act",
    "_file": "people-and-federal-bills.json"
   },
   {
@@ -6096,6 +6086,7 @@
      "kind": "primary"
     }
    ],
+   "proposal": "guard-act",
    "_file": "people-and-federal-bills.json"
   },
   {
@@ -6264,6 +6255,7 @@
      "kind": "news"
     }
    ],
+   "sourceType": "Testimony via transcript",
    "_file": "preemption.json"
   },
   {
@@ -6285,6 +6277,7 @@
      "kind": "primary"
     }
    ],
+   "proposal": "state-ai-moratorium",
    "_file": "preemption.json"
   },
   {
@@ -6306,6 +6299,7 @@
      "kind": "primary"
     }
    ],
+   "proposal": "state-ai-moratorium",
    "_file": "preemption.json"
   },
   {
@@ -6327,6 +6321,7 @@
      "kind": "primary"
     }
    ],
+   "proposal": "state-ai-moratorium",
    "_file": "preemption.json"
   },
   {
@@ -6348,6 +6343,7 @@
      "kind": "primary"
     }
    ],
+   "proposal": "state-ai-moratorium",
    "_file": "preemption.json"
   },
   {
@@ -6369,6 +6365,8 @@
      "kind": "primary"
     }
    ],
+   "sourceType": "Signed letter",
+   "proposal": "state-ai-moratorium",
    "_file": "preemption.json"
   },
   {
@@ -6390,6 +6388,8 @@
      "kind": "primary"
     }
    ],
+   "sourceType": "Signed letter",
+   "proposal": "state-ai-moratorium",
    "_file": "preemption.json"
   },
   {
@@ -6411,6 +6411,7 @@
      "kind": "primary"
     }
    ],
+   "sourceType": "Signed letter",
    "_file": "preemption.json"
   },
   {
@@ -6432,6 +6433,8 @@
      "kind": "primary"
     }
    ],
+   "sourceType": "Signed letter",
+   "proposal": "state-ai-moratorium",
    "_file": "preemption.json"
   },
   {
@@ -6453,6 +6456,7 @@
      "kind": "primary"
     }
    ],
+   "proposal": "state-ai-moratorium",
    "_file": "preemption.json"
   },
   {
@@ -6474,6 +6478,8 @@
      "kind": "primary"
     }
    ],
+   "sourceType": "Signed letter",
+   "proposal": "state-ai-moratorium",
    "_file": "preemption.json"
   },
   {
@@ -6495,6 +6501,7 @@
      "kind": "primary"
     }
    ],
+   "proposal": "state-ai-moratorium",
    "_file": "preemption.json"
   },
   {
@@ -6516,6 +6523,7 @@
      "kind": "primary"
     }
    ],
+   "proposal": "state-ai-moratorium",
    "_file": "preemption.json"
   },
   {
@@ -6537,12 +6545,13 @@
      "kind": "primary"
     }
    ],
+   "proposal": "state-ai-moratorium",
    "_file": "preemption.json"
   },
   {
    "entity": "ted-cruz",
    "issue": "preemption",
-   "stance": "support",
+   "stance": "mixed",
    "date": "2025-06",
    "summary": "Cruz's office said in early June that his proposal aimed to prevent states from regulating AI in a way his office compared with EU-style rules. Ars Technica reported that Cruz later joined the vote against the provision.",
    "quote": "Cruz's office said in early June that his proposal aimed to prevent states \"from strangling AI deployment with EU-style regulation.\"",
@@ -6558,6 +6567,7 @@
      "kind": "news"
     }
    ],
+   "proposal": "state-ai-moratorium",
    "_file": "preemption.json"
   },
   {
@@ -6579,6 +6589,7 @@
      "kind": "primary"
     }
    ],
+   "proposal": "state-ai-moratorium",
    "_file": "preemption.json"
   },
   {
@@ -6600,6 +6611,7 @@
      "kind": "news"
     }
    ],
+   "proposal": "state-ai-moratorium",
    "_file": "preemption.json"
   },
   {
@@ -6642,6 +6654,7 @@
      "kind": "news"
     }
    ],
+   "sourceType": "Testimony via transcript",
    "_file": "preemption.json"
   },
   {
@@ -6663,6 +6676,7 @@
      "kind": "news"
     }
    ],
+   "sourceType": "Testimony via transcript",
    "_file": "preemption.json"
   },
   {
@@ -6768,6 +6782,8 @@
      "kind": "primary"
     }
    ],
+   "sourceType": "Company letter",
+   "proposal": "california-sb-1047",
    "_file": "state-bills.json"
   },
   {
@@ -6789,6 +6805,8 @@
      "kind": "primary"
     }
    ],
+   "sourceType": "Company letter",
+   "proposal": "california-sb-1047",
    "_file": "state-bills.json"
   },
   {
@@ -6810,6 +6828,8 @@
      "kind": "primary"
     }
    ],
+   "sourceType": "Company letter",
+   "proposal": "california-sb-1047",
    "_file": "state-bills.json"
   },
   {
@@ -6831,6 +6851,7 @@
      "kind": "primary"
     }
    ],
+   "sourceType": "Company letter",
    "_file": "state-bills.json"
   },
   {
@@ -6852,6 +6873,7 @@
      "kind": "primary"
     }
    ],
+   "proposal": "california-sb-1047",
    "_file": "state-bills.json"
   },
   {
@@ -6859,7 +6881,7 @@
    "issue": "safety-requirements",
    "stance": "oppose",
    "date": "2024-07-01",
-   "summary": "Senator Wiener wrote to Y Combinator and a16z responding to statements those organizations had made about SB 1047. The a16z statement itself was not retrieved in this review.",
+   "summary": "Senator Wiener described a16z’s objections to SB 1047 in his response to the firm and Y Combinator.",
    "quote": null,
    "speaker": "Scott Wiener",
    "target": "California SB 1047",
@@ -6873,6 +6895,8 @@
      "kind": "primary"
     }
    ],
+   "sourceType": "Legislator’s response",
+   "proposal": "california-sb-1047",
    "_file": "state-bills.json"
   },
   {
@@ -6894,6 +6918,7 @@
      "kind": "primary"
     }
    ],
+   "proposal": "california-sb-1047",
    "_file": "state-bills.json"
   },
   {
@@ -6915,6 +6940,7 @@
      "kind": "primary"
     }
    ],
+   "proposal": "california-sb-1047",
    "_file": "state-bills.json"
   },
   {
@@ -6936,6 +6962,7 @@
      "kind": "primary"
     }
    ],
+   "proposal": "california-sb-53",
    "_file": "state-bills.json"
   },
   {
@@ -6978,6 +7005,7 @@
      "kind": "primary"
     }
    ],
+   "sourceType": "Company letter",
    "_file": "state-bills.json"
   },
   {
@@ -6999,6 +7027,8 @@
      "kind": "primary"
     }
    ],
+   "sourceType": "Company letter",
+   "proposal": "independent-audits",
    "_file": "state-bills.json"
   },
   {
@@ -7020,6 +7050,7 @@
      "kind": "primary"
     }
    ],
+   "sourceType": "Company letter",
    "_file": "state-bills.json"
   },
   {
@@ -7041,6 +7072,8 @@
      "kind": "primary"
     }
    ],
+   "sourceType": "Committee analysis",
+   "proposal": "california-sb-53",
    "_file": "state-bills.json"
   },
   {
@@ -7062,6 +7095,8 @@
      "kind": "primary"
     }
    ],
+   "sourceType": "Committee analysis",
+   "proposal": "california-sb-53",
    "_file": "state-bills.json"
   },
   {
@@ -7083,6 +7118,8 @@
      "kind": "primary"
     }
    ],
+   "sourceType": "Committee analysis",
+   "proposal": "california-sb-53",
    "_file": "state-bills.json"
   },
   {
@@ -7104,6 +7141,8 @@
      "kind": "primary"
     }
    ],
+   "sourceType": "Committee analysis",
+   "proposal": "california-sb-53",
    "_file": "state-bills.json"
   },
   {
@@ -7125,6 +7164,8 @@
      "kind": "primary"
     }
    ],
+   "sourceType": "Committee analysis",
+   "proposal": "california-sb-53",
    "_file": "state-bills.json"
   },
   {
@@ -7146,6 +7187,8 @@
      "kind": "primary"
     }
    ],
+   "sourceType": "Committee analysis",
+   "proposal": "california-sb-53",
    "_file": "state-bills.json"
   },
   {
@@ -7167,6 +7210,8 @@
      "kind": "primary"
     }
    ],
+   "sourceType": "Committee analysis",
+   "proposal": "california-sb-53",
    "_file": "state-bills.json"
   },
   {
@@ -7188,6 +7233,8 @@
      "kind": "primary"
     }
    ],
+   "sourceType": "Committee analysis",
+   "proposal": "california-sb-53",
    "_file": "state-bills.json"
   },
   {
@@ -7209,6 +7256,7 @@
      "kind": "primary"
     }
    ],
+   "proposal": "california-sb-53",
    "_file": "state-bills.json"
   },
   {
@@ -7230,6 +7278,7 @@
      "kind": "primary"
     }
    ],
+   "proposal": "new-york-raise-act",
    "_file": "state-bills.json"
   },
   {
@@ -7251,6 +7300,7 @@
      "kind": "news"
     }
    ],
+   "proposal": "illinois-sb-315",
    "_file": "state-bills.json"
   },
   {
@@ -7272,12 +7322,13 @@
      "kind": "news"
     }
    ],
+   "proposal": "illinois-sb-315",
    "_file": "state-bills.json"
   },
   {
    "entity": "technet",
    "issue": "evaluation-auditing",
-   "stance": "oppose",
+   "stance": "conditional",
    "date": "2026-05-27",
    "summary": "Capitol News Illinois reported that third-party audits in the Illinois bill remained a point of contention for TechNet.",
    "quote": "a provision that is still a point of contention for some industry stakeholders, including TechNet, a coalition of tech executives across the industry.",
@@ -7314,6 +7365,7 @@
      "kind": "news"
     }
    ],
+   "proposal": "new-york-raise-act",
    "_file": "state-bills.json"
   }
  ],
@@ -7361,9 +7413,9 @@
    "id": "nvidia-oppose-gain-ai",
    "entity": "nvidia",
    "issue": "export-controls",
-   "request": "Nvidia opposed the GAIN AI Act and said the diffusion rule should not be revived.",
+   "request": "Nvidia opposed the GAIN AI Act, which would have required priority access for U.S. buyers of advanced chips.",
    "date": "2025-09-04",
-   "vehicle": "GAIN AI Act / FY2026 NDAA",
+   "vehicle": "GAIN AI Act in the FY2026 defense bill",
    "recipients": [
     "Congress"
    ],
@@ -7371,7 +7423,7 @@
    "opponents": [
     "nvidia"
    ],
-   "requestQuote": "The AI Diffusion Rule was a self-defeating policy, based on doomer science fiction, and should not be revived.",
+   "requestQuote": "Our sales to customers worldwide do not deprive U.S. customers of anything",
    "originalText": "This subtitle may be cited as the ``Guaranteeing Access and Innovation for National Artificial Intelligence Act of 2025'' or the ``GAIN AI Act of 2025''.",
    "finalText": null,
    "amendments": [
@@ -7382,8 +7434,8 @@
    ],
    "textOutcome": "rejected",
    "stage": "law",
-   "outcomeSummary": "GAIN AI was in the Senate-passed FY2026 NDAA and was not in Public Law 119-60. Standalone H.R. 5885 and S. 3150 did not advance past referral.",
-   "causation": "The record shows Nvidia opposed GAIN AI and that GAIN AI was not enacted. It does not show that Nvidia caused that outcome.",
+   "outcomeSummary": "The Senate included the GAIN AI Act in its defense bill. The final defense bill, S. 1071, became Public Law 119-60 on December 18, 2025, without the GAIN AI provision.",
+   "causation": "The record does not establish whether Nvidia influenced the removal of the provision.",
    "confidence": "reported",
    "sources": [
     {
@@ -7404,26 +7456,28 @@
      "url": "https://www.govinfo.gov/content/pkg/BILLS-119s1071enr/html/BILLS-119s1071enr.htm",
      "title": "S. 1071, NDAA FY2026, enrolled",
      "publisher": "Government Publishing Office",
-     "date": "2025-12-18",
+     "date": null,
      "kind": "primary"
     },
     {
-     "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s1071.xml",
-     "title": "BILLSTATUS S. 1071",
+     "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ60/html/PLAW-119publ60.htm",
+     "title": "Public Law 119-60, FY2026 defense authorization",
      "publisher": "Government Publishing Office",
      "date": "2025-12-18",
      "kind": "primary"
     }
    ],
+   "textSubject": "GAIN AI provision",
+   "stageSubject": "FY2026 defense bill",
    "_file": "chips.json"
   },
   {
    "id": "microsoft-amazon-support-gain-ai",
    "entity": "microsoft",
    "issue": "export-controls",
-   "request": "Reported support for the GAIN AI Act, which would limit certain chip exports.",
+   "request": "The Wall Street Journal reported that Microsoft and Amazon supported the GAIN AI Act, which would prioritize U.S. chip buyers.",
    "date": "2025-11-15",
-   "vehicle": "GAIN AI Act",
+   "vehicle": "GAIN AI Act in the FY2026 defense bill",
    "recipients": [
     "Congress"
    ],
@@ -7439,8 +7493,8 @@
    "finalText": null,
    "amendments": [],
    "textOutcome": "rejected",
-   "stage": "passed-chamber",
-   "outcomeSummary": "News reporting said Microsoft and Amazon supported GAIN AI. The Senate passed an NDAA containing GAIN AI; the enacted law did not include it.",
+   "stage": "law",
+   "outcomeSummary": "The Senate included the GAIN AI Act in its defense bill. The final defense bill, S. 1071, became Public Law 119-60 on December 18, 2025, without the GAIN AI provision.",
    "causation": "Support is documented only in news reporting. The record does not show that Microsoft or Amazon caused the Senate inclusion or the later omission.",
    "confidence": "reported",
    "sources": [
@@ -7462,10 +7516,19 @@
      "url": "https://www.govinfo.gov/content/pkg/BILLS-119s1071enr/html/BILLS-119s1071enr.htm",
      "title": "S. 1071, NDAA FY2026, enrolled",
      "publisher": "Government Publishing Office",
+     "date": null,
+     "kind": "primary"
+    },
+    {
+     "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ60/html/PLAW-119publ60.htm",
+     "title": "Public Law 119-60, FY2026 defense authorization",
+     "publisher": "Government Publishing Office",
      "date": "2025-12-18",
      "kind": "primary"
     }
    ],
+   "stageSubject": "FY2026 defense bill",
+   "textSubject": "GAIN AI provision",
    "_file": "chips.json"
   },
   {
@@ -15042,6 +15105,24 @@
        "kind": "primary"
       }
      ]
+    },
+    {
+     "date": "2026",
+     "vehicle": "Illinois SB 315",
+     "jurisdiction": "IL",
+     "kind": "law",
+     "text": "Public Act 104-0538 defines a frontier model by training compute above 10^26 operations, including later modifications, and defines a large frontier developer by revenue above $500 million.",
+     "excerpt": "Large frontier developer\" means a frontier developer that, together with its affiliates, collectively had annual gross revenues in excess of $500,000,000 in the preceding calendar year.",
+     "confidence": "verified",
+     "sources": [
+      {
+       "url": "https://ftp.ilga.gov/Public%20Acts/104/104-0538.htm",
+       "title": "Public Act 104-0538",
+       "publisher": "Illinois General Assembly",
+       "date": "2026",
+       "kind": "primary"
+      }
+     ]
     }
    ],
    "supporters": [
@@ -15121,6 +15202,24 @@
        "title": "Landmark AI Safety Bill Signed Into Law",
        "publisher": "Office of Senator Andrew Gounardes",
        "date": "2025-12-19",
+       "kind": "primary"
+      }
+     ]
+    },
+    {
+     "date": "2026",
+     "vehicle": "Illinois SB 315",
+     "jurisdiction": "IL",
+     "kind": "law",
+     "text": "Public Act 104-0538 requires disclosure within 72 hours of learning facts sufficient to establish a reasonable belief that a critical safety incident has occurred.",
+     "excerpt": "72 hours of the frontier developer learning facts sufficient to establish a reasonable belief that a critical safety incident has occurred.",
+     "confidence": "verified",
+     "sources": [
+      {
+       "url": "https://ftp.ilga.gov/Public%20Acts/104/104-0538.htm",
+       "title": "Public Act 104-0538",
+       "publisher": "Illinois General Assembly",
+       "date": "2026",
        "kind": "primary"
       }
      ]
@@ -20252,6 +20351,7 @@
      "kind": "primary"
     }
    ],
+   "sourceType": "Signed letter",
    "_file": "company-positions.json"
   },
   {
@@ -20297,25 +20397,27 @@
    "_file": "company-positions.json"
   },
   {
-   "entity": "abundance-institute",
+   "entity": "a16z",
    "issue": "safety-requirements",
-   "stance": "no-position",
-   "date": "2026-12-25",
-   "summary": "The Abundance Institute describes a mission of creating space for emerging technologies; the fetched about page does not state a stance on binding frontier safety duties.",
-   "quote": "The Abundance Institute is a mission-driven nonprofit focused on creating space for emerging technologies to grow, thrive, and have a chance to reach their full potential.",
-   "speaker": null,
-   "target": null,
+   "stance": "oppose",
+   "date": "2024-07-01",
+   "summary": "Senator Wiener described a16z’s objections to SB 1047 in his response to the firm and Y Combinator.",
+   "quote": null,
+   "speaker": "Scott Wiener",
+   "target": "California SB 1047",
    "confidence": "verified",
    "sources": [
     {
-     "url": "https://www.abundance.institute/about",
-     "title": "About",
-     "publisher": "Abundance Institute",
-     "date": "2026-12-25",
+     "url": "https://static.politico.com/a4/41/f514621444599b5825a996fac12b/yc-a16z-response-1.pdf",
+     "title": "Response to statements by Y Combinator and a16z regarding Senate Bill 1047",
+     "publisher": "Office of Senator Scott Wiener",
+     "date": "2024-07-01",
      "kind": "primary"
     }
    ],
-   "_file": "influence-network.json"
+   "sourceType": "Legislator’s response",
+   "proposal": "california-sb-1047",
+   "_file": "state-bills.json"
   },
   {
    "entity": "ai-alliance",
@@ -20336,6 +20438,7 @@
      "kind": "news"
     }
    ],
+   "proposal": "new-york-raise-act",
    "_file": "state-bills.json"
   },
   {
@@ -20404,7 +20507,7 @@
   {
    "entity": "amazon",
    "issue": "evaluation-auditing",
-   "stance": "oppose",
+   "stance": "conditional",
    "date": "2025-03",
    "summary": "Amazon recommended that the administration keep government capacity to evaluate advanced models for national security risks with the private sector on a voluntary basis.",
    "quote": "collaborate with the private sector on a voluntary basis to evaluate advanced models for potential national security risks.",
@@ -20420,6 +20523,7 @@
      "kind": "primary"
     }
    ],
+   "label": "Voluntary",
    "_file": "company-positions.json"
   },
   {
@@ -20427,7 +20531,7 @@
    "issue": "export-controls",
    "stance": "support",
    "date": "2025-11-15",
-   "summary": "The same reprinted report said Amazon was joining Microsoft in supporting the legislation. The fetched page excerpt does not include Amazon's own statement.",
+   "summary": "The Wall Street Journal reported that Amazon’s cloud division privately told Senate staff it supported the GAIN AI Act.",
    "quote": "Amazon.com is joining Microsoft in supporting legislation that threatens to further limit Nvidia’s ability to export to China",
    "speaker": null,
    "target": "GAIN AI Act",
@@ -20436,11 +20540,12 @@
     {
      "url": "https://www.livemint.com/companies/amazon-and-microsoft-back-effort-that-would-restrict-nvidia-s-exports-to-china-11763135985728.html",
      "title": "Amazon and Microsoft back effort that would restrict Nvidia’s exports to China",
-     "publisher": "Mint, reprinting The Wall Street Journal",
+     "publisher": "The Wall Street Journal via Mint",
      "date": "2025-11-15",
      "kind": "news"
     }
    ],
+   "proposal": "gain-ai-act",
    "_file": "chips.json"
   },
   {
@@ -20462,6 +20567,7 @@
      "kind": "primary"
     }
    ],
+   "sourceType": "Signed letter",
    "_file": "company-positions.json"
   },
   {
@@ -20546,6 +20652,8 @@
      "kind": "news"
     }
    ],
+   "sourceType": "Quoted statement in reporting",
+   "proposal": "mi308-licenses",
    "_file": "chips.json"
   },
   {
@@ -20678,8 +20786,58 @@
    "entity": "anthropic",
    "issue": "export-controls",
    "stance": "support",
+   "date": "2026-07-21",
+   "summary": "Anthropic said it supports tightening export controls on advanced chips and semiconductor manufacturing equipment.",
+   "quote": "To ensure continued American AI leadership, we support policy efforts to tighten export controls on advanced chips and semiconductor manufacturing equipment and to curb illicit model access and distillation attacks, so that democracies’ best technologies are not used to advance authoritarian AI.",
+   "speaker": null,
+   "target": null,
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://www.anthropic.com/news/donation-public-first-action",
+     "title": "Anthropic is donating another $20 million to Public First Action",
+     "publisher": "Anthropic",
+     "date": "2026-07-21",
+     "kind": "primary"
+    }
+   ],
+   "_file": "influence-network.json"
+  },
+  {
+   "entity": "anthropic",
+   "issue": "export-controls",
+   "stance": "support",
+   "date": "2025-04-30",
+   "summary": "Anthropic supported the diffusion rule and asked Commerce to reduce the Tier 2 no-license threshold.",
+   "quote": "Reduce the no-license compute threshold for Tier 2 countries",
+   "speaker": null,
+   "target": "AI Diffusion Rule",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://www.anthropic.com/news/securing-america-s-compute-advantage-anthropic-s-position-on-the-diffusion-rule",
+     "title": "Securing America's compute advantage: Anthropic’s position on the diffusion rule",
+     "publisher": "Anthropic",
+     "date": "2025-04-30",
+     "kind": "primary"
+    },
+    {
+     "url": "https://assets.claude.com/7449887b6715e3a35f362b1301e5b5d8a6b116e5.pdf",
+     "title": "Anthropic comment on the AI Diffusion Rule",
+     "publisher": "Anthropic",
+     "date": "2025-04-30",
+     "kind": "primary"
+    }
+   ],
+   "proposal": "ai-diffusion-rule",
+   "_file": "chips.json"
+  },
+  {
+   "entity": "anthropic",
+   "issue": "export-controls",
+   "stance": "support",
    "date": "2026-11",
-   "summary": "Dario Amodei's November 2026 essay urged Congress to pass MATCH, AI OVERWATCH, and Chip Security as part of the NDAA. The page dates the essay November 2026 without a day.",
+   "summary": "Dario Amodei urged Congress to include the MATCH, AI OVERWATCH and Chip Security acts in the defense authorization bill.",
    "quote": "which would strengthen chip and semiconductor equipment controls.",
    "speaker": "Dario Amodei",
    "target": "MATCH Act, AI OVERWATCH Act, Chip Security Act",
@@ -20693,6 +20851,7 @@
      "kind": "primary"
     }
    ],
+   "proposal": "chip-security-package",
    "_file": "chips.json"
   },
   {
@@ -20760,6 +20919,28 @@
   },
   {
    "entity": "anthropic",
+   "issue": "preemption",
+   "stance": "mixed",
+   "date": "2025-10-21",
+   "summary": "Anthropic CEO Dario Amodei wrote that the company opposed the 10-year moratorium and that a uniform federal approach is preferable to a patchwork of state laws.",
+   "quote": "Our longstanding position has been that a uniform federal approach is preferable to a patchwork of state laws.",
+   "speaker": "Dario Amodei",
+   "target": "H.R. 1 AI moratorium",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://www.anthropic.com/news/statement-dario-amodei-american-ai-leadership",
+     "title": "A statement from Dario Amodei on Anthropic's commitment to American AI leadership",
+     "publisher": "Anthropic",
+     "date": "2025-10-21",
+     "kind": "primary"
+    }
+   ],
+   "proposal": "state-ai-moratorium",
+   "_file": "preemption.json"
+  },
+  {
+   "entity": "anthropic",
    "issue": "procurement",
    "stance": "support",
    "date": "2026-10-27",
@@ -20799,6 +20980,73 @@
     }
    ],
    "_file": "company-positions.json"
+  },
+  {
+   "entity": "anthropic",
+   "issue": "safety-requirements",
+   "stance": "conditional",
+   "date": "2024-08-21",
+   "summary": "After the August amendments, Anthropic told Governor Newsom the bill was substantially improved and that its benefits likely outweighed its costs, while listing provisions that were not addressed.",
+   "quote": "In our assessment the new SB 1047 is substantially improved, to the point where we believe its benefits likely outweigh its costs.",
+   "speaker": "Dario Amodei",
+   "target": "California SB 1047",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://cdn.sanity.io/files/4zrzovbb/website/6a3b14a98a781a6b69b9a3c5b65da26a44ecddc6.pdf",
+     "title": "RE: SB 1047 (Wiener)",
+     "publisher": "Anthropic",
+     "date": "2024-08-21",
+     "kind": "primary"
+    }
+   ],
+   "sourceType": "Company letter",
+   "proposal": "california-sb-1047",
+   "_file": "state-bills.json"
+  },
+  {
+   "entity": "anthropic",
+   "issue": "safety-requirements",
+   "stance": "support",
+   "date": "2025-09-08",
+   "summary": "Anthropic endorsed California SB 53 and said the compute threshold was an acceptable starting point while asking for more detailed disclosures.",
+   "quote": "developers should be required to provide greater detail about the tests, evaluations, and mitigations they undertake.",
+   "speaker": null,
+   "target": "California SB 53",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://www.anthropic.com/news/anthropic-is-endorsing-sb-53",
+     "title": "Anthropic is endorsing SB 53",
+     "publisher": "Anthropic",
+     "date": "2025-09-08",
+     "kind": "primary"
+    }
+   ],
+   "proposal": "california-sb-53",
+   "_file": "state-bills.json"
+  },
+  {
+   "entity": "anthropic",
+   "issue": "safety-requirements",
+   "stance": "support",
+   "date": "2026-05-27",
+   "summary": "Capitol News Illinois reported that Anthropic supported Illinois SB 315 and quoted an Anthropic statement.",
+   "quote": "OpenAI and Anthropic both supported the bill throughout its process and it passed the House 110-0.",
+   "speaker": "Cesar Fernandez",
+   "target": "Illinois SB 315",
+   "confidence": "reported",
+   "sources": [
+    {
+     "url": "https://capitolnewsillinois.com/news/illinois-lawmakers-pass-landmark-ai-accountability-bill/",
+     "title": "Illinois lawmakers pass landmark AI accountability bill",
+     "publisher": "Capitol News Illinois",
+     "date": "2026-05-27",
+     "kind": "news"
+    }
+   ],
+   "proposal": "illinois-sb-315",
+   "_file": "state-bills.json"
   },
   {
    "entity": "apple",
@@ -20886,24 +21134,25 @@
   },
   {
    "entity": "ari",
-   "issue": "kids-safety",
+   "issue": "export-controls",
    "stance": "support",
-   "date": "2026-12-25",
-   "summary": "ARI recommends requiring disclosure when automated systems such as chatbots impersonate humans.",
-   "quote": "Promote public trust by requiring disclosure when automated systems (e.g. chatbots) impersonate humans.",
+   "date": "2026-12-18",
+   "summary": "Americans for Responsible Innovation urged congressional leaders to pass the Chip Security Act, AI OVERWATCH Act, and MATCH Act.",
+   "quote": "we urge you to swiftly pass the Chip Security Act, AI OVERWATCH Act, and MATCH Act before adjourning for the year.",
    "speaker": null,
-   "target": null,
+   "target": "Chip Security Act, AI OVERWATCH Act, MATCH Act",
    "confidence": "verified",
    "sources": [
     {
-     "url": "https://ari.us/our-priorities/",
-     "title": "Our Priorities",
+     "url": "https://ari.us/wp-content/uploads/2026/12/Letter-Calling-for-Immediate-Passage-of-Export-Control-Bills.pdf",
+     "title": "Letter calling for immediate passage of export control bills",
      "publisher": "Americans for Responsible Innovation",
-     "date": "2026-12-25",
+     "date": "2026-12-18",
      "kind": "primary"
     }
    ],
-   "_file": "influence-network.json"
+   "proposal": "chip-security-package",
+   "_file": "chips.json"
   },
   {
    "entity": "ari",
@@ -20925,6 +21174,50 @@
     }
    ],
    "_file": "influence-network.json"
+  },
+  {
+   "entity": "ari",
+   "issue": "preemption",
+   "stance": "oppose",
+   "date": "2026-07-23",
+   "summary": "Americans for Responsible Innovation said the FRONTIER Act's preemption clause continues to leave a serious hole in oversight of AI models.",
+   "quote": "The bill’s preemption clause continues to leave a serious hole in regulatory oversight of AI models.",
+   "speaker": "Brad Carson",
+   "target": "H.R. 9925 FRONTIER Act",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://ari.us/frontier-act-improves-on-prior-proposal-but-requires-critical-changes/",
+     "title": "FRONTIER Act Improves on Prior Proposal, but Requires Critical Changes",
+     "publisher": "Americans for Responsible Innovation",
+     "date": "2026",
+     "kind": "primary"
+    }
+   ],
+   "proposal": "frontier-act",
+   "_file": "people-and-federal-bills.json"
+  },
+  {
+   "entity": "ari",
+   "issue": "preemption",
+   "stance": "oppose",
+   "date": "2025-07-01",
+   "summary": "Americans for Responsible Innovation described the Senate vote as removing a proposed 10-year ban on state AI laws.",
+   "quote": "the Senate voted to pass an amendment removing a proposed 10-year AI moratorium from the budget and reconciliation bill.",
+   "speaker": "Americans for Responsible Innovation",
+   "target": "S.Amdt. 2814",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://ari.us/senate-votes-down-ai-law-moratorium-in-reconciliation-bill/",
+     "title": "Senate votes down AI law moratorium in reconciliation bill",
+     "publisher": "Americans for Responsible Innovation",
+     "date": "2025-07-01",
+     "kind": "primary"
+    }
+   ],
+   "proposal": "state-ai-moratorium",
+   "_file": "preemption.json"
   },
   {
    "entity": "ari",
@@ -20969,27 +21262,6 @@
    "_file": "people-and-federal-bills.json"
   },
   {
-   "entity": "build-american-ai",
-   "issue": "safety-requirements",
-   "stance": "no-position",
-   "date": "2026-12-25",
-   "summary": "Build American AI's homepage states a pro-innovation mission and does not, on that page, state a position on binding safety duties.",
-   "quote": "Our mission is to advance pro-innovation policies that build trust in technology, boost America’s competitiveness, and ensure U.S. leadership in the transformative technologies of tomorrow.",
-   "speaker": null,
-   "target": null,
-   "confidence": "verified",
-   "sources": [
-    {
-     "url": "https://www.buildamericanai.org/",
-     "title": "Build American AI",
-     "publisher": "Build American AI",
-     "date": "2026-12-25",
-     "kind": "primary"
-    }
-   ],
-   "_file": "influence-network.json"
-  },
-  {
    "entity": "business-moratorium-signers",
    "issue": "preemption",
    "stance": "support",
@@ -21008,6 +21280,8 @@
      "kind": "primary"
     }
    ],
+   "sourceType": "Signed letter",
+   "proposal": "state-ai-moratorium",
    "_file": "preemption.json"
   },
   {
@@ -21092,6 +21366,8 @@
      "kind": "primary"
     }
    ],
+   "sourceType": "Committee analysis",
+   "proposal": "california-sb-53",
    "_file": "state-bills.json"
   },
   {
@@ -21113,28 +21389,32 @@
      "kind": "primary"
     }
    ],
+   "sourceType": "Committee analysis",
+   "proposal": "california-sb-53",
    "_file": "state-bills.json"
   },
   {
    "entity": "chamber-of-progress",
    "issue": "safety-requirements",
-   "stance": "no-position",
-   "date": "2026-12-25",
-   "summary": "Chamber of Progress maintains an artificial intelligence issues page; the fetched page text did not state a clear stance on binding frontier safety duties.",
-   "quote": null,
+   "stance": "oppose",
+   "date": "2025-09-11",
+   "summary": "The Assembly Privacy Committee analysis listed the Chamber of Progress in opposition to SB 53.",
+   "quote": "It is opposed by the Silicon Valley Leadership Group and the Chamber of Progress.",
    "speaker": null,
-   "target": null,
+   "target": "California SB 53",
    "confidence": "verified",
    "sources": [
     {
-     "url": "https://progresschamber.org/issues/artificial-intelligence/",
-     "title": "Artificial Intelligence",
-     "publisher": "Chamber of Progress",
-     "date": "2026-12-25",
+     "url": "https://apcp.assembly.ca.gov/system/files/2025-09/sb-53-wiener-apcp-analysis-9.11.pdf",
+     "title": "SB 53 Assembly Privacy analysis",
+     "publisher": "California State Assembly",
+     "date": "2025-09-11",
      "kind": "primary"
     }
    ],
-   "_file": "influence-network.json"
+   "sourceType": "Committee analysis",
+   "proposal": "california-sb-53",
+   "_file": "state-bills.json"
   },
   {
    "entity": "control-ai",
@@ -21221,27 +21501,6 @@
    "_file": "preemption.json"
   },
   {
-   "entity": "eff",
-   "issue": "copyright",
-   "stance": "no-position",
-   "date": "2026-12-25",
-   "summary": "EFF maintains an AI and Fair Use topic page; the fetched issues page lists that topic without stating a single organizational stance in the extracted text.",
-   "quote": null,
-   "speaker": null,
-   "target": "AI and Fair Use",
-   "confidence": "verified",
-   "sources": [
-    {
-     "url": "https://www.eff.org/issues/ai",
-     "title": "Artificial Intelligence",
-     "publisher": "Electronic Frontier Foundation",
-     "date": "2026-12-25",
-     "kind": "primary"
-    }
-   ],
-   "_file": "influence-network.json"
-  },
-  {
    "entity": "encode",
    "issue": "preemption",
    "stance": "oppose",
@@ -21260,6 +21519,8 @@
      "kind": "primary"
     }
    ],
+   "sourceType": "Signed letter",
+   "proposal": "state-ai-moratorium",
    "_file": "preemption.json"
   },
   {
@@ -21282,6 +21543,29 @@
     }
    ],
    "_file": "influence-network.json"
+  },
+  {
+   "entity": "encode",
+   "issue": "safety-requirements",
+   "stance": "support",
+   "date": "2025-09-11",
+   "summary": "The Assembly Privacy Committee analysis said SB 53 was sponsored by Encode Justice, Secure AI Project, and Economic Security California Action.",
+   "quote": "The bill is sponsored by Encode Justice, Secure AI Project, and Economic Security California Action.",
+   "speaker": null,
+   "target": "California SB 53",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://apcp.assembly.ca.gov/system/files/2025-09/sb-53-wiener-apcp-analysis-9.11.pdf",
+     "title": "SB 53 Assembly Privacy analysis",
+     "publisher": "California State Assembly",
+     "date": "2025-09-11",
+     "kind": "primary"
+    }
+   ],
+   "sourceType": "Committee analysis",
+   "proposal": "california-sb-53",
+   "_file": "state-bills.json"
   },
   {
    "entity": "federal-trade-commission",
@@ -21308,22 +21592,24 @@
    "entity": "fli",
    "issue": "safety-requirements",
    "stance": "support",
-   "date": "2026-12-25",
-   "summary": "FLI's finances page describes AI safety work and says the organization does not accept donations from companies seeking to build artificial general intelligence.",
-   "quote": "FLI does not accept donations from Big Tech, or from companies seeking to build artificial general intelligence.",
+   "date": "2025-09-11",
+   "summary": "The Assembly Privacy Committee analysis listed the Future of Life Institute among registered supporters of SB 53.",
+   "quote": null,
    "speaker": null,
-   "target": null,
+   "target": "California SB 53",
    "confidence": "verified",
    "sources": [
     {
-     "url": "https://futureoflife.org/about-us/finances/",
-     "title": "Finances",
-     "publisher": "Future of Life Institute",
-     "date": "2026-12-25",
+     "url": "https://apcp.assembly.ca.gov/system/files/2025-09/sb-53-wiener-apcp-analysis-9.11.pdf",
+     "title": "SB 53 Assembly Privacy analysis",
+     "publisher": "California State Assembly",
+     "date": "2025-09-11",
      "kind": "primary"
     }
    ],
-   "_file": "influence-network.json"
+   "sourceType": "Committee analysis",
+   "proposal": "california-sb-53",
+   "_file": "state-bills.json"
   },
   {
    "entity": "food-and-water-watch",
@@ -21370,6 +21656,28 @@
   {
    "entity": "gavin-newsom",
    "issue": "safety-requirements",
+   "stance": "oppose",
+   "date": "2024-09-29",
+   "summary": "Governor Newsom returned SB 1047 without his signature.",
+   "quote": "I am returning Senate Bill 1047 without my signature.",
+   "speaker": "Gavin Newsom",
+   "target": "California SB 1047",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://www.gov.ca.gov/wp-content/uploads/2024/09/SB-1047-Veto-Message.pdf",
+     "title": "Veto message, SB 1047",
+     "publisher": "Office of the Governor of California",
+     "date": "2024-09-29",
+     "kind": "primary"
+    }
+   ],
+   "proposal": "california-sb-1047",
+   "_file": "state-bills.json"
+  },
+  {
+   "entity": "gavin-newsom",
+   "issue": "safety-requirements",
    "stance": "support",
    "date": "2025-09-29",
    "summary": "Governor Newsom signed SB 53.",
@@ -21386,6 +21694,7 @@
      "kind": "primary"
     }
    ],
+   "proposal": "california-sb-53",
    "_file": "state-bills.json"
   },
   {
@@ -21433,29 +21742,54 @@
   {
    "entity": "google",
    "issue": "evaluation-auditing",
-   "stance": "oppose",
+   "stance": "conditional",
+   "date": "2025-03-13",
+   "summary": "Google’s Action Plan comment recommended that Commerce and NIST create voluntary technical evaluations for major AI risks.",
+   "quote": "creating voluntary technical evaluations for major AI risks",
+   "speaker": null,
+   "target": "OSTP/NSF AI Action Plan RFI",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://files.nitrd.gov/90-fr-9088/Google-RFI-2025.pdf",
+     "title": "Google response to the AI Action Plan RFI",
+     "publisher": "Google",
+     "date": "2025-03-13",
+     "kind": "primary"
+    }
+   ],
+   "label": "Voluntary",
+   "_file": "company-positions.json"
+  },
+  {
+   "entity": "google",
+   "issue": "evaluation-auditing",
+   "stance": "conditional",
    "date": "2026-06-25",
-   "summary": "Google’s June 2026 paper described an independent, federally overseen organization that would verify independent, voluntary audits of the most advanced frontier models.",
-   "quote": "verify independent, voluntary audits, similar to how other critical sectors are managed.",
+   "summary": "Google proposed voluntary audits of safety procedures first. It left room for mandatory audits of frontier models once technical standards mature.",
+   "quote": "AI labs could be required to submit frontier models to substantive audits performed by independent auditors.",
    "speaker": null,
    "target": null,
    "confidence": "verified",
    "sources": [
+    {
+     "url": "https://www.gstatic.com/marketing-cms/2f/c2/2f29fd1c44cfa0e7dd69fea9eec2/a-pragmatic-approach-to-ai-governance-in-america.pdf#page=11",
+     "title": "AI governance paper, p. 11",
+     "publisher": "Google",
+     "date": "2026-06",
+     "kind": "primary"
+    },
     {
      "url": "https://blog.google/company-news/outreach-and-initiatives/public-policy/white-paper-ai-regulation/",
      "title": "Read our white paper on a pragmatic approach to AI governance in America",
      "publisher": "Google",
      "date": "2026-06-25",
      "kind": "primary"
-    },
-    {
-     "url": "https://www.gstatic.com/marketing-cms/2f/c2/2f29fd1c44cfa0e7dd69fea9eec2/a-pragmatic-approach-to-ai-governance-in-america.pdf",
-     "title": "A Pragmatic Approach to AI Governance in America",
-     "publisher": "Google",
-     "date": "2026-06",
-     "kind": "primary"
     }
    ],
+   "label": "Voluntary first",
+   "sourceType": "Company paper",
+   "proposal": "independent-audits",
    "_file": "company-positions.json"
   },
   {
@@ -21463,18 +21797,18 @@
    "issue": "export-controls",
    "stance": "conditional",
    "date": "2025-03-13",
-   "summary": "TechCrunch reported that Google's AI Action Plan proposal called for balanced export controls and said Biden-era rules could burden U.S. cloud providers. Google's own PDF was not retrieved in this session.",
-   "quote": "protect national security while enabling U.S. exports and global business operations",
+   "summary": "Google supported export controls for national security and warned that the AI Diffusion Rule could place disproportionate burdens on U.S. cloud providers.",
+   "quote": "Export controls can play an important role in supporting national security",
    "speaker": null,
    "target": "OSTP AI Action Plan RFI",
-   "confidence": "reported",
+   "confidence": "verified",
    "sources": [
     {
-     "url": "https://techcrunch.com/2025/03/13/google-calls-for-weakened-copyright-and-export-rules-in-ai-policy-proposal/",
-     "title": "Google calls for weakened copyright and export rules in AI policy proposal",
-     "publisher": "TechCrunch",
+     "url": "https://files.nitrd.gov/90-fr-9088/Google-RFI-2025.pdf#page=4",
+     "title": "AI Action Plan response, pp. 3–4",
+     "publisher": "Google",
      "date": "2025-03-13",
-     "kind": "news"
+     "kind": "primary"
     }
    ],
    "_file": "chips.json"
@@ -21540,6 +21874,7 @@
      "kind": "primary"
     }
    ],
+   "sourceType": "Signed letter",
    "_file": "company-positions.json"
   },
   {
@@ -21568,15 +21903,15 @@
    "issue": "privacy",
    "stance": "support",
    "date": "2025-03-13",
-   "summary": "Google asked the Administration to support a national approach to privacy, citing state-level fragmentation.",
+   "summary": "Google backed a national privacy framework to reduce uncertainty from differing state rules.",
    "quote": "the Administration should support a national approach to privacy",
    "speaker": null,
    "target": "OSTP/NSF AI Action Plan RFI",
    "confidence": "verified",
    "sources": [
     {
-     "url": "https://files.nitrd.gov/90-fr-9088/Google-RFI-2025.pdf",
-     "title": "Google response to the AI Action Plan RFI",
+     "url": "https://files.nitrd.gov/90-fr-9088/Google-RFI-2025.pdf#page=5",
+     "title": "AI Action Plan response, p. 5",
      "publisher": "Google",
      "date": "2025-03-13",
      "kind": "primary"
@@ -21645,6 +21980,7 @@
      "kind": "primary"
     }
    ],
+   "proposal": "independent-audits",
    "_file": "company-positions.json"
   },
   {
@@ -21666,6 +22002,7 @@
      "kind": "primary"
     }
    ],
+   "sourceType": "Signed letter",
    "_file": "company-positions.json"
   },
   {
@@ -21690,25 +22027,48 @@
    "_file": "company-positions.json"
   },
   {
-   "entity": "ifp",
-   "issue": "procurement",
-   "stance": "no-position",
-   "date": "2026-12-25",
-   "summary": "IFP describes itself as a think tank focused on innovation policy; the fetched about page does not state a stance on faster federal AI procurement.",
-   "quote": "The Institute for Progress (IFP) is a non-partisan think tank focused on innovation policy.",
-   "speaker": null,
-   "target": null,
+   "entity": "iti",
+   "issue": "export-controls",
+   "stance": "oppose",
+   "date": "2025-01-13",
+   "summary": "ITI said the AI diffusion rule threatened to fragment supply chains and discourage use of U.S. technology.",
+   "quote": "ITI has serious concerns regarding this global export controls rule on AI-related advanced compute tools, which threatens to fragment global supply chains and discourage the use of U.S. technology.",
+   "speaker": "Jason Oxman",
+   "target": "AI Diffusion Rule",
    "confidence": "verified",
    "sources": [
     {
-     "url": "https://ifp.org/about/",
-     "title": "About",
-     "publisher": "Institute for Progress",
-     "date": "2026-12-25",
+     "url": "https://www.itic.org/article/iti-new-export-controls-threaten-to-discourage-the-use-of-u-s-technology/",
+     "title": "ITI: New Export Controls Threaten to Discourage the Use of U.S. Technology",
+     "publisher": "Information Technology Industry Council",
+     "date": "2025-01-13",
      "kind": "primary"
     }
    ],
-   "_file": "influence-network.json"
+   "proposal": "ai-diffusion-rule",
+   "_file": "chips.json"
+  },
+  {
+   "entity": "iti",
+   "issue": "export-controls",
+   "stance": "oppose",
+   "date": "2026-02-27",
+   "summary": "ITI opposed a government chip-tracking mandate in the Chip Security Act.",
+   "quote": "a government chip tracking mandate would create the impression of deepening U.S. government control over the American AI stack",
+   "speaker": null,
+   "target": "Chip Security Act",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://www.itic.org/article/the-unintended-consequence-of-the-chip-security-act/",
+     "title": "The Unintended Consequence of the Chip Security Act",
+     "publisher": "Information Technology Industry Council",
+     "date": "2026-02-27",
+     "kind": "primary"
+    }
+   ],
+   "proposal": "chip-security-act",
+   "_file": "chips.json"
   },
   {
    "entity": "iti",
@@ -21736,6 +22096,7 @@
      "kind": "primary"
     }
    ],
+   "proposal": "chip-security-package",
    "_file": "chips.json"
   },
   {
@@ -21758,6 +22119,28 @@
     }
    ],
    "_file": "influence-network.json"
+  },
+  {
+   "entity": "iti",
+   "issue": "preemption",
+   "stance": "support",
+   "date": "2025-05-21",
+   "summary": "ITI told a House subcommittee that a patchwork of state AI laws could jeopardize national AI priorities and pointed to the reconciliation text.",
+   "quote": "We appreciate the recognition that a patchwork of state laws on AI could jeopardize national AI priorities in the reconciliation text that advanced out of the Committee last week.",
+   "speaker": "ITI",
+   "target": "H.R. 1 reconciliation text",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://www.itic.org/documents/artificial-intelligence/ITIE%26CAIMoratoriumLetterfortheRecord.pdf",
+     "title": "ITI letter for the record on the AI moratorium",
+     "publisher": "Information Technology Industry Council",
+     "date": "2025-05-21",
+     "kind": "primary"
+    }
+   ],
+   "proposal": "state-ai-moratorium",
+   "_file": "preemption.json"
   },
   {
    "entity": "iti",
@@ -21799,28 +22182,8 @@
      "kind": "primary"
     }
    ],
+   "proposal": "new-york-raise-act",
    "_file": "state-bills.json"
-  },
-  {
-   "entity": "leading-the-future",
-   "issue": "safety-requirements",
-   "stance": "no-position",
-   "date": "2026-12-25",
-   "summary": "Leading the Future's homepage describes support for pro-AI candidates and an AI innovation policy agenda without stating a position on binding safety duties.",
-   "quote": "Leading The Future is focused on advancing a positive, forward-looking agenda for AI innovation in Washington, D.C. and across the states, proactively engaging in the political process by identifying, maintaining, and growing pro-AI candidates in order to support an AI innovation policy agenda at the state and federal level.",
-   "speaker": null,
-   "target": null,
-   "confidence": "verified",
-   "sources": [
-    {
-     "url": "https://leadingthefuture.com/",
-     "title": "Leading The Future",
-     "publisher": "Leading the Future",
-     "date": "2026-12-25",
-     "kind": "primary"
-    }
-   ],
-   "_file": "influence-network.json"
   },
   {
    "entity": "maria-cantwell",
@@ -21841,6 +22204,7 @@
      "kind": "primary"
     }
    ],
+   "proposal": "state-ai-moratorium",
    "_file": "preemption.json"
   },
   {
@@ -21862,6 +22226,7 @@
      "kind": "news"
     }
    ],
+   "proposal": "state-ai-moratorium",
    "_file": "preemption.json"
   },
   {
@@ -21883,6 +22248,7 @@
      "kind": "primary"
     }
    ],
+   "proposal": "state-ai-moratorium",
    "_file": "preemption.json"
   },
   {
@@ -21974,6 +22340,7 @@
      "kind": "primary"
     }
    ],
+   "sourceType": "Signed letter",
    "_file": "company-positions.json"
   },
   {
@@ -22105,9 +22472,31 @@
   {
    "entity": "microsoft",
    "issue": "export-controls",
+   "stance": "mixed",
+   "date": "2025-02-27",
+   "summary": "Microsoft said it supports preventing adversaries from acquiring advanced AI technology, and said the diffusion rule went beyond what was needed for allied markets.",
+   "quote": "Namely, the Biden rule goes beyond what’s needed. It puts many important U.S. allies and partners in a Tier Two category and imposes quantitative limits on the ability of American tech companies to build and expand AI datacenters in their countries.",
+   "speaker": "Brad Smith",
+   "target": "AI Diffusion Rule",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://blogs.microsoft.com/on-the-issues/2025/02/27/trump-administration-ai-global-race/",
+     "title": "The Trump administration can avoid a strategic misstep in the AI global race",
+     "publisher": "Microsoft",
+     "date": "2025-02-27",
+     "kind": "primary"
+    }
+   ],
+   "proposal": "ai-diffusion-rule",
+   "_file": "chips.json"
+  },
+  {
+   "entity": "microsoft",
+   "issue": "export-controls",
    "stance": "support",
    "date": "2025-11-15",
-   "summary": "A Wall Street Journal report reprinted by Mint said Microsoft was supporting legislation to limit Nvidia exports, identified in the article as the Gain AI Act. A Microsoft primary statement was not retrieved.",
+   "summary": "The Wall Street Journal reported that Microsoft backed the bill to prioritize U.S. orders before chipmakers could sell to China and other restricted markets.",
    "quote": "Amazon.com is joining Microsoft in supporting legislation that threatens to further limit Nvidia’s ability to export to China",
    "speaker": null,
    "target": "GAIN AI Act",
@@ -22116,33 +22505,13 @@
     {
      "url": "https://www.livemint.com/companies/amazon-and-microsoft-back-effort-that-would-restrict-nvidia-s-exports-to-china-11763135985728.html",
      "title": "Amazon and Microsoft back effort that would restrict Nvidia’s exports to China",
-     "publisher": "Mint, reprinting The Wall Street Journal",
+     "publisher": "The Wall Street Journal via Mint",
      "date": "2025-11-15",
      "kind": "news"
     }
    ],
+   "proposal": "gain-ai-act",
    "_file": "chips.json"
-  },
-  {
-   "entity": "microsoft",
-   "issue": "kids-safety",
-   "stance": "conditional",
-   "date": "2025-03",
-   "summary": "Microsoft urged Congress to pass the TAKE IT DOWN Act, which addresses nonconsensual intimate imagery, including AI-generated content. That is a content rule affecting minors and others, not a general chatbot-safety statute.",
-   "quote": "We urge Congress to pass and the President to sign the TAKE IT DOWN Act into law.",
-   "speaker": null,
-   "target": "TAKE IT DOWN Act",
-   "confidence": "verified",
-   "sources": [
-    {
-     "url": "https://files.nitrd.gov/90-fr-9088/Microsoft-AI-RFI-2025.pdf",
-     "title": "Microsoft comments on the AI Action Plan RFI",
-     "publisher": "Microsoft",
-     "date": "2025-03",
-     "kind": "primary"
-    }
-   ],
-   "_file": "company-positions.json"
   },
   {
    "entity": "microsoft",
@@ -22205,6 +22574,7 @@
      "kind": "news"
     }
    ],
+   "sourceType": "Testimony via transcript",
    "_file": "preemption.json"
   },
   {
@@ -22212,15 +22582,15 @@
    "issue": "privacy",
    "stance": "support",
    "date": "2025-03",
-   "summary": "Microsoft said it has advocated for a comprehensive federal privacy law since 2005.",
-   "quote": "Microsoft has advocated for a comprehensive federal privacy law since 2005",
+   "summary": "Microsoft called for Congress to pass a comprehensive privacy law giving consumers rights over their personal information.",
+   "quote": "it is critical that Congress pass a comprehensive federal privacy law.",
    "speaker": null,
    "target": "OSTP/NSF AI Action Plan RFI",
    "confidence": "verified",
    "sources": [
     {
-     "url": "https://files.nitrd.gov/90-fr-9088/Microsoft-AI-RFI-2025.pdf",
-     "title": "Microsoft comments on the AI Action Plan RFI",
+     "url": "https://files.nitrd.gov/90-fr-9088/Microsoft-AI-RFI-2025.pdf#page=8",
+     "title": "AI Action Plan response, p. 8",
      "publisher": "Microsoft",
      "date": "2025-03",
      "kind": "primary"
@@ -22289,6 +22659,7 @@
      "kind": "primary"
     }
    ],
+   "proposal": "state-ai-moratorium",
    "_file": "preemption.json"
   },
   {
@@ -22334,25 +22705,57 @@
    "_file": "influence-network.json"
   },
   {
-   "entity": "nvca",
-   "issue": "safety-requirements",
-   "stance": "no-position",
-   "date": "2026-12-25",
-   "summary": "NVCA's homepage lists artificial intelligence among public-policy topics; the fetched page does not state a stance on binding frontier safety duties.",
-   "quote": null,
-   "speaker": null,
-   "target": null,
-   "confidence": "verified",
+   "entity": "nvidia",
+   "issue": "export-controls",
+   "stance": "oppose",
+   "date": "2025-05-07",
+   "summary": "Nvidia welcomed plans to drop the AI Diffusion Rule. In January, it had argued that the rule would harm innovation and economic growth.",
+   "quote": "We welcome the Administration's leadership and new direction on AI policy",
+   "speaker": "Nvidia spokesperson",
+   "target": "AI Diffusion Rule rescission",
+   "confidence": "reported",
    "sources": [
     {
-     "url": "https://nvca.org/",
-     "title": "NVCA",
-     "publisher": "National Venture Capital Association",
-     "date": "2026-12-25",
+     "url": "https://www.cnbc.com/2025/05/07/trump-chips-exports-nvidia.html",
+     "title": "Trump chips exports Nvidia",
+     "publisher": "CNBC",
+     "date": "2025-05-07",
+     "kind": "news"
+    },
+    {
+     "url": "https://blogs.nvidia.com/blog/ai-policy/",
+     "title": "Statement on the AI Diffusion Rule",
+     "publisher": "Nvidia",
+     "date": "2025-01-13",
      "kind": "primary"
     }
    ],
-   "_file": "influence-network.json"
+   "sourceType": "Quoted statement in reporting",
+   "proposal": "ai-diffusion-rule",
+   "_file": "chips.json"
+  },
+  {
+   "entity": "nvidia",
+   "issue": "export-controls",
+   "stance": "oppose",
+   "date": "2025-09-06",
+   "summary": "Nvidia said it already served U.S. customers first and argued the bill would restrict competition worldwide.",
+   "quote": "We never deprive American customers in order to serve the rest of the world. In trying to solve a problem that does not exist, the proposed bill would restrict competition worldwide in any industry that uses mainstream computing chips.",
+   "speaker": "Nvidia statement",
+   "target": "GAIN AI Act",
+   "confidence": "reported",
+   "sources": [
+    {
+     "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-says-we-never-deprive-american-customers-in-order-to-serve-the-rest-of-the-world-company-says-gain-ai-act-addresses-a-problem-that-doesnt-exist",
+     "title": "Nvidia says GAIN AI Act addresses a problem that doesn't exist",
+     "publisher": "Tom's Hardware",
+     "date": "2025-09-06",
+     "kind": "news"
+    }
+   ],
+   "sourceType": "Quoted statement in reporting",
+   "proposal": "gain-ai-act",
+   "_file": "chips.json"
   },
   {
    "entity": "nvidia",
@@ -22373,6 +22776,8 @@
      "kind": "news"
     }
    ],
+   "sourceType": "Quoted statement in reporting",
+   "proposal": "h200-licenses",
    "_file": "chips.json"
   },
   {
@@ -22380,7 +22785,7 @@
    "issue": "open-source",
    "stance": "support",
    "date": "2026-07-24",
-   "summary": "NVIDIA’s open-weights paper, matching the July 2026 letter text, said policymakers should avoid premature restrictions on open models.",
+   "summary": "Nvidia signed a joint letter urging policymakers to avoid premature restrictions on open-weight models.",
    "quote": "keeping the frontier plural by avoiding premature restrictions on open models that stifle competition or drive innovation overseas.",
    "speaker": null,
    "target": "Open Weights and American AI Leadership",
@@ -22394,6 +22799,7 @@
      "kind": "primary"
     }
    ],
+   "sourceType": "Signed letter",
    "_file": "company-positions.json"
   },
   {
@@ -22484,21 +22890,45 @@
    "entity": "openai",
    "issue": "evaluation-auditing",
    "stance": "support",
+   "date": "2026-06-02",
+   "summary": "OpenAI’s blueprint asked policymakers to require the most capable frontier models to undergo a CAISI evaluation before public release, once CAISI has capacity.",
+   "quote": "policymakers should require the most capable frontier models to undergo a CAISI evaluation before public release.",
+   "speaker": null,
+   "target": "OpenAI blueprint for a federal framework",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://cdn.openai.com/pdf/25752ecb-0e5c-47f9-b9e4-c0f4d76f8d3d/a-blueprint-for-a-federal-framework.pdf",
+     "title": "Democratic Governance of Frontier AI: A blueprint for a federal framework",
+     "publisher": "OpenAI",
+     "date": "2026-06-02",
+     "kind": "primary"
+    }
+   ],
+   "_file": "company-positions.json"
+  },
+  {
+   "entity": "openai",
+   "issue": "evaluation-auditing",
+   "stance": "support",
    "date": "2026-10-20",
-   "summary": "OpenAI told Governor Newsom that California should require annual independent compliance audits of frontier developers.",
-   "quote": "California should require annual independent compliance audits to verify that frontier developers comply with their safety 2 1455 3rd Street San Francisco, CA 94158 frameworks and meet their transparency obligations.",
+   "summary": "OpenAI urged California to require annual audits of how frontier labs follow their safety plans and meet transparency rules.",
+   "quote": "California should therefore begin with annual independent compliance audits of safety frameworks and transparency reports",
    "speaker": "Chan Park",
    "target": "California frontier AI rules",
    "confidence": "verified",
    "sources": [
     {
-     "url": "https://cdn.openai.com/pdf/openai-letter-to-governor-newsom-20261020.pdf",
-     "title": "OpenAI letter to Governor Newsom",
+     "url": "https://cdn.openai.com/pdf/openai-letter-to-governor-newsom-20261020.pdf#page=5",
+     "title": "Letter to Gov. Newsom, p. 5",
      "publisher": "OpenAI",
      "date": "2026-10-20",
      "kind": "primary"
     }
    ],
+   "label": "Mandatory",
+   "sourceType": "Company letter",
+   "proposal": "independent-audits",
    "_file": "company-positions.json"
   },
   {
@@ -22552,6 +22982,28 @@
   },
   {
    "entity": "openai",
+   "issue": "kids-safety",
+   "stance": "support",
+   "date": "2026-05-13",
+   "summary": "A Senate release quoted OpenAI’s Chris Lehane endorsing the Kids Online Safety Act.",
+   "quote": "We’re really excited to support the Kids Online Safety Act and for the bipartisan leadership of Senators Blackburn and Blumenthal,”",
+   "speaker": "Chris Lehane",
+   "target": "Kids Online Safety Act",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://www.blumenthal.senate.gov/newsroom/press/release/blumenthal-blackburn-announce-openai-endorsement-of-kids-online-safety-act-ahead-of-senate-hearing-on-landmark-social-media-verdicts",
+     "title": "Blumenthal, Blackburn Announce OpenAI Endorsement of Kids Online Safety Act",
+     "publisher": "Office of Senator Richard Blumenthal",
+     "date": "2026-05-13",
+     "kind": "primary"
+    }
+   ],
+   "proposal": "kids-online-safety-act",
+   "_file": "company-positions.json"
+  },
+  {
+   "entity": "openai",
    "issue": "licensing",
    "stance": "oppose",
    "date": "2026-06-02",
@@ -22590,6 +23042,7 @@
      "kind": "primary"
     }
    ],
+   "sourceType": "Signed letter",
    "_file": "company-positions.json"
   },
   {
@@ -22611,6 +23064,7 @@
      "kind": "primary"
     }
    ],
+   "sourceType": "Company letter",
    "_file": "state-bills.json"
   },
   {
@@ -22653,7 +23107,75 @@
      "kind": "primary"
     }
    ],
+   "sourceType": "Company letter",
    "_file": "state-bills.json"
+  },
+  {
+   "entity": "openai",
+   "issue": "safety-requirements",
+   "stance": "oppose",
+   "date": "2024-08-21",
+   "summary": "OpenAI wrote to Senator Wiener opposing SB 1047 and pointing to federal AI policy efforts.",
+   "quote": "a clear federal framework of AI regulations would help the U.S. maintain its competitive advantage against countries like China",
+   "speaker": "Jason Kwon",
+   "target": "California SB 1047",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/20240828202942id_/https://s3.documentcloud.org/documents/25064002/openai-opposition-letter-ca-sb-1047.pdf",
+     "title": "Senate Bill 1047 (Wiener) - OPPOSE",
+     "publisher": "OpenAI",
+     "date": "2024-08-21",
+     "kind": "primary"
+    }
+   ],
+   "sourceType": "Company letter",
+   "proposal": "california-sb-1047",
+   "_file": "state-bills.json"
+  },
+  {
+   "entity": "openai",
+   "issue": "safety-requirements",
+   "stance": "support",
+   "date": "2026-05-27",
+   "summary": "Capitol News Illinois reported that OpenAI and Anthropic supported Illinois SB 315 throughout the process.",
+   "quote": "OpenAI and Anthropic both supported the bill throughout its process and it passed the House 110-0.",
+   "speaker": null,
+   "target": "Illinois SB 315",
+   "confidence": "reported",
+   "sources": [
+    {
+     "url": "https://capitolnewsillinois.com/news/illinois-lawmakers-pass-landmark-ai-accountability-bill/",
+     "title": "Illinois lawmakers pass landmark AI accountability bill",
+     "publisher": "Capitol News Illinois",
+     "date": "2026-05-27",
+     "kind": "news"
+    }
+   ],
+   "proposal": "illinois-sb-315",
+   "_file": "state-bills.json"
+  },
+  {
+   "entity": "oracle",
+   "issue": "export-controls",
+   "stance": "mixed",
+   "date": "2025-01-05",
+   "summary": "Oracle criticized the diffusion interim final rule as overbroad while saying some GPU uses should be controlled.",
+   "quote": "The Bureau of Industry and Security’s (“BIS”) proposed Interim Final Rule (“IFR”) is a highly complex and wildly overbroad attempt to regulate Artificial Intelligence and GPUs in the name of national security.",
+   "speaker": "Ken Glueck",
+   "target": "AI Diffusion Rule",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://www.oracle.com/news/announcement/blog/export-control-diffusion-confusion-2025-01-05/",
+     "title": "Export Control Diffusion Confusion",
+     "publisher": "Oracle",
+     "date": "2025-01-05",
+     "kind": "primary"
+    }
+   ],
+   "proposal": "ai-diffusion-rule",
+   "_file": "chips.json"
   },
   {
    "entity": "oracle",
@@ -22674,6 +23196,7 @@
      "kind": "primary"
     }
    ],
+   "proposal": "remote-access-security-act",
    "_file": "chips.json"
   },
   {
@@ -22737,6 +23260,7 @@
      "kind": "primary"
     }
    ],
+   "sourceType": "Signed letter",
    "_file": "company-positions.json"
   },
   {
@@ -22787,27 +23311,6 @@
    "stance": "support",
    "date": "2026-12-25",
    "summary": "Public First Action lists strengthening U.S. export controls on advanced semiconductors among its priorities.",
-   "quote": "Public First Action prioritizes issues including safeguards for children, workers, and the public, strengthening US export controls on advanced semiconductors, transparency for leading AI labs, and mitigating major AI risks",
-   "speaker": null,
-   "target": null,
-   "confidence": "verified",
-   "sources": [
-    {
-     "url": "https://publicfirstaction.org/",
-     "title": "Public First Action",
-     "publisher": "Public First Action",
-     "date": "2026-12-25",
-     "kind": "primary"
-    }
-   ],
-   "_file": "influence-network.json"
-  },
-  {
-   "entity": "public-first-action",
-   "issue": "kids-safety",
-   "stance": "support",
-   "date": "2026-12-25",
-   "summary": "Public First Action lists safeguards for children among its priority issues.",
    "quote": "Public First Action prioritizes issues including safeguards for children, workers, and the public, strengthening US export controls on advanced semiconductors, transparency for leading AI labs, and mitigating major AI risks",
    "speaker": null,
    "target": null,
@@ -22884,6 +23387,7 @@
      "kind": "primary"
     }
    ],
+   "proposal": "frontier-act",
    "_file": "people-and-federal-bills.json"
   },
   {
@@ -22905,6 +23409,8 @@
      "kind": "primary"
     }
    ],
+   "sourceType": "Signed letter",
+   "proposal": "state-ai-moratorium",
    "_file": "preemption.json"
   },
   {
@@ -22947,6 +23453,7 @@
      "kind": "news"
     }
    ],
+   "sourceType": "Testimony via transcript",
    "_file": "preemption.json"
   },
   {
@@ -22968,6 +23475,7 @@
      "kind": "primary"
     }
    ],
+   "proposal": "state-ai-moratorium",
    "_file": "preemption.json"
   },
   {
@@ -22989,6 +23497,7 @@
      "kind": "primary"
     }
    ],
+   "proposal": "california-sb-1047",
    "_file": "state-bills.json"
   },
   {
@@ -23034,6 +23543,29 @@
    "_file": "influence-network.json"
   },
   {
+   "entity": "secure-ai-project",
+   "issue": "safety-requirements",
+   "stance": "support",
+   "date": "2025-09-11",
+   "summary": "The Assembly Privacy Committee analysis listed Secure AI Project as a sponsor of SB 53.",
+   "quote": "The bill is sponsored by Encode Justice, Secure AI Project, and Economic Security California Action.",
+   "speaker": null,
+   "target": "California SB 53",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://apcp.assembly.ca.gov/system/files/2025-09/sb-53-wiener-apcp-analysis-9.11.pdf",
+     "title": "SB 53 Assembly Privacy analysis",
+     "publisher": "California State Assembly",
+     "date": "2025-09-11",
+     "kind": "primary"
+    }
+   ],
+   "sourceType": "Committee analysis",
+   "proposal": "california-sb-53",
+   "_file": "state-bills.json"
+  },
+  {
    "entity": "sia",
    "issue": "export-controls",
    "stance": "oppose",
@@ -23052,6 +23584,7 @@
      "kind": "primary"
     }
    ],
+   "proposal": "ai-diffusion-rule",
    "_file": "chips.json"
   },
   {
@@ -23078,6 +23611,27 @@
   {
    "entity": "siia",
    "issue": "kids-safety",
+   "stance": "support",
+   "date": "2026-01",
+   "summary": "SIIA's CHAT SAFE principles call for safeguards for companion chatbots, including additional guardrails for known children.",
+   "quote": "Additional guardrails, or reasonable measures to protect, are necessary for certain populations such as known children.",
+   "speaker": null,
+   "target": "CHAT SAFE Principles",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://www.siia.net/wp-content/uploads/2026/01/CHAT-SAFE.pdf",
+     "title": "CHAT SAFE Principles",
+     "publisher": "Software & Information Industry Association",
+     "date": "2026-01",
+     "kind": "primary"
+    }
+   ],
+   "_file": "influence-network.json"
+  },
+  {
+   "entity": "siia",
+   "issue": "kids-safety",
    "stance": "conditional",
    "date": "2026-08-05",
    "summary": "SIIA told the Senate Commerce Committee it shares the goal of protecting minors but is concerned that certain CHATBOT Act provisions would undermine that goal.",
@@ -23094,7 +23648,30 @@
      "kind": "primary"
     }
    ],
+   "proposal": "chatbot-act",
    "_file": "influence-network.json"
+  },
+  {
+   "entity": "siia",
+   "issue": "kids-safety",
+   "stance": "oppose",
+   "date": "2026-04-30",
+   "summary": "SIIA wrote to Senate Judiciary leaders to convey strong concerns and opposition to S. 3062, the GUARD Act.",
+   "quote": "I am writing to convey strong concerns and opposition to S. 3062",
+   "speaker": null,
+   "target": "S. 3062 GUARD Act",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://www.siia.net/wp-content/uploads/2026/04/SIIA-Letter-GUARD-Act.pdf",
+     "title": "SIIA letter on S. 3062 GUARD Act",
+     "publisher": "SIIA",
+     "date": "2026-04-30",
+     "kind": "primary"
+    }
+   ],
+   "proposal": "guard-act",
+   "_file": "people-and-federal-bills.json"
   },
   {
    "entity": "siia",
@@ -23115,6 +23692,7 @@
      "kind": "primary"
     }
    ],
+   "proposal": "state-ai-moratorium",
    "_file": "preemption.json"
   },
   {
@@ -23157,6 +23735,8 @@
      "kind": "primary"
     }
    ],
+   "sourceType": "Committee analysis",
+   "proposal": "california-sb-53",
    "_file": "state-bills.json"
   },
   {
@@ -23178,6 +23758,30 @@
      "kind": "primary"
     }
    ],
+   "sourceType": "Signed letter",
+   "_file": "preemption.json"
+  },
+  {
+   "entity": "state-attorneys-general",
+   "issue": "preemption",
+   "stance": "oppose",
+   "date": "2025-05-16",
+   "summary": "State attorneys general opposed a House committee amendment imposing a 10-year prohibition on state enforcement of AI laws.",
+   "quote": "The impact of such a broad moratorium would be sweeping and wholly destructive of reasonable state efforts to prevent known harms associated with AI.",
+   "speaker": "State attorneys general",
+   "target": "H.R. 1 House committee text",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://oag.ca.gov/system/files/attachments/press-docs/2025.05.15-Letter-to-Congress-re-Proposed-AI-Preemption-_FINAL.pdf",
+     "title": "State attorneys general letter on proposed AI preemption",
+     "publisher": "California Department of Justice",
+     "date": "2025-05-16",
+     "kind": "primary"
+    }
+   ],
+   "sourceType": "Signed letter",
+   "proposal": "state-ai-moratorium",
    "_file": "preemption.json"
   },
   {
@@ -23204,7 +23808,7 @@
   {
    "entity": "technet",
    "issue": "evaluation-auditing",
-   "stance": "oppose",
+   "stance": "conditional",
    "date": "2026-05-27",
    "summary": "Capitol News Illinois reported that third-party audits in the Illinois bill remained a point of contention for TechNet.",
    "quote": "a provision that is still a point of contention for some industry stakeholders, including TechNet, a coalition of tech executives across the industry.",
@@ -23286,9 +23890,32 @@
    "_file": "influence-network.json"
   },
   {
+   "entity": "technet",
+   "issue": "safety-requirements",
+   "stance": "conditional",
+   "date": "2025-09-11",
+   "summary": "The Assembly Privacy Committee analysis listed TechNet as oppose unless amended on SB 53.",
+   "quote": "Oppose Unless Amended California Chamber of Commerce Computer and Communications Industry Association Insights Association Technet",
+   "speaker": null,
+   "target": "California SB 53",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://apcp.assembly.ca.gov/system/files/2025-09/sb-53-wiener-apcp-analysis-9.11.pdf",
+     "title": "SB 53 Assembly Privacy analysis",
+     "publisher": "California State Assembly",
+     "date": "2025-09-11",
+     "kind": "primary"
+    }
+   ],
+   "sourceType": "Committee analysis",
+   "proposal": "california-sb-53",
+   "_file": "state-bills.json"
+  },
+  {
    "entity": "ted-cruz",
    "issue": "preemption",
-   "stance": "support",
+   "stance": "mixed",
    "date": "2025-06",
    "summary": "Cruz's office said in early June that his proposal aimed to prevent states from regulating AI in a way his office compared with EU-style rules. Ars Technica reported that Cruz later joined the vote against the provision.",
    "quote": "Cruz's office said in early June that his proposal aimed to prevent states \"from strangling AI deployment with EU-style regulation.\"",
@@ -23304,6 +23931,7 @@
      "kind": "news"
     }
    ],
+   "proposal": "state-ai-moratorium",
    "_file": "preemption.json"
   },
   {
@@ -23500,6 +24128,7 @@
      "kind": "primary"
     }
    ],
+   "proposal": "california-sb-1047",
    "_file": "state-bills.json"
   }
  ],
@@ -23515,7 +24144,7 @@
   "quotesChecked": true,
   "counts": {
    "entities": 127,
-   "positions": 241,
+   "positions": 238,
    "objectives": 44,
    "comparisons": 25,
    "relationships": 106,
@@ -23526,6 +24155,6 @@
    "moves": 50,
    "events": 69
   },
-  "rejected": 7
+  "rejected": 11
  }
 }

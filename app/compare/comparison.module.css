@@ -1,0 +1,117 @@
+.pill {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  max-width: 100%;
+  border-radius: 5px;
+  padding: 4px 7px;
+  color: #694a99;
+  background: color-mix(in srgb, currentColor 8%, var(--background));
+  font-size: 12px;
+  line-height: 1.35;
+  font-weight: 650;
+}
+.pill[data-stance="support"] {
+  color: #13568f;
+}
+.pill[data-stance="oppose"] {
+  color: #a14117;
+}
+.proof {
+  background: color-mix(in srgb, var(--primary) 4%, var(--background));
+}
+.matrix {
+  width: 100%;
+  table-layout: fixed;
+  font-size: 14px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.matrix .summary {
+  border-block: 1px solid var(--border);
+}
+.matrix .summary:has([aria-expanded="true"]) {
+  border-bottom-color: transparent;
+}
+.matrix th[scope="row"] {
+  text-align: left;
+  font-weight: 650;
+}
+.matrix .summary button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+}
+.matrix .summary th button {
+  text-align: left;
+  justify-content: space-between;
+}
+.matrix .summary button:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Keep the complete evidence panel in view, including long selections.
+   In compact mode each populated cell supplies its own column label. */
+.matrix, .matrix tbody, .matrix tr, .matrix th, .matrix td {
+  display: block;
+}
+.matrix thead, .matrix .missing {
+  display: none;
+}
+.matrix .summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 16px;
+  padding-block: 10px;
+}
+.matrix .summary th {
+  width: 100%;
+}
+.matrix .summary button {
+  min-height: 36px;
+}
+.inlineName {
+  color: var(--muted-foreground);
+  font-size: 13px;
+}
+@media (min-width: 960px) {
+  .matrix:not([data-long="true"]) {
+    display: table;
+
+    & thead {
+      display: table-header-group;
+      position: sticky;
+      top: 60px;
+      z-index: 10;
+      background: var(--background);
+      box-shadow: 0 1px var(--border);
+    }
+    & tbody {display: table-row-group}
+    & tr {display: table-row}
+    & th, & td {display: table-cell}
+    & .inlineName {display: none}
+    & thead th {
+      padding: 10px 4px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    & thead th:first-child {
+      text-align: left;
+      width: 19%;
+      padding-left: 0;
+    }
+    & .summary th {width: auto}
+    & .summary button {
+      min-height: 58px;
+      padding: 8px 2px;
+    }
+    & .summary th button {
+      justify-content: flex-start;
+      padding-left: 0;
+    }
+  }
+}

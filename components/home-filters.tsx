@@ -50,7 +50,7 @@ export function HomeFilters({ period, scope }: { period: string; scope: HomeScop
           </Link>
         ))}
       </nav>
-      <div role="group" aria-label="Reporting quarter" className="-mr-3 flex items-center text-sm font-semibold max-[359px]:order-first max-[359px]:-ml-3 max-[359px]:basis-full sm:text-[15px]">
+      <div role="group" aria-label="Reporting quarter" className="flex items-center text-sm font-semibold max-[359px]:order-first max-[359px]:basis-full sm:text-[15px]">
         {arrow(-1)}
         <span aria-live="polite" aria-atomic="true" className="min-w-[4.25rem] text-center">
           {periods[index].label}

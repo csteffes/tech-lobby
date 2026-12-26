@@ -200,7 +200,8 @@
           "date": "2026",
           "kind": "primary"
         }
-      ]
+      ],
+      "proposal": "frontier-act"
     },
     {
       "entity": "public-knowledge",
@@ -220,7 +221,8 @@
           "date": "2026",
           "kind": "primary"
         }
-      ]
+      ],
+      "proposal": "frontier-act"
     },
     {
       "entity": "siia",
@@ -240,7 +242,8 @@
           "date": "2026-04-30",
           "kind": "primary"
         }
-      ]
+      ],
+      "proposal": "guard-act"
     },
     {
       "entity": "build-american-ai",

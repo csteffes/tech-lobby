@@ -77,11 +77,11 @@ describe("reporting-basis growth", () => {
 describe("organization counts", () => {
   it("keeps the four labeled 2026 Q3 tech-company counts distinct", () => {
     const periodId = "2026-q3";
-    assert.equal(overviewCongressCount(periodId, "tech-company").count, 228);
-    assert.equal(overviewBroaderCount(periodId, "tech-company").count, 258);
-    assert.equal(trendsFilingCount(periodId, "tech-company").count, 239);
+    assert.equal(overviewCongressCount(periodId, "tech-company").count, 221);
+    assert.equal(overviewBroaderCount(periodId, "tech-company").count, 252);
+    assert.equal(trendsFilingCount(periodId, "tech-company").count, 233);
     assert.equal(directoryAllTimeCount("tech-company").count, 341);
-    assert.equal(directoryQuarterCongressCount(periodId, "tech-company").count, 228);
+    assert.equal(directoryQuarterCongressCount(periodId, "tech-company").count, 221);
   });
 });
 

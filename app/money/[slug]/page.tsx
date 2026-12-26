@@ -1,3 +1,5 @@
+import { researchMetadata } from "@/lib/research-card";
+import { ExactValue } from "@/components/exact-value";
 import Link from "next/link";
 import { RecordLinks } from "@/components/nonprofit-links";
 import { electionLinksForCommittee, electionMoney, receiptCommittees } from "@/lib/nonprofit-election";
@@ -9,11 +11,21 @@ import { PageHeading, Pill, SourceLink, Stat } from "@/components/ui-bits";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { formatDay, legislators } from "@/lib/congress";
-import { entityName, fec, seatLabel, superPacBySlug } from "@/lib/fec";
+import { employerName, entityName, fec, seatLabel, superPacBySlug } from "@/lib/fec";
 import { formatCompactMoney, formatMoney } from "@/lib/format";
 import { LoadingState } from "@/components/loading-state";
 
+function balance(value?: number | null) {
+  return value == null ? "Not reported" : (
+    <ExactValue detail={electionMoney(value)}>{formatCompactMoney(value)}</ExactValue>
+  );
+}
+
 const memberByFec = new Map(legislators.flatMap((person) => person.fec.map((id) => [id, person] as const)));
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  return researchMetadata("money", (await params).slug);
+}
 
 export default function SuperPacPage({ params }: { params: Promise<{ slug: string }> }) {
   return (
@@ -34,7 +46,7 @@ async function SuperPacContent({ params }: { params: Promise<{ slug: string }> }
   const fundedBy = fec.superPacReceipts.filter((item) => item.fromEntity === slug);
   const support = spending.filter((s) => s.side === "support").reduce((sum, s) => sum + s.amount, 0);
   const oppose = spending.filter((s) => s.side === "oppose").reduce((sum, s) => sum + s.amount, 0);
-  const gap = (pac.independentExpenditures ?? 0) - pac.itemizedIndependentExpenditures;
+  const gap = pac.independentExpenditures == null ? 0 : pac.independentExpenditures - pac.itemizedIndependentExpenditures;
 
   return (
     <main className="page-shell gap-6">
@@ -43,17 +55,17 @@ async function SuperPacContent({ params }: { params: Promise<{ slug: string }> }
           ← Campaign money
         </Link>
         <PageHeading eyebrow={`Super PAC · FEC ${pac.committeeId}`} title={pac.name}>
-          Independent-expenditure committee. Figures cover the 2025–2026 cycle through {formatDay(pac.through)}.{" "}
+          Independent-expenditure committee. Figures cover the 2025–26 cycle through {formatDay(pac.through)}.{" "}
           <SourceLink href={pac.url}>FEC committee page</SourceLink>
         </PageHeading>
         <FollowButton kind="org" slug={pac.slug} name={pac.name} />
       </div>
 
       <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Stat label="Raised" value={formatCompactMoney(pac.receipts ?? 0)} note="FEC committee summary" />
-        <Stat label="Spent for candidates" value={formatCompactMoney(support)} note="Itemized" />
-        <Stat label="Spent against candidates" value={formatCompactMoney(oppose)} note="Itemized" />
-        <Stat label="Cash on hand" value={formatCompactMoney(pac.cashOnHand ?? 0)} note={formatDay(pac.through)} />
+        <Stat label="Raised" value={balance(pac.receipts)} note="FEC committee summary" />
+        <Stat label="Spent for candidates" value={balance(support)} note="Itemized" />
+        <Stat label="Spent against candidates" value={balance(oppose)} note="Itemized" />
+        <Stat label="Cash on hand" value={balance(pac.cashOnHand)} note={formatDay(pac.through)} />
       </section>
 
       <RecordLinks heading="Related nonprofit records" links={electionLinksForCommittee(pac.committeeId)} />
@@ -104,11 +116,13 @@ async function SuperPacContent({ params }: { params: Promise<{ slug: string }> }
               {donors.map((item) => (
                 <TableRow key={item.contributor}>
                   <TableCell className="whitespace-normal">
-                    {item.contributor === "Public First Action" ? (
+                    {item.fromEntity && item.kind === "tracked-committee" ? (
+                      <Link className="font-medium text-primary hover:underline" href={"/money/" + item.fromEntity}>{entityName(item.fromEntity)}</Link>
+                    ) : item.contributor === "Public First Action" ? (
                       <Link href="/nonprofits/public-first-action#election" className="font-medium text-primary hover:underline">{item.contributor}</Link>
                     ) : <span className="font-medium">{item.contributor}</span>}
                     <span className="block text-xs text-muted-foreground">
-                      {item.kind === "tracked-committee" ? "Transfer from a tracked committee" : item.kind === "individual" ? item.employer ?? "Individual" : "Organization"}
+                      {item.kind === "tracked-committee" ? "Transfer from a tracked committee" : item.kind === "individual" ? employerName(item.employer) ?? "Individual" : "Organization"}
                     </span>
                   </TableCell>
                   <TableCell className="hidden text-muted-foreground sm:table-cell">{formatDay(item.last)}</TableCell>

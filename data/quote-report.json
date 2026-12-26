@@ -1,7 +1,6 @@
 {
  "counts": {
-  "found": 365,
-  "unreachable": 2
+  "found": 369
  },
  "quotes": {
   "ITI has serious concerns regarding this global export controls rule on AI-related advanced compute tools, which threatens to fragment global supply chains and discourage the use of U.S. technology.": {
@@ -12,6 +11,16 @@
    ],
    "codes": {
     "https://www.itic.org/article/iti-new-export-controls-threaten-to-discourage-the-use-of-u-s-technology/": "200"
+   }
+  },
+  "the new Biden rules would only weaken America’s global competitiveness": {
+   "status": "found",
+   "url": "https://blogs.nvidia.com/blog/ai-policy/",
+   "sources": [
+    "https://blogs.nvidia.com/blog/ai-policy/"
+   ],
+   "codes": {
+    "https://blogs.nvidia.com/blog/ai-policy/": "200"
    }
   },
   "The Bureau of Industry and Security’s (“BIS”) proposed Interim Final Rule (“IFR”) is a highly complex and wildly overbroad attempt to regulate Artificial Intelligence and GPUs in the name of national security.": {
@@ -44,14 +53,14 @@
     "https://cdn.openai.com/global-affairs/ostp-rfi/ec680b75-d539-4653-b297-8bcf6e5f7686/openai-response-ostp-nsf-rfi-notice-request-for-information-on-the-development-of-an-artificial-intelligence-ai-action-plan.pdf": "200"
    }
   },
-  "protect national security while enabling U.S. exports and global business operations": {
+  "Export controls can play an important role in supporting national security": {
    "status": "found",
-   "url": "https://techcrunch.com/2025/03/13/google-calls-for-weakened-copyright-and-export-rules-in-ai-policy-proposal/",
+   "url": "https://files.nitrd.gov/90-fr-9088/Google-RFI-2025.pdf#page=4",
    "sources": [
-    "https://techcrunch.com/2025/03/13/google-calls-for-weakened-copyright-and-export-rules-in-ai-policy-proposal/"
+    "https://files.nitrd.gov/90-fr-9088/Google-RFI-2025.pdf#page=4"
    ],
    "codes": {
-    "https://techcrunch.com/2025/03/13/google-calls-for-weakened-copyright-and-export-rules-in-ai-policy-proposal/": "200"
+    "https://files.nitrd.gov/90-fr-9088/Google-RFI-2025.pdf#page=4": "200"
    }
   },
   "the United States must continue to implement and enforce robust export control policies to prevent the most advanced AI chips from reaching China": {
@@ -94,9 +103,11 @@
    "status": "found",
    "url": "https://www.cnbc.com/2025/05/07/trump-chips-exports-nvidia.html",
    "sources": [
+    "https://blogs.nvidia.com/blog/ai-policy/",
     "https://www.cnbc.com/2025/05/07/trump-chips-exports-nvidia.html"
    ],
    "codes": {
+    "https://blogs.nvidia.com/blog/ai-policy/": "200",
     "https://www.cnbc.com/2025/05/07/trump-chips-exports-nvidia.html": "200"
    }
   },
@@ -124,16 +135,10 @@
    "status": "found",
    "url": "https://www.theregister.com/on-prem/2025/09/04/us-senator-wants-to-give-americans-first-dibs-on-ai-silicon/1311932",
    "sources": [
-    "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s1071.xml",
-    "https://www.govinfo.gov/content/pkg/BILLS-119s1071enr/html/BILLS-119s1071enr.htm",
-    "https://www.govinfo.gov/content/pkg/BILLS-119s2296es/html/BILLS-119s2296es.htm",
     "https://www.theregister.com/on-prem/2025/09/04/us-senator-wants-to-give-americans-first-dibs-on-ai-silicon/1311932"
    ],
    "codes": {
-    "https://www.govinfo.gov/content/pkg/BILLS-119s2296es/html/BILLS-119s2296es.htm": "200",
-    "https://www.theregister.com/on-prem/2025/09/04/us-senator-wants-to-give-americans-first-dibs-on-ai-silicon/1311932": "200",
-    "https://www.govinfo.gov/content/pkg/BILLS-119s1071enr/html/BILLS-119s1071enr.htm": "200",
-    "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s1071.xml": "200"
+    "https://www.theregister.com/on-prem/2025/09/04/us-senator-wants-to-give-americans-first-dibs-on-ai-silicon/1311932": "200"
    }
   },
   "We never deprive American customers in order to serve the rest of the world. In trying to solve a problem that does not exist, the proposed bill would restrict competition worldwide in any industry that uses mainstream computing chips.": {
@@ -246,6 +251,22 @@
     "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s6088.xml": "200",
     "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm": "200",
     "https://ari.us/wp-content/uploads/2026/12/Letter-Calling-for-Immediate-Passage-of-Export-Control-Bills.pdf": "200"
+   }
+  },
+  "Our sales to customers worldwide do not deprive U.S. customers of anything": {
+   "status": "found",
+   "url": "https://www.theregister.com/on-prem/2025/09/04/us-senator-wants-to-give-americans-first-dibs-on-ai-silicon/1311932",
+   "sources": [
+    "https://www.govinfo.gov/content/pkg/BILLS-119s1071enr/html/BILLS-119s1071enr.htm",
+    "https://www.govinfo.gov/content/pkg/BILLS-119s2296es/html/BILLS-119s2296es.htm",
+    "https://www.govinfo.gov/content/pkg/PLAW-119publ60/html/PLAW-119publ60.htm",
+    "https://www.theregister.com/on-prem/2025/09/04/us-senator-wants-to-give-americans-first-dibs-on-ai-silicon/1311932"
+   ],
+   "codes": {
+    "https://www.govinfo.gov/content/pkg/PLAW-119publ60/html/PLAW-119publ60.htm": "200",
+    "https://www.theregister.com/on-prem/2025/09/04/us-senator-wants-to-give-americans-first-dibs-on-ai-silicon/1311932": "200",
+    "https://www.govinfo.gov/content/pkg/BILLS-119s2296es/html/BILLS-119s2296es.htm": "200",
+    "https://www.govinfo.gov/content/pkg/BILLS-119s1071enr/html/BILLS-119s1071enr.htm": "200"
    }
   },
   "we urge you to reject the addition of the Chip Security Act (S.Amdt. 6105), AI OVERWATCH Act (S.Amdt. 6575), and MATCH Act (S.Amdt. 6585) as included in the Senate manager’s package.": {
@@ -748,14 +769,14 @@
     "https://cdn.openai.com/pdf/25752ecb-0e5c-47f9-b9e4-c0f4d76f8d3d/a-blueprint-for-a-federal-framework.pdf": "200"
    }
   },
-  "California should require annual independent compliance audits to verify that frontier developers comply with their safety 2 1455 3rd Street San Francisco, CA 94158 frameworks and meet their transparency obligations.": {
+  "California should therefore begin with annual independent compliance audits of safety frameworks and transparency reports": {
    "status": "found",
-   "url": "https://cdn.openai.com/pdf/openai-letter-to-governor-newsom-20261020.pdf",
+   "url": "https://cdn.openai.com/pdf/openai-letter-to-governor-newsom-20261020.pdf#page=5",
    "sources": [
-    "https://cdn.openai.com/pdf/openai-letter-to-governor-newsom-20261020.pdf"
+    "https://cdn.openai.com/pdf/openai-letter-to-governor-newsom-20261020.pdf#page=5"
    ],
    "codes": {
-    "https://cdn.openai.com/pdf/openai-letter-to-governor-newsom-20261020.pdf": "200"
+    "https://cdn.openai.com/pdf/openai-letter-to-governor-newsom-20261020.pdf#page=5": "200"
    }
   },
   "We’re really excited to support the Kids Online Safety Act and for the bipartisan leadership of Senators Blackburn and Blumenthal,”": {
@@ -1076,12 +1097,12 @@
   },
   "the Administration should support a national approach to privacy": {
    "status": "found",
-   "url": "https://files.nitrd.gov/90-fr-9088/Google-RFI-2025.pdf",
+   "url": "https://files.nitrd.gov/90-fr-9088/Google-RFI-2025.pdf#page=5",
    "sources": [
-    "https://files.nitrd.gov/90-fr-9088/Google-RFI-2025.pdf"
+    "https://files.nitrd.gov/90-fr-9088/Google-RFI-2025.pdf#page=5"
    ],
    "codes": {
-    "https://files.nitrd.gov/90-fr-9088/Google-RFI-2025.pdf": "200"
+    "https://files.nitrd.gov/90-fr-9088/Google-RFI-2025.pdf#page=5": "200"
    }
   },
   "the original developer of an AI model has little to no visibility or control over how it is being used by a deployer and may not interact with end users.": {
@@ -1124,16 +1145,16 @@
     "https://files.nitrd.gov/90-fr-9088/Google-RFI-2025.pdf": "200"
    }
   },
-  "verify independent, voluntary audits, similar to how other critical sectors are managed.": {
+  "AI labs could be required to submit frontier models to substantive audits performed by independent auditors.": {
    "status": "found",
-   "url": "https://blog.google/company-news/outreach-and-initiatives/public-policy/white-paper-ai-regulation/",
+   "url": "https://www.gstatic.com/marketing-cms/2f/c2/2f29fd1c44cfa0e7dd69fea9eec2/a-pragmatic-approach-to-ai-governance-in-america.pdf#page=11",
    "sources": [
     "https://blog.google/company-news/outreach-and-initiatives/public-policy/white-paper-ai-regulation/",
-    "https://www.gstatic.com/marketing-cms/2f/c2/2f29fd1c44cfa0e7dd69fea9eec2/a-pragmatic-approach-to-ai-governance-in-america.pdf"
+    "https://www.gstatic.com/marketing-cms/2f/c2/2f29fd1c44cfa0e7dd69fea9eec2/a-pragmatic-approach-to-ai-governance-in-america.pdf#page=11"
    ],
    "codes": {
-    "https://www.gstatic.com/marketing-cms/2f/c2/2f29fd1c44cfa0e7dd69fea9eec2/a-pragmatic-approach-to-ai-governance-in-america.pdf": "200",
-    "https://blog.google/company-news/outreach-and-initiatives/public-policy/white-paper-ai-regulation/": "200"
+    "https://blog.google/company-news/outreach-and-initiatives/public-policy/white-paper-ai-regulation/": "200",
+    "https://www.gstatic.com/marketing-cms/2f/c2/2f29fd1c44cfa0e7dd69fea9eec2/a-pragmatic-approach-to-ai-governance-in-america.pdf#page=11": "200"
    }
   },
   "Federal law should mandate evidence-backed AI interaction guidelines, disclaimers stating chatbots are not sentient, bans on gamified rewards, and \"pause-and-direct\" protocols for self-harm related queries.": {
@@ -1264,14 +1285,14 @@
     "https://files.nitrd.gov/90-fr-9088/Microsoft-AI-RFI-2025.pdf": "200"
    }
   },
-  "Microsoft has advocated for a comprehensive federal privacy law since 2005": {
+  "it is critical that Congress pass a comprehensive federal privacy law.": {
    "status": "found",
-   "url": "https://files.nitrd.gov/90-fr-9088/Microsoft-AI-RFI-2025.pdf",
+   "url": "https://files.nitrd.gov/90-fr-9088/Microsoft-AI-RFI-2025.pdf#page=8",
    "sources": [
-    "https://files.nitrd.gov/90-fr-9088/Microsoft-AI-RFI-2025.pdf"
+    "https://files.nitrd.gov/90-fr-9088/Microsoft-AI-RFI-2025.pdf#page=8"
    ],
    "codes": {
-    "https://files.nitrd.gov/90-fr-9088/Microsoft-AI-RFI-2025.pdf": "200"
+    "https://files.nitrd.gov/90-fr-9088/Microsoft-AI-RFI-2025.pdf#page=8": "200"
    }
   },
   "Streamline the federal permitting process to accelerate economic growth.": {
@@ -3955,13 +3976,13 @@
    }
   },
   "Large frontier developer\" means a frontier developer that, together with its affiliates, collectively had annual gross revenues in excess of $500,000,000 in the preceding calendar year.": {
-   "status": "unreachable",
-   "url": null,
+   "status": "found",
+   "url": "https://ftp.ilga.gov/Public%20Acts/104/104-0538.htm",
    "sources": [
     "https://ftp.ilga.gov/Public%20Acts/104/104-0538.htm"
    ],
    "codes": {
-    "https://ftp.ilga.gov/Public%20Acts/104/104-0538.htm": "000"
+    "https://ftp.ilga.gov/Public%20Acts/104/104-0538.htm": "200"
    }
   },
   "within 15 days of discovering the critical safety incident.": {
@@ -3981,13 +4002,13 @@
    }
   },
   "72 hours of the frontier developer learning facts sufficient to establish a reasonable belief that a critical safety incident has occurred.": {
-   "status": "unreachable",
-   "url": null,
+   "status": "found",
+   "url": "https://ftp.ilga.gov/Public%20Acts/104/104-0538.htm",
    "sources": [
     "https://ftp.ilga.gov/Public%20Acts/104/104-0538.htm"
    ],
    "codes": {
-    "https://ftp.ilga.gov/Public%20Acts/104/104-0538.htm": "000"
+    "https://ftp.ilga.gov/Public%20Acts/104/104-0538.htm": "200"
    }
   },
   "Conspicuously publish a copy of the redacted safety and security protocol and transmit a copy of the redacted safety and security protocol to the Attorney General.": {

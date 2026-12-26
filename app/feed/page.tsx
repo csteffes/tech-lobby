@@ -1,20 +1,24 @@
 import { FeedList } from "@/components/feed-list";
-import { PageHeading } from "@/components/ui-bits";
-import { feedItems } from "@/lib/feed";
+import { feedCoverage, feedPage } from "@/lib/feed";
+import { Rss } from "lucide-react";
 
 export const metadata = {
-  title: "Feed · Lobbied",
-  description: "New AI lobbying filings, campaign money, bills and federal actions, newest first.",
+  title: "AI policy feed · Lobbied",
+  description: "Follow AI legislation, lobbying, federal actions and campaign spending, with links to the original records.",
 };
 
 export default function FeedPage() {
-  const items = feedItems();
   return (
-    <main className="page-shell gap-6">
-      <PageHeading title="Activity feed">
-        Follow new filings, campaign spending, bill actions and federal decisions. <a href="/feed.xml" className="text-primary hover:underline">Subscribe via RSS</a>.
-      </PageHeading>
-      <FeedList items={items} />
+    <main className="mx-auto w-full max-w-[850px] px-4 py-5 sm:px-6 sm:py-9">
+      <div className="flex items-center justify-between gap-2">
+        <h1 className="font-heading text-[26px] font-extrabold tracking-tight sm:text-[30px]">
+          AI policy feed<span className="text-primary">.</span>
+        </h1>
+        <a href="/feed.xml" className="inline-flex min-h-11 items-center gap-1.5 text-[13px] font-medium text-muted-foreground hover:text-primary">
+          <Rss aria-hidden size={15} />RSS
+        </a>
+      </div>
+      <FeedList initial={feedPage()} coverage={feedCoverage()} />
     </main>
   );
 }

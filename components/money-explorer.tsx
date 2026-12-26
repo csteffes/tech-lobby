@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Chart, Dashboard, Portrait, Ranking } from "@/components/dashboard";
+import { Chart, Dashboard, DirectoryTools, Portrait, Ranking } from "@/components/dashboard";
 import { PartyMark } from "@/components/party-mark";
 import { SourceLink } from "@/components/ui-bits";
 import { Input } from "@/components/ui/input";
@@ -54,12 +54,35 @@ export function MoneyExplorer({ rows }: { rows: SpendingRow[] }) {
 
   return (
     <section aria-label="Independent spending" className="min-w-0 space-y-4">
-      <Dashboard context={<>
+      <DirectoryTools label="Filter independent spending"
+        count={[side, committee, candidate].filter(v => v !== "all").length}
+        search={
+        <Input type="search" value={query} placeholder="Find a candidate or PAC" aria-label="Search spending"
+          onChange={(event) => { setQuery(event.target.value); setLimit(pageSize); }} className="h-11" />
+        }>
+        <select className={selectStyle} aria-label="Committee" value={committee}
+          onChange={(event) => { setCommittee(event.target.value); setLimit(pageSize); }}>
+          <option value="all">All committees</option>
+          {[...committees].sort((a, b) => a[1].localeCompare(b[1])).map(([id, name]) => <option key={id} value={id}>{name}</option>)}
+        </select>
+        <select className={selectStyle} aria-label="Candidate" value={candidate}
+          onChange={(event) => { setCandidate(event.target.value); setLimit(pageSize); }}>
+          <option value="all">All candidates</option>
+          {[...names].sort((a, b) => a[1].localeCompare(b[1])).map(([id, name]) => <option key={id} value={id}>{name}</option>)}
+        </select>
+        <select className={selectStyle + " col-span-2 lg:col-span-1"} aria-label="Spending side" value={side}
+          onChange={(event) => chooseSide(event.target.value as Side)}>
+          <option value="all">Both sides</option>
+          <option value="support">For</option>
+          <option value="oppose">Against</option>
+        </select>
+      </DirectoryTools>
+      <Dashboard chartLabel="Spending by side and candidate" context={<>
         <span>{[committees.get(committee) ?? "All tracked super PACs",
           side === "all" ? "Both sides" : sides[side], names.get(candidate) ?? "All candidates"].join(" · ")}</span>
         {active && <button type="button" onClick={reset}>Reset filters</button>}
       </>} metrics={[
-        { label: "Independent spending", value: formatRankedMoney(total), detail: currency.format(total) },
+        { label: "Itemized spending", value: formatRankedMoney(total), detail: currency.format(total) },
         { label: "For candidates", value: formatRankedMoney(support), detail: currency.format(support) },
         { label: "Against candidates", value: formatRankedMoney(oppose), detail: currency.format(oppose) },
       ]}>
@@ -81,8 +104,8 @@ export function MoneyExplorer({ rows }: { rows: SpendingRow[] }) {
             <div>
               {split.map(({ id, name, share, detail }) => (
                 <button key={id} type="button" onClick={() => chooseSide(id)}
-                  aria-pressed={side === id} data-tip={detail} aria-label={`${name}, ${detail}`}>
-                  <span style={{ background: `var(--${id})` }} />{name}<strong>{share.toFixed(1)}%</strong>
+                  aria-pressed={side === id} data-tip={detail}>
+                  <span style={{ background: `var(--${id})` }} />{name} <strong>{share.toFixed(1)}%</strong><span className="sr-only"> · {detail}</span>
                 </button>
               ))}
             </div>
@@ -96,34 +119,13 @@ export function MoneyExplorer({ rows }: { rows: SpendingRow[] }) {
             detail: `${row.seat} · ${currency.format(entry.total)} (${currency.format(entry.support)} for, ${currency.format(entry.oppose)} against)`,
             supportShare: entry.total ? entry.support * 100 / entry.total : 0,
             mark: <><Portrait id={row.member?.id} name={row.name} /><PartyMark party={row.party} /></>,
-            href: row.member ? `/people/${row.member.slug}` : undefined,
             selected: key === candidate,
             onClick: () => { setCandidate(candidate === key ? "all" : key); setLimit(pageSize); },
           };
         })} />
       </Dashboard>
-      <div className="grid grid-cols-2 gap-2 lg:grid-cols-[1.3fr_1fr_1fr_0.7fr]">
-        <Input type="search" value={query} placeholder="Candidate, race or committee" aria-label="Search spending"
-          onChange={(event) => { setQuery(event.target.value); setLimit(pageSize); }} className="col-span-full h-11 lg:col-span-1" />
-        <select className={selectStyle} aria-label="Committee" value={committee}
-          onChange={(event) => { setCommittee(event.target.value); setLimit(pageSize); }}>
-          <option value="all">All committees</option>
-          {[...committees].sort((a, b) => a[1].localeCompare(b[1])).map(([id, name]) => <option key={id} value={id}>{name}</option>)}
-        </select>
-        <select className={selectStyle} aria-label="Candidate" value={candidate}
-          onChange={(event) => { setCandidate(event.target.value); setLimit(pageSize); }}>
-          <option value="all">All candidates</option>
-          {[...names].sort((a, b) => a[1].localeCompare(b[1])).map(([id, name]) => <option key={id} value={id}>{name}</option>)}
-        </select>
-        <select className={selectStyle + " col-span-2 lg:col-span-1"} aria-label="Spending side" value={side}
-          onChange={(event) => chooseSide(event.target.value as Side)}>
-          <option value="all">Both sides</option>
-          <option value="support">For</option>
-          <option value="oppose">Against</option>
-        </select>
-      </div>
       <p role="status" className="text-xs text-muted-foreground">
-        {visible.length ? `Showing ${Math.min(visible.length, limit)} of ${visible.length} spending records.` : "No spending matches these filters and search."}
+        {visible.length ? `Showing ${Math.min(visible.length, limit)} of ${visible.length} candidate, committee and side combinations.` : "No spending matches these filters and search."}
         {" "}Each amount links to FEC filings. Superseded filings are excluded.
       </p>
       {visible.length > 0 && <Table>

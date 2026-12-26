@@ -1,3 +1,5 @@
+import { researchMetadata } from "@/lib/research-card";
+import { formatDateShort } from "@/lib/format";
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
@@ -36,7 +38,7 @@ async function ProvisionPage({ params }: { params: Promise<{ id: string }> }) {
           <li key={i} className="space-y-1.5">
             <span className="absolute -left-[5px] mt-1.5 size-2.5 rounded-full bg-foreground" aria-hidden />
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs text-muted-foreground">{step.date}</span>
+              <span className="text-xs text-muted-foreground">{formatDateShort(step.date)}</span>
               <Pill>{step.kind}</Pill>
               <span className="text-sm font-semibold">{step.vehicle}</span>
               <span className="text-xs text-muted-foreground">{step.jurisdiction}</span>
@@ -76,6 +78,10 @@ async function ProvisionPage({ params }: { params: Promise<{ id: string }> }) {
       ) : null}
     </main>
   );
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
+  return researchMetadata("provisions", (await params).id);
 }
 
 export default function Page({ params }: { params: Promise<{ id: string }> }) {

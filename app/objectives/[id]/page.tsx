@@ -1,3 +1,5 @@
+import { researchMetadata } from "@/lib/research-card";
+import { formatDateShort } from "@/lib/format";
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
@@ -42,7 +44,7 @@ async function ObjectivePage({ params, searchParams }: Props) {
         ) : (
           <OrgLink slug={o.entity} className="font-semibold text-foreground underline-offset-2 hover:underline" />
         )}
-        {" · "}{o.date}
+        {" · "}{formatDateShort(o.date)}
         {o.sources[0] ? <> · <SourceLink href={o.sources[0].url}>Request source</SourceLink></> : null}
       </PageHeading>
 
@@ -108,7 +110,7 @@ async function ObjectivePage({ params, searchParams }: Props) {
           <ul className="space-y-1 text-sm">
             {o.amendments.map((a, i) => (
               <li key={i}>
-                <span className="text-muted-foreground">{a.date}</span> {a.text}
+                <span className="text-muted-foreground">{formatDateShort(a.date)}</span> {a.text}
               </li>
             ))}
           </ul>
@@ -121,6 +123,10 @@ async function ObjectivePage({ params, searchParams }: Props) {
       </section>
     </main>
   );
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
+  return researchMetadata("objectives", (await params).id);
 }
 
 export default function Page(props: Props) {

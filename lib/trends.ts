@@ -1,4 +1,5 @@
 import { bills } from "@/lib/congress";
+import { isStandaloneBill } from "@/lib/dashboard";
 import { fec, networkTotals } from "@/lib/fec";
 import { issues } from "@/lib/evidence";
 import { periodsComparable } from "@/lib/comparability";
@@ -12,16 +13,17 @@ import {
   type CompanyProfile,
 } from "@/lib/snapshot";
 
-export type TrendWindowId = "qoq" | "yoy" | "trailing4";
+export type TrendWindowId = "qoq" | "yoy" | "trailing4" | "all";
 
 export const TREND_WINDOWS: { id: TrendWindowId; label: string }[] = [
   { id: "qoq", label: "Quarter vs prior quarter" },
   { id: "yoy", label: "Quarter vs a year earlier" },
-  { id: "trailing4", label: "Trailing 4 quarters" },
+  { id: "trailing4", label: "Last 4 quarters" },
+  { id: "all", label: "Since Q1 2025" },
 ];
 
 export function resolveTrendWindow(value?: string): TrendWindowId {
-  if (value === "yoy" || value === "trailing4") return value;
+  if (value === "all" || value === "yoy" || value === "trailing4") return value;
   return "qoq";
 }
 
@@ -174,7 +176,7 @@ export type TopicTrend = TrendBoard["topics"][number];
 export function billIntroductions(): { month: string; count: number }[] {
   const counts = new Map<string, number>();
   for (const bill of bills) {
-    if (bill.vehicle || !bill.introduced) continue;
+    if (!isStandaloneBill(bill) || !bill.introduced) continue;
     const month = bill.introduced.slice(0, 7);
     counts.set(month, (counts.get(month) ?? 0) + 1);
   }

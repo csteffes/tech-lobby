@@ -1,8 +1,8 @@
 "use client";
 
-import { useId, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
-import { cn } from "cn";
+import { DirectoryTools } from "@/components/dashboard";
 import { PeopleDashboard } from "@/components/people-dashboard";
 import { formatRankedMoney } from "@/lib/format";
 import { PartyLegend, PartyMark } from "@/components/party-mark";
@@ -32,9 +32,7 @@ export function PeopleExplorer({ people }: { people: PersonRow[] }) {
   const [chamber, setChamber] = useState("all");
   const [committee, setCommittee] = useState("all");
   const [sort, setSort] = useState("name");
-  const [expanded, setExpanded] = useState(false);
   const [limit, setLimit] = useState(pageSize);
-  const filtersId = useId();
   const active = [party, state, chamber, committee].filter((value) => value !== "all").length;
 
   const states = useMemo(() => [...new Set(people.map((person) => person.state))].sort(), [people]);
@@ -66,6 +64,36 @@ export function PeopleExplorer({ people }: { people: PersonRow[] }) {
 
   return (
     <div className="min-w-0 space-y-4">
+      <DirectoryTools label="Filter members" count={active} search={
+        <Input
+          type="search"
+          value={query}
+          onChange={(event) => { setQuery(event.target.value); setLimit(pageSize); }}
+          placeholder="Search members"
+          aria-label="Search members"
+          className="h-11 lg:h-10"
+        />
+      }>
+          <select value={party} onChange={(event) => { setParty(event.target.value); setLimit(pageSize); }} aria-label="Party" className={selectClass}>
+            <option value="all">All parties</option>
+            <option value="Democrat">Democrat</option>
+            <option value="Republican">Republican</option>
+            <option value="Independent">Independent</option>
+          </select>
+          <select value={state} onChange={(event) => { setState(event.target.value); setLimit(pageSize); }} aria-label="State" className={selectClass}>
+            <option value="all">All states</option>
+            {states.map((item) => <option key={item} value={item}>{item}</option>)}
+          </select>
+          <select value={chamber} onChange={(event) => { setChamber(event.target.value); setLimit(pageSize); }} aria-label="Chamber" className={selectClass}>
+            <option value="all">House and Senate</option>
+            <option value="House">House</option>
+            <option value="Senate">Senate</option>
+          </select>
+          <select value={committee} onChange={(event) => { setCommittee(event.target.value); setLimit(pageSize); }} aria-label="Committee" className={selectClass}>
+            <option value="all">All committees</option>
+            {committees.map((item) => <option key={item} value={item}>{item}</option>)}
+          </select>
+      </DirectoryTools>
       <PeopleDashboard people={matching} leaders={leaders} filters={{ party, chamber, state, committee }}
         onSelect={(nextParty, nextChamber) => {
           setParty(nextParty);
@@ -75,55 +103,6 @@ export function PeopleExplorer({ people }: { people: PersonRow[] }) {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="font-heading text-xl font-bold">Current members</h2>
         <PartyLegend />
-      </div>
-      <div
-        className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] gap-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)]"
-        onChange={() => setLimit(pageSize)}
-      >
-        <Input
-          type="search"
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          placeholder="Search members"
-          aria-label="Search members"
-          className="h-11 lg:h-10"
-        />
-        <button
-          type="button"
-          className="rounded-md border border-input px-3 text-sm font-medium lg:hidden"
-          aria-expanded={expanded}
-          aria-controls={filtersId}
-          onClick={() => setExpanded(!expanded)}
-        >
-          Filters{active > 0 ? ` (${active})` : ""}
-        </button>
-        <div
-          id={filtersId}
-          className={cn(
-            "col-span-full min-w-0 grid-cols-1 gap-2 sm:grid-cols-2 lg:col-span-1 lg:grid lg:grid-cols-4",
-            expanded ? "grid" : "hidden",
-          )}
-        >
-          <select value={party} onChange={(event) => setParty(event.target.value)} aria-label="Party" className={selectClass}>
-            <option value="all">All parties</option>
-            <option value="Democrat">Democrat</option>
-            <option value="Republican">Republican</option>
-            <option value="Independent">Independent</option>
-          </select>
-          <select value={state} onChange={(event) => setState(event.target.value)} aria-label="State" className={selectClass}>
-            <option value="all">All states</option>
-            {states.map((item) => <option key={item} value={item}>{item}</option>)}
-          </select>
-          <select value={chamber} onChange={(event) => setChamber(event.target.value)} aria-label="Chamber" className={selectClass}>
-            <option value="all">House and Senate</option>
-            <option value="House">House</option>
-            <option value="Senate">Senate</option>
-          </select>
-          <select value={committee} onChange={(event) => setCommittee(event.target.value)} aria-label="Committee" className={selectClass}>
-            <option value="all">All committees</option>
-            {committees.map((item) => <option key={item} value={item}>{item}</option>)}
-          </select>
-        </div>
       </div>
       <div className="flex flex-wrap gap-x-5 gap-y-1 text-sm">
         {[["name", "All members"], ["sponsors", "Most bills sponsored"], ["spending", "Super PAC spending"]].map(([id, label]) => (

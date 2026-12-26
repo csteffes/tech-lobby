@@ -1,157 +1,228 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { Dashboard, Ranking } from "@/components/dashboard";
-import { matchesBillActivity } from "@/lib/dashboard";
-import { Input } from "@/components/ui/input";
+import { ChevronDown, Search } from "lucide-react";
 import { PartyMark } from "@/components/party-mark";
-import { billSearchKey } from "@/lib/bill-search";
-import { StagePill } from "@/components/ui-bits";
+import { billMatchesQuery, billSearchKey, billSearchText } from "@/lib/bill-search";
+import type { Bill } from "@/lib/congress";
+import { withQuery } from "@/lib/query";
 
-export type BillRow = {
-  slug: string;
-  label: string;
-  title: string;
-  stage: string;
-  resolution: boolean;
+export type BillRow = Pick<Bill, "slug" | "label" | "title" | "officialTitle" | "aliases" | "stage"> & {
+  kind: "bills" | "larger" | "resolutions";
   sponsor: string;
   sponsorParty: string | null;
   latestDate: string;
+  dateLabel: string;
   latestText: string;
-  clientCount: number;
-  carriedInto: string[];
+  pending: boolean;
+  clients: string[];
+  shared: { larger: boolean; slug: string; label: string; version: string; date: string; absent: boolean }[];
 };
 
-const FILTERS = [
-  { id: "default", label: "Named in filings or advanced" },
-  { id: "all", label: "All activity" },
-  { id: "moved", label: "Moved past introduction" },
-  { id: "passed", label: "Passed a chamber" },
-  { id: "lobbied", label: "Named in lobbying filings" },
-  { id: "carried", label: "Text carried into another bill" },
-] as const;
+const modes = [
+  ["all", "All bills"], ["named", "Named in filings"], ["shared", "Shared wording"],
+];
+const grid = "grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 md:grid-cols-[minmax(0,1fr)_18%_16%_12%]";
+const select = "h-11 min-w-0 rounded-md border border-input bg-background px-2 text-sm";
+const pageSize = 30;
+const defaults = { q: "", stage: "", sort: "clients", view: "all", kind: "bills" };
 
-const selectStyle = "h-11 min-w-0 rounded-md border border-input bg-background px-2 text-sm";
+type Props = {
+  rows: BillRow[];
+  stages: { id: string; label: string }[];
+  names: Record<string, string>;
+};
 
-export function BillExplorer({ rows, stages }: { rows: BillRow[]; stages: { id: string; label: string }[] }) {
-  const [query, setQuery] = useState("");
-  const [filter, setFilter] = useState("all");
-  const [kind, setKind] = useState("bills");
-  const [stage, setStage] = useState("all");
-  const [limit, setLimit] = useState(40);
-  const measures = rows.filter((row) => (kind === "all" || row.resolution === (kind === "resolutions"))
-    && matchesBillActivity(row, filter));
-  const matching = measures.filter((row) => stage === "all" || row.stage === stage);
-  const noun = kind === "all" ? "Measures" : kind === "resolutions" ? "Resolutions" : "Bills";
-  const keyword = query.trim().toLowerCase();
-  const key = billSearchKey(query);
-  const visible = matching.filter((row) => !keyword || row.slug.startsWith(key)
-    || `${row.label} ${row.title} ${row.sponsor}`.toLowerCase().includes(keyword));
-  const leaders = matching.filter((r) => r.clientCount > 0)
-    .sort((a, b) => b.clientCount - a.clientCount).slice(0, 5);
-  function changeStage(value: string) {
-    setStage(value);
-    setLimit(40);
+export function BillExplorer({ rows, stages, names }: Props) {
+  const params = useSearchParams();
+  const [limit, setLimit] = useState(pageSize);
+  const [q, setQuery] = useState(params.get("q") ?? "");
+  useEffect(() => {
+    const restore = () => setQuery(new URLSearchParams(window.location.search).get("q") ?? "");
+    window.addEventListener("popstate", restore);
+    return () => window.removeEventListener("popstate", restore);
+  }, []);
+  const stage = stages.find((item) => item.id === params.get("stage"))?.id ?? "";
+  const sort = params.get("sort") === "date" ? "date" : "clients";
+  const view = params.get("view") === "related" ? "related" : modes.find(([key]) => key === params.get("view"))?.[0] ?? "all";
+  const comparing = view === "shared" || view === "related";
+  const kind = ["larger", "resolutions"].find((key) => key === params.get("kind")) ?? "bills";
+  const filters = { q, stage, sort, view, kind };
+
+  function urlFor(next: typeof filters) {
+    const changed = Object.entries(next).filter(([key, value]) => value !== defaults[key as keyof typeof defaults]);
+    return withQuery("/bills", Object.fromEntries(changed));
+  }
+  function update(change: Partial<typeof filters>) {
+    const path = urlFor({ ...filters, ...change });
+    if (change.q !== undefined) setQuery(change.q);
+    if (Object.keys(change).length === 1 && change.q !== undefined) window.history.replaceState(null, "", path);
+    else window.history.pushState(null, "", path);
+    setLimit(pageSize);
   }
 
+  const all = rows.filter((r) => r.kind === "bills");
+  const laws = all.filter((r) => r.stage === "law");
+  const advanced = all.filter((r) => r.stage !== "introduced");
+  const citation = billSearchKey(q);
+  const exact = rows.find((r) => r.slug === citation);
+  const term = billSearchText(q);
+  const matches = rows.filter((r) => {
+    if (exact ? r !== exact : r.kind !== kind) return false;
+    if (stage && stage !== r.stage) return false;
+    if (view === "named" && !r.clients.length) return false;
+    if (comparing && !r.shared.some((match) => match.larger === (view === "shared"))) return false;
+    return billMatchesQuery(r, q) || (term && (billSearchText(r.sponsor).includes(term) ||
+      r.clients.some((id) => billSearchText(names[id] ?? id).includes(term))));
+  }).sort((a, b) => (sort === "clients" ? b.clients.length - a.clients.length : 0) ||
+    b.latestDate.localeCompare(a.latestDate) || a.slug.localeCompare(b.slug));
+
+  const scope = exact?.kind ?? kind;
+  const unit = scope === "resolutions" ? "resolution" : scope === "larger" ? "larger bill" : "bill";
+  const current = urlFor(filters);
+  const returned = current === "/bills" ? undefined : current;
+  const named = matches.filter((r) => r.clients.length > 0).length;
+  const stageNames = Object.fromEntries(stages.map(({ id, label }) => [id, label]));
+
   return (
-    <div className="min-w-0 space-y-4">
-      <Dashboard context={<>
-        <span>{noun} · {FILTERS.find((f) => f.id === filter)?.label} · {stages.find((s) => s.id === stage)?.label ?? "All stages"}</span>
-        {(filter !== "all" || stage !== "all" || kind !== "bills") &&
-          <button type="button" onClick={() => { setKind("bills"); setFilter("all"); changeStage("all"); }}>Reset filters</button>}
-        <a className="text-primary hover:underline" href="#carried">Text in larger bills ↓</a>
-      </>} metrics={[
-        { label: noun + " introduced", value: matching.length },
-        { label: "Advanced", value: matching.filter((r) => r.stage !== "introduced").length },
-        kind === "resolutions"
-          ? { label: "Passed a chamber", value: matching.filter((r) => matchesBillActivity(r, "passed")).length }
-          : { label: "Became law", value: matching.filter((r) => r.stage === "law").length },
-      ]}>
-        <Ranking title="Legislative progress" unit="Current stage" max={matching.length}
-          rows={stages.flatMap(({ id, label }) => {
-            const count = matching.filter((r) => r.stage === id).length;
-            return count ? [{
-              key: id, name: id === "introduced" ? "Introduced only" : label, value: count,
-              detail: `${count} of ${matching.length} · ${(100 * count / matching.length).toFixed(1)}%`,
-              selected: stage === id, onClick: () => changeStage(stage === id ? "all" : id),
-            }] : [];
-          })} />
-        <Ranking title="Most lobbied" unit="Distinct clients" empty="No matching lobbying filings."
-          rows={leaders.map((r) => ({
-            key: r.slug, name: r.label, subtitle: r.title, value: r.clientCount, href: `/bills/${r.slug}`,
-            detail: `${r.clientCount} clients · ${r.title}`,
-          }))} />
-      </Dashboard>
-      <div className="grid grid-cols-2 gap-2 lg:grid-cols-[2fr_1fr_1.5fr_1.2fr]">
-        <Input type="search" value={query} onChange={(event) => { setQuery(event.target.value); setLimit(40); }}
-          placeholder="Bill number, title or sponsor" aria-label="Search bills" className="col-span-full h-11 lg:col-span-1" />
-        <select aria-label="Measure type" className={selectStyle} value={kind}
-          onChange={(event) => { setKind(event.target.value); changeStage("all"); }}>
-          <option value="bills">Bills</option>
-          <option value="resolutions">Resolutions</option>
-          <option value="all">Bills &amp; resolutions</option>
+    <section className="min-w-0 space-y-2 sm:space-y-3" aria-label="Bills directory">
+      <p className="text-sm leading-5 sm:text-[15px] sm:leading-6 text-muted-foreground">
+        Of {all.length} standalone AI-related bills tracked, {advanced.length} advanced past introduction.{" "}
+        {laws.length === 1 ? <>Only the <button type="button" className="font-semibold text-primary hover:underline"
+          onClick={() => update({ ...defaults, stage: "law" })}>{laws[0].title}</button> became law.</> :
+          <>{laws.length} became law.</>}
+      </p>
+      <div className="grid grid-cols-[1.2fr_1fr] gap-2 pt-1 md:grid-cols-[minmax(0,1fr)_12rem_10rem]">
+        <label className="col-span-full flex h-11 min-w-0 items-center gap-2 rounded-md border border-input px-3 focus-within:ring-2 focus-within:ring-ring md:col-span-1">
+          <Search size={18} aria-hidden className="shrink-0 text-muted-foreground" />
+          <input type="search" value={q}
+            aria-label="Search by bill, sponsor or client" placeholder="Bill, sponsor or client"
+            onChange={(e) => update({ q: e.target.value })}
+            className="h-full min-w-0 flex-1 text-base outline-none md:text-sm" />
+        </label>
+        <select className={select} value={stage} aria-label="Legislative stage"
+          onChange={(e) => update({ stage: e.target.value })}>
+          <option value="">All stages</option>
+          {stages.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
         </select>
-        <select aria-label="Bill status or activity" className={selectStyle} value={filter}
-          onChange={(event) => { setFilter(event.target.value); setLimit(40); }}>
-          {FILTERS.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
-        </select>
-        <select aria-label="Current stage" className={selectStyle + " col-span-2 lg:col-span-1"} value={stage}
-          onChange={(event) => changeStage(event.target.value)}>
-          <option value="all">All stages</option>
-          {stages.map(({ id, label }) => <option key={id} value={id}>{id === "introduced" ? "Introduced only" : label}</option>)}
+        <select className={select} value={sort} aria-label="Sort bills" onChange={(e) => update({ sort: e.target.value })}>
+          <option value="clients">Most clients</option>
+          <option value="date">Latest action</option>
         </select>
       </div>
-
-      <p className="text-xs text-muted-foreground">
-        {visible.length.toLocaleString()} {visible.length === 1 ? noun.toLowerCase().slice(0, -1) : noun.toLowerCase()}, newest action first
-      </p>
-
-      {visible.length === 0 ? (
-        <p className="rounded-lg border border-dashed px-4 py-8 text-center text-sm text-muted-foreground">
-          No matches. Try changing the filters or search.
+      <div className="flex flex-wrap items-center justify-between gap-x-3 border-b">
+        <div className="flex w-full items-stretch justify-between gap-1.5 text-xs min-[390px]:text-[13px] sm:w-auto sm:gap-6 sm:text-sm">
+          {modes.map(([id, label]) => (
+            <button type="button" key={id} aria-pressed={id === "shared" ? comparing : view === id}
+              onClick={() => update({ view: id, kind: id === "named" ? scope : "bills" })}
+              className="-mb-px min-h-11 border-b-2 border-transparent font-medium text-muted-foreground aria-pressed:border-primary aria-pressed:font-bold aria-pressed:text-primary">
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="flex flex-wrap items-center justify-between gap-x-1 text-xs text-muted-foreground sm:text-[13px]">
+        <p role="status" aria-live="polite">
+          {matches.length} {unit}{matches.length === 1 ? "" : "s"}
+          {view === "shared" ? " with shared wording in larger bills" :
+            view === "related" ? " sharing wording with another standalone bill" : view === "named" ? " named in filings" :
+            <> · {named} named<span className="hidden min-[380px]:inline"> in filings</span></>}
         </p>
-      ) : (
-        <ul className="divide-y border-t">
-          {visible.slice(0, limit).map((row) => (
-            <li key={row.slug} className="py-4">
-              <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                <Link href={`/bills/${row.slug}`} className="font-semibold text-primary underline-offset-2 hover:underline">
-                  {row.label}
-                </Link>
-                <span className="text-sm text-foreground">{row.title}</span>
-              </div>
-              <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
-                <StagePill stage={row.stage} />
-                {row.sponsor ? (
-                  <span className="inline-flex items-center gap-1.5">
-                    {row.sponsorParty ? <PartyMark party={row.sponsorParty} /> : null}
-                    {row.sponsor}
-                  </span>
-                ) : null}
-                <span>· {row.latestDate}</span>
-                {row.clientCount > 0 ? (
-                  <span>
-                    · {row.clientCount} {row.clientCount === 1 ? "client" : "clients"} in filings
-                  </span>
-                ) : null}
-                {row.carriedInto.length > 0 ? <span>· text found in {row.carriedInto.join(", ")}</span> : null}
-              </div>
-              <p className="mt-1 line-clamp-2 text-xs leading-5 text-muted-foreground">{row.latestText}</p>
-            </li>
+        {comparing ? (
+          <select className="min-h-8 bg-background text-xs text-muted-foreground" aria-label="Compare wording with"
+            value={view} onChange={(e) => update({ view: e.target.value })}>
+            <option value="shared">In larger bills</option>
+            <option value="related">In other standalone bills</option>
+          </select>
+        ) : (
+          <select className="min-h-8 bg-background text-xs text-muted-foreground" aria-label="Measure type"
+            value={scope} onChange={(e) => update({ kind: e.target.value, view: "all", q: exact ? "" : q })}>
+            <option value="bills">Standalone bills</option>
+            <option value="resolutions">Resolutions</option>
+            <option value="larger">Larger bills</option>
+          </select>
+        )}
+        {returned && <button type="button" onClick={() => update(defaults)} className="min-h-8 shrink-0 font-medium text-primary hover:underline">Clear all</button>}
+      </div>
+      <p className="text-xs leading-5 text-muted-foreground">
+        Clients count once per bill. A mention doesn’t establish support or opposition.
+        {comparing && " Wording can appear in either order and may change before enactment."}
+      </p>
+      <div>
+        <div className={grid + " max-md:hidden rounded-md bg-muted px-3 py-2 text-xs font-medium text-muted-foreground"} aria-hidden>
+          <span>Bill &amp; sponsor</span><span>Current stage</span><span>Last action</span><span className="text-right">Clients</span>
+        </div>
+        <ul className="divide-y border-y md:border-t-0">
+          {matches.slice(0, limit).map((row) => (
+            <BillItem key={row.slug} row={row} larger={view !== "related"} names={names} stage={stageNames[row.stage]} returned={returned} term={term} />
           ))}
         </ul>
+        {matches.length === 0 && <p className="py-6 text-center text-sm text-muted-foreground">No matches. Try another search or clear the filters.</p>}
+      </div>
+      {matches.some((row) => !row.pending && !row.clients.length) && (
+        <p className="text-xs text-muted-foreground">“No match” means no qualifying reference in the filings we track. “Awaiting filings” means introduction after the latest covered quarter.</p>
       )}
-      {visible.length > limit ? (
-        <button
-          type="button"
-          onClick={() => setLimit((value) => value + 60)}
-          className="w-full rounded-lg bg-muted px-4 py-2 text-xs font-medium text-foreground hover:bg-muted/80"
-        >
-          Show more ({visible.length - limit} remaining)
-        </button>
-      ) : null}
-    </div>
+      {matches.length > limit && <button type="button" className="min-h-11 text-sm font-medium text-primary hover:underline"
+        onClick={() => setLimit(limit + pageSize)}>Show {Math.min(pageSize, matches.length - limit)} more</button>}
+    </section>
+  );
+}
+
+function BillItem({ row, larger, names, stage, returned, term }: {
+  row: BillRow; larger: boolean; names: Props["names"]; stage: string; returned?: string; term: string;
+}) {
+  const [open, setOpen] = useState(false);
+  const href = withQuery("/bills/" + row.slug, { from: returned });
+  const count = row.clients.length;
+  const clients = open ? [...row.clients].sort((a, b) => {
+    const hit = (id: string) => Number(billSearchText(names[id] ?? id).includes(term));
+    return hit(b) - hit(a) || (names[a] ?? a).localeCompare(names[b] ?? b);
+  }) : [];
+  return (
+    <li className="py-3 md:px-3 md:py-3.5">
+      <div className={grid}>
+        <div className="min-w-0 wrap-anywhere">
+          <Link href={href} className="font-semibold leading-snug tracking-tight underline-offset-2 hover:underline">
+            <span className="block">{row.title}</span>
+            <span className="mr-2 text-[13px] font-medium tracking-normal text-primary">{row.label}</span>
+          </Link>
+          {row.sponsor && <span className="mt-0.5 inline-flex max-w-full items-center gap-1.5 text-[13px] leading-5 text-muted-foreground">
+            {row.sponsorParty && <PartyMark party={row.sponsorParty} />}{row.sponsor}
+          </span>}
+        </div>
+        <span className="col-start-1 row-start-2 flex items-center gap-1.5 text-[13px] md:col-start-auto md:row-start-auto">
+          <span aria-hidden className={"size-1.5 shrink-0 rounded-full " + (row.stage === "law" ? "bg-positive" : row.stage === "introduced" ? "bg-muted-foreground" : "bg-primary")} />
+          {stage}
+        </span>
+        <time className="col-start-2 row-start-2 text-right text-xs text-muted-foreground md:col-start-auto md:row-start-auto md:text-left md:text-[13px]" dateTime={row.latestDate}>
+          <span className="sr-only">Last action </span>{row.dateLabel}
+        </time>
+        {count ? <button type="button" className="col-start-2 row-start-1 flex min-h-11 items-center justify-end gap-1 self-start font-semibold text-primary hover:underline md:col-start-auto md:row-start-auto md:self-center"
+          aria-expanded={open} aria-controls={"clients-" + row.slug}
+          onClick={() => setOpen(!open)}>
+          {count} <span className="text-xs font-medium md:sr-only">{count === 1 ? "client" : "clients"}</span>
+          <span className="sr-only"> for {row.label}</span>
+          <ChevronDown size={15} className={open ? "rotate-180" : ""} aria-hidden />
+        </button> : <span className="col-start-2 row-start-1 max-w-24 justify-self-end text-right text-xs text-muted-foreground md:col-start-auto md:row-start-auto">
+          {row.pending ? "Awaiting filings" : "No match"}
+        </span>}
+      </div>
+      {row.shared.filter((match) => match.larger === larger).map((match) => (
+        <Link className="mt-1.5 block text-xs font-medium leading-5 text-primary hover:underline" key={match.slug}
+          href={href + "#shared-" + match.slug}>
+          Shared wording with {match.label} · {match.version} · {match.date}{match.absent && " · Absent from enrolled text"} →
+        </Link>
+      ))}
+      {count > 0 && <div id={"clients-" + row.slug} hidden={!open} className="mt-3 rounded-md bg-muted px-3 py-3 text-sm leading-6">
+        {clients.slice(0, 8).map((slug, index) => (
+          <span key={slug}>{index > 0 && ", "}<Link href={`/companies/${slug}?tab=bills&window=all&chamber=any`} className="hover:underline">{names[slug] ?? slug}</Link></span>
+        ))}
+        {count > 8 && ` and ${count - 8} more`}
+        <Link href={href + "#lobbying"} className="mt-1 block font-medium text-primary hover:underline">View all lobbying disclosures →</Link>
+        <p className="mt-1 text-xs text-muted-foreground">Last action · {row.latestText}</p>
+      </div>}
+    </li>
   );
 }
