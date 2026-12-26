@@ -17,7 +17,7 @@ function HeaderNav({ activePath }: { activePath: string | null }) {
         const active =
           activePath != null &&
           (link.href === "/"
-            ? activePath === "/" || activePath.startsWith("/categories/")
+            ? activePath === "/"
             : activePath === link.href || activePath.startsWith(`${link.href}/`));
         return (
           <Link
@@ -51,7 +51,7 @@ export function SiteHeader() {
             Congress Tracker
           </p>
           <p className="mt-1 hidden text-xs text-muted-foreground sm:block">
-            Federal lobbying desk
+            AI lobbying desk
           </p>
         </Link>
         <Suspense fallback={<HeaderNav activePath={null} />}>

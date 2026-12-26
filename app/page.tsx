@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { CategoryTrendsChart, type CategorySeriesRow } from "@/components/category-trends-chart";
 import { CompanyIdentity } from "@/components/company-logo";
+import { FilingSearch } from "@/components/filing-search";
 import { PeriodNav } from "@/components/period-nav";
 import { ScopeNav } from "@/components/scope-nav";
 import { TrendBars } from "@/components/trend-bars";
@@ -29,14 +29,13 @@ import {
   scopeLabel,
 } from "@/lib/format";
 import {
-  buildHref,
   categoryTrendSummary,
   companiesInScope,
+  filingsForPeriod,
   periodLabel,
   resolvePeriod,
   resolveScope,
   snapshot,
-  topCompaniesForCategory,
   totalFor,
 } from "@/lib/snapshot";
 
@@ -69,35 +68,18 @@ async function HomeContent({
   const periodId = resolvePeriod(params.period);
   const scope = resolveScope(params.scope);
   const hasData = snapshot.filingCount > 0;
+  const metrics = categoryTrendSummary("ai", periodId, scope);
+  const filings = filingsForPeriod(periodId, scope);
+  const aiCategory = snapshot.categories[0];
 
-  const categoryCards = snapshot.categories.map((category) => {
-    const metrics = categoryTrendSummary(category.id, periodId, scope);
-    const points = snapshot.periods.map((period) => ({
-      periodId: period.id,
-      label: period.label,
-      amount: totalFor(category.id, period.id, scope)?.amount ?? 0,
-      clientCount: totalFor(category.id, period.id, scope)?.clientCount ?? 0,
-      filingCount: totalFor(category.id, period.id, scope)?.filingCount ?? 0,
-    }));
-    const leaders = topCompaniesForCategory(category.id, periodId, scope, 3);
-    return { category, metrics, points, leaders };
-  });
-
-  const chartSeries: CategorySeriesRow[] = categoryCards.map(({ category, points }) => ({
-    id: category.id,
-    name: category.name,
-    shortName: category.shortName,
-    points,
+  const trendPoints = snapshot.periods.map((period) => ({
+    periodId: period.id,
+    label: period.label,
+    amount: totalFor("ai", period.id, scope)?.amount ?? 0,
+    clientCount: totalFor("ai", period.id, scope)?.clientCount ?? 0,
+    filingCount: totalFor("ai", period.id, scope)?.filingCount ?? 0,
   }));
 
-  // Rank categories by 7Q growth (or YoY/QoQ fallback) to spotlight what is trending
-  const fastestCategory = [...categoryCards].sort((a, b) => {
-    const aScore = a.metrics.sinceStartPct ?? a.metrics.yoyPct ?? a.metrics.qoqPct ?? -999;
-    const bScore = b.metrics.sinceStartPct ?? b.metrics.yoyPct ?? b.metrics.qoqPct ?? -999;
-    return bScore - aScore;
-  })[0];
-
-  // Top companies in scope lobbying Congress during the selected period
   const scopedCompanies = companiesInScope(scope);
   const congressInPeriod = scopedCompanies
     .map((company) => {
@@ -111,15 +93,14 @@ async function HomeContent({
   const topSpender = congressInPeriod[0];
   const combinedCongressSpend = congressInPeriod.reduce((sum, item) => sum + item.entry.amount, 0);
 
-  // Fastest-rising company in scope lobbying Congress during the selected period (>= $250K)
   const fastestMover = [...congressInPeriod]
     .filter(({ entry, company }) => entry.amount >= 250_000 && company.periodGrowthPct != null)
     .sort((a, b) => (b.company.periodGrowthPct ?? -999) - (a.company.periodGrowthPct ?? -999))[0]
     ?.company;
 
-  const categoryShortMap = Object.fromEntries(
-    snapshot.categories.map((c) => [c.id, c.shortName]),
-  );
+  const growthText = formatSignedPct(metrics.sinceStartPct ?? metrics.yoyPct ?? metrics.qoqPct);
+  const qoqText = formatSignedPct(metrics.qoqPct);
+  const yoyText = formatSignedPct(metrics.yoyPct);
 
   return (
     <main className="mx-auto flex w-full max-w-[1240px] flex-col gap-8 px-4 py-8 sm:px-6">
@@ -129,20 +110,21 @@ async function HomeContent({
             LDA quarterly reports · 2025 Q1 – {periodLabel(snapshot.latestPeriodId)}
           </p>
           <h1 className="font-heading text-5xl leading-[0.95] font-extrabold sm:text-6xl">
-            Lobbying desk
+            AI lobbying desk
           </h1>
           <p className="text-[15px] leading-6 text-muted-foreground">
-            Which technology categories are gaining lobbying momentum, and which
-            technology companies are spending the most to reach the U.S. House and
-            Senate. Default figures isolate technology companies so broad trade groups
-            do not crowd out the rankings.
+            Who is spending to shape artificial intelligence policy in Congress, and how
+            that spending is moving. A filing is included when its specific-issue text
+            discusses AI, machine learning, generative models, or large language models.
+            Default figures isolate technology companies so broad trade groups do not
+            crowd out the rankings.
           </p>
         </div>
         {hasData ? (
           <dl className="divide-y divide-border border-y border-border">
             <div className="flex items-baseline justify-between gap-4 py-3">
               <dt className="text-sm text-muted-foreground">
-                {scopeLabel(scope)} lobbying Congress
+                {scopeLabel(scope)} lobbying Congress on AI
                 <span className="mt-0.5 block text-xs">{periodLabel(periodId)}</span>
               </dt>
               <dd className="font-heading text-2xl font-extrabold tabular-nums">
@@ -159,19 +141,11 @@ async function HomeContent({
             </div>
             <div className="flex items-baseline justify-between gap-4 py-3">
               <dt className="text-sm text-muted-foreground">
-                Fastest-trending category
-                <span className="mt-0.5 block text-xs">
-                  {fastestCategory?.category.name ?? "—"}
-                </span>
+                AI lobbying spend vs 2025 Q1
+                <span className="mt-0.5 block text-xs">{scopeLabel(scope)}</span>
               </dt>
               <dd className="font-heading text-2xl font-extrabold tabular-nums text-emerald-700">
-                {fastestCategory
-                  ? (formatSignedPct(
-                      fastestCategory.metrics.sinceStartPct ??
-                        fastestCategory.metrics.yoyPct ??
-                        fastestCategory.metrics.qoqPct,
-                    ) ?? "Baseline")
-                  : "—"}
+                {growthText ?? "Baseline"}
               </dd>
             </div>
           </dl>
@@ -198,7 +172,7 @@ async function HomeContent({
           <section className="grid gap-6 border-b border-border pb-6 sm:grid-cols-2">
             <div>
               <p className="text-sm text-muted-foreground">
-                #1 spender lobbying Congress · {periodLabel(periodId)}
+                #1 AI spender lobbying Congress · {periodLabel(periodId)}
               </p>
               <div className="mt-1">
                 {topSpender ? (
@@ -224,7 +198,7 @@ async function HomeContent({
             </div>
             <div>
               <p className="text-sm text-muted-foreground">
-                Fastest riser among companies spending at least $250K
+                Fastest riser among AI spenders of at least $250K
               </p>
               <div className="mt-1">
                 {fastestMover ? (
@@ -251,38 +225,64 @@ async function HomeContent({
             </div>
           </section>
 
-          {/* Interactive multi-category trend comparison */}
           <Card>
             <CardHeader>
               <CardTitle className="font-heading text-2xl">
-                Category lobbying trends (2025 Q1 – {periodLabel(snapshot.latestPeriodId)})
+                AI lobbying trend (2025 Q1 – {periodLabel(snapshot.latestPeriodId)})
               </CardTitle>
               <CardDescription>
-                Compare how fast each technology category is growing in{" "}
-                {scopeLabel(scope).toLowerCase()} lobbying. Switch between the 2025 Q1 growth
-                index, dollar totals, and active organization count.
+                Quarterly {scopeLabel(scope).toLowerCase()} spend on filings that discuss
+                artificial intelligence. {qoqText ? `${qoqText} vs prior quarter` : "First quarter in the snapshot"}
+                {yoyText ? ` · ${yoyText} YoY` : ""}.
               </CardDescription>
             </CardHeader>
-            <CardContent>
-              <CategoryTrendsChart
-                periods={snapshot.periods}
-                series={chartSeries}
+            <CardContent className="space-y-4">
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+                <div>
+                  <p className="text-3xl font-semibold tracking-tight tabular-nums">
+                    {formatMoney(metrics.amount)}
+                  </p>
+                  <p className="text-sm text-muted-foreground">
+                    {metrics.clientCount} orgs · {metrics.filingCount} filings
+                    {metrics.newClientCount > 0 ? ` · +${metrics.newClientCount} new` : ""}
+                  </p>
+                </div>
+                <p className="text-xs text-muted-foreground">
+                  {metrics.congressClientCount} contacted Congress ·{" "}
+                  {formatMoney(metrics.congressAmount)}
+                </p>
+              </div>
+              <TrendBars
+                values={trendPoints}
                 selectedPeriodId={periodId}
-                scope={scope}
+                color={CATEGORY_COLORS.ai}
+                showValues
               />
+              {aiCategory?.topAgencies.length ? (
+                <div className="flex flex-wrap items-center gap-1.5 border-t border-border/70 pt-3">
+                  <span className="text-xs font-medium text-muted-foreground">
+                    Most-contacted executive agencies (tech companies):
+                  </span>
+                  {aiCategory.topAgencies.map((agency) => (
+                    <Badge key={agency} variant="outline" className="text-[11px]">
+                      {agency}
+                    </Badge>
+                  ))}
+                </div>
+              ) : null}
             </CardContent>
           </Card>
 
-          {/* Top 10 companies lobbying Congress */}
           <Card>
             <CardHeader className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <CardTitle className="font-heading text-2xl">
-                  Top {scopeLabel(scope).toLowerCase()} lobbying Congress in {periodLabel(periodId)}
+                  Top {scopeLabel(scope).toLowerCase()} lobbying Congress on AI in{" "}
+                  {periodLabel(periodId)}
                 </CardTitle>
                 <CardDescription>
-                  Ranked by quarterly lobbying spend on filings that directly contacted the
-                  U.S. House of Representatives or Senate.
+                  Ranked by quarterly spend on AI-related filings that directly contacted
+                  the U.S. House of Representatives or Senate.
                 </CardDescription>
               </div>
               <Link
@@ -302,7 +302,6 @@ async function HomeContent({
                     <TableHead className="hidden text-right sm:table-cell">Trailing 4Q</TableHead>
                     <TableHead className="hidden text-right md:table-cell">vs 25 Q1</TableHead>
                     <TableHead className="hidden md:table-cell">Chambers</TableHead>
-                    <TableHead className="hidden lg:table-cell">Tech categories</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -351,15 +350,6 @@ async function HomeContent({
                             {entry.lobbiedSenate ? <Badge variant="outline">Senate</Badge> : null}
                           </div>
                         </TableCell>
-                        <TableCell className="hidden whitespace-normal lg:table-cell">
-                          <div className="flex flex-wrap gap-1">
-                            {entry.categories.slice(0, 4).map((catId) => (
-                              <Badge key={catId} variant="secondary">
-                                {categoryShortMap[catId] ?? catId}
-                              </Badge>
-                            ))}
-                          </div>
-                        </TableCell>
                       </TableRow>
                     );
                   })}
@@ -368,98 +358,30 @@ async function HomeContent({
             </CardContent>
           </Card>
 
-          {/* Seven category cards */}
-          <section className="space-y-3">
-            <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
-              <h2 className="font-heading text-2xl font-extrabold">
-                Breakdown by technology category
-              </h2>
-              <p className="text-xs text-muted-foreground">
-                Showing {scopeLabel(scope).toLowerCase()} · click a category for all clients and filings
-              </p>
-            </div>
-            <div className="grid gap-4 md:grid-cols-2">
-              {categoryCards.map(({ category, metrics, points, leaders }) => {
-                const qoqText = formatSignedPct(metrics.qoqPct);
-                const yoyText = formatSignedPct(metrics.yoyPct);
-                const startText = formatSignedPct(metrics.sinceStartPct);
-                return (
-                  <Card key={category.id}>
-                    <CardHeader>
-                      <div className="flex items-start justify-between gap-2">
-                        <CardTitle className="font-heading text-2xl">
-                          <Link
-                            href={buildHref(`/categories/${category.id}`, { period: periodId, scope })}
-                            className="hover:underline"
-                          >
-                            {category.name}
-                          </Link>
-                        </CardTitle>
-                        {startText ? (
-                          <Badge
-                            variant="outline"
-                            className={
-                              (metrics.sinceStartPct ?? 0) >= 0
-                                ? "border-emerald-700/30 text-emerald-800"
-                                : "border-rose-700/30 text-rose-800"
-                            }
-                          >
-                            {startText} vs 25 Q1
-                          </Badge>
-                        ) : null}
-                      </div>
-                      <CardDescription>{category.summary}</CardDescription>
-                    </CardHeader>
-                    <CardContent className="space-y-4">
-                      <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-                        <div>
-                          <p className="text-3xl font-semibold tracking-tight tabular-nums">
-                            {formatMoney(metrics.amount)}
-                          </p>
-                          <p className="text-sm text-muted-foreground">
-                            {metrics.clientCount} orgs · {metrics.filingCount} filings
-                            {metrics.newClientCount > 0 ? ` · +${metrics.newClientCount} new` : ""}
-                          </p>
-                        </div>
-                        <div className="flex flex-wrap gap-2 text-xs text-muted-foreground">
-                          {qoqText ? <span>{qoqText} QoQ</span> : null}
-                          {yoyText ? <span>{yoyText} YoY</span> : null}
-                        </div>
-                      </div>
-                      <TrendBars
-                        values={points}
-                        selectedPeriodId={periodId}
-                        color={CATEGORY_COLORS[category.id]}
-                      />
-                      {leaders.length > 0 ? (
-                        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-border/70 pt-3 text-xs text-muted-foreground">
-                          <span className="font-medium text-foreground">Top spenders</span>
-                          {leaders.map((leader) => (
-                            <span key={leader.slug} className="inline-flex items-center gap-1.5">
-                              <CompanyIdentity
-                                slug={leader.slug}
-                                name={leader.name}
-                                href={`/companies/${leader.slug}`}
-                                nameClassName="text-xs"
-                              />
-                              <span>({formatCompactMoney(leader.amount)})</span>
-                            </span>
-                          ))}
-                        </div>
-                      ) : null}
-                    </CardContent>
-                  </Card>
-                );
-              })}
-            </div>
-          </section>
+          <Card>
+            <CardHeader>
+              <CardTitle className="font-heading text-2xl">
+                AI filings in {periodLabel(periodId)}
+              </CardTitle>
+              <CardDescription>
+                Search the matched disclosures, then open an organization or the original
+                LDA.gov filing.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <FilingSearch
+                filings={filings}
+                emptyLabel={`No AI filings matched this view in ${periodLabel(periodId)}.`}
+              />
+            </CardContent>
+          </Card>
 
           <p className="text-sm text-muted-foreground">
             Latest snapshot covers {snapshot.periods.map((period) => period.label).join(", ")} and{" "}
-            {snapshot.filingCount.toLocaleString()} matched filings across{" "}
-            {snapshot.companies.length.toLocaleString()} consolidated organizations. Category
-            totals overlap when one organization lobbies on more than one technology, and use each
-            organization&apos;s full quarterly total.{" "}
+            {snapshot.filingCount.toLocaleString()} AI-matched filings across{" "}
+            {snapshot.companies.length.toLocaleString()} consolidated organizations. Amounts
+            use each organization&apos;s reconciled quarterly total on filings that mention AI,
+            because LD-2 reports do not split dollars by issue.{" "}
             <a href="/method" className="underline underline-offset-2">
               How the totals are built
             </a>

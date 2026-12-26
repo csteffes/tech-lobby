@@ -18,7 +18,7 @@ const archivo = Archivo({
 export const metadata: Metadata = {
   title: "Congress Tracker",
   description:
-    "Track federal lobbying dollars on artificial intelligence, semiconductors, cloud, cybersecurity, telecom, crypto, and autonomous vehicles.",
+    "Track federal lobbying dollars on artificial intelligence, including who is spending to shape AI policy in Congress.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -15,7 +15,7 @@ export default function MethodPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>What a filing reports</CardTitle>
+          <CardTitle>What counts as AI lobbying</CardTitle>
         </CardHeader>
         <CardContent className="space-y-3 text-sm leading-6 text-muted-foreground">
           <p>
@@ -27,9 +27,11 @@ export default function MethodPage() {
             does not split that amount across issues.
           </p>
           <p>
-            Congress Tracker searches the specific-issue text, then keeps a filing when
-            that text matches one of the seven technology categories. The dollar figure
-            attached to the category is the organization&apos;s reconciled quarterly total.
+            Congress Tracker searches the specific-issue text and keeps a filing when
+            that text mentions artificial intelligence, machine learning, generative AI,
+            large language models, foundation models, or the standalone term AI. The
+            dollar figure attached to the organization is its reconciled quarterly total
+            on those AI-matched filings.
           </p>
         </CardContent>
       </Card>
@@ -62,13 +64,11 @@ export default function MethodPage() {
         </CardHeader>
         <CardContent className="space-y-3 text-sm leading-6 text-muted-foreground">
           <p>
-            Many non-tech associations and conglomerates mention AI, cybersecurity, or
-            broadband inside large multi-issue filings. To keep the rankings focused on
-            the technology sector, organizations are classified into{" "}
-            <strong>Tech companies</strong>, <strong>Tech trade groups</strong> (such
-            as CTIA, NCTA, SIIA, ITI, and SIA), and <strong>Other organizations</strong>.
-            You can switch scopes at any time on the Overview, Category, and Companies
-            pages.
+            Many non-tech associations and conglomerates mention AI inside large
+            multi-issue filings. To keep the rankings focused on the technology sector,
+            organizations are classified into <strong>Tech companies</strong>,{" "}
+            <strong>Tech trade groups</strong>, and <strong>Other organizations</strong>.
+            You can switch scopes at any time on the Overview and Companies pages.
           </p>
           <p>
             House and Senate badges come directly from the{" "}
@@ -86,9 +86,10 @@ export default function MethodPage() {
         </CardHeader>
         <CardContent className="space-y-3 text-sm leading-6 text-muted-foreground">
           <p>
-            Category totals overlap when one organization lobbies on more than one
-            technology in the same quarter. Adding category totals together will count
-            multi-category companies more than once.
+            Because a filing reports one dollar figure, an AI mention inside a broader
+            lobbying report still carries that filing&apos;s full amount. The tracker
+            measures lobbying activity that discusses AI; it does not isolate an
+            AI-only share of a multi-issue budget.
           </p>
           <p>
             Amounts are the good-faith estimates reported to Congress, usually rounded

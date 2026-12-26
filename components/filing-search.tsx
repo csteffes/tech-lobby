@@ -16,13 +16,11 @@ import { formatMoney, type Filing } from "@/lib/format";
 
 export function FilingSearch({
   filings,
-  categoryNames,
   emptyLabel,
   hideCompanyLink = false,
   periodLabels,
 }: {
   filings: Filing[];
-  categoryNames: Record<string, string>;
   emptyLabel: string;
   hideCompanyLink?: boolean;
   periodLabels?: Record<string, string>;
@@ -134,11 +132,6 @@ export function FilingSearch({
                     {filing.lobbiedSenate ? (
                       <Badge variant="outline">Senate</Badge>
                     ) : null}
-                    {filing.categories.map((categoryId) => (
-                      <Badge key={categoryId} variant="secondary">
-                        {categoryNames[categoryId] ?? categoryId}
-                      </Badge>
-                    ))}
                   </div>
                   <p className="mt-2 text-xs text-muted-foreground md:hidden">
                     {filing.registrantName}

@@ -8,13 +8,13 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { formatCompactMoney, formatSignedPct, type CategoryId } from "@/lib/format";
+import { formatCompactMoney, formatSignedPct } from "@/lib/format";
 import { periodLabel, snapshot } from "@/lib/snapshot";
 
 export default function CompaniesPage({
   searchParams,
 }: {
-  searchParams: Promise<{ category?: string; sort?: string; scope?: string }>;
+  searchParams: Promise<{ sort?: string; scope?: string }>;
 }) {
   return (
     <Suspense
@@ -32,7 +32,7 @@ export default function CompaniesPage({
 async function CompaniesContent({
   searchParams,
 }: {
-  searchParams: Promise<{ category?: string; sort?: string; scope?: string }>;
+  searchParams: Promise<{ sort?: string; scope?: string }>;
 }) {
   const params = await searchParams;
   const latestLabel = periodLabel(snapshot.latestPeriodId);
@@ -55,7 +55,6 @@ async function CompaniesContent({
     name: c.name,
     orgType: c.orgType,
     description: c.description,
-    categories: c.categories,
     lobbiedHouse: c.lobbiedHouse,
     lobbiedSenate: c.lobbiedSenate,
     lobbiedCongress: c.lobbiedCongress,
@@ -74,7 +73,6 @@ async function CompaniesContent({
         {
           amount: entry.amount,
           filingCount: entry.filingCount,
-          categories: entry.categories,
           lobbiedHouse: entry.lobbiedHouse,
           lobbiedSenate: entry.lobbiedSenate,
         },
@@ -82,9 +80,6 @@ async function CompaniesContent({
     ),
   }));
 
-  const validCategory = snapshot.categories.some((c) => c.id === params.category)
-    ? (params.category as CategoryId)
-    : "all";
   const validSort =
     params.sort === "qoq-delta" ||
     params.sort === "yoy-pct" ||
@@ -104,19 +99,19 @@ async function CompaniesContent({
       <section className="max-w-3xl space-y-3">
         <p className="text-sm font-semibold text-muted-foreground">House and Senate rankings</p>
         <h1 className="font-heading text-4xl leading-[0.95] font-extrabold sm:text-5xl">
-          Top technology companies lobbying Congress
+          Top organizations lobbying Congress on AI
         </h1>
         <p className="text-muted-foreground">
-          Consolidated parent-company totals across in-house expense reports and outside
-          lobbying firms. Filter by House or Senate contact, technology category, and
-          timeframe, or sort by fastest-growing spenders.
+          Consolidated parent-company totals from AI-related in-house expense reports and
+          outside lobbying firms. Filter by House or Senate contact and timeframe, or sort
+          by fastest-growing spenders.
         </p>
       </section>
 
       <section className="grid gap-4 md:grid-cols-3">
         <Card>
           <CardHeader>
-            <CardDescription>Tech companies lobbying Congress ({latestLabel})</CardDescription>
+            <CardDescription>Tech companies lobbying Congress on AI ({latestLabel})</CardDescription>
             <CardTitle className="text-3xl tabular-nums">
               {formatCompactMoney(latestTotal)}
             </CardTitle>
@@ -128,19 +123,19 @@ async function CompaniesContent({
 
         <Card>
           <CardHeader>
-            <CardDescription>Trailing 4-quarter tech spend</CardDescription>
+            <CardDescription>Trailing 4-quarter AI spend</CardDescription>
             <CardTitle className="text-3xl tabular-nums">
               {formatCompactMoney(trailing4Total)}
             </CardTitle>
           </CardHeader>
           <CardContent className="text-xs text-muted-foreground">
-            {congressTechAllTime.length} tech companies contacted the House or Senate since 2025 Q1
+            {congressTechAllTime.length} tech companies contacted the House or Senate on AI since 2025 Q1
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader>
-            <CardDescription>Fastest-growing major spender (25 Q1 → {latestLabel})</CardDescription>
+            <CardDescription>Fastest-growing major AI spender (25 Q1 → {latestLabel})</CardDescription>
             <CardTitle className="text-2xl">
               {fastestGrower ? (
                 <CompanyIdentity
@@ -173,14 +168,8 @@ async function CompaniesContent({
         companies={compactCompanies}
         periods={snapshot.periods}
         latestPeriodId={snapshot.latestPeriodId}
-        categories={snapshot.categories.map((c) => ({
-          id: c.id,
-          name: c.name,
-          shortName: c.shortName,
-        }))}
         initialScope={validScope}
         initialSort={validSort}
-        initialCategory={validCategory}
       />
     </main>
   );

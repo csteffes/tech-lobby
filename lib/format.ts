@@ -1,11 +1,4 @@
-export type CategoryId =
-  | "ai"
-  | "semiconductors"
-  | "cloud"
-  | "cybersecurity"
-  | "telecom"
-  | "crypto"
-  | "autonomous-vehicles";
+export type CategoryId = "ai";
 
 export type OrgType = "tech-company" | "tech-association" | "other";
 export type ScopeId = "tech-company" | "tech-all" | "all";
@@ -114,29 +107,23 @@ export type Snapshot = {
 
 export const CATEGORY_COLORS: Record<CategoryId, string> = {
   ai: "#1f5fff",
-  cloud: "#c45c26",
-  cybersecurity: "#16834a",
-  telecom: "#6250d6",
-  semiconductors: "#b8860b",
-  crypto: "#cf3a35",
-  "autonomous-vehicles": "#0f7c8a",
 };
 
 export const SCOPE_OPTIONS: { id: ScopeId; label: string; description: string }[] = [
   {
     id: "tech-company",
     label: "Tech companies",
-    description: "Technology, software, chip, cloud, cyber, telecom, crypto, and AV companies.",
+    description: "Technology companies whose filings discuss artificial intelligence.",
   },
   {
     id: "tech-all",
     label: "Tech + trade groups",
-    description: "Technology companies plus industry coalitions such as CTIA, NCTA, SIIA, and ITI.",
+    description: "Technology companies plus industry coalitions lobbying on AI.",
   },
   {
     id: "all",
     label: "All organizations",
-    description: "Every filer mentioning a category, including non-tech corporations and broad trade groups.",
+    description: "Every filer whose specific-issue text discusses AI, including non-tech corporations and broad trade groups.",
   },
 ];
 

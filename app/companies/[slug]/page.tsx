@@ -27,7 +27,6 @@ import {
   orgTypeLabel,
 } from "@/lib/format";
 import {
-  categoryNameMap,
   companyBySlug,
   filingsForCompany,
   periodLabel,
@@ -102,7 +101,7 @@ async function CompanyContent({
       <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Card>
           <CardHeader>
-            <CardDescription>{latestLabel} spend</CardDescription>
+            <CardDescription>{latestLabel} AI spend</CardDescription>
             <CardTitle className="text-3xl tabular-nums">
               {formatMoney(company.latestAmount)}
             </CardTitle>
@@ -153,10 +152,10 @@ async function CompanyContent({
       {/* Quarterly spend chart */}
       <Card>
         <CardHeader>
-          <CardTitle>Quarterly lobbying spend</CardTitle>
+          <CardTitle>Quarterly AI lobbying spend</CardTitle>
           <CardDescription>
-            Reconciled parent-organization spend per quarter. When the organization files its own
-            in-house expense report, outside-firm income is not added on top.
+            Reconciled parent-organization spend on filings that discuss AI. When the organization
+            files its own in-house expense report, outside-firm income is not added on top.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -168,53 +167,32 @@ async function CompanyContent({
         </CardContent>
       </Card>
 
-      {/* Categories & Agencies */}
-      <section className="grid gap-4 md:grid-cols-2">
-        <Card>
-          <CardHeader>
-            <CardTitle>Technology categories lobbied</CardTitle>
-            <CardDescription>
-              Categories matched in this organization&apos;s specific-issue disclosures.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="flex flex-wrap gap-2">
-            {company.categories.map((catId) => (
-              <Link key={catId} href={`/categories/${catId}`}>
-                <Badge variant="secondary" className="px-3 py-1 text-xs hover:bg-muted">
-                  {categoryNameMap[catId] ?? catId}
-                </Badge>
-              </Link>
-            ))}
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle>Chambers &amp; federal agencies contacted</CardTitle>
-            <CardDescription>
-              Government entities reported on matched LD-2 lobbying activities.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="flex flex-wrap gap-2">
-            {company.lobbiedHouse ? (
-              <Badge variant="default">U.S. House of Representatives</Badge>
-            ) : null}
-            {company.lobbiedSenate ? <Badge variant="default">U.S. Senate</Badge> : null}
-            {company.topAgencies.map((agency) => (
-              <Badge key={agency} variant="outline">
-                {agency}
-              </Badge>
-            ))}
-            {!company.lobbiedHouse &&
-            !company.lobbiedSenate &&
-            company.topAgencies.length === 0 ? (
-              <p className="text-sm text-muted-foreground">
-                No government entities were listed on these filings.
-              </p>
-            ) : null}
-          </CardContent>
-        </Card>
-      </section>
+      <Card>
+        <CardHeader>
+          <CardTitle>Chambers &amp; federal agencies contacted</CardTitle>
+          <CardDescription>
+            Government entities reported on AI-matched LD-2 lobbying activities.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="flex flex-wrap gap-2">
+          {company.lobbiedHouse ? (
+            <Badge variant="default">U.S. House of Representatives</Badge>
+          ) : null}
+          {company.lobbiedSenate ? <Badge variant="default">U.S. Senate</Badge> : null}
+          {company.topAgencies.map((agency) => (
+            <Badge key={agency} variant="outline">
+              {agency}
+            </Badge>
+          ))}
+          {!company.lobbiedHouse &&
+          !company.lobbiedSenate &&
+          company.topAgencies.length === 0 ? (
+            <p className="text-sm text-muted-foreground">
+              No government entities were listed on these filings.
+            </p>
+          ) : null}
+        </CardContent>
+      </Card>
 
       {/* Outside lobbying firms retained */}
       {company.firms.length > 0 ? (
@@ -222,7 +200,7 @@ async function CompanyContent({
           <CardHeader>
             <CardTitle>Outside lobbying firms retained</CardTitle>
             <CardDescription>
-              Reported income across matched quarters (2025 Q1 – {latestLabel}). Where{" "}
+              Reported income on AI filings across matched quarters (2025 Q1 – {latestLabel}). Where{" "}
               {company.name} self-files total lobbying expenses, these firm contracts are
               already included inside its quarterly expense total.
             </CardDescription>
@@ -257,9 +235,9 @@ async function CompanyContent({
       {/* Filings */}
       <Card>
         <CardHeader>
-          <CardTitle>Matched filings ({filings.length})</CardTitle>
+          <CardTitle>AI filings ({filings.length})</CardTitle>
           <CardDescription>
-            Every matched disclosure consolidated under {company.name}.
+            Every AI-matched disclosure consolidated under {company.name}.
             {company.aliases.length > 1
               ? ` Includes LDA client names: ${company.aliases.slice(0, 4).join("; ")}${company.aliases.length > 4 ? "…" : ""}.`
               : ""}
@@ -268,8 +246,7 @@ async function CompanyContent({
         <CardContent>
           <FilingSearch
             filings={filings}
-            categoryNames={categoryNameMap}
-            emptyLabel="No filings found for this organization."
+            emptyLabel="No AI filings found for this organization."
             hideCompanyLink
             periodLabels={periodLabels}
           />

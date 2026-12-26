@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Download LDA filings whose specific-issue text matches tracked tech categories."""
+"""Download LDA filings whose specific-issue text matches AI lobbying terms."""
 
 from __future__ import annotations
 
@@ -22,39 +22,12 @@ QUERY = " OR ".join(
         '"machine learning"',
         '"generative AI"',
         '"large language model"',
+        '"large language models"',
+        '"foundation model"',
+        '"foundation models"',
+        "LLM",
+        "LLMs",
         "AI",
-        "semiconductor",
-        "semiconductors",
-        "microelectronics",
-        '"CHIPS Act"',
-        '"CHIPS and Science"',
-        '"data center"',
-        '"data centers"',
-        '"data centre"',
-        '"cloud computing"',
-        "cloud",
-        "cybersecurity",
-        '"cyber security"',
-        "ransomware",
-        "cyber",
-        "telecommunications",
-        "broadband",
-        "5G",
-        "cryptocurrency",
-        "crypto",
-        '"digital asset"',
-        '"digital assets"',
-        "stablecoin",
-        '"virtual currency"',
-        "bitcoin",
-        "blockchain",
-        '"autonomous vehicle"',
-        '"autonomous vehicles"',
-        '"self-driving"',
-        '"self driving"',
-        '"automated driving"',
-        "robotaxi",
-        "driverless",
     ]
 )
 

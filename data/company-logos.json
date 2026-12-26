@@ -11,10 +11,6 @@
     "domain": "bluevoyant.com",
     "src": "/logos/202-group-bluevoyant.png"
   },
-  "60-plus-association": {
-    "domain": "60plusfoundation.org",
-    "src": "/logos/60-plus-association.jpg"
-  },
   "a16z-andreessen-horowitz": {
     "domain": "a16z.com",
     "src": "/logos/a16z-andreessen-horowitz.png"
@@ -23,21 +19,9 @@
     "domain": "aarp.org",
     "src": "/logos/aarp.png"
   },
-  "ab-energy": {
-    "domain": "abenergy.com.pl",
-    "src": "/logos/ab-energy.png"
-  },
   "abb": {
     "domain": "abb.com",
     "src": "/logos/abb.png"
-  },
-  "abc-companies": {
-    "domain": "abc-companies.com",
-    "src": "/logos/abc-companies.png"
-  },
-  "acalvio-technologies": {
-    "domain": "acalvio.com",
-    "src": "/logos/acalvio-technologies.png"
   },
   "accenture": {
     "domain": "accenture.com",
@@ -47,17 +31,9 @@
     "domain": "accolade.com",
     "src": "/logos/accolade.png"
   },
-  "ad-hoc-labs": {
-    "domain": "adhoclabs.co",
-    "src": "/logos/ad-hoc-labs.png"
-  },
   "adobe": {
     "domain": "adobe.com",
     "src": "/logos/adobe.png"
-  },
-  "adtran": {
-    "domain": "adtran.com",
-    "src": "/logos/adtran.png"
   },
   "advance": {
     "domain": "advanceautoparts.com",
@@ -67,21 +43,9 @@
     "domain": "aecom.com",
     "src": "/logos/aecom.jpg"
   },
-  "aeva": {
-    "domain": "aeva.asn.au",
-    "src": "/logos/aeva.png"
-  },
-  "aeva-technologies": {
-    "domain": "aeva.asn.au",
-    "src": "/logos/aeva-technologies.png"
-  },
   "afl-cio": {
     "domain": "aflcio.org",
     "src": "/logos/afl-cio.png"
-  },
-  "agiliti": {
-    "domain": "agilitihealth.com",
-    "src": "/logos/agiliti.png"
   },
   "agility-robotics": {
     "domain": "agilityrobotics.com",
@@ -107,29 +71,9 @@
     "domain": "airspace-intelligence.com",
     "src": "/logos/air-space-intelligence.png"
   },
-  "airports-council-international-north-america": {
-    "domain": "airportscouncil.org",
-    "src": "/logos/airports-council-international-north-america.png"
-  },
-  "ak-chin-indian-community": {
-    "domain": "ak-chin.nsn.us",
-    "src": "/logos/ak-chin-indian-community.png"
-  },
-  "akamai-technologies": {
-    "domain": "akamai.com",
-    "src": "/logos/akamai-technologies.png"
-  },
   "alarm-com": {
     "domain": "alarm.com",
     "src": "/logos/alarm-com.png"
-  },
-  "alaska-airlines": {
-    "domain": "alaskaair.com",
-    "src": "/logos/alaska-airlines.png"
-  },
-  "alaska-communications": {
-    "domain": "alaskacommunications.com",
-    "src": "/logos/alaska-communications.png"
   },
   "albert-invent": {
     "domain": "albertinvent.com",
@@ -139,17 +83,9 @@
     "domain": "albertsonscompanies.com",
     "src": "/logos/albertsons-companies.png"
   },
-  "allete": {
-    "domain": "allete.com",
-    "src": "/logos/allete.png"
-  },
   "alliance-for-retired-americans": {
     "domain": "retiredamericansfund.org",
     "src": "/logos/alliance-for-retired-americans.jpg"
-  },
-  "alliant-energy": {
-    "domain": "alliantenergy.com",
-    "src": "/logos/alliant-energy.png"
   },
   "ally-financial": {
     "domain": "allyfinancialservice.com",
@@ -171,21 +107,9 @@
     "domain": "amd.com",
     "src": "/logos/amd.ico"
   },
-  "amentum": {
-    "domain": "amentum.com",
-    "src": "/logos/amentum.png"
-  },
   "amentum-holdings": {
     "domain": "amentum.com",
     "src": "/logos/amentum-holdings.png"
-  },
-  "ameresco": {
-    "domain": "ameresco.com",
-    "src": "/logos/ameresco.png"
-  },
-  "america-s-blood-centers": {
-    "domain": "americasblood.org",
-    "src": "/logos/america-s-blood-centers.png"
   },
   "america-s-health-insurance-plans-inc-ahip": {
     "domain": "ahip.org",
@@ -211,10 +135,6 @@
     "domain": "justice.org",
     "src": "/logos/american-association-for-justice.png"
   },
-  "american-association-of-airport-executives": {
-    "domain": "aaae.org",
-    "src": "/logos/american-association-of-airport-executives.png"
-  },
   "american-association-of-psychiatric-pharmacists": {
     "domain": "aapp.org",
     "src": "/logos/american-association-of-psychiatric-pharmacists.png"
@@ -222,10 +142,6 @@
   "american-bankers-association": {
     "domain": "aba.com",
     "src": "/logos/american-bankers-association.png"
-  },
-  "american-benefits-council": {
-    "domain": "americanbenefitscouncil.org",
-    "src": "/logos/american-benefits-council.png"
   },
   "american-chemistry-council": {
     "domain": "americanchemistry.com",
@@ -267,25 +183,9 @@
     "domain": "afb.org",
     "src": "/logos/american-foundation-for-the-blind.png"
   },
-  "american-fuel-petrochemical-manufacturers": {
-    "domain": "afpm.org",
-    "src": "/logos/american-fuel-petrochemical-manufacturers.png"
-  },
-  "american-gaming-association": {
-    "domain": "americangaming.org",
-    "src": "/logos/american-gaming-association.png"
-  },
-  "american-gas-association": {
-    "domain": "aga.org",
-    "src": "/logos/american-gas-association.png"
-  },
   "american-hospital-association": {
     "domain": "aha.org",
     "src": "/logos/american-hospital-association.png"
-  },
-  "american-hotel-lodging-association": {
-    "domain": "ahla.com",
-    "src": "/logos/american-hotel-lodging-association.png"
   },
   "american-institutes-for-research": {
     "domain": "air.org",
@@ -303,21 +203,9 @@
     "domain": "ama-assn.org",
     "src": "/logos/american-medical-association.png"
   },
-  "american-museum-of-natural-history": {
-    "domain": "amnh.org",
-    "src": "/logos/american-museum-of-natural-history.png"
-  },
-  "american-network-solutions": {
-    "domain": "americannetworksolutions.com",
-    "src": "/logos/american-network-solutions.png"
-  },
   "american-petroleum-institute": {
     "domain": "api.org",
     "src": "/logos/american-petroleum-institute.png"
-  },
-  "american-pipeline-contractors-association": {
-    "domain": "americanpipeline.org",
-    "src": "/logos/american-pipeline-contractors-association.png"
   },
   "american-property-casualty-insurance-association": {
     "domain": "apci.org",
@@ -326,10 +214,6 @@
   "american-public-power-association": {
     "domain": "publicpower.org",
     "src": "/logos/american-public-power-association.jpg"
-  },
-  "american-public-works-association": {
-    "domain": "apwa.org",
-    "src": "/logos/american-public-works-association.jpg"
   },
   "american-securities-association": {
     "domain": "americansecurities.org",
@@ -342,22 +226,6 @@
   "american-staffing-association": {
     "domain": "americanstaffing.net",
     "src": "/logos/american-staffing-association.jpg"
-  },
-  "american-sugar-alliance": {
-    "domain": "sugaralliance.org",
-    "src": "/logos/american-sugar-alliance.png"
-  },
-  "american-tower": {
-    "domain": "americantower.com",
-    "src": "/logos/american-tower.png"
-  },
-  "american-water": {
-    "domain": "amwater.com",
-    "src": "/logos/american-water.png"
-  },
-  "american-water-works-association": {
-    "domain": "awwa.org",
-    "src": "/logos/american-water-works-association.png"
   },
   "americans-for-financial-reform": {
     "domain": "ourfinancialsecurity.org",
@@ -375,37 +243,13 @@
     "domain": "amgen.com",
     "src": "/logos/amgen.png"
   },
-  "amkor-technology": {
-    "domain": "amkor.com",
-    "src": "/logos/amkor-technology.png"
-  },
-  "analog-devices": {
-    "domain": "analog.com",
-    "src": "/logos/analog-devices.png"
-  },
-  "angellist": {
-    "domain": "angellist.com",
-    "src": "/logos/angellist.png"
-  },
   "anomali": {
     "domain": "anomali.com",
     "src": "/logos/anomali.png"
   },
-  "ansys": {
-    "domain": "ansys.com",
-    "src": "/logos/ansys.png"
-  },
-  "anterix": {
-    "domain": "anterix.com",
-    "src": "/logos/anterix.png"
-  },
   "anthropic": {
     "domain": "anthropic.com",
     "src": "/logos/anthropic.png"
-  },
-  "aon": {
-    "domain": "aon.com",
-    "src": "/logos/aon.png"
   },
   "appian": {
     "domain": "appian.com",
@@ -427,21 +271,9 @@
     "domain": "appliedmaterials.com",
     "src": "/logos/applied-materials.png"
   },
-  "apptronik": {
-    "domain": "apptronik.com",
-    "src": "/logos/apptronik.png"
-  },
-  "arete": {
-    "domain": "arete.net",
-    "src": "/logos/arete.png"
-  },
   "arm": {
     "domain": "arm.com",
     "src": "/logos/arm.png"
-  },
-  "arm-holdings": {
-    "domain": "armholdings.net",
-    "src": "/logos/arm-holdings.png"
   },
   "armada-systems": {
     "domain": "armadahull.com",
@@ -459,18 +291,6 @@
     "domain": "ascendlearning.com",
     "src": "/logos/ascend-learning.png"
   },
-  "ascent": {
-    "domain": "ascentfunding.com",
-    "src": "/logos/ascent.png"
-  },
-  "asml": {
-    "domain": "asml.com",
-    "src": "/logos/asml.png"
-  },
-  "associated-builders-and-contractors": {
-    "domain": "abc.org",
-    "src": "/logos/associated-builders-and-contractors.png"
-  },
   "association-for-molecular-pathology": {
     "domain": "amp.org",
     "src": "/logos/association-for-molecular-pathology.png"
@@ -479,33 +299,17 @@
     "domain": "publishers.org",
     "src": "/logos/association-of-american-publishers.png"
   },
-  "association-of-american-railroads": {
-    "domain": "aar.org",
-    "src": "/logos/association-of-american-railroads.jpg"
-  },
   "association-of-american-universities": {
     "domain": "aau.edu",
     "src": "/logos/association-of-american-universities.png"
-  },
-  "association-of-california-water-agencies": {
-    "domain": "acwa.com",
-    "src": "/logos/association-of-california-water-agencies.png"
   },
   "association-of-community-college-trustees": {
     "domain": "acct.org",
     "src": "/logos/association-of-community-college-trustees.png"
   },
-  "association-of-equipment-manufacturers": {
-    "domain": "aem.org",
-    "src": "/logos/association-of-equipment-manufacturers.png"
-  },
   "association-of-national-advertisers": {
     "domain": "ana.net",
     "src": "/logos/association-of-national-advertisers.png"
-  },
-  "astrion": {
-    "domain": "astrionpartners.com",
-    "src": "/logos/astrion.png"
   },
   "at-t": {
     "domain": "att.com",
@@ -523,25 +327,9 @@
     "domain": "atlassian.com",
     "src": "/logos/atlassian.png"
   },
-  "atmos-energy": {
-    "domain": "atmosenergy.com",
-    "src": "/logos/atmos-energy.png"
-  },
-  "atni": {
-    "domain": "atninfo.com",
-    "src": "/logos/atni.png"
-  },
-  "atolletc": {
-    "domain": "atolletc.com",
-    "src": "/logos/atolletc.jpg"
-  },
   "atomic-canyon": {
     "domain": "atomiccanyon.com",
     "src": "/logos/atomic-canyon.png"
-  },
-  "atsign": {
-    "domain": "atsign.com",
-    "src": "/logos/atsign.png"
   },
   "augusta-university": {
     "domain": "augustajags.com",
@@ -551,10 +339,6 @@
     "domain": "auradine.com",
     "src": "/logos/auradine.png"
   },
-  "aurora-innovation": {
-    "domain": "aurorainnovation.com",
-    "src": "/logos/aurora-innovation.png"
-  },
   "autnhive": {
     "domain": "autnhive.com",
     "src": "/logos/autnhive.png"
@@ -563,25 +347,9 @@
     "domain": "autodesk.com",
     "src": "/logos/autodesk.png"
   },
-  "autonomous-vehicle-industry-association": {
-    "domain": "theavindustry.org",
-    "src": "/logos/autonomous-vehicle-industry-association.png"
-  },
-  "availity": {
-    "domain": "availity.com",
-    "src": "/logos/availity.png"
-  },
   "avathon": {
     "domain": "avathoncapital.com",
     "src": "/logos/avathon.png"
-  },
-  "aventiv-technologies": {
-    "domain": "aventiv.com",
-    "src": "/logos/aventiv-technologies.png"
-  },
-  "avery-dennison": {
-    "domain": "averydennison.com",
-    "src": "/logos/avery-dennison.png"
   },
   "axel-springer": {
     "domain": "axelspringerplugandplay.com",
@@ -591,69 +359,21 @@
     "domain": "axellio.com",
     "src": "/logos/axellio.png"
   },
-  "axiom-space": {
-    "domain": "axiomspace.com",
-    "src": "/logos/axiom-space.png"
-  },
-  "b-braun-medical": {
-    "domain": "bbraunusa.com",
-    "src": "/logos/b-braun-medical.ico"
-  },
-  "bae-systems": {
-    "domain": "baesystems.com",
-    "src": "/logos/bae-systems.png"
-  },
-  "balcony-technology-group": {
-    "domain": "balconyflowers.com",
-    "src": "/logos/balcony-technology-group.png"
-  },
   "bank-of-america": {
     "domain": "bank-locations.com",
     "src": "/logos/bank-of-america.png"
-  },
-  "bank-policy-institute": {
-    "domain": "bpi.com",
-    "src": "/logos/bank-policy-institute.png"
-  },
-  "basf": {
-    "domain": "basf.com",
-    "src": "/logos/basf.png"
   },
   "baxter-healthcare": {
     "domain": "baxterhealthcare.co.uk",
     "src": "/logos/baxter-healthcare.png"
   },
-  "baylor-university": {
-    "domain": "baylorupdates.com",
-    "src": "/logos/baylor-university.png"
-  },
   "beacon-ai": {
     "domain": "beaconai.co",
     "src": "/logos/beacon-ai.png"
   },
-  "beep": {
-    "domain": "beeptunes.com",
-    "src": "/logos/beep.jpg"
-  },
-  "berkshire-hathaway-energy": {
-    "domain": "brkenergy.com",
-    "src": "/logos/berkshire-hathaway-energy.ico"
-  },
-  "beryllium-infosec": {
-    "domain": "berylliuminfosec.com",
-    "src": "/logos/beryllium-infosec.png"
-  },
-  "beyondtrust": {
-    "domain": "beyondtrust.com",
-    "src": "/logos/beyondtrust.png"
-  },
   "bigbear-ai": {
     "domain": "bigbear.ai",
     "src": "/logos/bigbear-ai.png"
-  },
-  "binance": {
-    "domain": "binance.com",
-    "src": "/logos/binance.ico"
   },
   "biocom": {
     "domain": "biocom.kr",
@@ -663,33 +383,13 @@
     "domain": "biogen.com",
     "src": "/logos/biogen.jpg"
   },
-  "biostl": {
-    "domain": "biostl.org",
-    "src": "/logos/biostl.png"
-  },
   "biotechnology-innovation-organization": {
     "domain": "bio.org",
     "src": "/logos/biotechnology-innovation-organization.jpg"
   },
-  "bitcoin-policy-institute": {
-    "domain": "btcpolicy.org",
-    "src": "/logos/bitcoin-policy-institute.png"
-  },
   "bitdeer-technologies": {
     "domain": "bitdeer.com",
     "src": "/logos/bitdeer-technologies.png"
-  },
-  "bitgo": {
-    "domain": "bitgo.com",
-    "src": "/logos/bitgo.png"
-  },
-  "black-hills": {
-    "domain": "blackhillscorp.com",
-    "src": "/logos/black-hills.jpg"
-  },
-  "blackwatch-international": {
-    "domain": "blackwatchintel.com",
-    "src": "/logos/blackwatch-international.jpg"
   },
   "block": {
     "domain": "block.xyz",
@@ -698,10 +398,6 @@
   "blockchain-association": {
     "domain": "theblockchainassociation.org",
     "src": "/logos/blockchain-association.png"
-  },
-  "blockdaemon": {
-    "domain": "blockdaemon.com",
-    "src": "/logos/blockdaemon.png"
   },
   "bloom-energy": {
     "domain": "bloomenergy.com",
@@ -718,10 +414,6 @@
   "blyncsy": {
     "domain": "blyncsy.com",
     "src": "/logos/blyncsy.png"
-  },
-  "boardwalk-pipeline": {
-    "domain": "bwpipelines.com",
-    "src": "/logos/boardwalk-pipeline.png"
   },
   "boeing": {
     "domain": "boeing.com",
@@ -743,10 +435,6 @@
     "domain": "boozallen.com",
     "src": "/logos/booz-allen-hamilton.png"
   },
-  "borgwarner": {
-    "domain": "borgwarner.com",
-    "src": "/logos/borgwarner.png"
-  },
   "bossier-parish-police-jury": {
     "domain": "bossierparishla.gov",
     "src": "/logos/bossier-parish-police-jury.png"
@@ -759,29 +447,9 @@
     "domain": "bostonscientific.com",
     "src": "/logos/boston-scientific.png"
   },
-  "boyd-gaming": {
-    "domain": "boydgaming.com",
-    "src": "/logos/boyd-gaming.png"
-  },
   "boys-girls-clubs-of-america": {
     "domain": "bgca.org",
     "src": "/logos/boys-girls-clubs-of-america.png"
-  },
-  "bread-financial": {
-    "domain": "breadfinancial.com",
-    "src": "/logos/bread-financial.png"
-  },
-  "brightridge": {
-    "domain": "brightridge.com",
-    "src": "/logos/brightridge.png"
-  },
-  "brite-systems": {
-    "domain": "britesys.com",
-    "src": "/logos/brite-systems.png"
-  },
-  "broadband-connect": {
-    "domain": "broadbandconnectllc.com",
-    "src": "/logos/broadband-connect.png"
   },
   "broadcom": {
     "domain": "broadcom.com",
@@ -791,45 +459,17 @@
     "domain": "bsa.org",
     "src": "/logos/bsa-the-software-alliance.png"
   },
-  "btq-technologies": {
-    "domain": "btq.tech",
-    "src": "/logos/btq-technologies.png"
-  },
   "business-roundtable": {
     "domain": "businessroundtable.org",
     "src": "/logos/business-roundtable.png"
-  },
-  "caci-international": {
-    "domain": "caci.com",
-    "src": "/logos/caci-international.png"
   },
   "california-baptist-university": {
     "domain": "calbaptist.edu",
     "src": "/logos/california-baptist-university.png"
   },
-  "california-hospital-association": {
-    "domain": "calhospital.org",
-    "src": "/logos/california-hospital-association.png"
-  },
-  "california-state-association-of-counties": {
-    "domain": "counties.org",
-    "src": "/logos/california-state-association-of-counties.png"
-  },
   "california-state-university": {
     "domain": "calstate.edu",
     "src": "/logos/california-state-university.png"
-  },
-  "calpine": {
-    "domain": "calpine.com",
-    "src": "/logos/calpine.png"
-  },
-  "calumet-electronics": {
-    "domain": "calumetelectronics.com",
-    "src": "/logos/calumet-electronics.png"
-  },
-  "cambia-health-solutions": {
-    "domain": "cambiahealth.com",
-    "src": "/logos/cambia-health-solutions.png"
   },
   "campaign-legal-center": {
     "domain": "campaignlegal.org",
@@ -839,37 +479,13 @@
     "domain": "capitalone.com",
     "src": "/logos/capita.png"
   },
-  "cargo-airline-association": {
-    "domain": "cargoair.org",
-    "src": "/logos/cargo-airline-association.png"
-  },
   "caris-life-sciences": {
     "domain": "carislifesciences.com",
     "src": "/logos/caris-life-sciences.png"
   },
-  "carolina-west-wireless": {
-    "domain": "carolinawest.com",
-    "src": "/logos/carolina-west-wireless.png"
-  },
-  "carrier": {
-    "domain": "carrier.com",
-    "src": "/logos/carrier.png"
-  },
   "case-western-reserve-university": {
     "domain": "case.edu",
     "src": "/logos/case-western-reserve-university.png"
-  },
-  "cat-labs": {
-    "domain": "catlabs.info",
-    "src": "/logos/cat-labs.jpg"
-  },
-  "cboe-global-markets": {
-    "domain": "cboe.com",
-    "src": "/logos/cboe-global-markets.png"
-  },
-  "ccc-intelligent-solutions": {
-    "domain": "cccis.com",
-    "src": "/logos/ccc-intelligent-solutions.png"
   },
   "cdw": {
     "domain": "cdw.com",
@@ -886,10 +502,6 @@
   "cenith-innovations": {
     "domain": "cenithinnovations.com",
     "src": "/logos/cenith-innovations.png"
-  },
-  "censys": {
-    "domain": "censys.com",
-    "src": "/logos/censys.jpg"
   },
   "centene": {
     "domain": "centene.com",
@@ -911,21 +523,9 @@
     "domain": "centerpointenergy.com",
     "src": "/logos/centerpoint-energy.ico"
   },
-  "centrastate-healthcare-system": {
-    "domain": "centrastate.com",
-    "src": "/logos/centrastate-healthcare-system.jpg"
-  },
-  "cerberus-capital-management": {
-    "domain": "cerberus.com",
-    "src": "/logos/cerberus-capital-management.png"
-  },
   "ceres": {
     "domain": "ceres.org",
     "src": "/logos/ceres.png"
-  },
-  "certik": {
-    "domain": "certik.com",
-    "src": "/logos/certik.png"
   },
   "cfa-institute": {
     "domain": "cfainstitute.org",
@@ -935,21 +535,9 @@
     "domain": "chainalysis.com",
     "src": "/logos/chainalysis.png"
   },
-  "chamber-of-progress": {
-    "domain": "progresschamber.org",
-    "src": "/logos/chamber-of-progress.png"
-  },
   "character-ai": {
     "domain": "character.ai",
     "src": "/logos/character-ai.png"
-  },
-  "charles-schwab": {
-    "domain": "schwab.com",
-    "src": "/logos/charles-schwab.png"
-  },
-  "charles-schwab-co": {
-    "domain": "schwab.com",
-    "src": "/logos/charles-schwab-co.png"
   },
   "charter-communications": {
     "domain": "charter.com",
@@ -959,33 +547,13 @@
     "domain": "chevron.com",
     "src": "/logos/chevron-u-s-a.png"
   },
-  "children-s-health-defense": {
-    "domain": "childrenshealthdefense.org",
-    "src": "/logos/children-s-health-defense.jpg"
-  },
   "ciena": {
     "domain": "ciena.com",
     "src": "/logos/ciena.png"
   },
-  "cimcor": {
-    "domain": "cimcor.com",
-    "src": "/logos/cimcor.png"
-  },
-  "cipher-tech-solutions": {
-    "domain": "ciphertechsolutions.com",
-    "src": "/logos/cipher-tech-solutions.png"
-  },
-  "circadence": {
-    "domain": "circadence.com",
-    "src": "/logos/circadence.png"
-  },
   "circinus": {
     "domain": "circinus.co.za",
     "src": "/logos/circinus.png"
-  },
-  "circle": {
-    "domain": "circle.com",
-    "src": "/logos/circle.jpg"
   },
   "cisco-systems": {
     "domain": "cisco.com",
@@ -995,117 +563,13 @@
     "domain": "citizensbank.com",
     "src": "/logos/citizens-bank.png"
   },
-  "citizens-financial": {
-    "domain": "citizensfinancialcorp.com",
-    "src": "/logos/citizens-financial.png"
-  },
   "citizens-financial-group": {
     "domain": "citizensfinancialcorp.com",
     "src": "/logos/citizens-financial-group.png"
   },
-  "citizens-for-responsible-energy-solutions": {
-    "domain": "cresenergy.com",
-    "src": "/logos/citizens-for-responsible-energy-solutions.webp"
-  },
-  "city-and-borough-of-sitka": {
-    "domain": "cityofsitka.com",
-    "src": "/logos/city-and-borough-of-sitka.jpg"
-  },
-  "city-of-arlington": {
-    "domain": "ticketsarlington.net",
-    "src": "/logos/city-of-arlington.png"
-  },
-  "city-of-austin": {
-    "domain": "speakupaustin.org",
-    "src": "/logos/city-of-austin.png"
-  },
-  "city-of-avondale-az": {
-    "domain": "avondaleaz.gov",
-    "src": "/logos/city-of-avondale-az.png"
-  },
-  "city-of-beaverton": {
-    "domain": "beavertonmi.org",
-    "src": "/logos/city-of-beaverton.png"
-  },
-  "city-of-camas": {
-    "domain": "cityofcamas.us",
-    "src": "/logos/city-of-camas.ico"
-  },
-  "city-of-columbia": {
-    "domain": "columbiatn.com",
-    "src": "/logos/city-of-columbia.png"
-  },
-  "city-of-dallas": {
-    "domain": "dallasopendata.com",
-    "src": "/logos/city-of-dallas.ico"
-  },
-  "city-of-denton": {
-    "domain": "cityofdenton.com",
-    "src": "/logos/city-of-denton.png"
-  },
-  "city-of-elizabeth": {
-    "domain": "elizabethnj.org",
-    "src": "/logos/city-of-elizabeth.png"
-  },
-  "city-of-hallandale-beach": {
-    "domain": "hallandalebeachfl.gov",
-    "src": "/logos/city-of-hallandale-beach.png"
-  },
-  "city-of-hillsboro": {
-    "domain": "hillsboromo.org",
-    "src": "/logos/city-of-hillsboro.png"
-  },
-  "city-of-huntsville": {
-    "domain": "huntsvillear.org",
-    "src": "/logos/city-of-huntsville.jpg"
-  },
-  "city-of-moab": {
-    "domain": "moabcity.org",
-    "src": "/logos/city-of-moab.jpg"
-  },
-  "city-of-modesto": {
-    "domain": "modestogov.com",
-    "src": "/logos/city-of-modesto.jpg"
-  },
-  "city-of-portland": {
-    "domain": "cityofportlandtn.gov",
-    "src": "/logos/city-of-portland.png"
-  },
-  "city-of-roseville": {
-    "domain": "roseville.ca.us",
-    "src": "/logos/city-of-roseville.png"
-  },
-  "city-of-santa-clara": {
-    "domain": "santaclaraca.gov",
-    "src": "/logos/city-of-santa-clara.png"
-  },
-  "city-of-st-george": {
-    "domain": "sgcity.org",
-    "src": "/logos/city-of-st-george.png"
-  },
-  "city-of-sumter": {
-    "domain": "sumtersc.gov",
-    "src": "/logos/city-of-sumter.png"
-  },
   "city-of-tucson": {
     "domain": "tucsonaz.gov",
     "src": "/logos/city-of-tucson.png"
-  },
-  "city-of-winter-haven": {
-    "domain": "mywinterhaven.com",
-    "src": "/logos/city-of-winter-haven.png"
-  },
-  "claros": {
-    "domain": "claroshop.com",
-    "src": "/logos/claros.png"
-  },
-  "claroty": {
-    "domain": "claroty.com",
-    "src": "/logos/claroty.png"
-  },
-  "cleanspark": {
-    "domain": "cleanspark.com",
-    "src": "/logos/cleanspark.jpg"
   },
   "cloud-software-group": {
     "domain": "cloud.com",
@@ -1119,10 +583,6 @@
     "domain": "cloverhealth.com",
     "src": "/logos/clover-health.png"
   },
-  "cme-group": {
-    "domain": "cmegroup.com",
-    "src": "/logos/cme-group.png"
-  },
   "cms-energy": {
     "domain": "cmsenergy.com",
     "src": "/logos/cms-energy.ico"
@@ -1130,10 +590,6 @@
   "coalition-on-human-needs": {
     "domain": "chn.org",
     "src": "/logos/coalition-on-human-needs.png"
-  },
-  "cobank": {
-    "domain": "cobank.com",
-    "src": "/logos/cobank.png"
   },
   "code-org": {
     "domain": "code.org",
@@ -1155,17 +611,9 @@
     "domain": "cohesity.com",
     "src": "/logos/cohesity.png"
   },
-  "coin-center": {
-    "domain": "coincenter.com",
-    "src": "/logos/coin-center.png"
-  },
   "coinbase": {
     "domain": "coinbase.com",
     "src": "/logos/coinbase.png"
-  },
-  "coinflip": {
-    "domain": "coinflipband.com",
-    "src": "/logos/coinflip.png"
   },
   "colby-college": {
     "domain": "colbyathletics.com",
@@ -1183,37 +631,17 @@
     "domain": "cap.org",
     "src": "/logos/college-of-american-pathologists.png"
   },
-  "colorado-hospital-association": {
-    "domain": "cha.com",
-    "src": "/logos/colorado-hospital-association.png"
-  },
-  "colorado-springs-utilities": {
-    "domain": "csu.org",
-    "src": "/logos/colorado-springs-utilities.png"
-  },
   "colorofchange-org": {
     "domain": "colorofchange.org",
     "src": "/logos/colorofchange-org.png"
-  },
-  "columbia-riverkeeper": {
-    "domain": "columbiariverkeeper.org",
-    "src": "/logos/columbia-riverkeeper.jpg"
   },
   "columbia-university": {
     "domain": "columbia.edu",
     "src": "/logos/columbia-university.png"
   },
-  "columbus-partnership": {
-    "domain": "columbuspartnership.com",
-    "src": "/logos/columbus-partnership.png"
-  },
   "comcast": {
     "domain": "corporate.comcast.com",
     "src": "/logos/comcast.png"
-  },
-  "command-post-technologies": {
-    "domain": "commandposttech.com",
-    "src": "/logos/command-post-technologies.png"
   },
   "common-cause": {
     "domain": "commoncause.org",
@@ -1223,33 +651,13 @@
     "domain": "cbai.com",
     "src": "/logos/community-bankers-association-of-illinois.jpg"
   },
-  "community-hospital": {
-    "domain": "yourcommunityhospital.com",
-    "src": "/logos/community-hospital.png"
-  },
-  "compass-datacenters": {
-    "domain": "compassdatacenters.com",
-    "src": "/logos/compass-datacenters.png"
-  },
   "complete-college-america": {
     "domain": "completecollege.org",
     "src": "/logos/complete-college-america.png"
   },
-  "constellation": {
-    "domain": "constellation.com",
-    "src": "/logos/constellation.png"
-  },
   "constellation-energy-generation": {
     "domain": "constellationenergy.com",
     "src": "/logos/constellation-energy-generation.png"
-  },
-  "construction-partners": {
-    "domain": "fastconstruction.co.uk",
-    "src": "/logos/construction-partners.png"
-  },
-  "consumer-bankers-association": {
-    "domain": "consumerbankers.com",
-    "src": "/logos/consumer-bankers-association.png"
   },
   "consumer-technology-association-cta": {
     "domain": "cta.tech",
@@ -1259,30 +667,6 @@
     "domain": "continental-automotive.com",
     "src": "/logos/continental-automotive-systems.jpg"
   },
-  "continental-tire-the-americas": {
-    "domain": "continentaltire.com",
-    "src": "/logos/continental-tire-the-americas.png"
-  },
-  "contours": {
-    "domain": "contourspoesie.com",
-    "src": "/logos/contours.png"
-  },
-  "contra-costa-transportation-authorit": {
-    "domain": "ccta.net",
-    "src": "/logos/contra-costa-transportation-authorit.png"
-  },
-  "contra-costa-transportation-authority": {
-    "domain": "ccta.net",
-    "src": "/logos/contra-costa-transportation-authority.png"
-  },
-  "controlcase": {
-    "domain": "controlcase.com",
-    "src": "/logos/controlcase.png"
-  },
-  "copper": {
-    "domain": "copper.com",
-    "src": "/logos/copper.png"
-  },
   "copyright-alliance": {
     "domain": "copyrightalliance.org",
     "src": "/logos/copyright-alliance.png"
@@ -1291,17 +675,9 @@
     "domain": "copyright.com",
     "src": "/logos/copyright-clearance-center.png"
   },
-  "core-electric-cooperative": {
-    "domain": "core.coop",
-    "src": "/logos/core-electric-cooperative.png"
-  },
   "core-scientific": {
     "domain": "corescientific.com",
     "src": "/logos/core-scientific.png"
-  },
-  "coreview": {
-    "domain": "coreview.com",
-    "src": "/logos/coreview.png"
   },
   "coreweave": {
     "domain": "coreweave.com",
@@ -1315,14 +691,6 @@
     "domain": "corning.com",
     "src": "/logos/corning.jpg"
   },
-  "cosmic-shielding": {
-    "domain": "cosmicshielding.com",
-    "src": "/logos/cosmic-shielding.png"
-  },
-  "costquest-associates": {
-    "domain": "costquest.com",
-    "src": "/logos/costquest-associates.png"
-  },
   "covestro": {
     "domain": "covestro.com",
     "src": "/logos/covestro.png"
@@ -1331,41 +699,17 @@
     "domain": "covistagt.com",
     "src": "/logos/covista.ico"
   },
-  "cox-communications": {
-    "domain": "cox.com",
-    "src": "/logos/cox-communications.png"
-  },
   "creative-artists-agency": {
     "domain": "caa.com",
     "src": "/logos/creative-artists-agency.png"
-  },
-  "crossover-markets-group": {
-    "domain": "crossovermarkets.com",
-    "src": "/logos/crossover-markets-group.png"
-  },
-  "crothall-healthcare": {
-    "domain": "crothall.com",
-    "src": "/logos/crothall-healthcare.jpg"
   },
   "crowdstrike": {
     "domain": "crowdstrike.com",
     "src": "/logos/crowdstrike.png"
   },
-  "crown-castle": {
-    "domain": "crowncastle.com",
-    "src": "/logos/crown-castle.jpg"
-  },
   "crusoe-technologies": {
     "domain": "crusoeworld.com",
     "src": "/logos/crusoe-technologies.png"
-  },
-  "cryptex-finance": {
-    "domain": "cryptex.finance",
-    "src": "/logos/cryptex-finance.jpg"
-  },
-  "crypto-council-for-innovation": {
-    "domain": "cryptoforinnovation.org",
-    "src": "/logos/crypto-council-for-innovation.png"
   },
   "csx": {
     "domain": "csx.com",
@@ -1379,41 +723,17 @@
     "domain": "cummins.com",
     "src": "/logos/cummins.png"
   },
-  "cure-sma": {
-    "domain": "curesma.org",
-    "src": "/logos/cure-sma.jpg"
-  },
   "cvp": {
     "domain": "cvp.com",
     "src": "/logos/cvp.png"
-  },
-  "cyberstar": {
-    "domain": "cyber-star.org",
-    "src": "/logos/cyberstar.png"
   },
   "cypher": {
     "domain": "cypherlearning.com",
     "src": "/logos/cypher.png"
   },
-  "d-wave-government": {
-    "domain": "dwavesys.com",
-    "src": "/logos/d-wave-government.png"
-  },
-  "daikin-america": {
-    "domain": "daikin-america.com",
-    "src": "/logos/daikin-america.png"
-  },
-  "dairyland-power-cooperative": {
-    "domain": "dairylandpower.com",
-    "src": "/logos/dairyland-power-cooperative.png"
-  },
   "dana-farber-cancer-institute": {
     "domain": "dana-farber.org",
     "src": "/logos/dana-farber-cancer-institute.png"
-  },
-  "dapper-labs": {
-    "domain": "dapperlabs.com",
-    "src": "/logos/dapper-labs.png"
   },
   "darktrace-holdings": {
     "domain": "darktrace.com",
@@ -1435,14 +755,6 @@
     "domain": "daytonregion.com",
     "src": "/logos/dayton-development-coalition.png"
   },
-  "dc-blox": {
-    "domain": "dcblox.com",
-    "src": "/logos/dc-blox.png"
-  },
-  "de-beers": {
-    "domain": "debeers.com",
-    "src": "/logos/de-beers.png"
-  },
   "deep-labs": {
     "domain": "deep-labs.com",
     "src": "/logos/deep-labs.png"
@@ -1455,21 +767,9 @@
     "domain": "defenders.org",
     "src": "/logos/defenders-of-wildlife.png"
   },
-  "defense-credit-union-council": {
-    "domain": "dcuc.org",
-    "src": "/logos/defense-credit-union-council.png"
-  },
-  "defi-education-fund": {
-    "domain": "defieducationfund.org",
-    "src": "/logos/defi-education-fund.png"
-  },
   "dell-technologies": {
     "domain": "dell.com",
     "src": "/logos/dell-technologies.png"
-  },
-  "deloitte": {
-    "domain": "deloitte.com",
-    "src": "/logos/deloitte.png"
   },
   "delta-air-lines": {
     "domain": "delta.com",
@@ -1499,10 +799,6 @@
     "domain": "digitaldiagnostics.com",
     "src": "/logos/digital-diagnostics.png"
   },
-  "digital-global-systems": {
-    "domain": "digitalglobalsystems.com",
-    "src": "/logos/digital-global-systems.png"
-  },
   "digitaleurope": {
     "domain": "digitaleurope.org",
     "src": "/logos/digitaleurope.png"
@@ -1514,10 +810,6 @@
   "directtrust": {
     "domain": "directtrust.org",
     "src": "/logos/directtrust.png"
-  },
-  "directv": {
-    "domain": "directv.com",
-    "src": "/logos/directv.png"
   },
   "discord": {
     "domain": "discord.com",
@@ -1531,21 +823,9 @@
     "domain": "dmetrics.com",
     "src": "/logos/dmetrics.png"
   },
-  "dnv-usa": {
-    "domain": "dnv.com",
-    "src": "/logos/dnv-usa.png"
-  },
   "docusign": {
     "domain": "docusign.com",
     "src": "/logos/docusign.png"
-  },
-  "dominion-energy": {
-    "domain": "dominionenergy.com",
-    "src": "/logos/dominion-energy.png"
-  },
-  "domtar": {
-    "domain": "domtar.com",
-    "src": "/logos/domtar.png"
   },
   "doordash": {
     "domain": "doordash.com",
@@ -1559,10 +839,6 @@
     "domain": "doubleverify.com",
     "src": "/logos/doubleverify.png"
   },
-  "dragos": {
-    "domain": "dragos.com",
-    "src": "/logos/dragos.png"
-  },
   "dreamfactory-com": {
     "domain": "dreamfactory.com",
     "src": "/logos/dreamfactory-com.png"
@@ -1570,14 +846,6 @@
   "dropbox": {
     "domain": "dropbox.com",
     "src": "/logos/dropbox.png"
-  },
-  "dte-energy": {
-    "domain": "dteenergy.com",
-    "src": "/logos/dte-energy.png"
-  },
-  "dtex-systems": {
-    "domain": "dtexsystems.com",
-    "src": "/logos/dtex-systems.png"
   },
   "duck-duck-go": {
     "domain": "duckduckgo.com",
@@ -1607,25 +875,13 @@
     "domain": "earthjusticeaction.org",
     "src": "/logos/earthjustice-action.png"
   },
-  "eaton": {
-    "domain": "eaton.com",
-    "src": "/logos/eaton.jpg"
-  },
   "ebay": {
     "domain": "ebay.com",
     "src": "/logos/ebay.ico"
   },
-  "echostar-dish-network": {
-    "domain": "dish.com",
-    "src": "/logos/echostar-dish-network.png"
-  },
   "eclipse-metals": {
     "domain": "eclipsemetals.com.au",
     "src": "/logos/eclipse-metals.png"
-  },
-  "ecolab": {
-    "domain": "ecolab.com",
-    "src": "/logos/ecolab.png"
   },
   "ecs": {
     "domain": "ecstuning.com",
@@ -1639,37 +895,17 @@
     "domain": "edgaragents.com",
     "src": "/logos/edgaragents.png"
   },
-  "edgeconnex": {
-    "domain": "edgeconnex.com",
-    "src": "/logos/edgeconnex.png"
-  },
-  "edgetheory": {
-    "domain": "edgetheory.com",
-    "src": "/logos/edgetheory.png"
-  },
   "edison-electric-institute": {
     "domain": "eei.org",
     "src": "/logos/edison-electric-institute.png"
-  },
-  "edison-international": {
-    "domain": "edison.com",
-    "src": "/logos/edison-international.png"
   },
   "edwards-lifesciences": {
     "domain": "edwards.com",
     "src": "/logos/edwards-lifesciences.png"
   },
-  "eight-eleven-group": {
-    "domain": "eightelevengroup.com",
-    "src": "/logos/eight-eleven-group.png"
-  },
   "eightfold-ai": {
     "domain": "eightfold.ai",
     "src": "/logos/eightfold-ai.png"
-  },
-  "einride": {
-    "domain": "einride.tech",
-    "src": "/logos/einride.png"
   },
   "elastic": {
     "domain": "elastic.com",
@@ -1678,22 +914,6 @@
   "elasticsearch": {
     "domain": "elasticsearchbook.com",
     "src": "/logos/elasticsearch.png"
-  },
-  "electra": {
-    "domain": "electra-group.com",
-    "src": "/logos/electra.png"
-  },
-  "electricity-canada": {
-    "domain": "electricity.ca",
-    "src": "/logos/electricity-canada.png"
-  },
-  "electronic-payments-coalition": {
-    "domain": "electronicpaymentscoalition.org",
-    "src": "/logos/electronic-payments-coalition.jpg"
-  },
-  "elekta": {
-    "domain": "elekta.com",
-    "src": "/logos/elekta.png"
   },
   "elevance-health": {
     "domain": "elevancehealth.com",
@@ -1707,21 +927,9 @@
     "domain": "lilly.com",
     "src": "/logos/eli-lilly-and.png"
   },
-  "emd-serono": {
-    "domain": "emdserono.com",
-    "src": "/logos/emd-serono.png"
-  },
-  "emerald-energy": {
-    "domain": "emeraldenergync.com",
-    "src": "/logos/emerald-energy.jpg"
-  },
   "emerson": {
     "domain": "emerson.com",
     "src": "/logos/emerson.png"
-  },
-  "emp-shield": {
-    "domain": "empshield.com",
-    "src": "/logos/emp-shield.png"
   },
   "empower-retirement": {
     "domain": "empowerinstitutional.com",
@@ -1734,18 +942,6 @@
   "encode-ai": {
     "domain": "encodeai.org",
     "src": "/logos/encode-ai.png"
-  },
-  "engie-north-america": {
-    "domain": "engie-na.com",
-    "src": "/logos/engie-north-america.png"
-  },
-  "enpro": {
-    "domain": "enproindustries.com",
-    "src": "/logos/enpro.png"
-  },
-  "entegris": {
-    "domain": "entegris.com",
-    "src": "/logos/entegris.png"
   },
   "enterprise-cloud-coalition": {
     "domain": "enterprisecloudcoalition.org",
@@ -1775,10 +971,6 @@
     "domain": "epic.com",
     "src": "/logos/epic-systems.png"
   },
-  "epilepsy-foundation": {
-    "domain": "epilepsy.com",
-    "src": "/logos/epilepsy-foundation.png"
-  },
   "equinix": {
     "domain": "equinix.com",
     "src": "/logos/equinix.png"
@@ -1786,18 +978,6 @@
   "ericsson": {
     "domain": "ericsson.com",
     "src": "/logos/ericsson.png"
-  },
-  "everfox": {
-    "domain": "everfox.com",
-    "src": "/logos/everfox.png"
-  },
-  "evonik": {
-    "domain": "evonik.com",
-    "src": "/logos/evonik.png"
-  },
-  "excelitas-technologies": {
-    "domain": "excelitas.com",
-    "src": "/logos/excelitas-technologies.jpg"
   },
   "excelsior-energy-capital": {
     "domain": "excelsiorcapital.com",
@@ -1807,18 +987,6 @@
     "domain": "exiger.com",
     "src": "/logos/exiger.png"
   },
-  "experian-north-america": {
-    "domain": "experian.com",
-    "src": "/logos/experian-north-america.png"
-  },
-  "expression": {
-    "domain": "expressionsvinyl.com",
-    "src": "/logos/expression.png"
-  },
-  "falconx": {
-    "domain": "falconx.az",
-    "src": "/logos/falconx.png"
-  },
   "fanuc-america": {
     "domain": "fanucamerica.com",
     "src": "/logos/fanuc-america.png"
@@ -1826,10 +994,6 @@
   "fathom": {
     "domain": "fathomevents.com",
     "src": "/logos/fathom.jpg"
-  },
-  "federated-hermes": {
-    "domain": "federatedhermes.com",
-    "src": "/logos/federated-hermes.png"
   },
   "federation-of-state-medical-boards": {
     "domain": "fsmb.org",
@@ -1847,17 +1011,9 @@
     "domain": "fiberbroadband.org",
     "src": "/logos/fiber-broadband-association.png"
   },
-  "fidelity-investments": {
-    "domain": "fidelity.com",
-    "src": "/logos/fidelity-investments.png"
-  },
   "figma": {
     "domain": "figma.com",
     "src": "/logos/figma.png"
-  },
-  "financial-services-forum": {
-    "domain": "fsforum.com",
-    "src": "/logos/financial-services-forum.png"
   },
   "financial-technology-association": {
     "domain": "ftassociation.org",
@@ -1866,10 +1022,6 @@
   "finch-ai": {
     "domain": "finchai.com",
     "src": "/logos/finch-ai.png"
-  },
-  "first-global-technology": {
-    "domain": "firstglobalsec.com",
-    "src": "/logos/first-global-technology.png"
   },
   "firstenergy": {
     "domain": "firstenergycorp.com",
@@ -1887,14 +1039,6 @@
     "domain": "flagshippioneering.com",
     "src": "/logos/flagship-pioneering.png"
   },
-  "flexa": {
-    "domain": "flexa.network",
-    "src": "/logos/flexa.png"
-  },
-  "flextech": {
-    "domain": "flextech.com.py",
-    "src": "/logos/flextech.png"
-  },
   "florida-atlantic-university": {
     "domain": "fau.edu",
     "src": "/logos/florida-atlantic-university.png"
@@ -1907,41 +1051,13 @@
     "domain": "floridapoly.edu",
     "src": "/logos/florida-polytechnic-university.png"
   },
-  "florida-state-university": {
-    "domain": "fsu.edu",
-    "src": "/logos/florida-state-university.png"
-  },
-  "fluence-energy": {
-    "domain": "fluenceenergy.com",
-    "src": "/logos/fluence-energy.png"
-  },
-  "food-water-watch": {
-    "domain": "foodandwaterwatch.org",
-    "src": "/logos/food-water-watch.png"
-  },
-  "ford-motor": {
-    "domain": "ford.com",
-    "src": "/logos/ford-motor.jpg"
-  },
-  "ford-motor-company": {
-    "domain": "fordfund.org",
-    "src": "/logos/ford-motor-company.png"
-  },
   "forescout-technologies": {
     "domain": "forescout.com",
     "src": "/logos/forescout-technologies.png"
   },
-  "forge-institute": {
-    "domain": "forge.institute",
-    "src": "/logos/forge-institute.png"
-  },
   "fortinet": {
     "domain": "fortinet.com",
     "src": "/logos/fortinet.png"
-  },
-  "fortress-information-security": {
-    "domain": "fortressinfosec.com",
-    "src": "/logos/fortress-information-security.png"
   },
   "foundation-stack-ai": {
     "domain": "foundationstack.com",
@@ -1959,34 +1075,6 @@
     "domain": "fuelcellenergy.com",
     "src": "/logos/fuelcell-energy.png"
   },
-  "fujitsu": {
-    "domain": "fujitsu.com",
-    "src": "/logos/fujitsu.png"
-  },
-  "fulbright-university-vietnam": {
-    "domain": "fulbright.edu.vn",
-    "src": "/logos/fulbright-university-vietnam.png"
-  },
-  "galvanick": {
-    "domain": "galvanick.com",
-    "src": "/logos/galvanick.png"
-  },
-  "galveston-wharves": {
-    "domain": "portofgalveston.com",
-    "src": "/logos/galveston-wharves.png"
-  },
-  "garmin-international": {
-    "domain": "garmin.com",
-    "src": "/logos/garmin-international.png"
-  },
-  "garrett-motion": {
-    "domain": "garrettmotion.com",
-    "src": "/logos/garrett-motion.png"
-  },
-  "garrison-fathom": {
-    "domain": "garrisonfathom.com",
-    "src": "/logos/garrison-fathom.png"
-  },
   "gartner": {
     "domain": "gartner.com",
     "src": "/logos/gartner.png"
@@ -2003,10 +1091,6 @@
     "domain": "gevernova.com",
     "src": "/logos/ge-vernova-international.png"
   },
-  "gemini": {
-    "domain": "gemini.com",
-    "src": "/logos/gemini.png"
-  },
   "geminus-ai": {
     "domain": "geminus.ai",
     "src": "/logos/geminus-ai.png"
@@ -2019,17 +1103,9 @@
     "domain": "generalcatalyst.com",
     "src": "/logos/general-catalyst.png"
   },
-  "general-dynamics": {
-    "domain": "gd.com",
-    "src": "/logos/general-dynamics.png"
-  },
   "general-motors": {
     "domain": "gm.com",
     "src": "/logos/general-motors.png"
-  },
-  "geneva-college": {
-    "domain": "geneva.edu",
-    "src": "/logos/geneva-college.png"
   },
   "getty-images": {
     "domain": "gettyimages.com",
@@ -2039,41 +1115,13 @@
     "domain": "globalpaymentsinc.com",
     "src": "/logos/global-payments.jpg"
   },
-  "global-shield": {
-    "domain": "globalshield.com.mx",
-    "src": "/logos/global-shield.png"
-  },
   "global-witness": {
     "domain": "globalwitness.org",
     "src": "/logos/global-witness.png"
   },
-  "globalfoundries": {
-    "domain": "gf.com",
-    "src": "/logos/globalfoundries.png"
-  },
-  "gm-sectec": {
-    "domain": "gmsectec.com",
-    "src": "/logos/gm-sectec.png"
-  },
   "godaddy": {
     "domain": "godaddy.com",
     "src": "/logos/godaddy.png"
-  },
-  "gogo": {
-    "domain": "gogoair.com",
-    "src": "/logos/gogo.png"
-  },
-  "goldbelt": {
-    "domain": "goldbelthistory.com",
-    "src": "/logos/goldbelt.png"
-  },
-  "goldman-sachs-group": {
-    "domain": "goldmansachs.com",
-    "src": "/logos/goldman-sachs-group.png"
-  },
-  "gonzaga-university": {
-    "domain": "gonzaga.edu",
-    "src": "/logos/gonzaga-university.png"
   },
   "goodleap": {
     "domain": "goodleap.com",
@@ -2091,57 +1139,21 @@
     "domain": "govly.com",
     "src": "/logos/govly.png"
   },
-  "gpa-midstream-association": {
-    "domain": "gpamidstream.org",
-    "src": "/logos/gpa-midstream-association.png"
-  },
-  "gps-innovation-alliance": {
-    "domain": "gpsalliance.org",
-    "src": "/logos/gps-innovation-alliance.jpg"
-  },
   "grand-canyon-university": {
     "domain": "gcu.edu",
     "src": "/logos/grand-canyon-university.png"
-  },
-  "granite-telecommunications": {
-    "domain": "granitetelecommunications.com.au",
-    "src": "/logos/granite-telecommunications.png"
   },
   "gray-media": {
     "domain": "graymediagroup.com",
     "src": "/logos/gray-media.png"
   },
-  "gray-space-strategies": {
-    "domain": "grayspacestrategies.com",
-    "src": "/logos/gray-space-strategies.png"
-  },
-  "grayscale-investments": {
-    "domain": "grayscale.com",
-    "src": "/logos/grayscale-investments.png"
-  },
-  "greater-baltimore-committee": {
-    "domain": "gbc.org",
-    "src": "/logos/greater-baltimore-committee.png"
-  },
   "greater-new-york-hospital-association": {
     "domain": "gnyha.org",
     "src": "/logos/greater-new-york-hospital-association.jpg"
   },
-  "greater-pittsburgh-chamber-of-commerce": {
-    "domain": "greaterpittsburghchamberofcommerce.com",
-    "src": "/logos/greater-pittsburgh-chamber-of-commerce.png"
-  },
-  "greater-spokane": {
-    "domain": "greaterspokane.org",
-    "src": "/logos/greater-spokane.png"
-  },
   "grid-raster": {
     "domain": "gridraster.com",
     "src": "/logos/grid-raster.jpg"
-  },
-  "griffiss-institute": {
-    "domain": "griffissinstitute.org",
-    "src": "/logos/griffiss-institute.png"
   },
   "grindr": {
     "domain": "grindr.com",
@@ -2167,69 +1179,25 @@
     "domain": "gsk.com",
     "src": "/logos/gsk.png"
   },
-  "gts": {
-    "domain": "gtsimulators.com",
-    "src": "/logos/gts.png"
-  },
-  "gxo": {
-    "domain": "gxo.com",
-    "src": "/logos/gxo.png"
-  },
-  "h-r-block": {
-    "domain": "hrblock.com",
-    "src": "/logos/h-r-block.png"
-  },
-  "h2l-solutions": {
-    "domain": "h2lsolutions.com",
-    "src": "/logos/h2l-solutions.png"
-  },
-  "hack-the-box": {
-    "domain": "hackthebox.com",
-    "src": "/logos/hack-the-box.png"
-  },
   "hackensack-meridian-health": {
     "domain": "hackensackmeridianhealth.org",
     "src": "/logos/hackensack-meridian-health.ico"
-  },
-  "hackerone": {
-    "domain": "hackerone.com",
-    "src": "/logos/hackerone.png"
   },
   "hawaiian-airlines": {
     "domain": "hawaiianairlines.com",
     "src": "/logos/hawaiian-airlines.png"
   },
-  "hca": {
-    "domain": "hcaptcha.com",
-    "src": "/logos/hca.png"
-  },
   "hca-healthcare": {
     "domain": "hcahealthcare.com",
     "src": "/logos/hca-healthcare.png"
-  },
-  "health-industry-distributors-association": {
-    "domain": "hida.org",
-    "src": "/logos/health-industry-distributors-association.png"
   },
   "health-innovation-alliance": {
     "domain": "health-innovation.org",
     "src": "/logos/health-innovation-alliance.png"
   },
-  "healthcare-business-management-assoc": {
-    "domain": "hbma.org",
-    "src": "/logos/healthcare-business-management-assoc.png"
-  },
   "healthcare-leadership-council": {
     "domain": "hlc.org",
     "src": "/logos/healthcare-leadership-council.png"
-  },
-  "healthconnect-networks": {
-    "domain": "healthconnectnetworks.com",
-    "src": "/logos/healthconnect-networks.png"
-  },
-  "healthy-markets-association": {
-    "domain": "healthymarkets.org",
-    "src": "/logos/healthy-markets-association.jpg"
   },
   "hearst": {
     "domain": "hearst.com",
@@ -2251,21 +1219,9 @@
     "domain": "highlanddigital.com",
     "src": "/logos/highland-digital.png"
   },
-  "highline": {
-    "domain": "highline.co",
-    "src": "/logos/highline.png"
-  },
   "highmark": {
     "domain": "highmark.com",
     "src": "/logos/highmark.jpg"
-  },
-  "hilliary-communications": {
-    "domain": "hilliary.com",
-    "src": "/logos/hilliary-communications.png"
-  },
-  "hilltop-holdings": {
-    "domain": "hilltop-holdings.com",
-    "src": "/logos/hilltop-holdings.png"
   },
   "hims-hers-health": {
     "domain": "hims.com",
@@ -2275,21 +1231,9 @@
     "domain": "hitachi.com",
     "src": "/logos/hitachi.png"
   },
-  "hitachi-energy-usa": {
-    "domain": "hitachienergy.com",
-    "src": "/logos/hitachi-energy-usa.png"
-  },
-  "hoh-tribe": {
-    "domain": "hohtribe-nsn.org",
-    "src": "/logos/hoh-tribe.png"
-  },
   "hologic": {
     "domain": "hologic.com",
     "src": "/logos/hologic.png"
-  },
-  "holon-us": {
-    "domain": "holonus.io",
-    "src": "/logos/holon-us.png"
   },
   "hopskipdrive": {
     "domain": "hopskipdrive.com",
@@ -2298,14 +1242,6 @@
   "horizon-blue-cross-blue-shield-of-new-jersey": {
     "domain": "horizonblue.com",
     "src": "/logos/horizon-blue-cross-blue-shield-of-new-jersey.png"
-  },
-  "horizon3-ai": {
-    "domain": "horizon3.ai",
-    "src": "/logos/horizon3-ai.png"
-  },
-  "hotwire-communications": {
-    "domain": "gethotwired.com",
-    "src": "/logos/hotwire-communications.png"
   },
   "hp-inc": {
     "domain": "hp.com",
@@ -2323,17 +1259,9 @@
     "domain": "humansfirst.club",
     "src": "/logos/humans-first.png"
   },
-  "hyperion-technologies": {
-    "domain": "hyperiontechllc.com",
-    "src": "/logos/hyperion-technologies.png"
-  },
   "hyperscience": {
     "domain": "hyperscience.com",
     "src": "/logos/hyperscience.png"
-  },
-  "i-d-i-l-l-global-services": {
-    "domain": "idillglobalservices.net",
-    "src": "/logos/i-d-i-l-l-global-services.png"
   },
   "iac": {
     "domain": "iacc.cl",
@@ -2351,25 +1279,9 @@
     "domain": "id.me",
     "src": "/logos/id-me.png"
   },
-  "idaho-scientific": {
-    "domain": "idahoscientific.com",
-    "src": "/logos/idaho-scientific.png"
-  },
-  "idm-companies": {
-    "domain": "idmcompanies.com",
-    "src": "/logos/idm-companies.png"
-  },
-  "idt": {
-    "domain": "idtech.com",
-    "src": "/logos/idt.png"
-  },
   "iheartmedia": {
     "domain": "iheartmedia.com",
     "src": "/logos/iheartmedia.png"
-  },
-  "illinois-association-of-school-boards": {
-    "domain": "iasb.com",
-    "src": "/logos/illinois-association-of-school-boards.png"
   },
   "illumina": {
     "domain": "illumina.com",
@@ -2383,10 +1295,6 @@
     "domain": "imbuewellbeing.com",
     "src": "/logos/imbue.png"
   },
-  "imprivata": {
-    "domain": "imprivata.com",
-    "src": "/logos/imprivata.png"
-  },
   "incompas": {
     "domain": "incompas.com",
     "src": "/logos/incompas.png"
@@ -2394,10 +1302,6 @@
   "indeed": {
     "domain": "indeed.com",
     "src": "/logos/indeed.png"
-  },
-  "independent-bankers-association-of-texas": {
-    "domain": "ibat.org",
-    "src": "/logos/independent-bankers-association-of-texas.png"
   },
   "indiana-chamber-of-commerce": {
     "domain": "indianachamber.com",
@@ -2407,17 +1311,9 @@
     "domain": "iu.edu",
     "src": "/logos/indiana-university.png"
   },
-  "industrial-defender": {
-    "domain": "industrialdefender.com",
-    "src": "/logos/industrial-defender.png"
-  },
   "infineon-technologies-americas": {
     "domain": "infineon.com",
     "src": "/logos/infineon-technologies-americas.png"
-  },
-  "infinera": {
-    "domain": "infinera.com",
-    "src": "/logos/infinera.png"
   },
   "information-technology-industry-council-iti": {
     "domain": "itic.org",
@@ -2431,25 +1327,9 @@
     "domain": "infosys.com",
     "src": "/logos/infosys.png"
   },
-  "injective": {
-    "domain": "injective.com",
-    "src": "/logos/injective.png"
-  },
-  "injective-labs": {
-    "domain": "injectivelabs.org",
-    "src": "/logos/injective-labs.png"
-  },
-  "inkit": {
-    "domain": "inkit.com",
-    "src": "/logos/inkit.png"
-  },
   "innovaccer": {
     "domain": "innovaccer.com",
     "src": "/logos/innovaccer.png"
-  },
-  "innovas": {
-    "domain": "innovasport.com",
-    "src": "/logos/innovas.png"
   },
   "insights-association": {
     "domain": "insightsassociation.org",
@@ -2458,10 +1338,6 @@
   "inspiritec": {
     "domain": "inspiritec.org",
     "src": "/logos/inspiritec.png"
-  },
-  "institute-of-makers-of-explosives": {
-    "domain": "ime.org",
-    "src": "/logos/institute-of-makers-of-explosives.png"
   },
   "insulet": {
     "domain": "insulet.com",
@@ -2478,18 +1354,6 @@
   "interdigital": {
     "domain": "interdigital.com",
     "src": "/logos/interdigital.png"
-  },
-  "intermountain-health": {
-    "domain": "intermountainhealthcare.org",
-    "src": "/logos/intermountain-health.jpg"
-  },
-  "international-association-of-fire-chiefs": {
-    "domain": "iafc.org",
-    "src": "/logos/international-association-of-fire-chiefs.png"
-  },
-  "international-association-of-movers": {
-    "domain": "iamovers.org",
-    "src": "/logos/international-association-of-movers.png"
   },
   "international-brotherhood-of-electrical-workers": {
     "domain": "ibew.org",
@@ -2511,17 +1375,9 @@
     "domain": "intersystems.com",
     "src": "/logos/intersystems.png"
   },
-  "intrusion": {
-    "domain": "intrusion.com",
-    "src": "/logos/intrusion.png"
-  },
   "intuit": {
     "domain": "intuit.com",
     "src": "/logos/intuit.png"
-  },
-  "invesco": {
-    "domain": "invesco.com",
-    "src": "/logos/invesco.png"
   },
   "investment-adviser-association": {
     "domain": "investmentadviser.org",
@@ -2535,10 +1391,6 @@
     "domain": "iproov.com",
     "src": "/logos/iproov.png"
   },
-  "iqe": {
-    "domain": "iqeq.com",
-    "src": "/logos/iqe.png"
-  },
   "iraq-and-afghanistan-veterans-of-america": {
     "domain": "iava.org",
     "src": "/logos/iraq-and-afghanistan-veterans-of-america.png"
@@ -2551,10 +1403,6 @@
     "domain": "issueone.org",
     "src": "/logos/issue-one.jpg"
   },
-  "itc-holdings": {
-    "domain": "itc-holdings.com",
-    "src": "/logos/itc-holdings.png"
-  },
   "ivanti": {
     "domain": "ivanti.com",
     "src": "/logos/ivanti.png"
@@ -2563,41 +1411,17 @@
     "domain": "jstreetcompanies.com",
     "src": "/logos/j-street.png"
   },
-  "jacobs-solutions": {
-    "domain": "jacobssolutions.com",
-    "src": "/logos/jacobs-solutions.png"
-  },
   "january-technologies": {
     "domain": "januarymusic.com",
     "src": "/logos/january-technologies.png"
-  },
-  "je-dunn-construction": {
-    "domain": "jedunn.com",
-    "src": "/logos/je-dunn-construction.png"
   },
   "jewish-federations-of-north-america": {
     "domain": "jewishfederations.org",
     "src": "/logos/jewish-federations-of-north-america.png"
   },
-  "jma-wireless": {
-    "domain": "jmawireless.com",
-    "src": "/logos/jma-wireless.png"
-  },
   "johnson-johnson-services": {
     "domain": "jnj.com",
     "src": "/logos/johnson-johnson-services.png"
-  },
-  "jordan-valley-water-conservancy-district": {
-    "domain": "jvwcd.org",
-    "src": "/logos/jordan-valley-water-conservancy-district.png"
-  },
-  "jp-morgan-chase": {
-    "domain": "jpmorganchase.com",
-    "src": "/logos/jp-morgan-chase.jpg"
-  },
-  "jpmorgan-chase": {
-    "domain": "jpmorganchase.com",
-    "src": "/logos/jpmorgan-chase.jpg"
   },
   "jpmorgan-chase-holdings": {
     "domain": "jpmorganchasecc.com",
@@ -2607,18 +1431,6 @@
     "domain": "jrcisi.com",
     "src": "/logos/jrc-integrated-systems.png"
   },
-  "jump-crypto": {
-    "domain": "jumpcrypto.com",
-    "src": "/logos/jump-crypto.png"
-  },
-  "juvare": {
-    "domain": "juvare.com",
-    "src": "/logos/juvare.png"
-  },
-  "kansas-department-of-commerce": {
-    "domain": "kansascommerce.gov",
-    "src": "/logos/kansas-department-of-commerce.png"
-  },
   "keeper-security": {
     "domain": "keepersecurity.com",
     "src": "/logos/keeper-security.png"
@@ -2627,17 +1439,9 @@
     "domain": "kerry.com",
     "src": "/logos/kerry.png"
   },
-  "keycorp": {
-    "domain": "keycorpmultimedia.com",
-    "src": "/logos/keycorp.png"
-  },
   "keysight-technologies": {
     "domain": "keysight.com",
     "src": "/logos/keysight-technologies.png"
-  },
-  "kiln-usa": {
-    "domain": "kilnllc.com",
-    "src": "/logos/kiln-usa.png"
   },
   "kla-corporation": {
     "domain": "kla.com",
@@ -2647,65 +1451,17 @@
     "domain": "klarna.com",
     "src": "/logos/klarna.png"
   },
-  "knectiq": {
-    "domain": "knectiq.com",
-    "src": "/logos/knectiq.png"
-  },
-  "knowledge-services": {
-    "domain": "knowledgeservices.com",
-    "src": "/logos/knowledge-services.png"
-  },
-  "knoxville-utilities-board": {
-    "domain": "kub.org",
-    "src": "/logos/knoxville-utilities-board.png"
-  },
-  "koch-government-affairs": {
-    "domain": "kochind.com",
-    "src": "/logos/koch-government-affairs.png"
-  },
-  "kodex": {
-    "domain": "kodex.fr",
-    "src": "/logos/kodex.png"
-  },
-  "kraken-payward": {
-    "domain": "kraken.com",
-    "src": "/logos/kraken-payward.png"
-  },
   "kroger": {
     "domain": "kroger.com",
     "src": "/logos/kroger.jpg"
-  },
-  "kucoin": {
-    "domain": "kucoin.com",
-    "src": "/logos/kucoin.png"
   },
   "kyndryl": {
     "domain": "kyndryl.com",
     "src": "/logos/kyndryl.png"
   },
-  "kyocera-international": {
-    "domain": "kyocera.com",
-    "src": "/logos/kyocera-international.png"
-  },
-  "lam-research": {
-    "domain": "lamresearch.com",
-    "src": "/logos/lam-research.png"
-  },
   "lambda": {
     "domain": "lambdalabs.com",
     "src": "/logos/lambda.png"
-  },
-  "land-o-lakes": {
-    "domain": "landolakes.com",
-    "src": "/logos/land-o-lakes.png"
-  },
-  "las-vegas-valley-water-district": {
-    "domain": "lvvwd.com",
-    "src": "/logos/las-vegas-valley-water-district.png"
-  },
-  "lattice-semiconductor": {
-    "domain": "latticesemi.com",
-    "src": "/logos/lattice-semiconductor.png"
   },
   "lawyers-committee-for-civil-rights-under-law": {
     "domain": "lawyerscommittee.org",
@@ -2722,18 +1478,6 @@
   "league-of-conservation-voters": {
     "domain": "lcv.org",
     "src": "/logos/league-of-conservation-voters.jpg"
-  },
-  "league-of-southeastern-credit-unions": {
-    "domain": "lscu.coop",
-    "src": "/logos/league-of-southeastern-credit-unions.png"
-  },
-  "learning-alliance": {
-    "domain": "mylearningalliance.com",
-    "src": "/logos/learning-alliance.png"
-  },
-  "ledger": {
-    "domain": "ledger.com",
-    "src": "/logos/ledger.png"
   },
   "lehigh-university": {
     "domain": "lehigh.edu",
@@ -2755,25 +1499,9 @@
     "domain": "lg.com",
     "src": "/logos/lg-electronics.png"
   },
-  "liberty-media": {
-    "domain": "libertymedia.com",
-    "src": "/logos/liberty-media.png"
-  },
-  "liberty-mutual": {
-    "domain": "libertymutual.com",
-    "src": "/logos/liberty-mutual.png"
-  },
-  "liberty-mutual-group": {
-    "domain": "libertymutualgroup.com",
-    "src": "/logos/liberty-mutual-group.png"
-  },
   "lifeline-data-centers": {
     "domain": "lifelinedatacenters.com",
     "src": "/logos/lifeline-data-centers.png"
-  },
-  "ligado-networks": {
-    "domain": "ligado.com",
-    "src": "/logos/ligado-networks.png"
   },
   "lilt": {
     "domain": "lilt.com",
@@ -2783,29 +1511,9 @@
     "domain": "lincolnfinancial.com",
     "src": "/logos/lincoln-national.png"
   },
-  "linde": {
-    "domain": "lindedirect.com",
-    "src": "/logos/linde.png"
-  },
   "linkedin": {
     "domain": "linkedin.com",
     "src": "/logos/linkedin.png"
-  },
-  "liquid-energy-pipeline-association": {
-    "domain": "liquidenergypipelines.org",
-    "src": "/logos/liquid-energy-pipeline-association.png"
-  },
-  "live-oak-bank": {
-    "domain": "liveoakbank.com",
-    "src": "/logos/live-oak-bank.png"
-  },
-  "lmax": {
-    "domain": "lmax.de",
-    "src": "/logos/lmax.jpg"
-  },
-  "lockheed-martin": {
-    "domain": "lockheedmartin.com",
-    "src": "/logos/lockheed-martin.ico"
   },
   "london-stock-exchange": {
     "domain": "londonstockexchange.com",
@@ -2815,61 +1523,17 @@
     "domain": "lseg.com",
     "src": "/logos/london-stock-exchange-group.png"
   },
-  "los-angeles-county-sanitation-district": {
-    "domain": "lacsd.org",
-    "src": "/logos/los-angeles-county-sanitation-district.png"
-  },
-  "lpl-financial": {
-    "domain": "lpl.com",
-    "src": "/logos/lpl-financial.png"
-  },
   "lumen-technologies": {
     "domain": "lumen.com",
     "src": "/logos/lumen-technologies.png"
-  },
-  "luxium-solutions": {
-    "domain": "luxiumsolutions.com",
-    "src": "/logos/luxium-solutions.png"
-  },
-  "lyft": {
-    "domain": "lyft.com",
-    "src": "/logos/lyft.png"
   },
   "lytx": {
     "domain": "lytx.com",
     "src": "/logos/lytx.png"
   },
-  "m-t-bank": {
-    "domain": "mtb.com",
-    "src": "/logos/m-t-bank.png"
-  },
-  "mainspring-energy": {
-    "domain": "mainspringenergy.com",
-    "src": "/logos/mainspring-energy.png"
-  },
   "major-county-sheriffs-of-america": {
     "domain": "mcsheriffs.com",
     "src": "/logos/major-county-sheriffs-of-america.png"
-  },
-  "makah-tribe": {
-    "domain": "makah.com",
-    "src": "/logos/makah-tribe.jpg"
-  },
-  "manifest-cyber": {
-    "domain": "manifestcyber.com",
-    "src": "/logos/manifest-cyber.png"
-  },
-  "mantech-international": {
-    "domain": "mantech.com",
-    "src": "/logos/mantech-international.png"
-  },
-  "marsh-mclennan": {
-    "domain": "marshmclennan.com",
-    "src": "/logos/marsh-mclennan.png"
-  },
-  "marsh-mclennan-companies": {
-    "domain": "marsh.org",
-    "src": "/logos/marsh-mclennan-companies.png"
   },
   "marvell-technology": {
     "domain": "marvell.com",
@@ -2882,10 +1546,6 @@
   "massachusetts-institute-of-technology": {
     "domain": "mit.edu",
     "src": "/logos/massachusetts-institute-of-technology.png"
-  },
-  "mastec": {
-    "domain": "mastec.com",
-    "src": "/logos/mastec.png"
   },
   "mattel": {
     "domain": "mattel.com",
@@ -2915,26 +1575,6 @@
     "domain": "mercari.com",
     "src": "/logos/mercari.png"
   },
-  "merced-irrigation-district": {
-    "domain": "mercedid.org",
-    "src": "/logos/merced-irrigation-district.png"
-  },
-  "mercer-engineering-research-center": {
-    "domain": "merc-mercer.org",
-    "src": "/logos/mercer-engineering-research-center.png"
-  },
-  "merlin-international": {
-    "domain": "merlininternational.co.uk",
-    "src": "/logos/merlin-international.jpg"
-  },
-  "mesa-water-district": {
-    "domain": "mesawater.org",
-    "src": "/logos/mesa-water-district.png"
-  },
-  "messer": {
-    "domain": "messermeister.com",
-    "src": "/logos/messer.png"
-  },
   "meta-platforms": {
     "domain": "meta.com",
     "src": "/logos/meta-platforms.jpg"
@@ -2943,93 +1583,13 @@
     "domain": "metlife.com",
     "src": "/logos/metlife-group.png"
   },
-  "metrika": {
-    "domain": "metrika.com",
-    "src": "/logos/metrika.png"
-  },
-  "mgm-resorts": {
-    "domain": "mgmresorts.com",
-    "src": "/logos/mgm-resorts.png"
-  },
-  "mgm-resorts-international": {
-    "domain": "mgmresorts.com",
-    "src": "/logos/mgm-resorts-international.png"
-  },
-  "michigan-works-association": {
-    "domain": "michiganworks.org",
-    "src": "/logos/michigan-works-association.png"
-  },
-  "micron": {
-    "domain": "micron.com",
-    "src": "/logos/micron.png"
-  },
-  "micron-technologies": {
-    "domain": "micronti.com",
-    "src": "/logos/micron-technologies.png"
-  },
-  "micron-technology": {
-    "domain": "micron.com",
-    "src": "/logos/micron-technology.png"
-  },
   "microsoft": {
     "domain": "microsoft.com",
     "src": "/logos/microsoft.png"
   },
-  "middle-tennessee-electric": {
-    "domain": "mte.com",
-    "src": "/logos/middle-tennessee-electric.png"
-  },
-  "midwest-urban-strategies": {
-    "domain": "midwesturbanstrategies.com",
-    "src": "/logos/midwest-urban-strategies.jpg"
-  },
-  "missionsquare-retirement": {
-    "domain": "missionsq.org",
-    "src": "/logos/missionsquare-retirement.png"
-  },
-  "moca-financial": {
-    "domain": "mocapay.com",
-    "src": "/logos/moca-financial.png"
-  },
-  "mode-mobile": {
-    "domain": "modemobile.com",
-    "src": "/logos/mode-mobile.png"
-  },
-  "modern-treasury": {
-    "domain": "moderntreasury.com",
-    "src": "/logos/modern-treasury.png"
-  },
-  "monarch-information-security-consulting": {
-    "domain": "monarchisc.com",
-    "src": "/logos/monarch-information-security-consulting.png"
-  },
-  "moneygram-international": {
-    "domain": "moneygram.com",
-    "src": "/logos/moneygram-international.png"
-  },
-  "montana-state-university": {
-    "domain": "montana.edu",
-    "src": "/logos/montana-state-university.png"
-  },
-  "montreat-college": {
-    "domain": "montreatcavaliers.com",
-    "src": "/logos/montreat-college.png"
-  },
   "moody-s": {
     "domain": "moodys.com",
     "src": "/logos/moody-s.png"
-  },
-  "moog": {
-    "domain": "moog.com",
-    "src": "/logos/moog.png"
-  },
-  "moonpay-usa": {
-    "domain": "moonpay.com",
-    "src": "/logos/moonpay-usa.png"
-  },
-  "morgan-stanley-co": {
-    "domain": "morganstanley.com",
-    "src": "/logos/morgan-stanley-co.jpg"
   },
   "mortgage-bankers-association": {
     "domain": "mba.org",
@@ -3038,14 +1598,6 @@
   "motion-picture-association": {
     "domain": "motionpictures.org",
     "src": "/logos/motion-picture-association.png"
-  },
-  "motorcycle-industry-council": {
-    "domain": "mic.org",
-    "src": "/logos/motorcycle-industry-council.png"
-  },
-  "motorcycle-riders-foundation": {
-    "domain": "mrf.org",
-    "src": "/logos/motorcycle-riders-foundation.jpg"
   },
   "motorola-solutions": {
     "domain": "motorolasolutions.com",
@@ -3071,22 +1623,6 @@
     "domain": "bigmusculo.com",
     "src": "/logos/musculo.jpg"
   },
-  "mysten-labs": {
-    "domain": "mystenlabs.com",
-    "src": "/logos/mysten-labs.png"
-  },
-  "nalco": {
-    "domain": "nalcompany.com",
-    "src": "/logos/nalco.png"
-  },
-  "nana-regional": {
-    "domain": "nana.com",
-    "src": "/logos/nana-regional.png"
-  },
-  "nareit": {
-    "domain": "reit.com",
-    "src": "/logos/nareit.png"
-  },
   "nasdaq": {
     "domain": "nasdaq.com",
     "src": "/logos/nasdaq.png"
@@ -3098,10 +1634,6 @@
   "national-association-of-broadcasters": {
     "domain": "nab.org",
     "src": "/logos/national-association-of-broadcasters.png"
-  },
-  "national-association-of-clean-water-agencies": {
-    "domain": "nacwa.org",
-    "src": "/logos/national-association-of-clean-water-agencies.png"
   },
   "national-association-of-manufacturers": {
     "domain": "nam.org",
@@ -3119,22 +1651,6 @@
     "domain": "socialworkers.org",
     "src": "/logos/national-association-of-social-workers.png"
   },
-  "national-association-of-surety-bond-producers": {
-    "domain": "nasbp.org",
-    "src": "/logos/national-association-of-surety-bond-producers.png"
-  },
-  "national-association-of-water-companies": {
-    "domain": "nawc.org",
-    "src": "/logos/national-association-of-water-companies.png"
-  },
-  "national-automobile-dealers-association": {
-    "domain": "nada.org",
-    "src": "/logos/national-automobile-dealers-association.png"
-  },
-  "national-council-of-teachers-of-mathematics": {
-    "domain": "nctm.org",
-    "src": "/logos/national-council-of-teachers-of-mathematics.png"
-  },
   "national-court-reporters-association": {
     "domain": "ncra.org",
     "src": "/logos/national-court-reporters-association.png"
@@ -3147,29 +1663,9 @@
     "domain": "nationalfairhousing.org",
     "src": "/logos/national-fair-housing-alliance.jpg"
   },
-  "national-federation-of-the-blind": {
-    "domain": "nfb.org",
-    "src": "/logos/national-federation-of-the-blind.png"
-  },
-  "national-football-league": {
-    "domain": "nfl.is",
-    "src": "/logos/national-football-league.png"
-  },
-  "national-fuel-gas": {
-    "domain": "nationalfuel.com",
-    "src": "/logos/national-fuel-gas.png"
-  },
   "national-grid": {
     "domain": "nationalgridus.com",
     "src": "/logos/national-grid.png"
-  },
-  "national-lifeline-association": {
-    "domain": "nalalifeline.org",
-    "src": "/logos/national-lifeline-association.png"
-  },
-  "national-marine-manufacturers-association": {
-    "domain": "nmma.org",
-    "src": "/logos/national-marine-manufacturers-association.png"
   },
   "national-multifamily-housing-council": {
     "domain": "nmhc.org",
@@ -3191,21 +1687,9 @@
     "domain": "nrf.com",
     "src": "/logos/national-retail-federation.png"
   },
-  "national-rural-water-association": {
-    "domain": "nrwa.org",
-    "src": "/logos/national-rural-water-association.png"
-  },
-  "national-safety-council": {
-    "domain": "nsc.org",
-    "src": "/logos/national-safety-council.png"
-  },
   "national-taxpayers-union": {
     "domain": "ntu.org",
     "src": "/logos/national-taxpayers-union.png"
-  },
-  "national-technology-security-coalition": {
-    "domain": "ntsc.org",
-    "src": "/logos/national-technology-security-coalition.png"
   },
   "national-treasury-employees-union": {
     "domain": "nteu.org",
@@ -3215,10 +1699,6 @@
     "domain": "nvca.org",
     "src": "/logos/national-venture-capital-association-nvca.png"
   },
-  "national-volunteer-fire-council": {
-    "domain": "nvfc.org",
-    "src": "/logos/national-volunteer-fire-council.png"
-  },
   "national-women-s-law-center-action-fund": {
     "domain": "nwlcactionfund.org",
     "src": "/logos/national-women-s-law-center-action-fund.jpg"
@@ -3227,25 +1707,9 @@
     "domain": "navarrekayakfishing.com",
     "src": "/logos/nava.jpg"
   },
-  "navitas-semiconductor": {
-    "domain": "navitassemi.com",
-    "src": "/logos/navitas-semiconductor.png"
-  },
   "ncta-the-internet-television-association": {
     "domain": "ncta.com",
     "src": "/logos/ncta-the-internet-television-association.png"
-  },
-  "nebius-group-n-v": {
-    "domain": "nebius.com",
-    "src": "/logos/nebius-group-n-v.png"
-  },
-  "nelnet": {
-    "domain": "nelnet.com",
-    "src": "/logos/nelnet.png"
-  },
-  "netcentrics": {
-    "domain": "netcentrics.com",
-    "src": "/logos/netcentrics.png"
   },
   "netchoice": {
     "domain": "netchoice.org",
@@ -3254,10 +1718,6 @@
   "netflix": {
     "domain": "netflix.com",
     "src": "/logos/netflix.png"
-  },
-  "netgear": {
-    "domain": "netgear.com",
-    "src": "/logos/netgear.png"
   },
   "netlist": {
     "domain": "netlist.com",
@@ -3271,10 +1731,6 @@
     "domain": "networksolutions.com",
     "src": "/logos/network.png"
   },
-  "network-perception": {
-    "domain": "network-perception.com",
-    "src": "/logos/network-perception.jpg"
-  },
   "neuroflow": {
     "domain": "neuroflow.com",
     "src": "/logos/neuroflow.png"
@@ -3283,53 +1739,17 @@
     "domain": "nevada.edu",
     "src": "/logos/nevada-system-of-higher-education.png"
   },
-  "new-venture-fund": {
-    "domain": "newventurefund.org",
-    "src": "/logos/new-venture-fund.png"
-  },
-  "new-york-bankers-association": {
-    "domain": "nyba.com",
-    "src": "/logos/new-york-bankers-association.png"
-  },
   "new-york-life-insurance": {
     "domain": "newyorklife.com",
     "src": "/logos/new-york-life-insurance.png"
-  },
-  "nexo-ag": {
-    "domain": "nexoagency.com",
-    "src": "/logos/nexo-ag.jpg"
-  },
-  "nexo-capital": {
-    "domain": "nexocapital.com",
-    "src": "/logos/nexo-capital.png"
-  },
-  "nextera-energy": {
-    "domain": "nexteraenergy.com",
-    "src": "/logos/nextera-energy.png"
-  },
-  "nextflex": {
-    "domain": "nextflex.us",
-    "src": "/logos/nextflex.png"
   },
   "nextgen-federal-systems": {
     "domain": "nextgenfed.com",
     "src": "/logos/nextgen-federal-systems.jpg"
   },
-  "nike": {
-    "domain": "nike.com",
-    "src": "/logos/nike.png"
-  },
   "nimbis-services": {
     "domain": "nimbis.services",
     "src": "/logos/nimbis-services.png"
-  },
-  "ninestar-connect": {
-    "domain": "ninestarconnect.com",
-    "src": "/logos/ninestar-connect.png"
-  },
-  "nisource": {
-    "domain": "nisource.com",
-    "src": "/logos/nisource.ico"
   },
   "nissan-north-america": {
     "domain": "nissanusa.com",
@@ -3339,37 +1759,17 @@
     "domain": "nokia.com",
     "src": "/logos/nokia.png"
   },
-  "nomi-health": {
-    "domain": "nomihealth.com",
-    "src": "/logos/nomi-health.png"
-  },
   "north-dakota-state-university": {
     "domain": "ndsu.edu",
     "src": "/logos/north-dakota-state-university.png"
-  },
-  "north-island-ventures": {
-    "domain": "northisland.ventures",
-    "src": "/logos/north-island-ventures.png"
   },
   "northern-arizona-university": {
     "domain": "nau.edu",
     "src": "/logos/northern-arizona-university.png"
   },
-  "northern-trust": {
-    "domain": "northerntrust.com",
-    "src": "/logos/northern-trust.png"
-  },
-  "northrop-grumman": {
-    "domain": "northropgrumman.com",
-    "src": "/logos/northrop-grumman.png"
-  },
   "northwestern-univ": {
     "domain": "northwesternbaja.com",
     "src": "/logos/northwestern-univ.png"
-  },
-  "nouryon": {
-    "domain": "nouryon.com",
-    "src": "/logos/nouryon.png"
   },
   "novartis": {
     "domain": "novartis.com",
@@ -3379,29 +1779,13 @@
     "domain": "nozomi-balloon.com",
     "src": "/logos/nozomi.jpg"
   },
-  "nrg-energy": {
-    "domain": "nrg.com",
-    "src": "/logos/nrg-energy.png"
-  },
   "nscale": {
     "domain": "nscale.io",
     "src": "/logos/nscale.png"
   },
-  "nso": {
-    "domain": "nso.com",
-    "src": "/logos/nso.png"
-  },
-  "ntca-the-rural-broadband-association": {
-    "domain": "ntca.org",
-    "src": "/logos/ntca-the-rural-broadband-association.png"
-  },
   "nuclear-threat-initiative": {
     "domain": "nti.org",
     "src": "/logos/nuclear-threat-initiative.png"
-  },
-  "nuro": {
-    "domain": "nuro.jp",
-    "src": "/logos/nuro.png"
   },
   "nvidia": {
     "domain": "nvidia.com",
@@ -3415,29 +1799,9 @@
     "domain": "oakland.edu",
     "src": "/logos/oakland-university.png"
   },
-  "ocean-conservancy": {
-    "domain": "oceanconservancy.org",
-    "src": "/logos/ocean-conservancy.png"
-  },
   "ochin": {
     "domain": "ochin.org",
     "src": "/logos/ochin.png"
-  },
-  "oge-energy": {
-    "domain": "oge.com",
-    "src": "/logos/oge-energy.png"
-  },
-  "ohio-business-roundtable": {
-    "domain": "ohiobrt.com",
-    "src": "/logos/ohio-business-roundtable.png"
-  },
-  "ohio-chamber-of-commerce": {
-    "domain": "ohiochamber.com",
-    "src": "/logos/ohio-chamber-of-commerce.png"
-  },
-  "ohio-university": {
-    "domain": "ohio-forum.com",
-    "src": "/logos/ohio-university.png"
   },
   "okta": {
     "domain": "okta.com",
@@ -3447,22 +1811,6 @@
     "domain": "odu.edu",
     "src": "/logos/old-dominion-university.png"
   },
-  "old-harbor-native": {
-    "domain": "oldharbornativecorp.com",
-    "src": "/logos/old-harbor-native.png"
-  },
-  "omaha-public-power-district": {
-    "domain": "oppd.com",
-    "src": "/logos/omaha-public-power-district.png"
-  },
-  "omni-federal": {
-    "domain": "omnifederal.com",
-    "src": "/logos/omni-federal.png"
-  },
-  "ondo-finance": {
-    "domain": "ondo.finance",
-    "src": "/logos/ondo-finance.png"
-  },
   "one-federal-solution": {
     "domain": "onefederalsolution.com",
     "src": "/logos/one-federal-solution.jpg"
@@ -3471,29 +1819,13 @@
     "domain": "onestopsystems.com",
     "src": "/logos/one-stop-systems.png"
   },
-  "oneida-indian-nation": {
-    "domain": "oneidaindiannation.com",
-    "src": "/logos/oneida-indian-nation.png"
-  },
-  "online-lenders-alliance": {
-    "domain": "onlinelendersalliance.org",
-    "src": "/logos/online-lenders-alliance.png"
-  },
   "onsemi-on-semiconductor-corporation": {
     "domain": "onsemi.com",
     "src": "/logos/onsemi-on-semiconductor-corporation.png"
   },
-  "ookla": {
-    "domain": "ookla.com",
-    "src": "/logos/ookla.png"
-  },
   "open-ai": {
     "domain": "openai.com",
     "src": "/logos/open-ai.png"
-  },
-  "open-space-institute": {
-    "domain": "openspaceinstitute.org",
-    "src": "/logos/open-space-institute.png"
   },
   "openai": {
     "domain": "openai.com",
@@ -3507,17 +1839,9 @@
     "domain": "operaamerica.org",
     "src": "/logos/opera-america.png"
   },
-  "optimum-communications": {
-    "domain": "optimum.com",
-    "src": "/logos/optimum-communications.png"
-  },
   "oracle": {
     "domain": "oracle.com",
     "src": "/logos/oracle.png"
-  },
-  "oshkosh": {
-    "domain": "oshkoshcorporation.com",
-    "src": "/logos/oshkosh.png"
   },
   "otus": {
     "domain": "otus.com",
@@ -3555,10 +1879,6 @@
     "domain": "paradigm.xyz",
     "src": "/logos/paradigm.png"
   },
-  "paragon-solutions-us": {
-    "domain": "paragonsolutionsus.com",
-    "src": "/logos/paragon-solutions-us.jpg"
-  },
   "parallax-advanced-research": {
     "domain": "parallaxresearch.org",
     "src": "/logos/parallax-advanced-research.png"
@@ -3579,41 +1899,13 @@
     "domain": "parasolcooperative.org",
     "src": "/logos/parasol-cooperative.png"
   },
-  "paric-holdings": {
-    "domain": "pari.com",
-    "src": "/logos/paric-holdings.png"
-  },
-  "particula-group": {
-    "domain": "particula-group.com",
-    "src": "/logos/particula-group.png"
-  },
-  "pascua-yaqui-tribe": {
-    "domain": "pascuayaqui-nsn.gov",
-    "src": "/logos/pascua-yaqui-tribe.png"
-  },
   "path-robotics": {
     "domain": "path-robotics.com",
     "src": "/logos/path-robotics.png"
   },
-  "pathward": {
-    "domain": "pathward.com",
-    "src": "/logos/pathward.png"
-  },
   "paypal": {
     "domain": "paypal.com",
     "src": "/logos/paypal.png"
-  },
-  "pci-security-standards-council": {
-    "domain": "pcisecuritystandards.org",
-    "src": "/logos/pci-security-standards-council.png"
-  },
-  "pembina-pipeline": {
-    "domain": "pembina.com",
-    "src": "/logos/pembina-pipeline.png"
-  },
-  "pennsylvania-farm-bureau": {
-    "domain": "pfb.com",
-    "src": "/logos/pennsylvania-farm-bureau.jpg"
   },
   "people": {
     "domain": "people.com",
@@ -3623,10 +1915,6 @@
     "domain": "pepsico.com",
     "src": "/logos/pepsico.png"
   },
-  "peraton": {
-    "domain": "peraton.com",
-    "src": "/logos/peraton.png"
-  },
   "peregrine-technologies": {
     "domain": "peregrinetechnologies.co.in",
     "src": "/logos/peregrine-technologies.jpg"
@@ -3635,10 +1923,6 @@
     "domain": "personalizedmedicinecoalition.org",
     "src": "/logos/personalized-medicine-coalition.png"
   },
-  "phantom": {
-    "domain": "phantom.app",
-    "src": "/logos/phantom.png"
-  },
   "phoenix-operations": {
     "domain": "phoenix-opsgroup.com",
     "src": "/logos/phoenix-operations.png"
@@ -3646,10 +1930,6 @@
   "phrma": {
     "domain": "phrma.org",
     "src": "/logos/phrma.png"
-  },
-  "pierce-county": {
-    "domain": "piercecountywa.org",
-    "src": "/logos/pierce-county.png"
   },
   "pindrop-security": {
     "domain": "pindropsecurity.com",
@@ -3663,53 +1943,17 @@
     "domain": "pinterest.com",
     "src": "/logos/pinterest.png"
   },
-  "pison-technology": {
-    "domain": "pison.com",
-    "src": "/logos/pison-technology.png"
-  },
   "plaid": {
     "domain": "plaid.com",
     "src": "/logos/plaid.png"
-  },
-  "plp": {
-    "domain": "plpage.net",
-    "src": "/logos/plp.png"
   },
   "polysentry": {
     "domain": "polysentry.com",
     "src": "/logos/polysentry.png"
   },
-  "pony-ai": {
-    "domain": "pony.ai",
-    "src": "/logos/pony-ai.png"
-  },
-  "port-of-seattle": {
-    "domain": "portseattle.org",
-    "src": "/logos/port-of-seattle.ico"
-  },
-  "port-tampa-bay": {
-    "domain": "porttb.com",
-    "src": "/logos/port-tampa-bay.png"
-  },
   "portland-general-electric": {
     "domain": "portlandgeneral.com",
     "src": "/logos/portland-general-electric.png"
-  },
-  "powerex": {
-    "domain": "powerexinc.com",
-    "src": "/logos/powerex.png"
-  },
-  "powersouth-energy-cooperative": {
-    "domain": "powersouth.com",
-    "src": "/logos/powersouth-energy-cooperative.png"
-  },
-  "ppc-broadband": {
-    "domain": "ppc-online.com",
-    "src": "/logos/ppc-broadband.png"
-  },
-  "ppg-industries": {
-    "domain": "ppg.com",
-    "src": "/logos/ppg-industries.png"
   },
   "ppl": {
     "domain": "pplelectric.com",
@@ -3739,10 +1983,6 @@
     "domain": "ppa.com",
     "src": "/logos/professional-photographers-of-america.png"
   },
-  "prologis": {
-    "domain": "prologis.com",
-    "src": "/logos/prologis.jpg"
-  },
   "proofpoint": {
     "domain": "proofpoint.com",
     "src": "/logos/proofpoint.png"
@@ -3767,29 +2007,9 @@
     "domain": "publicdemocracy.io",
     "src": "/logos/public-democracy.png"
   },
-  "public-lands-council": {
-    "domain": "publiclandscouncil.org",
-    "src": "/logos/public-lands-council.png"
-  },
-  "pudgy-penguins": {
-    "domain": "pudgypenguins.com",
-    "src": "/logos/pudgy-penguins.png"
-  },
-  "pueo-business-solutions": {
-    "domain": "pueo.com",
-    "src": "/logos/pueo-business-solutions.png"
-  },
   "puget-sound-energy": {
     "domain": "pse.com",
     "src": "/logos/puget-sound-energy.png"
-  },
-  "q-net-security": {
-    "domain": "qnetsecurity.com",
-    "src": "/logos/q-net-security.png"
-  },
-  "qlad": {
-    "domain": "qladmin.com",
-    "src": "/logos/qlad.png"
   },
   "qlik-technologies": {
     "domain": "qlik.com",
@@ -3803,53 +2023,21 @@
     "domain": "qualtrics.com",
     "src": "/logos/qualtrics.jpg"
   },
-  "quantum-computing": {
-    "domain": "quantumcomputinginc.com",
-    "src": "/logos/quantum-computing.png"
-  },
-  "quantum-industry-coalition": {
-    "domain": "quantumindustrycoalition.com",
-    "src": "/logos/quantum-industry-coalition.png"
-  },
-  "quantum-knight": {
-    "domain": "quantumknight.io",
-    "src": "/logos/quantum-knight.png"
-  },
   "quest-diagnostics": {
     "domain": "questdiagnostics.com",
     "src": "/logos/quest-diagnostics.png"
-  },
-  "quintillion": {
-    "domain": "quintillionglobal.com",
-    "src": "/logos/quintillion.png"
   },
   "qvc-group": {
     "domain": "qvcgroup.com",
     "src": "/logos/qvc-group.png"
   },
-  "radiance-technologies": {
-    "domain": "radiancetech.com",
-    "src": "/logos/radiance-technologies.png"
-  },
   "radnet": {
     "domain": "radnet.com",
     "src": "/logos/radnet.png"
   },
-  "rail-security-alliance": {
-    "domain": "railsecurity.org",
-    "src": "/logos/rail-security-alliance.jpg"
-  },
-  "rajant": {
-    "domain": "rajant.com",
-    "src": "/logos/rajant.png"
-  },
   "razorx2": {
     "domain": "razorx2.com",
     "src": "/logos/razorx2.jpg"
-  },
-  "rbc-capital-markets": {
-    "domain": "rbccm.com",
-    "src": "/logos/rbc-capital-markets.png"
   },
   "rebellion-defense": {
     "domain": "rebelliondefense.com",
@@ -3891,21 +2079,9 @@
     "domain": "reflectionai.ca",
     "src": "/logos/reflection-ai.png"
   },
-  "reform-government-surveillance": {
-    "domain": "reformgovernmentsurveillance.com",
-    "src": "/logos/reform-government-surveillance.png"
-  },
-  "regional-airline-association": {
-    "domain": "raa.org",
-    "src": "/logos/regional-airline-association.png"
-  },
   "regions-financial": {
     "domain": "regionsfs.com",
     "src": "/logos/regions-financial.png"
-  },
-  "reinsurance-association-of-america": {
-    "domain": "reinsurance.org",
-    "src": "/logos/reinsurance-association-of-america.png"
   },
   "relativity-space": {
     "domain": "relativityspace.com",
@@ -3922,10 +2098,6 @@
   "resmed": {
     "domain": "resmed.com",
     "src": "/logos/resmed.png"
-  },
-  "resolute-building-intelligence": {
-    "domain": "resolutebi.com",
-    "src": "/logos/resolute-building-intelligence.jpg"
   },
   "responsible-innovation-labs": {
     "domain": "rilabs.org",
@@ -3947,14 +2119,6 @@
     "domain": "riotplatforms.com",
     "src": "/logos/riot-platforms.png"
   },
-  "ripple": {
-    "domain": "ripple.com",
-    "src": "/logos/ripple.png"
-  },
-  "robert-bosch": {
-    "domain": "boschaftermarket.com",
-    "src": "/logos/robert-bosch.png"
-  },
   "roblox": {
     "domain": "roblox.com",
     "src": "/logos/roblox.png"
@@ -3963,61 +2127,17 @@
     "domain": "rit.edu",
     "src": "/logos/rochester-institute-of-technology.png"
   },
-  "rocket-lab-usa": {
-    "domain": "rocketlabusa.com",
-    "src": "/logos/rocket-lab-usa.png"
-  },
-  "rockwallet": {
-    "domain": "rockwallet.com",
-    "src": "/logos/rockwallet.png"
-  },
-  "roger-ver": {
-    "domain": "rogerver.com",
-    "src": "/logos/roger-ver.png"
-  },
-  "rohde-schwarz-usa": {
-    "domain": "rohde-schwarz.com",
-    "src": "/logos/rohde-schwarz-usa.png"
-  },
   "roku": {
     "domain": "roku.com",
     "src": "/logos/roku.png"
-  },
-  "rownd": {
-    "domain": "rowndcnc.com",
-    "src": "/logos/rownd.png"
-  },
-  "rsm-us": {
-    "domain": "rsmus.com",
-    "src": "/logos/rsm-us.png"
   },
   "rtx-raytheon": {
     "domain": "rtx.com",
     "src": "/logos/rtx-raytheon.png"
   },
-  "runsafe-security": {
-    "domain": "runsafesecurity.com",
-    "src": "/logos/runsafe-security.png"
-  },
-  "rwe": {
-    "domain": "rwe.com",
-    "src": "/logos/rwe.jpg"
-  },
   "s-p-global": {
     "domain": "spglobal.com",
     "src": "/logos/s-p-global.png"
-  },
-  "saalex": {
-    "domain": "saalex.com",
-    "src": "/logos/saalex.png"
-  },
-  "safe-alliance": {
-    "domain": "safealliance.org",
-    "src": "/logos/safe-alliance.png"
-  },
-  "safe-kids-worldwide": {
-    "domain": "safekids.org",
-    "src": "/logos/safe-kids-worldwide.png"
   },
   "sag-aftra": {
     "domain": "sagaftra.org",
@@ -4047,21 +2167,9 @@
     "domain": "samsung.com",
     "src": "/logos/samsung-electronics.png"
   },
-  "san-francisco-county-transportation-authority": {
-    "domain": "sfcta.org",
-    "src": "/logos/san-francisco-county-transportation-authority.png"
-  },
   "sandisk": {
     "domain": "sandisk.com",
     "src": "/logos/sandisk.png"
-  },
-  "santa-clara-valley-water-district": {
-    "domain": "valleywater.org",
-    "src": "/logos/santa-clara-valley-water-district.ico"
-  },
-  "santa-margarita-water-district": {
-    "domain": "smwd.com",
-    "src": "/logos/santa-margarita-water-district.png"
   },
   "sap": {
     "domain": "sap.com",
@@ -4075,21 +2183,9 @@
     "domain": "sas.com",
     "src": "/logos/sas-institute.jpg"
   },
-  "satoshi-action-fund": {
-    "domain": "satoshiaction.io",
-    "src": "/logos/satoshi-action-fund.png"
-  },
-  "sault-ste-marie-tribe-of-chippewa-indians": {
-    "domain": "saulttribe.com",
-    "src": "/logos/sault-ste-marie-tribe-of-chippewa-indians.png"
-  },
   "scale-ai": {
     "domain": "scale.com",
     "src": "/logos/scale-ai.png"
-  },
-  "scatr": {
-    "domain": "realscatrecords.com",
-    "src": "/logos/scatr.jpg"
   },
   "schneider-electric": {
     "domain": "se.com",
@@ -4103,10 +2199,6 @@
     "domain": "seagate.com",
     "src": "/logos/seagate-technology.png"
   },
-  "second-front-systems": {
-    "domain": "secondfront.com",
-    "src": "/logos/second-front-systems.png"
-  },
   "secure-passage": {
     "domain": "securepassage.com",
     "src": "/logos/secure-passage.png"
@@ -4115,21 +2207,9 @@
     "domain": "securian.com",
     "src": "/logos/securian-financial.png"
   },
-  "securities-industry-and-financial-markets-association": {
-    "domain": "sifma.org",
-    "src": "/logos/securities-industry-and-financial-markets-association.png"
-  },
-  "securitize": {
-    "domain": "securitize.io",
-    "src": "/logos/securitize.png"
-  },
   "security-industry-association": {
     "domain": "securityindustry.org",
     "src": "/logos/security-industry-association.png"
-  },
-  "securityscorecard": {
-    "domain": "securityscorecard.com",
-    "src": "/logos/securityscorecard.png"
   },
   "semi": {
     "domain": "semi.org",
@@ -4139,14 +2219,6 @@
     "domain": "semiconductors.org",
     "src": "/logos/semiconductor-industry-association-sia.png"
   },
-  "sempra": {
-    "domain": "sempra.com",
-    "src": "/logos/sempra.png"
-  },
-  "seneca-clark": {
-    "domain": "senecaclark.com",
-    "src": "/logos/seneca-clark.png"
-  },
   "sentinelone": {
     "domain": "sentinelone.com",
     "src": "/logos/sentinelone.png"
@@ -4154,10 +2226,6 @@
   "sentry-view-systems-inc": {
     "domain": "sentryviewsystems.com",
     "src": "/logos/sentry-view-systems-inc.jpg"
-  },
-  "sequoia": {
-    "domain": "sequoia.com",
-    "src": "/logos/sequoia.png"
   },
   "serval": {
     "domain": "serval66.com",
@@ -4167,22 +2235,6 @@
     "domain": "servicenow.com",
     "src": "/logos/servicenow.ico"
   },
-  "servius": {
-    "domain": "servius.com.tr",
-    "src": "/logos/servius.png"
-  },
-  "shawnee-communications": {
-    "domain": "shawnee.com",
-    "src": "/logos/shawnee-communications.png"
-  },
-  "shee-atika": {
-    "domain": "sheeatika.com",
-    "src": "/logos/shee-atika.png"
-  },
-  "shell-usa": {
-    "domain": "shell-usa.com",
-    "src": "/logos/shell-usa.png"
-  },
   "shi-international": {
     "domain": "shi.com",
     "src": "/logos/shi-international.png"
@@ -4190,10 +2242,6 @@
   "shield-ai": {
     "domain": "shield.ai",
     "src": "/logos/shield-ai.jpg"
-  },
-  "shift-5": {
-    "domain": "shift.com",
-    "src": "/logos/shift-5.png"
   },
   "shift5": {
     "domain": "shift.com",
@@ -4219,53 +2267,21 @@
     "domain": "sierraclub.org",
     "src": "/logos/sierra-club.png"
   },
-  "sierra-space": {
-    "domain": "sierraspace.com",
-    "src": "/logos/sierra-space.png"
-  },
   "siia": {
     "domain": "siia.net",
     "src": "/logos/siia.png"
-  },
-  "silvaco-group": {
-    "domain": "silvaco.com",
-    "src": "/logos/silvaco-group.png"
   },
   "simba-chain": {
     "domain": "simbachain.com",
     "src": "/logos/simba-chain.png"
   },
-  "simplesense": {
-    "domain": "simplesense.co",
-    "src": "/logos/simplesense.png"
-  },
   "sk-americas-sk-hynix": {
     "domain": "skhynix.com",
     "src": "/logos/sk-americas-sk-hynix.png"
   },
-  "sky-mavis": {
-    "domain": "skymavis.com",
-    "src": "/logos/sky-mavis.png"
-  },
-  "skywater-technology": {
-    "domain": "skywatertechnology.com",
-    "src": "/logos/skywater-technology.png"
-  },
-  "smartcontract": {
-    "domain": "smartcontract.es",
-    "src": "/logos/smartcontract.png"
-  },
   "smarter-technologies": {
     "domain": "smartertechnologies.com",
     "src": "/logos/smarter-technologies.jpg"
-  },
-  "smithville-communications": {
-    "domain": "smithville.com",
-    "src": "/logos/smithville-communications.png"
-  },
-  "snap": {
-    "domain": "snap.com",
-    "src": "/logos/snap.png"
   },
   "snorkel-ai": {
     "domain": "snorkel.ai",
@@ -4303,117 +2319,33 @@
     "domain": "siia.net",
     "src": "/logos/software-information-industry-association-siia.png"
   },
-  "solana-foundation": {
-    "domain": "solana.org",
-    "src": "/logos/solana-foundation.png"
-  },
-  "solano-county": {
-    "domain": "solanocounty.com",
-    "src": "/logos/solano-county.png"
-  },
-  "solar-energy-industries-association": {
-    "domain": "seia.org",
-    "src": "/logos/solar-energy-industries-association.png"
-  },
-  "solaredge-technologies": {
-    "domain": "solaredge.com",
-    "src": "/logos/solaredge-technologies.png"
-  },
-  "solarwinds": {
-    "domain": "solarwinds.com",
-    "src": "/logos/solarwinds.png"
-  },
   "solventum": {
     "domain": "solventum.com",
     "src": "/logos/solventum.png"
-  },
-  "sonoma-county": {
-    "domain": "sonomacounty.com",
-    "src": "/logos/sonoma-county.png"
-  },
-  "sonova-usa": {
-    "domain": "sonova.com",
-    "src": "/logos/sonova-usa.png"
   },
   "sony-interactive-entertainment": {
     "domain": "sonyinteractive.com",
     "src": "/logos/sony-interactive-entertainment.jpg"
   },
-  "sophos": {
-    "domain": "sophos.com",
-    "src": "/logos/sophos.png"
-  },
-  "sorenson-communications": {
-    "domain": "sorenson.com",
-    "src": "/logos/sorenson-communications.png"
-  },
   "south-carolina-state-university": {
     "domain": "scsu.edu",
     "src": "/logos/south-carolina-state-university.png"
-  },
-  "south-dakota-state-university": {
-    "domain": "sdstate.edu",
-    "src": "/logos/south-dakota-state-university.png"
-  },
-  "southern": {
-    "domain": "southerncompany.com",
-    "src": "/logos/southern.png"
   },
   "southern-environmental-law-center": {
     "domain": "southernenvironment.org",
     "src": "/logos/southern-environmental-law-center.png"
   },
-  "southern-nevada-water-authority": {
-    "domain": "snwa.com",
-    "src": "/logos/southern-nevada-water-authority.png"
-  },
-  "southern-ute-indian-tribe": {
-    "domain": "southernute-nsn.gov",
-    "src": "/logos/southern-ute-indian-tribe.png"
-  },
-  "southwest-airlines": {
-    "domain": "southwest.com",
-    "src": "/logos/southwest-airlines.png"
-  },
   "spacex": {
     "domain": "spacex.com",
     "src": "/logos/spacex.png"
-  },
-  "sphere-labs": {
-    "domain": "sphereai.xyz",
-    "src": "/logos/sphere-labs.png"
   },
   "spotify": {
     "domain": "spotify.com",
     "src": "/logos/spotify.png"
   },
-  "stack-infrastructure": {
-    "domain": "stackinfra.com",
-    "src": "/logos/stack-infrastructure.png"
-  },
-  "standard-crypto": {
-    "domain": "standardcrypto.vc",
-    "src": "/logos/standard-crypto.png"
-  },
-  "stats-chippac": {
-    "domain": "statschippac.com",
-    "src": "/logos/stats-chippac.jpg"
-  },
-  "stealth-software-technologies": {
-    "domain": "stealthsoftwareinc.com",
-    "src": "/logos/stealth-software-technologies.png"
-  },
-  "steelcase": {
-    "domain": "steelcase.com",
-    "src": "/logos/steelcase.png"
-  },
   "stem-education-coalition": {
     "domain": "stemedcoalition.org",
     "src": "/logos/stem-education-coalition.png"
-  },
-  "stephenson-stellar": {
-    "domain": "stephensonstellar.org",
-    "src": "/logos/stephenson-stellar.png"
   },
   "strategic-education": {
     "domain": "strategiceducation.com",
@@ -4435,41 +2367,17 @@
     "domain": "stubhub.com",
     "src": "/logos/stubhub.png"
   },
-  "student-freedom-initiative": {
-    "domain": "studentfreedominitiative.org",
-    "src": "/logos/student-freedom-initiative.png"
-  },
   "study-fetch": {
     "domain": "studyfetch.com",
     "src": "/logos/study-fetch.png"
-  },
-  "substrate": {
-    "domain": "withsubstrate.com",
-    "src": "/logos/substrate.png"
-  },
-  "sujitech": {
-    "domain": "sujitech.com",
-    "src": "/logos/sujitech.png"
   },
   "sunbound-homes": {
     "domain": "sunboundhomes.com",
     "src": "/logos/sunbound-homes.png"
   },
-  "sungrow-americas": {
-    "domain": "sungrowpower.com",
-    "src": "/logos/sungrow-americas.png"
-  },
-  "superior-essex-international": {
-    "domain": "superioressex.com",
-    "src": "/logos/superior-essex-international.png"
-  },
   "supermicro": {
     "domain": "supermicro.com",
     "src": "/logos/supermicro.png"
-  },
-  "sur": {
-    "domain": "surveymonkey.com",
-    "src": "/logos/sur.png"
   },
   "sutter-health": {
     "domain": "suttermd.com",
@@ -4478,14 +2386,6 @@
   "switch": {
     "domain": "switchsoku.com",
     "src": "/logos/switch.jpg"
-  },
-  "syensqo-usa": {
-    "domain": "syensqo.com",
-    "src": "/logos/syensqo-usa.png"
-  },
-  "synack": {
-    "domain": "synack.com",
-    "src": "/logos/synack.png"
   },
   "synopsys": {
     "domain": "synopsys.com",
@@ -4499,10 +2399,6 @@
     "domain": "t-mobile.com",
     "src": "/logos/t-mobile.png"
   },
-  "t-rowe-price-group": {
-    "domain": "troweprice.com",
-    "src": "/logos/t-rowe-price-group.png"
-  },
   "tanium": {
     "domain": "tanium.com",
     "src": "/logos/tanium.png"
@@ -4511,25 +2407,9 @@
     "domain": "tantalus.com",
     "src": "/logos/tantalus-systems.png"
   },
-  "tarana-wireless": {
-    "domain": "taranawireless.com",
-    "src": "/logos/tarana-wireless.png"
-  },
-  "taxbit": {
-    "domain": "taxbit.com",
-    "src": "/logos/taxbit.png"
-  },
   "taxora": {
     "domain": "taxora.app",
     "src": "/logos/taxora.png"
-  },
-  "tds-telecommunications": {
-    "domain": "tdsbusiness.com",
-    "src": "/logos/tds-telecommunications.ico"
-  },
-  "tdx": {
-    "domain": "tdxcorp.com",
-    "src": "/logos/tdx.png"
   },
   "teach-for-america": {
     "domain": "teachforamerica.org",
@@ -4547,18 +2427,6 @@
     "domain": "teladochealth.com",
     "src": "/logos/teladoc-health.png"
   },
-  "telekom-srbija": {
-    "domain": "telekomsrbija.com",
-    "src": "/logos/telekom-srbija.png"
-  },
-  "televisaunivision": {
-    "domain": "televisaunivision.com",
-    "src": "/logos/televisaunivision.png"
-  },
-  "telgoo5": {
-    "domain": "telgoo5.com",
-    "src": "/logos/telgoo5.png"
-  },
   "telnyx": {
     "domain": "telnyx.com",
     "src": "/logos/telnyx.png"
@@ -4566,10 +2434,6 @@
   "tenable": {
     "domain": "tenable.com",
     "src": "/logos/tenable.png"
-  },
-  "tenaska": {
-    "domain": "tenaska.com",
-    "src": "/logos/tenaska.png"
   },
   "tendo": {
     "domain": "tendo.app",
@@ -4583,10 +2447,6 @@
     "domain": "tesla.com",
     "src": "/logos/tesla.png"
   },
-  "texas-cattle-feeders-association": {
-    "domain": "tcfa.org",
-    "src": "/logos/texas-cattle-feeders-association.png"
-  },
   "texas-hospital-association": {
     "domain": "tha.org",
     "src": "/logos/texas-hospital-association.png"
@@ -4599,41 +2459,13 @@
     "domain": "aes.com",
     "src": "/logos/the-aes.png"
   },
-  "the-autonomous-vehicle-industry-association": {
-    "domain": "theavindustry.org",
-    "src": "/logos/the-autonomous-vehicle-industry-association.png"
-  },
-  "the-boeing": {
-    "domain": "boeing.com",
-    "src": "/logos/the-boeing.png"
-  },
-  "the-carlyle": {
-    "domain": "thecarlylevenue.com",
-    "src": "/logos/the-carlyle.png"
-  },
   "the-chemours": {
     "domain": "chemours.com",
     "src": "/logos/the-chemours.png"
   },
-  "the-college-board": {
-    "domain": "collegeboard.org",
-    "src": "/logos/the-college-board.png"
-  },
   "the-cook-group": {
     "domain": "cookgrouplegal.com",
     "src": "/logos/the-cook-group.jpg"
-  },
-  "the-dawn-project": {
-    "domain": "dawnproject.com",
-    "src": "/logos/the-dawn-project.png"
-  },
-  "the-fintex-group-in": {
-    "domain": "fintexinc.com",
-    "src": "/logos/the-fintex-group-in.png"
-  },
-  "the-goldman-sachs-group": {
-    "domain": "goldmansachs.com",
-    "src": "/logos/the-goldman-sachs-group.png"
   },
   "the-hartford": {
     "domain": "thehartford.com",
@@ -4647,17 +2479,9 @@
     "domain": "mcentee.co",
     "src": "/logos/the-mcentee-group.png"
   },
-  "the-northwest-seaport-alliance": {
-    "domain": "nwseaportalliance.com",
-    "src": "/logos/the-northwest-seaport-alliance.png"
-  },
   "the-ohio-state-university": {
     "domain": "osu.edu",
     "src": "/logos/the-ohio-state-university.png"
-  },
-  "the-surety-fidelity-association-of-america": {
-    "domain": "surety.org",
-    "src": "/logos/the-surety-fidelity-association-of-america.png"
   },
   "the-toy-association": {
     "domain": "toyassociation.org",
@@ -4667,61 +2491,21 @@
     "domain": "tennessee.edu",
     "src": "/logos/the-university-of-tennessee.jpg"
   },
-  "the-university-of-texas-at-austin": {
-    "domain": "utexas.edu",
-    "src": "/logos/the-university-of-texas-at-austin.png"
-  },
-  "the-university-of-tulsa": {
-    "domain": "utulsa.edu",
-    "src": "/logos/the-university-of-tulsa.png"
-  },
   "the-university-of-utah": {
     "domain": "utah.edu",
     "src": "/logos/the-university-of-utah.png"
-  },
-  "the-village-of-oswego": {
-    "domain": "oswegoil.org",
-    "src": "/logos/the-village-of-oswego.png"
   },
   "the-walt-disney": {
     "domain": "thewaltdisneycompany.com",
     "src": "/logos/the-walt-disney.png"
   },
-  "the-waverly-group": {
-    "domain": "waverly-group.com",
-    "src": "/logos/the-waverly-group.png"
-  },
   "thermo-bond-buildings": {
     "domain": "thermobond.com",
     "src": "/logos/thermo-bond-buildings.png"
   },
-  "thermo-fisher-scientific": {
-    "domain": "thermofisher.com",
-    "src": "/logos/thermo-fisher-scientific.ico"
-  },
-  "thintronics": {
-    "domain": "thintronics.com",
-    "src": "/logos/thintronics.png"
-  },
   "thomson-reuters": {
     "domain": "thomsonreuters.com",
     "src": "/logos/thomson-reuters.png"
-  },
-  "threatlocker": {
-    "domain": "threatlocker.com",
-    "src": "/logos/threatlocker.png"
-  },
-  "thumb-cellular": {
-    "domain": "thumbcellular.com",
-    "src": "/logos/thumb-cellular.png"
-  },
-  "thyssenkrupp-automotive-technology": {
-    "domain": "thyssenkrupp-automotive-technology.com",
-    "src": "/logos/thyssenkrupp-automotive-technology.png"
-  },
-  "tmeic-corporation-americas": {
-    "domain": "tmeic.com",
-    "src": "/logos/tmeic-corporation-americas.png"
   },
   "toast": {
     "domain": "toasttab.com",
@@ -4751,10 +2535,6 @@
     "domain": "global.toyota",
     "src": "/logos/toyota-motor-north-america.png"
   },
-  "tp-link": {
-    "domain": "tp-link.com",
-    "src": "/logos/tp-link.png"
-  },
   "trans-union": {
     "domain": "transunion.com",
     "src": "/logos/trans-union.png"
@@ -4763,17 +2543,9 @@
     "domain": "travelgoods.org",
     "src": "/logos/travel-goods-association.png"
   },
-  "traxyl": {
-    "domain": "traxyl.com",
-    "src": "/logos/traxyl.png"
-  },
   "trellix": {
     "domain": "trellix.com",
     "src": "/logos/trellix.png"
-  },
-  "trimedx": {
-    "domain": "trimedx.com",
-    "src": "/logos/trimedx.jpg"
   },
   "trine-university": {
     "domain": "trine.edu",
@@ -4795,45 +2567,13 @@
     "domain": "trondao.org",
     "src": "/logos/tron-dao.png"
   },
-  "truconnect-communications": {
-    "domain": "truconnect.com",
-    "src": "/logos/truconnect-communications.png"
-  },
-  "truenorth-cyber": {
-    "domain": "truenorthcyber.com",
-    "src": "/logos/truenorth-cyber.jpg"
-  },
-  "truist": {
-    "domain": "truist.com",
-    "src": "/logos/truist.png"
-  },
-  "trustage": {
-    "domain": "trustage.com",
-    "src": "/logos/trustage.png"
-  },
-  "trusted-semiconductor-solutions": {
-    "domain": "trustedsemi.com",
-    "src": "/logos/trusted-semiconductor-solutions.png"
-  },
   "tsmc": {
     "domain": "tsmc.com",
     "src": "/logos/tsmc.png"
   },
-  "ttm-technologies": {
-    "domain": "ttm.com",
-    "src": "/logos/ttm-technologies.png"
-  },
-  "twenty-technologies": {
-    "domain": "80twenty.com.sg",
-    "src": "/logos/twenty-technologies.ico"
-  },
   "twilio": {
     "domain": "twilio.com",
     "src": "/logos/twilio.png"
-  },
-  "twin-city-fan-companies": {
-    "domain": "twincityfan.com",
-    "src": "/logos/twin-city-fan-companies.png"
   },
   "u-s-chamber-of-commerce": {
     "domain": "uschamber.com",
@@ -4843,10 +2583,6 @@
     "domain": "uber.com",
     "src": "/logos/uber-technologies.png"
   },
-  "ubs-americas": {
-    "domain": "ubs.com",
-    "src": "/logos/ubs-americas.png"
-  },
   "uipath": {
     "domain": "uipath.com",
     "src": "/logos/uipath.jpg"
@@ -4855,17 +2591,9 @@
     "domain": "ukg.com",
     "src": "/logos/ukg.png"
   },
-  "unicoin": {
-    "domain": "unicoinworld.net",
-    "src": "/logos/unicoin.png"
-  },
   "unidosus": {
     "domain": "unidosus21.com",
     "src": "/logos/unidosus.png"
-  },
-  "union-pacific": {
-    "domain": "up.com",
-    "src": "/logos/union-pacific.png"
   },
   "united-airlines": {
     "domain": "united.com",
@@ -4878,14 +2606,6 @@
   "unitedhealth-group": {
     "domain": "unitedhealthgroup.com",
     "src": "/logos/unitedhealth-group.png"
-  },
-  "uniti": {
-    "domain": "unitiki.com",
-    "src": "/logos/uniti.png"
-  },
-  "uniti-group": {
-    "domain": "unitigrouplimited.com",
-    "src": "/logos/uniti-group.png"
   },
   "universal-music": {
     "domain": "umusic.com",
@@ -4915,14 +2635,6 @@
     "domain": "illinois.edu",
     "src": "/logos/university-of-illinois.png"
   },
-  "university-of-missouri-system": {
-    "domain": "umsystem.edu",
-    "src": "/logos/university-of-missouri-system.png"
-  },
-  "university-of-north-texas-system": {
-    "domain": "untsystem.edu",
-    "src": "/logos/university-of-north-texas-system.png"
-  },
   "university-of-phoenix": {
     "domain": "phoenix.edu",
     "src": "/logos/university-of-phoenix.png"
@@ -4935,10 +2647,6 @@
     "domain": "usf.edu",
     "src": "/logos/university-of-south-florida.png"
   },
-  "unum": {
-    "domain": "unum.com",
-    "src": "/logos/unum.png"
-  },
   "upmc-health-plan": {
     "domain": "upmchealthplan.com",
     "src": "/logos/upmc-health-plan.png"
@@ -4946,10 +2654,6 @@
   "urac": {
     "domain": "urac.org",
     "src": "/logos/urac.png"
-  },
-  "us-ignite": {
-    "domain": "us-ignite.org",
-    "src": "/logos/us-ignite.png"
   },
   "ustelecom": {
     "domain": "ustelecom.org",
@@ -4959,25 +2663,9 @@
     "domain": "vannevarlabs.com",
     "src": "/logos/vannevar-labs.png"
   },
-  "vanta": {
-    "domain": "vanta.com",
-    "src": "/logos/vanta.png"
-  },
   "vantage-data-centers-management-company": {
     "domain": "vantagedatacenters.com",
     "src": "/logos/vantage-data-centers-management-company.png"
-  },
-  "varcomm": {
-    "domain": "varcomm.net",
-    "src": "/logos/varcomm.png"
-  },
-  "vast-networks": {
-    "domain": "vastnetworks.com",
-    "src": "/logos/vast-networks.png"
-  },
-  "vaultes": {
-    "domain": "vaultes.com",
-    "src": "/logos/vaultes.png"
   },
   "veeam-software": {
     "domain": "veeam.com",
@@ -5003,33 +2691,13 @@
     "domain": "verizon.com",
     "src": "/logos/verizon.png"
   },
-  "verkada-inc": {
-    "domain": "verkada.com",
-    "src": "/logos/verkada-inc.png"
-  },
   "vertiv": {
     "domain": "vertiv.com",
     "src": "/logos/vertiv.png"
   },
-  "vertiv-group": {
-    "domain": "vertiv.com",
-    "src": "/logos/vertiv-group.png"
-  },
   "verus-research": {
     "domain": "verusresearch.net",
     "src": "/logos/verus-research.png"
-  },
-  "viakoo": {
-    "domain": "viakoo.com",
-    "src": "/logos/viakoo.jpg"
-  },
-  "viapath-technologies": {
-    "domain": "viapath.com",
-    "src": "/logos/viapath-technologies.png"
-  },
-  "viasat": {
-    "domain": "viasat.com",
-    "src": "/logos/viasat.png"
   },
   "virtualitics": {
     "domain": "virtualitics.com",
@@ -5043,37 +2711,9 @@
     "domain": "vizientinc.com",
     "src": "/logos/vizient.png"
   },
-  "volkswagen-group-of-america": {
-    "domain": "volkswagengroupofamerica.com",
-    "src": "/logos/volkswagen-group-of-america.png"
-  },
-  "volvo-car": {
-    "domain": "volvocars.com",
-    "src": "/logos/volvo-car.png"
-  },
-  "volvo-group-north-america": {
-    "domain": "volvo.com",
-    "src": "/logos/volvo-group-north-america.png"
-  },
-  "vorago-technologies": {
-    "domain": "voragotech.com",
-    "src": "/logos/vorago-technologies.png"
-  },
   "voxel51": {
     "domain": "voxel51.com",
     "src": "/logos/voxel51.png"
-  },
-  "voyager-space-holdings": {
-    "domain": "voyagerspace.com",
-    "src": "/logos/voyager-space-holdings.png"
-  },
-  "w-r-berkley": {
-    "domain": "berkley.com",
-    "src": "/logos/w-r-berkley.png"
-  },
-  "wakefern-food": {
-    "domain": "wakefern.com",
-    "src": "/logos/wakefern-food.png"
   },
   "walgreen": {
     "domain": "walgreens.com",
@@ -5091,10 +2731,6 @@
     "domain": "wsu.edu",
     "src": "/logos/washington-state-university.png"
   },
-  "wave-digital-assets-holdings": {
-    "domain": "wavegp.com",
-    "src": "/logos/wave-digital-assets-holdings.png"
-  },
   "waymo": {
     "domain": "waymo.com",
     "src": "/logos/waymo.png"
@@ -5107,33 +2743,13 @@
     "domain": "waystar.com",
     "src": "/logos/waystar.png"
   },
-  "wec-energy": {
-    "domain": "wecenergygroup.com",
-    "src": "/logos/wec-energy.png"
-  },
   "wellness-ai": {
     "domain": "wellnessaid.com",
     "src": "/logos/wellness-ai.png"
   },
-  "wells-fargo": {
-    "domain": "wellsfargo.com",
-    "src": "/logos/wells-fargo.png"
-  },
   "wellsky": {
     "domain": "wellsky.com",
     "src": "/logos/wellsky.png"
-  },
-  "western-digital": {
-    "domain": "westerndigital.com",
-    "src": "/logos/western-digital.png"
-  },
-  "whirlpool": {
-    "domain": "whirlpool.com",
-    "src": "/logos/whirlpool.png"
-  },
-  "white-star-capital-usa": {
-    "domain": "whitestarcapital.com",
-    "src": "/logos/white-star-capital-usa.png"
   },
   "wiley": {
     "domain": "wiley.com",
@@ -5143,21 +2759,9 @@
     "domain": "windwardtarifa.com",
     "src": "/logos/windward-usa.png"
   },
-  "wireless-infrastructure-association": {
-    "domain": "wia.org",
-    "src": "/logos/wireless-infrastructure-association.png"
-  },
   "wiz": {
     "domain": "wizards.com",
     "src": "/logos/wiz.jpg"
-  },
-  "wolfspeed": {
-    "domain": "wolfspeed.com",
-    "src": "/logos/wolfspeed.png"
-  },
-  "woolpert": {
-    "domain": "woolpert.com",
-    "src": "/logos/woolpert.jpg"
   },
   "workday": {
     "domain": "workday.com",
@@ -5166,10 +2770,6 @@
   "workiva": {
     "domain": "workiva.com",
     "src": "/logos/workiva.png"
-  },
-  "world-shipping-council": {
-    "domain": "worldshipping.org",
-    "src": "/logos/world-shipping-council.png"
   },
   "worldpay": {
     "domain": "worldpay.com",
@@ -5183,17 +2783,9 @@
     "domain": "worldscapeblitz.com",
     "src": "/logos/worldscape-technology.png"
   },
-  "wta-advocates-for-rural-broadband": {
-    "domain": "w-t-a.org",
-    "src": "/logos/wta-advocates-for-rural-broadband.png"
-  },
   "x-corp": {
     "domain": "xcorpsolutions.com",
     "src": "/logos/x-corp.png"
-  },
-  "xapo-bank": {
-    "domain": "xapobank.com",
-    "src": "/logos/xapo-bank.png"
   },
   "xcel-energy": {
     "domain": "xcelenergy.com",
@@ -5207,10 +2799,6 @@
     "domain": "xero.com",
     "src": "/logos/xero.png"
   },
-  "xlight": {
-    "domain": "xlight.dk",
-    "src": "/logos/xlight.png"
-  },
   "xylem": {
     "domain": "xylem.com",
     "src": "/logos/xylem.png"
@@ -5223,10 +2811,6 @@
     "domain": "yale71.org",
     "src": "/logos/yale-university.jpg"
   },
-  "yubico": {
-    "domain": "yubico.com",
-    "src": "/logos/yubico.png"
-  },
   "yum-brands": {
     "domain": "yum.com",
     "src": "/logos/yum-brands.jpg"
@@ -5234,10 +2818,6 @@
   "zebra-technologies": {
     "domain": "zebra.com",
     "src": "/logos/zebra-technologies.png"
-  },
-  "zero-hash": {
-    "domain": "zerohash.com",
-    "src": "/logos/zero-hash.png"
   },
   "zeroeyes": {
     "domain": "zeroeyes.com",
@@ -5266,10 +2846,6 @@
   "zoom": {
     "domain": "zoom.com",
     "src": "/logos/zoom.png"
-  },
-  "zoox": {
-    "domain": "zoox.com",
-    "src": "/logos/zoox.png"
   },
   "zscaler": {
     "domain": "zscaler.com",

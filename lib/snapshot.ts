@@ -12,10 +12,6 @@ export * from "@/lib/format";
 
 export const snapshot = snapshotJson as Snapshot;
 
-export const categoryNameMap: Record<string, string> = Object.fromEntries(
-  snapshot.categories.map((category) => [category.id, category.name]),
-);
-
 export function periodLabel(periodId: string): string {
   return snapshot.periods.find((period) => period.id === periodId)?.label ?? periodId;
 }
@@ -111,47 +107,9 @@ export function companyBySlug(slug: string): CompanyProfile | undefined {
   return snapshot.companies.find((company) => company.slug === slug);
 }
 
-export function topCompaniesForCategory(
-  categoryId: CategoryId,
-  periodId: string,
-  scope: ScopeId,
-  limit = 20,
-) {
-  return snapshot.companies
-    .filter((company) => {
-      if (!matchesScope(company.orgType, scope)) return false;
-      const periodEntry = company.byPeriod[periodId];
-      return Boolean(periodEntry && periodEntry.categories.includes(categoryId));
-    })
-    .map((company) => {
-      const periodEntry = company.byPeriod[periodId]!;
-      return {
-        slug: company.slug,
-        name: company.name,
-        orgType: company.orgType,
-        amount: periodEntry.amount,
-        filingCount: periodEntry.filingCount,
-        basis: periodEntry.basis,
-        lobbiedHouse: periodEntry.lobbiedHouse,
-        lobbiedSenate: periodEntry.lobbiedSenate,
-        yoyPct: company.yoyPct,
-        periodGrowthPct: company.periodGrowthPct,
-      };
-    })
-    .sort((a, b) => b.amount - a.amount)
-    .slice(0, limit);
-}
-
-export function filingsForCategory(
-  categoryId: CategoryId,
-  periodId: string,
-  scope: ScopeId,
-): Filing[] {
+export function filingsForPeriod(periodId: string, scope: ScopeId): Filing[] {
   return snapshot.filings.filter(
-    (filing) =>
-      filing.periodId === periodId &&
-      filing.categories.includes(categoryId) &&
-      matchesScope(filing.orgType, scope),
+    (filing) => filing.periodId === periodId && matchesScope(filing.orgType, scope),
   );
 }
 

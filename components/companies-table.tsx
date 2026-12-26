@@ -17,7 +17,6 @@ import {
   formatMoney,
   formatSignedPct,
   orgTypeLabel,
-  type CategoryId,
   type OrgType,
   type Period,
 } from "@/lib/format";
@@ -27,7 +26,6 @@ export type CompanyRowItem = {
   name: string;
   orgType: OrgType;
   description: string;
-  categories: CategoryId[];
   lobbiedHouse: boolean;
   lobbiedSenate: boolean;
   lobbiedCongress: boolean;
@@ -45,7 +43,6 @@ export type CompanyRowItem = {
     {
       amount: number;
       filingCount: number;
-      categories: CategoryId[];
       lobbiedHouse: boolean;
       lobbiedSenate: boolean;
     }
@@ -61,31 +58,21 @@ export function CompaniesTable({
   companies,
   periods,
   latestPeriodId,
-  categories,
   initialScope = "tech-company",
   initialSort = "spend",
-  initialCategory = "all",
 }: {
   companies: CompanyRowItem[];
   periods: Period[];
   latestPeriodId: string;
-  categories: { id: CategoryId; name: string; shortName: string }[];
   initialScope?: ScopeFilter;
   initialSort?: SortId;
-  initialCategory?: CategoryId | "all";
 }) {
   const [scope, setScope] = useState<ScopeFilter>(initialScope);
   const [windowId, setWindowId] = useState<WindowId>("latest");
-  const [categoryFilter, setCategoryFilter] = useState<CategoryId | "all">(initialCategory);
   const [chamber, setChamber] = useState<ChamberFilter>("congress");
   const [sortBy, setSortBy] = useState<SortId>(initialSort);
   const [query, setQuery] = useState("");
   const [limit, setLimit] = useState(50);
-
-  const categoryShortMap = useMemo(
-    () => Object.fromEntries(categories.map((c) => [c.id, c.shortName])),
-    [categories],
-  );
 
   const latestLabel =
     periods.find((p) => p.id === latestPeriodId)?.label ?? latestPeriodId;
@@ -121,11 +108,6 @@ export function CompaniesTable({
         if (chamber === "house" && !houseHit) return false;
         if (chamber === "senate" && !senateHit) return false;
 
-        if (categoryFilter !== "all") {
-          const cats = isSingleQuarter ? (periodEntry?.categories ?? []) : company.categories;
-          if (!cats.includes(categoryFilter)) return false;
-        }
-
         if (needle) {
           const hay = `${company.name} ${company.description}`.toLowerCase();
           if (!hay.includes(needle)) return false;
@@ -153,20 +135,17 @@ export function CompaniesTable({
         let displayFilings = entry?.filingCount ?? 0;
         let displayHouse = entry?.lobbiedHouse ?? false;
         let displaySenate = entry?.lobbiedSenate ?? false;
-        let displayCategories = entry?.categories ?? [];
 
         if (windowId === "trailing4") {
           displayAmount = company.trailing4Amount;
           displayFilings = company.filingCount;
           displayHouse = company.lobbiedHouse;
           displaySenate = company.lobbiedSenate;
-          displayCategories = company.categories;
         } else if (windowId === "all") {
           displayAmount = company.allPeriodAmount;
           displayFilings = company.filingCount;
           displayHouse = company.lobbiedHouse;
           displaySenate = company.lobbiedSenate;
-          displayCategories = company.categories;
         }
 
         return {
@@ -175,7 +154,6 @@ export function CompaniesTable({
           displayFilings,
           displayHouse,
           displaySenate,
-          displayCategories,
         };
       });
 
@@ -199,7 +177,7 @@ export function CompaniesTable({
     });
 
     return matching;
-  }, [companies, scope, windowId, categoryFilter, chamber, sortBy, query, latestPeriodId]);
+  }, [companies, scope, windowId, chamber, sortBy, query, latestPeriodId]);
 
   const totalDisplayedSpend = useMemo(
     () => rows.reduce((sum, item) => sum + item.displayAmount, 0),
@@ -268,11 +246,11 @@ export function CompaniesTable({
           </div>
         </div>
 
-        <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
           <Input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Filter by company name…"
+            placeholder="Filter by organization name…"
             aria-label="Filter companies"
           />
 
@@ -292,20 +270,6 @@ export function CompaniesTable({
                 </option>
               ))}
             </optgroup>
-          </select>
-
-          <select
-            value={categoryFilter}
-            onChange={(e) => setCategoryFilter(e.target.value as CategoryId | "all")}
-            aria-label="Technology category"
-            className="h-9 rounded-lg border border-input bg-background px-3 text-sm text-foreground"
-          >
-            <option value="all">All 7 tech categories</option>
-            {categories.map((cat) => (
-              <option key={cat.id} value={cat.id}>
-                {cat.name}
-              </option>
-            ))}
           </select>
 
           <select
@@ -350,7 +314,6 @@ export function CompaniesTable({
                 <TableHead className="text-right">{windowLabel}</TableHead>
                 <TableHead className="hidden text-right sm:table-cell">7Q trend</TableHead>
                 <TableHead className="hidden md:table-cell">Chambers</TableHead>
-                <TableHead className="hidden lg:table-cell">Categories</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -394,11 +357,6 @@ export function CompaniesTable({
                       <div className="mt-1.5 flex flex-wrap gap-1 lg:hidden">
                         {item.displayHouse ? <Badge variant="outline">House</Badge> : null}
                         {item.displaySenate ? <Badge variant="outline">Senate</Badge> : null}
-                        {item.displayCategories.slice(0, 3).map((catId) => (
-                          <Badge key={catId} variant="secondary">
-                            {categoryShortMap[catId] ?? catId}
-                          </Badge>
-                        ))}
                       </div>
                     </TableCell>
                     <TableCell className="align-top text-right whitespace-nowrap">
@@ -462,15 +420,6 @@ export function CompaniesTable({
                         {!item.displayHouse && !item.displaySenate ? (
                           <span className="text-xs text-muted-foreground">Agencies only</span>
                         ) : null}
-                      </div>
-                    </TableCell>
-                    <TableCell className="hidden align-top whitespace-normal lg:table-cell">
-                      <div className="flex flex-wrap gap-1">
-                        {item.displayCategories.map((catId) => (
-                          <Badge key={catId} variant="secondary">
-                            {categoryShortMap[catId] ?? catId}
-                          </Badge>
-                        ))}
                       </div>
                     </TableCell>
                   </TableRow>
