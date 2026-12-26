@@ -7,6 +7,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { CompanyIdentity } from "@/components/company-logo";
 import { FilingSearch } from "@/components/filing-search";
+import { LobbyingMapLink } from "@/components/lobbying-map-preview";
 import { TrendBars } from "@/components/trend-bars";
 import { PageHeading, Pill, Stat } from "@/components/ui-bits";
 import { billBySlug, billLabel, stageLabel } from "@/lib/congress";
@@ -107,7 +108,10 @@ async function FirmContent({ params, searchParams }: Props) {
       ) : null}
 
       <section className="min-w-0 space-y-3">
-        <h2 className="font-heading text-2xl font-extrabold">Clients represented</h2>
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="font-heading text-2xl font-extrabold">Clients represented</h2>
+          <LobbyingMapLink period={period} firm={slug} />
+        </div>
         <table className="w-full table-fixed text-left text-sm">
           <thead className="border-y text-xs text-muted-foreground">
             <tr>

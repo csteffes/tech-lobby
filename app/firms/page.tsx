@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { FilterSelect } from "@/components/filter-select";
 import { FirmsTable } from "@/components/firms-table";
+import { LobbyingMapLink } from "@/components/lobbying-map-preview";
 import { PageHeading } from "@/components/ui-bits";
 import { directoryPeriods, type DirectoryParams } from "@/lib/directory";
 import { firmFilters, firmsForScope } from "@/lib/firms";
@@ -40,7 +41,10 @@ async function FirmsContent({ searchParams }: Props) {
 
   return (
     <main className="page-shell gap-5">
-      <Link href={withQuery("/companies", filters)} className="text-sm text-primary hover:underline">← Companies</Link>
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <Link href={withQuery("/companies", filters)} className="text-sm text-primary hover:underline">← Companies</Link>
+        <LobbyingMapLink period={period} />
+      </div>
       <PageHeading title="Lobbying firms">
         Outside firms report fees for all issues on filings that mention AI. These records show who hired each firm
         and which bills it named. They cannot establish who changed a vote.

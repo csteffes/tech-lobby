@@ -7,10 +7,12 @@ import { ExactValue } from "@/components/exact-value";
 import { HomeFilters } from "@/components/home-filters";
 import { HomeLeaderboard } from "@/components/home-leaderboard";
 import { LoadingState } from "@/components/loading-state";
+import { LobbyingMapLink, LobbyingMapPreview } from "@/components/lobbying-map-preview";
 import { QuarterChart } from "@/components/quarter-chart";
 import { quarterOverview } from "@/lib/developments";
 import { issues } from "@/lib/evidence";
 import { formatCompactMoney, formatMoney, formatRankedMoney, formatSignedPct } from "@/lib/format";
+import { getLobbyingMap } from "@/lib/lobbying-map";
 import { scopeParam, withQuery } from "@/lib/query";
 import { buildHref, periodLabel, resolvePeriod, resolveScope } from "@/lib/snapshot";
 
@@ -54,6 +56,7 @@ async function HomeContent({ searchParams }: Props) {
   const context = { period, scope: scopeParam(scope), chamber: "congress" };
   const change = highlight?.delta;
   const hasChange = change != null && change !== 0 && highlight.pct !== null;
+  const map = scope === "tech-company" ? getLobbyingMap(period) : null;
   return (
     <main className="page-shell pt-5 pb-2 sm:pt-9">
       <h1 className="font-heading text-[30px] leading-[1.08] font-extrabold min-[696px]:text-[clamp(28px,3.9vw,42px)]">
@@ -96,8 +99,10 @@ async function HomeContent({ searchParams }: Props) {
         </section>
       )}
       <WeeklyBrief />
+      {map?.preview && <LobbyingMapPreview map={map} />}
       <nav aria-label="Explore more" className="mt-5 flex flex-wrap gap-x-6 gap-y-3">
         <Link className="home-link" href="/feed">All policy updates →</Link>
+        {!map?.preview && <LobbyingMapLink period={period} compact />}
         <Link className="home-link" href="/network#funding">Follow the money</Link>
         <Link className="home-link" href="/compare">Compare positions on {issues.length} issues</Link>
         <Link className="home-link" href={withQuery("/trends", { ...context, scope }) + "#companies"}>Company trends</Link>

@@ -13,6 +13,7 @@ import { FilingSearch } from "@/components/filing-search";
 import { FilterSelect } from "@/components/filter-select";
 import { FollowButton } from "@/components/follow-button";
 import { LoadingState } from "@/components/loading-state";
+import { LobbyingMapLink } from "@/components/lobbying-map-preview";
 import { OrgLink } from "@/components/org-link";
 import { RequestResult, RequestRow } from "@/components/request-result";
 import { Quote, Sources } from "@/components/sources";
@@ -394,7 +395,10 @@ async function CompanyContent({ params, searchParams }: PageProps) {
             <CompanyGifts slug={slug} />
             {firms.length ? (
               <section>
-                <h2 className="font-heading text-xl font-semibold">Outside firms · {label}</h2>
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h2 className="font-heading text-xl font-semibold">Outside firms · {label}</h2>
+                  <LobbyingMapLink period={filters.period} company={slug} />
+                </div>
                 <p className="mt-1 text-sm text-muted-foreground">Firm income on disclosures mentioning AI. We exclude these fees from the sum when the client reports total expenses.</p>
                 <ul className="mt-3 divide-y border-y">
                   {firms.map((firm) => (
@@ -408,7 +412,7 @@ async function CompanyContent({ params, searchParams }: PageProps) {
                   ))}
                 </ul>
               </section>
-            ) : null}
+            ) : <LobbyingMapLink period={filters.period} company={slug} />}
             <RelationshipsPanel slug={slug} />
           </div>
         }
