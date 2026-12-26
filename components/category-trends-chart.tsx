@@ -106,7 +106,7 @@ export function CategoryTrendsChart({
   return (
     <div className="space-y-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="inline-flex flex-wrap gap-1 rounded-xl border border-border/80 bg-muted/60 p-1">
+        <div className="flex flex-wrap gap-x-4 gap-y-2">
           {[
             { id: "index" as const, label: "Growth index (25 Q1 = 100)" },
             { id: "amount" as const, label: "Quarterly spend ($)" },
@@ -118,8 +118,8 @@ export function CategoryTrendsChart({
               onClick={() => setMode(tab.id)}
               className={
                 mode === tab.id
-                  ? "rounded-lg bg-card px-3 py-1.5 text-xs font-medium text-foreground shadow-xs"
-                  : "rounded-lg px-3 py-1.5 text-xs font-medium text-muted-foreground hover:text-foreground"
+                  ? "border-b-2 border-foreground pb-1 text-sm font-semibold text-foreground"
+                  : "border-b-2 border-transparent pb-1 text-sm font-semibold text-muted-foreground hover:text-foreground"
               }
             >
               {tab.label}

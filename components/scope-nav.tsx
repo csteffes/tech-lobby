@@ -12,7 +12,7 @@ export function ScopeNav({
   basePath: string;
 }) {
   return (
-    <div className="inline-flex flex-wrap items-center gap-1 rounded-xl border border-border/80 bg-muted/60 p-1">
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
       {SCOPE_OPTIONS.map((option) => {
         const active = option.id === scope;
         return (
@@ -22,8 +22,8 @@ export function ScopeNav({
             title={option.description}
             className={
               active
-                ? "rounded-lg bg-card px-3 py-1.5 text-xs font-medium text-foreground shadow-xs whitespace-nowrap"
-                : "rounded-lg px-3 py-1.5 text-xs font-medium text-muted-foreground hover:text-foreground whitespace-nowrap"
+                ? "border-b-2 border-foreground pb-1 text-sm font-semibold whitespace-nowrap text-foreground"
+                : "border-b-2 border-transparent pb-1 text-sm font-semibold whitespace-nowrap text-muted-foreground hover:text-foreground"
             }
           >
             {option.label}

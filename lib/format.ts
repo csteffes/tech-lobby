@@ -113,13 +113,13 @@ export type Snapshot = {
 };
 
 export const CATEGORY_COLORS: Record<CategoryId, string> = {
-  ai: "#1e4d6b",
-  cloud: "#b8542a",
-  cybersecurity: "#2c6e58",
-  telecom: "#6a558c",
-  semiconductors: "#9c6d1a",
-  crypto: "#9d3553",
-  "autonomous-vehicles": "#4d6b3c",
+  ai: "#1f5fff",
+  cloud: "#c45c26",
+  cybersecurity: "#16834a",
+  telecom: "#6250d6",
+  semiconductors: "#b8860b",
+  crypto: "#cf3a35",
+  "autonomous-vehicles": "#0f7c8a",
 };
 
 export const SCOPE_OPTIONS: { id: ScopeId; label: string; description: string }[] = [

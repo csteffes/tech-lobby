@@ -4,8 +4,9 @@ import { snapshot } from "@/lib/snapshot";
 export default function MethodPage() {
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-8 sm:px-6">
-      <div className="space-y-2">
-        <h1 className="font-heading text-4xl tracking-tight">How the totals are built</h1>
+      <div className="space-y-3">
+        <p className="text-sm font-semibold text-muted-foreground">Method</p>
+        <h1 className="font-heading text-4xl leading-[0.95] font-extrabold sm:text-5xl">How the totals are built</h1>
         <p className="text-muted-foreground">
           The source is the public Lobbying Disclosure Act database. The snapshot was
           retrieved {snapshot.retrievedAt ?? "on a date that will appear after the next refresh"}.

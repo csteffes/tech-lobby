@@ -60,7 +60,7 @@ export function FilingSearch({
           aria-label="Search filings"
           className="sm:max-w-sm"
         />
-        <div className="inline-flex flex-wrap gap-1 rounded-lg border border-border/80 bg-muted/50 p-1">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           {[
             { id: "all" as const, label: "All filings" },
             { id: "congress" as const, label: "Congress" },
@@ -73,8 +73,8 @@ export function FilingSearch({
               onClick={() => setChamber(opt.id)}
               className={
                 chamber === opt.id
-                  ? "rounded-md bg-card px-2.5 py-1 text-xs font-medium text-foreground shadow-xs"
-                  : "rounded-md px-2.5 py-1 text-xs text-muted-foreground hover:text-foreground"
+                  ? "border-b-2 border-foreground pb-1 text-sm font-semibold text-foreground"
+                  : "border-b-2 border-transparent pb-1 text-sm font-semibold text-muted-foreground hover:text-foreground"
               }
             >
               {opt.label}

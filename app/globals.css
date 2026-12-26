@@ -7,9 +7,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-source-sans);
-  --font-mono: var(--font-source-sans);
-  --font-heading: var(--font-source-serif);
+  --font-sans: var(--font-public-sans);
+  --font-mono: var(--font-public-sans);
+  --font-heading: var(--font-archivo);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -49,30 +49,30 @@
 }
 
 :root {
-  --background: oklch(0.975 0.012 85);
-  --foreground: oklch(0.24 0.02 250);
-  --card: oklch(0.992 0.006 85);
-  --card-foreground: oklch(0.24 0.02 250);
-  --popover: oklch(0.992 0.006 85);
-  --popover-foreground: oklch(0.24 0.02 250);
-  --primary: oklch(0.38 0.06 240);
-  --primary-foreground: oklch(0.98 0.01 85);
-  --secondary: oklch(0.94 0.015 85);
-  --secondary-foreground: oklch(0.28 0.03 250);
-  --muted: oklch(0.945 0.012 85);
-  --muted-foreground: oklch(0.48 0.02 250);
-  --accent: oklch(0.94 0.02 80);
-  --accent-foreground: oklch(0.28 0.03 250);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
+  --background: #ffffff;
+  --foreground: #111318;
+  --card: #ffffff;
+  --card-foreground: #111318;
+  --popover: #ffffff;
+  --popover-foreground: #111318;
+  --primary: #111318;
+  --primary-foreground: #ffffff;
+  --secondary: #f6f7f9;
+  --secondary-foreground: #111318;
+  --muted: #f6f7f9;
+  --muted-foreground: #646a74;
+  --accent: #f6f7f9;
+  --accent-foreground: #111318;
+  --destructive: #cf3a35;
+  --border: #e9ebee;
+  --input: #e9ebee;
+  --ring: #111318;
+  --chart-1: #1f5fff;
+  --chart-2: #cf3a35;
+  --chart-3: #16834a;
+  --chart-4: #7b6fbf;
+  --chart-5: #3a3e46;
+  --radius: 0.75rem;
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
   --sidebar-primary: oklch(0.205 0 0);
@@ -123,8 +123,19 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-size: 15px;
+    line-height: 1.5;
   }
   html {
     @apply font-sans;
+  }
+  h1,
+  h2 {
+    font-stretch: 78%;
+    letter-spacing: -0.03em;
+  }
+  .font-heading {
+    font-stretch: 88%;
+    letter-spacing: -0.015em;
   }
 }

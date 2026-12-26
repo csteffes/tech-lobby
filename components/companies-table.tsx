@@ -218,9 +218,9 @@ export function CompaniesTable({
   return (
     <div className="space-y-4">
       {/* Primary controls */}
-      <div className="flex flex-col gap-3 rounded-xl border border-border/80 bg-card p-4">
+      <div className="flex flex-col gap-4 border-y border-border py-4">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex flex-wrap items-center gap-1 rounded-lg bg-muted/60 p-1">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             {[
               { id: "tech-company" as const, label: "Tech companies" },
               { id: "tech-association" as const, label: "Tech trade groups" },
@@ -236,8 +236,8 @@ export function CompaniesTable({
                 }}
                 className={
                   scope === opt.id
-                    ? "rounded-md bg-card px-2.5 py-1.5 text-xs font-medium text-foreground shadow-xs"
-                    : "rounded-md px-2.5 py-1.5 text-xs text-muted-foreground hover:text-foreground"
+                    ? "border-b-2 border-foreground pb-1 text-sm font-semibold text-foreground"
+                    : "border-b-2 border-transparent pb-1 text-sm font-semibold text-muted-foreground hover:text-foreground"
                 }
               >
                 {opt.label}
@@ -245,7 +245,7 @@ export function CompaniesTable({
             ))}
           </div>
 
-          <div className="flex flex-wrap items-center gap-1 rounded-lg bg-muted/60 p-1">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             {[
               { id: "congress" as const, label: "Lobbied Congress" },
               { id: "house" as const, label: "House" },
@@ -258,8 +258,8 @@ export function CompaniesTable({
                 onClick={() => setChamber(opt.id)}
                 className={
                   chamber === opt.id
-                    ? "rounded-md bg-card px-2.5 py-1.5 text-xs font-medium text-foreground shadow-xs"
-                    : "rounded-md px-2.5 py-1.5 text-xs text-muted-foreground hover:text-foreground"
+                    ? "border-b-2 border-foreground pb-1 text-sm font-semibold text-foreground"
+                    : "border-b-2 border-transparent pb-1 text-sm font-semibold text-muted-foreground hover:text-foreground"
                 }
               >
                 {opt.label}

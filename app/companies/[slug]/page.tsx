@@ -41,7 +41,7 @@ export default function CompanyPage({
   return (
     <Suspense
       fallback={
-        <main className="mx-auto w-full max-w-6xl px-4 py-8 text-sm text-muted-foreground sm:px-6">
+        <main className="mx-auto w-full max-w-[1240px] px-4 py-8 text-sm text-muted-foreground sm:px-6">
           Loading company profile…
         </main>
       }
@@ -77,7 +77,7 @@ async function CompanyContent({
   const growth7qText = formatSignedPct(company.periodGrowthPct);
 
   return (
-    <main className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-8 sm:px-6">
+    <main className="mx-auto flex w-full max-w-[1240px] flex-col gap-6 px-4 py-8 sm:px-6">
       <div className="space-y-2">
         <Link
           href="/companies"
@@ -86,7 +86,7 @@ async function CompanyContent({
           ← Back to companies
         </Link>
         <div className="flex flex-wrap items-center gap-2">
-          <h1 className="font-heading text-4xl tracking-tight">{company.name}</h1>
+          <h1 className="font-heading text-4xl leading-[0.95] font-extrabold sm:text-5xl">{company.name}</h1>
           <Badge variant="outline">{orgTypeLabel(company.orgType)}</Badge>
           {company.lobbiedHouse ? <Badge variant="secondary">Lobbied House</Badge> : null}
           {company.lobbiedSenate ? <Badge variant="secondary">Lobbied Senate</Badge> : null}

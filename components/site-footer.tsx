@@ -1,0 +1,19 @@
+import { snapshot } from "@/lib/snapshot";
+
+export function SiteFooter() {
+  return (
+    <footer className="mt-8 border-t border-border">
+      <div className="mx-auto flex w-full max-w-[1240px] flex-col gap-2 px-4 py-6 text-xs leading-5 text-muted-foreground sm:px-6">
+        <p>
+          Figures come from quarterly Lobbying Disclosure Act reports retrieved{" "}
+          {snapshot.retrievedAt ?? "on the latest snapshot date"} from{" "}
+          <a className="underline underline-offset-2" href={snapshot.sourceUrl}>
+            {snapshot.sourceName}
+          </a>
+          .
+        </p>
+        <p>{snapshot.citation}</p>
+      </div>
+    </footer>
+  );
+}

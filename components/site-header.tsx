@@ -12,7 +12,7 @@ const links = [
 
 function HeaderNav({ activePath }: { activePath: string | null }) {
   return (
-    <nav className="flex items-center gap-1 text-sm">
+    <nav className="flex items-center gap-3 text-sm font-semibold sm:gap-5">
       {links.map((link) => {
         const active =
           activePath != null &&
@@ -25,8 +25,8 @@ function HeaderNav({ activePath }: { activePath: string | null }) {
             href={link.href}
             className={
               active
-                ? "rounded-md bg-muted px-2.5 py-1.5 font-medium text-foreground"
-                : "rounded-md px-2.5 py-1.5 text-muted-foreground hover:bg-muted hover:text-foreground"
+                ? "border-b-2 border-foreground pb-1 text-foreground"
+                : "border-b-2 border-transparent pb-1 text-muted-foreground hover:text-foreground"
             }
           >
             {link.label}
@@ -44,14 +44,14 @@ function ActiveHeaderNav() {
 
 export function SiteHeader() {
   return (
-    <header className="border-b border-border/80 bg-[color-mix(in_oklch,var(--background),white_35%)]">
-      <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 sm:py-4">
-        <Link href="/" className="min-w-0">
-          <p className="whitespace-nowrap font-heading text-lg tracking-tight text-foreground">
+    <header className="sticky top-0 z-30 border-b border-border bg-background/95 backdrop-blur">
+      <div className="mx-auto flex w-full max-w-[1240px] items-end justify-between gap-3 px-4 py-3 sm:gap-4 sm:px-6">
+        <Link href="/" className="min-w-0 shrink-0">
+          <p className="font-heading text-base leading-none font-extrabold whitespace-nowrap text-foreground sm:text-[1.35rem]">
             Congress Tracker
           </p>
-          <p className="hidden truncate text-xs text-muted-foreground sm:block">
-            Federal lobbying trends by technology category
+          <p className="mt-1 hidden text-xs text-muted-foreground sm:block">
+            Federal lobbying desk
           </p>
         </Link>
         <Suspense fallback={<HeaderNav activePath={null} />}>

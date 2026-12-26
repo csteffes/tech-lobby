@@ -1,6 +1,5 @@
 import { Suspense } from "react";
 import { CompaniesTable, type CompanyRowItem } from "@/components/companies-table";
-import { Badge } from "@/components/ui/badge";
 import {
   Card,
   CardContent,
@@ -19,7 +18,7 @@ export default function CompaniesPage({
   return (
     <Suspense
       fallback={
-        <main className="mx-auto w-full max-w-6xl px-4 py-8 text-sm text-muted-foreground sm:px-6">
+        <main className="mx-auto w-full max-w-[1240px] px-4 py-8 text-sm text-muted-foreground sm:px-6">
           Loading company rankings…
         </main>
       }
@@ -100,10 +99,10 @@ async function CompaniesContent({
       : "tech-company";
 
   return (
-    <main className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-8 sm:px-6">
-      <section className="max-w-3xl space-y-2">
-        <Badge variant="outline">House &amp; Senate lobbying rankings</Badge>
-        <h1 className="font-heading text-4xl tracking-tight">
+    <main className="mx-auto flex w-full max-w-[1240px] flex-col gap-6 px-4 py-8 sm:px-6">
+      <section className="max-w-3xl space-y-3">
+        <p className="text-sm font-semibold text-muted-foreground">House and Senate rankings</p>
+        <h1 className="font-heading text-4xl leading-[0.95] font-extrabold sm:text-5xl">
           Top technology companies lobbying Congress
         </h1>
         <p className="text-muted-foreground">

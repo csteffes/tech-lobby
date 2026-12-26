@@ -53,7 +53,7 @@ export default function HomePage({
 
 function HomeFallback() {
   return (
-    <main className="mx-auto w-full max-w-6xl px-4 py-8 text-sm text-muted-foreground sm:px-6">
+    <main className="mx-auto w-full max-w-[1240px] px-4 py-8 text-sm text-muted-foreground sm:px-6">
       Loading quarterly totals…
     </main>
   );
@@ -121,18 +121,60 @@ async function HomeContent({
   );
 
   return (
-    <main className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 py-8 sm:px-6">
-      <section className="max-w-3xl space-y-3">
-        <Badge variant="outline">LDA quarterly reports · 2025 Q1 – {periodLabel(snapshot.latestPeriodId)}</Badge>
-        <h1 className="font-heading text-4xl leading-tight tracking-tight sm:text-5xl">
-          Which tech sectors and companies are driving lobbying in Congress
-        </h1>
-        <p className="text-base leading-7 text-muted-foreground">
-          Track quarterly lobbying momentum across seven technology categories and see
-          which technology companies spend the most lobbying the U.S. House and Senate.
-          Default figures isolate technology companies so broad trade groups do not crowd
-          out the rankings.
-        </p>
+    <main className="mx-auto flex w-full max-w-[1240px] flex-col gap-8 px-4 py-8 sm:px-6">
+      <section className="grid gap-8 border-b border-border pb-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(17rem,0.65fr)] lg:items-end">
+        <div className="max-w-2xl space-y-4">
+          <p className="text-sm font-semibold text-muted-foreground">
+            LDA quarterly reports · 2025 Q1 – {periodLabel(snapshot.latestPeriodId)}
+          </p>
+          <h1 className="font-heading text-5xl leading-[0.95] font-extrabold sm:text-6xl">
+            Lobbying desk
+          </h1>
+          <p className="text-[15px] leading-6 text-muted-foreground">
+            Which technology categories are gaining lobbying momentum, and which
+            technology companies are spending the most to reach the U.S. House and
+            Senate. Default figures isolate technology companies so broad trade groups
+            do not crowd out the rankings.
+          </p>
+        </div>
+        {hasData ? (
+          <dl className="divide-y divide-border border-y border-border">
+            <div className="flex items-baseline justify-between gap-4 py-3">
+              <dt className="text-sm text-muted-foreground">
+                {scopeLabel(scope)} lobbying Congress
+                <span className="mt-0.5 block text-xs">{periodLabel(periodId)}</span>
+              </dt>
+              <dd className="font-heading text-2xl font-extrabold tabular-nums">
+                {formatCompactMoney(combinedCongressSpend)}
+              </dd>
+            </div>
+            <div className="flex items-baseline justify-between gap-4 py-3">
+              <dt className="text-sm text-muted-foreground">
+                Organizations contacting the House or Senate
+              </dt>
+              <dd className="font-heading text-2xl font-extrabold tabular-nums">
+                {congressInPeriod.length.toLocaleString()}
+              </dd>
+            </div>
+            <div className="flex items-baseline justify-between gap-4 py-3">
+              <dt className="text-sm text-muted-foreground">
+                Fastest-trending category
+                <span className="mt-0.5 block text-xs">
+                  {fastestCategory?.category.name ?? "—"}
+                </span>
+              </dt>
+              <dd className="font-heading text-2xl font-extrabold tabular-nums text-emerald-700">
+                {fastestCategory
+                  ? (formatSignedPct(
+                      fastestCategory.metrics.sinceStartPct ??
+                        fastestCategory.metrics.yoyPct ??
+                        fastestCategory.metrics.qoqPct,
+                    ) ?? "Baseline")
+                  : "—"}
+              </dd>
+            </div>
+          </dl>
+        ) : null}
       </section>
 
       {!hasData ? (
@@ -152,105 +194,52 @@ async function HomeContent({
             <ScopeNav scope={scope} periodId={periodId} basePath="/" />
           </div>
 
-          {/* Executive pulse strip */}
-          <section className="grid gap-4 md:grid-cols-3">
-            <Card>
-              <CardHeader>
-                <CardDescription>Fastest-trending category ({periodLabel(periodId)})</CardDescription>
-                <CardTitle className="font-heading text-2xl">
-                  {fastestCategory ? (
-                    <Link
-                      href={buildHref(`/categories/${fastestCategory.category.id}`, {
-                        period: periodId,
-                        scope,
-                      })}
-                      className="hover:underline"
-                    >
-                      {fastestCategory.category.name}
-                    </Link>
-                  ) : (
-                    "—"
-                  )}
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="text-sm text-muted-foreground">
-                {fastestCategory ? (
-                  <>
-                    <span className="font-semibold text-emerald-700">
-                      {formatSignedPct(
-                        fastestCategory.metrics.sinceStartPct ??
-                          fastestCategory.metrics.yoyPct ??
-                          fastestCategory.metrics.qoqPct,
-                      ) ?? "0%"}{" "}
-                      {fastestCategory.metrics.sinceStartPct != null
-                        ? "since 2025 Q1"
-                        : "vs prior"}
-                    </span>{" "}
-                    · {formatCompactMoney(fastestCategory.metrics.amount)} across{" "}
-                    {fastestCategory.metrics.clientCount} orgs
-                  </>
-                ) : null}
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader>
-                <CardDescription>
-                  #1 spender lobbying Congress ({periodLabel(periodId)})
-                </CardDescription>
-                <CardTitle className="font-heading text-2xl">
-                  {topSpender ? (
-                    <Link
-                      href={`/companies/${topSpender.company.slug}`}
-                      className="hover:underline"
-                    >
-                      {topSpender.company.name}
-                    </Link>
-                  ) : (
-                    "—"
-                  )}
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="text-sm text-muted-foreground">
+          <section className="grid gap-6 border-b border-border pb-6 sm:grid-cols-2">
+            <div>
+              <p className="text-sm text-muted-foreground">
+                #1 spender lobbying Congress · {periodLabel(periodId)}
+              </p>
+              <p className="mt-1 font-heading text-2xl font-extrabold">
                 {topSpender ? (
-                  <>
-                    <span className="font-semibold text-foreground">
-                      {formatMoney(topSpender.entry.amount)}
-                    </span>{" "}
-                    in {periodLabel(periodId)} ·{" "}
-                    {formatCompactMoney(topSpender.company.trailing4Amount)} trailing 4Q
-                  </>
-                ) : null}
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader>
-                <CardDescription>
-                  {scopeLabel(scope)} lobbying Congress ({periodLabel(periodId)})
-                </CardDescription>
-                <CardTitle className="font-heading text-2xl tabular-nums">
-                  {formatCompactMoney(combinedCongressSpend)}
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="text-sm text-muted-foreground">
-                {congressInPeriod.length.toLocaleString()} organizations contacted the House or
-                Senate
+                  <Link href={`/companies/${topSpender.company.slug}`} className="hover:underline">
+                    {topSpender.company.name}
+                  </Link>
+                ) : (
+                  "—"
+                )}
+              </p>
+              {topSpender ? (
+                <p className="mt-1 text-sm text-muted-foreground">
+                  <span className="font-semibold text-foreground">
+                    {formatMoney(topSpender.entry.amount)}
+                  </span>{" "}
+                  this quarter · {formatCompactMoney(topSpender.company.trailing4Amount)} trailing 4Q
+                </p>
+              ) : null}
+            </div>
+            <div>
+              <p className="text-sm text-muted-foreground">
+                Fastest riser among companies spending at least $250K
+              </p>
+              <p className="mt-1 font-heading text-2xl font-extrabold">
                 {fastestMover ? (
-                  <>
-                    {" "}
-                    · fastest riser:{" "}
-                    <Link
-                      href={`/companies/${fastestMover.slug}`}
-                      className="font-medium text-foreground underline-offset-2 hover:underline"
-                    >
-                      {fastestMover.name}
-                    </Link>{" "}
-                    ({formatSignedPct(fastestMover.periodGrowthPct)})
-                  </>
-                ) : null}
-              </CardContent>
-            </Card>
+                  <Link href={`/companies/${fastestMover.slug}`} className="hover:underline">
+                    {fastestMover.name}
+                  </Link>
+                ) : (
+                  "—"
+                )}
+              </p>
+              {fastestMover ? (
+                <p className="mt-1 text-sm font-semibold text-emerald-700">
+                  {formatSignedPct(fastestMover.periodGrowthPct)} since 2025 Q1
+                </p>
+              ) : (
+                <p className="mt-1 text-sm text-muted-foreground">
+                  No company in this view has a 2025 Q1 baseline and at least $250K this quarter.
+                </p>
+              )}
+            </div>
           </section>
 
           {/* Interactive multi-category trend comparison */}
@@ -374,7 +363,7 @@ async function HomeContent({
           {/* Seven category cards */}
           <section className="space-y-3">
             <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
-              <h2 className="font-heading text-2xl tracking-tight">
+              <h2 className="font-heading text-2xl font-extrabold">
                 Breakdown by technology category
               </h2>
               <p className="text-xs text-muted-foreground">
@@ -463,12 +452,11 @@ async function HomeContent({
             {snapshot.filingCount.toLocaleString()} matched filings across{" "}
             {snapshot.companies.length.toLocaleString()} consolidated organizations. Category
             totals overlap when one organization lobbies on more than one technology, and use each
-            organization&apos;s full quarterly total. Retrieved{" "}
-            {snapshot.retrievedAt ?? "date unavailable"} from{" "}
-            <a className="underline" href={snapshot.sourceUrl}>
-              {snapshot.sourceName}
+            organization&apos;s full quarterly total.{" "}
+            <a href="/method" className="underline underline-offset-2">
+              How the totals are built
             </a>
-            . {snapshot.citation}
+            .
           </p>
         </>
       )}
