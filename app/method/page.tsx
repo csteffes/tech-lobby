@@ -55,6 +55,13 @@ export default function MethodPage() {
             expenses. Otherwise, the quarterly total is the sum of income reported by
             outside firms.
           </p>
+          <p>
+            The firms pages rank outside registrants by the income they reported on
+            filings that discuss AI. That income is the firm&apos;s fee for every issue
+            in the filing. It is not added on top of a client&apos;s in-house total.
+            Disclosures do not record whether a firm changed a bill or a vote, so the
+            site does not publish a win rate.
+          </p>
         </CardContent>
       </Card>
 

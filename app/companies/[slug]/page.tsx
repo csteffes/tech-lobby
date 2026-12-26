@@ -37,6 +37,7 @@ import {
   snapshot,
 } from "@/lib/snapshot";
 import { evidence, issueName, kindLabel, outcomeLabel, positionsFor, relationshipsFor, stanceLabel } from "@/lib/evidence";
+import { firmHref } from "@/lib/firms";
 import { executives, fec } from "@/lib/fec";
 import { bills as allBills } from "@/lib/congress";
 
@@ -364,7 +365,11 @@ async function CompanyContent({
               <TableBody>
                 {company.firms.map((firm) => (
                   <TableRow key={firm.name}>
-                    <TableCell className="whitespace-normal font-medium">{firm.name}</TableCell>
+                    <TableCell className="whitespace-normal font-medium">
+                      <Link href={firmHref(firm.name)} className="underline-offset-2 hover:underline">
+                        {firm.name}
+                      </Link>
+                    </TableCell>
                     <TableCell className="text-right tabular-nums">
                       {formatMoney(firm.amount)}
                     </TableCell>

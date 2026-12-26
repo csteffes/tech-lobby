@@ -8,6 +8,7 @@ const links = [
   { href: "/", label: "Overview" },
   { href: "/trends", label: "Trends" },
   { href: "/companies", label: "Companies" },
+  { href: "/firms", label: "Firms" },
   { href: "/compare", label: "Compare" },
   { href: "/bills", label: "Bills" },
   { href: "/people", label: "Congress" },

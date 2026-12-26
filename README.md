@@ -9,6 +9,7 @@ Dollar figures on lobbying pages are all-issue totals. A filing counts when its 
 - **Overview (`/`)**: quarterly lobbying totals for organizations whose filings discuss AI, the major-company trend, and searchable filings.
 - **Trends (`/trends`)**: quarter-over-quarter change in lobbying totals, filing counts, topic mentions, bill introductions, and the largest comparable increases and decreases.
 - **Companies (`/companies`, `/companies/[slug]`)**: leaderboard and profiles, including positions, policy requests, bills named in filings, campaign money kept separate from lobbying, and relationships.
+- **Firms (`/firms`, `/firms/[slug]`)**: outside lobbying firms ranked by reported income on filings that discuss AI, the clients they represented, and the limits of what those filings show about results.
 - **Compare (`/compare`)**: documented positions side by side, with quotes and sources.
 - **Bills (`/bills`, `/bills/[slug]`)**: 119th Congress AI bills, sponsors, votes, who lobbied, and where the text went.
 - **Congress (`/people`)**: members, the AI bills they sponsored, their votes, and independent spending for or against them.
@@ -37,6 +38,7 @@ python3 scripts/ingest_congress.py
 python3 scripts/build_migration.py
 python3 scripts/verify_quotes.py
 python3 scripts/build_evidence.py
+python3 scripts/build_firm_bills.py
 python3 scripts/fetch_logos.py
 ```
 
