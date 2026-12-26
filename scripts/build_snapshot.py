@@ -61,6 +61,7 @@ CANONICAL_RULES: list[tuple[re.Pattern[str], str, str]] = [
     (re.compile(r"^NVIDIA\b"), "Nvidia", "tech-company"),
     (re.compile(r"^ANTHROPIC\b"), "Anthropic", "tech-company"),
     (re.compile(r"^OPENAI\b"), "OpenAI", "tech-company"),
+    (re.compile(r"^OPEN AI\b"), "OpenAI", "tech-company"),
     (re.compile(r"^VERIZON\b"), "Verizon", "tech-company"),
     (re.compile(r"^AT&T\b"), "AT&T", "tech-company"),
     (re.compile(r"^T-MOBILE\b"), "T-Mobile", "tech-company"),

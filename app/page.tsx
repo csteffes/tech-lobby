@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { CompanyIdentity } from "@/components/company-logo";
+import { CompanyTrendsChart, type CompanyTrendSeries } from "@/components/company-trends-chart";
 import { FilingSearch } from "@/components/filing-search";
 import { PeriodNav } from "@/components/period-nav";
 import { ScopeNav } from "@/components/scope-nav";
@@ -38,6 +39,7 @@ import {
   snapshot,
   totalFor,
 } from "@/lib/snapshot";
+import { MAJOR_AI_COMPANIES } from "@/lib/watchlist";
 
 export default function HomePage({
   searchParams,
@@ -101,6 +103,23 @@ async function HomeContent({
   const growthText = formatSignedPct(metrics.sinceStartPct ?? metrics.yoyPct ?? metrics.qoqPct);
   const qoqText = formatSignedPct(metrics.qoqPct);
   const yoyText = formatSignedPct(metrics.yoyPct);
+
+  const majorCompanySeries: CompanyTrendSeries[] = MAJOR_AI_COMPANIES.flatMap((item) => {
+    const company = snapshot.companies.find((entry) => entry.slug === item.slug);
+    if (!company) return [];
+    return [
+      {
+        slug: company.slug,
+        name: item.name,
+        color: item.color,
+        points: snapshot.periods.map((period) => ({
+          periodId: period.id,
+          label: period.label,
+          amount: company.byPeriod[period.id]?.amount ?? 0,
+        })),
+      },
+    ];
+  });
 
   return (
     <main className="mx-auto flex w-full max-w-[1240px] flex-col gap-8 px-4 py-8 sm:px-6">
@@ -270,6 +289,27 @@ async function HomeContent({
                   ))}
                 </div>
               ) : null}
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle className="font-heading text-2xl">
+                Major AI companies over time
+              </CardTitle>
+              <CardDescription>
+                Quarterly AI lobbying spend for OpenAI, Google, Anthropic, SpaceX, Meta,
+                Amazon, Nvidia, and Microsoft from 2025 Q1 through{" "}
+                {periodLabel(snapshot.latestPeriodId)}. SpaceX’s matched AI filings begin
+                in 2026 Q2.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <CompanyTrendsChart
+                periods={snapshot.periods}
+                series={majorCompanySeries}
+                selectedPeriodId={periodId}
+              />
             </CardContent>
           </Card>
 

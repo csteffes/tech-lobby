@@ -4,7 +4,7 @@ Congress Tracker follows federal lobbying on artificial intelligence: who is spe
 
 ## What it shows
 
-- **Overview (`/`)**: AI lobbying totals, quarterly trend, top organizations contacting the House or Senate, and searchable AI filings, with a toggle between **Tech companies**, **Tech + trade groups**, and **All organizations**.
+- **Overview (`/`)**: AI lobbying totals, quarterly trend, a watchlist of major AI companies (OpenAI, Google, Anthropic, SpaceX, Meta, Amazon, Nvidia, and Microsoft) with spend over time, top organizations contacting the House or Senate, and searchable AI filings, with a toggle between **Tech companies**, **Tech + trade groups**, and **All organizations**.
 - **Companies (`/companies`)**: Leaderboard of organizations lobbying Congress on AI, with filters by timeframe, chamber contacted, and sort order (spend, QoQ dollar jump, YoY growth, 7-quarter growth).
 - **Company profiles (`/companies/[slug]`)**: Consolidated parent-company AI spend, House/Senate and federal agency contacts, outside lobbying firms retained, and searchable filings linking to original LDA.gov disclosures.
 - **Method (`/method`)**: How AI filings are matched, how company aliases are consolidated, and LDA caveats.
