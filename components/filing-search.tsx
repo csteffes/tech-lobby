@@ -13,6 +13,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { ExcerptText } from "@/components/excerpt-text";
 import { formatMoney, type Filing } from "@/lib/format";
 
 export function FilingSearch({
@@ -28,6 +29,7 @@ export function FilingSearch({
 }) {
   const [query, setQuery] = useState("");
   const [chamber, setChamber] = useState<"all" | "congress" | "house" | "senate">("all");
+  const [limit, setLimit] = useState(40);
 
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase();
@@ -49,14 +51,17 @@ export function FilingSearch({
     });
   }, [filings, query, chamber]);
 
-  const visible = filtered.slice(0, 40);
+  const visible = filtered.slice(0, limit);
 
   return (
     <div className="space-y-3">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
         <Input
           value={query}
-          onChange={(event) => setQuery(event.target.value)}
+          onChange={(event) => {
+            setQuery(event.target.value);
+            setLimit(40);
+          }}
           placeholder="Search filings"
           aria-label="Search filings"
           className="h-10 sm:max-w-sm"
@@ -71,7 +76,10 @@ export function FilingSearch({
             <button
               key={opt.id}
               type="button"
-              onClick={() => setChamber(opt.id)}
+              onClick={() => {
+                setChamber(opt.id);
+                setLimit(40);
+              }}
               className={
                 chamber === opt.id
                   ? "border-b-2 border-foreground py-2 text-sm font-semibold text-foreground"
@@ -138,9 +146,10 @@ export function FilingSearch({
                   {filing.lobbiedSenate ? <Badge variant="outline">Senate</Badge> : null}
                 </div>
                 <p className="text-xs text-muted-foreground">{filing.registrantName}</p>
-                <p className="line-clamp-3 text-sm leading-5 text-muted-foreground">
-                  {filing.excerpt || "No specific-issue text on this filing."}
-                </p>
+                <ExcerptText
+                  text={filing.excerpt}
+                  className="text-sm leading-5 text-muted-foreground"
+                />
                 <a
                   href={filing.documentUrl}
                   target="_blank"
@@ -205,9 +214,10 @@ export function FilingSearch({
                           Original filing
                         </a>
                       </div>
-                      <p className="mt-2 line-clamp-2 text-xs leading-5 text-muted-foreground lg:hidden">
-                        {filing.excerpt || "No specific-issue text on this filing."}
-                      </p>
+                      <ExcerptText
+                        text={filing.excerpt}
+                        className="mt-2 text-xs leading-5 text-muted-foreground lg:hidden"
+                      />
                     </TableCell>
                     <TableCell className="align-top whitespace-normal text-muted-foreground">
                       {filing.registrantName}
@@ -223,9 +233,7 @@ export function FilingSearch({
                       </div>
                     </TableCell>
                     <TableCell className="hidden max-w-md align-top whitespace-normal text-muted-foreground lg:table-cell">
-                      <p className="line-clamp-3 leading-5">
-                        {filing.excerpt || "No specific-issue text on this filing."}
-                      </p>
+                      <ExcerptText text={filing.excerpt} className="leading-5" />
                     </TableCell>
                   </TableRow>
                 ))}
@@ -234,9 +242,17 @@ export function FilingSearch({
           </div>
         </>
       )}
-      {filtered.length > 40 ? (
+      {filtered.length > limit ? (
+        <button
+          type="button"
+          onClick={() => setLimit((value) => value + 40)}
+          className="w-full rounded-lg bg-muted px-4 py-2 text-xs font-medium text-foreground hover:bg-muted/80"
+        >
+          Load more ({filtered.length - limit} remaining)
+        </button>
+      ) : filtered.length > 0 ? (
         <p className="text-xs text-muted-foreground">
-          Showing 40 of {filtered.length} matching filings. Narrow the search to see a smaller set.
+          Showing {filtered.length.toLocaleString()} matching {filtered.length === 1 ? "filing" : "filings"}.
         </p>
       ) : null}
     </div>

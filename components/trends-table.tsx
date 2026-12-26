@@ -9,7 +9,7 @@ import type { Mover } from "@/lib/trends";
 
 type SortKey = "amount" | "delta" | "pct";
 
-export function TrendsTable({ rows }: { rows: Mover[] }) {
+export function TrendsTable({ rows, amountLabel = "This quarter" }: { rows: Mover[]; amountLabel?: string }) {
   const [sort, setSort] = useState<SortKey>("amount");
   const [query, setQuery] = useState("");
 
@@ -61,7 +61,7 @@ export function TrendsTable({ rows }: { rows: Mover[] }) {
           <thead>
             <tr className="border-b bg-muted/40 text-left">
               <th className="px-3 py-2 font-semibold">Organization</th>
-              <th className="px-3 py-2 text-right font-semibold">This quarter</th>
+              <th className="px-3 py-2 text-right font-semibold">{amountLabel}</th>
               <th className="px-3 py-2 text-right font-semibold">Change</th>
               <th className="px-3 py-2 text-right font-semibold">%</th>
             </tr>
@@ -85,7 +85,7 @@ export function TrendsTable({ rows }: { rows: Mover[] }) {
         </table>
       </div>
       <p className="text-xs text-muted-foreground">
-        Showing {Math.min(visible.length, 40)} of {visible.length}. Percent change is shown only when both quarters use the same reporting basis.
+        Showing {Math.min(visible.length, 40)} of {visible.length}. Percent change is shown only when both windows use the same reporting basis.
       </p>
     </div>
   );

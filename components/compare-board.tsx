@@ -1,8 +1,10 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Pill } from "@/components/ui-bits";
 import { Sources } from "@/components/sources";
+import { Input } from "@/components/ui/input";
 import type { Issue, Position } from "@/lib/evidence";
 
 type Org = { slug: string; name: string; count: number };
@@ -23,10 +25,45 @@ const SHORT: Record<Position["stance"], string> = {
   "no-position": "None stated",
 };
 
-export function CompareBoard({ orgs, issues, positions }: { orgs: Org[]; issues: Issue[]; positions: Position[] }) {
+function documentedDisagree(stances: Set<Position["stance"]>) {
+  return stances.has("support") && stances.has("oppose");
+}
+
+export function CompareBoard({
+  orgs,
+  issues,
+  positions,
+  initialSelected,
+  compact = false,
+}: {
+  orgs: Org[];
+  issues: Issue[];
+  positions: Position[];
+  initialSelected?: string[];
+  compact?: boolean;
+}) {
   const available = useMemo(() => new Set(orgs.map((o) => o.slug)), [orgs]);
-  const [selected, setSelected] = useState<string[]>(DEFAULT.filter((slug) => available.has(slug)));
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const urlOrgs = searchParams.get("orgs");
+  const urlIssue = searchParams.get("issue");
+  const urlIssues = searchParams.get("issues");
+  const [selected, setSelected] = useState<string[]>(() => {
+    const fromUrl = urlOrgs?.split(",").filter((slug) => available.has(slug));
+    if (fromUrl && fromUrl.length) return fromUrl;
+    if (initialSelected?.length) return initialSelected.filter((slug) => available.has(slug));
+    return DEFAULT.filter((slug) => available.has(slug));
+  });
   const [open, setOpen] = useState<string | null>(null);
+  const [query, setQuery] = useState("");
+  const [disagreementsOnly, setDisagreementsOnly] = useState(false);
+
+  const nameCounts = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const org of orgs) counts.set(org.name, (counts.get(org.name) ?? 0) + 1);
+    return counts;
+  }, [orgs]);
 
   const byKey = useMemo(() => {
     const map = new Map<string, Position>();
@@ -34,45 +71,119 @@ export function CompareBoard({ orgs, issues, positions }: { orgs: Org[]; issues:
     return map;
   }, [positions]);
 
-  const toggle = (slug: string) =>
-    setSelected((current) => (current.includes(slug) ? current.filter((s) => s !== slug) : [...current, slug]));
+  const persist = (next: string[]) => {
+    setSelected(next);
+    if (compact || pathname !== "/compare") return;
+    const params = new URLSearchParams(searchParams.toString());
+    if (next.length) params.set("orgs", next.join(","));
+    else params.delete("orgs");
+    const qs = params.toString();
+    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+  };
 
-  const nameOf = (slug: string) => orgs.find((o) => o.slug === slug)?.name ?? slug;
+  const toggle = (slug: string) =>
+    persist(selected.includes(slug) ? selected.filter((s) => s !== slug) : [...selected, slug]);
+
+  const nameOf = (slug: string) => {
+    const org = orgs.find((o) => o.slug === slug);
+    if (!org) return slug;
+    return (nameCounts.get(org.name) ?? 0) > 1 ? `${org.name} (${org.slug})` : org.name;
+  };
+
+  const visibleIssues = useMemo(() => {
+    let list = issues;
+    if (urlIssue) list = list.filter((issue) => issue.slug === urlIssue);
+    if (urlIssues) {
+      const allowed = new Set(urlIssues.split(","));
+      list = list.filter((issue) => allowed.has(issue.slug));
+    }
+    if (!disagreementsOnly) return list;
+    return list.filter((issue) => {
+      const stances = new Set(
+        selected
+          .map((slug) => byKey.get(`${slug}|${issue.slug}`)?.stance)
+          .filter((stance): stance is Position["stance"] => Boolean(stance)),
+      );
+      return documentedDisagree(stances);
+    });
+  }, [issues, urlIssue, urlIssues, disagreementsOnly, selected, byKey]);
+
+  const matches = orgs.filter((org) => {
+    const needle = query.trim().toLowerCase();
+    if (!needle) return false;
+    return `${org.name} ${org.slug}`.toLowerCase().includes(needle);
+  }).slice(0, 8);
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap gap-1.5">
-        {orgs.map((org) => {
-          const on = selected.includes(org.slug);
-          return (
-            <button
-              key={org.slug}
-              type="button"
-              onClick={() => toggle(org.slug)}
-              aria-pressed={on}
-              className={
-                on
-                  ? "rounded-md border border-foreground bg-foreground px-2 py-1 text-xs font-medium text-background"
-                  : "rounded-md border border-border px-2 py-1 text-xs font-medium text-muted-foreground hover:text-foreground"
-              }
-            >
-              {org.name}
-            </button>
-          );
-        })}
-      </div>
+      {compact ? null : (
+        <div className="space-y-3">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+            <Input
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Search organizations"
+              aria-label="Search organizations to compare"
+              className="h-10 sm:max-w-sm"
+            />
+            <label className="inline-flex items-center gap-2 text-sm">
+              <input
+                type="checkbox"
+                checked={disagreementsOnly}
+                onChange={(event) => setDisagreementsOnly(event.target.checked)}
+              />
+              Show disagreements only
+            </label>
+          </div>
+          {matches.length ? (
+            <ul className="divide-y rounded-md border">
+              {matches.map((org) => (
+                <li key={org.slug}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      toggle(org.slug);
+                      setQuery("");
+                    }}
+                    className="flex w-full items-center justify-between px-3 py-2 text-left text-sm hover:bg-muted"
+                  >
+                    <span>{nameOf(org.slug)}</span>
+                    <span className="text-xs text-muted-foreground">{selected.includes(org.slug) ? "Selected" : "Add"}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          <div className="flex flex-wrap gap-1.5">
+            {selected.map((slug) => (
+              <button
+                key={slug}
+                type="button"
+                onClick={() => toggle(slug)}
+                className="rounded-md border border-foreground bg-foreground px-2 py-1 text-xs font-medium text-background"
+              >
+                {nameOf(slug)} ×
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
 
       {selected.length === 0 ? (
         <p className="rounded-lg border border-dashed px-4 py-8 text-center text-sm text-muted-foreground">
           Choose two or more organizations to compare.
         </p>
+      ) : visibleIssues.length === 0 ? (
+        <p className="rounded-lg border border-dashed px-4 py-8 text-center text-sm text-muted-foreground">
+          No documented disagreements in this selection. Missing evidence is not treated as disagreement.
+        </p>
       ) : (
         <>
         <div className="space-y-3 md:hidden">
-          {issues.map((issue) => {
+          {visibleIssues.map((issue) => {
             const cells = selected.map((slug) => ({ slug, position: byKey.get(`${slug}|${issue.slug}`) }));
             const stances = new Set(cells.filter((c) => c.position).map((c) => c.position!.stance));
-            const disagree = stances.has("support") && stances.has("oppose");
+            const disagree = documentedDisagree(stances);
             return (
               <section key={issue.slug} className="rounded-xl border p-3">
                 <p className="font-medium">{issue.name}</p>
@@ -128,10 +239,10 @@ export function CompareBoard({ orgs, issues, positions }: { orgs: Org[]; issues:
               </tr>
             </thead>
             <tbody>
-              {issues.map((issue) => {
+              {visibleIssues.map((issue) => {
                 const cells = selected.map((slug) => byKey.get(`${slug}|${issue.slug}`));
                 const stances = new Set(cells.filter(Boolean).map((p) => p!.stance));
-                const disagree = stances.has("support") && stances.has("oppose");
+                const disagree = documentedDisagree(stances);
                 return (
                   <tr key={issue.slug} className="border-b align-top last:border-0">
                     <td className="sticky left-0 z-10 w-36 bg-background px-3 py-2 sm:w-52">

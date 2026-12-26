@@ -1,19 +1,72 @@
+import { Suspense } from "react";
 import { PageHeading } from "@/components/ui-bits";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { snapshot } from "@/lib/snapshot";
+import { LoadingState } from "@/components/loading-state";
+import { overviewBroaderCount, overviewCongressCount } from "@/lib/counts";
+import { formatCompactMoney, formatMoney, scopeLabel } from "@/lib/format";
+import { periodLabel, resolvePeriod, resolveScope, snapshot, totalFor } from "@/lib/snapshot";
 
 export const metadata = {
   title: "Method · Lobbied",
   description: "How Lobbied counts federal lobbying filings that discuss AI.",
 };
 
-export default function MethodPage() {
+export default function MethodPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ period?: string; scope?: string }>;
+}) {
+  return (
+    <Suspense fallback={<LoadingState label="Loading methodology…" />}>
+      <MethodContent searchParams={searchParams} />
+    </Suspense>
+  );
+}
+
+async function MethodContent({
+  searchParams,
+}: {
+  searchParams: Promise<{ period?: string; scope?: string }>;
+}) {
+  const params = await searchParams;
+  const periodId = resolvePeriod(params.period);
+  const scope = resolveScope(params.scope);
+  const current = totalFor("ai", periodId, scope);
+  const congress = overviewCongressCount(periodId, scope);
+  const broader = overviewBroaderCount(periodId, scope);
+
   return (
     <main className="page-shell gap-6">
       <PageHeading eyebrow="Method" title="How the totals are built">
         The source is the public Lobbying Disclosure Act database. The snapshot was
         retrieved {snapshot.retrievedAt ?? "on a date that will appear after the next refresh"}.
       </PageHeading>
+
+      <Card className="max-w-3xl">
+        <CardHeader>
+          <CardTitle>
+            Selected view: {scopeLabel(scope)}, {periodLabel(periodId)}
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-3 text-sm leading-6 text-muted-foreground">
+          <p>
+            Congress-contact total:{" "}
+            <span className="font-medium text-foreground tabular-nums">{formatMoney(current?.congressAmount ?? 0)}</span>
+            {" · "}
+            {congress.label}. {congress.method}
+          </p>
+          <p>
+            Broader total, including organizations whose AI filings did not report House or Senate contact:{" "}
+            <span className="font-medium text-foreground tabular-nums">{formatCompactMoney(current?.amount ?? 0)}</span>
+            {" · "}
+            {broader.label}. {broader.method}
+          </p>
+          <p>
+            These counts differ from Trends and the Companies directory when the quarter, chamber-contact rule, or
+            all-time universe is different. Identical scopes are labeled the same way.
+          </p>
+        </CardContent>
+      </Card>
 
       <Card className="max-w-3xl">
         <CardHeader>

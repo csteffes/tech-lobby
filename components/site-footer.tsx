@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Logo } from "@/components/logo";
 import { snapshot } from "@/lib/snapshot";
 
@@ -12,7 +13,10 @@ export function SiteFooter() {
           <a className="underline underline-offset-2" href={snapshot.sourceUrl}>
             {snapshot.sourceName}
           </a>
-          .
+          .{" "}
+          <Link href="/method" className="underline underline-offset-2">
+            Methodology
+          </Link>
         </p>
         <p>{snapshot.citation}</p>
       </div>

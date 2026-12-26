@@ -1,27 +1,62 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useId, useRef, useState } from "react";
 import { Bookmark, ChevronDown, Menu, X } from "lucide-react";
 import { cn } from "cn";
+import { GlobalSearch } from "@/components/global-search";
 import { Logo } from "@/components/logo";
 
-const primaryLinks = [
-  { href: "/", label: "Overview" },
-  { href: "/trends", label: "Trends" },
-  { href: "/companies", label: "Companies" },
-  { href: "/compare", label: "Compare" },
-  { href: "/bills", label: "Bills" },
-  { href: "/people", label: "Congress" },
-  { href: "/money", label: "Money" },
+type NavItem = { href: string; label: string };
+type NavGroup = { label: string; href: string; items: NavItem[] };
+
+const groups: NavGroup[] = [
+  {
+    label: "Companies",
+    href: "/companies",
+    items: [
+      { href: "/companies", label: "Directory" },
+      { href: "/firms", label: "Lobbying firms" },
+      { href: "/trends", label: "Trends" },
+      { href: "/filings", label: "Filing search" },
+    ],
+  },
+  {
+    label: "Policy",
+    href: "/compare",
+    items: [
+      { href: "/compare", label: "Compare" },
+      { href: "/timelines", label: "Position histories" },
+      { href: "/objectives", label: "Objectives and outcomes" },
+    ],
+  },
+  {
+    label: "Legislation",
+    href: "/bills",
+    items: [
+      { href: "/bills", label: "Bills" },
+      { href: "/fingerprints", label: "Legislative fingerprints" },
+      { href: "/provisions", label: "Provisions across bills" },
+      { href: "/burdens", label: "Coverage and exemptions" },
+    ],
+  },
+  {
+    label: "Research",
+    href: "/research",
+    items: [
+      { href: "/research", label: "Research index" },
+      { href: "/network", label: "Influence network" },
+      { href: "/door", label: "Revolving door" },
+      { href: "/feed", label: "Feed" },
+    ],
+  },
 ];
 
-const moreLinks = [
-  { href: "/firms", label: "Firms" },
-  { href: "/feed", label: "Feed" },
-  { href: "/research", label: "Research" },
-  { href: "/method", label: "Method" },
+const flatLinks: NavItem[] = [
+  { href: "/", label: "Overview" },
+  { href: "/people", label: "Congress" },
+  { href: "/money", label: "Money" },
 ];
 
 function isActive(pathname: string | null, href: string) {
@@ -30,16 +65,37 @@ function isActive(pathname: string | null, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
+function groupActive(pathname: string | null, group: NavGroup) {
+  return group.items.some((item) => isActive(pathname, item.href));
+}
+
+function carryParams(href: string, searchParams: URLSearchParams) {
+  if (!href.startsWith("/companies") && !href.startsWith("/filings") && href !== "/trends" && href !== "/") {
+    return href;
+  }
+  const next = new URLSearchParams();
+  const period = searchParams.get("period");
+  const scope = searchParams.get("scope");
+  if (period && (href.startsWith("/companies") || href.startsWith("/filings") || href === "/")) next.set("period", period);
+  if (scope && (href.startsWith("/companies") || href.startsWith("/filings") || href === "/" || href === "/trends")) {
+    next.set("scope", scope);
+  }
+  const qs = next.toString();
+  return qs ? `${href}?${qs}` : href;
+}
+
 function NavLink({
   href,
   label,
   active,
   onClick,
+  className,
 }: {
   href: string;
   label: string;
   active: boolean;
   onClick?: () => void;
+  className?: string;
 }) {
   return (
     <Link
@@ -51,6 +107,7 @@ function NavLink({
         active
           ? "border-primary text-foreground"
           : "border-transparent text-muted-foreground hover:text-foreground",
+        className,
       )}
     >
       {label}
@@ -59,20 +116,20 @@ function NavLink({
 }
 
 function HeaderNav({ pathname }: { pathname: string | null }) {
-  const [moreOpen, setMoreOpen] = useState(false);
+  const searchParams = useSearchParams();
+  const [openGroup, setOpenGroup] = useState<string | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
-  const moreRef = useRef<HTMLDivElement>(null);
-  const moreId = useId();
-  const moreActive = moreLinks.some((link) => isActive(pathname, link.href));
+  const navRef = useRef<HTMLDivElement>(null);
+  const menuId = useId();
   const watchActive = isActive(pathname, "/watch");
 
   useEffect(() => {
     function onPointer(event: MouseEvent) {
-      if (!moreRef.current?.contains(event.target as Node)) setMoreOpen(false);
+      if (!navRef.current?.contains(event.target as Node)) setOpenGroup(null);
     }
     function onKey(event: KeyboardEvent) {
       if (event.key === "Escape") {
-        setMoreOpen(false);
+        setOpenGroup(null);
         setMenuOpen(false);
       }
     }
@@ -85,68 +142,73 @@ function HeaderNav({ pathname }: { pathname: string | null }) {
   }, []);
 
   return (
-    <div className="flex min-w-0 flex-1 items-center justify-end gap-4">
-      <nav className="hidden min-w-0 items-center gap-4 lg:flex" aria-label="Primary">
-        {primaryLinks.map((link) => (
+    <div className="flex min-w-0 flex-1 items-center justify-end gap-3" ref={navRef}>
+      <nav className="hidden min-w-0 items-center gap-3 lg:flex" aria-label="Primary">
+        <NavLink href={carryParams("/", searchParams)} label="Overview" active={isActive(pathname, "/")} />
+        {groups.map((group) => {
+          const open = openGroup === group.label;
+          const active = groupActive(pathname, group);
+          return (
+            <div className="relative" key={group.label}>
+              <button
+                type="button"
+                aria-expanded={open}
+                onClick={() => setOpenGroup(open ? null : group.label)}
+                className={cn(
+                  "inline-flex items-center gap-1 border-b-2 py-2 text-sm font-medium outline-none focus-visible:ring-3 focus-visible:ring-ring/40",
+                  active ? "border-primary text-foreground" : "border-transparent text-muted-foreground hover:text-foreground",
+                )}
+              >
+                {group.label}
+                <ChevronDown className="size-3.5" aria-hidden="true" />
+              </button>
+              {open ? (
+                <div className="absolute top-full left-0 z-40 mt-1 min-w-48 rounded-md border border-border bg-background py-1">
+                  {group.items.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={carryParams(item.href, searchParams)}
+                      onClick={() => setOpenGroup(null)}
+                      aria-current={isActive(pathname, item.href) ? "page" : undefined}
+                      className={cn(
+                        "block px-3 py-2 text-sm outline-none hover:bg-muted focus-visible:bg-muted",
+                        isActive(pathname, item.href) ? "font-medium text-foreground" : "text-muted-foreground",
+                      )}
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
+              ) : null}
+            </div>
+          );
+        })}
+        {flatLinks.filter((link) => link.href !== "/").map((link) => (
           <NavLink key={link.href} href={link.href} label={link.label} active={isActive(pathname, link.href)} />
         ))}
-        <div className="relative" ref={moreRef}>
-          <button
-            type="button"
-            aria-expanded={moreOpen}
-            aria-controls={moreId}
-            onClick={() => setMoreOpen((open) => !open)}
-            className={cn(
-              "inline-flex items-center gap-1 border-b-2 py-2 text-sm font-medium outline-none focus-visible:ring-3 focus-visible:ring-ring/40",
-              moreActive ? "border-primary text-foreground" : "border-transparent text-muted-foreground hover:text-foreground",
-            )}
-          >
-            More
-            <ChevronDown className="size-3.5" aria-hidden="true" />
-          </button>
-          {moreOpen ? (
-            <div
-              id={moreId}
-              className="absolute top-full right-0 z-40 mt-1 min-w-40 rounded-md border border-border bg-background py-1"
-            >
-              {moreLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setMoreOpen(false)}
-                  aria-current={isActive(pathname, link.href) ? "page" : undefined}
-                  className={cn(
-                    "block px-3 py-2 text-sm outline-none hover:bg-muted focus-visible:bg-muted",
-                    isActive(pathname, link.href) ? "font-medium text-foreground" : "text-muted-foreground",
-                  )}
-                >
-                  {link.label}
-                </Link>
-              ))}
-            </div>
-          ) : null}
-        </div>
       </nav>
+
+      <GlobalSearch />
 
       <div className="flex items-center gap-2">
         <Link
           href="/watch"
           aria-current={watchActive ? "page" : undefined}
+          aria-label="Watchlist"
           className={cn(
-            "inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-sm font-medium outline-none focus-visible:ring-3 focus-visible:ring-ring/40",
+            "inline-flex size-9 items-center justify-center rounded-md border outline-none focus-visible:ring-3 focus-visible:ring-ring/40",
             watchActive
               ? "border-primary text-foreground"
               : "border-border text-muted-foreground hover:border-foreground/30 hover:text-foreground",
           )}
         >
           <Bookmark className="size-3.5" aria-hidden="true" />
-          <span className="hidden sm:inline">Watchlist</span>
-          <span className="sr-only sm:hidden">Watchlist</span>
         </Link>
         <button
           type="button"
           className="inline-flex size-9 items-center justify-center rounded-md border border-border text-foreground outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/40 lg:hidden"
           aria-expanded={menuOpen}
+          aria-controls={menuId}
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           onClick={() => setMenuOpen((open) => !open)}
         >
@@ -155,11 +217,28 @@ function HeaderNav({ pathname }: { pathname: string | null }) {
       </div>
 
       {menuOpen ? (
-        <nav className="absolute inset-x-0 top-full border-b border-border bg-background px-4 py-3 lg:hidden" aria-label="Primary">
-          <div className="flex flex-col">
-            {[...primaryLinks, ...moreLinks].map((link) => (
+        <nav id={menuId} className="absolute inset-x-0 top-full border-b border-border bg-background px-4 py-3 lg:hidden" aria-label="Primary">
+          <div className="flex flex-col gap-3">
+            <NavLink className="block" href={carryParams("/", searchParams)} label="Overview" active={isActive(pathname, "/")} onClick={() => setMenuOpen(false)} />
+            {groups.map((group) => (
+              <div key={group.label} className="flex flex-col">
+                <p className="text-[11px] font-medium tracking-wide text-muted-foreground uppercase">{group.label}</p>
+                {group.items.map((item) => (
+                  <NavLink
+                    key={item.href}
+                    className="block"
+                    href={carryParams(item.href, searchParams)}
+                    label={item.label}
+                    active={isActive(pathname, item.href)}
+                    onClick={() => setMenuOpen(false)}
+                  />
+                ))}
+              </div>
+            ))}
+            {flatLinks.filter((link) => link.href !== "/").map((link) => (
               <NavLink
                 key={link.href}
+                className="block"
                 href={link.href}
                 label={link.label}
                 active={isActive(pathname, link.href)}

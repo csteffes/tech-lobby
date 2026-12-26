@@ -7,16 +7,30 @@ export const metadata = {
   description: "Positions, objectives, text comparisons, provisions, relationships, coverage and the revolving door.",
 };
 
-const SECTIONS = [
-  { href: "/compare", title: "Compare positions", text: "Where organizations agree and disagree on each AI policy issue, with quotes." },
-  { href: "/objectives", title: "Objectives and outcomes", text: "What organizations asked for, and what the text or decision shows afterward." },
-  { href: "/fingerprints", title: "Legislative fingerprints", text: "Company proposals set beside the legislative text that followed." },
-  { href: "/provisions", title: "Provisions across bills", text: "Policy language followed from one bill into the next." },
-  { href: "/network", title: "Influence network", text: "Funding, membership, employment and campaign relationships." },
-  { href: "/timelines", title: "Position histories", text: "Dated statements showing how positions changed." },
-  { href: "/burdens", title: "Who a bill covers", text: "Coverage, exemptions, thresholds, and both sides of the incumbency question." },
-  { href: "/door", title: "Revolving door", text: "Moves between government and the AI industry." },
-  { href: "/watch", title: "Watchlist", text: "Follow organizations, bills, issues and provisions." },
+const GROUPS = [
+  {
+    title: "Policy",
+    items: [
+      { href: "/compare", title: "Compare positions", text: "Where organizations agree and disagree on each AI policy issue, with quotes." },
+      { href: "/objectives", title: "Objectives and outcomes", text: "What organizations asked for, and what the text or decision shows afterward." },
+      { href: "/timelines", title: "Position histories", text: "Dated statements showing how positions changed." },
+    ],
+  },
+  {
+    title: "Legislation",
+    items: [
+      { href: "/fingerprints", title: "Legislative fingerprints", text: "Company proposals set beside the legislative text that followed." },
+      { href: "/provisions", title: "Provisions across bills", text: "Policy language followed from one bill into the next." },
+      { href: "/burdens", title: "Who a bill covers", text: "Coverage, exemptions, thresholds, and both sides of the incumbency question." },
+    ],
+  },
+  {
+    title: "Relationships",
+    items: [
+      { href: "/network", title: "Influence network", text: "Funding, membership, employment and campaign relationships." },
+      { href: "/door", title: "Revolving door", text: "Moves between government and the AI industry." },
+    ],
+  },
 ];
 
 export default function ResearchPage() {
@@ -28,16 +42,21 @@ export default function ResearchPage() {
         {c.provisions} provision histories, {c.burdens} bill coverage analyses and {c.moves} career moves. Each rests
         on a cited source.
       </PageHeading>
-      <ul className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-        {SECTIONS.map((s) => (
-          <li key={s.href}>
-            <Link href={s.href} className="block h-full rounded-xl border p-4 hover:border-foreground/30">
-              <p className="font-heading text-xl font-extrabold">{s.title}</p>
-              <p className="mt-1 text-sm text-muted-foreground">{s.text}</p>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      {GROUPS.map((group) => (
+        <section key={group.title} className="space-y-3">
+          <h2 className="font-heading text-2xl font-extrabold">{group.title}</h2>
+          <ul className="divide-y divide-border border-y">
+            {group.items.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} className="block py-3 hover:text-foreground">
+                  <p className="font-medium">{item.title}</p>
+                  <p className="mt-1 text-sm text-muted-foreground">{item.text}</p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
     </main>
   );
 }

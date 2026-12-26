@@ -5,6 +5,7 @@ import { PageHeading, SourceLink } from "@/components/ui-bits";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { formatDay } from "@/lib/congress";
 import { feedItems, kindLabel } from "@/lib/feed";
+import { specificWhy } from "@/lib/feed-why";
 import { formatMoney } from "@/lib/format";
 import { LoadingState } from "@/components/loading-state";
 
@@ -33,9 +34,11 @@ async function ItemContent({ params }: { params: Promise<{ id: string }> }) {
         </CardHeader>
         <CardContent className="space-y-3 text-sm leading-6">
           <p>{item.summary}</p>
-          <p>
-            <span className="font-semibold">Why it matters:</span> {item.why}
-          </p>
+          {specificWhy(item.why) ? (
+            <p>
+              <span className="font-semibold">Why it matters:</span> {specificWhy(item.why)}
+            </p>
+          ) : null}
           {item.amount != null ? (
             <p>
               <span className="font-semibold">Amount:</span> {formatMoney(item.amount)}

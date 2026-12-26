@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Suspense } from "react";
 import { CompanyLogo } from "@/components/company-logo";
 import { ScopeNav } from "@/components/scope-nav";
@@ -8,19 +7,23 @@ import { Delta } from "@/components/delta";
 import { LoadingState } from "@/components/loading-state";
 import { PageHeading, Stat } from "@/components/ui-bits";
 import { formatCompactMoney, scopeLabel } from "@/lib/format";
-import { periodLabel, resolveScope, snapshot } from "@/lib/snapshot";
-import { billIntroductions, campaignPulse, trendBoard } from "@/lib/trends";
+import { trendsFilingCount } from "@/lib/counts";
+import { resolveScope, snapshot } from "@/lib/snapshot";
+import { scopeParam, withQuery } from "@/lib/query";
+import { billIntroductions, campaignPulse, resolveTrendWindow, TREND_WINDOWS, trendBoard } from "@/lib/trends";
+import { ScrollRow } from "@/components/scroll-row";
+import Link from "next/link";
 
 export const metadata = {
   title: "Trends · Lobbied",
   description: "What moved in AI lobbying, bill introductions, filing topics, and campaign spending.",
 };
 
-function Change({ pct }: { pct: number | null }) {
-  return <Delta pct={pct} empty="No prior quarter" />;
+function Change({ pct, empty = "No prior quarter" }: { pct: number | null; empty?: string }) {
+  return <Delta pct={pct} empty={empty} />;
 }
 
-export default function TrendsPage({ searchParams }: { searchParams: Promise<{ scope?: string }> }) {
+export default function TrendsPage({ searchParams }: { searchParams: Promise<{ scope?: string; window?: string }> }) {
   return (
     <Suspense fallback={<LoadingState label="Loading trends…" />}>
       <TrendsContent searchParams={searchParams} />
@@ -28,12 +31,14 @@ export default function TrendsPage({ searchParams }: { searchParams: Promise<{ s
   );
 }
 
-async function TrendsContent({ searchParams }: { searchParams: Promise<{ scope?: string }> }) {
+async function TrendsContent({ searchParams }: { searchParams: Promise<{ scope?: string; window?: string }> }) {
   const params = await searchParams;
   const scope = resolveScope(params.scope);
-  const board = trendBoard(scope);
-  const latest = periodLabel(board.periodId);
-  const prior = board.priorId ? periodLabel(board.priorId) : null;
+  const windowId = resolveTrendWindow(params.window);
+  const board = trendBoard(scope, windowId);
+  const filingCount = trendsFilingCount(board.periodId, scope);
+  const latest = board.currentLabel;
+  const prior = board.priorLabel;
   const months = billIntroductions();
   const maxMonth = Math.max(...months.map((item) => item.count), 1);
   const campaign = campaignPulse();
@@ -45,9 +50,9 @@ async function TrendsContent({ searchParams }: { searchParams: Promise<{ scope?:
     .filter((row) => row.comparable && row.prior >= 100_000 && (row.pct ?? 0) < 0)
     .sort((a, b) => (a.pct ?? 0) - (b.pct ?? 0))
     .slice(0, 6);
-  const ticker = [...board.topics].sort((a, b) => b.filings - a.filings);
   const maxTopic = Math.max(...board.topics.map((topic) => topic.filings), 1);
   const tileTotal = board.tiles.reduce((sum, tile) => sum + tile.amount, 0) || 1;
+  const changeEmpty = board.windowsComplete ? "No prior quarter" : "Incomplete window";
 
   return (
     <main className="page-shell gap-8">
@@ -57,20 +62,38 @@ async function TrendsContent({ searchParams }: { searchParams: Promise<{ scope?:
         mention several topics.
       </PageHeading>
 
-      <ScopeNav scope={scope} basePath="/trends" />
-
-      <div className="overflow-hidden border-y py-2">
-        <div className="trends-ticker flex w-max gap-6">
-          {[...ticker, ...ticker].map((topic, index) => (
-            <span key={`${topic.slug}-${index}`} className="flex items-center gap-2 text-sm whitespace-nowrap">
-              <span className="font-medium">{topic.name}</span>
-              {topic.priorFilings >= 8 ? <Change pct={topic.pct} /> : <span className="text-muted-foreground">too few to compare</span>}
-              <span className="text-muted-foreground">
-                {topic.filings} {topic.filings === 1 ? "filing" : "filings"}
-              </span>
-            </span>
-          ))}
-        </div>
+      <div className="space-y-3">
+        <ScopeNav
+          scope={scope}
+          basePath="/trends"
+          extra={windowId === "qoq" ? undefined : { window: windowId }}
+        />
+        <ScrollRow wrap>
+          {TREND_WINDOWS.map((option) => {
+            const active = option.id === windowId;
+            return (
+              <Link
+                key={option.id}
+                href={withQuery("/trends", {
+                  scope: scopeParam(scope),
+                  window: option.id === "qoq" ? undefined : option.id,
+                })}
+                className={
+                  active
+                    ? "border-b-2 border-primary py-2 text-sm font-medium whitespace-nowrap text-foreground"
+                    : "border-b-2 border-transparent py-2 text-sm font-medium whitespace-nowrap text-muted-foreground hover:text-foreground"
+                }
+              >
+                {option.label}
+              </Link>
+            );
+          })}
+        </ScrollRow>
+        {!board.windowsComplete ? (
+          <p className="text-sm text-muted-foreground">
+            This snapshot does not contain a full prior four-quarter window, so growth stays unmarked until both windows have four quarters.
+          </p>
+        ) : null}
       </div>
 
       <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
@@ -79,14 +102,18 @@ async function TrendsContent({ searchParams }: { searchParams: Promise<{ scope?:
           value={formatCompactMoney(board.amount)}
           note={
             <>
-              <Change pct={board.amountPct} /> · broader than the Congress-contact total
+              <Change pct={board.amountPct} empty={changeEmpty} /> · broader than the Congress-contact total
             </>
           }
         />
         <Stat
           label="Organizations filing"
-          value={board.movers.filter((row) => row.amount > 0).length}
-          note={`${board.newClients} new this quarter`}
+          value={windowId === "trailing4" ? board.clients : filingCount.count}
+          note={
+            windowId === "qoq"
+              ? `${filingCount.method} ${board.newClients} new this quarter.`
+              : `${board.clients.toLocaleString()} organizations with a positive total in ${latest}. ${board.newClients} newly filing versus ${prior ?? "the prior window"}.`
+          }
         />
         <Stat label="AI filings" value={board.filings} note={prior ? `${board.priorFilings} in ${prior}` : undefined} />
         <Stat
@@ -101,7 +128,7 @@ async function TrendsContent({ searchParams }: { searchParams: Promise<{ scope?:
         <div>
           <h2 className="font-heading text-2xl font-extrabold">Where the lobbying total sits</h2>
           <p className="text-sm text-muted-foreground">
-            Each tile is an organization. Its width follows this quarter&apos;s total. Color is the change from {prior ?? "the prior quarter"}, and only when the two quarters can be compared.
+            Each tile is an organization. Its width follows the selected window&apos;s total. Color is the change from {prior ?? "the prior window"}, and only when the two windows can be compared.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -125,7 +152,7 @@ async function TrendsContent({ searchParams }: { searchParams: Promise<{ scope?:
                 <p className="mt-2 text-sm font-semibold">{tile.name}</p>
                 <p className="font-heading text-xl font-extrabold tabular-nums">{formatCompactMoney(tile.amount)}</p>
                 <p className="text-xs">
-                  <Change pct={tile.comparable ? tile.pct : null} />
+                  <Change pct={tile.comparable ? tile.pct : null} empty={changeEmpty} />
                 </p>
               </Link>
             );
@@ -191,7 +218,14 @@ async function TrendsContent({ searchParams }: { searchParams: Promise<{ scope?:
                 ))}
               </div>
               <p className="text-sm tabular-nums sm:text-right">
-                {topic.filings} {topic.priorFilings >= 8 ? <Change pct={topic.pct} /> : <span className="text-xs text-muted-foreground">too few</span>}
+                {topic.filings}{" "}
+                {!board.windowsComplete ? (
+                  <Change pct={null} empty={changeEmpty} />
+                ) : topic.priorFilings >= 8 ? (
+                  <Change pct={topic.pct} />
+                ) : (
+                  <span className="text-xs text-muted-foreground">too few</span>
+                )}
               </p>
             </li>
           ))}
@@ -199,13 +233,13 @@ async function TrendsContent({ searchParams }: { searchParams: Promise<{ scope?:
       </section>
 
       <section className="grid gap-6 lg:grid-cols-2">
-        <MoverList title="Largest increases" rows={risers} empty="No comparable increase among organizations that reported at least $100,000 in the prior quarter." />
-        <MoverList title="Largest decreases" rows={fallers} empty="No comparable decrease among organizations that reported at least $100,000 in the prior quarter." />
+        <MoverList title="Largest increases" rows={risers} empty="No comparable increase among organizations that reported at least $100,000 in the prior window." changeEmpty={changeEmpty} />
+        <MoverList title="Largest decreases" rows={fallers} empty="No comparable decrease among organizations that reported at least $100,000 in the prior window." changeEmpty={changeEmpty} />
       </section>
 
       <section className="space-y-3">
         <h2 className="font-heading text-2xl font-extrabold">Every organization in this view</h2>
-        <TrendsTable rows={board.movers} />
+        <TrendsTable rows={board.movers} amountLabel={windowId === "trailing4" ? "Last four quarters" : latest} />
       </section>
 
       <p className="max-w-3xl text-xs leading-5 text-muted-foreground">
@@ -223,10 +257,12 @@ function MoverList({
   title,
   rows,
   empty,
+  changeEmpty,
 }: {
   title: string;
   rows: { slug: string; name: string; amount: number; pct: number | null }[];
   empty: string;
+  changeEmpty: string;
 }) {
   return (
     <div className="space-y-2">
@@ -241,7 +277,7 @@ function MoverList({
               <span className="truncate">{row.name}</span>
             </Link>
             <span className="shrink-0 text-sm tabular-nums">
-              {formatCompactMoney(row.amount)} <Change pct={row.pct} />
+              {formatCompactMoney(row.amount)} <Change pct={row.pct} empty={changeEmpty} />
             </span>
           </li>
         ))}

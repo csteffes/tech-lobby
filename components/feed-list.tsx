@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Input } from "@/components/ui/input";
 import { ScrollRow } from "@/components/scroll-row";
 import type { FeedItem } from "@/lib/feed";
+import { specificWhy } from "@/lib/feed-why";
 
 const KINDS = [
   { id: "all", label: "Everything" },
@@ -92,9 +93,11 @@ export function FeedList({ items }: { items: FeedItem[] }) {
                 </Link>
               </h2>
               <p className="mt-1 line-clamp-3 text-sm leading-6 text-muted-foreground">{item.summary}</p>
-              <p className="mt-1 text-xs leading-5 text-muted-foreground">
-                <span className="font-medium text-foreground">Why it matters:</span> {item.why}
-              </p>
+              {specificWhy(item.why) ? (
+                <p className="mt-1 text-xs leading-5 text-muted-foreground">
+                  <span className="font-medium text-foreground">Why it matters:</span> {specificWhy(item.why)}
+                </p>
+              ) : null}
               <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
                 {item.href ? (
                   <Link href={item.href} className="text-primary underline-offset-2 hover:underline">

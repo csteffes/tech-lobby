@@ -2,6 +2,7 @@ import Link from "next/link";
 import { PartyLegend, PartyMark } from "@/components/party-mark";
 import { PageHeading, Stat } from "@/components/ui-bits";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { PeopleExplorer } from "@/components/people-explorer";
 import { bills, legislators, seatLabel, votes } from "@/lib/congress";
 import { fec } from "@/lib/fec";
 import { formatMoney } from "@/lib/format";
@@ -54,6 +55,30 @@ export default function PeoplePage() {
         <Stat label="Recorded AI votes" value={votes.length} note="Roll calls on AI bills and amendments" />
         <Stat label="Members with super PAC spending" value={targeted.length} note="Sitting members only" />
       </section>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>All members</CardTitle>
+          <CardDescription>Search by name and filter by party, state, chamber, and committee. Members who left Congress since January 2025 also have profiles, linked from the bills they sponsored.</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <PeopleExplorer
+            people={[...current]
+              .sort((a, b) => a.last.localeCompare(b.last))
+              .map((person) => ({
+                id: person.id,
+                slug: person.slug,
+                name: person.name,
+                last: person.last,
+                party: person.party,
+                state: person.state,
+                chamber: person.chamber,
+                seat: seatLabel(person),
+                committees: person.committees.map((item) => item.name),
+              }))}
+          />
+        </CardContent>
+      </Card>
 
       <section className="grid gap-6 lg:grid-cols-2">
         <Card>
@@ -116,30 +141,6 @@ export default function PeoplePage() {
           </CardContent>
         </Card>
       </section>
-
-      <Card>
-        <CardHeader>
-          <CardTitle>All members</CardTitle>
-          <CardDescription>Members who left Congress since January 2025 also have profiles, linked from the bills they sponsored.</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <ul className="grid gap-x-6 gap-y-1 text-sm sm:grid-cols-2 lg:grid-cols-3">
-            {[...current]
-              .sort((a, b) => a.last.localeCompare(b.last))
-              .map((person) => (
-                <li key={person.id} className="flex items-center justify-between gap-2">
-                  <span className="flex min-w-0 items-center gap-2">
-                    <PartyMark party={person.party} />
-                    <Link href={`/people/${person.slug}`} className="truncate underline-offset-2 hover:underline">
-                      {person.name}
-                    </Link>
-                  </span>
-                  <span className="shrink-0 text-xs text-muted-foreground">{seatLabel(person).split(",")[0]}</span>
-                </li>
-              ))}
-          </ul>
-        </CardContent>
-      </Card>
     </main>
   );
 }
