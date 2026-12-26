@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Resolve company domains and download square logo marks for Congress Tracker."""
+"""Refresh unreviewed company marks while preserving Lobbied's verified assets."""
 
 from __future__ import annotations
 
@@ -16,6 +16,9 @@ ROOT = Path(__file__).resolve().parents[1]
 SNAPSHOT = ROOT / "data" / "snapshot.json"
 LOGO_DIR = ROOT / "public" / "logos"
 MANIFEST = ROOT / "data" / "company-logos.json"
+# Reviewed PNGs are shipped with the site. Source URLs document provenance
+# only. A null entry blocks a known false match until a brand is confirmed.
+REVIEWED = json.loads((ROOT / "scripts" / "reviewed_logos.json").read_text())
 
 UA = "CongressTracker/1.0 (logo lookup; lobbying disclosure viewer)"
 
@@ -385,6 +388,15 @@ def download_logo(domain: str) -> tuple[bytes, str] | None:
 
 def process_company(company: dict) -> dict:
     slug = company["slug"]
+    if slug in REVIEWED:
+        mark = REVIEWED[slug]
+        if mark is None:
+            return {"slug": slug, "domain": None, "file": None}
+        path = LOGO_DIR / f"{slug}.png"
+        if not path.is_file():
+            raise FileNotFoundError(f"Restore reviewed logo {path} from {mark['source']}")
+        return {"slug": slug, "domain": mark["domain"], "file": f"/logos/{path.name}"}
+
     name = company["name"]
     domain = resolve_domain(slug, name)
     if not domain or (slug not in DOMAIN_OVERRIDES and not domain_looks_related(name, domain)):

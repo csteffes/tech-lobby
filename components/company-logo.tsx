@@ -53,12 +53,12 @@ export function OrganizationMark({
       aria-hidden="true"
     >
       {showImage ? (
-        // Local marks are small square icons; a plain img avoids layout shift from remote fetches.
+        // Let horizontal wordmarks use the width while retaining the inset for square icons.
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={src}
           alt=""
-          className="size-full object-contain p-[3px]"
+          className="size-full object-contain px-px py-[3px]"
           onError={() => setFailed(true)}
         />
       ) : (
