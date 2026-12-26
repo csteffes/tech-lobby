@@ -1,4 +1,6 @@
+import { Suspense } from "react";
 import { PageHeading } from "@/components/ui-bits";
+import { CampaignTies, type CampaignQuery } from "./campaign-ties";
 import { PeopleExplorer } from "@/components/people-explorer";
 import { bills, billsRetrievedAt, formatDay, legislators, seatLabel, votes } from "@/lib/congress";
 import { sponsorshipCounts } from "@/lib/dashboard";
@@ -6,10 +8,10 @@ import { fec } from "@/lib/fec";
 
 export const metadata = {
   title: "Members of Congress · Lobbied",
-  description: "Members of Congress on AI bills: sponsorship, votes, and super PAC spending in their races.",
+  description: "Explore AI bills, votes and campaign contributions linked to tech companies for sitting members of Congress.",
 };
 
-export default function PeoplePage() {
+export default function PeoplePage({ searchParams }: { searchParams: Promise<CampaignQuery> }) {
   const current = legislators.filter((p) => p.current);
   const { sponsored, participants } = sponsorshipCounts(bills);
   const memberByFec = new Map(current.flatMap((p) => p.fec.map((id) => [id, p] as const)));
@@ -25,8 +27,11 @@ export default function PeoplePage() {
   return (
     <main className="page-shell gap-6">
       <PageHeading eyebrow={`119th Congress · records retrieved ${formatDay(billsRetrievedAt)}`} title="Members of Congress">
-        Participation counts sitting members who sponsored or cosponsored at least one standalone AI bill.
+        Explore campaign funding and see who sponsored or cosponsored standalone AI bills.
       </PageHeading>
+      <Suspense fallback={<div className="h-20 border-y py-5 text-sm text-muted-foreground">Loading campaign ties…</div>}>
+        <CampaignTies searchParams={searchParams} />
+      </Suspense>
       <PeopleExplorer people={current.sort((a, b) => a.last.localeCompare(b.last)).map((person) => ({
         id: person.id,
         slug: person.slug,
