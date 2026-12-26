@@ -1,6 +1,6 @@
-# Congress Tracker
+# Lobbied
 
-Congress Tracker follows how technology companies try to shape AI policy in the United States: lobbying, campaign money, bills, votes, documented positions, and what happened to the changes they asked for.
+Lobbied follows how technology companies try to shape AI policy in the United States: lobbying, campaign money, bills, votes, documented positions, and what happened to the changes they asked for.
 
 Dollar figures on lobbying pages are all-issue totals. A filing counts when its specific-issue text discusses AI, but the filing reports one amount for every issue lobbied that quarter. The site does not treat that amount as AI-only spending, and it does not treat lobbying spending as payments to members of Congress.
 

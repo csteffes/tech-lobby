@@ -4,7 +4,7 @@ import { PageHeading, Pill, Stat } from "@/components/ui-bits";
 import { evidence, issueName, outcomeLabel, stageLabel } from "@/lib/evidence";
 
 export const metadata = {
-  title: "Policy objectives and outcomes · Congress Tracker",
+  title: "Policy objectives and outcomes · Lobbied",
   description: "Specific policy changes technology organizations asked for, and what the legislative or regulatory record shows happened.",
 };
 

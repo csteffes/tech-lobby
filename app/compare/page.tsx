@@ -3,7 +3,7 @@ import { PageHeading } from "@/components/ui-bits";
 import { evidence, issues, positionedOrgs } from "@/lib/evidence";
 
 export const metadata = {
-  title: "Compare positions · Congress Tracker",
+  title: "Compare positions · Lobbied",
   description: "Where technology companies, venture firms, trade groups and nonprofits agree and disagree on AI policy, with the source for each position.",
 };
 

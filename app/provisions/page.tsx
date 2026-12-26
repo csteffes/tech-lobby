@@ -4,7 +4,7 @@ import { PageHeading, Pill } from "@/components/ui-bits";
 import { evidence, issueName } from "@/lib/evidence";
 
 export const metadata = {
-  title: "Provisions across bills · Congress Tracker",
+  title: "Provisions across bills · Lobbied",
   description: "Policy provisions followed from the bill where they started through later bills, amendments and enacted law.",
 };
 

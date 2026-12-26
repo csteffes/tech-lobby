@@ -2,6 +2,8 @@
 
 import { useMemo, useState } from "react";
 import { CompanyIdentity } from "@/components/company-logo";
+import { Delta } from "@/components/delta";
+import { EmptyNote } from "@/components/ui-bits";
 import { ScrollRow } from "@/components/scroll-row";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -216,8 +218,8 @@ export function CompaniesTable({
                 }}
                 className={
                   scope === opt.id
-                    ? "border-b-2 border-foreground py-2 text-sm font-semibold whitespace-nowrap text-foreground"
-                    : "border-b-2 border-transparent py-2 text-sm font-semibold whitespace-nowrap text-muted-foreground hover:text-foreground"
+                    ? "border-b-2 border-primary py-2 text-sm font-medium whitespace-nowrap text-foreground"
+                    : "border-b-2 border-transparent py-2 text-sm font-medium whitespace-nowrap text-muted-foreground hover:text-foreground"
                 }
               >
                 {opt.label}
@@ -238,8 +240,8 @@ export function CompaniesTable({
                 onClick={() => setChamber(opt.id)}
                 className={
                   chamber === opt.id
-                    ? "border-b-2 border-foreground py-2 text-sm font-semibold whitespace-nowrap text-foreground"
-                    : "border-b-2 border-transparent py-2 text-sm font-semibold whitespace-nowrap text-muted-foreground hover:text-foreground"
+                    ? "border-b-2 border-primary py-2 text-sm font-medium whitespace-nowrap text-foreground"
+                    : "border-b-2 border-transparent py-2 text-sm font-medium whitespace-nowrap text-muted-foreground hover:text-foreground"
                 }
               >
                 {opt.label}
@@ -261,7 +263,7 @@ export function CompaniesTable({
             value={windowId}
             onChange={(e) => setWindowId(e.target.value)}
             aria-label="Timeframe"
-            className="h-10 rounded-lg border border-input bg-background px-3 text-sm text-foreground"
+            className="h-9 rounded-md border border-input bg-background px-2.5 text-sm text-foreground outline-none hover:border-foreground/30 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40"
           >
             <option value="latest">Latest quarter ({latestLabel})</option>
             <option value="trailing4">Trailing 4 quarters</option>
@@ -279,7 +281,7 @@ export function CompaniesTable({
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as SortId)}
             aria-label="Sort by"
-            className="h-10 rounded-lg border border-input bg-background px-3 text-sm text-foreground"
+            className="h-9 rounded-md border border-input bg-background px-2.5 text-sm text-foreground outline-none hover:border-foreground/30 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40"
           >
             <option value="spend">Sort: Highest total</option>
             <option value="qoq-delta">Sort: Biggest QoQ $ jump</option>
@@ -304,11 +306,9 @@ export function CompaniesTable({
 
       {/* Leaderboard table */}
       {rows.length === 0 ? (
-        <p className="rounded-xl border border-dashed bg-card px-4 py-10 text-center text-sm text-muted-foreground">
-          No organizations match the current filters.
-        </p>
+        <EmptyNote>No organizations match the current filters.</EmptyNote>
       ) : (
-        <div className="rounded-xl border border-border/80 bg-card">
+        <div className="rounded-lg border border-border">
           <Table>
             <TableHeader>
               <TableRow>
@@ -370,18 +370,12 @@ export function CompaniesTable({
                         {sortBy === "qoq-delta" && qoqDeltaText
                           ? qoqDeltaText
                           : yoyText
-                            ? `${yoyText} YoY`
+                            ? <><Delta pct={company.yoyPct} /> YoY</>
                             : `${item.displayFilings} filings`}
                       </div>
                       {growthText ? (
-                        <div
-                          className={
-                            (company.periodGrowthPct ?? 0) >= 0
-                              ? "text-xs font-medium tabular-nums text-emerald-700 sm:hidden"
-                              : "text-xs font-medium tabular-nums text-rose-700 sm:hidden"
-                          }
-                        >
-                          {growthText} vs 25 Q1
+                        <div className="text-xs sm:hidden">
+                          <Delta pct={company.periodGrowthPct} /> vs 25 Q1
                         </div>
                       ) : null}
                       <div className="mt-2 ml-auto flex h-6 w-16 items-end gap-0.5 sm:hidden">
@@ -418,14 +412,8 @@ export function CompaniesTable({
                         ))}
                       </div>
                       {growthText ? (
-                        <p
-                          className={
-                            (company.periodGrowthPct ?? 0) >= 0
-                              ? "mt-1 text-[11px] font-medium tabular-nums text-emerald-700"
-                              : "mt-1 text-[11px] font-medium tabular-nums text-rose-700"
-                          }
-                        >
-                          {growthText} vs 25 Q1
+                        <p className="mt-1 text-[11px]">
+                          <Delta pct={company.periodGrowthPct} /> vs 25 Q1
                         </p>
                       ) : (
                         <p className="mt-1 text-[11px] text-muted-foreground">No comparable 25 Q1</p>

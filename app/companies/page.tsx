@@ -1,15 +1,16 @@
 import { Suspense } from "react";
 import { CompanyIdentity } from "@/components/company-logo";
 import { CompaniesTable, type CompanyRowItem } from "@/components/companies-table";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { formatCompactMoney, formatSignedPct } from "@/lib/format";
+import { Delta } from "@/components/delta";
+import { LoadingState } from "@/components/loading-state";
+import { PageHeading, Stat } from "@/components/ui-bits";
+import { formatCompactMoney, formatMoney } from "@/lib/format";
 import { periodLabel, snapshot } from "@/lib/snapshot";
+
+export const metadata = {
+  title: "Companies · Lobbied",
+  description: "Organizations lobbying Congress on AI, ranked by all-issue quarterly totals.",
+};
 
 export default function CompaniesPage({
   searchParams,
@@ -18,11 +19,7 @@ export default function CompaniesPage({
 }) {
   return (
     <Suspense
-      fallback={
-        <main className="page-shell text-sm text-muted-foreground">
-          Loading company rankings…
-        </main>
-      }
+      fallback={<LoadingState label="Loading company rankings…" />}
     >
       <CompaniesContent searchParams={searchParams} />
     </Suspense>
@@ -96,72 +93,47 @@ async function CompaniesContent({
 
   return (
     <main className="page-shell gap-6">
-      <section className="max-w-4xl space-y-3">
-        <p className="text-sm font-semibold text-muted-foreground">House and Senate rankings</p>
-        <h1 className="font-heading text-[1.95rem] leading-[1.02] font-extrabold sm:text-5xl">
-          Top organizations lobbying Congress on AI
-        </h1>
-        <p className="text-muted-foreground">
-          All-issue lobbying totals for organizations whose filings discuss AI, from in-house expense
-          reports and outside lobbying firms. Filter by House or Senate contact and timeframe, or sort
-          by fastest-growing totals.
-        </p>
-      </section>
+      <PageHeading eyebrow="House and Senate rankings" title="Top organizations lobbying Congress on AI">
+        All-issue lobbying totals for organizations whose filings discuss AI, from in-house expense
+        reports and outside lobbying firms. Filter by House or Senate contact and timeframe, or sort
+        by fastest-growing totals.
+      </PageHeading>
 
-      <section className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
-        <Card>
-          <CardHeader>
-            <CardDescription>Congress lobbying total ({latestLabel})</CardDescription>
-            <CardTitle className="text-2xl tabular-nums sm:text-3xl">
-              {formatCompactMoney(latestTotal)}
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="text-xs text-muted-foreground">
-            {congressTechLatest.length} tech companies and venture firms contacted Congress
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardDescription>Trailing 4-quarter lobbying total</CardDescription>
-            <CardTitle className="text-2xl tabular-nums sm:text-3xl">
-              {formatCompactMoney(trailing4Total)}
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="text-xs text-muted-foreground">
-            {congressTechAllTime.length} tech companies since 2025 Q1
-          </CardContent>
-        </Card>
-
-        <Card className="col-span-2 md:col-span-1">
-          <CardHeader>
-            <CardDescription>Fastest-growing lobbying total</CardDescription>
-            <CardTitle className="text-2xl">
-              {fastestGrower ? (
-                <CompanyIdentity
-                  slug={fastestGrower.slug}
-                  name={fastestGrower.name}
-                  href={`/companies/${fastestGrower.slug}`}
-                  size="md"
-                  nameClassName="font-heading text-2xl font-extrabold"
-                />
-              ) : (
-                "—"
-              )}
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="text-xs text-muted-foreground">
-            {fastestGrower ? (
+      <section className="grid grid-cols-2 gap-6 md:grid-cols-3">
+        <Stat
+          label={`Congress lobbying total (${latestLabel})`}
+          value={formatCompactMoney(latestTotal)}
+          note={`${congressTechLatest.length} tech companies and venture firms contacted Congress`}
+        />
+        <Stat
+          label="Trailing 4-quarter lobbying total"
+          value={formatCompactMoney(trailing4Total)}
+          note={`${congressTechAllTime.length} tech companies since 2025 Q1`}
+        />
+        <Stat
+          label="Fastest-growing lobbying total"
+          value={
+            fastestGrower ? (
+              <CompanyIdentity
+                slug={fastestGrower.slug}
+                name={fastestGrower.name}
+                href={`/companies/${fastestGrower.slug}`}
+                size="md"
+                nameClassName="font-heading text-2xl font-extrabold"
+              />
+            ) : (
+              "—"
+            )
+          }
+          note={
+            fastestGrower ? (
               <>
-                <span className="font-semibold text-emerald-700">
-                  {formatSignedPct(fastestGrower.periodGrowthPct)}
-                </span>{" "}
-                ({formatCompactMoney(fastestGrower.firstAmount)} →{" "}
-                {formatCompactMoney(fastestGrower.latestAmount)})
+                <Delta pct={fastestGrower.periodGrowthPct} /> since 2025 Q1 ·{" "}
+                {formatMoney(fastestGrower.firstAmount)} to {formatMoney(fastestGrower.latestAmount)}
               </>
-            ) : null}
-          </CardContent>
-        </Card>
+            ) : undefined
+          }
+        />
       </section>
 
       <CompaniesTable

@@ -3,7 +3,8 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { CompanyIdentity } from "@/components/company-logo";
-import { formatCompactMoney, formatSignedPct } from "@/lib/format";
+import { Delta } from "@/components/delta";
+import { formatCompactMoney } from "@/lib/format";
 import type { Mover } from "@/lib/trends";
 
 type SortKey = "amount" | "delta" | "pct";
@@ -55,7 +56,7 @@ export function TrendsTable({ rows }: { rows: Mover[] }) {
           ))}
         </div>
       </div>
-      <div className="overflow-x-auto rounded-xl border">
+      <div className="overflow-x-auto rounded-lg border">
         <table className="w-full min-w-[560px] text-sm">
           <thead>
             <tr className="border-b bg-muted/40 text-left">
@@ -76,7 +77,7 @@ export function TrendsTable({ rows }: { rows: Mover[] }) {
                 <td className="px-3 py-2 text-right tabular-nums">{formatCompactMoney(row.amount)}</td>
                 <td className="px-3 py-2 text-right tabular-nums">{formatCompactMoney(row.delta)}</td>
                 <td className="px-3 py-2 text-right tabular-nums">
-                  {row.comparable ? (formatSignedPct(row.pct) ?? "—") : "Not comparable"}
+                  {row.comparable ? <Delta pct={row.pct} /> : "Not comparable"}
                 </td>
               </tr>
             ))}

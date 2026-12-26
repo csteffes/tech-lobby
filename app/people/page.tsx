@@ -6,7 +6,7 @@ import { fec } from "@/lib/fec";
 import { formatMoney } from "@/lib/format";
 
 export const metadata = {
-  title: "Members of Congress · Congress Tracker",
+  title: "Members of Congress · Lobbied",
   description: "Members of Congress on AI bills: sponsorship, votes, and super PAC spending in their races.",
 };
 
@@ -97,8 +97,8 @@ export default function PeoplePage() {
                         <span className="block text-xs text-muted-foreground">{seatLabel(person)}</span>
                       </span>
                       <span className="text-right text-xs tabular-nums">
-                        {item.support > 0 ? <span className="block text-emerald-700">{formatMoney(item.support)} for</span> : null}
-                        {item.oppose > 0 ? <span className="block text-rose-700">{formatMoney(item.oppose)} against</span> : null}
+                        {item.support > 0 ? <span className="block text-positive">{formatMoney(item.support)} for</span> : null}
+                        {item.oppose > 0 ? <span className="block text-negative">{formatMoney(item.oppose)} against</span> : null}
                       </span>
                     </li>
                   );

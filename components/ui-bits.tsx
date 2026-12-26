@@ -13,7 +13,7 @@ export function PageHeading({
   return (
     <section className="max-w-3xl space-y-3">
       {eyebrow ? <p className="text-sm font-semibold text-muted-foreground">{eyebrow}</p> : null}
-      <h1 className="font-heading text-[2.15rem] leading-[0.98] font-extrabold sm:text-5xl">{title}</h1>
+      <h1 className="font-heading text-[2rem] leading-[1.02] font-extrabold sm:text-[2.75rem]">{title}</h1>
       {children ? <div className="text-[15px] leading-6 text-muted-foreground">{children}</div> : null}
     </section>
   );
@@ -37,7 +37,7 @@ export function Stat({
       {note ? <p className="mt-1 text-xs leading-4 text-muted-foreground">{note}</p> : null}
     </>
   );
-  const className = "rounded-xl border border-border bg-card p-3 sm:p-4";
+  const className = "border-t border-border pt-3";
   return href ? (
     <Link href={href} className={cn(className, "block hover:border-foreground/30")}>
       {body}
@@ -63,9 +63,9 @@ export function SourceLink({ href, children }: { href: string; children?: React.
 export function Pill({ children, tone = "neutral" }: { children: React.ReactNode; tone?: "neutral" | "good" | "bad" | "info" }) {
   const tones = {
     neutral: "border-border text-muted-foreground",
-    good: "border-emerald-200 bg-emerald-50 text-emerald-800",
-    bad: "border-rose-200 bg-rose-50 text-rose-800",
-    info: "border-blue-200 bg-blue-50 text-blue-800",
+    good: "border-primary/30 text-primary",
+    bad: "border-border text-foreground",
+    info: "border-primary/20 text-primary",
   } as const;
   return (
     <span className={cn("inline-flex items-center rounded-md border px-1.5 py-0.5 text-[11px] font-medium whitespace-nowrap", tones[tone])}>
@@ -145,11 +145,11 @@ export function TextDiff({ before, after }: { before: string; after: string }) {
         part.kind === "same" ? (
           <span key={index}>{part.text}</span>
         ) : part.kind === "added" ? (
-          <ins key={index} className="bg-emerald-100 text-emerald-950 no-underline">
+          <ins key={index} className="bg-primary/10 text-foreground no-underline">
             {part.text}
           </ins>
         ) : (
-          <del key={index} className="bg-rose-100 text-rose-950">
+          <del key={index} className="bg-muted text-muted-foreground">
             {part.text}
           </del>
         ),

@@ -1,17 +1,19 @@
+import { PageHeading } from "@/components/ui-bits";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { snapshot } from "@/lib/snapshot";
+
+export const metadata = {
+  title: "Method · Lobbied",
+  description: "How Lobbied counts federal lobbying filings that discuss AI.",
+};
 
 export default function MethodPage() {
   return (
     <main className="page-shell gap-6">
-      <div className="max-w-3xl space-y-3">
-        <p className="text-sm font-semibold text-muted-foreground">Method</p>
-        <h1 className="font-heading text-[2.15rem] leading-[0.95] font-extrabold sm:text-5xl">How the totals are built</h1>
-        <p className="text-muted-foreground">
-          The source is the public Lobbying Disclosure Act database. The snapshot was
-          retrieved {snapshot.retrievedAt ?? "on a date that will appear after the next refresh"}.
-        </p>
-      </div>
+      <PageHeading eyebrow="Method" title="How the totals are built">
+        The source is the public Lobbying Disclosure Act database. The snapshot was
+        retrieved {snapshot.retrievedAt ?? "on a date that will appear after the next refresh"}.
+      </PageHeading>
 
       <Card className="max-w-3xl">
         <CardHeader>
@@ -27,7 +29,7 @@ export default function MethodPage() {
             does not split that amount across issues.
           </p>
           <p>
-            Congress Tracker searches the specific-issue text and keeps a filing when
+            Lobbied searches the specific-issue text and keeps a filing when
             that text mentions artificial intelligence, machine learning, generative AI,
             large language models, foundation models, or the standalone term AI. The
             dollar figure attached to the organization is its reconciled quarterly total
@@ -45,8 +47,8 @@ export default function MethodPage() {
             Amendments replace earlier reports for the same registrant, client, year,
             and quarter. Because outside firms often register the same company under
             slightly different spellings (for example, &ldquo;Meta Platforms, Inc.&rdquo;
-            and &ldquo;Meta Platforms, Inc. and Various Subsidiaries&rdquo;), Congress
-            Tracker consolidates client aliases into one parent company profile.
+            and &ldquo;Meta Platforms, Inc. and Various Subsidiaries&rdquo;), Lobbied
+            consolidates client aliases into one parent company profile.
           </p>
           <p>
             When a consolidated company files its own quarterly expense report, that

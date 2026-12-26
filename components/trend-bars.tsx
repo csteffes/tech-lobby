@@ -45,10 +45,10 @@ export function TrendBars({
               <div
                 className={
                   color
-                    ? "w-full rounded-t-md transition-opacity"
+                    ? "w-full rounded-t-sm transition-opacity"
                     : isSelected
-                      ? "w-full rounded-t-md bg-primary"
-                      : "w-full rounded-t-md bg-primary/40"
+                      ? "w-full rounded-t-sm bg-primary"
+                      : "w-full rounded-t-sm bg-primary/30"
                 }
                 style={{
                   height: `${pct}%`,

@@ -23,6 +23,8 @@
   --color-chart-3: var(--chart-3);
   --color-chart-2: var(--chart-2);
   --color-chart-1: var(--chart-1);
+  --color-positive: var(--positive);
+  --color-negative: var(--negative);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -55,24 +57,26 @@
   --card-foreground: #111318;
   --popover: #ffffff;
   --popover-foreground: #111318;
-  --primary: #111318;
+  --primary: #1f5fff;
   --primary-foreground: #ffffff;
   --secondary: #f6f7f9;
   --secondary-foreground: #111318;
-  --muted: #f6f7f9;
-  --muted-foreground: #646a74;
-  --accent: #f6f7f9;
+  --muted: #f5f6f8;
+  --muted-foreground: #5c6370;
+  --accent: #f5f6f8;
   --accent-foreground: #111318;
-  --destructive: #cf3a35;
-  --border: #e9ebee;
-  --input: #e9ebee;
-  --ring: #111318;
+  --destructive: #c4332e;
+  --border: #e4e7ec;
+  --input: #d9dde3;
+  --ring: #1f5fff;
   --chart-1: #1f5fff;
-  --chart-2: #cf3a35;
+  --chart-2: #c4332e;
   --chart-3: #16834a;
+  --positive: #16834a;
+  --negative: #c4332e;
   --chart-4: #7b6fbf;
   --chart-5: #3a3e46;
-  --radius: 0.75rem;
+  --radius: 0.5rem;
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
   --sidebar-primary: oklch(0.205 0 0);
@@ -126,6 +130,7 @@
     font-size: 15px;
     line-height: 1.5;
     overflow-x: clip;
+    font-variant-numeric: tabular-nums;
   }
   html {
     @apply font-sans;
@@ -146,7 +151,7 @@
   margin-inline: auto;
   display: flex;
   width: 100%;
-  max-width: 1240px;
+  max-width: 1200px;
   flex-direction: column;
   padding-inline: 1rem;
   padding-block: 1.5rem;

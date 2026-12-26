@@ -17,10 +17,11 @@ import {
 } from "@/lib/congress";
 import { formatCompactMoney } from "@/lib/format";
 import { snapshot } from "@/lib/snapshot";
+import { LoadingState } from "@/components/loading-state";
 
 export default function BillPage({ params }: { params: Promise<{ slug: string }> }) {
   return (
-    <Suspense fallback={<main className="page-shell text-sm text-muted-foreground">Loading bill…</main>}>
+    <Suspense fallback={<LoadingState label="Loading bill…" />}>
       <BillContent params={params} />
     </Suspense>
   );

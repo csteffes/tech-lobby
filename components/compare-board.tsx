@@ -77,7 +77,7 @@ export function CompareBoard({ orgs, issues, positions }: { orgs: Org[]; issues:
               <section key={issue.slug} className="rounded-xl border p-3">
                 <p className="font-medium">{issue.name}</p>
                 <p className="text-xs text-muted-foreground">{issue.proposition}</p>
-                {disagree ? <p className="mt-1 text-xs font-semibold text-rose-700">Selected organizations disagree</p> : null}
+                {disagree ? <p className="mt-1 text-xs font-semibold text-foreground">Selected organizations disagree</p> : null}
                 <ul className="mt-2 divide-y">
                   {cells.map(({ slug, position }) => {
                     const key = `${slug}|${issue.slug}`;
@@ -137,7 +137,7 @@ export function CompareBoard({ orgs, issues, positions }: { orgs: Org[]; issues:
                     <td className="sticky left-0 z-10 w-36 bg-background px-3 py-2 sm:w-52">
                       <p className="font-medium">{issue.name}</p>
                       <p className="text-xs text-muted-foreground">{issue.proposition}</p>
-                      {disagree ? <p className="mt-1 text-xs font-semibold text-rose-700">Selected organizations disagree</p> : null}
+                      {disagree ? <p className="mt-1 text-xs font-semibold text-foreground">Selected organizations disagree</p> : null}
                     </td>
                     {cells.map((position, index) => {
                       const slug = selected[index];

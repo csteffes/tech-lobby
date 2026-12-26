@@ -6,7 +6,7 @@ import { bills, billsRetrievedAt, formatDay, legislatorById, migrations, partyLe
 import { snapshot } from "@/lib/snapshot";
 
 export const metadata = {
-  title: "AI bills in Congress · Congress Tracker",
+  title: "AI bills in Congress · Lobbied",
   description: "Every AI bill in the 119th Congress, where it stands, who lobbied on it, and where its text went.",
 };
 

@@ -8,12 +8,13 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { formatDay, legislators } from "@/lib/congress";
 import { entityName, fec, seatLabel, superPacBySlug } from "@/lib/fec";
 import { formatCompactMoney, formatMoney } from "@/lib/format";
+import { LoadingState } from "@/components/loading-state";
 
 const memberByFec = new Map(legislators.flatMap((person) => person.fec.map((id) => [id, person] as const)));
 
 export default function SuperPacPage({ params }: { params: Promise<{ slug: string }> }) {
   return (
-    <Suspense fallback={<main className="page-shell text-sm text-muted-foreground">Loading committee…</main>}>
+    <Suspense fallback={<LoadingState label="Loading committee…" />}>
       <SuperPacContent params={params} />
     </Suspense>
   );

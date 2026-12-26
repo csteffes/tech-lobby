@@ -3,7 +3,7 @@ import { PageHeading, Pill } from "@/components/ui-bits";
 import { evidence } from "@/lib/evidence";
 
 export const metadata = {
-  title: "Who a bill covers · Congress Tracker",
+  title: "Who a bill covers · Lobbied",
   description: "For major AI bills: who is covered, who is exempt, the thresholds, and the evidence on both sides of whether the rules favor large incumbents.",
 };
 

@@ -4,7 +4,7 @@ import { evidence, kindLabel, orgHref, orgName } from "@/lib/evidence";
 import { formatMoney } from "@/lib/format";
 
 export const metadata = {
-  title: "Influence network · Congress Tracker",
+  title: "Influence network · Lobbied",
   description: "Documented funding, membership, employment and campaign relationships among AI companies, funders, associations, nonprofits and political committees.",
 };
 

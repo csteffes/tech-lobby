@@ -3,7 +3,7 @@ import { PageHeading } from "@/components/ui-bits";
 import { evidence } from "@/lib/evidence";
 
 export const metadata = {
-  title: "Research · Congress Tracker",
+  title: "Research · Lobbied",
   description: "Positions, objectives, text comparisons, provisions, relationships, coverage and the revolving door.",
 };
 

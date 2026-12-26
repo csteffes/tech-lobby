@@ -15,10 +15,11 @@ import {
 } from "@/lib/congress";
 import { entityName, independentForCandidate, pacGiftsForCandidate } from "@/lib/fec";
 import { formatMoney } from "@/lib/format";
+import { LoadingState } from "@/components/loading-state";
 
 export default function PersonPage({ params }: { params: Promise<{ slug: string }> }) {
   return (
-    <Suspense fallback={<main className="page-shell text-sm text-muted-foreground">Loading profile…</main>}>
+    <Suspense fallback={<LoadingState label="Loading profile…" />}>
       <PersonContent params={params} />
     </Suspense>
   );

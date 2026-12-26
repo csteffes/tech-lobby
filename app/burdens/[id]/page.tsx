@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Sources } from "@/components/sources";
 import { PageHeading, Pill } from "@/components/ui-bits";
 import { evidence } from "@/lib/evidence";
+import { LoadingState } from "@/components/loading-state";
 
 export function generateStaticParams() {
   return evidence.burdens.map((b) => ({ id: b.id }));
@@ -143,7 +144,7 @@ async function BurdenPage({ params }: { params: Promise<{ id: string }> }) {
 
 export default function Page({ params }: { params: Promise<{ id: string }> }) {
   return (
-    <Suspense fallback={<main className="page-shell text-sm text-muted-foreground">Loading…</main>}>
+    <Suspense fallback={<LoadingState label="Loading…" />}>
       <BurdenPage params={params} />
     </Suspense>
   );

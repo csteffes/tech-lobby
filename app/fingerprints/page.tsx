@@ -4,7 +4,7 @@ import { PageHeading, Pill, TextDiff } from "@/components/ui-bits";
 import { evidence, issueName } from "@/lib/evidence";
 
 export const metadata = {
-  title: "Legislative fingerprints · Congress Tracker",
+  title: "Legislative fingerprints · Lobbied",
   description: "Side-by-side comparisons of company proposals, testimony and comments against legislative and regulatory text.",
 };
 

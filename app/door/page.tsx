@@ -4,7 +4,7 @@ import { PageHeading, Pill, Stat } from "@/components/ui-bits";
 import { evidence, issueName } from "@/lib/evidence";
 
 export const metadata = {
-  title: "Revolving door · Congress Tracker",
+  title: "Revolving door · Lobbied",
   description: "People who moved between government and AI companies, lobbying firms, venture firms and advocacy groups, with sources.",
 };
 

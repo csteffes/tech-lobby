@@ -5,7 +5,7 @@ import { evidence, issues, orgName, positionedOrgs } from "@/lib/evidence";
 import { feedItems } from "@/lib/feed";
 
 export const metadata = {
-  title: "Your watchlist · Congress Tracker",
+  title: "Your watchlist · Lobbied",
   description: "Follow companies, bills, issues and provisions, and see the developments that match.",
 };
 

@@ -6,9 +6,10 @@ import { PageHeading, Stat } from "@/components/ui-bits";
 import { firmsForScope } from "@/lib/firms";
 import { formatCompactMoney, SCOPE_OPTIONS, scopeLabel, type ScopeId } from "@/lib/format";
 import { periodLabel, snapshot } from "@/lib/snapshot";
+import { LoadingState } from "@/components/loading-state";
 
 export const metadata = {
-  title: "Lobbying firms · Congress Tracker",
+  title: "Lobbying firms · Lobbied",
   description: "Outside lobbying firms filing on AI: reported income, clients, and what the disclosures do not show.",
 };
 
@@ -19,7 +20,7 @@ function resolveFirmScope(scope?: string): ScopeId {
 
 export default function FirmsPage({ searchParams }: { searchParams: Promise<{ scope?: string }> }) {
   return (
-    <Suspense fallback={<main className="page-shell text-sm text-muted-foreground">Loading lobbying firms…</main>}>
+    <Suspense fallback={<LoadingState label="Loading lobbying firms…" />}>
       <FirmsContent searchParams={searchParams} />
     </Suspense>
   );

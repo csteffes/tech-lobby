@@ -3,7 +3,7 @@ import { PageHeading, Pill } from "@/components/ui-bits";
 import { evidence, issueName, orgName } from "@/lib/evidence";
 
 export const metadata = {
-  title: "Position histories · Congress Tracker",
+  title: "Position histories · Lobbied",
   description: "Dated statements, testimony, filings and votes showing how positions on AI policy changed, with sources.",
 };
 

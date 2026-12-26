@@ -6,7 +6,9 @@ import { FilingSearch } from "@/components/filing-search";
 import { FollowButton } from "@/components/follow-button";
 import { OrgLink } from "@/components/org-link";
 import { Quote, Sources } from "@/components/sources";
-import { Pill } from "@/components/ui-bits";
+import { Delta } from "@/components/delta";
+import { LoadingState } from "@/components/loading-state";
+import { Pill, Stat } from "@/components/ui-bits";
 import { TrendBars } from "@/components/trend-bars";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -27,7 +29,6 @@ import {
 import {
   formatCompactMoney,
   formatMoney,
-  formatSignedPct,
   orgTypeLabel,
 } from "@/lib/format";
 import {
@@ -41,6 +42,14 @@ import { firmHref } from "@/lib/firms";
 import { executives, fec } from "@/lib/fec";
 import { bills as allBills } from "@/lib/congress";
 
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const company = companyBySlug(slug);
+  return {
+    title: company ? `${company.name} · Lobbied` : "Organization · Lobbied",
+  };
+}
+
 export default function CompanyPage({
   params,
 }: {
@@ -48,11 +57,7 @@ export default function CompanyPage({
 }) {
   return (
     <Suspense
-      fallback={
-        <main className="page-shell text-sm text-muted-foreground">
-          Loading company profile…
-        </main>
-      }
+      fallback={<LoadingState label="Loading company profile…" />}
     >
       <CompanyContent params={params} />
     </Suspense>
@@ -219,10 +224,6 @@ async function CompanyContent({
     amount: company.byPeriod[period.id]?.amount ?? 0,
   }));
 
-  const qoqText = formatSignedPct(company.qoqPct);
-  const yoyText = formatSignedPct(company.yoyPct);
-  const growth7qText = formatSignedPct(company.periodGrowthPct);
-
   return (
     <main className="page-shell gap-6">
       <div className="space-y-2">
@@ -234,7 +235,7 @@ async function CompanyContent({
         </Link>
         <div className="flex flex-wrap items-center gap-3">
           <CompanyLogo slug={company.slug} name={company.name} size="lg" />
-          <h1 className="font-heading text-[2.15rem] leading-[0.95] font-extrabold sm:text-5xl">{company.name}</h1>
+          <h1 className="font-heading text-[2rem] leading-[1.02] font-extrabold sm:text-[2.75rem]">{company.name}</h1>
           <Badge variant="outline">{orgTypeLabel(company.orgType)}</Badge>
           {company.lobbiedHouse ? <Badge variant="secondary">Lobbied House</Badge> : null}
           {company.lobbiedSenate ? <Badge variant="secondary">Lobbied Senate</Badge> : null}
@@ -245,56 +246,31 @@ async function CompanyContent({
         ) : null}
       </div>
 
-      {/* KPI cards */}
-      <section className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
-        <Card>
-          <CardHeader>
-            <CardDescription>{latestLabel} lobbying total, all issues</CardDescription>
-            <CardTitle className="text-2xl tabular-nums sm:text-3xl">
-              {formatMoney(company.latestAmount)}
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="text-xs text-muted-foreground">
-            {qoqText ? `${qoqText} vs prior quarter` : "No prior-quarter baseline"}
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardDescription>Trailing 4 quarters</CardDescription>
-            <CardTitle className="text-2xl tabular-nums sm:text-3xl">
-              {formatCompactMoney(company.trailing4Amount)}
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="text-xs text-muted-foreground">
-            {yoyText ? `${yoyText} YoY` : "No YoY baseline"}
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardDescription>7-quarter total</CardDescription>
-            <CardTitle className="text-2xl tabular-nums sm:text-3xl">
-              {formatCompactMoney(company.allPeriodAmount)}
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="text-xs text-muted-foreground">
-            {growth7qText
-              ? `${growth7qText} since 2025 Q1`
-              : `Active in ${company.activeQuarters} of ${snapshot.periods.length} quarters`}
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardDescription>Lobbying footprint</CardDescription>
-            <CardTitle className="text-2xl tabular-nums sm:text-3xl">{company.filingCount}</CardTitle>
-          </CardHeader>
-          <CardContent className="text-xs text-muted-foreground">
-            Matched filings · {company.outsideFirmCount} outside{" "}
-            {company.outsideFirmCount === 1 ? "firm" : "firms"} retained
-          </CardContent>
-        </Card>
+      <section className="grid grid-cols-2 gap-6 lg:grid-cols-4">
+        <Stat
+          label={`${latestLabel} lobbying total, all issues`}
+          value={formatMoney(company.latestAmount)}
+          note={company.qoqPct != null ? <><Delta pct={company.qoqPct} /> vs prior quarter</> : "No prior-quarter baseline"}
+        />
+        <Stat
+          label="Trailing 4 quarters"
+          value={formatCompactMoney(company.trailing4Amount)}
+          note={company.yoyPct != null ? <><Delta pct={company.yoyPct} /> YoY</> : "No YoY baseline"}
+        />
+        <Stat
+          label="7-quarter total"
+          value={formatCompactMoney(company.allPeriodAmount)}
+          note={
+            company.periodGrowthPct != null
+              ? <><Delta pct={company.periodGrowthPct} /> since 2025 Q1</>
+              : `Active in ${company.activeQuarters} of ${snapshot.periods.length} quarters`
+          }
+        />
+        <Stat
+          label="Lobbying footprint"
+          value={company.filingCount}
+          note={`Matched filings · ${company.outsideFirmCount} outside ${company.outsideFirmCount === 1 ? "firm" : "firms"} retained`}
+        />
       </section>
 
       {/* Quarterly spend chart */}

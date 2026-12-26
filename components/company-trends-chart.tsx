@@ -3,7 +3,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { CompanyLogo } from "@/components/company-logo";
-import { formatCompactMoney, formatSignedPct, type Period } from "@/lib/format";
+import { Delta } from "@/components/delta";
+import { formatCompactMoney, type Period } from "@/lib/format";
 
 export type CompanyTrendSeries = {
   slug: string;
@@ -272,7 +273,7 @@ export function CompanyTrendsChart({
                   </p>
                   <p className="text-xs text-muted-foreground">
                     {qoqPct != null
-                      ? `${formatSignedPct(qoqPct)} vs prior`
+                      ? <><Delta pct={qoqPct} /> vs prior</>
                       : point && point.amount > 0
                         ? "First AI quarter"
                         : first && activeIdx < firstIdx
@@ -295,14 +296,8 @@ export function CompanyTrendsChart({
                 </div>
               </div>
               {sinceStartPct != null ? (
-                <p
-                  className={
-                    sinceStartPct >= 0
-                      ? "text-xs font-medium text-emerald-700"
-                      : "text-xs font-medium text-rose-700"
-                  }
-                >
-                  {formatSignedPct(sinceStartPct)} since start
+                <p className="text-xs">
+                  <Delta pct={sinceStartPct} /> since start
                 </p>
               ) : null}
             </button>

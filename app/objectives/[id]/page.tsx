@@ -5,6 +5,7 @@ import { OrgLink } from "@/components/org-link";
 import { Quote, Sources } from "@/components/sources";
 import { PageHeading, Pill, TextDiff } from "@/components/ui-bits";
 import { evidence, issueName, outcomeLabel, stageLabel } from "@/lib/evidence";
+import { LoadingState } from "@/components/loading-state";
 
 export function generateStaticParams() {
   return evidence.objectives.map((o) => ({ id: o.id }));
@@ -88,7 +89,7 @@ async function ObjectivePage({ params }: { params: Promise<{ id: string }> }) {
 
 export default function Page({ params }: { params: Promise<{ id: string }> }) {
   return (
-    <Suspense fallback={<main className="page-shell text-sm text-muted-foreground">Loading…</main>}>
+    <Suspense fallback={<LoadingState label="Loading…" />}>
       <ObjectivePage params={params} />
     </Suspense>
   );

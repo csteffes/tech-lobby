@@ -4,32 +4,25 @@ import { CompanyLogo } from "@/components/company-logo";
 import { ScopeNav } from "@/components/scope-nav";
 import { TrendBars } from "@/components/trend-bars";
 import { TrendsTable } from "@/components/trends-table";
+import { Delta } from "@/components/delta";
+import { LoadingState } from "@/components/loading-state";
 import { PageHeading, Stat } from "@/components/ui-bits";
-import { formatCompactMoney, formatSignedPct, scopeLabel } from "@/lib/format";
+import { formatCompactMoney, scopeLabel } from "@/lib/format";
 import { periodLabel, resolveScope, snapshot } from "@/lib/snapshot";
 import { billIntroductions, campaignPulse, trendBoard } from "@/lib/trends";
 
 export const metadata = {
-  title: "Trends · Congress Tracker",
+  title: "Trends · Lobbied",
   description: "What moved in AI lobbying, bill introductions, filing topics, and campaign spending.",
 };
 
 function Change({ pct }: { pct: number | null }) {
-  const text = formatSignedPct(pct);
-  if (!text) return <span className="text-muted-foreground">No prior quarter</span>;
-  const rounded = Math.round(pct ?? 0);
-  const up = rounded > 0;
-  const down = rounded < 0;
-  return (
-    <span className={up ? "font-semibold text-emerald-700" : down ? "font-semibold text-rose-700" : "text-muted-foreground"}>
-      {up ? "▲" : down ? "▼" : ""} {text}
-    </span>
-  );
+  return <Delta pct={pct} empty="No prior quarter" />;
 }
 
 export default function TrendsPage({ searchParams }: { searchParams: Promise<{ scope?: string }> }) {
   return (
-    <Suspense fallback={<main className="page-shell text-sm text-muted-foreground">Loading trends…</main>}>
+    <Suspense fallback={<LoadingState label="Loading trends…" />}>
       <TrendsContent searchParams={searchParams} />
     </Suspense>
   );
@@ -72,14 +65,24 @@ async function TrendsContent({ searchParams }: { searchParams: Promise<{ scope?:
             <span key={`${topic.slug}-${index}`} className="flex items-center gap-2 text-sm whitespace-nowrap">
               <span className="font-medium">{topic.name}</span>
               {topic.priorFilings >= 8 ? <Change pct={topic.pct} /> : <span className="text-muted-foreground">too few to compare</span>}
-              <span className="text-muted-foreground">{topic.filings} filings</span>
+              <span className="text-muted-foreground">
+                {topic.filings} {topic.filings === 1 ? "filing" : "filings"}
+              </span>
             </span>
           ))}
         </div>
       </div>
 
       <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Stat label={`${scopeLabel(scope)} lobbying total`} value={formatCompactMoney(board.amount)} note={<Change pct={board.amountPct} />} />
+        <Stat
+          label={`${scopeLabel(scope)} lobbying total, all AI filers`}
+          value={formatCompactMoney(board.amount)}
+          note={
+            <>
+              <Change pct={board.amountPct} /> · includes filings that did not report House or Senate contact
+            </>
+          }
+        />
         <Stat
           label="Organizations filing"
           value={board.movers.filter((row) => row.amount > 0).length}
@@ -107,15 +110,15 @@ async function TrendsContent({ searchParams }: { searchParams: Promise<{ scope?:
             const tone = !tile.comparable
               ? "bg-muted"
               : (tile.pct ?? 0) > 2
-                ? "bg-emerald-50"
+                ? "bg-positive/10"
                 : (tile.pct ?? 0) < -2
-                  ? "bg-rose-50"
+                  ? "bg-negative/10"
                   : "bg-muted/60";
             return (
               <Link
                 key={tile.slug}
                 href={`/companies/${tile.slug}`}
-                className={`min-h-28 rounded-xl border p-3 ${tone}`}
+                className={`min-h-28 rounded-lg border p-3 ${tone}`}
                 style={{ flexGrow: Math.max(share * 100, 8), flexBasis: `${Math.max(share * 100, 14)}%` }}
               >
                 <CompanyLogo slug={tile.slug} name={tile.name} size="sm" />
@@ -151,7 +154,7 @@ async function TrendsContent({ searchParams }: { searchParams: Promise<{ scope?:
               {months.map((item, index) => (
                 <div key={item.month} className="flex h-full min-w-7 flex-1 flex-col items-center justify-end gap-1 lg:min-w-0">
                   <span className="text-[10px] tabular-nums text-muted-foreground">{item.count}</span>
-                  <div className="w-full rounded-sm bg-[#1f5fff]" style={{ height: `${Math.max(4, (item.count / maxMonth) * 112)}px` }} />
+                  <div className="w-full rounded-sm bg-primary" style={{ height: `${Math.max(4, (item.count / maxMonth) * 112)}px` }} />
                   <span
                     className={`h-3 text-[10px] whitespace-nowrap text-muted-foreground ${index === 0 ? "self-start" : index === months.length - 1 ? "self-end" : ""}`}
                   >
@@ -169,13 +172,13 @@ async function TrendsContent({ searchParams }: { searchParams: Promise<{ scope?:
         <p className="max-w-3xl text-sm text-muted-foreground">
           A filing counts for a topic when its specific-issue text matches that topic&apos;s phrases. The count is the number of filings, not spending. Bars show the seven quarters, oldest on the left.
         </p>
-        <ul className="divide-y rounded-xl border">
+        <ul className="divide-y rounded-lg border">
           {board.topics.map((topic) => (
             <li key={topic.slug} className="grid gap-2 px-4 py-3 sm:grid-cols-[minmax(0,1fr)_8rem_7rem] sm:items-center">
               <div>
                 <p className="text-sm font-medium">{topic.name}</p>
                 <div className="mt-1 h-2 rounded-full bg-muted">
-                  <div className="h-2 rounded-full bg-[#1f5fff]" style={{ width: `${(topic.filings / maxTopic) * 100}%` }} />
+                  <div className="h-2 rounded-full bg-primary" style={{ width: `${(topic.filings / maxTopic) * 100}%` }} />
                 </div>
               </div>
               <div className="flex h-8 items-end gap-0.5" aria-hidden>
@@ -229,7 +232,7 @@ function MoverList({
     <div className="space-y-2">
       <h2 className="font-heading text-2xl font-extrabold">{title}</h2>
       {rows.length === 0 ? <p className="text-sm text-muted-foreground">{empty}</p> : null}
-      <ol className="divide-y rounded-xl border">
+      <ol className="divide-y rounded-lg border">
         {rows.map((row, index) => (
           <li key={row.slug} className="flex items-center justify-between gap-3 px-3 py-2">
             <Link href={`/companies/${row.slug}`} className="flex min-w-0 items-center gap-2 text-sm font-medium hover:underline">

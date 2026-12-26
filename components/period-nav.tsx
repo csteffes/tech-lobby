@@ -25,8 +25,8 @@ export function PeriodNav({
             href={href}
             className={
               active
-                ? "border-b-2 border-foreground py-2 text-sm font-semibold whitespace-nowrap text-foreground"
-                : "border-b-2 border-transparent py-2 text-sm font-semibold whitespace-nowrap text-muted-foreground hover:text-foreground"
+                ? "border-b-2 border-primary py-2 text-sm font-medium whitespace-nowrap text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/40"
+                : "border-b-2 border-transparent py-2 text-sm font-medium whitespace-nowrap text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/40"
             }
           >
             <span className="sm:hidden">{period.label.replace("20", "")}</span>

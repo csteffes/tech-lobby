@@ -3,7 +3,7 @@ import { PageHeading } from "@/components/ui-bits";
 import { feedItems } from "@/lib/feed";
 
 export const metadata = {
-  title: "Feed · Congress Tracker",
+  title: "Feed · Lobbied",
   description: "New AI lobbying filings, campaign money, bills and federal actions, newest first.",
 };
 

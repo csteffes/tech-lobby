@@ -9,7 +9,7 @@ export async function GET(request: Request) {
   const items = feedItems().slice(0, 60);
   const body = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel>
-<title>Congress Tracker</title>
+<title>Lobbied</title>
 <link>${origin}/feed</link>
 <description>AI lobbying filings, campaign money, bills and federal actions.</description>
 ${items

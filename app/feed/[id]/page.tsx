@@ -6,10 +6,11 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { formatDay } from "@/lib/congress";
 import { feedItems, kindLabel } from "@/lib/feed";
 import { formatMoney } from "@/lib/format";
+import { LoadingState } from "@/components/loading-state";
 
 export default function FeedItemPage({ params }: { params: Promise<{ id: string }> }) {
   return (
-    <Suspense fallback={<main className="page-shell text-sm text-muted-foreground">Loading…</main>}>
+    <Suspense fallback={<LoadingState label="Loading…" />}>
       <ItemContent params={params} />
     </Suspense>
   );

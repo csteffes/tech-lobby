@@ -103,7 +103,7 @@ export function NetworkExplorer({
       </div>
 
       {clashes.length > 0 ? (
-        <div className="space-y-2 rounded-xl border border-rose-200 bg-rose-50/40 p-4">
+        <div className="space-y-2 rounded-lg border border-border p-4">
           <h3 className="text-sm font-semibold">Documented disagreement with a linked organization</h3>
           {clashes.map((d, i) => (
             <div key={i} className="space-y-1">

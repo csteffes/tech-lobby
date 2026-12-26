@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Quote, Sources } from "@/components/sources";
 import { PageHeading, Pill } from "@/components/ui-bits";
 import { evidence, issueName, orgHref, orgName } from "@/lib/evidence";
+import { LoadingState } from "@/components/loading-state";
 
 export function generateStaticParams() {
   return evidence.timelines.map((t) => ({ id: t.id }));
@@ -52,7 +53,7 @@ async function TimelinePage({ params }: { params: Promise<{ id: string }> }) {
 
 export default function Page({ params }: { params: Promise<{ id: string }> }) {
   return (
-    <Suspense fallback={<main className="page-shell text-sm text-muted-foreground">Loading…</main>}>
+    <Suspense fallback={<LoadingState label="Loading…" />}>
       <TimelinePage params={params} />
     </Suspense>
   );

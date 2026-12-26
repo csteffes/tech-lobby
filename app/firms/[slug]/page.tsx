@@ -19,6 +19,7 @@ import { issueName, outcomeLabel } from "@/lib/evidence";
 import { filingsForFirm, firmBySlug, firmsForScope, objectivesForFirm } from "@/lib/firms";
 import { formatCompactMoney, formatMoney, orgTypeLabel } from "@/lib/format";
 import { periodLabel, snapshot } from "@/lib/snapshot";
+import { LoadingState } from "@/components/loading-state";
 
 export function generateStaticParams() {
   return firmsForScope("all").map((firm) => ({ slug: firm.slug }));
@@ -28,13 +29,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const firm = firmBySlug(slug);
   return {
-    title: firm ? `${firm.name} · Congress Tracker` : "Lobbying firm · Congress Tracker",
+    title: firm ? `${firm.name} · Lobbied` : "Lobbying firm · Lobbied",
   };
 }
 
 export default function FirmPage({ params }: { params: Promise<{ slug: string }> }) {
   return (
-    <Suspense fallback={<main className="page-shell text-sm text-muted-foreground">Loading firm profile…</main>}>
+    <Suspense fallback={<LoadingState label="Loading firm profile…" />}>
       <FirmContent params={params} />
     </Suspense>
   );

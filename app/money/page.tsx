@@ -8,7 +8,7 @@ import { entityName, executives, fec, networkTotals, seatLabel } from "@/lib/fec
 import { formatCompactMoney, formatMoney } from "@/lib/format";
 
 export const metadata = {
-  title: "Campaign money · Congress Tracker",
+  title: "Campaign money · Lobbied",
   description: "AI super PAC spending, donors, corporate PAC gifts and executive contributions, each kept separate.",
 };
 

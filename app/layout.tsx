@@ -16,9 +16,9 @@ const archivo = Archivo({
 });
 
 export const metadata: Metadata = {
-  title: "Congress Tracker",
+  title: "Lobbied",
   description:
-    "Track federal lobbying dollars on artificial intelligence, including who is spending to shape AI policy in Congress.",
+    "Who is lobbying Congress on AI. Federal filings that mention AI and report contact with the House or Senate.",
 };
 
 export const viewport: Viewport = {
