@@ -17,6 +17,13 @@ import { scopeParam, withQuery } from "@/lib/query";
 import { buildHref, periodLabel, resolvePeriod, resolveScope } from "@/lib/snapshot";
 
 const headline = "Who’s lobbying Congress on AI?";
+const homePreview = {
+  url: "/lobbied-home-v2.jpg",
+  type: "image/jpeg",
+  width: 1200,
+  height: 630,
+  alt: "The U.S. flag and Lobbied wordmark beside a blue engraving of the Capitol dome.",
+};
 
 export const metadata: Metadata = {
   title: `${headline} · Lobbied`,
@@ -26,7 +33,9 @@ export const metadata: Metadata = {
     siteName: "Lobbied",
     type: "website",
     url: "/",
+    images: [homePreview],
   },
+  twitter: { card: "summary_large_image", title: headline, images: [homePreview] },
 };
 
 const groups = {
