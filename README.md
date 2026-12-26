@@ -16,7 +16,7 @@ Dollar figures on lobbying pages are all-issue totals. A filing counts when its 
 - **Congress (`/people`)**: members, the AI bills they sponsored, their votes, and independent spending for or against them.
 - **Campaign money (`/money`)**: AI-aligned super PACs, donors, and independent expenditures.
 - **Feed (`/feed`, `/feed.xml`)**: lobbying filings, campaign money, bill actions, Federal Register documents, and curated policy developments.
-- **Research (`/research`)**: objectives and outcomes, legislative fingerprints, provisions across bills, the influence network, position histories, who a bill covers, and the revolving door.
+- **Research (`/research`)**: objectives and outcomes, legislative fingerprints, provisions across bills, the influence network, [The Lobbying Network](/research/lobbying-map), position histories, who a bill covers, and the revolving door.
 - **[Nonprofit funding](docs/nonprofit-funding.md) (`/nonprofits`)** links reported gifts to nonprofit profiles and shows lobbying, firm relationships and separate election records. Start at Research → Relationships. The guide covers sources, updates and verification.
 - **Watchlist (`/watch`)**: follows saved in the browser. Email alerts are not available yet.
 - **Method (`/method`)**: how each figure is collected and what it does not show.
@@ -41,8 +41,11 @@ python3 scripts/build_migration.py
 python3 scripts/verify_quotes.py
 python3 scripts/build_evidence.py
 python3 scripts/build_firm_bills.py
+python3 scripts/build_network_evidence.py --download
 python3 scripts/fetch_logos.py
 ```
+
+The Lobbying Network uses the four quarters ending at the selected period. Its evidence builder reads the LDA cache and fills gaps from House quarterly XML files and individual LD-2 forms. Run it after refreshing the snapshot and bill references. Omit `--download` for a cached rebuild. Keep the generated `data/network-evidence.json` with the snapshot.
 
 LDA downloads need network access and, without `LDA_API_KEY`, run at the anonymous rate limit. FEC bulk files are read from `FEC_CACHE` (default `.cache/fec`). Curated research lives in `data/evidence/*.json` and must follow `docs/evidence-schema.md`. `scripts/build_evidence.py` publishes only records that pass those rules and whose quotes were found in the cited source.
 

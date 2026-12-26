@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { CompanyLogo } from "@/components/company-logo";
 import { directoryPeriods } from "@/lib/directory";
-import { getLobbyingMap } from "@/lib/lobbying-map";
+import { comparisonExample, getLobbyingMap } from "@/lib/lobbying-map";
 import type { LobbyingMapData, MapPeriod } from "@/lib/lobbying-map-types";
 import { withQuery } from "@/lib/query";
 import { snapshot } from "@/lib/snapshot";
@@ -27,13 +27,13 @@ export function LobbyingMapLink({ period, company, firm, compact }: LinkProps) {
   const window = fallback ? directoryPeriods(snapshot.latestPeriodId, "trailing4") : periods;
   if (window.length !== 4) return null;
   const href = withQuery(route, { period: window[3].id, company, firm });
-  const label = profile ? "View on lobbying map" : fallback ? "View the latest four quarters" : "Tech lobbying map";
+  const label = profile ? "View in The Lobbying Network" : "The Lobbying Network";
   return (
     <Link href={href} prefetch={false} className="group inline-flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
       <span className="home-link group-hover:underline">{label} →</span>
       {(!compact || fallback) && (
         <span className="text-xs font-normal text-muted-foreground">
-          {fallback ? "Tech lobbying map · " : profile && "Tech · "}Congress · {dates(window)}
+          {fallback && "Latest four quarters · "}Tech · Congress · {dates(window)}
         </span>
       )}
     </Link>
@@ -46,11 +46,12 @@ function duration(count: number) {
   return count === 4 ? "all four quarters" : count === 1 ? "one quarter" : numbers[count] + " quarters";
 }
 
-// This component stays on the server. Only the two company marks and the
-// overview link need client components, never the map or its filing records.
+// Keep the network and filings on the server. Only links and logos need hydration.
 export function LobbyingMapPreview({ map }: { map: LobbyingMapData }) {
   const { preview, periods } = map;
   if (!preview) return null;
+  const period = periods[3].id;
+  const comparison = comparisonExample(map);
   const [left, right] = preview.firms.map((slug) => map.firms.find((f) => f.slug === slug)!.shortName);
   const [top, bottom] = preview.companies.map((slug) => map.companies.find((c) => c.slug === slug)!);
   const [first, second] = preview.counts;
@@ -59,13 +60,24 @@ export function LobbyingMapPreview({ map }: { map: LobbyingMapData }) {
     : `${left} and ${right} both reported work for ${top.shortName} in ${duration(first)} and for ${bottom.shortName} in ${second === 4 ? duration(second) : numbers[second]}.`;
 
   return (
-    <Link href={withQuery(route, { period: periods[3].id })} prefetch={false} className={styles.preview}
-      aria-labelledby="map-heading map-action" aria-describedby="map-dates map-story">
+    <section className={styles.preview} aria-labelledby="map-heading">
       <div>
-        <p id="map-dates" className="text-xs text-muted-foreground">Tech · Congress · {dates(periods)}</p>
-        <h2 id="map-heading" className="home-heading mt-1.5">Who shares a lobbying firm?</h2>
-        <p id="map-story" className="mt-2 mb-2.5 max-w-[54ch] text-sm leading-relaxed text-muted-foreground">{story}</p>
-        <span id="map-action" className={"home-link " + styles.action}>Explore the lobbying map →</span>
+        <p className="text-xs text-muted-foreground">Tech · Congress · {dates(periods)}</p>
+        <h2 id="map-heading" className="home-heading mt-1.5">The Lobbying Network</h2>
+        <p className="mt-2 mb-2.5 max-w-[54ch] text-sm leading-relaxed text-muted-foreground">{story}</p>
+        <div className="flex flex-wrap items-baseline gap-x-5 gap-y-2">
+          <Link href={withQuery(route, { period })} prefetch={false} className={"home-link " + styles.action}>
+            Explore the network →
+          </Link>
+          {comparison && (
+            <Link
+              href={withQuery(route, { period, quarter: period, company: comparison[0].slug, compare: comparison[1].slug })}
+              prefetch={false} className="home-link relative z-10"
+            >
+              Compare {comparison[0].shortName} and {comparison[1].shortName} in {periods[3].label} →
+            </Link>
+          )}
+        </div>
       </div>
       <div className={styles.sketch} aria-hidden="true">
         <svg viewBox="0 0 300 142" preserveAspectRatio="none">
@@ -81,6 +93,6 @@ export function LobbyingMapPreview({ map }: { map: LobbyingMapData }) {
           <span key={preview.firms[i]} className={styles.firm}><span>{name}</span></span>
         ))}
       </div>
-    </Link>
+    </section>
   );
 }

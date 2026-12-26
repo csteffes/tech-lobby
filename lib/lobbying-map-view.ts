@@ -36,63 +36,97 @@ export function rankNetwork({ nodes, data }: Network, quarter: number) {
   return { count, shared, reported, ordered, firms, clients, leaders, links: data.links.filter(shared) };
 }
 
-// Editorial positions keep the two clusters and their bridge legible throughout playback.
-// Use the layout only while it still represents the leading firms and the homepage example.
-const featured = [
-  "firm:mehlman-consulting-inc", "firm:akin-gump-strauss-hauer-and-feld", "firm:invariant-llc",
-  "firm:venture-government-strategies-llc-fka-hobart-hallaway-and-quayle-ventures-llc",
-  "firm:cornerstone-government-affairs-inc", "firm:franklin-square-group-llc",
-  "company:amd", "company:microsoft", "company:armada-systems",
-  "company:scale-ai", "company:dropbox", "company:salesforce",
-];
+export const pageSize = 10;
+export const maskFor = (quarter: number) => quarter < 0 ? 15 : 1 << quarter;
+export const presence = (link: MapLink) => link.reports.reduce((bits, r) => bits | (1 << r.quarter), 0);
+export const times = (bits: number) => [0, 1, 2, 3].filter((q) => bits & (1 << q));
+export const alphabetical = (a: Entity, b: Entity) => a.shortName.localeCompare(b.shortName, "en");
+export type Comparison = ReturnType<typeof compareCompanies>;
 
-export function overviewNodes(graph: Network) {
-  const { nodes, data, other } = graph;
-  const { firms, clients, count } = rankNetwork(graph, -1);
-  const example = data.preview;
-  const priority = new Set([
-    ...firms.slice(0, 3).map((firm) => firm.id),
-    ...(example?.firms.map((slug) => "firm:" + slug) ?? []),
-    ...(example?.companies.map((slug) => "company:" + slug) ?? []),
-  ]);
-  if ([...priority].every((id) => featured.includes(id)) && featured.every((id) => {
-    const node = nodes.get(id);
-    return node && node.links.filter((link) => link.shared && featured.includes(other(node, link).id)).length >= 2;
-  })) return featured.map((id) => nodes.get(id)!);
-
-  // For a different reporting window, seed with the example, then connect the
-  // leaders through the clients they have in common. Never reuse stale edges.
-  const chosen = new Set([...priority].map((id) => nodes.get(id)!));
-  const neighbors = (node: Entity) => node.links.filter((link) => link.shared).map((link) => other(node, link));
-  const visible = (node: Entity) => neighbors(node).filter((n) => chosen.has(n)).length;
-  function addBest(pool: Entity[]) {
-    const candidate = pool.filter((n) => !chosen.has(n))
-      .sort((a, b) => visible(b) - visible(a) || count(b) - count(a))[0];
-    if (candidate) chosen.add(candidate);
-  }
-  for (const node of [...chosen]) {
-    if (!visible(node)) addBest(neighbors(node));
-  }
-  for (const pool of [firms, clients]) {
-    const limit = Math.min(6, pool.length);
-    for (let i = pool.filter((n) => chosen.has(n)).length; i < limit; i++) addBest(pool.filter(visible));
-  }
-  const selected = [...chosen];
-  return [...selected.filter((n) => n.kind === "firm"), ...selected.filter((n) => n.kind === "company")];
+// For a comparison, intersect *filings*, not shared-client flags. A firm
+// representing two companies can be the only firm reporting for either.
+export function compareCompanies(graph: Network, left: Entity, right: Entity) {
+  const common = left.links.flatMap((a) => {
+    const b = right.links.find((l) => l.firm === a.firm);
+    if (!b || left === right) return [];
+    const mask = presence(a) & presence(b);
+    return mask ? [{ node: graph.other(left, a), mask, links: [a, b] }] : [];
+  }).sort((a, b) => times(b.mask).length - times(a.mask).length || alphabetical(a.node, b.node));
+  const at = (quarter: number) => common.filter(({ mask }) => mask & maskFor(quarter));
+  return { left, right, common, at };
 }
 
-export const pageSize = 8;
-export function mapView(graph: Network, sample: Entity[], selected: Entity | undefined, page: number) {
-  const focused = !!selected && (page > 0 || !sample.includes(selected));
-  let nodes = sample;
-  if (focused) {
-    const neighbors = [...selected.links].sort((a, b) => Number(!!b.shared) - Number(!!a.shared)
-      || graph.other(selected, a).name.localeCompare(graph.other(selected, b).name, "en"));
-    const start = Math.max(0, page - 1) * pageSize;
-    nodes = [selected, ...neighbors.slice(start, start + pageSize).map((link) => graph.other(selected, link))];
+export function suggestedPairs(graph: Network) {
+  const examples = [
+    ["amazon", "intuit"], ["amazon", "meta-platforms"], ["microsoft", "meta-platforms"],
+    ["amd", "scale-ai"], ["wiz", "workday"],
+  ];
+  const pairs: Comparison[] = [];
+  function add(a: string, b: string) {
+    if (pairs.some((pair) => [pair.left.slug, pair.right.slug].every((slug) => [a, b].includes(slug)))) return;
+    const left = graph.nodes.get("company:" + a);
+    const right = graph.nodes.get("company:" + b);
+    if (!left || !right) return;
+    const pair = compareCompanies(graph, left, right);
+    if (pair.common.length) pairs.push(pair);
   }
-  const ids = new Set(nodes.map((node) => node.id));
-  const edges = graph.data.links.filter((link) => (focused || link.shared)
-    && ids.has("firm:" + link.firm) && ids.has("company:" + link.company));
-  return { focused, nodes, edges };
+  for (const [a, b] of examples) add(a, b);
+  // Let examples roll forward with the snapshot when an overlap disappears.
+  for (const firm of rankNetwork(graph, -1).firms) {
+    if (pairs.length >= 5) break;
+    for (const a of firm.links) {
+      for (const b of firm.links) {
+        if (a !== b && pairs.length < 5 && (presence(a) & presence(b))) add(a.company, b.company);
+      }
+    }
+  }
+  return pairs;
+}
+
+export function mapView(graph: Network, hub: Entity, quarter: number, page: number, showAll = false) {
+  const mask = maskFor(quarter);
+  const entries = hub.links.filter((l) => presence(l) & mask).map((link) => {
+    const node = graph.other(hub, link);
+    const peers = hub.kind === "firm" ? node.links
+      .filter((l) => l !== link && (presence(l) & presence(link) & mask))
+      .map((l) => graph.other(node, l)).sort(alphabetical) : [];
+    return {
+      node, link, peers, shared: Boolean(link.shared & mask),
+      wasShared: quarter > 0 && Boolean(link.shared & maskFor(quarter - 1)),
+    };
+  }).sort((a, b) => alphabetical(a.node, b.node));
+  const shared = entries.filter((e) => e.shared);
+  const sole = entries.filter((e) => !e.shared);
+  // Keep newly sole filings in context as a client falls out of the ranking.
+  const includeSole = !shared.length || showAll || hub.kind === "company";
+  const visible = [...shared, ...sole.filter((e) => includeSole || e.wasShared)];
+  const pages = Math.max(1, Math.ceil(visible.length / pageSize));
+  const current = Math.min(pages, Math.max(1, Math.trunc(page) || 1));
+  const start = (current - 1) * pageSize;
+  return { entries, shared, sole, visible, pages, current, start, edges: visible.slice(start, start + pageSize) };
+}
+
+export type View = ReturnType<typeof mapView>;
+
+export function networkChanges(graph: Network, quarter: number) {
+  const before = rankNetwork(graph, quarter - 1);
+  const now = rankNetwork(graph, quarter);
+  const gained = now.links.filter((link) => !before.shared(link));
+  const lost = before.links.filter((link) => !now.shared(link));
+  function difference(a: Entity[], b: Entity[]) {
+    return a.filter((e) => !b.includes(e)).sort(alphabetical);
+  }
+  return {
+    before, now, gained, lost,
+    joined: difference(now.firms, before.firms), departed: difference(before.firms, now.firms),
+    added: difference(now.clients, before.clients), dropped: difference(before.clients, now.clients),
+  };
+}
+
+export function profileUrl(node: Entity, period: string, all: boolean) {
+  const params = new URLSearchParams({
+    scope: "tech-company", chamber: "congress", period, window: all ? "trailing4" : "quarter",
+  });
+  if (node.kind === "company") params.set("tab", "relationships");
+  return `/${node.kind === "firm" ? "firms" : "companies"}/${node.slug}?${params}`;
 }

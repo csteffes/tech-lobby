@@ -58,11 +58,14 @@ export function firmSlug(name: string): string {
 }
 
 export function isOutsideFirmFiling(filing: Filing): boolean {
-  if (filing.selfFiled != null) return !filing.selfFiled;
-  if (filing.amountKind === "expenses") return false;
-  if (filing.amountKind === "income") return true;
-  const key = (name: string) => name.toUpperCase().replace(/[^A-Z0-9]/g, "");
-  return key(filing.registrantName) !== key(filing.clientName);
+  if (filing.selfFiled) return false;
+  // Some self-reports (including Virtualitics and Zebra) have selfFiled=false.
+  // Check both parties first. A distinct outside filer can report expenses
+  // instead of fees, so financial fields are only a fallback for older records.
+  const key = (name: string) => firmSlug(name).replaceAll("-", "");
+  const firm = key(filing.registrantName);
+  if (!firm || firm === key(filing.clientName)) return false;
+  return filing.selfFiled === false || filing.amountKind !== "expenses";
 }
 
 type FirmWindow = Pick<DirectoryFilters, "period" | "window" | "chamber">;

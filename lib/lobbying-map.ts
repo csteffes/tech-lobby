@@ -1,6 +1,7 @@
 import { directoryPeriods, matchesChamber } from "@/lib/directory";
 import { firmSlug, isOutsideFirmFiling } from "@/lib/firms";
 import type { LobbyingMapData, MapCompany, MapFirm, MapLink } from "@/lib/lobbying-map-types";
+import { networkFor, suggestedPairs } from "@/lib/lobbying-map-view";
 import { matchesScope, snapshot } from "@/lib/snapshot";
 
 // Compact labels are for the graph only. Preserve the filed name and directory slug.
@@ -146,8 +147,6 @@ export function getLobbyingMap(period = snapshot.latestPeriodId): LobbyingMapDat
     const name = filing.registrantName.trim();
     const firm = firmSlug(name);
     const company = filing.companySlug;
-    // Some self-reports carry a contradictory selfFiled=false flag.
-    if (!firm || firm === firmSlug(filing.clientName)) continue;
     if (!firms.has(firm)) firms.set(firm, { slug: firm, name, shortName: firmLabel(firm, name) });
     if (!companies.has(company)) {
       companies.set(company, {
@@ -181,4 +180,12 @@ export function getLobbyingMap(period = snapshot.latestPeriodId): LobbyingMapDat
     links,
     preview: previewFor(pairs),
   };
+}
+
+/** Prefer a suggested comparison with multiple firms in the selected quarter. */
+export function comparisonExample(map: LobbyingMapData): [MapCompany, MapCompany] | null {
+  const quarter = map.periods.length - 1;
+  const [pair] = suggestedPairs(networkFor(map))
+    .sort((a, b) => b.at(quarter).length - a.at(quarter).length);
+  return pair?.at(quarter).length ? [pair.left, pair.right] : null;
 }

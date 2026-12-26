@@ -4,8 +4,8 @@
     "src": "/logos/11-11-media-impact.png"
   },
   "1x-technologies": {
-    "domain": "x-technologies.com",
-    "src": "/logos/1x-technologies.jpg"
+    "domain": "1x.tech",
+    "src": "/logos/1x-technologies.png"
   },
   "202-group-bluevoyant": {
     "domain": "bluevoyant.com",
@@ -276,7 +276,7 @@
     "src": "/logos/arm.png"
   },
   "armada-systems": {
-    "domain": "armadahull.com",
+    "domain": "armada.ai",
     "src": "/logos/armada-systems.png"
   },
   "armaments-research": {
@@ -348,7 +348,7 @@
     "src": "/logos/autodesk.png"
   },
   "avathon": {
-    "domain": "avathoncapital.com",
+    "domain": "avathon.com",
     "src": "/logos/avathon.png"
   },
   "axel-springer": {
@@ -604,7 +604,7 @@
     "src": "/logos/cognizant.png"
   },
   "cohere": {
-    "domain": "coherentmarketinsights.com",
+    "domain": "cohere.com",
     "src": "/logos/cohere.png"
   },
   "cohesity": {
@@ -678,6 +678,10 @@
   "core-scientific": {
     "domain": "corescientific.com",
     "src": "/logos/core-scientific.png"
+  },
+  "coretsu": {
+    "domain": "coretsu.com",
+    "src": "/logos/coretsu.png"
   },
   "coreweave": {
     "domain": "coreweave.com",
@@ -884,7 +888,7 @@
     "src": "/logos/eclipse-metals.png"
   },
   "ecs": {
-    "domain": "ecstuning.com",
+    "domain": "everforthecs.com",
     "src": "/logos/ecs.png"
   },
   "edera-l3c": {
@@ -920,7 +924,7 @@
     "src": "/logos/elevance-health.png"
   },
   "elevenlabs": {
-    "domain": "eleven-labs.com",
+    "domain": "elevenlabs.io",
     "src": "/logos/elevenlabs.png"
   },
   "eli-lilly-and": {
@@ -1495,6 +1499,10 @@
     "domain": "lenovo.com",
     "src": "/logos/lenovo.png"
   },
+  "leo-technologies": {
+    "domain": "leotechnologies.com",
+    "src": "/logos/leo-technologies.png"
+  },
   "lg-electronics": {
     "domain": "lg.com",
     "src": "/logos/lg-electronics.png"
@@ -1502,6 +1510,10 @@
   "lifeline-data-centers": {
     "domain": "lifelinedatacenters.com",
     "src": "/logos/lifeline-data-centers.png"
+  },
+  "lightspeed": {
+    "domain": "lsvp.com",
+    "src": "/logos/lightspeed.png"
   },
   "lilt": {
     "domain": "lilt.com",
@@ -2076,7 +2088,7 @@
     "src": "/logos/redshred.png"
   },
   "reflection-ai": {
-    "domain": "reflectionai.ca",
+    "domain": "reflection.ai",
     "src": "/logos/reflection-ai.png"
   },
   "regions-financial": {
@@ -2134,6 +2146,10 @@
   "rtx-raytheon": {
     "domain": "rtx.com",
     "src": "/logos/rtx-raytheon.png"
+  },
+  "rune-technologies": {
+    "domain": "runetech.co",
+    "src": "/logos/rune-technologies.png"
   },
   "s-p-global": {
     "domain": "spglobal.com",
@@ -2228,8 +2244,8 @@
     "src": "/logos/sentry-view-systems-inc.jpg"
   },
   "serval": {
-    "domain": "serval66.com",
-    "src": "/logos/serval.jpg"
+    "domain": "serval.com",
+    "src": "/logos/serval.png"
   },
   "servicenow": {
     "domain": "servicenow.com",
@@ -2278,6 +2294,10 @@
   "sk-americas-sk-hynix": {
     "domain": "skhynix.com",
     "src": "/logos/sk-americas-sk-hynix.png"
+  },
+  "smack-technologies": {
+    "domain": "smacktechnologies.com",
+    "src": "/logos/smack-technologies.png"
   },
   "smarter-technologies": {
     "domain": "smartertechnologies.com",
@@ -2352,7 +2372,7 @@
     "src": "/logos/strategic-education.png"
   },
   "strategy": {
-    "domain": "strategynw.com",
+    "domain": "strategy.com",
     "src": "/logos/strategy.png"
   },
   "stride": {
@@ -2760,8 +2780,8 @@
     "src": "/logos/windward-usa.png"
   },
   "wiz": {
-    "domain": "wizards.com",
-    "src": "/logos/wiz.jpg"
+    "domain": "wiz.io",
+    "src": "/logos/wiz.png"
   },
   "workday": {
     "domain": "workday.com",
@@ -2780,11 +2800,11 @@
     "src": "/logos/worldquant.jpg"
   },
   "worldscape-technology": {
-    "domain": "worldscapeblitz.com",
+    "domain": "worldscape.ai",
     "src": "/logos/worldscape-technology.png"
   },
   "x-corp": {
-    "domain": "xcorpsolutions.com",
+    "domain": "x.com",
     "src": "/logos/x-corp.png"
   },
   "xcel-energy": {

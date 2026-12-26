@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import { describe, it } from "node:test";
+import logos from "../data/company-logos.json";
 import { firmSlug } from "../lib/firms";
-import { getLobbyingMap } from "../lib/lobbying-map";
+import { comparisonExample, getLobbyingMap } from "../lib/lobbying-map";
 import { snapshot } from "../lib/snapshot";
 
 const map = getLobbyingMap("2026-q3")!;
@@ -14,7 +16,7 @@ function edge(firm: string, company: string) {
   return link;
 }
 
-describe("shared lobbying firms", () => {
+describe("The Lobbying Network", () => {
   it("uses four reported quarters ending on the requested date, or the latest by default", () => {
     assert.equal(getLobbyingMap()?.periods.at(-1)?.id, snapshot.latestPeriodId);
     assert.deepEqual(map.periods.map((p) => p.label), ["Q4 2025", "Q1 2026", "Q2 2026", "Q3 2026"]);
@@ -66,6 +68,29 @@ describe("shared lobbying firms", () => {
     assert.equal(edge(cornerstone, "scale-ai").shared, 0b0111);
     assert.ok(edge(mehlman, "scale-ai").reports.some((r) => r.quarter === 3));
     assert.ok(!edge(cornerstone, "scale-ai").reports.some((r) => r.quarter === 3));
+  });
+
+  it("chooses a comparison with firms in common during the selected final quarter", () => {
+    const example = (data: typeof map) => comparisonExample(data)?.map((c) => c.slug);
+    assert.deepEqual(example(map), ["amazon", "intuit"]);
+    assert.deepEqual(example(getLobbyingMap("2026-q2")!), ["amazon", "meta-platforms"]);
+    const historical = map.links.map((link) => ({
+      ...link, shared: link.shared & 7, reports: link.reports.filter((report) => report.quarter < 3),
+    }));
+    assert.equal(comparisonExample({ ...map, links: historical }), null);
+  });
+
+  it("uses the right brands for similarly named clients and ships their marks locally", () => {
+    const sources = new Map(Object.entries(logos));
+    for (const [slug, domain] of Object.entries({
+      wiz: "wiz.io", "armada-systems": "armada.ai", "reflection-ai": "reflection.ai", lightspeed: "lsvp.com",
+    })) {
+      assert.equal(sources.get(slug)?.domain, domain);
+    }
+    for (const slug of new Set(map.links.filter((link) => link.shared).map((link) => link.company))) {
+      const mark = sources.get(slug);
+      assert.ok(mark && existsSync("public" + mark.src), slug);
+    }
   });
 
   it("ranks by distinct shared clients, with at most one count per client per firm", () => {

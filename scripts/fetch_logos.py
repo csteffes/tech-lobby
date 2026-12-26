@@ -170,6 +170,42 @@ DOMAIN_OVERRIDES = {
     "chevron-u-s-a": "chevron.com",
     "paramount-skydance": "paramount.com",
     "american-property-casualty-insurance-association": "apci.org",
+    "1x-technologies": "1x.tech",
+    "armada-systems": "armada.ai",
+    "avathon": "avathon.com",
+    "cohere": "cohere.com",
+    "coretsu": "coretsu.com",
+    "ecs": "everforthecs.com",
+    "elevenlabs": "elevenlabs.io",
+    "leo-technologies": "leotechnologies.com",
+    "lightspeed": "lsvp.com",
+    "reflection-ai": "reflection.ai",
+    "rune-technologies": "runetech.co",
+    "serval": "serval.com",
+    "smack-technologies": "smacktechnologies.com",
+    "strategy": "strategy.com",
+    "wiz": "wiz.io",
+    "worldscape-technology": "worldscape.ai",
+    "x-corp": "x.com",
+}
+
+# Use the icons published on these companies' own sites before favicon caches.
+ICON_URLS = {
+    "1x.tech": "https://www.1x.tech/favicon/favicon-32x32.png",
+    "armada.ai": "https://www.armada.ai/assets/images/favicon/production/apple-touch-icon.png",
+    "avathon.com": "https://avathon.com/brand/apple-touch-icon.png",
+    "cohere.com": "https://cohere.com/apple-touch-icon.png",
+    "coretsu.com": "https://www.coretsu.com/favicon.png?v=20261022",
+    "everforthecs.com": "https://everforthecs.com/wp-content/uploads/2026/04/cropped-efecs-fav-1-180x180.png",
+    "elevenlabs.io": "https://elevenlabs.io/apple-icon.png",
+    "leotechnologies.com": "https://leotechnologies.com/wp-content/uploads/2026/02/leotech-fav-150x150.png",
+    "lsvp.com": "https://lsvp.com/apple-touch-icon.png",
+    "reflection.ai": "https://reflection.ai/apple-icon.png",
+    "runetech.co": "https://cdn.prod.website-files.com/6a683b5250794d5ee4efca35/6a9acc6679a4329db3cf4f70_favicon_rune.png",
+    "serval.com": "https://www.serval.com/apple-icon.png",
+    "smacktechnologies.com": "https://framerusercontent.com/images/a5SDFPDvlsVVVZw0htIjF3l4.png",
+    "wiz.io": "https://www.wiz.io/favicon.png",
+    "worldscape.ai": "https://worldscape.ai/dist/img/meta/logo-mark-180x180.png",
 }
 
 
@@ -334,6 +370,8 @@ def download_logo(domain: str) -> tuple[bytes, str] | None:
         f"https://www.google.com/s2/favicons?domain={urllib.parse.quote(domain)}&sz=128",
         f"https://icons.duckduckgo.com/ip3/{urllib.parse.quote(domain)}.ico",
     ]
+    if domain in ICON_URLS:
+        urls.insert(0, ICON_URLS[domain])
     for url in urls:
         status, payload, content_type = fetch(url)
         if status != 200 or len(payload) < 200:

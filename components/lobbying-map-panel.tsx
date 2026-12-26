@@ -1,159 +1,204 @@
-import { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight, Search, X } from "lucide-react";
-import { MapLogo } from "./lobbying-diagram";
+import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { formatDateShort } from "@/lib/format";
-import { withQuery } from "@/lib/query";
-import type { Entity, Network, Ranking } from "@/lib/lobbying-map-view";
+import { alphabetical, maskFor, presence, profileUrl, times, type Comparison, type Entity, type Network, type Ranking, type View } from "@/lib/lobbying-map-view";
 import type { MapLink } from "@/lib/lobbying-map-types";
+import { MapLogo } from "./lobbying-diagram";
 import styles from "./lobbying-map.module.css";
 
+export type Selection = {
+  node?: Entity; second?: Entity; detail?: Entity; quarter?: number;
+  all?: boolean; page?: number; list?: number;
+};
+export type Navigate = (selection: Selection, focus?: "panel" | "plot" | "back") => void;
 type PanelProps = {
-  graph: Network;
-  ranking: Ranking;
-  quarter: number;
-  onSelect: (node?: Entity) => void;
+  graph: Network; hub: Entity; pair?: Comparison; quarter: number; ranking: Ranking;
+  view: View; go: Navigate;
 };
 
-export function MapRanking({ graph, ranking, onSelect, onSearch }: PanelProps & { onSearch: () => void }) {
-  const [query, setQuery] = useState("");
-  const [start, setStart] = useState(0);
-  const text = query.trim().toLowerCase();
-  const matches = text ? ranking.ordered.filter((node) =>
-    [node.name, node.shortName].some((name) => name.toLowerCase().includes(text))
-    || (node.kind === "company" && node.links.some((link) =>
-      link.reports.some((report) => report.client.toLowerCase().includes(text))))
-  ) : ranking.firms;
-  const limit = 8;
-  const first = start >= matches.length ? 0 : start;
-  const maximum = ranking.leaders.length ? ranking.count(ranking.leaders[0]) : 1;
-  function search(value: string) {
-    setStart(0);
-    setQuery(value);
-    onSearch();
-  }
+export function plural(n: number, noun: string) {
+  return n + " " + noun + (n === 1 ? "" : "s");
+}
 
+function FirmStory({ graph, hub, quarter, ranking, view, go }: PanelProps) {
+  const n = ranking.count(hub);
+  const leaders = ranking.leaders;
+  const countBefore = (node: Entity) => node.links.filter((l) => l.shared & maskFor(quarter - 1)).length;
+  const leading = leaders.includes(hub);
+  let title = leading && leaders.length === 1 ? `${hub.shortName} leads with ${n}`
+    : leading ? `${leaders.length} firms tied at ${n}` : `${hub.shortName} · ${plural(n, "shared client")}`;
+  let text = `${n} of ${view.entries.length} clients had another firm reporting in the same quarter.`;
+  let firm = hub;
+  let target = [...view.entries].sort((a, b) => b.peers.length - a.peers.length)[0]?.node;
+  const former = quarter > 0 && leading && leaders.length === 1 && n === countBefore(hub)
+    ? [...graph.nodes.values()].find((e) => e.kind === "firm" && countBefore(e) === n && ranking.count(e) === n - 1 &&
+      e.links.some((l) => (l.shared & maskFor(quarter - 1)) && !ranking.shared(l) && ranking.reported(l)))
+    : undefined;
+  const sole = view.sole.find((entry) => entry.wasShared);
+  const addition = view.shared.find((entry) => !entry.wasShared);
+  if (former) {
+    const link = former.links.find((l) => (l.shared & maskFor(quarter - 1)) && !ranking.shared(l) && ranking.reported(l))!;
+    firm = former;
+    target = graph.other(former, link);
+    title = `Why ${hub.shortName} leads`;
+    const previous = target.links.filter((l) => presence(l) & maskFor(quarter - 1)).length;
+    text = `${hub.shortName} held at ${n}. ${firm.shortName} fell to ${n - 1} as ${target.shortName} went from ${previous} reporting firms to one.`;
+  } else if (sole) {
+    target = sole.node;
+    text = `${hub.shortName} still reported for ${target.shortName}. No second firm reported this quarter, so the client no longer counts as shared.`;
+  } else if (quarter > 0 && addition) {
+    target = addition.node;
+    text = `${target.shortName} joined ${hub.shortName}’s shared clients this quarter. ${addition.peers[0].shortName} also reported for ${target.shortName}.`;
+  } else if (view.entries.length === 0) {
+    text = "No matching reports for this firm in this quarter. Choose All 4 to see its filing history.";
+  } else if (quarter === -1) {
+    const recurring = view.shared.filter((e) => times(e.link.shared).length === 4);
+    if (recurring.length) {
+      target = recurring[0].node;
+      text = `${recurring.length} of ${hub.shortName}’s ${n} shared clients had overlap in every quarter, including ${target.shortName}.`;
+    }
+  } else if (n) {
+    const others = target.links.filter(ranking.reported).length - 1;
+    text = `${target.shortName} was one of ${hub.shortName}’s ${n} shared clients. ${plural(others, "other firm")} also reported for ${target.shortName}.`;
+  }
   return (
-    <>
-      <div className={styles.search}>
-        <Search size={17} aria-hidden />
-        <input type="search" aria-label="Search firms and companies" placeholder="Search firms and companies"
-          value={query} onChange={(e) => search(e.target.value)}
-          onKeyDown={(event) => { if (event.key === "Enter" && text && matches.length) onSelect(matches[0]); }} />
-        {query && <button aria-label="Clear search" onClick={() => search("")}><X size={17} /></button>}
-      </div>
-      <div className={styles.listHeading}>
-        <h2>{text ? `${matches.length} result${matches.length === 1 ? "" : "s"}` : "Lobbying firms"}</h2>
-        <span>{text ? "Shared connections" : "Shared clients"}</span>
-      </div>
-      {matches.length === 0 && <p className="py-5 text-sm text-muted-foreground">
-        {text ? "No matching firms or companies in these four quarters." : "No clients shared in this period."}
-      </p>}
-      <ol>
-        {matches.slice(first, first + limit).map((node) => {
-          const n = ranking.count(node);
-          const company = node.kind === "company";
-          const rank = ranking.firms.findIndex((firm) => ranking.count(firm) === n) + 1;
-          return (
-            <li key={node.id}>
-              <button onClick={() => onSelect(node)} title={node.name}
-                className={styles.rank} data-leading={ranking.leaders.includes(node)}>
-                {text ? <span>{company ? <MapLogo node={node} /> : <span className={styles.firmKey} />}</span>
-                  : <span className="text-sm text-muted-foreground">{rank}</span>}
-                <span className="min-w-0 flex-1 text-left font-semibold wrap-anywhere">{node.shortName}
-                  {text && <small className="block text-xs font-normal text-muted-foreground">{company ? "Tech client" : "Lobbying firm"}</small>}
-                </span>
-                {!text && <span className={styles.meter}><span style={{ width: `${n / maximum * 100}%` }} /></span>}
-                <b>{n}</b>
-              </button>
-            </li>
-          );
-        })}
-      </ol>
-      {matches.length > limit && <div className={styles.paging}>
-        <span aria-live="polite">{first + 1}–{Math.min(matches.length, first + limit)} of {matches.length} {text ? "results" : "firms"}</span>
-        <button aria-label="Previous results" disabled={!first} onClick={() => setStart(first - limit)}><ChevronLeft size={18} /></button>
-        <button aria-label="Next results" disabled={first + limit >= matches.length} onClick={() => setStart(first + limit)}><ChevronRight size={18} /></button>
-      </div>}
-      {!text && <span className="sr-only">Search all {graph.nodes.size} firms and companies, including those without shared clients.</span>}
-    </>
+    <div className={styles.story}>
+      <h3>{title}</h3><p>{text}</p>
+      {target && <button onClick={() => go({ node: firm, detail: target }, "panel")}>Trace {target.shortName} →</button>}
+    </div>
   );
 }
 
-export function MapDetails({ graph, ranking, quarter, onSelect, node, visible }: PanelProps & { node: Entity; visible: MapLink[] }) {
-  const [more, setMore] = useState(false);
-  const firm = node.kind === "firm";
-  const { periods } = graph.data;
-  const period = periods[quarter] ?? periods[3];
-  const href = withQuery(`/${firm ? "firms" : "companies"}/${node.slug}`, {
-    scope: "tech-company", chamber: "congress", period: period.id,
-    window: quarter < 0 ? "trailing4" : "quarter", tab: firm ? undefined : "relationships",
-  });
-  const byName = (a: MapLink, b: MapLink) => graph.other(node, a).name.localeCompare(graph.other(node, b).name, "en");
-  const matches = node.links.filter(ranking.shared).sort((a, b) => Number(visible.includes(b)) - Number(visible.includes(a)) || byName(a, b));
-  const others = node.links.filter((l) => !ranking.shared(l))
-    .sort((a, b) => Number(ranking.reported(b)) - Number(ranking.reported(a)) || byName(a, b));
+function PairStory({ graph, pair, quarter, ranking, go }: PanelProps & { pair: Comparison }) {
+  const { left, right, at, common } = pair;
+  const both = at(quarter);
+  const newFirm = quarter > 0 && both.find(({ mask }) => !(mask & maskFor(quarter - 1)));
+  const missing = quarter > 0 && at(quarter - 1).find(({ mask }) => !(mask & maskFor(quarter)));
+  const summary = (node: Entity) => `${node.shortName} had ${plural(node.links.filter(ranking.reported).length, "reporting firm")}`;
+  return (
+    <div className={styles.story}>
+      <h3>{graph.data.periods[quarter]?.label ?? "All four quarters"} · {plural(both.length, "firm")} in common</h3>
+      <p>{summary(left)}. {summary(right)}.{" "}
+        {newFirm ? `${newFirm.node.shortName} reported for both this quarter after no overlap last quarter.`
+          : missing ? `${missing.node.shortName} reported for both last quarter, with no matching pair this quarter.`
+          : both.length ? `${both.map((e) => e.node.shortName).join(" and ")} reported for both.`
+          : "A match requires the same firm in the same quarter."}</p>
+      {both.length > 0 ? <button onClick={() => go({ node: left, second: right, detail: newFirm ? newFirm.node : both[0].node }, "panel")}>
+        See paired filings →
+      </button> : !!common.length && <button onClick={() => go({ node: left, second: right, quarter: -1 }, "plot")}>See matching quarters →</button>}
+    </div>
+  );
+}
 
-  function record(link: MapLink) {
-    const counterpart = graph.other(node, link);
-    const active = link.reports.filter((r) => quarter < 0 || r.quarter === quarter);
-    const history = quarter < 0 ? [] : link.reports.filter((r) => r.quarter !== quarter);
-    return (
-      <div className={styles.record} key={counterpart.id}>
-        <button onClick={() => onSelect(counterpart)} title={counterpart.name} aria-label={`Explore ${counterpart.shortName}`}>
-          {firm && <MapLogo node={counterpart} />}
-          {counterpart.shortName}
-        </button>
-        <details>
-          <summary aria-label={`Reports for ${counterpart.shortName}`}>
-            {active.length ? `${active.length} report${active.length === 1 ? "" : "s"}` : "Other quarters"} <ChevronDown size={14} />
-          </summary>
-          <div className={styles.filings}>
-            {!firm && <p className="font-semibold wrap-anywhere">{counterpart.name}</p>}
-            {[...active, ...history].map((report, i) => (
-              <div key={report.url} data-current={quarter === report.quarter}>
-                {i === active.length && active.length > 0 && <p className="mb-2 font-semibold">Other quarters</p>}
-                <div className="flex flex-wrap justify-between gap-x-1">
-                  <strong>{periods[report.quarter].label}</strong>
-                  <span>{link.shared & (1 << report.quarter) ? "Shared" : "No overlap"}</span>
-                </div>
-                <p className="wrap-anywhere">{report.client}</p>
-                <a href={report.url} target="_blank" rel="noreferrer">
-                  {report.posted ? `Filed ${formatDateShort(report.posted)}` : "Original filing"} <ArrowUpRight size={14} />
-                </a>
-              </div>
-            ))}
+export function MapRanking(props: PanelProps & { pairs: Comparison[]; list: number }) {
+  const { graph, hub, quarter, ranking, pair, pairs, list, go } = props;
+  const { periods } = graph.data;
+  const start = Math.max(0, Math.min(Math.ceil(ranking.firms.length / 5) - 1, list)) * 5;
+  const firms = ranking.firms.slice(start, start + 5);
+  if (!firms.includes(hub)) firms.push(hub);
+  const examples = pairs.slice();
+  const matchesPair = (e: Comparison) => pair && [pair.left, pair.right].every((n) => n === e.left || n === e.right);
+  if (pair && !examples.some(matchesPair)) examples.push(pair);
+  const matrix = pair ? examples.map((e) => ({
+    key: e.left.id + e.right.id, name: e.left.shortName + " + " + e.right.shortName,
+    current: matchesPair(e), values: periods.map((_, i) => e.at(i).length), total: e.common.length,
+    select: () => go({ node: e.left, second: e.right }),
+  })) : firms.map((firm) => ({
+    key: firm.id, name: firm.shortName, current: firm === hub,
+    values: periods.map((_, i) => firm.links.filter((l) => l.shared & maskFor(i)).length),
+    total: firm.links.filter((l) => l.shared).length,
+    select: () => go({ node: firm, list }),
+  }));
+  return (
+    <div className={styles.split}>
+      <div>
+        <h2>{pair ? "Firms in common" : "Shared tech clients"}</h2>
+        <div className={styles.matrix} data-total={quarter === -1}>
+          <div><span>{pair ? "Selected pairs" : "Leading firms"}</span>
+            {periods.map((p, q) => <span key={p.id} data-active={q === quarter} title={p.label}>{p.label.split(" ")[0]}</span>)}
+            {quarter === -1 && <span data-active>All</span>}
           </div>
-        </details>
+          {matrix.map((row) => (
+            <button key={row.key} aria-pressed={row.current} onClick={row.select}>
+              <span>{row.name}</span>
+              {row.values.map((n, i) => <span key={i} data-active={quarter === i}>
+                <span className="sr-only">{periods[i].label} </span>{n}
+              </span>)}
+              {quarter === -1 && <span data-active><span className="sr-only">All quarters </span>{row.total}</span>}
+            </button>
+          ))}
+        </div>
+        {!pair && ranking.firms.length > 5 && <div className={styles.paging}>
+          <span>{start + 1}–{Math.min(start + 5, ranking.firms.length)} of {ranking.firms.length} firms</span>
+          <button aria-label="Previous firms" disabled={!start} onClick={() => go({ node: hub, list: start / 5 - 1 })}><ChevronLeft size={17} /></button>
+          <button aria-label="Next firms" disabled={start + 5 >= ranking.firms.length} onClick={() => go({ node: hub, list: start / 5 + 1 })}><ChevronRight size={17} /></button>
+        </div>}
+      </div>
+      {pair ? <PairStory {...props} pair={pair} /> : <FirmStory {...props} />}
+    </div>
+  );
+}
+
+export function MapDetails({ graph, hub, pair, quarter, ranking, detail, go, back }: PanelProps & {
+  detail?: Entity; back: () => void;
+}) {
+  const { periods } = graph.data;
+  const node = detail ?? hub;
+  const company = node.kind === "company" ? node : hub.kind === "company" && !pair ? hub : undefined;
+  const period = periods[quarter] ?? periods[3];
+  const match = pair?.common.find((e) => e.node === node);
+  const anchor = pair ? node : company ?? node;
+  const primary = node === hub ? undefined : node.kind === "firm" ? node : hub;
+  const all = match?.links ?? anchor.links;
+  const active = all.filter(ranking.reported).sort((a, b) => {
+    const x = graph.other(anchor, a), y = graph.other(anchor, b);
+    return Number(y === primary) - Number(x === primary) || Number(ranking.shared(b)) - Number(ranking.shared(a)) || alphabetical(x, y);
+  });
+  const history = all.filter((l) => !ranking.reported(l));
+  const previous = quarter > 0 ? history.filter((l) => presence(l) & maskFor(quarter - 1)) : [];
+  const focus = detail && node !== hub && !pair ? node : undefined;
+  function reports(link: MapLink, mask: number) {
+    const other = graph.other(anchor, link);
+    const filings = link.reports.filter((r) => mask & maskFor(r.quarter));
+    if (!filings.length) return null;
+    return (
+      <div key={other.id} className={styles.record} data-primary={other === primary}>
+        <button title={other.name} onClick={() => go({ node: other }, "plot")}>
+          {other.kind === "company" && <MapLogo node={other} />}{other.shortName} →
+        </button>
+        {other.kind === "firm" && <small>{other.name}</small>}
+        {filings.map((r) => <a key={r.url} href={r.url} target="_blank" rel="noreferrer">
+          <span><strong>{periods[r.quarter].label} · LD-2</strong> <ArrowUpRight size={14} />
+            {r.posted && <small>Filed {formatDateShort(r.posted)}</small>}</span>
+          <small>{r.client}</small>
+        </a>)}
       </div>
     );
   }
+  const overlap = match ? match.mask & maskFor(quarter) : 0;
   return (
-    <section className={styles.details}>
-      <div className="flex items-center justify-between gap-2">
-        <button className="min-h-11 text-sm font-semibold text-primary hover:underline" onClick={() => onSelect()}>← All firms</button>
-        <Link className="inline-flex min-h-11 items-center text-sm font-semibold text-primary hover:underline" href={href}>
-          {firm ? "Firm" : "Company"} profile <ChevronRight size={15} />
-        </Link>
+    <div className={styles.details}>
+      <div className={styles.back}>
+        <button onClick={back} data-back>← {pair ? "Compare companies" : hub.kind === "company" && detail ? "All filings" : "Leading firms"}</button>
+        <Link href={profileUrl(node, period.id, quarter < 0)}>{node.kind === "company" ? "Company" : "Firm"} profile →</Link>
       </div>
-      <h2 className="font-heading mt-2 flex items-center gap-2 text-[23px] leading-tight font-extrabold">
-        {!firm && <MapLogo node={node} />}{node.shortName}
-      </h2>
-      {node.shortName !== node.name && <p className="mt-1 text-xs text-muted-foreground wrap-anywhere">{node.name}</p>}
-      <h3 className="mt-4 mb-2 text-sm font-semibold">
-        {firm ? "Shared clients" : "Firms with overlap"} · {matches.length}
-      </h3>
-      {matches.length ? matches.slice(0, more ? undefined : 6).map(record)
-        : <p className="mb-3 text-sm text-muted-foreground">No same-quarter overlap {quarter < 0 ? "in these four quarters" : "in " + period.label}.</p>}
-      {matches.length > 6 && <button className="min-h-11 text-sm font-semibold text-primary hover:underline"
-        aria-expanded={more} onClick={() => setMore(!more)}>{more ? "Show fewer" : `Show all ${matches.length}`}</button>}
-      {others.length > 0 && (
-        <details className={styles.history} open={!matches.length}>
-          <summary>Other reported work · {others.length}<ChevronDown size={15} /></summary>
-          <p className="mb-3 text-xs leading-5 text-muted-foreground">These relationships had no same-quarter overlap in the selected period. Expand a row for the full four-quarter history.</p>
-          {others.map(record)}
-        </details>
-      )}
-    </section>
+      <h2>{node.kind === "company" && <MapLogo node={node} />}{node.shortName}</h2>
+      {node.shortName !== node.name && <small>{node.name}</small>}
+      <p>{quarter < 0 ? "All four quarters" : period.label} · {pair ? plural(times(overlap).length, "matching quarter")
+        : plural(active.length, company ? "reporting firm" : "client")}</p>
+      {focus && <button className={styles.textLink} onClick={() => go({ node: focus }, "plot")}>Explore {focus.shortName} →</button>}
+      {!pair && company && active.length === 1 && <p className={styles.note}>Only {graph.other(company, active[0]).shortName} reported for {company.shortName}.
+        {previous.length > 0 && ` No matching report this quarter from ${previous.map((l) => graph.other(company, l).shortName).join(", ")}.`}</p>}
+      {!active.length && <p className={styles.note}>No matching filings in this quarter. Earlier or later reports may still be available.</p>}
+      {pair ? times(overlap).reverse().map((q) => <section key={q}>
+        <h3>{periods[q].label} · Both clients</h3>
+        {all.map((link) => reports(link, maskFor(q)))}
+      </section>) : active.map((link) => reports(link, maskFor(quarter)))}
+      {all.some((l) => presence(l) & ~(pair ? overlap : maskFor(quarter))) &&
+        <details><summary>Other {pair ? "filings" : "quarters"}</summary>
+          {pair && <p>These reports are outside the paired results above.</p>}
+          {all.map((link) => reports(link, ~(pair ? overlap : maskFor(quarter))))}
+        </details>}
+    </div>
   );
 }

@@ -28,7 +28,7 @@ const GROUPS = [
   {
     title: "Relationships",
     items: [
-      { href: "/research/lobbying-map", title: "Shared lobbying firms", text: "See which tech companies and venture firms used the same outside firms to lobby Congress." },
+      { href: "/research/lobbying-map", title: "The Lobbying Network", text: "Compare tech companies and venture firms to see which lobbying firms reported work for both in the same quarter." },
       { href: "/nonprofits", title: "Nonprofit funding", text: "See who funds nonprofits and explore their lobbying and political activity." },
       { href: "/network", title: "Follow the money", text: "Compare funding behind two PACs in the same race and explore the influence network." },
       { href: "/door", title: "Revolving door", text: "Track moves between government and the AI industry." },

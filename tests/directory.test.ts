@@ -67,6 +67,20 @@ describe("directory rankings and reporting windows", () => {
 });
 
 describe("outside firm totals", () => {
+  it("uses both party names when a self-report has a contradictory flag", () => {
+    const filters = firmFilters({ period: "2026-q3", chamber: "congress", scope: "tech-company", window: "quarter" });
+    for (const slug of ["virtualitics-inc", "zebra-technologies-corporation"]) {
+      assert.ok(!firmBySlug(slug, filters.scope, filters));
+    }
+    const skyline = firmBySlug("skyline-capitol-llc", filters.scope, filters);
+    assert.ok(skyline?.clients.some((row) => row.slug === "virtualitics"));
+    const wolf = firmBySlug("wolf-strategies", filters.scope, filters);
+    assert.ok(wolf?.clients.some((row) => row.slug === "collaboration-ai"));
+    assert.equal(wolf?.income, null);
+    const record = snapshot.filings.find((row) => row.registrantName === "VIRTUALITICS, INC.")!;
+    assert.equal(isOutsideFirmFiling({ ...record, clientName: "Virtualitics Inc", selfFiled: false }), false);
+  });
+
   it("preserves the all-period default and distinguishes omitted amounts from zero", () => {
     const filters = firmFilters({});
     assert.equal(filters.window, "all");
