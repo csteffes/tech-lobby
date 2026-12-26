@@ -16,9 +16,11 @@ const archivo = Archivo({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://lobbied.org"),
   title: "Lobbied",
-  description:
-    "Who is lobbying Congress on AI. Federal filings that mention AI and report contact with the House or Senate.",
+  description: "Explore the companies, bills and campaign money behind AI lobbying in Congress.",
+  openGraph: { siteName: "Lobbied", type: "website" },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {

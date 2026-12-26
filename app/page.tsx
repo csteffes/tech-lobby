@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { FilterSelect } from "@/components/filter-select";
@@ -10,9 +11,17 @@ import { formatCompactMoney, formatMoney, formatRankedMoney, formatSignedPct, SC
 import { scopeParam, withQuery } from "@/lib/query";
 import { buildHref, resolvePeriod, resolveScope, snapshot } from "@/lib/snapshot";
 
-export const metadata = {
-  title: "Who’s lobbying Congress on AI? · Lobbied",
-  description: "See which organizations reported lobbying Congress on AI, compare quarterly totals and read the original federal filings.",
+const headline = "Who’s lobbying Congress on AI?";
+
+export const metadata: Metadata = {
+  title: `${headline} · Lobbied`,
+  description: "See who lobbies Congress on AI, compare spending and read the original federal filings.",
+  openGraph: {
+    title: headline,
+    siteName: "Lobbied",
+    type: "website",
+    url: "/",
+  },
 };
 
 const groups = {
@@ -43,7 +52,7 @@ async function HomeContent({ searchParams }: Props) {
     <main className="page-shell pt-5 pb-2 sm:pt-9">
       <div className="flex flex-wrap items-center justify-between gap-3.5">
         <h1 className="font-heading text-[30px] leading-[1.08] font-extrabold min-[696px]:text-[clamp(28px,3.9vw,42px)]">
-          Who’s lobbying Congress on AI?
+          {headline}
         </h1>
         <div className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)] gap-2 max-[696px]:w-full">
           <FilterSelect
