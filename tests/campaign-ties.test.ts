@@ -58,10 +58,10 @@ describe("tech company ties on member profiles", () => {
     const original = structuredClone(ties);
     const { visible, rest } = campaignTiePreview(ties, 5);
     assert.deepEqual(visible.slice(0, 2).map(t => [t.company.slug, t.rank, t.amount]), [
-      ["openai", 7, 3500], ["anthropic", 7, 3500],
+      ["openai", 9, 3500], ["anthropic", 9, 3500],
     ]);
     assert.deepEqual(visible.slice(2), original.slice(0, 5));
-    assert.deepEqual(rest, original.slice(5, 6));
+    assert.deepEqual(rest, original.slice(5).filter(t => !["openai", "anthropic"].includes(t.company.slug)));
     assert.deepEqual(ties, original);
     assert.deepEqual(campaignTiePreview(ties).visible, [...visible, ...rest]);
     assert.deepEqual(campaignTiePreview([]), { visible: [], rest: [], hasPins: false });
@@ -92,9 +92,9 @@ describe("tech company ties on member profiles", () => {
   });
 
   it("uses the full recipient list, includes adjustments and keeps tied companies accessible", () => {
-    const smith = tiesFor("adam-smith");
-    assert.deepEqual(smith.map((tie) => tie.rank), [1, 2, 3, 4, 5, 5]);
-    assert.deepEqual(smith.slice(4).map((tie) => tie.company.slug), ["anthropic", "google"]);
+    const lujan = tiesFor("ben-ray-lujan");
+    assert.deepEqual(lujan.map((tie) => tie.rank), [1, 2, 2, 4, 5, 5]);
+    assert.deepEqual(lujan.slice(4).map((tie) => tie.company.slug), ["cisco-systems", "dell-technologies"]);
     const microsoft = tiesFor("dan-sullivan").find((tie) => tie.company.slug === "microsoft")!;
     assert.deepEqual([microsoft.pac, microsoft.personal, microsoft.amount], [10000, 400, 10400]);
     assert.ok(microsoft.gifts.some((gift) => gift.amount === -6600));

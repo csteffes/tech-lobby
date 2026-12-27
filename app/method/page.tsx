@@ -195,6 +195,16 @@ async function MethodContent({
             so adding the two categories would double count gifts.
           </p>
           <p>
+            We rank sitting members by contributions to their campaigns from affiliated PACs and tracked executives
+            who reported the company as their employer. We match House and Senate candidate IDs to the same member
+            and exclude PAC memo entries. Separately, we group{" "}
+            <a className="text-primary" href="https://www.fec.gov/campaign-finance-data/contributions-individuals-file-description/">itemized individual gifts</a>{" "}
+            by the employer listed on the filing. We count signed amounts on the recipient side only, using{" "}
+            <a className="text-primary" href="https://www.fec.gov/campaign-finance-data/candidate-committee-linkage-file-description/">FEC committee links</a>{" "}
+            to identify authorized campaign committees. Missing employer names, unmatched spellings and unitemized gifts
+            limit coverage. These records don’t establish company direction or influence over a member.
+          </p>
+          <p>
             A committee&apos;s summary total and the sum of its itemized records can differ. When they do, the
             committee page shows both. We cross-check Public First Action receipts with FEC Schedule A and identify transfers by the
             separate Public First super PAC using committee ID C00930503. Itemized receipts can include in-kind

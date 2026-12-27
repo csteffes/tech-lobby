@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import { CampaignMethod, cycle, MemberRow } from "@/app/people/campaign-ties";
+import { ContributionScope, EmployerRanking } from "@/components/employer-giving";
 import { SourceLink } from "@/components/ui-bits";
 import type { profileCampaignTies } from "@/lib/company-profile";
 import { legislatorById } from "@/lib/congress";
@@ -36,7 +37,7 @@ function OtherDisclosures({ records }: { records: Campaign["disclosures"] }) {
 }
 
 export function CongressTies({ campaign }: { campaign: Campaign }) {
-  const { entity, rows, disclosures } = campaign;
+  const { entity, rows, disclosures, employerCount } = campaign;
   const extra = rows.length - 5;
   const recipients = rows.map((row, index) => (
     <MemberRow key={row.member.id} row={row} peak={rows[0].selected.amount} compare={false}
@@ -46,15 +47,13 @@ export function CongressTies({ campaign }: { campaign: Campaign }) {
     <section className="min-w-0 text-sm tabular-nums not-first:border-t not-first:pt-4" aria-labelledby="congress-ties">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <h2 id="congress-ties" className="font-heading text-lg font-semibold tracking-tight">
-          {rows.length ? "Top congressional recipients" : "Congressional campaign ties"}
+          {rows.length ? "Top congressional recipients" : employerCount ? "Top recipients by reported employer" : "Congressional campaign ties"}
         </h2>
         <span className="text-xs text-muted-foreground">{cycle} election cycle · independent of lobbying filters</span>
       </div>
       {entity && rows.length ? <>
         <p className="mt-1 mb-3 leading-5 text-muted-foreground">
-          {entity.fec.length
-            ? "Sitting members ranked by campaign contributions from the company’s PAC and tracked executives."
-            : "Sitting members ranked by personal contributions from tracked executives. No company PAC is included."}
+          <ContributionScope entity={entity.slug} hasPac={!!entity.fec.length} />
           {" "}Select a member to see the FEC records.
         </p>
         <ol className="divide-y border-y">{recipients.slice(0, 5)}</ol>
@@ -69,13 +68,15 @@ export function CongressTies({ campaign }: { campaign: Campaign }) {
           </details>
         )}
         <CampaignMethod />
-      </> : (
+      </> : employerCount ? null : (
         <p className="mt-1 leading-5 text-muted-foreground">
           {entity
             ? "We found no matching contributions to sitting members’ campaigns in the PAC and executive records we track for this cycle."
             : "We don’t have recipient-level PAC or executive contribution records for this company."}
         </p>
       )}
+      {entity && <EmployerRanking entity={entity.slug} secondary={!!rows.length} />}
+      {entity?.slug === "spacex" && <EmployerRanking entity="xai" secondary />}
       <OtherDisclosures records={disclosures} />
     </section>
   );

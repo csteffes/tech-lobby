@@ -6,6 +6,7 @@ Keeps the categories the FEC keeps apart, apart:
   orgGifts       contributions made in an organization's own name (super PACs only, by law)
   execGifts      contributions of the named executives in data/executives.json
   employeeGifts  totals from individuals who listed a tracked company as employer
+  employerCampaigns  separate itemized individual receipts by employer and campaign
 
 Transfers between two tracked super PACs are reported separately and are never
 added to outside receipts, so the same dollar is counted once.
@@ -27,7 +28,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = Path(os.environ.get("FEC_CACHE", ROOT / ".cache" / "fec"))
 BASE = "https://www.fec.gov/files/bulk-downloads/2026/"
-FILES = ["cm26.zip", "cn26.zip", "webk26.zip", "pas226.zip", "oth26.zip", "indiv26.zip", "independent_expenditure_2026.csv"]
+FILES = ["cm26.zip", "cn26.zip", "ccl26.zip", "webk26.zip", "pas226.zip", "oth26.zip", "indiv26.zip", "independent_expenditure_2026.csv"]
 OUT = ROOT / "data" / "fec.json"
 
 # A contribution row is superseded when the same transaction is reported again in an amendment.
@@ -88,6 +89,35 @@ def committee_url(cid: str) -> str:
     return f"https://www.fec.gov/data/committee/{cid}/?cycle=2026"
 
 
+def authorized_campaigns(links):
+    """Use only principal/authorized House and Senate committees with one candidate."""
+    ids = defaultdict(set)
+    for candidate, _, cycle, committee, office, designation, *_ in links:
+        if (cycle == "2026" and office in ("H", "S") and candidate.startswith(office)
+                and designation in ("A", "P")):
+            ids[committee].add(candidate)
+    return {cid: next(iter(candidates)) for cid, candidates in ids.items() if len(candidates) == 1}
+
+
+def add_employer_receipt(receipts, campaigns, company, fields):
+    # Receipt side only. Exclude memos, conduit disbursements and joint fundraisers.
+    cid = fields[0]
+    if (cid not in campaigns or fields[5] not in ("15", "15E")
+            or fields[6] != "IND" or fields[18] == "X"):
+        return
+    day = iso(fields[13])
+    if not day or not "2025-01-01" <= day <= "2026-12-31":
+        return
+    # Aggregate without retaining individuals' identities, addresses or occupations.
+    key = (company, cid)
+    entry = receipts.setdefault(key, dict(entity=company, committeeId=cid, candidateId=campaigns[cid],
+                                          count=0, amount=0, last="", employers=set()))
+    entry["employers"].add(fields[11].strip())
+    entry["amount"] = round(entry["amount"] + number(fields[14]), 2)
+    entry["count"] += 1
+    entry["last"] = max(entry["last"], day)
+
+
 # One-based columns 13, 20 and 24 in the PAC and party summary file.
 # https://www.fec.gov/campaign-finance-data/pac-and-party-summary-file-description/
 def committee_summary(row):
@@ -108,7 +138,13 @@ def main() -> None:
     fec_owner = {cid: e for e in entities for cid in e["fec"]}
     super_pacs = {cid: e for cid, e in fec_owner.items() if e["type"] == "super-pac"}
     corp_pacs = {cid: e for cid, e in fec_owner.items() if e["type"] != "super-pac"}
-    companies = [(e, re.compile(e["match"], re.I)) for e in entities if e.get("match")]
+    # An individual's employer alias is not sufficient to attribute a gift
+    # made in an organization's own name.
+    organizations = [(e, re.compile(e["match"], re.I)) for e in entities if e.get("match")]
+    companies = [(e, re.compile(e.get("employerMatch") or e["match"], re.I))
+                 for e in entities if e.get("employerMatch") or e.get("match")]
+    campaigns = authorized_campaigns(rows("ccl26.zip"))
+    employer_receipts = {}
     committee_ids = set(fec_owner)
 
     committees = {p[0]: {"name": p[1], "type": p[9], "party": p[10], "candidate": p[14]} for p in rows("cm26.zip")}
@@ -188,7 +224,7 @@ def main() -> None:
     # Corporate PAC contributions to candidates
     pac_gifts = defaultdict(lambda: {"amount": 0.0, "count": 0, "last": None})
     for p in rows("pas226.zip"):
-        if p[0] in corp_pacs and p[5] == "24K" and p[16]:
+        if p[0] in corp_pacs and p[5] == "24K" and p[16] and p[19] != "X":
             item = pac_gifts[(p[0], p[16])]
             item["amount"] += number(p[14])
             item["count"] += 1
@@ -232,7 +268,7 @@ def main() -> None:
     executive_patterns = [
         (x, re.compile(x["match"], re.I), re.compile(x["employerMatch"], re.I)) for x in executives
     ]
-    employer_hint = re.compile("|".join(e["match"] for e, _ in companies), re.I)
+    employer_hint = re.compile("|".join(rx.pattern for _, rx in companies), re.I)
     exec_hint = re.compile("|".join(x["match"] for x in executives), re.I)
 
     super_receipts = []
@@ -263,8 +299,8 @@ def main() -> None:
         if entity_type in ("ORG", "CCM", "COM", "PAC") or entity_type == "":
             # A corporate PAC's own gifts are counted from its disbursements, not again here.
             own_pac = re.search(r"\bPAC\b|POLITICAL ACTION|SEPARATE SEGREGATED", name, re.I)
-            if amount >= 5000 and not memo and not own_pac and employer_hint.search(name):
-                owner = next((e for e, rx in companies if rx.search(name)), None)
+            if amount >= 5000 and not memo and not own_pac:
+                owner = next((e for e, rx in organizations if rx.search(name)), None)
                 if owner:
                     org_gifts.append(
                         {
@@ -283,9 +319,12 @@ def main() -> None:
         # Type 15E/24T memo lines and conduit totals repeat money already itemized elsewhere.
         if memo or kind in ("24T", "24I"):
             continue
+        matched_executive_orgs = None
         if exec_hint.search(name):
+            matched_executive_orgs = set()
             for person, name_rx, employer_rx in executive_patterns:
                 if name_rx.search(name) and employer_rx.search(f"{employer} {occupation}"):
+                    matched_executive_orgs.add(person["org"])
                     exec_gifts.append(
                         {
                             "person": person["slug"],
@@ -299,9 +338,11 @@ def main() -> None:
                             "sourceUrl": filing_url(image),
                         }
                     )
-        if employer and employer_hint.search(employer):
-            owner = next((e for e, rx in companies if rx.search(employer)), None)
+        if employer and employer_hint.search(employer.strip()):
+            owner = next((e for e, rx in companies if rx.search(employer.strip())), None)
             if owner:
+                if owner.get("employerMatch"):
+                    add_employer_receipt(employer_receipts, campaigns, owner["slug"], p)
                 info = committees.get(cid, {})
                 item = employee[owner["slug"]]
                 item["amount"] += amount
@@ -314,7 +355,7 @@ def main() -> None:
                     item["toCandidates"] += amount
                 else:
                     item["toPartyOther"] += amount
-                if any(name_rx.search(name) for _, name_rx, _ in executive_patterns):
+                if matched_executive_orgs and owner["slug"] in matched_executive_orgs:
                     item["namedExecutives"] = item.get("namedExecutives", 0.0) + amount
     print("individual rows read", seen)
 
@@ -410,6 +451,11 @@ def main() -> None:
         "orgGifts": sorted(org_gifts, key=lambda r: -r["amount"]),
         "executiveGifts": sorted(exec_gifts, key=lambda r: -r["amount"]),
         "employeeGifts": {k: {a: (round(b, 2) if isinstance(b, float) else b) for a, b in v.items()} for k, v in employee.items()},
+        "employerCampaigns": [
+            {**entry, "committeeName": committees[cid]["name"], "employers": sorted(entry["employers"])}
+            for (_, cid), entry in sorted(employer_receipts.items())
+            if entry["amount"] > 0 and cid in committees
+        ],
     }
     OUT.write_text(json.dumps(result, ensure_ascii=False, indent=0))
     print("wrote", OUT, {k: len(v) for k, v in result.items() if isinstance(v, (list, dict))})

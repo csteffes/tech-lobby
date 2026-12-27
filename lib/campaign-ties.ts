@@ -64,8 +64,9 @@ for (const gift of fec.executiveGifts) {
   });
 }
 
+const reportedEmployers = new Set(fec.employerCampaigns.map((item) => item.entity));
 export const campaignCompanies = entities.filter((e) => e.type === "company" &&
-  (e.fec.length || executives.some((officer) => officer.org === e.slug)))
+  (e.fec.length || reportedEmployers.has(e.slug) || executives.some((officer) => officer.org === e.slug)))
   .sort((a, b) => a.name.localeCompare(b.name, "en"));
 
 export function contributionSplit(tie: CompanyTie) {

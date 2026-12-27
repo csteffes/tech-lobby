@@ -128,7 +128,13 @@ const billData = billsJson as unknown as { retrievedAt: string; congress: number
 export const billsRetrievedAt = billData.retrievedAt;
 export const bills = billData.bills;
 export const votes = votesJson as unknown as Vote[];
-export const legislators = legislatorsJson as unknown as Legislator[];
+// The FEC's 2026 candidate master links both IDs to Friends of Alexandria
+// Ocasio-Cortez (C00639591). The congressional roster lists only the House ID.
+// https://www.fec.gov/files/bulk-downloads/2026/cn26.zip
+export const legislators = (legislatorsJson as unknown as Legislator[]).map((member) =>
+  member.id === "O000172" && member.fec.includes("H8NY15148") && !member.fec.includes("S8NY00413")
+    ? { ...member, fec: [...member.fec, "S8NY00413"] }
+    : member);
 export const migrations = migrationsJson as unknown as Migration[];
 export const versions = versionsJson as unknown as Record<string, VersionStep[]>;
 export const registerDocs = registerJson as unknown as RegisterDoc[];

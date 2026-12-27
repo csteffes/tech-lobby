@@ -81,6 +81,16 @@ export type ExecutiveGift = {
   date: string | null;
   sourceUrl: string;
 };
+export type EmployerReceipt = {
+  entity: string;
+  candidateId: string;
+  committeeId: string;
+  committeeName: string;
+  employers: string[];
+  amount: number;
+  count: number;
+  last: string;
+};
 export type EmployeeGifts = {
   amount: number;
   count: number;
@@ -115,6 +125,7 @@ type FecData = {
   orgGifts: OrgGift[];
   executiveGifts: ExecutiveGift[];
   employeeGifts: Record<string, EmployeeGifts>;
+  employerCampaigns: EmployerReceipt[];
 };
 
 export function employerName(value: string | null) {

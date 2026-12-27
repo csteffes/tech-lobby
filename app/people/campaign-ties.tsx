@@ -2,11 +2,13 @@ import Link from "next/link";
 import { ArrowUpRight, ChevronDown, Pin, X } from "lucide-react";
 import { CompanyLogo } from "@/components/company-logo";
 import { Portrait } from "@/components/dashboard";
+import { ContributionScope, EmployerRanking } from "@/components/employer-giving";
 import { FilterSelect } from "@/components/filter-select";
 import { PartyMark } from "@/components/party-mark";
 import { campaignCompanies, campaignRecipients, campaignTiePreview, type CompanyTie } from "@/lib/campaign-ties";
 import { priorityCompanySlugs } from "@/lib/company-priority";
 import { formatDay, seatLabel } from "@/lib/congress";
+import { employerRecipients } from "@/lib/employer-campaigns";
 import { employerName, entityName, fec, independentForCandidate } from "@/lib/fec";
 import { electionMoney } from "@/lib/nonprofit-election";
 import { withQuery } from "@/lib/query";
@@ -194,19 +196,25 @@ export function CampaignMethod() {
         <span className="inline-flex items-center gap-1 font-medium text-primary">How we rank <ChevronDown size={13} className="group-open/method:rotate-180" /></span>
       </summary>
       <p className="max-w-3xl">We match sitting members by FEC candidate ID across House and Senate campaigns. For each company, we add its affiliated PAC’s reported contributions and personal gifts from tracked executives whose filings list that employer. We include negative adjustments. Ties share a rank and appear alphabetically by surname.</p>
-      <p className="mt-2 max-w-3xl">Employer names identify affiliations only. We exclude employee totals without a recipient, party committees, lobbying fees and independent spending. Coverage is limited to sources Lobbied tracks. FEC records retrieved {formatDay(fec.retrievedAt)}. <Link href="/money" className="text-primary">Explore campaign money →</Link></p>
+      <p className="mt-2 max-w-3xl">We show individual giving by reported employer separately because it can include the same executive gifts. We exclude party committees, lobbying fees and independent spending from this ranking. FEC records retrieved {formatDay(fec.retrievedAt)}. <Link href="/money" className="text-primary">Explore campaign money →</Link></p>
     </details>
   );
 }
 
 export async function CampaignTies({ searchParams }: { searchParams: Promise<CampaignQuery> }) {
   const query = await searchParams;
-  const company = campaignCompanies.find((e) => e.slug === query.company);
+  const selected = query.company === "spacexsi" ? "xai" : query.company;
+  const company = campaignCompanies.find((e) => e.slug === selected);
+  const employer = company && employerRecipients(company.slug);
   const matches = company ? campaignRecipients(company.slug) : [];
   const expanded = query.ties === "all";
+  const hasReceipts = !!(employer?.count || employer?.other.length);
+  const description = !matches.length && hasReceipts ? "Personal contributions"
+    : matches.length >= 5 ? (expanded ? "Top five and ties" : "Top five campaigns")
+    : `${matches.length} matching campaign${matches.length === 1 ? "" : "s"}`;
   const prompt = { value: "", label: "More companies", href: "/people" };
   const options = campaignCompanies.filter(e => !featured.includes(e.slug))
-    .map(e => ({ value: e.slug, label: e.name, href: withQuery("/people", { company: e.slug }) }));
+    .map(e => ({ value: e.slug, label: e.name, href: withQuery("/people", { company: e.slug === "xai" ? "spacexsi" : e.slug }) }));
   return (
     <section className="border-y py-4" aria-label="Campaign ties by company">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -237,15 +245,15 @@ export async function CampaignTies({ searchParams }: { searchParams: Promise<Cam
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="font-heading flex items-center gap-2 text-lg font-bold">
               <CompanyLogo slug={company.logo ?? company.slug} name={company.name} />
-              {companyLabel(company.slug)} · {matches.length >= 5 ? (expanded ? "Top five and ties" : "Top five campaigns") :
-                `${matches.length} matching campaign${matches.length === 1 ? "" : "s"}`}
+              {companyLabel(company.slug)} · {description}
             </h3>
-            <Link href={`/companies/${company.logo ?? company.slug}?tab=money`} className="home-link">Company profile →</Link>
+            {company.slug === "xai"
+              ? <Link href="/companies/spacex?tab=money#spacexsi" className="home-link">SpaceX and SpaceXSI →</Link>
+              : <Link href={`/companies/${company.logo ?? company.slug}?tab=money`} className="home-link">Company profile →</Link>}
           </div>
           {matches.length ? <>
             <p className="mt-1 mb-3 text-sm leading-6 text-muted-foreground">
-              {company.fec.length ? "Ranked by contributions from the company’s PAC and tracked executives." :
-                "Ranked by personal contributions from tracked executives. No company PAC is included."}
+              <ContributionScope entity={company.slug} hasPac={!!company.fec.length} />
               {" "}Select a member to see the donors and compare other company ties.
             </p>
             <ol className="divide-y border-y">
@@ -258,8 +266,9 @@ export async function CampaignTies({ searchParams }: { searchParams: Promise<Cam
               href={withQuery("/people", { company: company.slug, ties: expanded ? undefined : "all" })}>
               {expanded ? "Show only five" : `Show ${matches.length - 5} more tied at ${electionMoney(matches[4].selected.amount)}`}
             </Link>}
-          </> : <p className="mt-2 text-sm">No matching contributions to sitting members’ campaigns in this dataset. Other forms of political spending may exist.</p>}
-          <CampaignMethod />
+            <CampaignMethod />
+          </> : !hasReceipts && <p className="mt-2 text-sm">No matching contributions to sitting members’ campaigns in this dataset. Other forms of political spending may exist.</p>}
+          <EmployerRanking entity={company.slug} secondary={!!matches.length} />
         </div>
       )}
     </section>

@@ -1,6 +1,7 @@
 import { ChevronDown } from "lucide-react";
 import Link from "next/link";
 import { CompanyLogo } from "@/components/company-logo";
+import { MemberEmployers } from "@/components/employer-giving";
 import { SourceLink } from "@/components/ui-bits";
 import { employeeSamples, interests } from "@/lib/bill-tie-sources";
 import { extraNames } from "@/lib/bill-ties";
@@ -146,6 +147,7 @@ export function MemberCompanyTies({ member, ties }: { member: Legislator; ties: 
             "We don’t have a House or Senate candidate ID to match this member to FEC records."}
         </p>
       )}
+      <MemberEmployers memberId={member.id} />
       <AdditionalDisclosures memberId={member.id} />
     </section>
   );

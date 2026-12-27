@@ -294,7 +294,7 @@ function ProfileOverview({ company, campaign, history, policy, href }: {
             <Link href={href("filings")} scroll={false} className="hover:underline">
               {filings.length} matching {filings.length === 1 ? "filing" : "filings"} →
             </Link>
-            {!!campaign?.rows.length && <a className="hover:underline" href="#congress-ties">Congressional ties ↓</a>}
+            {!!(campaign?.rows.length || campaign?.employerCount) && <a className="hover:underline" href="#congress-ties">Congressional ties ↓</a>}
           </div>
           {history.allContactCount > filings.length && (
             <p className="text-xs leading-5 text-muted-foreground">

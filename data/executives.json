@@ -1,4 +1,5 @@
 [
+  {"slug": "kate-adams", "name": "Kate Adams", "org": "apple", "match": "^ADAMS, KATHERINE( L\\.?)?$", "employerMatch": "^APPLE(,? INC\\.?)? ATTORNEY$", "note": "Apple executive. Matched Katherine Adams on filings listing Apple as employer and attorney as occupation."},
   { "slug": "greg-brockman", "name": "Greg Brockman", "org": "openai", "match": "^BROCKMAN, (GREG|ANNA)", "employerMatch": "OPENAI|OPEN AI|INVESTOR|SELF|NOT EMPLOYED|RETIRED|HOMEMAKER|PRESIDENT", "note": "Includes gifts by Anna Brockman, his spouse." },
   { "slug": "sam-altman", "name": "Sam Altman", "org": "openai", "match": "^ALTMAN, SAM", "employerMatch": "OPENAI|OPEN AI|Y COMBINATOR|SELF|INVESTOR|CEO" },
   { "slug": "dario-amodei", "name": "Dario Amodei", "org": "anthropic", "match": "^AMODEI, DARIO", "employerMatch": "." },

@@ -2,6 +2,7 @@ import { employeeSamples, interests } from "@/lib/bill-tie-sources";
 import { campaignCompanies, campaignRecipients } from "@/lib/campaign-ties";
 import { comparableGrowthPct } from "@/lib/comparability";
 import { directoryFilters, directoryPeriods, hasReportedAmount, matchesChamber, type DirectoryParams } from "@/lib/directory";
+import { employerRecipients } from "@/lib/employer-campaigns";
 import { isOrganization, objectivesFor, positionsFor } from "@/lib/evidence";
 import { isOutsideFirmFiling } from "@/lib/firms";
 import {
@@ -27,7 +28,8 @@ export function profileCampaignTies(company: CompanyProfile) {
     })),
     ...employeeSamples.filter(matches),
   ];
-  return { entity, rows, disclosures };
+  const employerCount = entity ? employerRecipients(entity.slug).count : 0;
+  return { entity, rows, disclosures, employerCount };
 }
 
 export function profileHistory(company: CompanyProfile, params: DirectoryParams) {
