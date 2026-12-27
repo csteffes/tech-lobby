@@ -52,6 +52,38 @@ export function CompanyPin({ slug }: { slug: string }) {
   );
 }
 
+export function CompanyFilters({ selected, onChange }: {
+  selected: readonly string[];
+  onChange: (slugs: string[]) => void;
+}) {
+  return (
+    <div role="group" aria-label="Filter by company" className="grid grid-cols-[1fr_auto] items-center gap-x-3 sm:flex">
+      <span className="text-[13px] font-medium text-muted-foreground">Filter by company</span>
+      <div className="col-span-2 row-start-2 flex gap-1.5 sm:gap-2">
+        {priorityCompanies.map(({ slug, name }) => {
+          const active = selected.includes(slug);
+          return (
+            <button type="button" key={slug} aria-pressed={active}
+              onClick={() => onChange(active ? selected.filter(s => s !== slug) : [...selected, slug])}
+              className="inline-flex min-h-10 flex-auto items-center justify-center gap-1 rounded-md border px-1 text-xs font-medium hover:border-primary hover:text-primary aria-pressed:border-primary aria-pressed:bg-primary/5 aria-pressed:text-primary sm:flex-none sm:gap-1.5 sm:pr-3 sm:pl-1.5 sm:text-sm">
+              <CompanyLogo slug={slug} name={name} className="size-5 sm:size-7" />
+              {name}
+            </button>
+          );
+        })}
+      </div>
+      <div className="flex gap-3 text-[13px] font-medium text-primary">
+        {selected.length < priorityCompanySlugs.length && (
+          <button type="button" className="min-h-10 hover:underline" onClick={() => onChange([...priorityCompanySlugs])}>All three</button>
+        )}
+        {selected.length > 0 && (
+          <button type="button" aria-label="Clear company filters" className="min-h-10 hover:underline" onClick={() => onChange([])}>Clear</button>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export function CompanyShortcuts({ filters, available, onClose }: {
   filters: DirectoryParams;
   available?: readonly { slug: string }[];

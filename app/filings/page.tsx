@@ -61,6 +61,7 @@ async function FilingsContent({ searchParams }: Props) {
         }))} />
       </div>
       <FilingSearch
+        companyFilters={scope !== "tech-association"}
         filings={filings} view={{ scope, chamber }} periodLabels={periods.length > 1 ? labels : undefined}
         emptyLabel="No AI filings matched these filters."
       />

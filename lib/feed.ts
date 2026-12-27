@@ -579,15 +579,18 @@ export function publicRow(item: FeedItem, keys: string[] = []): FeedRow {
 }
 
 export const PAGE_SIZE = 15;
-export function feedPage({ q = "", kind = "", following, offset = 0 }: {
-  q?: string; kind?: string; following?: string[]; offset?: number;
+export function feedPage({ q = "", kind = "", following, companies = [], offset = 0 }: {
+  q?: string; kind?: string; following?: string[]; companies?: readonly string[]; offset?: number;
 } = {}): FeedResults {
   const items = following ? index().followed : feedItems();
   const keys = new Set(following);
+  const companyKeys = companies.map(slug => "org:" + slug);
+  const reasons = [...new Set([...keys, ...companyKeys])];
   const term = normalize(q);
   const results = items.filter((item) =>
     (!kind || item.kind === kind) &&
+    (!companyKeys.length || companyKeys.some(key => item.keys.includes(key))) &&
     (!following || item.keys.some((key) => keys.has(key))) &&
     (!term || searchText(item).includes(term)));
-  return { total: results.length, rows: results.slice(offset, offset + PAGE_SIZE).map((item) => publicRow(item, following)) };
+  return { total: results.length, rows: results.slice(offset, offset + PAGE_SIZE).map((item) => publicRow(item, reasons)) };
 }

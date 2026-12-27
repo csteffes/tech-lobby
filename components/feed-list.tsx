@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowUpRight, Search, Share2 } from "lucide-react";
 import { useEffect, useState } from "react";
+import { CompanyFilters } from "@/components/company-priority";
 import { FollowButton, useFollows } from "@/components/follow-button";
 import { feedDate, feedHref, feedKinds, kindLabel, type FeedCoverage, type FeedResults, type FeedRow, type FeedSource, type FeedTarget } from "@/lib/feed-display";
 import { followKey } from "@/lib/watchlist";
@@ -191,7 +192,8 @@ export function FeedList({ initial, coverage, watch = false }: {
   const [following, setFollowing] = useState(watch);
   const [q, setQuery] = useState("");
   const [kind, setKind] = useState("");
-  const query = JSON.stringify({ q: q.trim(), kind, following: following ? follows.map(followKey) : undefined });
+  const [companies, setCompanies] = useState<string[]>([]);
+  const query = JSON.stringify({ q: q.trim(), kind, companies, following: following ? follows.map(followKey) : undefined });
   return (
     <div className="mt-2">
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
@@ -214,11 +216,12 @@ export function FeedList({ initial, coverage, watch = false }: {
           </select>
         </div>
       </div>
-      {(kind || q) && <button type="button" className={action + " py-2"} onClick={() => { setQuery(""); setKind(""); }}>Clear filters</button>}
+      {!watch && <div className="sm:mt-3"><CompanyFilters selected={companies} onChange={setCompanies} /></div>}
+      {(kind || q) && <button type="button" className={action + " py-2"} onClick={() => { setQuery(""); setKind(""); setCompanies([]); }}>Clear filters</button>}
       {following && !follows.length ? (
         <p className="mt-2 border-t py-5 text-sm">Follow companies, bills or members to see their updates. <Link href="/watch" className={action}>Find suggestions →</Link></p>
       ) : (
-        <Results key={query} query={query} first={!following && !q.trim() && !kind ? initial : undefined} coverage={coverage} />
+        <Results key={query} query={query} first={!following && !q.trim() && !kind && !companies.length ? initial : undefined} coverage={coverage} />
       )}
     </div>
   );

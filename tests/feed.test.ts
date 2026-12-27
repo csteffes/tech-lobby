@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { GET } from "../app/feed.xml/route";
 import { POST } from "../app/feed/updates/route";
+import { priorityCompanySlugs } from "../lib/company-priority";
 import { bills, legislatorById, votes } from "../lib/congress";
 import { evidence } from "../lib/evidence";
 import { billClients } from "../lib/filing-bills";
@@ -82,6 +83,27 @@ describe("activity feed", () => {
     assert.equal(feedPage({ q: "6088" }).rows[0].id, "ev-trump-says-will-sign");
     assert.ok(feedPage({ q: "hr 8800", kind: "lobbying" }).total > 0);
   });
+  it("keeps the feed's order and shows shared updates once across company-filtered pages", () => {
+    assert.deepEqual(feedPage({ companies: [] }), feedPage());
+    for (const companies of [["nvidia"], ["openai"], ["anthropic"], ["openai", "anthropic"], priorityCompanySlugs]) {
+      const expected = all.filter(item => companies.some(slug => item.keys.includes("org:" + slug)));
+      const ids: string[] = [];
+      for (let offset = 0; offset < expected.length; offset += PAGE_SIZE) {
+        const page = feedPage({ companies, offset });
+        assert.equal(page.total, expected.length);
+        ids.push(...page.rows.map(row => row.id));
+      }
+      assert.deepEqual(ids, expected.map(item => item.id));
+    }
+  });
+  it("intersects company filters with search, type and followed items and explains related bills once", () => {
+    const filters = { companies: ["nvidia"], kind: "legislation", q: "S. 4784" };
+    const result = feedPage({ ...filters, following: ["org:nvidia"] });
+    const vote = result.rows.find(row => row.id === "ev-senate-cloture-fails-s4784");
+    assert.deepEqual(vote?.matched, ["A filing for NVIDIA mentions S. 4784"]);
+    assert.equal(feedPage({ ...filters, following: [] }).total, 0);
+    assert.equal(feedPage({ ...filters, kind: "campaign" }).total, 0);
+  });
   it("serves bounded, non-overlapping pages without shipping the search index or vote rosters", async () => {
     const first = feedPage();
     const request = (body: unknown) => POST(new Request("https://lobbied.org/feed/updates", {
@@ -98,6 +120,11 @@ describe("activity feed", () => {
     assert.equal((await request({ following: ["__proto__"] })).status, 400);
     assert.equal((await request({ offset: -1 })).status, 400);
     assert.equal((await request({ kind: "unknown" })).status, 400);
+    assert.equal((await request({ companies: "nvidia" })).status, 400);
+    assert.equal((await request({ companies: ["unknown"] })).status, 400);
+    const filtered = await request({ companies: ["openai"], kind: "lobbying" });
+    const expected = feedPage({ companies: ["openai"], kind: "lobbying" });
+    assert.equal((await filtered.json()).total, expected.total);
   });
   it("keeps complete source coverage and stable identifiers in RSS", async () => {
     const xml = await (await GET(new Request("https://lobbied.org/feed.xml"))).text();

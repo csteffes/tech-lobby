@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { CompanyIdentity, CompanyLogo } from "@/components/company-logo";
+import { CompanyFilters } from "@/components/company-priority";
 import { Input } from "@/components/ui/input";
 import { withQuery } from "@/lib/query";
 import type { Chamber, DirectoryScope } from "@/lib/directory";
@@ -28,16 +29,19 @@ export function FilingResults({
   view,
   filings,
   emptyLabel,
+  companyFilters = false,
   hideCompanyLink = false,
   periodLabels,
 }: {
   view: { scope: DirectoryScope; chamber: Chamber };
   filings: (Filing & { billKeywords: string; registrantLabel: string })[];
   emptyLabel: string;
+  companyFilters?: boolean;
   hideCompanyLink?: boolean;
   periodLabels?: Record<string, string>;
 }) {
   const [query, setQuery] = useState("");
+  const [companies, setCompanies] = useState<string[]>([]);
   const [limit, setLimit] = useState(40);
 
   const filtered = useMemo(() => {
@@ -45,6 +49,7 @@ export function FilingResults({
     const citation = billSearchKey(query);
     const title = billSearchText(needle);
     return filings.filter((filing) => {
+      if (companyFilters && companies.length && !companies.includes(filing.companySlug)) return false;
       if (!needle) return true;
       if (/^(?:hr|s|[hs](?:j|con)?res)\d+$/.test(citation)) {
         return filing.billKeywords.split(" ").includes(citation);
@@ -62,12 +67,18 @@ export function FilingResults({
         .toLowerCase();
       return haystack.includes(needle) || (title.length > 0 && billSearchText(filing.billKeywords).includes(title));
     });
-  }, [filings, query]);
+  }, [filings, query, companyFilters, companies]);
 
   const visible = filtered.slice(0, limit);
 
   return (
     <div className="space-y-3">
+      {companyFilters && (
+        <CompanyFilters selected={companies} onChange={(slugs) => {
+          setCompanies(slugs);
+          setLimit(40);
+        }} />
+      )}
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
         <Input
           value={query}
@@ -81,6 +92,7 @@ export function FilingResults({
         />
         <span role="status" className="text-sm text-muted-foreground">
           {filtered.length.toLocaleString("en-US")} {filtered.length === 1 ? "filing" : "filings"}
+          {companyFilters && filtered.length > 1 && " · Newest first"}
         </span>
       </div>
 
