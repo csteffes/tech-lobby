@@ -4,7 +4,7 @@ import { FilterSelect } from "@/components/filter-select";
 import { FirmsTable } from "@/components/firms-table";
 import { LobbyingMapLink } from "@/components/lobbying-map-preview";
 import { PageHeading } from "@/components/ui-bits";
-import { directoryPeriods, type DirectoryParams } from "@/lib/directory";
+import { directoryPeriods, withDirectoryDefaults, type DirectoryParams } from "@/lib/directory";
 import { firmFilters, firmsForScope } from "@/lib/firms";
 import { compareCompanyPriority } from "@/lib/company-priority";
 import { formatRankedMoney } from "@/lib/format";
@@ -28,7 +28,7 @@ export default function FirmsPage({ searchParams }: Props) {
 }
 
 async function FirmsContent({ searchParams }: Props) {
-  const filters = firmFilters(await searchParams);
+  const filters = firmFilters(withDirectoryDefaults(await searchParams));
   const { scope, period, window, chamber } = filters;
   const firms = firmsForScope(scope, filters);
   const periods = directoryPeriods(period, window);

@@ -1,11 +1,24 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { directoryFilters, directoryPeriods, directoryRows, matchesChamber } from "../lib/directory";
+import { directoryFilters, directoryPeriods, directoryRows, matchesChamber, withDirectoryDefaults } from "../lib/directory";
 import { firmBySlug, firmFilters, firmsForScope, filingsForFirm, isOutsideFirmFiling } from "../lib/firms";
 import { snapshot, totalFor } from "../lib/snapshot";
 import { trendBoard } from "../lib/trends";
 
 describe("directory rankings and reporting windows", () => {
+  it("opens both listings on the last four reported quarters and preserves dated links", () => {
+    for (const resolve of [directoryFilters, firmFilters]) {
+      const { period, window } = resolve(withDirectoryDefaults({}));
+      assert.equal(window, "trailing4");
+      assert.deepEqual(directoryPeriods(period, window), snapshot.periods.slice(-4));
+      assert.equal(resolve(withDirectoryDefaults({ chamber: "house" })).window, "trailing4");
+      assert.equal(resolve(withDirectoryDefaults({ period: "2026-q2" })).window, "quarter");
+      assert.equal(resolve(withDirectoryDefaults({ window: "quarter" })).window, "quarter");
+      assert.equal(resolve(withDirectoryDefaults({ window: "all" })).window, "all");
+    }
+    assert.equal(directoryFilters(withDirectoryDefaults({ sort: "qoq-delta" })).sort, "qoq-delta");
+  });
+
   it("keeps rank before search and labels only chamber exceptions", () => {
     const rows = directoryRows(directoryFilters({ period: "2026-q3" }));
     assert.equal(rows.length, 221);

@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { CompaniesTable } from "@/components/companies-table";
 import { LoadingState } from "@/components/loading-state";
 import { PageHeading } from "@/components/ui-bits";
-import { directoryFilters, directoryPeriods, directoryRows, type DirectoryParams } from "@/lib/directory";
+import { directoryFilters, directoryPeriods, directoryRows, withDirectoryDefaults, type DirectoryParams } from "@/lib/directory";
 import { companyDashboard } from "@/lib/company-dashboard";
 import { withQuery } from "@/lib/query";
 import { snapshot } from "@/lib/snapshot";
@@ -24,7 +24,7 @@ export default function CompaniesPage({ searchParams }: Props) {
 }
 
 async function CompaniesContent({ searchParams }: Props) {
-  const filters = directoryFilters(await searchParams);
+  const filters = directoryFilters(withDirectoryDefaults(await searchParams));
   const { period, scope, chamber, window } = filters;
   const periods = directoryPeriods(period, window);
   const context = { period, scope, chamber, window: window === "quarter" ? undefined : window };

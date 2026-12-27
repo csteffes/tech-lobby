@@ -60,6 +60,14 @@ export type DirectoryParams = {
   sort?: string;
 };
 
+// Only directory listings default to four quarters. Existing links can select
+// a single quarter with just a period or a quarterly growth sort.
+export function withDirectoryDefaults(params: DirectoryParams): DirectoryParams {
+  if (params.period || params.window) return params;
+  if (params.sort === "qoq-delta" || params.sort === "yoy-pct" || params.sort === "growth-7q") return params;
+  return { ...params, window: "trailing4" };
+}
+
 export function directoryFilters(params: DirectoryParams) {
   const period = resolvePeriod(params.period);
   const scope: DirectoryScope = params.scope === "tech-association" ? params.scope : resolveScope(params.scope);

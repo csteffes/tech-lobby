@@ -37,6 +37,7 @@ export function CompaniesTable({
   const index = periods.findIndex((item) => item.id === period);
   const first = periods[0]?.label;
   const single = window === "quarter";
+  const defaultWindow = periods.length >= 4 ? "trailing4" : "quarter";
   const growth = sort === "growth-7q" || sort === "yoy-pct";
   const showChange = single && index > 0 && sort !== "filings";
   const changeLabel = sort === "growth-7q" ? `vs ${first}` : sort === "yoy-pct" ? "vs " + periods[index - 4]?.label : "vs " + periods[index - 1]?.label;
@@ -72,7 +73,7 @@ export function CompaniesTable({
   return (
     <section aria-label="Company rankings" aria-busy={pending} className="min-w-0 space-y-3">
       <DirectoryTools label="Filter and sort organizations"
-        count={[scope !== "tech-company", chamber !== "congress", window !== "quarter", sort !== "spend", index !== periods.length - 1].filter(Boolean).length}
+        count={[scope !== "tech-company", chamber !== "congress", window !== defaultWindow, sort !== "spend", index !== periods.length - 1].filter(Boolean).length}
         search={
         <Input
           type="search"
