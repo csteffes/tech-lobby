@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { parse, type Font } from "opentype.js";
 import sharp from "sharp";
-import { isProfileSection, type ShareCard } from "@/lib/share-card";
+import type { ShareCard } from "@/lib/share-card";
 
 const flagWidth = 99;
 
@@ -28,18 +28,13 @@ function text(font: Font, value: string, size: number, x: number, baseline: numb
   return `<path fill="${color}" d="${path.toPathData(2)}"/>`;
 }
 
-function wordmark(heading: Font, profile: boolean) {
-  if (profile) {
-    // Match the header's Archivo tracking and align the cap height with the flag.
-    const spacing = { letterSpacing: -1.2 / 22 };
-    const x = left + flagWidth + 18;
-    const dotX = x + heading.getAdvanceWidth("Lobbied", 70, spacing);
-    return text(heading, "Lobbied", 70, x, 125, "#fff", spacing)
-      + text(heading, ".", 70, dotX, 125, "#386eff", spacing);
-  }
-  const dotX = left + heading.getAdvanceWidth("Lobbied", 58, tracking) + 5;
-  return text(heading, "Lobbied", 58, left, 119)
-    + `<rect x="${dotX}" y="108" width="11" height="11" fill="#366bff"/>`;
+function wordmark(heading: Font) {
+  // Match the header's Archivo tracking and align the cap height with the flag.
+  const spacing = { letterSpacing: -1.2 / 22 };
+  const x = left + flagWidth + 18;
+  const dotX = x + heading.getAdvanceWidth("Lobbied", 70, spacing);
+  return text(heading, "Lobbied", 70, x, 125, "#fff", spacing)
+    + text(heading, ".", 70, dotX, 125, "#386eff", spacing);
 }
 
 // Fit complete names first. Long legislative titles use a word-boundary
@@ -101,7 +96,6 @@ async function logoFor(src?: string) {
 
 export async function renderShareImage(card: ShareCard) {
   const [{ art, flag, heading, body }, logo] = await Promise.all([loaded ??= assets(), logoFor(card.logo)]);
-  const profile = isProfileSection(card.section);
   const { lines, size, inset } = fitHeadline(heading, card.headline, Boolean(logo));
   const firstBaseline = 313 - (lines.length - 1) * size / 2 + size * 0.34;
   const detailX = left + (card.party ? 37 : 0);
@@ -114,7 +108,7 @@ export async function renderShareImage(card: ShareCard) {
       <stop offset=".69" stop-color="#010622" stop-opacity="0"/>
     </linearGradient></defs>
     <rect width="1200" height="630" fill="url(#ink)"/>
-    ${wordmark(heading, profile)}
+    ${wordmark(heading)}
     ${logo ? `<rect x="${left}" y="258" width="110" height="110" rx="23" fill="#fff"/>` : ""}
     ${lines.map((line, i) => text(heading, line, size, left + inset, firstBaseline + i * size)).join("")}
     ${card.party ? `<circle cx="${left + 10}" cy="${521 - detailSize * 0.32}" r="10" fill="${color}"/>` : ""}
@@ -123,7 +117,7 @@ export async function renderShareImage(card: ShareCard) {
   return sharp(art)
     .composite([
       { input: Buffer.from(overlay) },
-      ...(profile ? [{ input: flag, left, top: 74 }] : []),
+      { input: flag, left, top: 74 },
       ...(logo ? [{ input: logo, left: left + 13, top: 271 }] : []),
     ])
     .jpeg({ quality: 91, chromaSubsampling: "4:4:4" })

@@ -7,13 +7,10 @@ import { companySlugForEntity, evidence, issues, orgHref, positionedOrgs } from 
 
 const title = "Where AI companies disagree · Lobbied";
 const description = "Compare AI policy positions by question or organization. Read the statements, signed letters, testimony and reporting behind each comparison.";
-const images = [{ url: "/opengraph-image.jpg", width: 1200, height: 630, alt: "Lobbied and the U.S. Capitol dome" }];
 
 export const metadata: Metadata = {
   title,
   description,
-  openGraph: { title, description, images, siteName: "Lobbied", type: "website" },
-  twitter: { title, description, images, card: "summary_large_image" },
 };
 
 export default function ComparePage() {

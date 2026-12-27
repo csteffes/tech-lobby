@@ -4,6 +4,7 @@ import { test } from "node:test";
 import { parse } from "opentype.js";
 import sharp from "sharp";
 import { bills, legislators } from "../lib/congress";
+import { researchCard } from "../lib/research-card";
 import { snapshot } from "../lib/snapshot";
 import { shareCard, shareMetadata } from "../lib/share-card";
 import { fitHeadline, renderShareImage } from "../lib/share-image";
@@ -51,9 +52,20 @@ test("company disclosures, matching bill titles and former or at-large members s
   assert.notEqual(house.detail, senate.detail);
 });
 
-test("profile previews include the site flag and wordmark with or without a company logo", async () => {
-  for (const [section, slug] of [["companies", "openai"], ["companies", "amd"], ["bills", "s5981"], ["people", "jes-s-g-chuy-garcia"]]) {
-    const bytes = await renderShareImage(shareCard(section, slug)!);
+test("every custom card type includes the site flag and wordmark", async () => {
+  for (const [section, slug] of [
+    ["companies", "openai"], ["companies", "amd"], ["bills", "s5981"], ["people", "jes-s-g-chuy-garcia"],
+    ["firms", "invariant-llc"], ["nonprofits", "public-knowledge"], ["money", "leading-the-future"],
+    ["objectives", "nvidia-oppose-gain-ai"], ["timelines", "anthropic-export-controls"],
+    ["provisions", "ai-overwatch"], ["burdens", "overwatch-s6088"], ["feed", "ev-trump-says-will-sign"],
+  ]) {
+    const card = shareCard(section, slug) ?? researchCard(section, slug);
+    assert.ok(card, slug);
+    const meta = shareMetadata(card);
+    const [image] = meta.openGraph?.images as { url: string }[];
+    assert.equal(image.url, `/share/${section}/${slug}.jpg?v=2`);
+    assert.deepEqual(meta.twitter?.images, meta.openGraph?.images);
+    const bytes = await renderShareImage(card);
     const { width, height, format } = await sharp(bytes).metadata();
     assert.deepEqual([width, height, format], [1200, 630, "jpeg"]);
     assert.ok(bytes.length < 500_000);
@@ -66,6 +78,6 @@ test("profile previews include the site flag and wordmark with or without a comp
       if (x < 100 && header[i] > 140 && header[i + 1] < 80 && header[i + 2] < 100) red++;
       if (x > 110 && Math.min(header[i], header[i + 1], header[i + 2]) > 230) white++;
     }
-    assert.ok(red > 1000 && white > 3000, `Missing profile branding on ${slug}`);
+    assert.ok(red > 1000 && white > 3000, `Missing branding on ${slug}`);
   }
 });

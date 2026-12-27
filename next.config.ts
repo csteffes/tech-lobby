@@ -14,7 +14,10 @@ const nextConfig: NextConfig = {
       "lightspeed-management-company": "lightspeed",
       "lightspeed-venture-partners": "lightspeed",
     };
-    const previews = [{ source: "/feed/:id/opengraph-image", destination: "/share/feed/:id.jpg", permanent: false }];
+    const previews = [
+      { source: "/opengraph-image.jpg", destination: "/lobbied-home-v2.jpg", permanent: false },
+      { source: "/feed/:id/opengraph-image", destination: "/share/feed/:id.jpg?v=2", permanent: false },
+    ];
     return previews.concat(Object.entries(aliases).flatMap(([old, current]) => [
       { source: "/companies/" + old, destination: "/companies/" + current, permanent: true },
       { source: "/share/companies/" + old + ".jpg", destination: "/share/companies/" + current + ".jpg", permanent: true },

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Archivo, Public_Sans } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { sitePreview } from "@/lib/site-preview";
 import "./globals.css";
 
 const publicSans = Public_Sans({
@@ -19,8 +20,8 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://lobbied.org"),
   title: "Lobbied",
   description: "Explore the companies, bills and campaign money behind AI lobbying in Congress.",
-  openGraph: { siteName: "Lobbied", type: "website" },
-  twitter: { card: "summary_large_image" },
+  openGraph: { siteName: "Lobbied", type: "website", images: [sitePreview] },
+  twitter: { card: "summary_large_image", images: [sitePreview] },
 };
 
 export const viewport: Viewport = {
