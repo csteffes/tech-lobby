@@ -1,3 +1,4 @@
+import { compareCompanyPriority, priorityCompanies } from "./company-priority";
 import type { LobbyingMapData, MapFirm, MapLink } from "./lobbying-map-types";
 
 export type Entity = MapFirm & { kind: "firm" | "company"; id: string; links: MapLink[] };
@@ -41,6 +42,20 @@ export const maskFor = (quarter: number) => quarter < 0 ? 15 : 1 << quarter;
 export const presence = (link: MapLink) => link.reports.reduce((bits, r) => bits | (1 << r.quarter), 0);
 export const times = (bits: number) => [0, 1, 2, 3].filter((q) => bits & (1 << q));
 export const alphabetical = (a: Entity, b: Entity) => a.shortName.localeCompare(b.shortName, "en");
+
+export function featuredNetworkCompanies(graph: Network, ranking: Ranking) {
+  return priorityCompanies.flatMap(({ slug, name }) => {
+    const node = graph.nodes.get("company:" + slug);
+    // One link per outside firm, even if it filed in multiple quarters.
+    return node ? [{ node, name, firms: node.links.filter(ranking.reported).length }] : [];
+  });
+}
+
+// Only for the unfiltered search menus. Leave the source ranking intact.
+export function companySuggestions(a: Entity, b: Entity) {
+  return compareCompanyPriority(a.kind === "company" ? a.slug : "", b.kind === "company" ? b.slug : "");
+}
+
 export type Comparison = ReturnType<typeof compareCompanies>;
 
 // For a comparison, intersect *filings*, not shared-client flags. A firm

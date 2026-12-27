@@ -1,6 +1,6 @@
 import { useId, useRef, useState } from "react";
 import { ChevronDown, Search, X } from "lucide-react";
-import { alphabetical, type Entity, type Ranking } from "@/lib/lobbying-map-view";
+import { alphabetical, companySuggestions, type Entity, type Ranking } from "@/lib/lobbying-map-view";
 import { MapLogo } from "./lobbying-diagram";
 import styles from "./lobbying-map.module.css";
 
@@ -26,7 +26,8 @@ export function NetworkSearch({ ranking, value, exclude, label, onChoose, onOpen
     (!value || (node.kind === "company" && node !== exclude)) &&
     (!key || [node.name, node.slug, node.shortName, ...node.links.flatMap((link) =>
       node.kind === "firm" ? [] : link.reports.map((r) => r.client))].some((s) => normalize(s).includes(key))));
-  if (key || value) matches.sort((a, b) =>
+  if (!key) matches.sort((a, b) => companySuggestions(a, b) || (value ? alphabetical(a, b) : 0));
+  else matches.sort((a, b) =>
     Number(normalize(b.shortName).startsWith(key)) - Number(normalize(a.shortName).startsWith(key)) || alphabetical(a, b));
   const active = Math.min(index, Math.max(0, matches.length - 1));
   function choose(node: Entity) {

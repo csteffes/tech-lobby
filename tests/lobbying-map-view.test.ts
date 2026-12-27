@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { getLobbyingMap } from "../lib/lobbying-map";
-import { compareCompanies, mapView, networkChanges, networkFor, rankNetwork, suggestedPairs } from "../lib/lobbying-map-view";
+import { companySuggestions, compareCompanies, featuredNetworkCompanies, mapView, networkChanges, networkFor, rankNetwork, suggestedPairs } from "../lib/lobbying-map-view";
+import { snapshot } from "../lib/snapshot";
 
 const data = getLobbyingMap("2026-q3")!;
 const graph = networkFor(data);
@@ -9,6 +10,34 @@ const firm = (slug: string) => graph.nodes.get("firm:" + slug)!;
 const company = (slug: string) => graph.nodes.get("company:" + slug)!;
 
 describe("exploring The Lobbying Network", () => {
+  it("counts distinct reporting firms for shortcuts without changing shared-client ranks or the default hub", () => {
+    const slugs = ["nvidia", "openai", "anthropic"];
+    for (const { id } of snapshot.periods.slice(3)) {
+      const window = getLobbyingMap(id)!;
+      const network = networkFor(window);
+      for (const q of [-1, 0, 1, 2, 3]) {
+        const ranking = rankNetwork(network, q);
+        const before = [...ranking.ordered];
+        const firms = [...ranking.firms];
+        const leaders = [...ranking.leaders];
+        const featured = featuredNetworkCompanies(network, ranking);
+        const available = slugs.filter(slug => network.nodes.has("company:" + slug));
+        assert.deepEqual(featured.map(item => item.node.slug), available);
+        for (const item of featured) {
+          const reports = window.links.filter(link => link.company === item.node.slug &&
+            link.reports.some(r => q < 0 || q === r.quarter));
+          assert.equal(item.firms, new Set(reports.map(r => r.firm)).size);
+          assert.equal(item.firms, mapView(network, item.node, q, 1).entries.length);
+        }
+        const suggestions = [...ranking.ordered].sort(companySuggestions);
+        assert.deepEqual(suggestions.slice(0, available.length).map(node => node.slug), available);
+        assert.deepEqual(ranking.ordered, before);
+        assert.deepEqual(ranking.firms, firms);
+        assert.deepEqual(ranking.leaders, leaders);
+      }
+    }
+  });
+
   it("shows the complete leading firm's shared roster in every quarter and four-quarter view", () => {
     const results = [-1, 0, 1, 2, 3].map((q) => {
       const rank = rankNetwork(graph, q);

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { WeeklyBrief } from "@/components/weekly-brief";
+import { FeaturedCompanyStrip } from "@/components/company-priority";
 import { ExactValue } from "@/components/exact-value";
 import { HomeFilters } from "@/components/home-filters";
 import { HomeLeaderboard } from "@/components/home-leaderboard";
@@ -55,7 +56,7 @@ async function HomeContent({ searchParams }: Props) {
   if (scope === "tech-all") {
     redirect(withQuery("/companies", { period, scope, chamber: "congress" }));
   }
-  const { amount, prior, points, pct, count, positive, leaders, highlight } = quarterOverview(period, scope);
+  const { amount, prior, points, pct, count, positive, leaders, featured, highlight } = quarterOverview(period, scope);
   const context = { period, scope: scopeParam(scope), chamber: "congress" };
   const change = highlight?.delta;
   const hasChange = change != null && change !== 0 && highlight.pct !== null;
@@ -69,6 +70,11 @@ async function HomeContent({ searchParams }: Props) {
       <p className="mt-3 text-[13px] leading-relaxed text-muted-foreground sm:text-sm" aria-live="polite">
         {count.toLocaleString("en-US")} {groups[scope]} reported contact with Congress in filings that mention AI. {positive.toLocaleString("en-US")} reported positive totals.
       </p>
+      <FeaturedCompanyStrip caption="Rank · All-issue lobbying" companies={featured.map(({ slug, name, row }) => ({
+        slug, name, href: withQuery(`/companies/${slug}`, context),
+        detail: row?.reported ? `#${row.rank} · ${formatRankedMoney(row.amount)}` : row ? "No total" : "No matching filing",
+        title: row?.reported ? `${name} · Rank ${row.rank} of ${count} · ${formatMoney(row.amount)}` : undefined,
+      }))} />
       <div className="grid gap-5 py-[18px] min-[696px]:grid-cols-[1.45fr_1fr] min-[696px]:gap-x-[3%] min-[696px]:pt-6 min-[696px]:pb-5">
         <HomeLeaderboard rows={leaders} count={count} period={period} scope={scope} prior={prior} />
         <section aria-labelledby="total" className="flex min-w-0 flex-col border-t pt-[18px] min-[696px]:border-t-0 min-[696px]:border-l min-[696px]:pt-0 min-[696px]:pl-[6%] min-[831px]:pl-[8%]">

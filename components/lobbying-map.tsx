@@ -5,13 +5,14 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Check, ChevronLeft, ChevronRight, Link2, Maximize2, Minimize2, Pause, Play, Waves } from "lucide-react";
 import { FilterSelect } from "@/components/filter-select";
+import { FeaturedCompanyStrip } from "@/components/company-priority";
 import { LobbyingDiagram } from "@/components/lobbying-diagram";
 import { MapDetails, MapRanking, plural, type Navigate, type Selection } from "@/components/lobbying-map-panel";
 import { NetworkSearch } from "@/components/lobbying-map-search";
 import { NetworkChanges } from "@/components/lobbying-map-changes";
 import { NetworkResearch } from "@/components/network-research";
 import type { NetworkResearchData } from "@/lib/network-research-view";
-import { compareCompanies, mapView, networkFor, pageSize, profileUrl, rankNetwork, suggestedPairs, type Entity } from "@/lib/lobbying-map-view";
+import { compareCompanies, featuredNetworkCompanies, mapView, networkFor, pageSize, profileUrl, rankNetwork, suggestedPairs, type Entity } from "@/lib/lobbying-map-view";
 import type { LobbyingMapData, MapPeriod } from "@/lib/lobbying-map-types";
 import { withQuery } from "@/lib/query";
 import styles from "./lobbying-map.module.css";
@@ -180,7 +181,7 @@ export function LobbyingMap({ data, windows, research }: {
         }}>
         <div className={styles.tools}>
           <div role="group" aria-label="Explore overlaps" className={styles.modes}>
-            <button aria-pressed={!mode} onClick={() => go({})}>Leading firms</button>
+            <button aria-pressed={!mode && hub.kind === "firm"} onClick={() => go({})}>Leading firms</button>
             <button aria-pressed={mode} disabled={data.companies.length < 2}
               onClick={() => !mode && compareWith(hub.kind === "company" ? hub : undefined)}>Compare companies</button>
           </div>
@@ -198,6 +199,12 @@ export function LobbyingMap({ data, windows, research }: {
             ))}
           </div>
         </div>
+        {!pair && <FeaturedCompanyStrip caption="Reporting firms"
+          companies={featuredNetworkCompanies(graph, ranking).map(({ node, name, firms }) => ({
+            slug: node.slug, name, detail: firms ? plural(firms, "firm") : "No report",
+            selected: hub === node,
+            onSelect: () => hub === node ? go({}) : explore(node),
+          }))} />}
         <div className={styles.workspace}>
           <div ref={stage} tabIndex={-1} className={styles.stage} aria-label="Network graph">
             <div className={styles.toolbar}>
@@ -207,7 +214,8 @@ export function LobbyingMap({ data, windows, research }: {
                 <span>+</span>
                 <NetworkSearch ranking={ranking} label="Second company" value={second} exclude={hub} onOpen={() => setPlaying(false)}
                   onChoose={(node) => go({ node: hub, second: node }, "plot")} />
-              </div> : <NetworkSearch ranking={ranking} label="Search firms and companies" onOpen={() => setPlaying(false)} onChoose={explore} />}
+              </div> : <NetworkSearch key={selected?.id} ranking={ranking} label="Search firms and companies"
+                onOpen={() => setPlaying(false)} onChoose={explore} />}
               <div className={styles.icons}>
                 <button disabled={reduced} aria-label={drift && !reduced ? "Pause motion" : "Resume motion"}
                   title={reduced ? "Motion disabled by device settings" : drift ? "Pause motion" : "Resume motion"} onClick={() => setDrift(!drift)}>

@@ -6,6 +6,7 @@ import { HomeFilters } from "../components/home-filters";
 import { QuarterChart } from "../components/quarter-chart";
 import { periodsComparable } from "../lib/comparability";
 import { quarterOverview } from "../lib/developments";
+import { directoryFilters, directoryRows } from "../lib/directory";
 import { formatCompactMoney, formatRankedMoney, SCOPE_OPTIONS } from "../lib/format";
 import { companiesInScope, companyBySlug, snapshot, totalFor } from "../lib/snapshot";
 
@@ -41,6 +42,20 @@ describe("Homepage navigation", () => {
 });
 
 describe("Homepage rankings and highlights", () => {
+  it("looks up featured companies in the full ranking without promoting them into the top five", () => {
+    for (const scope of ["tech-company", "all"] as const) {
+      for (const { id: period } of snapshot.periods) {
+        const rows = directoryRows(directoryFilters({ period, scope }));
+        const { leaders, featured } = quarterOverview(period, scope);
+        assert.deepEqual(leaders, rows.slice(0, 5));
+        assert.deepEqual(featured.map(item => item.slug), ["nvidia", "openai", "anthropic"]);
+        for (const item of featured) {
+          assert.deepEqual(item.row, rows.find(row => row.slug === item.slug));
+        }
+      }
+    }
+  });
+
   it("matches the congressional totals and top five in every quarter and scope", () => {
     for (const { id: scope } of SCOPE_OPTIONS) {
       for (const { id } of snapshot.periods) {

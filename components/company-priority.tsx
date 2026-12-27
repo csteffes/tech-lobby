@@ -5,6 +5,44 @@ import { priorityCompanies, priorityCompanySlugs } from "@/lib/company-priority"
 import type { DirectoryParams } from "@/lib/directory";
 import { withQuery } from "@/lib/query";
 
+type FeaturedCompany = {
+  slug: string;
+  name: string;
+  detail: string;
+  title?: string;
+} & ({ href: string } | { selected: boolean; onSelect: () => void });
+
+/** Editorial shortcuts sit outside the ranked tables and graph. */
+export function FeaturedCompanyStrip({ caption, companies }: {
+  caption: string;
+  companies: FeaturedCompany[];
+}) {
+  if (!companies.length) return null;
+  const style = "grid min-w-0 grid-cols-[auto_auto] items-center justify-center gap-x-1 rounded-md py-2 text-left hover:bg-secondary hover:text-primary aria-pressed:bg-primary/10 aria-pressed:text-primary sm:gap-x-2";
+  return (
+    <div role="group" aria-label={`Featured companies · ${caption}`}
+      className="mt-3 rounded-lg border bg-secondary/40 p-1 sm:flex sm:items-center sm:gap-2 sm:pl-4">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-2 px-1.5 pt-1 text-xs sm:block sm:shrink-0 sm:px-0 sm:pt-0">
+        <span className="font-semibold sm:text-sm">Featured companies</span>
+        <span className="text-muted-foreground sm:block">{caption}</span>
+      </div>
+      <div className="grid min-w-0 flex-1 auto-cols-fr grid-flow-col gap-0.5">
+        {companies.map(company => {
+          const content = <>
+            <CompanyLogo slug={company.slug} name={company.name} className="size-5 min-[400px]:size-6 sm:row-span-2 sm:size-8" />
+            <span className="text-xs font-semibold min-[400px]:text-sm">{company.name}</span>
+            <span className="col-span-2 text-center text-xs text-muted-foreground tabular-nums sm:col-span-1 sm:text-left">{company.detail}</span>
+          </>;
+          return "href" in company
+            ? <Link key={company.slug} href={company.href} title={company.title} className={style}>{content}</Link>
+            : <button key={company.slug} type="button" aria-pressed={company.selected} onClick={company.onSelect}
+                className={style}>{content}</button>;
+        })}
+      </div>
+    </div>
+  );
+}
+
 export function CompanyPin({ slug }: { slug: string }) {
   if (!priorityCompanySlugs.includes(slug)) return null;
   return (

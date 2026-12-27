@@ -1,4 +1,5 @@
 import { growthPct } from "@/lib/comparability";
+import { priorityCompanies } from "@/lib/company-priority";
 import { directoryFilters, directoryRows, type DirectoryRow } from "@/lib/directory";
 import { previousPeriodId, snapshot, totalFor, type ScopeId } from "@/lib/snapshot";
 
@@ -24,6 +25,10 @@ export function quarterOverview(period: string, scope: ScopeId) {
     count: rows.length,
     positive: rows.filter(row => row.amount > 0).length,
     leaders: rows.slice(0, 5),
+    featured: priorityCompanies.map(company => ({
+      ...company,
+      row: rows.find(row => row.slug === company.slug),
+    })),
     highlight: mover ?? rows[0],
   };
 }
