@@ -2,18 +2,16 @@ import Link from "next/link";
 import { ExactValue } from "@/components/exact-value";
 import { CompanyLogo } from "@/components/company-logo";
 import { Delta } from "@/components/delta";
-import type { DirectoryRow } from "@/lib/directory";
-import { formatMoney, formatRankedMoney, type ScopeId } from "@/lib/format";
-import { scopeParam, withQuery } from "@/lib/query";
+import type { DirectoryParams, DirectoryRow } from "@/lib/directory";
+import { formatMoney, formatRankedMoney } from "@/lib/format";
+import { withQuery } from "@/lib/query";
 
-export function HomeLeaderboard({ rows, period, prior, scope, count }: {
+export function HomeLeaderboard({ rows, context, prior, count }: {
   rows: DirectoryRow[];
-  period: string;
+  context: DirectoryParams;
   prior: string | null;
-  scope: ScopeId;
   count: number;
 }) {
-  const params = { period, scope: scopeParam(scope) };
   return (
     <section className="min-w-0" aria-labelledby="leaders">
       <h2 id="leaders" className="home-heading">Top spenders</h2>
@@ -33,7 +31,7 @@ export function HomeLeaderboard({ rows, period, prior, scope, count }: {
               <th scope="row" className="text-left font-medium">
                 <Link
                   className="flex items-center gap-1.5 py-2 pr-1 wrap-anywhere underline-offset-3 hover:underline max-[366px]:text-xs sm:gap-2"
-                  href={withQuery(`/companies/${slug}`, { ...params, chamber: "congress" })}
+                  href={withQuery(`/companies/${slug}`, context)}
                 >
                   <CompanyLogo slug={slug} name={name} className="max-[366px]:hidden" />
                   {name}
@@ -45,7 +43,7 @@ export function HomeLeaderboard({ rows, period, prior, scope, count }: {
           ))}
         </tbody>
       </table>
-      <Link className="home-link" href={withQuery("/companies", params)}>
+      <Link className="home-link" href={withQuery("/companies", context)}>
         View all {count.toLocaleString("en-US")} organizations →
       </Link>
     </section>

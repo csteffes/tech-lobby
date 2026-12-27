@@ -16,7 +16,7 @@ import { formatCompactMoney, formatMoney, formatRankedMoney, formatSignedPct } f
 import { getLobbyingMap } from "@/lib/lobbying-map";
 import { scopeParam, withQuery } from "@/lib/query";
 import { siteShareMetadata } from "@/lib/site-preview";
-import { buildHref, periodLabel, resolvePeriod, resolveScope } from "@/lib/snapshot";
+import { periodLabel, resolvePeriod, resolveScope } from "@/lib/snapshot";
 
 const headline = "Who’s lobbying Congress on AI?";
 
@@ -31,7 +31,7 @@ const groups = {
   all: "organizations",
 };
 
-type Props = { searchParams: Promise<{ period?: string; scope?: string }> };
+type Props = { searchParams: Promise<{ period?: string; scope?: string; window?: string }> };
 
 export default function HomePage({ searchParams }: Props) {
   return (
@@ -43,14 +43,14 @@ export default function HomePage({ searchParams }: Props) {
 
 async function HomeContent({ searchParams }: Props) {
   const params = await searchParams;
-  const period = resolvePeriod(params.period);
   const scope = resolveScope(params.scope);
   // Saved links to the former third option still open that exact ranking.
   if (scope === "tech-all") {
-    redirect(withQuery("/companies", { period, scope, chamber: "congress" }));
+    redirect(withQuery("/companies", { period: resolvePeriod(params.period), scope, chamber: "congress" }));
   }
-  const { amount, prior, points, pct, count, positive, leaders, featured, highlight } = quarterOverview(period, scope);
-  const context = { period, scope: scopeParam(scope), chamber: "congress" };
+  const { period, window, range, amount, prior, points, pct, count, positive, leaders, featured, highlight } =
+    quarterOverview(params.period, scope, params.window);
+  const context = { period, scope: scopeParam(scope), chamber: "congress", window: window === "quarter" ? undefined : window };
   const change = highlight?.delta;
   const hasChange = change != null && change !== 0 && highlight.pct !== null;
   const map = scope === "tech-company" ? getLobbyingMap(period) : null;
@@ -59,7 +59,7 @@ async function HomeContent({ searchParams }: Props) {
       <h1 className="font-heading text-[30px] leading-[1.08] font-extrabold min-[696px]:text-[clamp(28px,3.9vw,42px)]">
         {headline}
       </h1>
-      <HomeFilters period={period} scope={scope} />
+      <HomeFilters period={period} scope={scope} rolling={window === "trailing4"} />
       <p className="mt-3 text-[13px] leading-relaxed text-muted-foreground sm:text-sm" aria-live="polite">
         {count.toLocaleString("en-US")} {groups[scope]} reported contact with Congress in filings that mention AI. {positive.toLocaleString("en-US")} reported positive totals.
       </p>
@@ -69,13 +69,14 @@ async function HomeContent({ searchParams }: Props) {
         title: row?.reported ? `${name} · Rank ${row.rank} of ${count} · ${formatMoney(row.amount)}` : undefined,
       }))} />
       <div className="grid gap-5 py-[18px] min-[696px]:grid-cols-[1.45fr_1fr] min-[696px]:gap-x-[3%] min-[696px]:pt-6 min-[696px]:pb-5">
-        <HomeLeaderboard rows={leaders} count={count} period={period} scope={scope} prior={prior} />
+        <HomeLeaderboard rows={leaders} count={count} context={context} prior={prior} />
         <section aria-labelledby="total" className="flex min-w-0 flex-col border-t pt-[18px] min-[696px]:border-t-0 min-[696px]:border-l min-[696px]:pt-0 min-[696px]:pl-[6%] min-[831px]:pl-[8%]">
           <h2 id="total" className="home-heading">All-issue lobbying</h2>
           <div className="mt-3 flex flex-wrap items-baseline gap-x-3.5 gap-y-1">
             <strong className="font-heading text-4xl leading-[1.08] font-extrabold tracking-[-0.055em] min-[831px]:text-[43px]">
               <ExactValue detail={formatMoney(amount)}>{formatCompactMoney(amount)}</ExactValue>
             </strong>
+            {range && <span className="text-[13px] text-muted-foreground">{range}</span>}
             {pct !== null && prior && <span className="text-[13px] text-muted-foreground">{formatSignedPct(pct)} vs {periodLabel(prior)}</span>}
           </div>
           <QuarterChart points={points} period={period} scope={scope} />
@@ -83,7 +84,7 @@ async function HomeContent({ searchParams }: Props) {
             Federal filings combine spending across all issues. They don’t break out AI spending.
           </p>
           <div className="mt-auto flex flex-wrap gap-4">
-            <Link className="home-link" href={buildHref("/method", { period, scope })}>How we count</Link>
+            <Link className="home-link" href={withQuery("/method", context)}>How we count</Link>
             <Link className="home-link" href={withQuery("/filings", context)}>View filings →</Link>
           </div>
         </section>
@@ -91,7 +92,7 @@ async function HomeContent({ searchParams }: Props) {
       {highlight && (
         <section aria-live="polite" className="flex flex-wrap items-baseline gap-x-6 gap-y-2 bg-[#f0f5ff] p-4 sm:px-5 sm:py-[17px]">
           <h2 className="text-xs font-semibold tracking-[0.04em] text-primary uppercase">
-            {hasChange ? `Change in Q${period.slice(-1)}` : prior ? "Top spender" : "First quarter tracked"}
+            {hasChange ? `Change in Q${period.slice(-1)}` : prior || range ? "Top spender" : "First quarter tracked"}
           </h2>
           <Link className="font-semibold tracking-[-0.01em] underline-offset-3 hover:underline" href={withQuery(`/companies/${highlight.slug}`, context)}>
             {hasChange

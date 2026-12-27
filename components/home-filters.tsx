@@ -1,5 +1,6 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Link from "next/link";
+import { scopeParam, withQuery } from "@/lib/query";
 import { buildHref, snapshot } from "@/lib/snapshot";
 
 const tabs = [
@@ -9,9 +10,16 @@ const tabs = [
 
 type HomeScope = (typeof tabs)[number]["scope"];
 
-export function HomeFilters({ period, scope }: { period: string; scope: HomeScope }) {
+export function HomeFilters({ period, scope, rolling = false }: { period: string; scope: HomeScope; rolling?: boolean }) {
   const { periods } = snapshot;
   const index = periods.findIndex(({ id }) => id === period);
+  const choice = "inline-flex min-h-10 items-center justify-center rounded-md px-2.5 hover:bg-secondary hover:text-primary aria-[current=page]:bg-primary/10 aria-[current=page]:text-primary";
+
+  function scopeHref(next: HomeScope) {
+    if (!rolling) return buildHref("/", { period, scope: next });
+    if (period === snapshot.latestPeriodId) return buildHref("/", { scope: next });
+    return withQuery("/", { period, scope: scopeParam(next), window: "trailing4" });
+  }
 
   function arrow(offset: -1 | 1) {
     const target = periods[index + offset];
@@ -37,11 +45,11 @@ export function HomeFilters({ period, scope }: { period: string; scope: HomeScop
 
   return (
     <div className="mt-3 flex flex-wrap items-center justify-between gap-x-2 border-b sm:mt-4">
-      <nav aria-label="Organizations" className="-mb-px flex gap-4 sm:gap-6">
+      <nav aria-label="Organizations" className="-mb-px flex gap-4 self-stretch max-[560px]:w-full max-[560px]:border-b sm:gap-6">
         {tabs.map((tab) => (
           <Link
             key={tab.scope}
-            href={buildHref("/", { period, scope: tab.scope })}
+            href={scopeHref(tab.scope)}
             scroll={false}
             aria-current={scope === tab.scope ? "page" : undefined}
             className="inline-flex min-h-11 min-w-11 items-center justify-center border-b-[3px] border-transparent pt-[3px] text-sm font-semibold text-muted-foreground hover:text-primary aria-[current=page]:border-primary aria-[current=page]:text-primary sm:text-base"
@@ -50,12 +58,19 @@ export function HomeFilters({ period, scope }: { period: string; scope: HomeScop
           </Link>
         ))}
       </nav>
-      <div role="group" aria-label="Reporting quarter" className="flex items-center text-sm font-semibold max-[359px]:order-first max-[359px]:basis-full sm:text-[15px]">
-        {arrow(-1)}
-        <span aria-live="polite" aria-atomic="true" className="min-w-[4.25rem] text-center">
-          {periods[index].label}
-        </span>
-        {arrow(1)}
+      <div role="group" aria-label="Reporting period" className="flex items-center gap-1 py-1 text-sm font-semibold max-[560px]:w-full max-[560px]:justify-between sm:text-[15px]">
+        {periods.length >= 4 && (
+          <Link href={buildHref("/", { scope })} scroll={false} aria-current={rolling ? "page" : undefined} className={choice}>
+            Last 4 quarters
+          </Link>
+        )}
+        <div className="flex items-center">
+          {arrow(-1)}
+          <Link href={buildHref("/", { period, scope })} scroll={false} aria-current={rolling ? undefined : "page"} className={choice}>
+            <span aria-live="polite" aria-atomic="true">{periods[index].label}</span>
+          </Link>
+          {arrow(1)}
+        </div>
       </div>
     </div>
   );

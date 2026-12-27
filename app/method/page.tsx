@@ -4,7 +4,7 @@ import { PageHeading } from "@/components/ui-bits";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { LoadingState } from "@/components/loading-state";
 import Link from "next/link";
-import { directoryFilters, directoryRows, type DirectoryParams } from "@/lib/directory";
+import { directoryFilters, directoryPeriods, directoryRows, type DirectoryParams } from "@/lib/directory";
 import { withQuery } from "@/lib/query";
 import { formatMoney, scopeLabel } from "@/lib/format";
 import { periodLabel, snapshot } from "@/lib/snapshot";
@@ -31,8 +31,10 @@ async function MethodContent({
 }: {
   searchParams: Promise<DirectoryParams>;
 }) {
-  const { period, scope } = directoryFilters(await searchParams);
-  const selection = { period, scope };
+  const { period, scope, window } = directoryFilters(await searchParams);
+  const selection = { period, scope, window: window === "quarter" ? undefined : window };
+  const periods = directoryPeriods(period, window);
+  const dates = periods.length > 1 ? `${periods[0].label} – ${periodLabel(period)}` : periodLabel(period);
   const totals = (chamber: "congress" | "any") => {
     const rows = directoryRows(directoryFilters({ ...selection, chamber }));
     return { count: rows.length, amount: rows.reduce((sum, row) => sum + row.amount, 0) };
@@ -50,7 +52,7 @@ async function MethodContent({
       <Card className="max-w-3xl">
         <CardHeader>
           <CardTitle>
-            {scope === "tech-association" ? "Tech trade groups" : scopeLabel(scope)} · {periodLabel(period)}
+            {scope === "tech-association" ? "Tech trade groups" : scopeLabel(scope)} · {dates}
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-3 text-sm leading-6 text-muted-foreground">

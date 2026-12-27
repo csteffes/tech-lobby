@@ -11,6 +11,22 @@ import { formatCompactMoney, formatRankedMoney, SCOPE_OPTIONS } from "../lib/for
 import { companiesInScope, companyBySlug, snapshot, totalFor } from "../lib/snapshot";
 
 describe("Homepage navigation", () => {
+  it("keeps the four-quarter selection across scopes and opens a single quarter from each bar", () => {
+    for (const scope of ["tech-company", "all"] as const) {
+      const { period, points, window } = quarterOverview(undefined, scope);
+      const controls = renderToStaticMarkup(createElement(HomeFilters, { period, scope, rolling: window === "trailing4" }));
+      assert.match(controls, /<a [^>]*aria-current="page"[^>]*>Last 4 quarters<\/a>/);
+      assert.ok(controls.includes('href="/">Tech</a>'));
+      assert.ok(controls.includes('href="/?scope=all">All organizations</a>'));
+      const chart = renderToStaticMarkup(createElement(QuarterChart, { points, period, scope }));
+      assert.equal(chart.match(/data-active=/g)?.length, 4);
+      assert.doesNotMatch(chart, /window=trailing4|aria-current="true"/);
+      for (const { id } of snapshot.periods) {
+        assert.ok(chart.includes(`href="/?period=${id}${scope === "all" ? "&amp;scope=all" : ""}"`));
+      }
+    }
+  });
+
   it("keeps both views on the same quarter and carries the selected view through every arrow and bar", () => {
     for (const scope of ["tech-company", "all"] as const) {
       const suffix = scope === "all" ? "&amp;scope=all" : "";
@@ -42,6 +58,32 @@ describe("Homepage navigation", () => {
 });
 
 describe("Homepage rankings and highlights", () => {
+  it("counts organizations once and reconciles four-quarter totals and rankings with Companies", () => {
+    for (const scope of ["tech-company", "all"] as const) {
+      const view = quarterOverview(undefined, scope);
+      const quarters = snapshot.periods.slice(-4);
+      const rows = directoryRows(directoryFilters({ scope, window: "trailing4" }));
+      assert.equal(view.window, "trailing4");
+      assert.equal(view.count, rows.length);
+      assert.equal(view.positive, rows.filter(row => row.amount > 0).length);
+      assert.deepEqual(view.leaders, rows.slice(0, 5));
+      for (const item of view.featured) assert.deepEqual(item.row, rows.find(row => row.slug === item.slug));
+      assert.deepEqual(view.points.filter(p => p.inRange).map(p => p.id), quarters.map(p => p.id));
+      const total = quarters.reduce((sum, p) => sum + totalFor("ai", p.id, scope)!.congressAmount, 0);
+      assert.ok(Math.abs(view.amount - total) < 0.01);
+      assert.equal(view.prior, null);
+      assert.equal(view.pct, null);
+      assert.equal(view.highlight.slug, rows[0].slug);
+    }
+  });
+
+  it("honors dated links and only uses complete four-quarter windows", () => {
+    assert.equal(quarterOverview("2026-q2", "all").window, "quarter");
+    assert.equal(quarterOverview(undefined, "all", "quarter").window, "quarter");
+    assert.equal(quarterOverview("2026-q2", "all", "trailing4").range, "Q3 2025 – Q2 2026");
+    assert.equal(quarterOverview("2025-q3", "all", "trailing4").window, "quarter");
+  });
+
   it("looks up featured companies in the full ranking without promoting them into the top five", () => {
     for (const scope of ["tech-company", "all"] as const) {
       for (const { id: period } of snapshot.periods) {
