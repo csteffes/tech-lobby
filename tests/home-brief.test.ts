@@ -14,6 +14,7 @@ test("the comparison uses the same quarter range as the two company disclosure l
   const html = renderToStaticMarkup(createElement(HomePage));
   assert.match(html, /Top tech spenders/);
   assert.match(html, /Federal lobbying, all issues/);
+  assert.ok(html.includes(`href="/trends?period=${ranking.filters.period}&amp;window=qoq&amp;chamber=congress&amp;scope=tech-company"`));
   assert.doesNotMatch(html, /Biggest increases|Also tracking|Tech PAC gifts|What changed this week/);
   for (const href of ["/companies?", "/trends?", "/feed", "/money/bill-sponsors", "/research/insights", "/research/lobbying-map"]) {
     assert.ok(html.includes('href="' + href));

@@ -108,7 +108,7 @@ export function HomeRanking({ ranking }: { ranking: Ranking }) {
       </p>
       <div className="mt-1 flex flex-wrap items-center gap-x-5">
         <Link className="home-link inline-flex min-h-10 items-center" href={withQuery("/companies", filters)}>All companies →</Link>
-        <Link className="home-link inline-flex min-h-10 items-center" href={withQuery("/trends", { ...filters, scope: "tech-company" })}>Spending trends →</Link>
+        <Link className="home-link inline-flex min-h-10 items-center" href={withQuery("/trends", { ...filters, scope: "tech-company", window: "qoq" })}>Spending trends →</Link>
       </div>
     </section>
   );
