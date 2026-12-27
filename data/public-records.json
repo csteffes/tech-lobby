@@ -11,7 +11,37 @@
    "contentType": "text/plain; charset=UTF-8"
   },
   "examined": 10067,
-  "matched": 176,
+  "reviewedFiles": {
+   "Nate-Favini-AI-RFI-2025": {
+    "url": "https://files.nitrd.gov/90-fr-9088/Nate-Favini-AI-RFI-2025.pdf",
+    "sha256": "28df129d318c272cf4045389d83bdc86478391f8df45fc3d6e6d52d37f346596",
+    "indexedName": "Pair Team",
+    "indexedSector": "Private sector",
+    "checkedAt": "2026-12-27"
+   },
+   "Nathan-Favini-AI-RFI-2025": {
+    "url": "https://files.nitrd.gov/90-fr-9088/Nathan-Favini-AI-RFI-2025.pdf",
+    "sha256": "6bef64705fc4151fa79ff23244eb8c76468f1ad737a21fe5d9f4681de4d75f9e",
+    "indexedName": "Pharmaceutical Research and Manufacturers of America",
+    "indexedSector": "Industry/professional/scientific association",
+    "checkedAt": "2026-12-27"
+   },
+   "PhRMA-AI-RFI-2025": {
+    "url": "https://files.nitrd.gov/90-fr-9088/PhRMA-AI-RFI-2025.pdf",
+    "sha256": "e0b2f16df80ecebd3c6d589513a638478ee7e8f06e848c4e764bed599c0db528",
+    "indexedName": "PhRMA",
+    "indexedSector": "Individual",
+    "checkedAt": "2026-12-27"
+   },
+   "AI-RFI-2025-1344": {
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1344.pdf",
+    "sha256": "216416c76bf4714364d36e79657e38136c3a31421e416ff48f0e9c14359c62e7",
+    "indexedName": "Wiley",
+    "indexedSector": "Individual",
+    "checkedAt": "2026-12-27"
+   }
+  },
+  "matched": 178,
   "records": [
    {
     "id": "1Day-Sooner-RFI-2025",
@@ -3941,10 +3971,10 @@
     "reviewed": null
    },
    {
-    "id": "Nathan-Favini-AI-RFI-2025",
-    "name": "Pharmaceutical Research and Manufacturers of America",
+    "id": "PhRMA-AI-RFI-2025",
+    "name": "Pharmaceutical Research and Manufacturers of America (PhRMA)",
     "sector": "Industry/professional/scientific association",
-    "url": "https://files.nitrd.gov/90-fr-9088/Nathan-Favini-AI-RFI-2025.pdf",
+    "url": "https://files.nitrd.gov/90-fr-9088/PhRMA-AI-RFI-2025.pdf",
     "reviewed": null
    },
    {
@@ -5198,6 +5228,13 @@
     "name": "Wichita State University",
     "sector": "Academia",
     "url": "https://files.nitrd.gov/90-fr-9088/Wichita-State-University-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1344",
+    "name": "Wiley",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1344.pdf",
     "reviewed": null
    },
    {

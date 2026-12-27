@@ -77,9 +77,19 @@ export default function PublicRecords({ searchParams }: { searchParams: Params }
       <h2 className="font-heading text-2xl font-bold">U.S. AI Action Plan</h2>
       <p className="max-w-3xl text-sm leading-6 text-muted-foreground">
         The <SourceLink href="https://www.nitrd.gov/coordination-areas/si/90-fr-9088-responses/">federal response index</SourceLink> lists {submissions.examined.toLocaleString("en-US")} submissions.
-        This directory includes the {submissions.records.length} classified as organizations. Names are shown as submitted. Only reviewed statements appear in Compare.
+        This directory includes {submissions.records.length} organization documents. Only reviewed statements appear in Compare.
         Checked {formatDay(submissions.source.checkedAt)}.
       </p>
+      <details className="text-sm leading-6 text-muted-foreground">
+        <summary className="cursor-pointer font-medium text-foreground">How we resolved conflicting agency labels</summary>
+        <p className="mt-2 max-w-3xl">We used the letters themselves to identify{" "}
+          <SourceLink href={submissions.reviewedFiles["PhRMA-AI-RFI-2025"].url}>PhRMA</SourceLink> and{" "}
+          <SourceLink href={submissions.reviewedFiles["AI-RFI-2025-1344"].url}>Wiley</SourceLink> as organizations.
+          The agency index classified both letters as individual responses. Its separate PhRMA listing linked to{" "}
+          <SourceLink href={submissions.reviewedFiles["Nathan-Favini-AI-RFI-2025"].url}>a copy with a cover letter</SourceLink> of{" "}
+          <SourceLink href={submissions.reviewedFiles["Nate-Favini-AI-RFI-2025"].url}>Pair Team’s response</SourceLink>.
+          We list that response once.</p>
+      </details>
       <Suspense fallback={<p>Loading submissions…</p>}><Results searchParams={searchParams} /></Suspense>
     </section>
     <section id="meetings" className="max-w-4xl scroll-mt-24 space-y-3">

@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "id": "d68bb9ca87b21bd60da2",
- "previous": "2080faa985a1cf89fc23",
- "assembledAt": "2026-12-27T03:10:27+00:00",
+ "id": "3e490bae5a4262d750da",
+ "previous": "d68bb9ca87b21bd60da2",
+ "assembledAt": "2026-12-27T03:18:46+00:00",
  "through": "2026-q3",
  "files": {
   "bill-catalog.json": "6d158e407cd55c55780f3f4892f87bbaafd6e88a4b696aa48307b3d61ecd8015",
@@ -46,7 +46,7 @@
   "nonprofit-election.json": "f6f9517b17ade28f819d786608c5f3a3106395d4b455ff51ac0aceb720812666",
   "nonprofit-gifts.json": "4a5d42c377a5c0b87ac790ab1ecbf3cfc43595d4be7607c64a684d78fb4cb9c6",
   "nonprofit-lobbying.json": "b9b87cfd802e514ecd74ba221718147c6430e2840f60d9ace87186503712eacc",
-  "public-records.json": "01b9b92fcd8cf40cb307b72cc1ad2091a242137c394333e1d93df326eca4c7da",
+  "public-records.json": "c12449b3777cbff9b3b3bf622505e92f9ff83b5477fc2bb9006c7362146cb28f",
   "quote-report.json": "862940e8a44bb98032c5157abf94350f2daa9d6f2f4f22672b0ce5197dac07be",
   "register-review.json": "ed7a88f70dbfc37a4ca3a91da6d7dc8d97ffd6665fd24669691cb69ba27250c5",
   "snapshot.json": "aeafb8fbf268ec276e282ab3cfac0f97236a1db71eb364e7103e8f2e7d3d79ae",
@@ -176,7 +176,7 @@
    "group": "records",
    "name": "AI Action Plan",
    "checked": "2026-12-27",
-   "count": 755,
+   "count": 756,
    "unit": "organization submissions"
   },
   {

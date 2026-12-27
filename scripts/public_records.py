@@ -24,6 +24,19 @@ GATES = "https://www.gatesfoundation.org/wp-json/gfo/v1/grants-report"
 CA = "https://www.sos.ca.gov/campaign-lobbying/helpful-resources/raw-data-campaign-finance-and-lobbying-activity"
 BILLS = "https://downloads.leginfo.legislature.ca.gov/"
 
+# Reviewed against the signatory and body, including the two versions of
+# Pair Team's submission. A changed PDF must be read again before reuse.
+SUBMISSION_REVIEW = {
+    "PhRMA-AI-RFI-2025": ("Pharmaceutical Research and Manufacturers of America (PhRMA)",
+        "Industry/professional/scientific association", "e0b2f16df80ecebd3c6d589513a638478ee7e8f06e848c4e764bed599c0db528"),
+    "AI-RFI-2025-1344": ("Wiley", "Private sector",
+        "216416c76bf4714364d36e79657e38136c3a31421e416ff48f0e9c14359c62e7"),
+    "Nate-Favini-AI-RFI-2025": ("Pair Team", "Private sector",
+        "28df129d318c272cf4045389d83bdc86478391f8df45fc3d6e6d52d37f346596"),
+    "Nathan-Favini-AI-RFI-2025": (None, None,
+        "6bef64705fc4151fa79ff23244eb8c76468f1ad737a21fe5d9f4681de4d75f9e"),
+}
+
 
 def key(name):
     return re.sub("[^a-z0-9]", "", name.lower().replace("&", " and "))
@@ -40,9 +53,21 @@ def submissions(offline):
         names[key(report["clientName"])].add(report["companySlug"])
     known = {s["url"].split("#")[0]: r["entity"] for r in read(DATA / "evidence.json")["positions"]
              for s in r["sources"] if s["url"].startswith("https://files.nitrd.gov/90-fr-9088/") and not r.get("review")}
-    results, leads, urls = {}, [], set()
+    results, leads, urls, verified = {}, [], set(), {}
     for r in rows:
         sector, rid, url = r["RespondentType"], r["DocumentID"], r["FileURL"]
+        name = r["Respondent"].strip()
+        if rid in SUBMISSION_REVIEW:
+            name, sector, expected = SUBMISSION_REVIEW[rid]
+            if url != f"https://files.nitrd.gov/90-fr-9088/{rid}.pdf" or rid in verified:
+                raise ValueError("Reviewed agency document identity changed")
+            raw_pdf, proof = fetch(url, offline=offline, cache=CACHE / "submissions")
+            if digest(raw_pdf) != expected:
+                raise ValueError(f"Review changed submission {rid}")
+            verified[rid] = dict(url=url, sha256=expected, indexedName=r["Respondent"],
+                                 indexedSector=r["RespondentType"], checkedAt=proof["checkedAt"])
+            if name is None:
+                continue
         if sector == "Individual":
             continue
         if sector not in ("Private sector", "Non-profit", "Industry/professional/scientific association",
@@ -52,16 +77,15 @@ def submissions(offline):
                 or url in urls or rid in results or not rid):
             raise ValueError("Invalid or duplicated submission")
         urls.add(url)
-        name = r["Respondent"].strip()
         obj = dict(id=rid, name=name, sector=sector, url=url, reviewed=known.get(url))
         results[rid] = obj
-        possible = names[key(name)]
+        possible = names["phrma" if rid == "PhRMA-AI-RFI-2025" else key(name)]
         if possible:
             leads.append({**obj, "candidates": sorted(possible)})
-    if len(results) < 600:
+    if len(results) < 600 or set(verified) != set(SUBMISSION_REVIEW):
         raise ValueError("Submission coverage loss")
     save(CACHE / "submission-review.json", leads)
-    return dict(source=meta, examined=len(rows), matched=sum(len(r["candidates"]) == 1 for r in leads),
+    return dict(source=meta, examined=len(rows), reviewedFiles=verified, matched=sum(len(r["candidates"]) == 1 for r in leads),
                 records=sorted(results.values(), key=lambda r: r["name"].casefold()))
 
 

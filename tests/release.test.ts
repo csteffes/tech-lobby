@@ -38,6 +38,10 @@ test("registration-only links retain evidence without reentering the rankings", 
 test("agency documents and annual tax records stay distinct from lobbying attribution", () => {
   assert.ok(sources.submissions.records.every(r => r.sector !== "Individual"));
   assert.equal(new Set(sources.submissions.records.map(r => r.id)).size, sources.submissions.records.length);
+  assert.equal(sources.submissions.records.find(r => r.name.includes("PhRMA"))?.id, "PhRMA-AI-RFI-2025");
+  assert.equal(sources.submissions.records.find(r => r.id === "AI-RFI-2025-1344")?.name, "Wiley");
+  assert.equal(sources.submissions.records.filter(r => r.name === "Pair Team").length, 1);
+  assert.ok(!sources.submissions.records.some(r => r.id === "Nathan-Favini-AI-RFI-2025"));
   assert.equal(sources.meetings.records.find(m => m.id === "813873")?.client.toLowerCase(), "nvidia");
   assert.equal(new Set(returns.records.map(r => r.ein)).size, 5);
   assert.equal(returns.records.find(r => r.objectId === "202533149349301903")?.ein, "522336690");
