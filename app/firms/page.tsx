@@ -6,6 +6,7 @@ import { LobbyingMapLink } from "@/components/lobbying-map-preview";
 import { PageHeading } from "@/components/ui-bits";
 import { directoryPeriods, type DirectoryParams } from "@/lib/directory";
 import { firmFilters, firmsForScope } from "@/lib/firms";
+import { compareCompanyPriority } from "@/lib/company-priority";
 import { formatRankedMoney } from "@/lib/format";
 import { withQuery } from "@/lib/query";
 import { periodLabel, snapshot } from "@/lib/snapshot";
@@ -75,7 +76,8 @@ async function FirmsContent({ searchParams }: Props) {
         filters={filters}
         end={end}
         firms={firms.map(({ name, slug, income, latestIncome, clientCount, filingCount, clients }) => ({
-          name, slug, income, latestIncome, clientCount, filingCount, clients: clients.map((client) => client.name),
+          name, slug, income, latestIncome, clientCount, filingCount,
+          clients: [...clients].sort((a, b) => compareCompanyPriority(a.slug, b.slug)).map(client => client.name),
         }))}
       />
     </main>

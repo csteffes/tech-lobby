@@ -199,7 +199,10 @@ function MoneyPanel({ company }: { company: CompanyProfile }) {
             <a href={pac.url} className="font-medium underline-offset-2 hover:underline" target="_blank" rel="noreferrer">
               {pac.name}
             </a>{" "}
-            raised {formatMoney(pac.receipts ?? 0)} and gave {formatMoney(pacGifts.reduce((s, g) => s + g.amount, 0))} to federal candidates in itemized gifts this cycle.
+            {pac.receipts == null ? "has no reported receipts total here" : `raised ${formatMoney(pac.receipts)}`} this cycle.
+            {pacGifts.length
+              ? ` Itemized gifts to federal candidates totaled ${formatMoney(pacGifts.reduce((s, g) => s + g.amount, 0))}.`
+              : " We found no matching itemized PAC gifts to federal candidates."}
           </p>
         ) : null}
         {employees ? (

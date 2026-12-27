@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { ArrowUpRight, ChevronDown, Pin, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, X } from "lucide-react";
 import { CompanyLogo } from "@/components/company-logo";
+import { CompanyPin } from "@/components/company-priority";
 import { Portrait } from "@/components/dashboard";
 import { ContributionScope, EmployerRanking } from "@/components/employer-giving";
 import { FilterSelect } from "@/components/filter-select";
@@ -23,15 +24,6 @@ const chevron = "mr-1 shrink-0 text-muted-foreground transition-transform motion
 
 function companyLabel(slug: string) {
   return slug === "nvidia" ? "NVIDIA" : entityName(slug);
-}
-
-export function CompanyPin({ slug }: { slug: string }) {
-  if (!featured.includes(slug)) return null;
-  return (
-    <span className="shrink-0 text-primary" title="Pinned by Lobbied">
-      <Pin size={13} aria-hidden /><span className="sr-only">Pinned by Lobbied</span>
-    </span>
-  );
 }
 
 function Evidence({ url, amount, label }: { url: string; amount: number; label: string }) {

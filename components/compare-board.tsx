@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { ArrowUpRight, Check, ChevronDown, Copy, Search, X } from "lucide-react";
 import styles from "@/app/compare/comparison.module.css";
 import { CompanyLogo } from "@/components/company-logo";
+import { compareCompanyPriority } from "@/lib/company-priority";
 import { Input } from "@/components/ui/input";
 import {
   comparisonState, positionDate, positionLabel, sourceType,
@@ -65,6 +66,7 @@ function OrganizationPicker({ orgs, selected }: { orgs: ComparisonOrg[]; selecte
   const [active, setActive] = useState(false);
   const needle = query.toLowerCase().trim();
   const matches = orgs.filter((o) => `${o.name} ${o.slug}`.toLowerCase().includes(needle));
+  if (!needle) matches.sort((a, b) => compareCompanyPriority(a.slug, b.slug));
   const toggle = (org: ComparisonOrg) => {
     const next = selected.includes(org) ? selected.filter((o) => o !== org) : [...selected, org];
     update({ orgs: next.map((o) => o.slug).join(",") });

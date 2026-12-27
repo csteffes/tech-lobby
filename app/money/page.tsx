@@ -1,12 +1,15 @@
 import { electionMoney } from "@/lib/nonprofit-election";
 import { ExactValue } from "@/components/exact-value";
 import Link from "next/link";
+import { FeaturedCompanies, moneyHref } from "./featured-companies";
 import { CompanyIdentity } from "@/components/company-logo";
+import { CompanyPin } from "@/components/company-priority";
 import { MoneyExplorer } from "@/components/money-explorer";
 import { PageHeading, SourceLink } from "@/components/ui-bits";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { formatDay, legislators } from "@/lib/congress";
+import { priorityCompanySlugs } from "@/lib/company-priority";
 import { companySlugForEntity } from "@/lib/evidence";
 import { employerName, entityName, executives, fec, networkTotals, seatLabel } from "@/lib/fec";
 import { formatCompactMoney, formatMoney, formatRankedMoney } from "@/lib/format";
@@ -51,7 +54,7 @@ export default function MoneyPage() {
   const employees = Object.entries(fec.employeeGifts)
     .map(([slug, item]) => ({ slug, ...item }))
     .sort((a, b) => b.amount - a.amount)
-    .slice(0, 15);
+    .filter((item, index) => index < 15 || priorityCompanySlugs.includes(item.slug));
   const pacTotals = Object.entries(
     fec.companyPacGifts.reduce<Record<string, number>>((acc, gift) => {
       acc[gift.entity] = (acc[gift.entity] ?? 0) + gift.amount;
@@ -61,12 +64,17 @@ export default function MoneyPage() {
 
   return (
     <main className="page-shell gap-6">
-      <PageHeading eyebrow={`FEC · 2025–26 cycle · ${formatDay(fec.retrievedAt)}`} title="Campaign money">
-        AI super PAC spending supports or opposes candidates. Campaigns don’t receive these payments.{" "}
-        <Link href="/network#funding" className="home-link whitespace-nowrap">Follow the money →</Link>
-      </PageHeading>
+      <PageHeading eyebrow={`FEC · 2025–26 cycle · ${formatDay(fec.retrievedAt)}`} title="Campaign money" />
+      <FeaturedCompanies pacTotals={new Map(pacTotals)} />
 
-      <MoneyExplorer rows={races} />
+      <div className="space-y-3">
+        <h2 className="font-heading text-xl font-bold">Independent spending</h2>
+        <p className="text-sm leading-6 text-muted-foreground">
+          AI super PACs spend money to support or oppose candidates. Campaigns don’t receive these payments.{" "}
+          <Link href="/network#funding" className="home-link whitespace-nowrap">Follow the money →</Link>
+        </p>
+        <MoneyExplorer rows={races} />
+      </div>
 
       <Card>
         <CardHeader>
@@ -166,7 +174,10 @@ export default function MoneyPage() {
             <ul className="divide-y divide-border">
               {pacTotals.map(([slug, amount]) => (
                 <li key={slug} className="flex items-center justify-between gap-3 py-2">
-                  <CompanyIdentity slug={slug} name={entityName(slug)} href={`/companies/${companySlugForEntity(slug) ?? slug}`} />
+                  <span className="inline-flex min-w-0 items-center gap-1.5">
+                    <CompanyIdentity slug={slug} name={entityName(slug)} href={moneyHref(slug)} />
+                    <CompanyPin slug={slug} />
+                  </span>
                   <span className="font-medium tabular-nums"><Amount value={amount} /></span>
                 </li>
               ))}
@@ -187,11 +198,15 @@ export default function MoneyPage() {
               {execTotals.map((person) => (
                 <li key={person.slug} className="py-2">
                   <div className="flex items-center justify-between gap-3">
-                    <span className="font-medium">{person.name}</span>
+                    <span className="inline-flex items-center gap-1.5 font-medium">
+                      {person.name} <CompanyPin slug={person.org} />
+                    </span>
                     <span className="font-medium tabular-nums"><Amount value={person.total} /></span>
                   </div>
                   <p className="text-xs text-muted-foreground">
-                    {entityName(person.org)} · {person.gifts} {person.gifts === 1 ? "gift" : "gifts"}
+                    {companySlugForEntity(person.org)
+                      ? <Link className="text-primary hover:underline" href={moneyHref(person.org)}>{entityName(person.org)}</Link>
+                      : entityName(person.org)} · {person.gifts} {person.gifts === 1 ? "gift" : "gifts"}
                     {person.top ? ` · largest ${formatMoney(person.top.amount)} to ${person.top.committeeName}` : ""}
                     {person.note ? ` · ${person.note}` : ""}
                   </p>
@@ -225,7 +240,7 @@ export default function MoneyPage() {
                 {orgGifts.map((gift, index) => (
                   <TableRow key={index}>
                     <TableCell className="wrap-anywhere whitespace-normal max-sm:px-1 max-sm:text-[13px]">
-                      <span className="font-medium">{entityName(gift.entity)}</span>
+                      <span className="font-medium">{entityName(gift.entity)} <CompanyPin slug={gift.entity} /></span>
                       <span className="block text-xs text-muted-foreground">{formatDay(gift.date)}</span>
                     </TableCell>
                     <TableCell className="wrap-anywhere whitespace-normal max-sm:px-1 max-sm:text-[13px]">{gift.committeeName}</TableCell>
@@ -244,7 +259,7 @@ export default function MoneyPage() {
         <CardHeader>
           <CardTitle>Gifts by people who list these employers</CardTitle>
           <CardDescription>
-            Individuals report their own employer. These totals include the executives above and reflect personal choices.
+            Individuals report their own employer. Some gifts also appear under executives’ names above. Count those gifts only once.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -262,7 +277,10 @@ export default function MoneyPage() {
               {employees.map((item) => (
                 <TableRow key={item.slug}>
                   <TableCell className="wrap-anywhere whitespace-normal max-sm:px-1 max-sm:text-[13px]">
-                    <CompanyIdentity slug={item.slug} name={entityName(item.slug)} href={`/companies/${companySlugForEntity(item.slug) ?? item.slug}`} />
+                    <span className="inline-flex max-w-full items-center gap-1.5">
+                      <CompanyIdentity slug={item.slug} name={entityName(item.slug)} href={moneyHref(item.slug)} />
+                      <CompanyPin slug={item.slug} />
+                    </span>
                   </TableCell>
                   <TableCell className="text-right tabular-nums max-sm:px-1 max-sm:text-xs"><Amount value={item.amount} /></TableCell>
                   <TableCell className="hidden text-right tabular-nums sm:table-cell"><Amount value={item.toCandidates} /></TableCell>

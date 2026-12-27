@@ -1,6 +1,7 @@
 import { ChevronDown } from "lucide-react";
 import Link from "next/link";
 import { CompanyLogo } from "@/components/company-logo";
+import { CompanyPin } from "@/components/company-priority";
 import { MemberEmployers } from "@/components/employer-giving";
 import { SourceLink } from "@/components/ui-bits";
 import { employeeSamples, interests } from "@/lib/bill-tie-sources";
@@ -11,7 +12,7 @@ import { formatDay, type Legislator } from "@/lib/congress";
 import { companySlugForEntity } from "@/lib/evidence";
 import { entityName, fec } from "@/lib/fec";
 import { electionMoney } from "@/lib/nonprofit-election";
-import { CompanyPin, ContributionBar, cycle, Donors } from "../campaign-ties";
+import { ContributionBar, cycle, Donors } from "../campaign-ties";
 
 type Ties = ReturnType<typeof memberCompanyTies>;
 const columns = "grid grid-cols-[auto_1fr_auto_auto] items-center gap-x-2 sm:grid-cols-[1.5rem_minmax(10rem,1fr)_6rem_6rem_6rem_1.25rem] sm:gap-x-4 lg:grid-cols-[1.5rem_minmax(12rem,1fr)_minmax(12rem,1fr)_8rem_8rem_8rem_1.25rem]";

@@ -1,6 +1,7 @@
 import { UsersRound } from "lucide-react";
 import { OrganizationMark } from "@/components/company-logo";
 import companies from "@/data/company-logos.json";
+import { compareCompanyPriority } from "@/lib/company-priority";
 import type { NonprofitGift } from "@/lib/nonprofit-gifts";
 
 const organizationMarks = new Map([
@@ -27,8 +28,9 @@ export function SelectedFunders({ gifts }: { gifts: NonprofitGift[] }) {
 
   const marks = [...donors.values()].flatMap((gift) => {
     const src = donorMark(gift);
-    return src ? [{ name: gift.donor, src }] : [];
-  }).slice(0, 5);
+    const slug = gift.donorType === "company" && gift.connection === "direct" ? gift.companySlug : null;
+    return src ? [{ name: gift.donor, src, slug }] : [];
+  }).sort((a, b) => compareCompanyPriority(a.slug ?? "", b.slug ?? "")).slice(0, 5);
   const names = [...donors.keys()].slice(0, 2);
   const remaining = donors.size - (marks.length || names.length);
 

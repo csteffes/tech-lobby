@@ -79,7 +79,9 @@ export function FirmsTable({ firms, filters, end }: { firms: FirmRow[]; filters:
                       {firm.filingCount} {firm.filingCount === 1 ? "filing" : "filings"} · {firm.clientCount} {firm.clientCount === 1 ? "client" : "clients"}
                     </p>
                     <p className="mt-0.5 hidden truncate text-xs text-muted-foreground sm:block">
-                      {firm.clients.slice(0, 3).join(" · ")}{firm.clients.length > 3 ? ` +${firm.clients.length - 3}` : ""}
+                      {(needle ? [...firm.clients].sort((a, b) =>
+                        Number(b.toLowerCase().includes(needle)) - Number(a.toLowerCase().includes(needle))
+                      ) : firm.clients).slice(0, 3).join(" · ")}{firm.clients.length > 3 ? ` +${firm.clients.length - 3}` : ""}
                     </p>
                   </td>
                   <td className="hidden text-right sm:table-cell">{firm.filingCount}</td>

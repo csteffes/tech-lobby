@@ -1,6 +1,7 @@
 import type { Issue, Position } from "@/lib/evidence";
+import { priorityCompanySlugs } from "@/lib/company-priority";
 
-export const defaultOrganizations = ["microsoft", "nvidia", "openai", "google", "anthropic", "meta-platforms"];
+export const defaultOrganizations = [...priorityCompanySlugs, "microsoft", "google", "meta-platforms"];
 export type ComparisonOrg = { slug: string; name: string; count: number; logo: string; href: string | null; company: boolean };
 export type ComparisonFilter = "all" | "differences" | "direct";
 

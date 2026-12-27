@@ -6,6 +6,7 @@ import { DirectoryTools } from "@/components/dashboard";
 import { CompanyDashboard } from "@/components/company-dashboard";
 import type { CompanyDashboardData } from "@/lib/company-dashboard";
 import { CompanyIdentity } from "@/components/company-logo";
+import { CompanyShortcuts } from "@/components/company-priority";
 import { Delta } from "@/components/delta";
 import { Input } from "@/components/ui/input";
 import type { DirectoryFilters, DirectoryRow } from "@/lib/directory";
@@ -110,6 +111,7 @@ export function CompaniesTable({
           <option value="growth-7q" disabled={!single || index < 1}>Growth % since {first}</option>
         </select>
       </DirectoryTools>
+      {!needle && <CompanyShortcuts filters={profileContext} available={rows} />}
       <CompanyDashboard data={dashboard} context={profileContext} range={rangeLabel}
         select={(id) => update("period", id)} />
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-sm text-muted-foreground">

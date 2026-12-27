@@ -6,6 +6,7 @@ import { nonprofitBySlug, nonprofitHref } from "@/lib/nonprofits";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { CompanyIdentity } from "@/components/company-logo";
+import { CompanyPin } from "@/components/company-priority";
 import { FilingSearch } from "@/components/filing-search";
 import { LobbyingMapLink } from "@/components/lobbying-map-preview";
 import { TrendBars } from "@/components/trend-bars";
@@ -126,7 +127,10 @@ async function FirmContent({ params, searchParams }: Props) {
             {firm.clients.map((client) => (
               <tr key={client.slug}>
                 <td className="py-2 pr-2">
-                  <CompanyIdentity slug={client.slug} name={client.name} href={companyLink(client.slug)} className="align-middle" nameClassName="[overflow-wrap:anywhere]" />
+                  <span className="inline-flex max-w-full items-center gap-1.5 align-middle">
+                    <CompanyIdentity slug={client.slug} name={client.name} href={companyLink(client.slug)} nameClassName="[overflow-wrap:anywhere]" />
+                    <CompanyPin slug={client.slug} />
+                  </span>
                   {nonprofitBySlug(client.slug) && (
                     <Link href={nonprofitHref(client.slug)} className="home-link mt-1 block">Nonprofit funding →</Link>
                   )}

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { Input } from "@/components/ui/input";
+import { CompanyShortcuts } from "@/components/company-priority";
 import type { DirectoryParams } from "@/lib/directory";
 import { withQuery } from "@/lib/query";
 import type { SearchGroup } from "@/lib/search";
@@ -87,6 +88,11 @@ export function GlobalSearch({ id, filters, onClose }: { id: string; filters: Di
         }}
         className="h-11 shrink-0 text-base md:text-base"
       />
+      {!needle && (
+        <div className="pt-3">
+          <CompanyShortcuts filters={filters} onClose={onClose} />
+        </div>
+      )}
       {needle && (
         <>
           <p role="status" className={hits.length ? "sr-only" : "pt-3 text-sm text-muted-foreground"}>
