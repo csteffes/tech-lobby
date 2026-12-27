@@ -264,6 +264,7 @@ function ProfileOverview({ company, campaign, history, policy, href }: {
   href: (tab: CompanyTabId, options?: Record<string, string>) => string;
 }) {
   const { filters, amount, label, filings, firms, contacts, amounts, qoq, yoy, growth } = history;
+  const chartAmounts = filters.window === "trailing4" ? amounts.slice(-4) : amounts;
   const request = policy.requests[0];
   const position = policy.positions[0];
   const recordDate = request && latestPolicySource(request)?.date;
@@ -352,8 +353,8 @@ function ProfileOverview({ company, campaign, history, policy, href }: {
       <section className="grid gap-6 border-t pt-5 md:grid-cols-[2fr_1fr] md:gap-9">
         <div className="min-w-0 space-y-4">
           <h2 className={sectionTitle}>Quarterly lobbying</h2>
-          <TrendBars values={amounts} selectedPeriodId={filters.period} showValues />
-          {amounts.some((v) => v.amount === null) ? (
+          <TrendBars values={chartAmounts} selectedPeriodId={filters.period} showValues />
+          {chartAmounts.some((v) => v.amount === null) ? (
             <p className="text-xs text-muted-foreground">A dash means no amount was reported for the selected contacts.</p>
           ) : null}
         </div>
@@ -361,7 +362,7 @@ function ProfileOverview({ company, campaign, history, policy, href }: {
           <h2 className={sectionTitle}>Spending history</h2>
           <dl className="mt-2 divide-y text-sm">
             {[
-              ...(history.trailing == null ? [] : [["Trailing four quarters", formatMoney(history.trailing)]]),
+              ...(history.trailing == null ? [] : [["Last 4 quarters", formatMoney(history.trailing)]]),
               [history.historyLabel, history.total == null ? "—" : formatMoney(history.total)],
               ...(yoy == null ? [] : [["Year over year", formatSignedPct(yoy)]]),
               ...(growth == null ? [] : [[`Change since ${amounts[0].label}`, formatSignedPct(growth)]]),

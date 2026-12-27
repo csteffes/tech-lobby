@@ -12,7 +12,7 @@ import { LobbyingMapLink } from "@/components/lobbying-map-preview";
 import { TrendBars } from "@/components/trend-bars";
 import { PageHeading, Pill, Stat } from "@/components/ui-bits";
 import { billBySlug, billLabel, stageLabel } from "@/lib/congress";
-import { directoryPeriods, type DirectoryParams } from "@/lib/directory";
+import { directoryPeriods, withDirectoryDefaults, type DirectoryParams } from "@/lib/directory";
 import { issueName, outcomeLabel } from "@/lib/evidence";
 import { filingsForFirm, firmBySlug, firmFilters, firmsForScope, objectivesForFirm } from "@/lib/firms";
 import { formatDateShort, formatMoney, formatRankedMoney, orgTypeLabel, scopeLabel } from "@/lib/format";
@@ -40,27 +40,29 @@ export default function FirmPage(props: Props) {
 
 async function FirmContent({ params, searchParams }: Props) {
   const { slug } = await params;
-  const filters = firmFilters(await searchParams);
+  const filters = firmFilters(withDirectoryDefaults(await searchParams));
   const { scope, chamber, window, period } = filters;
   const firm = firmBySlug(slug, scope, filters);
   const directory = withQuery("/firms", filters);
+  const fullHistory = withQuery(`/firms/${slug}`, { window: "all" });
+  const periods = directoryPeriods(period, window);
+  const latest = periodLabel(period);
+  const dates = periods.length > 1 ? `${periods[0].label} – ${latest}` : latest;
+  const range = window === "trailing4" ? `Last 4 quarters · ${dates}` : dates;
   if (!firm) {
     const unfiltered = firmBySlug(slug);
     if (!unfiltered) notFound();
     return (
       <main className="page-shell gap-5">
         <Link href={directory} className="text-sm text-primary hover:underline">← Lobbying firms</Link>
-        <PageHeading title={unfiltered.name}>No filings match the selected filters.</PageHeading>
+        <PageHeading eyebrow={range} title={unfiltered.name}>No filings match the selected filters.</PageHeading>
         <Supplement slug={slug} filters={filters} firm />
-        <Link href={`/firms/${slug}`} className="text-primary hover:underline">View all filings for this firm</Link>
+        <Link href={fullHistory} className="text-primary hover:underline">View all filings for this firm</Link>
       </main>
     );
   }
 
   const filings = filingsForFirm(firm.name, scope, filters);
-  const periods = directoryPeriods(period, window);
-  const latest = periodLabel(period);
-  const dates = periods.length > 1 ? `${periods[0].label} – ${latest}` : latest;
   const contact = { congress: "Congress", house: "House", senate: "Senate", any: "All contacts" }[chamber];
   const clients = scope === "tech-association" ? "Tech trade groups" : scopeLabel(scope);
   const trend = periods.map((item) => ({
@@ -81,10 +83,12 @@ async function FirmContent({ params, searchParams }: Props) {
       <div className="flex flex-wrap justify-between gap-2 text-sm text-primary">
         <Link href={directory} className="hover:underline">← Lobbying firms</Link>
         {scope !== "all" || chamber !== "any" || window !== "all" || historical ? (
-          <Link href={`/firms/${slug}`} className="hover:underline">Show full history</Link>
+          <Link href={fullHistory} className="hover:underline">Show full history</Link>
+        ) : periods.length >= 4 ? (
+          <Link href={`/firms/${slug}`} className="hover:underline">Last 4 quarters</Link>
         ) : null}
       </div>
-      <PageHeading eyebrow={`${dates} · ${clients} · ${contact}`} title={firm.name}>
+      <PageHeading eyebrow={`${range} · ${clients} · ${contact}`} title={firm.name}>
         Reported fees cover every issue on filings that mention AI.
         {firm.unreportedCount ? ` ${firm.unreportedCount} of ${firm.filingCount} filings have no exact fee.` : ""}
       </PageHeading>

@@ -60,7 +60,7 @@ export type DirectoryParams = {
   sort?: string;
 };
 
-// Only directory listings default to four quarters. Existing links can select
+// Directories and profiles default to four quarters. Existing links can select
 // a single quarter with just a period or a quarterly growth sort.
 export function withDirectoryDefaults(params: DirectoryParams): DirectoryParams {
   if (params.period || params.window) return params;

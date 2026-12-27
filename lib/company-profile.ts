@@ -1,7 +1,7 @@
 import { employeeSamples, interests } from "@/lib/bill-tie-sources";
 import { campaignCompanies, campaignRecipients } from "@/lib/campaign-ties";
 import { comparableGrowthPct } from "@/lib/comparability";
-import { directoryFilters, directoryPeriods, hasReportedAmount, matchesChamber, type DirectoryParams } from "@/lib/directory";
+import { directoryFilters, directoryPeriods, hasReportedAmount, matchesChamber, withDirectoryDefaults, type DirectoryParams } from "@/lib/directory";
 import { employerRecipients } from "@/lib/employer-campaigns";
 import { isOrganization, objectivesFor, positionsFor } from "@/lib/evidence";
 import { isOutsideFirmFiling } from "@/lib/firms";
@@ -36,7 +36,11 @@ export function profileHistory(company: CompanyProfile, params: DirectoryParams)
   // Directory links supply their own chamber, while standalone profiles include agencies.
   const defaultScope = company.orgType === "tech-association" ? "tech-association"
     : company.orgType === "tech-company" || company.orgType === "venture" ? "tech-company" : "all";
-  const filters = directoryFilters({ ...params, scope: params.scope ?? defaultScope, chamber: params.chamber ?? "any" });
+  const filters = directoryFilters({
+    ...withDirectoryDefaults(params),
+    scope: params.scope ?? defaultScope,
+    chamber: params.chamber ?? "any",
+  });
   const { period, window, chamber } = filters;
   const history = directoryPeriods(period, "all");
   const selected = directoryPeriods(period, window);

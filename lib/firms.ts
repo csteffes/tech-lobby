@@ -70,7 +70,7 @@ export function isOutsideFirmFiling(filing: Filing): boolean {
 
 type FirmWindow = Pick<DirectoryFilters, "period" | "window" | "chamber">;
 
-/** A direct visit covers the full dataset. Directory links pin the selected dates. */
+/** Unfiltered data lookups need the full history, including firms with no recent filings. */
 export function firmFilters(params: DirectoryParams) {
   const { scope, period, chamber, window } = directoryFilters({
     scope: params.scope ?? "all",

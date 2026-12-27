@@ -97,6 +97,19 @@ test("SpaceXSI keeps its historical employer labels and excludes unrelated X and
   assert.ok(campaignRecipients("spacex").every(row => row.selected.company.slug === "spacex"));
 });
 
+test("direct company profiles open on the last four quarters and retain full history on request", () => {
+  const company = companyBySlug("meta-platforms")!;
+  const recent = profileHistory(company, {});
+  const quarters = snapshot.periods.slice(-4);
+  assert.equal(recent.filters.window, "trailing4");
+  assert.equal(recent.filters.chamber, "any");
+  assert.equal(recent.label, `${quarters[0].label} – ${quarters.at(-1)!.label}`);
+  assert.equal(recent.amount, quarters.reduce((sum, p) => sum + company.byPeriod[p.id].amount, 0));
+  const full = profileHistory(company, { window: "all" });
+  assert.equal(full.amount, recent.total);
+  assert.deepEqual(recent.filings, full.filings.filter(f => quarters.some(p => p.id === f.periodId)));
+});
+
 test("earlier company views cap spending history, comparisons and filings at the requested quarter", () => {
   const company = companyBySlug("meta-platforms")!;
   const history = profileHistory(company, { period: "2025-q1" });
