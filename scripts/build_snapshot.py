@@ -242,6 +242,7 @@ CANONICAL_RULES: list[tuple[re.Pattern[str], str, str]] = [
     (re.compile(r"^INTERNET2\b"), "Internet2", "nonprofit"),
     (re.compile(r"^COMMUNICATIONS WORKERS OF AMERICA(?: \(CWA\))?$"), "Communications Workers of America", "other"),
     (re.compile(r"^THE FINTECH ACCORD$"), "The Fintech Accord", "other"),
+    (re.compile(r"^THE MCENTEE GROUP(?:,? L\.?L\.?C\.?)?$"), "The McEntee Group", "other"),
     (re.compile(r"^AI SALON$"), "AI Salon", "other"),
     # Notable non-tech organizations to guarantee they are never misclassified as tech companies
     (re.compile(r"^RTX\b|^RAYTHEON\b"), "RTX (Raytheon)", "other"),

@@ -25,6 +25,11 @@ class DisclosureReview(unittest.TestCase):
         self.assertEqual(result["categories"], ["ai"])
         self.assertIn("machine learning", excerpt_for(result, result["categories"]))
 
+    def test_mcentee_display_name_and_slug_survive_refresh(self):
+        for raw in ("THE MCENTEE GROUP, LLC", "The McEntee Group", "THE MCENTEE GROUP LLC"):
+            with self.subTest(raw=raw):
+                self.assertEqual(canonicalize_company(raw), ("the-mcentee-group", "The McEntee Group", "other"))
+
     def test_names_resolve_to_one_profile(self):
         for left, right in [
             ("SIIA", "Software & Information Industry Association"),
