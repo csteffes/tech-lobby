@@ -2,17 +2,20 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { parse, type Font } from "opentype.js";
 import sharp from "sharp";
-import type { ShareCard } from "@/lib/share-card";
+import { isProfileSection, type ShareCard } from "@/lib/share-card";
+
+const flagWidth = 99;
 
 // Use the same local artwork and type on every request, including cold starts
 // without network access. Font outlines also make wrapping independent of the OS.
 async function assets() {
-  const [art, bold, medium] = await Promise.all([
+  const [art, flag, bold, medium] = await Promise.all([
     readFile(join(process.cwd(), "app/opengraph-image.jpg")),
+    sharp(join(process.cwd(), "public/flag.svg")).resize(flagWidth).png().toBuffer(),
     readFile(join(process.cwd(), "node_modules/@fontsource/archivo/files/archivo-latin-800-normal.woff")),
     readFile(join(process.cwd(), "node_modules/@fontsource/archivo/files/archivo-latin-600-normal.woff")),
   ]);
-  return { art, heading: parse(Uint8Array.from(bold).buffer), body: parse(Uint8Array.from(medium).buffer) };
+  return { art, flag, heading: parse(Uint8Array.from(bold).buffer), body: parse(Uint8Array.from(medium).buffer) };
 }
 let loaded: ReturnType<typeof assets> | undefined;
 
@@ -20,9 +23,23 @@ const left = 110;
 const column = 566;
 const tracking = { letterSpacing: -0.025 };
 
-function text(font: Font, value: string, size: number, x: number, baseline: number, color = "#fff") {
-  const path = font.getPath(value, x, baseline, size, tracking);
+function text(font: Font, value: string, size: number, x: number, baseline: number, color = "#fff", spacing = tracking) {
+  const path = font.getPath(value, x, baseline, size, spacing);
   return `<path fill="${color}" d="${path.toPathData(2)}"/>`;
+}
+
+function wordmark(heading: Font, profile: boolean) {
+  if (profile) {
+    // Match the header's Archivo tracking and align the cap height with the flag.
+    const spacing = { letterSpacing: -1.2 / 22 };
+    const x = left + flagWidth + 18;
+    const dotX = x + heading.getAdvanceWidth("Lobbied", 70, spacing);
+    return text(heading, "Lobbied", 70, x, 125, "#fff", spacing)
+      + text(heading, ".", 70, dotX, 125, "#386eff", spacing);
+  }
+  const dotX = left + heading.getAdvanceWidth("Lobbied", 58, tracking) + 5;
+  return text(heading, "Lobbied", 58, left, 119)
+    + `<rect x="${dotX}" y="108" width="11" height="11" fill="#366bff"/>`;
 }
 
 // Fit complete names first. Long legislative titles use a word-boundary
@@ -83,13 +100,13 @@ async function logoFor(src?: string) {
 }
 
 export async function renderShareImage(card: ShareCard) {
-  const [{ art, heading, body }, logo] = await Promise.all([loaded ??= assets(), logoFor(card.logo)]);
+  const [{ art, flag, heading, body }, logo] = await Promise.all([loaded ??= assets(), logoFor(card.logo)]);
+  const profile = isProfileSection(card.section);
   const { lines, size, inset } = fitHeadline(heading, card.headline, Boolean(logo));
   const firstBaseline = 313 - (lines.length - 1) * size / 2 + size * 0.34;
   const detailX = left + (card.party ? 37 : 0);
   const color = card.party === "Democrat" ? "#5789ff" : card.party === "Republican" ? "#ff646e" : "#c0cadf";
   const detailSize = Math.min(43, (left + column - detailX) / body.getAdvanceWidth(card.detail, 1, tracking));
-  const dotX = left + heading.getAdvanceWidth("Lobbied", 58, tracking) + 5;
   const overlay = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
     <defs><linearGradient id="ink">
       <stop offset="0" stop-color="#010727"/>
@@ -97,15 +114,18 @@ export async function renderShareImage(card: ShareCard) {
       <stop offset=".69" stop-color="#010622" stop-opacity="0"/>
     </linearGradient></defs>
     <rect width="1200" height="630" fill="url(#ink)"/>
-    ${text(heading, "Lobbied", 58, left, 119)}
-    <rect x="${dotX}" y="108" width="11" height="11" fill="#366bff"/>
+    ${wordmark(heading, profile)}
     ${logo ? `<rect x="${left}" y="258" width="110" height="110" rx="23" fill="#fff"/>` : ""}
     ${lines.map((line, i) => text(heading, line, size, left + inset, firstBaseline + i * size)).join("")}
     ${card.party ? `<circle cx="${left + 10}" cy="${521 - detailSize * 0.32}" r="10" fill="${color}"/>` : ""}
     ${text(body, card.detail, detailSize, detailX, 521, "#a9c6ff")}
   </svg>`;
   return sharp(art)
-    .composite([{ input: Buffer.from(overlay) }, ...(logo ? [{ input: logo, left: left + 13, top: 271 }] : [])])
+    .composite([
+      { input: Buffer.from(overlay) },
+      ...(profile ? [{ input: flag, left, top: 74 }] : []),
+      ...(logo ? [{ input: logo, left: left + 13, top: 271 }] : []),
+    ])
     .jpeg({ quality: 91, chromaSubsampling: "4:4:4" })
     .toBuffer();
 }

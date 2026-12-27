@@ -21,7 +21,7 @@ test("every profile links to a distinct, page-specific preview and keeps its ide
       assert.equal(metadata.openGraph?.title, metadata.twitter?.title);
       assert.deepEqual(metadata.openGraph?.images, metadata.twitter?.images);
       const [image] = metadata.openGraph?.images as { url: string; alt: string }[];
-      assert.equal(image.url, "/share" + path + ".jpg");
+      assert.equal(image.url, "/share" + path + ".jpg?v=2");
       assert.ok(!images.has(image.url) && image.alt.includes(card.detail));
       images.add(image.url);
       const layout = fitHeadline(font, card.headline, Boolean(card.logo));
@@ -51,11 +51,21 @@ test("company disclosures, matching bill titles and former or at-large members s
   assert.notEqual(house.detail, senate.detail);
 });
 
-test("previews render as lightweight JPEGs with or without a logo", async () => {
+test("profile previews include the site flag and wordmark with or without a company logo", async () => {
   for (const [section, slug] of [["companies", "openai"], ["companies", "amd"], ["bills", "s5981"], ["people", "jes-s-g-chuy-garcia"]]) {
     const bytes = await renderShareImage(shareCard(section, slug)!);
     const { width, height, format } = await sharp(bytes).metadata();
     assert.deepEqual([width, height, format], [1200, 630, "jpeg"]);
     assert.ok(bytes.length < 500_000);
+
+    // Check for the red stripes and white type in the rendered header, away from the subject.
+    const header = await sharp(bytes).extract({ left: 110, top: 74, width: 400, height: 52 }).raw().toBuffer();
+    let red = 0, white = 0;
+    for (let i = 0; i < header.length; i += 3) {
+      const x = (i / 3) % 400;
+      if (x < 100 && header[i] > 140 && header[i + 1] < 80 && header[i + 2] < 100) red++;
+      if (x > 110 && Math.min(header[i], header[i + 1], header[i + 2]) > 230) white++;
+    }
+    assert.ok(red > 1000 && white > 3000, `Missing profile branding on ${slug}`);
   }
 });

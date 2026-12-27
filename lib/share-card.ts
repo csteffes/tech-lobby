@@ -6,6 +6,10 @@ import { companyBySlug, snapshot } from "@/lib/snapshot";
 export type ShareSection = "companies" | "bills" | "people"
   | "objectives" | "timelines" | "provisions" | "burdens" | "nonprofits" | "money" | "feed" | "firms";
 
+export function isProfileSection(section: ShareSection) {
+  return section === "companies" || section === "bills" || section === "people";
+}
+
 export type ShareCard = {
   section: ShareSection;
   slug: string;
@@ -71,7 +75,8 @@ export function shareMetadata(card: ShareCard): Metadata {
   const { section, slug, title, description, headline, detail } = card;
   const path = `/${section}/${encodeURIComponent(slug)}`;
   const image = {
-    url: `/share${path}.jpg`,
+    // Give the new profile artwork a fresh cache key without changing page URLs.
+    url: `/share${path}.jpg${isProfileSection(section) ? "?v=2" : ""}`,
     type: "image/jpeg", width: 1200, height: 630,
     alt: `Lobbied · ${shorten(headline, 100)} · ${detail}`,
   };
