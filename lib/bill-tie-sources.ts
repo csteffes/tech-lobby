@@ -35,8 +35,8 @@ export const relatedPositions = [
   },
   {
     bills: ["s2296", "hr5885", "s3150"], companies: ["nvidia"],
-    text: "Nvidia disputed the need for the GAIN AI proposal in September 2025. That statement concerned the proposal, not every version or the entire defense bill.",
-    label: "Nvidia statement in Tom’s Hardware",
+    text: "NVIDIA disputed the need for the GAIN AI proposal in September 2025. That statement concerned the proposal, not every version or the entire defense bill.",
+    label: "NVIDIA statement in Tom’s Hardware",
     url: "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-says-we-never-deprive-american-customers-in-order-to-serve-the-rest-of-the-world-company-says-gain-ai-act-addresses-a-problem-that-doesnt-exist",
   },
   {

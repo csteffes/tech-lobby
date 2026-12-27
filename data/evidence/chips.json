@@ -44,7 +44,7 @@
       "proposal": "ai-diffusion-rule",
       "stance": "oppose",
       "date": "2025-01-13",
-      "summary": "Nvidia opposed the AI Diffusion Rule, arguing that restrictions on widely available technology would weaken U.S. competitiveness.",
+      "summary": "NVIDIA opposed the AI Diffusion Rule, arguing that restrictions on widely available technology would weaken U.S. competitiveness.",
       "quote": "the new Biden rules would only weaken America’s global competitiveness",
       "speaker": "Ned Finkle",
       "target": "AI Diffusion Rule",
@@ -53,7 +53,7 @@
         {
           "url": "https://blogs.nvidia.com/blog/ai-policy/",
           "title": "Statement on the AI Diffusion Rule",
-          "publisher": "Nvidia",
+          "publisher": "NVIDIA",
           "date": "2025-01-13",
           "kind": "primary"
         }
@@ -215,9 +215,9 @@
       "issue": "export-controls",
       "stance": "oppose",
       "date": "2025-05-07",
-      "summary": "Nvidia welcomed plans to drop the AI Diffusion Rule. In January, it had argued that the rule would harm innovation and economic growth.",
+      "summary": "NVIDIA welcomed plans to drop the AI Diffusion Rule. In January, it had argued that the rule would harm innovation and economic growth.",
       "quote": "We welcome the Administration's leadership and new direction on AI policy",
-      "speaker": "Nvidia spokesperson",
+      "speaker": "NVIDIA spokesperson",
       "target": "AI Diffusion Rule rescission",
       "confidence": "reported",
       "sources": [
@@ -231,7 +231,7 @@
         {
           "url": "https://blogs.nvidia.com/blog/ai-policy/",
           "title": "Statement on the AI Diffusion Rule",
-          "publisher": "Nvidia",
+          "publisher": "NVIDIA",
           "date": "2025-01-13",
           "kind": "primary"
         }
@@ -287,9 +287,9 @@
       "issue": "export-controls",
       "stance": "oppose",
       "date": "2025-09-04",
-      "summary": "Nvidia opposed the GAIN AI proposal and said the diffusion rule should not be revived.",
+      "summary": "NVIDIA opposed the GAIN AI proposal and said the diffusion rule should not be revived.",
       "quote": "The AI Diffusion Rule was a self-defeating policy, based on doomer science fiction, and should not be revived.",
-      "speaker": "Nvidia spokesperson",
+      "speaker": "NVIDIA spokesperson",
       "target": "GAIN AI Act",
       "confidence": "reported",
       "sources": [
@@ -309,9 +309,9 @@
       "issue": "export-controls",
       "stance": "oppose",
       "date": "2025-09-06",
-      "summary": "Nvidia said it already served U.S. customers first and argued the bill would restrict competition worldwide.",
+      "summary": "NVIDIA said it already served U.S. customers first and argued the bill would restrict competition worldwide.",
       "quote": "We never deprive American customers in order to serve the rest of the world. In trying to solve a problem that does not exist, the proposed bill would restrict competition worldwide in any industry that uses mainstream computing chips.",
-      "speaker": "Nvidia statement",
+      "speaker": "NVIDIA statement",
       "target": "GAIN AI Act",
       "confidence": "reported",
       "sources": [
@@ -373,9 +373,9 @@
       "issue": "export-controls",
       "stance": "conditional",
       "date": "2026-01-14",
-      "summary": "After the H200 licensing change, Nvidia said sales to approved commercial customers vetted by Commerce struck a balance.",
+      "summary": "After the H200 licensing change, NVIDIA said sales to approved commercial customers vetted by Commerce struck a balance.",
       "quote": "strikes a thoughtful balance that is great for America.",
-      "speaker": "Nvidia",
+      "speaker": "NVIDIA",
       "target": "H200 license review rule",
       "confidence": "reported",
       "sources": [
@@ -586,7 +586,7 @@
       "id": "nvidia-oppose-gain-ai",
       "entity": "nvidia",
       "issue": "export-controls",
-      "request": "Nvidia opposed the GAIN AI Act, which would have required priority access for U.S. buyers of advanced chips.",
+      "request": "NVIDIA opposed the GAIN AI Act, which would have required priority access for U.S. buyers of advanced chips.",
       "date": "2025-09-04",
       "vehicle": "GAIN AI Act in the FY2026 defense bill",
       "recipients": [
@@ -608,12 +608,12 @@
       "textOutcome": "rejected",
       "stage": "law",
       "outcomeSummary": "The Senate included the GAIN AI Act in its defense bill. The final defense bill, S. 1071, became Public Law 119-60 on December 18, 2025, without the GAIN AI provision.",
-      "causation": "The record does not establish whether Nvidia influenced the removal of the provision.",
+      "causation": "The record does not establish whether NVIDIA influenced the removal of the provision.",
       "confidence": "reported",
       "sources": [
         {
           "url": "https://www.theregister.com/on-prem/2025/09/04/us-senator-wants-to-give-americans-first-dibs-on-ai-silicon/1311932",
-          "title": "The Register report of Nvidia statement",
+          "title": "The Register report of NVIDIA statement",
           "publisher": "The Register",
           "date": "2025-09-04",
           "kind": "news"
@@ -2193,7 +2193,7 @@
         "incumbents": "Chip sellers would have to offer notice and wait before certain foreign sales."
       },
       "caseFor": [
-        "Nvidia said the proposal addressed a problem that does not exist and would restrict competition.",
+        "NVIDIA said the proposal addressed a problem that does not exist and would restrict competition.",
         "The subtitle was omitted from the enacted FY2026 NDAA."
       ],
       "caseAgainst": [
@@ -2215,7 +2215,7 @@
       ],
       "opponents": [
         {
-          "name": "Nvidia",
+          "name": "NVIDIA",
           "provision": "GAIN AI Act",
           "source": {
             "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-says-we-never-deprive-american-customers-in-order-to-serve-the-rest-of-the-world-company-says-gain-ai-act-addresses-a-problem-that-doesnt-exist",

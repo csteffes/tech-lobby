@@ -1,3 +1,4 @@
+import { firmWord } from "@/lib/firm-name";
 import {
   billBySlug, bills, billsRetrievedAt, legislatorById, legislators, registerDocs, votes, type Bill,
 } from "@/lib/congress";
@@ -119,8 +120,8 @@ function billContext(item: FeedItem, bill: Bill) {
 
 function firmName(raw: string) {
   const name = raw.replace(/\s*\((?:FORMERLY|F\/K\/A|FKA)\b.*$/i, "").trim();
-  return name.replace(/\b[A-Z]{2,}\b/g, (word) => /^(LLC|LLP|US|DC|AI|PC|LLLP|PLLC|USA|APCO|BGR)$/.test(word)
-    ? word : word[0] + word.slice(1).toLowerCase()).replace(/\b(?:Of|And|For|The)\b(?= )/g, (w, i) => i ? w.toLowerCase() : w);
+  return name.replace(/\b(?:LOBBYIT\.COM|CO2EFFICIENT|[A-Z]{2,})\b/g, firmWord)
+    .replace(/\b(?:Of|And|For|The)\b(?= )/g, (w, i) => i ? w.toLowerCase() : w);
 }
 
 function lobbying(items: FeedItem[]) {

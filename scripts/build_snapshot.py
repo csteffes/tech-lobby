@@ -36,6 +36,7 @@ TRACKED_PATH = CACHE / "tracked.jsonl"
 LD203_PATH = CACHE / "ld203.jsonl"
 META_PATH = CACHE / "meta.json"
 ENTITIES_PATH = ROOT / "data" / "entities.json"
+DISPLAY_NAMES = json.loads((ROOT / "data" / "company-display-names.json").read_text())
 OUT_PATH = ROOT / "data" / "snapshot.json"
 LOBBY_PATH = ROOT / "data" / "lobbying.json"
 BILLS_PATH = ROOT / "data" / "bills.json"
@@ -85,7 +86,7 @@ CANONICAL_RULES: list[tuple[re.Pattern[str], str, str]] = [
     (re.compile(r"^MICROSOFT\b"), "Microsoft", "tech-company"),
     (re.compile(r"^LINKEDIN\b"), "LinkedIn", "tech-company"),
     (re.compile(r"^ORACLE\b"), "Oracle", "tech-company"),
-    (re.compile(r"^NVIDIA\b"), "Nvidia", "tech-company"),
+    (re.compile(r"^NVIDIA\b"), "NVIDIA", "tech-company"),
     (re.compile(r"^ANTHROPIC\b"), "Anthropic", "tech-company"),
     (re.compile(r"^OPENAI\b"), "OpenAI", "tech-company"),
     (re.compile(r"^OPEN AI\b"), "OpenAI", "tech-company"),
@@ -489,7 +490,9 @@ def annotate(filing: dict, known_bills: dict) -> dict:
         "amount": amount,
         "amount_kind": kind,
         "company_slug": slug,
-        "company_display": display,
+        # Keep classification and matching independent of editorial spelling changes.
+        "classification_name": display,
+        "company_display": DISPLAY_NAMES.get(slug, display),
         "forced_type": forced,
         "lobbied_house": "HOUSE OF REPRESENTATIVES" in entities,
         "lobbied_senate": "SENATE" in entities,
@@ -580,7 +583,7 @@ def main() -> None:
             for a in r.get("activities") or []:
                 if a.get("code"):
                     issue_codes[a["code"]] += 1
-        org_type = classify_org(display_name, forced_type, descriptions, issue_codes)
+        org_type = classify_org(rows[0]["classification_name"], forced_type, descriptions, issue_codes)
 
         by_p: dict[str, list[dict]] = defaultdict(list)
         for r in rows:

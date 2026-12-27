@@ -54,7 +54,7 @@
   {"slug": "encode", "name": "Encode AI", "type": "nonprofit", "lda": ["encode ai", "encode justice"], "match": "\\bencode (ai|justice)\\b", "fec": [], "ld203": false},
   {"slug": "fli", "name": "Future of Life Institute", "type": "nonprofit", "lda": ["future of life"], "match": "\\bfuture of life\\b", "fec": [], "ld203": false},
   {"slug": "public-citizen", "name": "Public Citizen", "type": "nonprofit", "lda": ["public citizen"], "match": "\\bpublic citizen\\b", "fec": [], "ld203": false},
-  {"slug": "control-ai", "name": "Control AI", "type": "nonprofit", "lda": ["control ai", "controlai"], "match": "\\bcontrol ?ai\\b", "fec": [], "ld203": false},
+  {"slug": "control-ai", "name": "ControlAI", "type": "nonprofit", "lda": ["control ai", "controlai"], "match": "\\bcontrol ?ai\\b", "fec": [], "ld203": false},
   {"slug": "secure-ai-project", "name": "Secure AI Project", "type": "nonprofit", "lda": ["secure ai project"], "match": "\\bsecure ai project\\b", "fec": [], "ld203": false},
   {"slug": "mozilla", "name": "Mozilla", "type": "nonprofit", "lda": ["mozilla"], "match": "\\bmozilla\\b", "fec": [], "ld203": false},
   {"slug": "ai-policy-network", "name": "The AI Policy Network", "type": "nonprofit", "lda": ["ai policy network"], "match": "\\bai policy network\\b", "fec": ["C00904532"], "ld203": false},

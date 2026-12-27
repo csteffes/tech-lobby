@@ -30,6 +30,19 @@ class DisclosureReview(unittest.TestCase):
             with self.subTest(raw=raw):
                 self.assertEqual(canonicalize_company(raw), ("the-mcentee-group", "The McEntee Group", "other"))
 
+    def test_display_names_keep_the_original_client_and_profile_key(self):
+        for raw, slug, name in [
+            ("FEDEX CORPORATION", "fedex", "FedEx"),
+            ("LOWE'S COMPANIES INC.", "lowe-s-companies", "Lowe's Companies"),
+            ("DEERE & COMPANY", "deere", "Deere & Company"),
+            ("ELI LILLY AND COMPANY", "eli-lilly-and", "Eli Lilly and Company"),
+            ("NATIONAL WHISLEBLOWER CENTER", "national-whisleblower-center", "National Whistleblower Center"),
+        ]:
+            with self.subTest(raw=raw):
+                result = annotate({"client_name": raw, "filing_year": 2026, "filing_period": "third_quarter"}, {})
+                self.assertEqual((result["company_slug"], result["company_display"]), (slug, name))
+                self.assertEqual(result["client_name"], raw)
+
     def test_names_resolve_to_one_profile(self):
         for left, right in [
             ("SIIA", "Software & Information Industry Association"),

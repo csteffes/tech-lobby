@@ -130,7 +130,9 @@ type FecData = {
 
 export function employerName(value: string | null) {
   return value?.replace(/\bOpenai\b/gi, "OpenAI").replace(/\bPbc\b/gi, "PBC")
-    .replace(/\bSv Angel\b/gi, "SV Angel").replace(/Deepmind/gi, "DeepMind") ?? null;
+    .replace(/\bSv Angel\b/gi, "SV Angel").replace(/Deepmind/gi, "DeepMind")
+    .replace(/^Iheartmedia$/i, "iHeartMedia").replace(/^Clear-Eyed Ai$/i, "Clear-Eyed AI")
+    .replace(/^University Of California$/i, "University of California") ?? null;
 }
 
 const raw = fecJson as unknown as FecData;

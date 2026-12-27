@@ -1,12 +1,18 @@
 "use client";
 
 import Link from "next/link";
+import displayNames from "@/data/company-display-names.json";
 import { FeedList } from "@/components/feed-list";
 import { FollowButton, useFollows } from "@/components/follow-button";
 import { followKey, savedHref, type Follow } from "@/lib/watchlist";
 
 export function WatchFeed({ suggestions, overrides }: { suggestions: Follow[]; overrides: Record<string, string> }) {
-  const follows = useFollows();
+  // Older saves include the name as it appeared when the reader followed it.
+  const follows = useFollows().map((entry) =>
+    entry.kind === "org" && Object.hasOwn(displayNames, entry.slug)
+      ? { ...entry, name: displayNames[entry.slug as keyof typeof displayNames] }
+      : entry,
+  );
   const keys = new Set(follows.map(followKey));
   const available = suggestions.filter((s) => !keys.has(followKey(s)));
   const profiles = (entries: Follow[]) => (

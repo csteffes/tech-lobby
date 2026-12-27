@@ -1,3 +1,4 @@
+import { firmWord } from "@/lib/firm-name";
 import { directoryPeriods, matchesChamber } from "@/lib/directory";
 import { firmSlug, isOutsideFirmFiling } from "@/lib/firms";
 import type { LobbyingMapData, MapCompany, MapFirm, MapLink } from "@/lib/lobbying-map-types";
@@ -10,6 +11,7 @@ const firmLabels: Record<string, string> = {
   "arnold-and-porter-kaye-scholer-llp": "Arnold & Porter",
   "brownstein-hyatt-farber-schreck-llp": "Brownstein",
   "cornerstone-government-affairs-inc": "Cornerstone",
+  "diroma-eck-and-co-llp": "DiRoma Eck & Co.",
   "foresight-law-policy-pllc": "Foresight",
   "franklin-square-group-llc": "Franklin Square",
   "jake-perry-partners": "Jake Perry",
@@ -23,13 +25,18 @@ const firmLabels: Record<string, string> = {
 };
 
 const companyLabels: Record<string, string> = {
+  "202-group-bluevoyant": "202 Group/BlueVoyant",
   "a16z-andreessen-horowitz": "a16z",
   "ai-for-all-llc-d-b-a-ai-owl": "AI for All (AI OWL)",
   "air-space-intelligence": "Air Space Intel.",
   "armada-systems": "Armada",
+  "armaments-research": "Armaments Research",
   "available-infrastructure": "Available Infra.",
   "bria-artificial-intelligence": "Bria AI",
+  "cloud-software": "Cloud Software",
+  "cloud-software-group": "Cloud Software Group",
   "consensus-cloud-solutions": "Consensus Cloud",
+  "digital-currency": "DCG",
   "fuentes-strategies-llc-o-b-o-green-hills-software": "Green Hills Software",
   "geodex-inc-dba-danti": "Danti",
   "hewlett-packard-enterprise": "HPE",
@@ -40,7 +47,7 @@ const companyLabels: Record<string, string> = {
   "osmo-labs-pbc-fka-osmo-labs": "Osmo Labs",
   "polygraf-ai-aka-polygraf": "Polygraf AI",
   "red-hat": "Red Hat",
-  "rego-payment-architectures": "Rego",
+  "rego-payment-architectures": "REGO",
   "resilient-solutions-21-inc-rs21": "RS21",
   "sb-technology-inc-d-b-a-sandboxaq": "SandboxAQ",
   "sk-americas-sk-hynix": "SK Americas / hynix",
@@ -57,12 +64,7 @@ function firmLabel(slug: string, name: string) {
     .replace(/\s+(?:\(|DBA\b).*/, "")
     .replace(/,?\s+(?:LLC|LLP|PLLC|INC|INCORPORATED|L\.L\.C|P\.A)\.?$/, "")
     .replace(/^THE | (?:& )?(?:GOVERNMENT (?:AFFAIRS|RELATIONS)|PUBLIC (?:AFFAIRS|STRATEGIES)|STRATEGIES AND SOLUTIONS|STRATEGY GROUP)$/g, "")
-    .replace(/\b[A-Z]{3,}\b/g, (word) => {
-      if (/^(?:ACG|BGR|CGCN|DLA|DGSR|FGS|GRV|JGB|NVG|SIO|XLA)$/.test(word)) return word;
-      if (word === "AND") return "&";
-      const prefix = word.startsWith("MC") && word.length > 3 ? "Mc" : "";
-      return prefix + word[prefix.length] + word.slice(prefix.length + 1).toLowerCase();
-    });
+    .replace(/\b(?:LOBBYIT\.COM|[A-Z]{3,})\b/g, (word) => word === "AND" ? "&" : firmWord(word));
   if (label.length <= 20) return label;
   return label.replace(/ (?:Strategies|Group|Advisors|Associates|Consulting|Partners|Solutions|International|& Company|& Associates|& Hollister|Cadwalader US)$/, "");
 }

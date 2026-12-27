@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import displayNames from "../data/company-display-names.json";
 import { fec, networkTotals, employerName, entityName } from "../lib/fec";
 import { snapshot, companyBySlug } from "../lib/snapshot";
 import { isOutsideFirmFiling } from "../lib/firms";
+import { firmWord } from "../lib/firm-name";
 import { researchCard, researchMetadata } from "../lib/research-card";
 import { feedItems } from "../lib/feed";
 import { trendBoard } from "../lib/trends";
@@ -47,6 +49,9 @@ test("tracked committee transfers and closing balances reconcile separately from
   assert.equal(leading.disbursements, 52275749.76);
   assert.equal(fec.superPacs.reduce((n, r) => n + Math.round(r.cashOnHand! * 100), 0), 2925331420);
   assert.equal(employerName("Openai"), "OpenAI");
+  assert.equal(employerName("Iheartmedia"), "iHeartMedia");
+  assert.equal(employerName("Clear-Eyed Ai"), "Clear-Eyed AI");
+  assert.equal(employerName("University Of California"), "University of California");
   assert.equal(entityName("greylock"), "Greylock");
   assert.equal(entityName("sv-angel"), "SV Angel");
 });
@@ -66,4 +71,22 @@ test("research previews identify the original record, including merged feed URLs
   assert.equal(researchCard("feed", "rcpt-C00916114-Greg%20Brockman")?.slug, "ev-brockman-ltf-2025");
   assert.equal(researchCard("money", "unknown"), undefined);
   assert.ok(feedItems().every(item => researchCard("feed", item.id)?.headline === item.title));
+});
+
+test("profiles and filing labels use the same reviewed company names", () => {
+  const names = new Map(snapshot.companies.map((company) => [company.slug, company.name]));
+  for (const [slug, name] of Object.entries(displayNames)) {
+    if (names.has(slug)) assert.equal(names.get(slug), name, slug);
+  }
+  for (const filing of snapshot.filings) {
+    assert.equal(filing.companyName, names.get(filing.companySlug), filing.uuid);
+  }
+});
+
+test("compact firm labels preserve internal capitals and acronyms", () => {
+  assert.equal(firmWord("ARENTFOX"), "ArentFox");
+  assert.equal(firmWord("GRAYROBINSON"), "GrayRobinson");
+  assert.equal(firmWord("MCGUIREWOODS"), "McGuireWoods");
+  assert.equal(firmWord("MCALLISTER"), "McAllister");
+  assert.equal(firmWord("FTI"), "FTI");
 });

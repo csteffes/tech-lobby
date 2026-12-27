@@ -14,7 +14,7 @@ const questions: Record<string, Question> = {
   "independent-audits": ["Independent audits", "Should frontier AI labs face mandatory independent audits?"],
   privacy: ["Federal privacy rules", "Should the U.S. set national privacy rules?"],
   "ai-diffusion-rule": ["AI Diffusion Rule", "Should the U.S. restrict access to AI chips under the AI Diffusion Rule?", true],
-  "h200-licenses": ["H200 export licenses", "Should vetted customers in China be able to buy Nvidia H200 chips?"],
+  "h200-licenses": ["H200 export licenses", "Should vetted customers in China be able to buy NVIDIA H200 chips?"],
   "mi308-licenses": ["MI308 export licenses", "Should the U.S. allow sales of AMD MI308 chips to China?"],
   "chip-security-act": ["Chip Security Act", "Should the government require tracking technology in advanced chips?", true],
   "remote-access-security-act": ["Remote Access Security Act", "Should U.S. chip controls also cover remote access?", true],

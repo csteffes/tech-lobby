@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { parse } from "opentype.js";
 import sharp from "sharp";
+import displayNames from "../data/company-display-names.json";
 import { bills, legislators } from "../lib/congress";
 import { researchCard } from "../lib/research-card";
 import { snapshot } from "../lib/snapshot";
@@ -22,7 +23,8 @@ test("every profile links to a distinct, page-specific preview and keeps its ide
       assert.equal(metadata.openGraph?.title, metadata.twitter?.title);
       assert.deepEqual(metadata.openGraph?.images, metadata.twitter?.images);
       const [image] = metadata.openGraph?.images as { url: string; alt: string }[];
-      assert.equal(image.url, "/share" + path + ".jpg?v=2");
+      const renamed = section === "companies" && Object.hasOwn(displayNames, record.slug);
+      assert.equal(image.url, "/share" + path + (renamed ? ".jpg?v=3" : ".jpg?v=2"));
       assert.ok(!images.has(image.url) && image.alt.includes(card.detail));
       images.add(image.url);
       const layout = fitHeadline(font, card.headline, Boolean(card.logo));
@@ -40,6 +42,9 @@ test("every profile links to a distinct, page-specific preview and keeps its ide
 });
 
 test("company disclosures, matching bill titles and former or at-large members stay distinct", () => {
+  const fedex = shareCard("companies", "fedex")!;
+  assert.equal(fedex.headline, "FedEx");
+  assert.equal(shareMetadata(fedex).openGraph?.title, "FedEx · Federal lobbying");
   assert.equal(shareCard("companies", "openai")?.logo, "/logos/openai.png");
   assert.match(shareCard("companies", "openai")!.detail, /filings mentioning AI/);
   assert.match(shareCard("people", "maria-cantwell")!.detail, /Democrat.*WA.*Senate/);

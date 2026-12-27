@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import logos from "@/data/company-logos.json";
+import displayNames from "@/data/company-display-names.json";
 import { billBySlug, legislatorBySlug, stageLabel } from "@/lib/congress";
 import { companyBySlug, snapshot } from "@/lib/snapshot";
 
@@ -70,9 +71,10 @@ export function shareCard(section: string, slug: string): ShareCard | undefined 
 export function shareMetadata(card: ShareCard): Metadata {
   const { section, slug, title, description, headline, detail } = card;
   const path = `/${section}/${encodeURIComponent(slug)}`;
+  // Refresh cached cards for renamed companies without changing profile URLs.
+  const version = section === "companies" && Object.hasOwn(displayNames, slug) ? 3 : 2;
   const image = {
-    // Version the artwork independently of the canonical page URL.
-    url: `/share${path}.jpg?v=2`,
+    url: `/share${path}.jpg?v=${version}`,
     type: "image/jpeg", width: 1200, height: 630,
     alt: `Lobbied · ${shorten(headline, 100)} · ${detail}`,
   };
