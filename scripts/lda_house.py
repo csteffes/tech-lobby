@@ -23,7 +23,8 @@ else:
 # Preserve exact House member names separately from LDA.gov API identifiers.
 CHAMBERS = {"U.S. HOUSE OF REPRESENTATIVES": "HOUSE OF REPRESENTATIVES", "U.S. SENATE": "SENATE"}
 FORM = re.compile(r"^(?:Q([1-4])|([1-4])[AT@])Y?$")
-RELATED = re.compile(r"(?<!\w)A\.\s*I(?:\.|\b)|\b(?:GenAI|deep[- ]?fakes?|NO FAKES Act|digital replicas?|"
+# Dots in a longer initialism (the R.A.I.S.E. transportation program) are not word breaks here.
+RELATED = re.compile(r"(?<![\w.])A\.[ \t]*I\b(?!\.[A-Za-z])\.?|\b(?:GenAI|deep[- ]?fakes?|NO FAKES Act|digital replicas?|"
                      r"automated decision[- ]?(?:making|systems?)|algorithmic (?:bias|discrimination)|"
                      r"(?:frontier|generative) models?)\b", re.I)
 
@@ -107,9 +108,17 @@ def read_quarter(period, checksum, cutoff):
             text = description(doc)
             if not match_categories(text):
                 match = RELATED.search(text)
-                if match:
-                    related.append({"houseDocument": member[:-4], "houseId": hid,
-                                    "term": match[0], "periodId": period, "client": parties(doc)[1]})
+                if match and clean_text(doc.findtext("noLobbying")) != "Y":
+                    reg, client = parties(doc)
+                    start = max(text.rfind("\n", 0, match.start()) + 1, match.start() - 150)
+                    end = min((text + "\n").find("\n", match.end()), match.end() + 200)
+                    excerpt = ("…" if start and text[start - 1] != "\n" else "") + text[start:end]
+                    if end < len(text) and text[end] != "\n":
+                        excerpt += "…"
+                    related.append(dict(houseDocument=member[:-4], houseId=hid, archive=HOUSE + file,
+                                        term=match[0], periodId=period, client=client, registrant=reg,
+                                        excerpt=excerpt, signedLocal=stamp.isoformat(),
+                                        variant=bool(re.fullmatch(r"GenAI|A\.[ \t]*I\.?", match[0], re.I))))
                 continue
             pages = list(xml_pages(doc))
             for activity in pages:

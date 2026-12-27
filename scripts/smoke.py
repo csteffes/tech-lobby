@@ -20,6 +20,8 @@ PATHS = {
     "/bills/s6088": "6088", "/money": "PAC", "/nonprofits/code-org": "Annual tax returns",
     "/research/records?q=Cohere": "Cohere-AI-RFI-2025.pdf", "/research/hearings": "testimony",
     "/research/disclosures?q=301842991": "Playground", "/feed": "AI policy feed", "/watch": "watchlist",
+    "/research/disclosures?view=contributions&q=Shopify": "SHOPIFY INC",
+    "/research/disclosures?view=related&q=GenAI": "AI spelling variant",
     "/companies/workiva": "Workiva", "/firms/ejk-llc": "EJK", "/method": "Data coverage",
 }
 

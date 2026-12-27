@@ -47,16 +47,19 @@ def build(old, new, as_of, root=ROOT):
     context = read(root / ".cache/lda/coverage.json", {})
     included = [dict(id=r["uuid"], source=r["documentUrl"], rule=r.get("matchedPhrase") or "AI",
                      period=r["periodId"], material=(r["amount"] or 0) >= 1_000_000) for r in current["filings"]]
-    near = [dict(id=r["houseDocument"], period=r["periodId"], rule=r["term"]) for r in context.get("relatedCandidates", [])]
+    archives = {p["id"]: p["archive"] for p in context.get("periods", [])}
+    near = [dict(id=r["houseDocument"], period=r["periodId"], rule=r["term"],
+                 source=archives[r["periodId"]], member=r["houseDocument"] + ".xml")
+            for r in context.get("relatedCandidates", [])]
     window = periods[-1]
     selected = sample(included, window, lambda r: (r["period"], r["material"], r["rule"].lower()))
     rejected = sample(near, window, lambda r: (r["period"], r["rule"].lower()))
     with (here / "sample.csv").open("w", newline="") as f:
         writer = csv.writer(f)
-        writer.writerow(["queue", "period", "id", "rule", "source", "reviewer", "decision", "reason", "minutes", "reviewed_at"])
+        writer.writerow(["queue", "period", "id", "rule", "source", "member", "reviewer", "decision", "reason", "minutes", "reviewed_at"])
         for label, items in (("included", selected), ("near miss", rejected)):
             for r in items:
-                writer.writerow([label, r["period"], r["id"], r["rule"], r.get("source", ""), "", "", "", "", ""])
+                writer.writerow([label, r["period"], r["id"], r["rule"], r["source"], r.get("member", ""), "", "", "", "", ""])
     fr = read(new / "federal-register.json")
     end = (date.fromisoformat(as_of) + timedelta(days=14)).isoformat()
     closes = sorted({(d["commentsClose"], d["id"]) for d in fr

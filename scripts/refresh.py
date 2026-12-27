@@ -68,7 +68,10 @@ def swap(source, dest, baseline):
 
 def call(work, env, *cmd):
     print("→", *map(str, cmd), flush=True)
-    subprocess.run(list(map(str, cmd)), cwd=work, check=True, env=env, timeout=7200)
+    # During a close the anonymous LDA rate limit also applies to late
+    # amendments, missing UUIDs and every page in the overlap window.
+    timeout = 14400 if "scripts/ingest_lda.py" in cmd else 7200
+    subprocess.run(list(map(str, cmd)), cwd=work, check=True, env=env, timeout=timeout)
 
 
 def validate(work, env):

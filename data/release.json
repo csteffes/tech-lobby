@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "id": "2080faa985a1cf89fc23",
- "previous": null,
- "assembledAt": "2026-12-27T02:59:29+00:00",
+ "id": "d68bb9ca87b21bd60da2",
+ "previous": "2080faa985a1cf89fc23",
+ "assembledAt": "2026-12-27T03:10:27+00:00",
  "through": "2026-q3",
  "files": {
   "bill-catalog.json": "6d158e407cd55c55780f3f4892f87bbaafd6e88a4b696aa48307b3d61ecd8015",
@@ -36,8 +36,9 @@
   "held-bill-references.json": "e5c2e69357283ce474a7a77978240926460bdeac9bbec5c9a5f9e8556a21a85b",
   "issues.json": "8abbb51f719cd3ab1e2abd473169d60f5d4078337fe7d168e89db14838caae96",
   "ld203.json": "997c0ac6106358ea3ac97cab6deee2e60e8ee7c3a85dcc941f36b454f9405e4b",
-  "lda-coverage.json": "e444d002c4f2787bf272498d69f89ae62be3c99adfc8e0ce9c6dc9c1f8e691ae",
+  "lda-coverage.json": "27031e834a3f8ce77c4c5494ff8e033f00a03a983a4ed555fa7b00fc00b01ead",
   "lda-registrations.json": "7d09d12b10eb363dd6f2fff146141b41586b205826b01520837f510e432ed231",
+  "lda-related.json": "adc178e0f85783500fba3c2c97010d7e60180e498fdf13229640d720f5dc1f61",
   "lda-retired-profiles.json": "00e8ed9e2515b49c17cae04f72d5f8da56353f250eed131136cf3ecab247ff85",
   "legislators.json": "447b6100a0bac27041e76f4b010cfef4016c46b891c64624b4c1ed35acaa6ff9",
   "migrations.json": "259842886a45eaadc95bcefd2679bb4c5de034d1ccbc2bdf84b0ff70e416b52c",
@@ -103,6 +104,13 @@
   },
   {
    "group": "core",
+   "name": "Related policy",
+   "checked": "2026-12-27",
+   "count": 101,
+   "unit": "reports outside rankings"
+  },
+  {
+   "group": "core",
    "name": "Registrations",
    "checked": "2026-12-27",
    "count": 514,
@@ -132,7 +140,7 @@
   {
    "group": "money",
    "name": "Campaign finance · 2026",
-   "checked": "2026-12-26",
+   "checked": "2026-12-27",
    "count": 6,
    "unit": "tracked super PACs"
   },
@@ -198,6 +206,13 @@
    "checked": "2026-12-27",
    "count": 4,
    "unit": "Code.org commitments"
+  },
+  {
+   "group": "annual",
+   "name": "California pilot",
+   "checked": "2026-12-27",
+   "count": 3,
+   "unit": "disclosure tables"
   },
   {
    "group": "money",

@@ -274,6 +274,17 @@ def incremental(cutoff, offline):
             raise ValueError("No complete cached API posting window for this date")
         start, end_date = date.fromisoformat(last["from"]), date.fromisoformat(last["through"])
     else:
+        # Hosted caches are expendable. If one expires after a missed schedule,
+        # bridge the gap from the last verified public release. A held candidate
+        # must not advance the effective public cursor past intervening filings.
+        coverage = DATA / "lda-coverage.json"
+        if coverage.exists():
+            public = json.loads(coverage.read_text())
+            if public["status"] != "reconciled" or public["unresolved"]:
+                raise ValueError("Unverified public posting checkpoint")
+            window = public["apiWindow"]
+            if not last or window["through"] < last["through"]:
+                last = window
         start = date.fromisoformat(last["through"]) if last else cutoff
         if start > cutoff:
             raise ValueError("Posting checkpoint is newer than the requested cutoff")

@@ -816,6 +816,12 @@ def main() -> None:
     save(retired_path, retired_profiles(snapshot, meta.get("retired", []), previous))
     save(OUT_PATH, snapshot)
     save(OUT_PATH.with_name("lda-coverage.json"), coverage)
+    review = json.loads((CACHE / "coverage.json").read_text())
+    related = review["relatedCandidates"]
+    if (review["periods"] != coverage["periods"] or len(related) != coverage["related"]
+            or len({r["houseDocument"] for r in related}) != len(related)):
+        raise ValueError("House review records and reconciled release differ")
+    save(OUT_PATH.with_name("lda-related.json"), sorted(related, key=lambda r: r["signedLocal"], reverse=True))
     save(OUT_PATH.with_name("lda-registrations.json"), json.loads((CACHE / "registrations.json").read_text()))
     print(f"wrote {OUT_PATH} filings={len(snapshot_filings)} companies={len(companies_sorted)}")
 

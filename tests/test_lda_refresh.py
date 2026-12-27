@@ -21,6 +21,34 @@ def version(code, uid, posted, description, **kwargs):
 
 
 class LDARefresh(TestCase):
+    def test_related_terms_stay_outside_dollar_series_and_exclude_longer_initialisms(self):
+        from scripts.lda_house import RELATED
+        from scripts.build_snapshot import match_categories
+        for text in ("R.A.I.S.E. grant", "A.I.M. program", "funding for R.A.I.S.E"):
+            self.assertIsNone(RELATED.search(text))
+        for text in ("Regulation of A.I.", "A. I. policy", "GenAI tools", "the NO FAKES Act"):
+            self.assertTrue(RELATED.search(text))
+            self.assertFalse(match_categories(text))
+
+    def test_cold_runner_catches_up_from_last_release_before_a_held_candidate(self):
+        from scripts import ingest_lda
+        with tempfile.TemporaryDirectory() as folder, patch.object(ingest_lda, "CACHE", Path(folder)), \
+                patch.object(ingest_lda, "DATA", Path(folder)), patch.object(ingest_lda, "posted", return_value=[]) as query:
+            window = {"through": "2026-12-27", "firstPostingDate": "2026-12-20"}
+            (Path(folder) / "lda-coverage.json").write_text(json.dumps({
+                "status": "reconciled", "unresolved": 0, "apiWindow": window}))
+            day = date(2027, 1, 14)
+            with self.assertRaises(ValueError):
+                ingest_lda.incremental(day, True)
+            fresh = ingest_lda.incremental(day, False)
+            self.assertEqual(fresh["from"], "2026-12-20")
+            self.assertEqual(fresh["through"], day.isoformat())
+            self.assertEqual(query.call_args_list[0].args[0], date(2026, 12, 20))
+            self.assertEqual(query.call_args_list[-1].args[1], day)
+            self.assertEqual(query.call_count, 4)
+            (Path(folder) / "posting-watermark.json").write_text(json.dumps({**window, "through": "2027-01-13"}))
+            self.assertEqual(ingest_lda.incremental(day, False), fresh)
+
     def test_delayed_release_across_year(self):
         with patch.dict("os.environ", {"LOBBIED_THROUGH": ""}):
             self.assertEqual(calendar(today=date(2027, 1, 5))[-1][0], "2026-q3")

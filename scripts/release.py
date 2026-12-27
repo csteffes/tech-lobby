@@ -117,6 +117,16 @@ def validate_core(data):
         counts[row["periodId"]] += 1
     if not all(counts.values()) or counts != {r["id"]: r["published"] for r in cover["periods"]}:
         raise ValueError("Quarter counts differ from archive audit")
+    if (data / "lda-related.json").exists():
+        related = read(data / "lda-related.json")
+        unique(related, "houseDocument")
+        documents = {f["houseDocument"] for f in snapshot["filings"]}
+        archives = {r["id"]: r["archive"] for r in cover["periods"]}
+        if len(related) != cover["related"] or any(
+            r["houseDocument"] in documents or r["archive"] != archives[r["periodId"]]
+            or r["term"] not in r["excerpt"] for r in related
+        ):
+            raise ValueError("Invalid or double-counted related House filings")
     return snapshot
 
 
@@ -178,12 +188,14 @@ def manifest(data, states, *, published_at=None):
     def add(group, label, checked, count, unit):
         rows.append(dict(group=group, name=label, checked=checked, count=count, unit=unit))
     add("core", "Quarterly lobbying", cover["checkedAt"], len(snap["filings"]), "effective reports")
+    add("core", "Related policy", cover["checkedAt"], cover["related"], "reports outside rankings")
     add("core", "Registrations", cover["checkedAt"], cover["registrations"], "registration records")
     add("core", "Legislation", congress["status"]["checkedAt"], len(parse(data, "bills")["bills"]), "tracked measures")
     add("core", "Federal Register", congress["register"]["checkedAt"], len(parse(data, "federal-register")), "documents")
     meetings = parse(data, "committee-meetings")
     add("core", "Committee meetings", meetings["checkedAt"], len(meetings["meetings"]), meetings["coverage"] + " entries")
-    add("money", f"Campaign finance · {money['cycle']}", money["retrievedAt"], len(money["superPacs"]), "tracked super PACs")
+    fc = parse(data, "fec-coverage")
+    add("money", f"Campaign finance · {money['cycle']}", fc["asOf"], len(money["superPacs"]), "tracked super PACs")
     prof = parse(data, "nonprofit-lobbying")
     add("profiles", "Nonprofit lobbying", prof["checkedAt"], len(prof["filings"]), "reports")
     election = parse(data, "nonprofit-election")
@@ -201,7 +213,9 @@ def manifest(data, states, *, published_at=None):
     add("comments", "Regulations.gov", agency["comments"]["checkedAt"], len(agency["comments"]["records"]), "organization comments")
     add("annual", "IRS public XML", tax["checkedAt"], len(tax["records"]), "returns")
     add("annual", "Gates Foundation", agency["grants"]["source"]["checkedAt"], len(agency["grants"]["records"]), "Code.org commitments")
-    fc = parse(data, "fec-coverage")
+    ca = agency["california"]
+    add("annual", "California pilot", min(ca[k]["checkedAt"] for k in ("source", "bills", "billDelta")),
+        len(ca["tables"]), "disclosure tables")
     for pac in money["superPacs"]:
         summary = fc["committees"][pac["committeeId"]]
         if not summary["reconciled"] or cents(summary["gap"]):

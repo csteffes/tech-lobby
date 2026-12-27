@@ -16,5 +16,14 @@ jobs:
         run: |
           gh api "repos/$GITHUB_REPOSITORY/actions/workflows/refresh.yml/runs?branch=main&status=success&event=schedule&per_page=50" \
             | jq -e '[.workflow_runs[] | select((.created_at | fromdateiso8601) > (now - 36*3600)) |
-              select(.created_at[11:13] | tonumber >= 10 and tonumber < 16)] | length > 0' \
+              select(.display_title == "Public data refresh · daily")] | length > 0' \
             || { echo "::error::No successful daily collection within 36 hours"; exit 1; }
+      - name: Confirm the checked release reached the public site
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/contents/data/release.json?ref=main" -H 'Accept: application/vnd.github.raw+json' > checked.json
+          curl --fail --silent --show-error --location --retry 3 --max-time 45 https://lobbied.org/release.json > live.json
+          jq -e --slurp '.[0] == .[1] and (.[1].assembledAt | sub("\\+00:00$"; "Z") | fromdateiso8601) > (now - 36*3600)' checked.json live.json \
+            || { echo "::error::Public release differs from main or is over 36 hours old. Check the publisher and pending review branches."; exit 1; }

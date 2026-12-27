@@ -12,23 +12,27 @@ export function SourceCoverage() {
     <p className="leading-6 text-muted-foreground">
       Release <a className="font-mono text-primary" href="/release.json">{release.id}</a> assembled {formatDay(release.assembledAt.slice(0,10))} UTC.
       A check date tells you when we inspected a source. The reporting period can end earlier.
+      Quarterly spending runs through {release.through.replace("-q", " Q")}.
     </p>
     <div className="overflow-x-auto">
       <table className="w-full text-left text-sm">
         <thead className="border-b"><tr><th className="py-2">Source</th><th>Coverage</th><th className="text-right">Checked</th></tr></thead>
         <tbody className="divide-y">{release.sources.map(r => <tr key={r.name}>
           <th scope="row" className="py-2 pr-2 font-medium">{r.name}
-            {jobs[r.group]?.status === "stale" && <span className="block text-xs">Last refresh failed</span>}</th>
+            {jobs[r.group]?.status === "stale" && <span className="block text-xs">Last refresh failed</span>}
+            {jobs[r.group]?.status === "key required" && r.checked && <span className="block text-xs">Automatic updates awaiting access</span>}</th>
           <td className="py-2 pr-2 text-muted-foreground">{r.checked ? r.count.toLocaleString("en-US") + " " + r.unit : "Awaiting access"}</td>
           <td className="text-right tabular-nums">{r.checked ? formatDay(r.checked.slice(0,10)) : "Pending"}</td>
         </tr>)}</tbody>
       </table>
     </div>
     <div className="space-y-2 leading-6 text-muted-foreground">
+      <p>House archives cover all listed quarters. Unfiltered LDA.gov posting checks started {formatDay(lda.apiWindow.firstPostingDate)}.
+        We review <Link className="text-primary underline" href="/research/disclosures?view=related">additional terms separately</Link> to keep the rankings comparable.</p>
       <p>Federal Register inventory through {formatDay(congress.register.through)}.
         The bill catalog covers {congress.status.measures.toLocaleString("en-US")} measures. The tracked collection is a subset.
         Committee coverage is {fec.periodicSource === "verified archive" ? "based on the archived FEC reports linked from Money" : "shown for each committee on Money"}.
-        The nonprofit election pilot is updated separately.</p>
+        The nonprofit election pilot is updated separately. The California pilot monitors changes to state files. Federal totals exclude state lobbying.</p>
       <p>We verified quotations individually. {release.heldQuotes} passages await evidence.
         {release.unreachable > 0 && " " + release.unreachable + " previously verified citations were unreachable at the last check."}</p>
       <details>
