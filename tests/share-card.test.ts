@@ -1,39 +1,43 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { statSync } from "node:fs";
 import { test } from "node:test";
-import { parse } from "opentype.js";
 import sharp from "sharp";
-import displayNames from "../data/company-display-names.json";
 import { bills, legislators } from "../lib/congress";
 import { firmsForScope } from "../lib/firms";
 import { researchCard } from "../lib/research-card";
 import { snapshot } from "../lib/snapshot";
 import { shareCard, shareMetadata } from "../lib/share-card";
-import { fitHeadline, renderShareImage } from "../lib/share-image";
+import { sitePreview, siteShareMetadata } from "../lib/site-preview";
 
-test("every profile links to a distinct, page-specific preview and keeps its identity", () => {
-  const font = parse(Uint8Array.from(readFileSync("node_modules/@fontsource/archivo/files/archivo-latin-800-normal.woff")).buffer);
-  const images = new Set<string>();
-  for (const [section, records] of Object.entries({ companies: snapshot.companies, bills, people: legislators })) {
+test("the flagship image is an undated, static JPEG for every social preview", async () => {
+  assert.equal(sitePreview.url, "/lobbied-home-v2.jpg");
+  const { width, height, format } = await sharp("public" + sitePreview.url).metadata();
+  assert.deepEqual([width, height, format], [1200, 630, "jpeg"]);
+  assert.ok(statSync("public" + sitePreview.url).size < 500_000);
+  for (const { openGraph, twitter } of [siteShareMetadata(), siteShareMetadata("/")]) {
+    for (const preview of [openGraph, twitter]) {
+      assert.equal(preview.title, "Lobbied");
+      assert.deepEqual(preview.images, [sitePreview]);
+      assert.doesNotMatch(preview.description + sitePreview.alt, /\d{4}/);
+    }
+  }
+});
+
+test("profiles retain their own page titles and destinations with one shared card", () => {
+  for (const [section, records] of Object.entries({ companies: snapshot.companies, bills, people: legislators, firms: firmsForScope("all") })) {
     for (const record of records) {
-      const card = shareCard(section, record.slug)!;
+      const card = shareCard(section, record.slug) ?? researchCard(section, record.slug);
+      assert.ok(card, record.slug);
       assert.equal(card.headline, "name" in record ? record.name : record.title);
       const metadata = shareMetadata(card);
       const path = "/" + section + "/" + record.slug;
-      assert.equal(metadata.openGraph?.url, path);
-      assert.equal(metadata.openGraph?.title, metadata.twitter?.title);
-      assert.deepEqual(metadata.openGraph?.images, metadata.twitter?.images);
-      const [image] = metadata.openGraph?.images as { url: string; alt: string }[];
-      const renamed = section === "companies" && Object.hasOwn(displayNames, record.slug);
-      assert.equal(image.url, "/share" + path + (renamed ? ".jpg?v=3" : ".jpg?v=2"));
-      assert.ok(!images.has(image.url) && image.alt.includes(card.detail));
-      images.add(image.url);
-      const layout = fitHeadline(font, card.headline, Boolean(card.logo));
-      assert.ok(layout.lines.length <= 4 && layout.lines.length * layout.size <= 248);
+      assert.equal(metadata.alternates?.canonical, path);
+      assert.deepEqual(metadata.openGraph, siteShareMetadata(path).openGraph);
+      assert.deepEqual(metadata.twitter, siteShareMetadata(path).twitter);
       if ("label" in record) {
         assert.ok(card.title.startsWith(record.label) && card.detail.startsWith(record.label));
       } else {
-        assert.equal(layout.lines.join(" "), card.headline);
+        assert.equal(metadata.title, card.headline + " · Lobbied");
       }
     }
   }
@@ -42,23 +46,10 @@ test("every profile links to a distinct, page-specific preview and keeps its ide
   assert.equal(shareCard("unknown", "hr1"), undefined);
 });
 
-test("all firm names fit their preview and have glyphs for every letter", () => {
-  const load = (subset: string) => parse(Uint8Array.from(readFileSync(
-    "node_modules/@fontsource/archivo/files/archivo-" + subset + "-800-normal.woff",
-  )).buffer);
-  const font = load("latin");
-  const extended = load("latin-ext");
-  for (const { name } of firmsForScope("all")) {
-    assert.ok([...name].every(c => font.charToGlyphIndex(c) || extended.charToGlyphIndex(c)), name);
-    assert.equal(fitHeadline(font, name, false, extended).lines.join(" "), name);
-  }
-});
-
 test("company disclosures, matching bill titles and former or at-large members stay distinct", () => {
   const fedex = shareCard("companies", "fedex")!;
   assert.equal(fedex.headline, "FedEx");
-  assert.equal(shareMetadata(fedex).openGraph?.title, "FedEx · Federal lobbying");
-  assert.equal(shareCard("companies", "openai")?.logo, "/logos/openai.png");
+  assert.equal(shareMetadata(fedex).title, "FedEx · Lobbied");
   assert.match(shareCard("companies", "openai")!.detail, /filings mentioning AI/);
   assert.match(shareCard("people", "maria-cantwell")!.detail, /Democrat.*WA.*Senate/);
   assert.match(shareCard("people", "joe-manchin-iii")!.detail, /Independent.*Former/);
@@ -70,7 +61,7 @@ test("company disclosures, matching bill titles and former or at-large members s
   assert.notEqual(house.detail, senate.detail);
 });
 
-test("every custom card type includes the site flag and wordmark", async () => {
+test("all research sections share the same image and caption, even for dated records", () => {
   for (const [section, slug] of [
     ["companies", "openai"], ["companies", "amd"], ["bills", "s5981"], ["people", "jes-s-g-chuy-garcia"],
     ["firms", "invariant-llc"], ["nonprofits", "public-knowledge"], ["money", "leading-the-future"],
@@ -80,22 +71,10 @@ test("every custom card type includes the site flag and wordmark", async () => {
     const card = shareCard(section, slug) ?? researchCard(section, slug);
     assert.ok(card, slug);
     const meta = shareMetadata(card);
-    const [image] = meta.openGraph?.images as { url: string }[];
-    assert.equal(image.url, `/share/${section}/${slug}.jpg?v=${section === "firms" ? 3 : 2}`);
-    assert.deepEqual(meta.twitter?.images, meta.openGraph?.images);
-    const bytes = await renderShareImage(card);
-    const { width, height, format } = await sharp(bytes).metadata();
-    assert.deepEqual([width, height, format], [1200, 630, "jpeg"]);
-    assert.ok(bytes.length < 500_000);
-
-    // Check for the red stripes and white type in the rendered header, away from the subject.
-    const header = await sharp(bytes).extract({ left: 110, top: 74, width: 400, height: 52 }).raw().toBuffer();
-    let red = 0, white = 0;
-    for (let i = 0; i < header.length; i += 3) {
-      const x = (i / 3) % 400;
-      if (x < 100 && header[i] > 140 && header[i + 1] < 80 && header[i + 2] < 100) red++;
-      if (x > 110 && Math.min(header[i], header[i + 1], header[i + 2]) > 230) white++;
-    }
-    assert.ok(red > 1000 && white > 3000, `Missing branding on ${slug}`);
+    assert.deepEqual(meta.openGraph?.images, [sitePreview]);
+    assert.deepEqual(meta.twitter?.images, [sitePreview]);
+    assert.equal(meta.openGraph?.title, "Lobbied");
+    assert.equal(meta.twitter?.title, "Lobbied");
+    assert.equal(meta.openGraph?.description, siteShareMetadata().openGraph.description);
   }
 });

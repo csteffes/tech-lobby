@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import logos from "@/data/company-logos.json";
-import displayNames from "@/data/company-display-names.json";
 import { billBySlug, legislatorBySlug, stageLabel } from "@/lib/congress";
+import { siteShareMetadata } from "@/lib/site-preview";
 import { companyBySlug, snapshot } from "@/lib/snapshot";
 
 export type ShareSection = "companies" | "bills" | "people"
@@ -14,8 +13,6 @@ export type ShareCard = {
   detail: string;
   title: string;
   description: string;
-  logo?: string;
-  party?: string | null;
 };
 
 export function shorten(text: string, limit: number) {
@@ -24,8 +21,7 @@ export function shorten(text: string, limit: number) {
   return text.slice(0, end > 0 ? end : limit - 1).replace(/[.,]+$/, "") + "…";
 }
 
-// The shared identity belongs to the record. Tabs and filters can change
-// what is visible on the page without changing its public preview.
+// Keep the record's page metadata stable across tabs and filters.
 export function shareCard(section: string, slug: string): ShareCard | undefined {
   if (section === "companies") {
     const company = companyBySlug(slug);
@@ -38,7 +34,6 @@ export function shareCard(section: string, slug: string): ShareCard | undefined 
       title: company.name + " · Federal lobbying",
       detail,
       description: `Explore ${detail} for ${company.name} from ${period}, including the firms and bills named in federal disclosures.`,
-      logo: logos[slug as keyof typeof logos]?.src,
     };
   }
 
@@ -60,7 +55,7 @@ export function shareCard(section: string, slug: string): ShareCard | undefined 
     const seat = district == null ? state : district === 0 ? state + " at-large" : `${state}-${district}`;
     const office = current ? "U.S. " + chamber : "Former " + chamber + " member";
     return {
-      section, slug, headline: name, party,
+      section, slug, headline: name,
       title: name + " · AI bills and votes",
       detail: [party, seat, office].filter(Boolean).join("  ·  "),
       description: `${name} (${seat}) · ${office}. Explore AI legislation, recorded votes and campaign finance records.`,
@@ -69,23 +64,13 @@ export function shareCard(section: string, slug: string): ShareCard | undefined 
 }
 
 export function shareMetadata(card: ShareCard): Metadata {
-  const { section, slug, title, description, headline, detail } = card;
+  const { section, slug, title, description, headline } = card;
   const record = `/${section}/${encodeURIComponent(slug)}`;
   const path = section === "insights" ? "/research" + record : record;
-  // Refresh cards with updated names without changing any profile URLs.
-  const renamed = section === "firms" || (section === "feed" && slug.startsWith("lda-")) ||
-    (section === "companies" && Object.hasOwn(displayNames, slug));
-  const version = renamed ? 3 : 2;
-  const image = {
-    url: `/share${record}.jpg?v=${version}`,
-    type: "image/jpeg", width: 1200, height: 630,
-    alt: `Lobbied · ${shorten(headline, 100)} · ${detail}`,
-  };
   return {
     title: (section === "bills" ? title : headline) + " · Lobbied",
     description,
     alternates: { canonical: path },
-    openGraph: { type: "website", siteName: "Lobbied", title, description, url: path, images: [image] },
-    twitter: { card: "summary_large_image", title, description, images: [image] },
+    ...siteShareMetadata(path),
   };
 }

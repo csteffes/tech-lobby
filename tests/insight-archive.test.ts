@@ -5,6 +5,7 @@ import { insightMatches } from "../lib/insight-search";
 import { researchCard } from "../lib/research-card";
 import { searchSite } from "../lib/search";
 import { shareMetadata } from "../lib/share-card";
+import { sitePreview } from "../lib/site-preview";
 import { parseFollows, savedHref } from "../lib/watchlist";
 
 const entries = insightArchive();
@@ -48,7 +49,6 @@ test("saved stories and branded previews point to the same stable research URL",
     assert.equal(meta.alternates?.canonical, path);
     assert.equal(meta.openGraph?.url, path);
     assert.deepEqual(meta.twitter?.images, meta.openGraph?.images);
-    const [image] = meta.openGraph?.images as { url: string }[];
-    assert.ok(image.url.startsWith("/share/insights/" + slug + ".jpg"));
+    assert.deepEqual(meta.openGraph?.images, [sitePreview]);
   }
 });

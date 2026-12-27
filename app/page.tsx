@@ -15,7 +15,7 @@ import { issues } from "@/lib/evidence";
 import { formatCompactMoney, formatMoney, formatRankedMoney, formatSignedPct } from "@/lib/format";
 import { getLobbyingMap } from "@/lib/lobbying-map";
 import { scopeParam, withQuery } from "@/lib/query";
-import { sitePreview } from "@/lib/site-preview";
+import { siteShareMetadata } from "@/lib/site-preview";
 import { buildHref, periodLabel, resolvePeriod, resolveScope } from "@/lib/snapshot";
 
 const headline = "Who’s lobbying Congress on AI?";
@@ -23,14 +23,7 @@ const headline = "Who’s lobbying Congress on AI?";
 export const metadata: Metadata = {
   title: `${headline} · Lobbied`,
   description: "See who lobbies Congress on AI, compare spending and read the original federal filings.",
-  openGraph: {
-    title: headline,
-    siteName: "Lobbied",
-    type: "website",
-    url: "/",
-    images: [sitePreview],
-  },
-  twitter: { card: "summary_large_image", title: headline, images: [sitePreview] },
+  ...siteShareMetadata("/"),
 };
 
 const groups = {
