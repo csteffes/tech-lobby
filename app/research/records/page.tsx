@@ -113,10 +113,28 @@ export default function PublicRecords({ searchParams }: { searchParams: Params }
     </section>
     <section id="comments" className="max-w-4xl scroll-mt-24 space-y-3 text-sm">
       <h2 className="font-heading text-2xl font-bold">Agency comments</h2>
-      <p className="leading-6 text-muted-foreground">{comments.checkedAt ? "Pilot checked " + formatDay(comments.checkedAt) + "." : "Individual comment inventories are pending."} These are docket references from selected notices. The agency may publish additional materials.</p>
-      <div className="flex flex-wrap gap-3">{Object.keys(comments.dockets).map(d =>
-        <a key={d} href={"https://www.regulations.gov/docket/" + d} className={link}>{d} ↗</a>)}</div>
-      {(comments.records as CommentRecord[]).map(c => <p key={c.id}><SourceLink href={c.url}>{c.organization}</SourceLink> · {c.date} · {c.docket} · {c.attachments.length} attachments</p>)}
+      <p className="leading-6 text-muted-foreground">
+        {comments.checkedAt && <>Checked {formatDay(comments.checkedAt)}. </>}We show submissions with an organization name in the agency record.
+        We exclude personal comments and unnamed groups. A submission alone doesn’t establish support or opposition.
+      </p>
+      {Object.entries(comments.coverage).map(([docket, total]) => {
+        const rows = (comments.records as CommentRecord[]).filter(c => c.docket === docket)
+          .sort((a, b) => a.organization.localeCompare(b.organization, "en"));
+        return <div key={docket} className="space-y-2 border-t py-3">
+          <p><SourceLink href={"https://www.regulations.gov/docket/" + docket}>{docket}</SourceLink> · {total.toLocaleString("en-US")} comments checked</p>
+          {rows.length > 0 ? <details>
+            <summary className="cursor-pointer font-medium text-primary">{rows.length} comments naming organizations</summary>
+            <ul className="mt-2 divide-y">{rows.map(c => <li className="flex flex-wrap justify-between gap-2 py-2" key={c.id}>
+              <SourceLink href={c.url}>{c.organization}</SourceLink>
+              <span className="text-muted-foreground">{formatDay(c.date)} · {c.attachments.length} {c.attachments.length === 1 ? "attachment" : "attachments"}</span>
+            </li>)}</ul>
+          </details> : <p className="text-muted-foreground">No comments met the organization filter. The agency can omit names from its public data.</p>}
+        </div>;
+      })}
+      <details><summary className="cursor-pointer font-medium">Other dockets linked from federal notices</summary>
+        <div className="mt-3 flex flex-wrap gap-3">{Object.keys(comments.dockets).filter(d => !(d in comments.coverage)).map(d =>
+          <a key={d} href={"https://www.regulations.gov/docket/" + d} className={link}>{d} ↗</a>)}</div>
+      </details>
     </section>
     <section id="returns" className="max-w-4xl scroll-mt-24 space-y-3">
       <h2 className="font-heading text-2xl font-bold">Annual nonprofit returns</h2>

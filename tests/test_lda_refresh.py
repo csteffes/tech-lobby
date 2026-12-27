@@ -1,12 +1,14 @@
+import io
 import json
 import tempfile
+import zipfile
 from datetime import date
 from http.client import IncompleteRead
 from pathlib import Path
 from unittest import TestCase
 from unittest.mock import patch
 
-from scripts import lda_sources
+from scripts import ingest_lda, lda_house, lda_sources
 from scripts.build_ld203 import latest_reports
 from scripts.build_snapshot import annotate, collapse_amendments, quarter_total
 from scripts.ingest_lda import amount_status, choose, reconcile
@@ -18,6 +20,130 @@ def version(code, uid, posted, description, **kwargs):
     return {"filing_year": 2026, "filing_period": "first_quarter", "filing_type": code,
             "registrant_id": 12, "client_id": 35, "filing_uuid": uid, "dt_posted": posted,
             "activities": [{"description": description}], **kwargs}
+
+
+class HouseArchiveRecovery(TestCase):
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.cache = Path(directory.name)
+        for module in (lda_sources, lda_house, ingest_lda):
+            self.enterContext(patch.object(module, "CACHE", self.cache))
+        for module in (lda_sources, ingest_lda):
+            self.enterContext(patch.object(module, "API", self.cache / "api"))
+        self.enterContext(patch.object(ingest_lda, "DATA", self.cache))
+        self.enterContext(patch.dict("os.environ", {"INPUT_AS_OF": "2025-08-20", "LOBBIED_THROUGH": ""}))
+        self.enterContext(patch.object(lda_sources, "now", return_value="2025-08-20T15:00:00Z"))
+        self.cutoff = date(2025, 8, 20)
+        self.periods = calendar(today=self.cutoff)
+        self.old, self.new = [lda_house.archive_name(pid) for pid, *_ in self.periods]
+        self.reg = "2025_Registrations_XML.zip"
+        self.payloads = {}
+        filings = []
+        for q, filename in enumerate((self.old, self.new, self.reg), 1):
+            form = "RR" if filename == self.reg else f"Q{q}"
+            self.payloads[filename] = self.archive(f"""<root>
+                <signedDate>07/15/2025 01:22:00 PM</signedDate><reportType>{form}</reportType>
+                <reportYear>2025</reportYear><houseID>123</houseID><senateID>12-35</senateID>
+                <organizationName>Firm</organizationName><clientName>Client</clientName>
+                <expenses>1000</expenses><alis><ali_info><issueAreaCode>SCI</issueAreaCode>
+                <specific_issues><description>Artificial intelligence</description></specific_issues>
+                </ali_info></alis></root>""")
+            if form != "RR":
+                filings.append(dict(uuid=f"00000000-0000-0000-0000-00000000000{q}", formType=form,
+                                    posted="2025-07-15T13:22:00-04:00", periodId=f"2025-q{q}",
+                                    companySlug="client", companyName="Client", orgType="other",
+                                    clientName="Client", registrantName="Firm", houseDocument="1",
+                                    amount=1000, excerpt="Artificial intelligence"))
+        self.available = [self.new, self.reg]
+        self.fetch = self.enterContext(patch.object(lda_sources, "request", side_effect=self.request))
+        (self.cache / self.old).write_bytes(self.payloads[self.old])
+        self.entry = dict(id="2025-q1", archive=lda_sources.HOUSE + self.old, published=1,
+                          sha256=lda_sources.digest(self.payloads[self.old]), forms=1, held=0)
+        self.cover = dict(status="reconciled", unresolved=0, checkedAt="2025-07-15", throughPeriod="2025-q1",
+                          periods=[self.entry], apiWindow={"through": "2025-07-15", "firstPostingDate": "2025-07-08"})
+        lda_sources.save(self.cache / "lda-coverage.json", self.cover)
+        lda_sources.save(self.cache / "snapshot.json", dict(companies=[{"slug": "client"}],
+                                                           filings=filings, citation="Senate"))
+
+    @staticmethod
+    def archive(text, name="1.xml"):
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w") as archive:
+            archive.writestr(name, text)
+        return buf.getvalue()
+
+    def request(self, url, **kwargs):
+        if url == lda_sources.HOUSE + "LdSearchPastFilings.json":
+            return json.dumps([dict(file=name, name=name) for name in self.available]).encode(), None
+        if url.startswith(lda_sources.BASE):
+            return b'{"count":0,"results":[],"next":null}', None
+        name = url.removeprefix(lda_sources.HOUSE)
+        self.assertIn(name, self.available)
+        return self.payloads[name], None
+
+    def test_cold_runner_reconciles_current_quarter_and_preserves_historical_date(self):
+        first = ingest_lda.build()
+        self.assertEqual(first["reports"], 2)
+        self.assertEqual(first["checkedAt"], "2025-07-15")
+        self.assertEqual(first["periods"][0]["checkedAt"], "2025-07-15")
+        self.assertEqual(first["periods"][0]["fallback"], "missing-from-house-manifest")
+        self.assertEqual(first["periods"][1]["checkedAt"], "2025-08-20")
+        self.assertEqual(first["registrationsCheckedAt"], "2025-08-20")
+        self.assertEqual(first["apiWindow"]["through"], "2025-08-20")
+        self.assertEqual(ingest_lda.build(offline=True), first)
+        # Beyond the ordinary overlap a restored runner still checks the outage gap.
+        lda_sources.save(self.cache / "lda-coverage.json", first)
+        self.available.append(self.old)
+        restored = ingest_lda.build()
+        self.assertEqual(restored["checkedAt"], "2025-08-20")
+        self.assertNotIn("fallback", restored["periods"][0])
+        self.assertEqual(restored["apiWindow"]["quarterReplays"], {
+            "2025-q1": {"from": "2025-07-08", "through": "2025-08-12", "records": 0}})
+        self.assertTrue(any("filing_period=first_quarter" in args.args[0] and "filing_year=2025" in args.args[0]
+                            for args in self.fetch.call_args_list))
+        self.assertEqual(ingest_lda.build(offline=True), restored)
+
+    def test_invalid_live_download_cannot_use_previous_copy(self):
+        self.available.append(self.old)
+        self.payloads[self.old] = self.archive("invalid", "wrong.txt")
+        with self.assertRaisesRegex(ValueError, "Invalid House ZIP"):
+            ingest_lda.build()
+
+    def test_missing_unpublished_quarter_and_registration_fail_even_with_a_zip(self):
+        for filename in (self.new, self.reg):
+            with self.subTest(filename=filename):
+                (self.cache / filename).write_bytes(self.payloads[filename])
+                self.available = [name for name in (self.old, self.new, self.reg) if name != filename]
+                with self.assertRaisesRegex(ValueError, "Missing House archive"):
+                    ingest_lda.build()
+        self.assertFalse((self.cache / "posting-watermark.json").exists())
+
+    def test_fallback_requires_exact_release_pin_count_and_valid_xml_archive(self):
+        for update in ({"sha256": "0" * 64}, {"archive": lda_sources.HOUSE + self.new},
+                       {"forms": 2}, {"held": 1}, {"published": 0}, {"published": 2}):
+            with self.subTest(update=update):
+                lda_sources.save(self.cache / "lda-coverage.json", {**self.cover, "periods": [{**self.entry, **update}]})
+                with self.assertRaises(ValueError):
+                    ingest_lda.build()
+        invalid = self.archive("not an XML file", "1.txt")
+        self.entry["sha256"] = lda_sources.digest(invalid)
+        lda_sources.save(self.cache / "lda-coverage.json", self.cover)
+        (self.cache / self.old).write_bytes(invalid)
+        with self.assertRaisesRegex(ValueError, "Invalid House ZIP"):
+            ingest_lda.build()
+        (self.cache / self.old).unlink()
+        with self.assertRaisesRegex(ValueError, "Missing House archive"):
+            ingest_lda.build()
+
+    def test_missing_house_file_never_bypasses_reconciliation(self):
+        row = version("Q1", "unknown", "2025-08-19T13:22:00-04:00", "Artificial intelligence",
+                      client_name="Client", registrant_name="Firm")
+        row["filing_year"] = 2025
+        with patch.object(ingest_lda, "api_index", return_value=[row]):
+            with self.assertRaisesRegex(ValueError, "unresolved LDA reports"):
+                ingest_lda.build()
+        self.assertFalse((self.cache / "posting-watermark.json").exists())
 
 
 class LDARefresh(TestCase):

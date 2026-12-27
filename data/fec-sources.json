@@ -1,10 +1,76 @@
 {
   "2026": [
     {
+      "file": "1884071",
+      "committee": "C00733352",
+      "archive": "20250404",
+      "sha256": "60a6e31f99406fa8121777881bacdf888ed2669cdfc3ee962b231f862d8f5354"
+    },
+    {
+      "file": "1898010",
+      "committee": "C00907584",
+      "archive": "20250702",
+      "sha256": "f6a11acfcd3c4a2c9fc9c862c66dc97887d29b5af9ef62451be93618946e722b"
+    },
+    {
+      "file": "1898395",
+      "committee": "C00733352",
+      "archive": "20250705",
+      "sha256": "00bedc911873bbf19dfb9f4bf35eb1528c13cb01b965e9d817bf0c275729dc1a"
+    },
+    {
+      "file": "1906367",
+      "committee": "C00875278",
+      "archive": "20250728",
+      "sha256": "b80b17c714c3ca92df6d861f282b2797696af39057e5952cb821e06796246b79"
+    },
+    {
+      "file": "1907157",
+      "committee": "C00559740",
+      "archive": "20250730",
+      "sha256": "4222dc36b3ebe68dac3b9188b32680b8c263dacb93194cc3d5a38ed8688990a9"
+    },
+    {
+      "file": "1907232",
+      "committee": "C00542217",
+      "archive": "20250730",
+      "sha256": "46a0804ffc9da9ebe8c7c7c4fa5fe9b3821fa82660e42b4f07996482f032eed0"
+    },
+    {
+      "file": "1907313",
+      "committee": "C00892919",
+      "archive": "20250730",
+      "sha256": "f788ba96c75b482c25b021001419adeca106a4f53a85aec43eb71fa5c11afe1c"
+    },
+    {
       "file": "1907498",
       "committee": "C00573733",
       "archive": "20250730",
       "sha256": "50c33aea72cc3a257fe57b818ce866241114d1e4a0f374ab0670637373d5dc44"
+    },
+    {
+      "file": "1908198",
+      "committee": "C00898130",
+      "archive": "20250731",
+      "sha256": "3c83d2f5d70f4b23f9284406f321404eb2cdfc0a7f1545f79a0fb48ddd255ed5"
+    },
+    {
+      "file": "1908414",
+      "committee": "C00894709",
+      "archive": "20250731",
+      "sha256": "5ef665d85513cfde074b242edaa9045621c3a955c6ed6628a0d4e985400927d4"
+    },
+    {
+      "file": "1908589",
+      "committee": "C00638528",
+      "archive": "20250731",
+      "sha256": "9c7efbcfeae3729882f26b60596aaaa0c3508045bf7113ad3f112f8e2073c235"
+    },
+    {
+      "file": "1908804",
+      "committee": "C00638528",
+      "archive": "20250731",
+      "sha256": "f4648bcf6dae6acd1e88d1bd1514c8c9b75500c27955336d2d2f7248b3feb584"
     },
     {
       "file": "1909353",
@@ -13,10 +79,10 @@
       "sha256": "27d999e3bcf6a784c70aa5954c05ad0697ce25101ec605d9c25fcb4fe18b5872"
     },
     {
-      "file": "1909708",
-      "committee": "C00685719",
+      "file": "1909733",
+      "committee": "C00550970",
       "archive": "20250801",
-      "sha256": "0f17adc40571c356ee2106af388324994bba372b39434b151279eaa0ce7b612b"
+      "sha256": "8488368570ece58d461af4b6dd9eaa0c71e1deff07b04188d065dbb4e0838dc7"
     },
     {
       "file": "1909741",
@@ -25,10 +91,22 @@
       "sha256": "2c291637fd36d41fb7fd98b92fdc158cba8459fc79545ab028155a13840e19e7"
     },
     {
+      "file": "1909769",
+      "committee": "C00484642",
+      "archive": "20250801",
+      "sha256": "32883dc306cec3d38e9d73e9611680c850f1b0ebd77d6e7a82dddd3c89f17721"
+    },
+    {
       "file": "1916859",
       "committee": "C00728667",
       "archive": "20250929",
       "sha256": "ee607d477e1103855e6150bce9a86052a5c25db9eccbd7f2cc659f945988e281"
+    },
+    {
+      "file": "1917169",
+      "committee": "C00733352",
+      "archive": "20251001",
+      "sha256": "2c3aef501e5673a692a21a3a9e981c60679cc298b649a332e8a8bfa46ba9b401"
     },
     {
       "file": "1922800",
@@ -43,10 +121,22 @@
       "sha256": "db5f9938d585dc4a33fe8edd4ae6b3e374093bb44d6ae50068ac996c2fad1a4e"
     },
     {
+      "file": "1924078",
+      "committee": "C00571703",
+      "archive": "20251104",
+      "sha256": "4a66c02d9922ada6e574bd67a71808f1ad71ec854207d36b6046d998a5966c31"
+    },
+    {
       "file": "1925779",
       "committee": "C00559740",
       "archive": "20251119",
       "sha256": "bea644827728d9d7b71a962061359aba616be88d53ba4e3151863b15417c6715"
+    },
+    {
+      "file": "1929687",
+      "committee": "C00559740",
+      "archive": "20251220",
+      "sha256": "26603c64fe4b2923d1bffd7725e05f23f1ca0f6927bc8bb1b1aa16896a6c9d26"
     },
     {
       "file": "1930534",
@@ -55,16 +145,46 @@
       "sha256": "2af6bd1be4dcbe6cf4773c8bb883a5e5c66d03d49e82a31362fbea7fa15d12eb"
     },
     {
-      "file": "1935090",
-      "committee": "C00685719",
-      "archive": "20260124",
-      "sha256": "5ec5fe153f8b4efd6e42988997d747ecfbeed2d357dc454a0c430e2dcc2b114a"
+      "file": "1932152",
+      "committee": "C00733352",
+      "archive": "20260112",
+      "sha256": "af35f45a72fb6c1995abcf67ca22db4c65bf6b607aad8e8569edf7dec2be62b6"
     },
     {
-      "file": "1935091",
-      "committee": "C00685719",
-      "archive": "20260124",
-      "sha256": "f6bee932651057a05011297f3b9f08e2602c1ab3f803c2a7a2287c558cbf626b"
+      "file": "1933672",
+      "committee": "C00907584",
+      "archive": "20260119",
+      "sha256": "69195c5de37826a0059ead79adde56ed0d16bb584b52abde680bcd515a4ea2ff"
+    },
+    {
+      "file": "1934329",
+      "committee": "C00894709",
+      "archive": "20260121",
+      "sha256": "e897da2cf3ac9d2b1c355ecbbca021f7a33779046ff28a49b74bd8c996984cc5"
+    },
+    {
+      "file": "1934782",
+      "committee": "C00728667",
+      "archive": "20260123",
+      "sha256": "8f7565a90f2e24e14bb30eff1a45a975202b4cd856d79de937b1eca55aa737db"
+    },
+    {
+      "file": "1937402",
+      "committee": "C00875278",
+      "archive": "20260129",
+      "sha256": "cc3a7f27c567da600decd4d5b3478ecea73a1b28a639a30818272e6b17ae1088"
+    },
+    {
+      "file": "1937891",
+      "committee": "C00898130",
+      "archive": "20260129",
+      "sha256": "29f1a8c8d824663b4d5f87b282a92860ad4635fd15a99a1fa9c84f421a7f0e50"
+    },
+    {
+      "file": "1938725",
+      "committee": "C00892919",
+      "archive": "20260130",
+      "sha256": "8d2788422e5e216a43ee94d627f98b15f85e7ca067bafc02a37d89a6e8c38bf9"
     },
     {
       "file": "1939734",
@@ -85,10 +205,46 @@
       "sha256": "8329c669ce20ab43df3148eaf725f60656adf9199604262e65c3c943c9e2cbf5"
     },
     {
+      "file": "1940033",
+      "committee": "C00559740",
+      "archive": "20260130",
+      "sha256": "c4fe683e2433e7daa945acf61a484f35ecc1e986de18be9154eeb902fc1dcbaa"
+    },
+    {
       "file": "1942177",
       "committee": "C00650432",
       "archive": "20260131",
       "sha256": "13b2b7b02fbe64ef90117d17752e437b997857833bf1e15f6e914d823e611be8"
+    },
+    {
+      "file": "1942380",
+      "committee": "C00928390",
+      "archive": "20260131",
+      "sha256": "c940c0c81b050958c6c91751226eaf394aaf48fac1511b325cfeb14f6c063ef3"
+    },
+    {
+      "file": "1942670",
+      "committee": "C00650432",
+      "archive": "20260131",
+      "sha256": "8cb99ee9640d24f859e10a3be68d7bf0c1dcfc7fe806cac2211e7389f07c7591"
+    },
+    {
+      "file": "1943509",
+      "committee": "C00892471",
+      "archive": "20260131",
+      "sha256": "cb95cca1c3a167bf17653fd1b439c0cdaf07939367f625a1b6f27975608e2728"
+    },
+    {
+      "file": "1943996",
+      "committee": "C00484642",
+      "archive": "20260201",
+      "sha256": "a5d245f0ff8c56fe84386945e6b5e9598df85df64335399978ec38f7d497968c"
+    },
+    {
+      "file": "1947425",
+      "committee": "C00879510",
+      "archive": "20260218",
+      "sha256": "9c0109419a2a6bb6675ab921b11553a3677a5ef3ec43b0b33e5a3e2b107c44de"
     },
     {
       "file": "1947691",
@@ -115,16 +271,16 @@
       "sha256": "f6c4c5b24868b33e10eb80ab5504de0cef105ecc1c68eac871f978d9d781487d"
     },
     {
+      "file": "1949722",
+      "committee": "C00892471",
+      "archive": "20260220",
+      "sha256": "3962c2c008a625dbf45e2b04e641ea1d25de1b8361051bbf597daaaef634b270"
+    },
+    {
       "file": "1950739",
       "committee": "C00571703",
       "archive": "20260227",
       "sha256": "d2e63f260c46137ce0f5144233540cf9e81ca933e7a5d88cab68854b03f06e96"
-    },
-    {
-      "file": "1951706",
-      "committee": "C00685719",
-      "archive": "20260305",
-      "sha256": "e4e93999d04fac7354ab973a0a9bb6d88c6316d1b03912ca470d334b6ba78b53"
     },
     {
       "file": "1952075",
@@ -151,6 +307,24 @@
       "sha256": "c203cd0d6611d66c97e2404d52921968399e7c65d819774c24cd9946d5166e2a"
     },
     {
+      "file": "1955690",
+      "committee": "C00892471",
+      "archive": "20260320",
+      "sha256": "d0aa9a94324f84b846b4ede7603d0c6b629ff533b1a2765b275a36300551a1a0"
+    },
+    {
+      "file": "1958529",
+      "committee": "C00907584",
+      "archive": "20260407",
+      "sha256": "19c390cbf0938b400e5f048ad4e85e3775d90d97e734f774cf313f40fafab458"
+    },
+    {
+      "file": "1959383",
+      "committee": "C00894709",
+      "archive": "20260409",
+      "sha256": "683ad50cc94e1c79b7f149ecae1e60da6635c51404715e2e43e4f4cc4ff451e0"
+    },
+    {
       "file": "1960388",
       "committee": "C00573733",
       "archive": "20260413",
@@ -175,10 +349,28 @@
       "sha256": "e50d1d5b39cfbb7ad8dccf84b383892a487587b2acdd447daa6e351e0b76f470"
     },
     {
-      "file": "1966879",
-      "committee": "C00685719",
+      "file": "1963464",
+      "committee": "C00875278",
+      "archive": "20260415",
+      "sha256": "efda963d97663704cea26c7ee300b73bbf672be77d1891db5da340e06e6cebf7"
+    },
+    {
+      "file": "1965287",
+      "committee": "C00879510",
+      "archive": "20260415",
+      "sha256": "3bb731c1333aa400bca5420a9627811f150bb3c63711c54778a12b8214d3f54f"
+    },
+    {
+      "file": "1967045",
+      "committee": "C00892919",
       "archive": "20260416",
-      "sha256": "923bbe177341ad36d921349bd8bf40f32cd1c13bbdd5d499f9720805eb11006a"
+      "sha256": "cb6f37cc6ec832bd933ac4f681a13dfd6530103aaa75669398f4c11682928b10"
+    },
+    {
+      "file": "1967352",
+      "committee": "C00484642",
+      "archive": "20260416",
+      "sha256": "d72ae756ffe75a0cb9ab9fdbf866f38a8052850f111672796db034a6b6b6c5d0"
     },
     {
       "file": "1969388",
@@ -203,6 +395,12 @@
       "committee": "C00923417",
       "archive": "20260422",
       "sha256": "60f3e7f1bed63569d9ee55394ef6bc4ca4166e50c2b298abb1f372bc7ef4251a"
+    },
+    {
+      "file": "1971776",
+      "committee": "C00550970",
+      "archive": "20260430",
+      "sha256": "39b3fca924504a414872961e0ba544cdd27a225a5f307e37f628d85357ac3a72"
     },
     {
       "file": "1974746",
@@ -253,10 +451,22 @@
       "sha256": "f63166818f10d69b3dc09c550b0f363e94ad34b31664205b0542934c18a0a9a5"
     },
     {
+      "file": "1978142",
+      "committee": "C00892471",
+      "archive": "20260520",
+      "sha256": "cad4bb8980bce617e80f0a200ece69e8c77498cb266bef7829a1d253db5e232f"
+    },
+    {
       "file": "1978663",
       "committee": "C00733352",
       "archive": "20260521",
       "sha256": "aea03e3efed1242f86a75c4579b29aaf25fa38fea7eb96c9c1094e1903d2272f"
+    },
+    {
+      "file": "1978836",
+      "committee": "C00504530",
+      "archive": "20260522",
+      "sha256": "b459a3538602d5091197e424615045a7cc8050557e058fb935138d23c84a3d5d"
     },
     {
       "file": "1978840",
@@ -289,12 +499,6 @@
       "sha256": "685f5d7e2cebb326fda8b2cd26e7c4ad485db79df4589e6566e2518e77a458be"
     },
     {
-      "file": "1982850",
-      "committee": "C00928374",
-      "archive": "20260612",
-      "sha256": "f01bac72049b0568a0db8cc198b4305ddc5287ad88b0d6da2456cdf4be8ae148"
-    },
-    {
       "file": "1983663",
       "committee": "C00550970",
       "archive": "20260616",
@@ -305,6 +509,12 @@
       "committee": "C00916692",
       "archive": "20260620",
       "sha256": "737276efb3ccc2bf0269799c6f4c81b3c13b4bebd11c5c70404e06a0c0ad6ce4"
+    },
+    {
+      "file": "1986089",
+      "committee": "C00892471",
+      "archive": "20260620",
+      "sha256": "c800b2a1eebab639a45beaf1d0f9c07f6c497a115d492c3dc98f7d31553eb88a"
     },
     {
       "file": "1986100",
@@ -323,6 +533,12 @@
       "committee": "C00571703",
       "archive": "20260626",
       "sha256": "76bfb7d76b75027c1e49a1ebd103f2aa1ebf32155e0b5c88893eb01ce3e0137d"
+    },
+    {
+      "file": "1988253",
+      "committee": "C00907584",
+      "archive": "20260706",
+      "sha256": "d827145262e51353c09c141b2d60d64b489d2daa7eb670f17a4e8ec071580218"
     },
     {
       "file": "1991704",
@@ -349,6 +565,24 @@
       "sha256": "02e11bba45fb627b7a302c419da80e4079553348fe2b3bacee5c2f90a9b0e6a8"
     },
     {
+      "file": "1993396",
+      "committee": "C00916114",
+      "archive": "20260715",
+      "sha256": "80ba185b67de4b34cc04815b407a87106eba886a414f91edb412bee231545500"
+    },
+    {
+      "file": "1993682",
+      "committee": "C00892919",
+      "archive": "20260715",
+      "sha256": "649d149852b11ade4bd7dd03446acde36e61bb5edb64466dfe0417f7cf9f9280"
+    },
+    {
+      "file": "1994129",
+      "committee": "C00879510",
+      "archive": "20260715",
+      "sha256": "d11fc17f75e279d54d82523360e99b9b178da69e4e4bc756bd4724a8c6732b94"
+    },
+    {
       "file": "1994718",
       "committee": "C00733352",
       "archive": "20260715",
@@ -361,16 +595,16 @@
       "sha256": "31ed0fd8cc0e04d3a09902aa334a9270d86223eeb32ec1c4714866b5ad076fd8"
     },
     {
+      "file": "1995938",
+      "committee": "C00898130",
+      "archive": "20260715",
+      "sha256": "da6a4cdfc3a4dc61368ecb3474a3e4949ce08bb61b5e5b506707c087a3c22264"
+    },
+    {
       "file": "1996156",
       "committee": "C00571703",
       "archive": "20260715",
       "sha256": "b8780df96f2a31875f6e81587983b7c2044757733c1c65bcd1b45a5fb7923b56"
-    },
-    {
-      "file": "1996628",
-      "committee": "C00685719",
-      "archive": "20260715",
-      "sha256": "cee127392b6b9aed9d1dfa2bf19f9974551927d266b82a28d982e8691b52d43f"
     },
     {
       "file": "1996816",
@@ -379,10 +613,10 @@
       "sha256": "eae71eb99d84647a86eb17a3caf63d1d6a3b7fda122c3d7301a0f0cef26acc4d"
     },
     {
-      "file": "1997879",
-      "committee": "C00928374",
+      "file": "1997565",
+      "committee": "C00484642",
       "archive": "20260716",
-      "sha256": "35a8ddf5945b52d7c5ed10f467795077a66a1c28f04a3c50b11fd0f8a5648728"
+      "sha256": "e5146f8993777f9a842c3fba1f06796c56089192f3d6c3812c794a47d133b9be"
     },
     {
       "file": "1997889",
@@ -391,16 +625,34 @@
       "sha256": "395b4902cbe78d704bbe71d58b4bc93a37d02bf1498bdafb5622c6f94cab6e6b"
     },
     {
+      "file": "1998232",
+      "committee": "C00650432",
+      "archive": "20260716",
+      "sha256": "9b85617335354dec5d90bf90d9de76fa9cb01606a284968d9f251c4c1be01de5"
+    },
+    {
+      "file": "1998246",
+      "committee": "C00650432",
+      "archive": "20260716",
+      "sha256": "49617a21bc1bb798c8252a4c3b65429d102661cec65b960e46b8ce796dbacfce"
+    },
+    {
+      "file": "1999796",
+      "committee": "C00559740",
+      "archive": "20260720",
+      "sha256": "bb4711f00d5de9b4500fc8f77ee731fb120784ba654768c59e695c11f8821986"
+    },
+    {
+      "file": "2000587",
+      "committee": "C00892471",
+      "archive": "20260720",
+      "sha256": "951fbf26c964d66124c3c3a40bbabf49918619ea9d1de0dfe242e7684260d456"
+    },
+    {
       "file": "2000718",
       "committee": "C00916692",
       "archive": "20260720",
       "sha256": "93ea169167e6eba6f7eb141aebcd77e4cb3223cb27a10e83738bc1c38f20dbe6"
-    },
-    {
-      "file": "2003868",
-      "committee": "C00685719",
-      "archive": "20260804",
-      "sha256": "d3aabab9b9e798c4bc1d054d5b28ebbe1cb4eb874c42a4de5a43bea3f34b4c89"
     },
     {
       "file": "2004391",
@@ -445,16 +697,16 @@
       "sha256": "1931c66a65ae0f0c62791510471b989ea56548063c6cf104e5fbaf95f1a9d113"
     },
     {
+      "file": "2009096",
+      "committee": "C00892471",
+      "archive": "20260820",
+      "sha256": "42badd53fb9148154d7ce855fee9f6cee1b01a51852fafe3546e36f0cde5d9d2"
+    },
+    {
       "file": "2009368",
       "committee": "C00573733",
       "archive": "20260821",
       "sha256": "8a927ca0aee79fdc852a2c065311531d9814b8e8741f3236a5bbdcf27e54110a"
-    },
-    {
-      "file": "2014386",
-      "committee": "C00923417",
-      "archive": "20260920",
-      "sha256": "d6775dcf0ad98cfb37ba7c68711b713ab0bb8927da6de175beb7138344a1fcd0"
     },
     {
       "file": "2014388",
@@ -487,16 +739,58 @@
       "sha256": "baedce7183b3f1c025ca1e5f40f5e658a9999d38a12760404587a2b0728a5347"
     },
     {
+      "file": "2019466",
+      "committee": "C00907584",
+      "archive": "20261011",
+      "sha256": "e5b80ff24860152ef348af8ed8bde69430630d8c8f237e8387729515d08f9544"
+    },
+    {
       "file": "2020738",
       "committee": "C00928374",
       "archive": "20261013",
       "sha256": "3b667ec62ab1d90d68a302c2fc6dcaad8982718eb471b76107e58c4f5806393a"
     },
     {
+      "file": "2020829",
+      "committee": "C00930503",
+      "archive": "20261013",
+      "sha256": "2e2e9c1d5d7c7f54c8f3acb171732ac10fe70fb25165d3d3ac3bc47d82a4cd87"
+    },
+    {
+      "file": "2020830",
+      "committee": "C00930503",
+      "archive": "20261013",
+      "sha256": "0f9c605ff513cc41fc133c8cfbab8d10381efeba0a6f7b4b93bc5d49eb07e46d"
+    },
+    {
       "file": "2021271",
       "committee": "C00728667",
       "archive": "20261014",
       "sha256": "69bdbd772b2dc12471b92d0e8b1a30806ae03978319660fdd07c00fe8cfbb048"
+    },
+    {
+      "file": "2022777",
+      "committee": "C00542217",
+      "archive": "20261015",
+      "sha256": "ff4396ade5721265d92dfc08ff3930755e6320bab4a515f44b3bb8674b6e9531"
+    },
+    {
+      "file": "2022778",
+      "committee": "C00542217",
+      "archive": "20261015",
+      "sha256": "73426f60fa68c5accbc68e49c96933982ca20fe6239d7f20e9b20d181231744b"
+    },
+    {
+      "file": "2022785",
+      "committee": "C00916114",
+      "archive": "20261015",
+      "sha256": "48509975f785bb2836baaf7e84adaf4324e79df3111bc0e350bf0e1427e4afc6"
+    },
+    {
+      "file": "2023557",
+      "committee": "C00892919",
+      "archive": "20261015",
+      "sha256": "52aeb44b9ca0893f00e6322b8a23708299ec717ea74c7b551d43f909b028837e"
     },
     {
       "file": "2024217",
@@ -511,16 +805,16 @@
       "sha256": "a7be7f0ec7b225259a06573819a9596bb9c30d8e730f9fdd585a4342a31df0e4"
     },
     {
-      "file": "2025945",
-      "committee": "C00685719",
-      "archive": "20261015",
-      "sha256": "bfdeeaed9b63a4248533a054218b6bf174afe88637ec62440d0539fb8e095ef5"
-    },
-    {
       "file": "2025952",
       "committee": "C00960211",
       "archive": "20261015",
       "sha256": "5846058f1ab315482aa770887459c57459bcfee744b3856ff576e200e5dd977d"
+    },
+    {
+      "file": "2026056",
+      "committee": "C00898130",
+      "archive": "20261015",
+      "sha256": "70ac114efb2c78fe2e256f7f95d8a89c8830208fa1de6b2e119fa1c4b753cd31"
     },
     {
       "file": "2026216",
@@ -547,16 +841,28 @@
       "sha256": "22414dc0b919de373fed4d0f26b43d9b353247dc0653d57b5f0405180e8940d8"
     },
     {
+      "file": "2027566",
+      "committee": "C00928374",
+      "archive": "20261016",
+      "sha256": "54acd5f9f2c3a940c8cc97421fabca0bcc68a78a2746ee3c9a61c4d231fa0cf6"
+    },
+    {
+      "file": "2027572",
+      "committee": "C00930503",
+      "archive": "20261016",
+      "sha256": "303582d64d64b788d3d94822256a9fcc858d2460243144d169aeab00d061b7f0"
+    },
+    {
       "file": "2027592",
       "committee": "C00928390",
       "archive": "20261016",
       "sha256": "79237420c689e95c83bce45c7288f75afeaa3dc58a0992242480a0cdf9243933"
     },
     {
-      "file": "2027905",
-      "committee": "C00550970",
+      "file": "2027629",
+      "committee": "C00484642",
       "archive": "20261016",
-      "sha256": "2fe6e31c3fa473980f62c31d3d61d0b42bbc39b98f25a1ca904ead4b0fdb03e0"
+      "sha256": "9b469b0560ca9d1ad20819b095c7b3f316748eb76005af21711506abd4dadf59"
     },
     {
       "file": "2027985",
@@ -577,6 +883,12 @@
       "sha256": "603e0e95d48a6874bdfb35c8fab34cc463a5131d27ceae0c06965cedb750af33"
     },
     {
+      "file": "2028491",
+      "committee": "C00907584",
+      "archive": "20261016",
+      "sha256": "f9e04a1f3cbad862427cd3eca1cb9bbe4e63d5620fd4c4a96844b5a7050c83ff"
+    },
+    {
       "file": "2031854",
       "committee": "C00916692",
       "archive": "20261020",
@@ -587,12 +899,6 @@
       "committee": "C00923417",
       "archive": "20261020",
       "sha256": "26b6ea77a76c99ee821ea7653157234e5ab8c3afd466601647328eacedcab4eb"
-    },
-    {
-      "file": "2033407",
-      "committee": "C00559740",
-      "archive": "20261020",
-      "sha256": "63e8f01adde4d4ba557f62eedf2baf3628155d3315f2f3eec307e0a854aec80e"
     },
     {
       "file": "2033718",
@@ -637,22 +943,10 @@
       "sha256": "bf803537d8d30594f0836db51077151a046059eaceb6cc77cec17238c454f941"
     },
     {
-      "file": "2038741",
-      "committee": "C00960211",
-      "archive": "20261022",
-      "sha256": "0c3b0e6181b4d1ee6e08dff681fa9a6f97435f342e6251be28987f0eba9eed68"
-    },
-    {
       "file": "2038959",
       "committee": "C00879510",
       "archive": "20261022",
       "sha256": "ab62fbf783ab75c04bdc9b30edc18d16a045c26224639ced068cce6d9774ca57"
-    },
-    {
-      "file": "2039045",
-      "committee": "C00685719",
-      "archive": "20261022",
-      "sha256": "12b2e585ed2c9271362821ca0ed3b29d9c0984bb47873b10f0d2a51430c427a0"
     },
     {
       "file": "2039204",
@@ -661,22 +955,16 @@
       "sha256": "219205e158f93b3ef55868d3ac72d338115ecbfeaf89bb92bbc679b4d0ad0dae"
     },
     {
+      "file": "2039205",
+      "committee": "C00559740",
+      "archive": "20261022",
+      "sha256": "9e943a2a48eca2ea152ccf847b608f6b94ea62070b4be58af1192ed8c7b9a9f2"
+    },
+    {
       "file": "2039206",
       "committee": "C00559740",
       "archive": "20261022",
       "sha256": "5631103a5ca924734889220082c4d81a69b75fd3110ee569a127d23aef902655"
-    },
-    {
-      "file": "2039451",
-      "committee": "C00916692",
-      "archive": "20261023",
-      "sha256": "8730193635c5a7c149fd513c72bb241dacdb4b7f515bff07f7d259a191fb64d4"
-    },
-    {
-      "file": "2039499",
-      "committee": "C00923417",
-      "archive": "20261023",
-      "sha256": "6dd8e0060849273a2fe5d647c752f4a47425dce716abdb23ff88790be9f6cc41"
     },
     {
       "file": "2039753",
@@ -701,6 +989,18 @@
       "committee": "C00484642",
       "archive": "20261023",
       "sha256": "5f45d58a298fc82e2600affd49b096095b0297a82cbdf345baddd0bdfa459b24"
+    },
+    {
+      "file": "2047623",
+      "committee": "C00923417",
+      "archive": "20261113",
+      "sha256": "83c321258feafb7c6878cedbf922150b29c427b952f5c97eb51e2bdc44133a5c"
+    },
+    {
+      "file": "2049294",
+      "committee": "C00907584",
+      "archive": "20261124",
+      "sha256": "50d34e0b2bd712655ff75f5898cab11790f52740dd60511f17f84e64e8a7d129"
     },
     {
       "file": "2052281",
@@ -745,12 +1045,6 @@
       "sha256": "1408c0e543048e1709cc8570909a40494d0dfbfd97105cf42dd053b5ad108b7a"
     },
     {
-      "file": "2054608",
-      "committee": "C00685719",
-      "archive": "20261203",
-      "sha256": "c68fde076515c0da353a12ee85681a4fa160b5df19643247bee405c76ee7400f"
-    },
-    {
       "file": "2054669",
       "committee": "C00923417",
       "archive": "20261203",
@@ -779,6 +1073,18 @@
       "committee": "C00928374",
       "archive": "20261203",
       "sha256": "d5fe2091ec7fea5d21881537a291c299495fa86b72da1eb5b44bcb71aea7880b"
+    },
+    {
+      "file": "2056808",
+      "committee": "C00928374",
+      "archive": "20261203",
+      "sha256": "4f9598ee7a59bf0b700cc857efb4a66d3f407f55bfbdcc427328a88b55b99574"
+    },
+    {
+      "file": "2056821",
+      "committee": "C00928374",
+      "archive": "20261203",
+      "sha256": "ecf75fa49e66289769c1412b84e2d14418d05adf117a21d7034724ced0b46a34"
     },
     {
       "file": "2056871",
@@ -841,10 +1147,34 @@
       "sha256": "247739670d046bf704090930a0634b75a5d27f98281e6eb5a0d23347730699ea"
     },
     {
+      "file": "2059319",
+      "committee": "C00484642",
+      "archive": "20261204",
+      "sha256": "97d9f780fac455de00c9900bd04a2b72f64ed9eaabd1f90b6a8d6c30882d8865"
+    },
+    {
       "file": "2059763",
       "committee": "C00650432",
       "archive": "20261204",
       "sha256": "b472b8e4af70f34ca1d80186ae295f222cdc3d8e8ab447fc16e83b51e5bef24a"
+    },
+    {
+      "file": "2060485",
+      "committee": "C00550970",
+      "archive": "20261209",
+      "sha256": "d7f4bfb951fd315e6d1c534c7ec661d5f327fa4076b32011a0441cbc509a0497"
+    },
+    {
+      "file": "2060533",
+      "committee": "C00550970",
+      "archive": "20261209",
+      "sha256": "79928528bf808c21e234c9bd0952717980d31a5ae638a27f3087798c179d6f7c"
+    },
+    {
+      "file": "2060715",
+      "committee": "C00550970",
+      "archive": "20261211",
+      "sha256": "19018d5fd63ec93464854228973ddf4499194e3731baf5d36ec83a7be4ebbf20"
     }
   ]
 }

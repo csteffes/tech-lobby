@@ -386,15 +386,77 @@ def inherited_profiles(snapshot):
             for hid, values in profiles.items() if len(values) == 1 for slug, name, kind in values}
 
 
+def published_quarters(periods, cutoff):
+    """Pin only previously reconciled LD-2 archives, never a new quarter or LD-1."""
+    path = DATA / "lda-coverage.json"
+    if not path.exists():
+        return {}
+    coverage = json.loads(path.read_text())
+    if coverage["status"] != "reconciled" or coverage["unresolved"]:
+        raise ValueError("Unverified public archive checkpoint")
+    supported = {pid for pid, *_ in periods}
+    pins = {}
+    for entry in coverage["periods"]:
+        pid = entry["id"]
+        if pid not in supported or pid > coverage["throughPeriod"]:
+            continue
+        name = archive_name(pid)
+        checked = entry.get("checkedAt", coverage["checkedAt"])
+        if date.fromisoformat(checked) > cutoff:
+            # A historical offline run cannot borrow a later public pin.
+            continue
+        if (name in pins or entry["held"] or entry["published"] <= 0 or
+                checked > coverage["apiWindow"]["through"]):
+            raise ValueError(f"Invalid published House checkpoint for {pid}")
+        pins[name] = {**entry, "checkedAt": checked}
+    return pins
+
+
+def bridge_archive_gaps(window, periods, sources, published, offline):
+    """Replay affected postings before the normal overlap, even on a cold runner.
+
+    A late amendment can remove a report from the AI series. Once that posting
+    ages out of the ordinary window, a stale ZIP alone would revive the report.
+    Include the first live run after restoration to reconcile the transition.
+    """
+    gaps = {}
+    saved = window.get("quarterReplays", {})
+    for pid, year, period, _ in periods:
+        name = archive_name(pid)
+        prior = published.get(name, {})
+        if offline:
+            if pid not in saved:
+                continue
+            start, end = saved[pid]["from"], saved[pid]["through"]
+        else:
+            if not (sources[name].get("fallback") or prior.get("fallback")):
+                continue
+            start = max(window["firstPostingDate"],
+                        (date.fromisoformat(prior["checkedAt"]) - timedelta(days=7)).isoformat())
+            end = (date.fromisoformat(window["from"]) - timedelta(days=1)).isoformat()
+            if start > end:
+                continue
+        rows = query({"filing_year": year, "filing_period": period,
+                      "filing_dt_posted_after": start, "filing_dt_posted_before": window["from"]},
+                     refresh=not offline, offline=offline)
+        gaps[pid] = {"from": start, "through": end, "records": len(rows)}
+    if offline and gaps != saved:
+        raise ValueError("Cached historical LDA posting replay changed")
+    if gaps:
+        window["quarterReplays"] = gaps
+
+
 def build(offline=False):
     cutoff = as_of()
     periods = calendar(today=cutoff)
     years = sorted({year for _, year, _, _ in periods})
     names = [archive_name(pid) for pid, *_ in periods] + [f"{year}_Registrations_XML.zip" for year in years]
     # LD-1 filings begin arriving before a new year's first LD-2 is due.
-    sources = archives(names, offline, [f"{cutoff.year}_Registrations_XML.zip"])
+    published = published_quarters(periods, cutoff)
+    sources = archives(names, offline, [f"{cutoff.year}_Registrations_XML.zip"], published=published)
     years = sorted(int(name[:4]) for name in sources if name.endswith("_Registrations_XML.zip"))
     window = incremental(cutoff, offline)
+    bridge_archive_gaps(window, periods, sources, published, offline)
     previous = json.loads((DATA / "snapshot.json").read_text())
     by_date, api_by_date = defaultdict(list), defaultdict(list)
     for item in old_records(previous):
@@ -466,24 +528,31 @@ def build(offline=False):
         latest = [max(series, key=lambda r: r["dt_posted"]) for pair, series in api_series.items() if pair[0] == pid]
         issues.extend(delta_issues(index, latest, seen, window["firstPostingDate"]))
         old_count = sum(1 for r in previous["filings"] if r["periodId"] == pid)
+        if meta.get("fallback") and old_count != published[filename]["published"]:
+            raise ValueError(f"Published House checkpoint differs from prior snapshot in {pid}")
         prior = counts[-1]["published"] if counts else 0
         # A truncated archive or a handful of early disclosures must not advance the site.
         if (not accepted or len(accepted) < 0.75 * (old_count or prior)
                 or meta["count"] != sum(index["forms"].values()) + index["afterCutoff"]):
             raise ValueError(f"Unexpected House filing coverage in {pid}, refusing partial release")
         counts.append(dict(id=pid, archive=meta["url"], sha256=meta["sha256"], forms=meta["count"],
+                           checkedAt=min(cutoff.isoformat(), meta["checkedAt"][:10], window["through"]),
                            versions=meta["count"] - index["count"] - index["afterCutoff"],
                            groups=index["count"], candidates=len(rows), published=len(accepted),
                            held=len(issues), related=len(index["related"]), xmlRepairs=index["xmlRepairs"],
                            printVerified=sum(r["activity_source"].endswith("+print") for r in accepted)))
+        if meta.get("fallback"):
+            counts[-1]["fallback"] = meta["fallback"]
         held.extend(issues)
         reports.extend(accepted)
         related.extend(index["related"])
         print(f"{pid}: {len(accepted)} matched, {len(issues)} held", flush=True)
 
-    checked_at = min([window["through"], cutoff.isoformat()] +
-                     [m["checkedAt"][:10] for m in sources.values() if m["checkedAt"]])
+    registrations_checked = min([window["through"], cutoff.isoformat()] +
+                                [sources[f"{year}_Registrations_XML.zip"]["checkedAt"][:10] for year in years])
+    checked_at = min([registrations_checked] + [row["checkedAt"] for row in counts])
     status = dict(checkedAt=checked_at, throughPeriod=periods[-1][0], apiWindow=window,
+                  registrationsCheckedAt=registrations_checked,
                   periods=counts, unresolved=len(held), registrations=len(all_reg), related=len(related),
                   reports=len(reports), status="review" if held else "reconciled", citation=previous["citation"])
     retired = [r for r in previous["filings"] if r["uuid"] not in seen]
@@ -492,7 +561,7 @@ def build(offline=False):
         raise ValueError(f"{len(held)} unresolved LDA reports. Review {CACHE / 'coverage.json'} before release")
     raw = "".join(json.dumps(r, ensure_ascii=False, separators=(",", ":")) + "\n" for r in reports).encode()
     atomic(CACHE / "filings.jsonl", raw)
-    save(CACHE / "registrations.json", {"checkedAt": checked_at, "records": all_reg})
+    save(CACHE / "registrations.json", {"checkedAt": registrations_checked, "records": all_reg})
     archives_by_period = {entry["id"]: entry["archive"] for entry in counts}
     for row in retired:
         row["archive"] = archives_by_period.get(row["periodId"]) if row.get("houseDocument") else None

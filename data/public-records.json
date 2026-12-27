@@ -5411,7 +5411,8 @@
   ]
  },
  "comments": {
-  "status": "key required",
+  "status": "pilot",
+  "checkedAt": "2026-12-27",
   "dockets": {
    "FDA-2026-N-15491": [
     "2026-26039"
@@ -5446,8 +5447,1145 @@
     "2024-31542"
    ]
   },
-  "records": [],
-  "checkedAt": null
+  "documentChecks": {
+   "ED-2025-OS-0118-0001": {
+    "sha256": "e04af7efe4750a7603dee80ee5f604fa4d3c6b4f85aee5aaf6e628249cc5c73b",
+    "detailsCheckedAt": "2026-12-27"
+   },
+   "FDA-2024-D-4488-0001": {
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "detailsCheckedAt": "2026-12-27"
+   },
+   "FDA-2024-D-4488-0002": {
+    "sha256": "6649d221b65119bc4a9433118145025b544fd3fa113e9979be84798aa175cc9a",
+    "detailsCheckedAt": "2026-12-27"
+   }
+  },
+  "documents": {
+   "ED-2025-OS-0118-0001": "09000064b8e8bd6e",
+   "FDA-2024-D-4488-0001": "09000064868a3318",
+   "FDA-2024-D-4488-0002": "09000064868a5889"
+  },
+  "examined": 385,
+  "coverage": {
+   "ED-2025-OS-0118": 334,
+   "FDA-2024-D-4488": 51
+  },
+  "records": [
+   {
+    "id": "ED-2025-OS-0118-0012",
+    "organization": "Better Speech LLC",
+    "date": "2025-07-28",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0012"
+   },
+   {
+    "id": "ED-2025-OS-0118-0037",
+    "organization": "Learning Counsel News Media & Research; Omni-AI Alliance",
+    "date": "2025-07-28",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8e9acaf",
+     "09000064b8e9acb0",
+     "09000064b8e9acb1",
+     "09000064b8e9acb2"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0037"
+   },
+   {
+    "id": "ED-2025-OS-0118-0039",
+    "organization": "Microcollective for AI, Robotics, and the Sciences (MARS)",
+    "date": "2025-07-30",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8e9d986"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0039"
+   },
+   {
+    "id": "ED-2025-OS-0118-0044",
+    "organization": "Sibme AI",
+    "date": "2025-07-30",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0044"
+   },
+   {
+    "id": "ED-2025-OS-0118-0050",
+    "organization": "MegaMinds Inc.",
+    "date": "2025-07-30",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0050"
+   },
+   {
+    "id": "ED-2025-OS-0118-0051",
+    "organization": "Saga Education",
+    "date": "2025-07-30",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0051"
+   },
+   {
+    "id": "ED-2025-OS-0118-0054",
+    "organization": "Code Girls United - operates regionally in Montana",
+    "date": "2025-07-30",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0054"
+   },
+   {
+    "id": "ED-2025-OS-0118-0056",
+    "organization": "Center for Responsible Technology",
+    "date": "2025-07-30",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8eb17cc"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0056"
+   },
+   {
+    "id": "ED-2025-OS-0118-0071",
+    "organization": "Computer Station of Orlando, Inc",
+    "date": "2025-08-05",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0071"
+   },
+   {
+    "id": "ED-2025-OS-0118-0110",
+    "organization": "Inde Ed Project 501c(3) Non-Profit Organization",
+    "date": "2025-08-11",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0110"
+   },
+   {
+    "id": "ED-2025-OS-0118-0133",
+    "organization": "South Brooklyn-STEM28-AI",
+    "date": "2025-08-11",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0133"
+   },
+   {
+    "id": "ED-2025-OS-0118-0136",
+    "organization": "ammi.ai",
+    "date": "2025-08-11",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0136"
+   },
+   {
+    "id": "ED-2025-OS-0118-0144",
+    "organization": "Center for Ethics and Economic Justice, Loyola University New Orleans",
+    "date": "2025-08-11",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0144"
+   },
+   {
+    "id": "ED-2025-OS-0118-0145",
+    "organization": "Schools Beyond Screens",
+    "date": "2025-08-11",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0145"
+   },
+   {
+    "id": "ED-2025-OS-0118-0153",
+    "organization": "Edapt",
+    "date": "2025-08-18",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0153"
+   },
+   {
+    "id": "ED-2025-OS-0118-0154",
+    "organization": "Consortium for School Networking (CoSN)",
+    "date": "2025-08-18",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8ef2f3e"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0154"
+   },
+   {
+    "id": "ED-2025-OS-0118-0192",
+    "organization": "NoFailEdu LLC",
+    "date": "2025-08-27",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8ee515d"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0192"
+   },
+   {
+    "id": "ED-2025-OS-0118-0193",
+    "organization": "WICHE Cooperative for Educational Technology",
+    "date": "2025-08-27",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8ee6975"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0193"
+   },
+   {
+    "id": "ED-2025-OS-0118-0198",
+    "organization": "ECPI University",
+    "date": "2025-08-27",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8ef8ff2"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0198"
+   },
+   {
+    "id": "ED-2025-OS-0118-0201",
+    "organization": "Remora LLC",
+    "date": "2025-08-27",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0201"
+   },
+   {
+    "id": "ED-2025-OS-0118-0204",
+    "organization": "Turning Life On",
+    "date": "2025-09-02",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0204"
+   },
+   {
+    "id": "ED-2025-OS-0118-0207",
+    "organization": "Just Right Reader",
+    "date": "2025-09-02",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8ef8b92"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0207"
+   },
+   {
+    "id": "ED-2025-OS-0118-0208",
+    "organization": "The Ethics and Public Policy Center",
+    "date": "2025-09-02",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8ef9193"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0208"
+   },
+   {
+    "id": "ED-2025-OS-0118-0210",
+    "organization": "Sudbury for Digital Balance",
+    "date": "2025-09-02",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8ef9634"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0210"
+   },
+   {
+    "id": "ED-2025-OS-0118-0211",
+    "organization": "Alliance for Learning Innovation",
+    "date": "2025-09-02",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8ef96b1"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0211"
+   },
+   {
+    "id": "ED-2025-OS-0118-0212",
+    "organization": "TalkingPoints",
+    "date": "2025-09-02",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8efa338"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0212"
+   },
+   {
+    "id": "ED-2025-OS-0118-0213",
+    "organization": "The Screentime Consultant, LLC",
+    "date": "2025-09-02",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8efa3a9"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0213"
+   },
+   {
+    "id": "ED-2025-OS-0118-0214",
+    "organization": "American Speech-Language-Hearing Association (ASHA)",
+    "date": "2025-09-02",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8efb5c9"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0214"
+   },
+   {
+    "id": "ED-2025-OS-0118-0217",
+    "organization": "College Possible",
+    "date": "2025-09-03",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0217"
+   },
+   {
+    "id": "ED-2025-OS-0118-0219",
+    "organization": "Braintrust Tutors Inc.",
+    "date": "2025-09-03",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f00503",
+     "09000064b8f00504"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0219"
+   },
+   {
+    "id": "ED-2025-OS-0118-0224",
+    "organization": "The Reimagined Classroom",
+    "date": "2025-09-03",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0224"
+   },
+   {
+    "id": "ED-2025-OS-0118-0225",
+    "organization": "Brisk Teaching",
+    "date": "2025-09-03",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f0104b"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0225"
+   },
+   {
+    "id": "ED-2025-OS-0118-0228",
+    "organization": "Parents Television and Media Council",
+    "date": "2025-09-03",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0228"
+   },
+   {
+    "id": "ED-2025-OS-0118-0229",
+    "organization": "IEEE",
+    "date": "2025-09-03",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f04ca1"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0229"
+   },
+   {
+    "id": "ED-2025-OS-0118-0230",
+    "organization": "American Federation of School Administrators",
+    "date": "2025-09-03",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f05598"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0230"
+   },
+   {
+    "id": "ED-2025-OS-0118-0231",
+    "organization": "Instructure",
+    "date": "2025-09-03",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f052a6"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0231"
+   },
+   {
+    "id": "ED-2025-OS-0118-0232",
+    "organization": "Accelerate",
+    "date": "2025-09-03",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f05354",
+     "09000064b8f05355"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0232"
+   },
+   {
+    "id": "ED-2025-OS-0118-0233",
+    "organization": "Nha Viet Institute",
+    "date": "2025-09-03",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f05392"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0233"
+   },
+   {
+    "id": "ED-2025-OS-0118-0236",
+    "organization": "Integrus Educational Solutions",
+    "date": "2025-09-03",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0236"
+   },
+   {
+    "id": "ED-2025-OS-0118-0240",
+    "organization": "ECPI University",
+    "date": "2025-09-03",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f0818a"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0240"
+   },
+   {
+    "id": "ED-2025-OS-0118-0241",
+    "organization": "National Student Support Accelerator, Stanford University",
+    "date": "2025-09-03",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f074fe"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0241"
+   },
+   {
+    "id": "ED-2025-OS-0118-0242",
+    "organization": "AACTE: American Association of Colleges for Teacher Education",
+    "date": "2025-09-03",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f08593"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0242"
+   },
+   {
+    "id": "ED-2025-OS-0118-0243",
+    "organization": "Afterschool Alliance / Afterschool STEM Hub",
+    "date": "2025-09-03",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f0898e"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0243"
+   },
+   {
+    "id": "ED-2025-OS-0118-0245",
+    "organization": "McGraw Hill",
+    "date": "2025-09-03",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f082a8"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0245"
+   },
+   {
+    "id": "ED-2025-OS-0118-0246",
+    "organization": "Loyola Marymount University",
+    "date": "2025-09-03",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f082aa"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0246"
+   },
+   {
+    "id": "ED-2025-OS-0118-0247",
+    "organization": "Grand Canyon University",
+    "date": "2025-09-03",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f082b8"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0247"
+   },
+   {
+    "id": "ED-2025-OS-0118-0249",
+    "organization": "Association of American Publishers",
+    "date": "2025-09-03",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f08382"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0249"
+   },
+   {
+    "id": "ED-2025-OS-0118-0251",
+    "organization": "Collaborative for Academic, Social, and Emotional Learning",
+    "date": "2025-09-03",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f083c3"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0251"
+   },
+   {
+    "id": "ED-2025-OS-0118-0253",
+    "organization": "The Perrin Research Institution for Human-Centered A.I.",
+    "date": "2025-09-03",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f08474"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0253"
+   },
+   {
+    "id": "ED-2025-OS-0118-0254",
+    "organization": "The Perrin Research Institution at the University of Virginia",
+    "date": "2025-09-03",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f08482"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0254"
+   },
+   {
+    "id": "ED-2025-OS-0118-0255",
+    "organization": "Truth In Education",
+    "date": "2025-09-03",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f05fef"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0255"
+   },
+   {
+    "id": "ED-2025-OS-0118-0258",
+    "organization": "Junior Achievement USA",
+    "date": "2025-09-03",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0258"
+   },
+   {
+    "id": "ED-2025-OS-0118-0259",
+    "organization": "HMH",
+    "date": "2025-09-03",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f091e7"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0259"
+   },
+   {
+    "id": "ED-2025-OS-0118-0260",
+    "organization": "Calbright College",
+    "date": "2025-09-03",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f0920b"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0260"
+   },
+   {
+    "id": "ED-2025-OS-0118-0262",
+    "organization": "RAND",
+    "date": "2025-09-03",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f0949d"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0262"
+   },
+   {
+    "id": "ED-2025-OS-0118-0263",
+    "organization": "Family Engagement Lab",
+    "date": "2025-09-03",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f094b4"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0263"
+   },
+   {
+    "id": "ED-2025-OS-0118-0264",
+    "organization": "Learning Forward",
+    "date": "2025-09-03",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f094e8"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0264"
+   },
+   {
+    "id": "ED-2025-OS-0118-0265",
+    "organization": "AASA, The School Superintendents Association",
+    "date": "2025-09-03",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f08c3a"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0265"
+   },
+   {
+    "id": "ED-2025-OS-0118-0266",
+    "organization": "Capella University and Strayer University",
+    "date": "2025-09-03",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f08c55"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0266"
+   },
+   {
+    "id": "ED-2025-OS-0118-0267",
+    "organization": "AFT",
+    "date": "2025-09-03",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f08c59"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0267"
+   },
+   {
+    "id": "ED-2025-OS-0118-0268",
+    "organization": "National Education Association",
+    "date": "2025-09-03",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f08c8f"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0268"
+   },
+   {
+    "id": "ED-2025-OS-0118-0270",
+    "organization": "InnovateEDU",
+    "date": "2025-09-03",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f08cb7"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0270"
+   },
+   {
+    "id": "ED-2025-OS-0118-0271",
+    "organization": "National Student Legal Defense Network",
+    "date": "2025-09-03",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f08ced"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0271"
+   },
+   {
+    "id": "ED-2025-OS-0118-0272",
+    "organization": "Partners for Rural Impact",
+    "date": "2025-09-03",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f09d55"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0272"
+   },
+   {
+    "id": "ED-2025-OS-0118-0273",
+    "organization": "STEM Next Opportunity Fund",
+    "date": "2025-09-03",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f09f8e"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0273"
+   },
+   {
+    "id": "ED-2025-OS-0118-0274",
+    "organization": "Software and Information Industry Association",
+    "date": "2025-09-03",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f0a07c",
+     "09000064b8f0a07d"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0274"
+   },
+   {
+    "id": "ED-2025-OS-0118-0276",
+    "organization": "LiveMore ScreenLess",
+    "date": "2025-09-03",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0276"
+   },
+   {
+    "id": "ED-2025-OS-0118-0277",
+    "organization": "National Small Business Association",
+    "date": "2025-09-03",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f0a14f"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0277"
+   },
+   {
+    "id": "ED-2025-OS-0118-0278",
+    "organization": "National Center for Learning Disabilities",
+    "date": "2025-09-03",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f0a17e"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0278"
+   },
+   {
+    "id": "ED-2025-OS-0118-0280",
+    "organization": "Jobs for the Future (JFF)",
+    "date": "2025-09-03",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f0a1ce"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0280"
+   },
+   {
+    "id": "ED-2025-OS-0118-0281",
+    "organization": "Complete College America",
+    "date": "2025-09-03",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f0a1d2"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0281"
+   },
+   {
+    "id": "ED-2025-OS-0118-0282",
+    "organization": "1EdTech Consortium",
+    "date": "2025-09-03",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f099e5"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0282"
+   },
+   {
+    "id": "ED-2025-OS-0118-0284",
+    "organization": "MagicSchool AI",
+    "date": "2025-09-03",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f09a5b"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0284"
+   },
+   {
+    "id": "ED-2025-OS-0118-0285",
+    "organization": "College Possible",
+    "date": "2025-09-03",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0285"
+   },
+   {
+    "id": "ED-2025-OS-0118-0287",
+    "organization": "K12 Security Information Exchange (K12 SIX)",
+    "date": "2025-09-04",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f09ac2"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0287"
+   },
+   {
+    "id": "ED-2025-OS-0118-0288",
+    "organization": "WestEd",
+    "date": "2025-09-04",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f09b31"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0288"
+   },
+   {
+    "id": "ED-2025-OS-0118-0289",
+    "organization": "Edmentum",
+    "date": "2025-09-04",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f09b34"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0289"
+   },
+   {
+    "id": "ED-2025-OS-0118-0291",
+    "organization": "ACT | The App Association",
+    "date": "2025-09-04",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f09b9b"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0291"
+   },
+   {
+    "id": "ED-2025-OS-0118-0292",
+    "organization": "The Institute for Family Studies",
+    "date": "2025-09-04",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f09c3e"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0292"
+   },
+   {
+    "id": "ED-2025-OS-0118-0294",
+    "organization": "American Statistical Association",
+    "date": "2025-09-04",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f09c7d",
+     "09000064b8f09c7e"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0294"
+   },
+   {
+    "id": "ED-2025-OS-0118-0295",
+    "organization": "Ana Law LLC",
+    "date": "2025-09-04",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0295"
+   },
+   {
+    "id": "ED-2025-OS-0118-0296",
+    "organization": "Code.org",
+    "date": "2025-09-04",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f09ce2"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0296"
+   },
+   {
+    "id": "ED-2025-OS-0118-0297",
+    "organization": "Center for Democracy & Technology",
+    "date": "2025-09-04",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f09ced"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0297"
+   },
+   {
+    "id": "ED-2025-OS-0118-0299",
+    "organization": "Securly",
+    "date": "2025-09-04",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f0a311"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0299"
+   },
+   {
+    "id": "ED-2025-OS-0118-0301",
+    "organization": "EdTrust",
+    "date": "2025-09-04",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f0a325"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0301"
+   },
+   {
+    "id": "ED-2025-OS-0118-0302",
+    "organization": "InnovateEDU, Educating All Learners Alliance",
+    "date": "2025-09-04",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f0a327"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0302"
+   },
+   {
+    "id": "ED-2025-OS-0118-0303",
+    "organization": "Consortium for Constituents with Disabilities",
+    "date": "2025-09-04",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f0a35b"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0303"
+   },
+   {
+    "id": "ED-2025-OS-0118-0304",
+    "organization": "American Compass",
+    "date": "2025-09-04",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f0a372"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0304"
+   },
+   {
+    "id": "ED-2025-OS-0118-0305",
+    "organization": "CAST",
+    "date": "2025-09-04",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f0a3c6"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0305"
+   },
+   {
+    "id": "ED-2025-OS-0118-0306",
+    "organization": "Assistive Technology Industry Association",
+    "date": "2025-09-04",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f0a3d4"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0306"
+   },
+   {
+    "id": "ED-2025-OS-0118-0308",
+    "organization": "AI Workforce and Skills Roundtable",
+    "date": "2025-09-04",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0308"
+   },
+   {
+    "id": "ED-2025-OS-0118-0312",
+    "organization": "The Heritage Foundation",
+    "date": "2025-09-04",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f0adfc"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0312"
+   },
+   {
+    "id": "ED-2025-OS-0118-0313",
+    "organization": "Instructional Technology Council (ITC)",
+    "date": "2025-09-04",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f0a528"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0313"
+   },
+   {
+    "id": "ED-2025-OS-0118-0314",
+    "organization": "FullScale",
+    "date": "2025-09-04",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f0a530"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0314"
+   },
+   {
+    "id": "ED-2025-OS-0118-0316",
+    "organization": "Apereo Foundation and Open Source Initiative",
+    "date": "2025-09-04",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f0a569"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0316"
+   },
+   {
+    "id": "ED-2025-OS-0118-0317",
+    "organization": "Amira Learning",
+    "date": "2025-09-04",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f0a57c"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0317"
+   },
+   {
+    "id": "ED-2025-OS-0118-0320",
+    "organization": "Stanford Institute for Human-Centered AI and Stanford Accelerator for Learning",
+    "date": "2025-09-04",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f0a65f"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0320"
+   },
+   {
+    "id": "ED-2025-OS-0118-0321",
+    "organization": "SHRM",
+    "date": "2025-09-04",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f0a68e"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0321"
+   },
+   {
+    "id": "ED-2025-OS-0118-0323",
+    "organization": "Teach For America",
+    "date": "2025-09-04",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f0a921"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0323"
+   },
+   {
+    "id": "ED-2025-OS-0118-0325",
+    "organization": "The Batson Firm, PLLC",
+    "date": "2025-09-04",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f0a994"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0325"
+   },
+   {
+    "id": "ED-2025-OS-0118-0331",
+    "organization": "Ignite Reading",
+    "date": "2025-09-04",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0331"
+   },
+   {
+    "id": "ED-2025-OS-0118-0332",
+    "organization": "Smartphone Free Childhood US",
+    "date": "2025-09-04",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0332"
+   },
+   {
+    "id": "ED-2025-OS-0118-0333",
+    "organization": "The Council of School Supervisors and Administrators",
+    "date": "2025-09-04",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f08b05"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0333"
+   },
+   {
+    "id": "ED-2025-OS-0118-0334",
+    "organization": "National Association of Elementary School Principals",
+    "date": "2025-09-04",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f09e23"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0334"
+   },
+   {
+    "id": "ED-2025-OS-0118-0335",
+    "organization": "Knowledge Alliance",
+    "date": "2025-09-04",
+    "docket": "ED-2025-OS-0118",
+    "document": "ED-2025-OS-0118-0001",
+    "attachments": [
+     "09000064b8f09f6d",
+     "09000064b8f09f6e"
+    ],
+    "url": "https://www.regulations.gov/comment/ED-2025-OS-0118-0335"
+   }
+  ]
  },
  "grants": {
   "source": {

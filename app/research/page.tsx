@@ -21,6 +21,7 @@ const GROUPS = [
   {
     title: "Legislation",
     items: [
+      { href: "/research/states", title: "State AI bills", text: "Search state proposals, check their status and follow the source legislation." },
       { href: "/research/hearings", title: "Congressional testimony", text: "Read hearing statements, witness affiliations and transcripts." },
       { href: "/bills/catalog", title: "Congressional catalog", text: "Look up measures beyond the tracked AI collection." },
       { href: "/fingerprints", title: "Legislative fingerprints", text: "Read company proposals alongside later bill text." },

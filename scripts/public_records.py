@@ -203,15 +203,16 @@ def california(offline):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--offline", action="store_true")
-    parser.add_argument("--group", choices=["annual", "records"])
+    parser.add_argument("--group", choices=["annual", "records", "comments"])
     args = parser.parse_args()
     path = DATA / "public-records.json"
     state = read(path, {})
-    if args.group != "annual":
+    if args.group in (None, "records"):
         state["submissions"] = submissions(args.offline)
         state["meetings"] = meetings(args.offline)
+    if args.group in (None, "comments"):
         state["comments"] = comments(args.offline, state.get("comments", {}))
-    if args.group != "records":
+    if args.group in (None, "annual"):
         state["grants"] = grants(args.offline)
         state["california"] = california(args.offline)
         tax = returns(args.offline)

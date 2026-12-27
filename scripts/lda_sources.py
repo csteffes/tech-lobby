@@ -2,19 +2,23 @@
 from __future__ import annotations
 
 import hashlib
-from http.client import IncompleteRead
+from http.client import HTTPException
 import sqlite3
 import io
 import json
 import os
 import tempfile
 import time
-import urllib.error
 import urllib.parse
 import urllib.request
 import zipfile
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
+
+if __package__:
+    from .source_io import api_failure, check_api_url, reject_key_echo
+else:
+    from source_io import api_failure, check_api_url, reject_key_echo
 
 BASE = "https://lda.gov/api/v1/filings/"
 CONTRIBUTIONS = "https://lda.gov/api/v1/contributions/"
@@ -65,75 +69,91 @@ def reserve_request():
 def request(url, api=False, etag=None):
     headers = {"User-Agent": UA}
     if api:
-        if not url.startswith("https://lda.gov/api/"):
-            raise ValueError("Unexpected API URL")
+        check_api_url(url, "https://lda.gov/api/", API_KEY)
         headers["Accept"] = "application/json"
-        if API_KEY:
-            headers["Authorization"] = f"Token {API_KEY}"
     if etag:
         headers["If-None-Match"] = etag
     for attempt in range(5):
         if api:
             reserve_request()
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=120) as reply:
+            req = urllib.request.Request(url)
+            for name, value in headers.items():
+                req.add_unredirected_header(name, value)
+            if api and API_KEY:
+                req.add_unredirected_header("Authorization", f"Token {API_KEY}")
+            with urllib.request.urlopen(req, timeout=120) as reply:
                 data = reply.read()
                 if not data:
                     raise ValueError(f"Empty response from {url}")
-                return data, reply.headers.get("ETag")
-        except (OSError, urllib.error.URLError, IncompleteRead) as err:
+                if api:
+                    reject_key_echo(data, API_KEY)
+                return data, None if api else reply.headers.get("ETag")
+        except (OSError, HTTPException) as err:
             status = getattr(err, "code", 0)
             if status == 304 and etag:
                 return None, etag
-            if attempt == 4 or (status and status != 429 and status < 500):
-                raise
             retry = getattr(err, "headers", {}) or {}
             seconds = retry.get("Retry-After", "")
             delay = int(seconds) if seconds.isdecimal() else (65 if status == 429 else 2 ** (attempt + 1))
-            if delay > 300:
+            if attempt == 4 or delay > 300 or (status and status != 429 and status < 500):
+                if api and API_KEY:
+                    raise api_failure("LDA.gov", err) from None
                 raise
             time.sleep(delay + 1)
 
 
-def archives(names, offline, optional=()):
-    """Check the live manifest and every requested file, including old periods."""
+def archives(names, offline, optional=(), *, published=None):
+    """Check every file. Only a manifest omission may use a published LD-2 pin."""
     path = CACHE / "LdSearchPastFilings.json"
     manifest = path.read_bytes() if offline else request(HOUSE + path.name)[0]
     available = {r["file"]: r["name"] for r in json.loads(manifest)}
     names = [*names, *(n for n in optional if n in available and n not in names)]
-    if set(names) - available.keys():
-        raise ValueError(f"Missing House archives: {sorted(set(names) - available.keys())}")
+    missing = set(names) - available.keys()
+    published = published or {}
+    for name in sorted(missing):
+        pin = published.get(name)
+        if (not pin or pin["archive"] != HOUSE + name or not (CACHE / name).is_file()):
+            raise ValueError(f"Missing House archive with no verified local copy: {name}")
     if not offline:
         atomic(path, manifest)
     index_path = CACHE / "archives.json"
     index = json.loads(index_path.read_text()) if index_path.exists() else {}
     for name in names:
         file = CACHE / name
-        original = index.get(name, {})
+        # A new runner may have only the private ZIP. The previous public
+        # release is authoritative for its identity, count and last check.
+        pin = published.get(name) if name in missing else None
+        original = pin or index.get(name, {})
         etag = original.get("etag") if file.exists() else None
         data = None
-        if not offline:
+        if not offline and not pin:
             data, etag = request(HOUSE + name, etag=etag)
         payload = data or file.read_bytes()
         checksum = digest(payload)
-        if not data and original.get("sha256", checksum) != checksum:
+        if not data and (original.get("sha256") != checksum or not original.get("checkedAt")):
             raise ValueError(f"House checksum mismatch: {name}")
         with zipfile.ZipFile(io.BytesIO(payload)) as archive:
             members = archive.namelist()
             if not members or len(set(members)) != len(members) or any(not n.endswith(".xml") for n in members):
                 raise ValueError(f"Invalid House ZIP: {name}")
+            if pin and (pin["forms"] != len(members) or archive.testzip() is not None):
+                raise ValueError(f"Invalid published House archive: {name}")
         if data:
             obj = CACHE / "objects" / (checksum + ".zip")
-            if not obj.exists():
+            if not obj.exists() or digest(obj.read_bytes()) != checksum:
                 atomic(obj, data)
-            if not file.exists() or original.get("sha256") != checksum:
+            if not file.exists() or not file.samefile(obj):
                 link = file.with_suffix(".part")
                 link.unlink(missing_ok=True)
                 os.link(obj, link)
                 os.replace(link, file)
         index[name] = dict(sha256=checksum, etag=etag, count=len(members),
-                           checkedAt=original.get("checkedAt") if offline else now(),
-                           label=available[name], url=HOUSE + name)
+                           checkedAt=original["checkedAt"] if offline or pin else now(),
+                           label=available.get(name, name), url=HOUSE + name)
+        if pin:
+            index[name]["fallback"] = "missing-from-house-manifest"
+            print(f"Using verified {name} last checked {pin['checkedAt']} (missing from House manifest)", flush=True)
         if not offline:
             save(index_path, index)
     return {n: index[n] for n in names}
@@ -146,14 +166,17 @@ def query(params, *, refresh=False, endpoint=BASE, offline=False):
     page = 1
     while True:
         url = endpoint + "?" + urllib.parse.urlencode(sorted({**params, "page": page, "page_size": 25}.items()))
+        check_api_url(url, "https://lda.gov/api/", API_KEY)
         file = API / (digest(url.encode()) + ".json")
         if offline or (not refresh and file.exists()):
             record = json.loads(file.read_text())
+            reject_key_echo(record, API_KEY)
             if record["url"] != url:
                 raise ValueError("Cache key mismatch")
             data = record["data"]
         else:
             data = json.loads(request(url, api=True)[0])
+            reject_key_echo(data, API_KEY)
             record = {"data": data, "url": url, "retrievedAt": now()}
             save(file, record)
         if expected is None:

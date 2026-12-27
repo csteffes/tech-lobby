@@ -663,8 +663,25 @@ def finish_spending(sources, output, result, transactions, paths, candidates, lo
     if retained:
         proof["transactionInputs"] = retained
     publish_cycle(output, result, network, proof)
+    if mode == "OpenFEC reports":
+        publish_report_index(sources.cache / "periodic.json", output / "fec-sources.json", cycle)
     print(f"{cycle} cycle: {len(regular)} Schedule E entries across {len(ids)} committees, "
           f"{len(network['held'])} held. {len(result['orgGifts'])} of {len(evidence)} organization receipts accepted.")
+
+
+def publish_report_index(cached, target, cycle):
+    """Retain verified report pointers for a cold runner if key access later lapses."""
+    entries = json.loads(cached.read_bytes())
+    if not entries or len({r["file"] for r in entries}) != len(entries):
+        raise ValueError("Missing or duplicate OpenFEC report pointers")
+    shape = {"archive": r"[0-9]{8}", "file": r"[0-9]+", "committee": r"C[0-9]{8}", "sha256": r"[0-9a-f]{64}"}
+    if any(set(row) != set(shape) or not all(re.fullmatch(rule, row[k]) for k, rule in shape.items())
+           for row in entries):
+        raise ValueError("Unexpected OpenFEC report pointer")
+    prior = target if target.exists() else DATA / "fec-sources.json"
+    index = json.loads(prior.read_bytes())
+    index[str(cycle)] = sorted(entries, key=lambda r: int(r["file"]))
+    write_json(target, index)
 
 
 def publish_cycle(output, result, network, proof):

@@ -7,6 +7,7 @@ import { formatDay } from "@/lib/congress";
 
 export function SourceCoverage() {
   const jobs = release.jobs as Record<string, { status?: string }>;
+  const archived = (lda.periods as { id: string, fallback?: string, checkedAt?: string }[]).filter(r => r.fallback);
   return <section id="sources" className="max-w-3xl scroll-mt-24 space-y-3 text-sm">
     <h2 className="font-heading text-xl font-bold">Data coverage</h2>
     <p className="leading-6 text-muted-foreground">
@@ -27,7 +28,12 @@ export function SourceCoverage() {
       </table>
     </div>
     <div className="space-y-2 leading-6 text-muted-foreground">
-      <p>House archives cover all listed quarters. Unfiltered LDA.gov posting checks started {formatDay(lda.apiWindow.firstPostingDate)}.
+      {archived.map(r => <p key={r.id} className="border-l-2 border-primary pl-3">
+        The House no longer lists the {r.id.replace("-q", " Q")} archive.
+        We used the copy verified on {formatDay(r.checkedAt ?? lda.checkedAt)} and checked it against its published checksum.
+        Quarterly coverage shows the oldest archive check.
+      </p>)}
+      <p>We checked new and amended filings posted to LDA.gov from {formatDay(lda.apiWindow.firstPostingDate)} through {formatDay(lda.apiWindow.through)}.
         We review <Link className="text-primary underline" href="/research/disclosures?view=related">additional terms separately</Link> to keep the rankings comparable.</p>
       <p>Federal Register inventory through {formatDay(congress.register.through)}.
         The bill catalog covers {congress.status.measures.toLocaleString("en-US")} measures. The tracked collection is a subset.
@@ -38,13 +44,16 @@ export function SourceCoverage() {
       <details>
         <summary className="cursor-pointer font-medium text-foreground">Quarterly report reconciliation</summary>
         <ul className="my-2 space-y-2">{lda.periods.map(r =>
-          <li key={r.id}><a className="text-primary" href={r.archive}>{r.id.toUpperCase()} House XML ↗</a> · {r.forms.toLocaleString("en-US")} forms · {r.published.toLocaleString("en-US")} matching reports · {r.held} pending</li>)}</ul>
+          <li key={r.id}>{archived.some(a => a.id === r.id)
+            ? r.id.toUpperCase() + " House XML (verified copy)"
+            : <a className="text-primary" href={r.archive}>{r.id.toUpperCase()} House XML ↗</a>} · {r.forms.toLocaleString("en-US")} forms · {r.published.toLocaleString("en-US")} matching reports · {r.held} pending</li>)}</ul>
         <p>{lda.citation}</p>
       </details>
     </div>
     <div className="flex flex-wrap gap-4 font-medium text-primary">
       <Link href="/research/records">Agency records and IRS returns →</Link>
       <Link href="/research/disclosures">Registrations and contributions →</Link>
+      <Link href="/research/states">State AI bills →</Link>
       <Link href="/research/hearings">Testimony →</Link>
     </div>
   </section>;

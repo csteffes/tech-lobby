@@ -8,9 +8,13 @@
 | --- | --- |
 | Daily at 10:17 UTC | Recheck the congressional catalog and text, rosters, votes, agency notices and hearing queue. Reconcile the overlapping LDA posting window with all supported House archives. Refresh registrations, LD-203, committee summaries, regular and rapid spending, and federal submission indexes. |
 | Near the LD-2 filing deadline | Run additional core checks around 04:17, 16:17 and 22:17 UTC, from three days before to two days after the deadline. |
-| Every seven days | Rebuild the larger campaign transactions and receipts, nonprofit profiles, and changed or unreachable citations. Previously verified citations expire for rechecking after 30 days. |
-| Monthly | Check the IRS filing indexes, grantmaker export, California pilot and committee discovery. The worker catches up based on stored dates. |
+| Every seven days | Rebuild the larger campaign transactions and receipts, nonprofit profiles, LegiScan state bill index and changed or unreachable citations. Previously verified citations expire for rechecking after 30 days. |
+| Monthly | Beginning on the second day, run every collection for a private snapshot, including the IRS filing indexes, grantmaker export, California pilot and committee discovery. The worker catches up based on stored dates. |
 | At a quarter close | Preserve the last published quarter until after the adjusted due date, two reconciliations at least 24 hours apart and seven elapsed calendar days from the deadline. Recheck 30 and 90 days later. |
+
+The catalog, rosters, votes, rule notices, committee meetings, bill text and lobbying now recover separately. The previous export and its date stay in place for each failed stage. New-quarter holds apply only to lobbying. OpenFEC nonprofit elections and Regulations.gov comments run independently of the rest of the finance and federal records work. Unresolved failures raise an Actions alert after eligible updates publish.
+
+A missing historical LD-2 file can be used only if its exact filename, URL, SHA-256, form count and prior reconciliation match the published release. The worker checks the ZIP, re-parses its filings and reconciles the live posting window, including any gap in the affected period. The coverage table shows the original archive check date. A missing new quarter, changed checksum, unverified archive or incomplete posting check cannot authorize a new close.
 
 A separate [heartbeat](https://github.com/csteffes/tech-lobby/actions/workflows/heartbeat.yml) checks both the named daily run and the public manifest against main. A missing successful run, a deployment mismatch or a release older than 36 hours triggers an alert. Check pending review branches as well as failed jobs. It shares GitHub availability with the worker. Avoid depending on workflow notifications alone if schedules are disabled or the repository becomes inactive.
 
@@ -23,14 +27,34 @@ Set repository Actions secrets when registered credentials are available. No cre
 | Secret | Effect without it |
 | --- | --- |
 | `LDA_API_KEY` | LDA.gov calls run at the anonymous rate. Bulk House XML and prior verified UUIDs supply the historical base. The unfiltered posting window began December 20, 2026. |
-| `FEC_API_KEY` | Use the checked original report catalog for the six primary committees and linked committees. Additional OpenFEC report discovery and fresh nonprofit election data require a key. A gap retains the last verified export. |
+| `FEC_API_KEY` | Defaults to `DATA_GOV_API_KEY`. Without either, use the checked original report catalog for the six primary committees and linked committees. Additional OpenFEC report discovery and fresh nonprofit election data require a key. A gap retains the last verified export. |
 | `DATA_GOV_API_KEY` | A registered key enables Congress.gov hearing collection and the Regulations.gov pilot. Alternatively supply `CONGRESS_API_KEY` and `REGULATIONS_API_KEY` independently. Without access, the selected House hearing records and docket links remain available. |
 
 Raw filings and donor information belong in private storage. Keep `.cache` out of Git. GitHub caches public congressional documents, the LDA posting cursor and clean comparison dates. It does not retain a permanent raw archive. A durable private batch host can run the same command with persistent `SOURCE_CACHE`, `LDA_CACHE`, `CONGRESS_CACHE` and `FEC_CACHE` directories. Preserve the prior raw paths and release folders for a historical replay. Do not mix different retrieval dates while claiming an earlier vintage. A missing cache or a changed checksum can block an offline rebuild.
 
+### Free registrations and usage
+
+Register at [LDA.gov](https://lda.gov/api/register/) and [api.data.gov](https://api.data.gov/signup/). Store credentials as GitHub Actions repository secrets. OpenFEC may use the shared federal key. If keeping a dedicated FEC secret, rotate it too. Requests to Congress.gov, OpenFEC and Regulations.gov use headers. The application and Vercel do not need these secrets.
+
+Set `LEGISCAN_API_KEY` to the one [Public API](https://legiscan.com/legiscan) key assigned to this project. The weekly job queries session and master lists, including prefiles, across the 50 states and DC. It filters metadata locally and counts retries before making each request. One shared Actions cache records attempts and screened public fields. Requests run below two per second. Session lists are reused for one day and screened master lists for one hour. The client stops at 290 requests per UTC day or 8,990 per calendar month. The provider limit is 10,000 queries per month. Local runs have separate counters, so avoid concurrent collectors and check the provider dashboard before manual backfills. Missing access retains the explicitly labeled sample. The state search displays LegiScan attribution, modification details and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) license. No state record contributes to federal totals.
+
+For Congress.gov the first runs build a hearing inventory in batches of 300 detail requests per run. The public page distinguishes a partial inventory. Regulations.gov covers the two named pilot dockets in `scripts/regulations.py`. It compares full comment inventories and rechecks details for changed documents, every 30 days and on a full refresh.
+
+### Temporary House recovery
+
+Until R2 is operational, a separate private repository contains just the Q2 2025 House ZIP and provenance. The runner uses `HOUSE_SOURCE_REPOSITORY` and a read-only `HOUSE_SOURCE_DEPLOY_KEY`. It checks out one specific revision only while the expected checksum matches and R2 has not already restored the ZIP. The private checkout is outside all Actions cache paths. Once an R2 recovery has been verified on a clean runner, retire the temporary deploy key and its repository secrets. The ordinary collector always checks the House first for fresh source data.
+
+### Cloudflare R2 Standard
+
+Use a dedicated **private** Standard bucket named `lobbied-sources`. Leave public development URLs and custom domains disabled. Use an Object Read & Write token scoped only to this bucket. Put the account ID, S3 access key ID and S3 secret access key in `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` respectively. Never use an account administrator key. Without configuration the workflow skips R2. Partial credentials fail the storage check.
+
+During initial setup run `python scripts/cloud_archive.py sync --bootstrap` from a trusted, populated cache after checking the published release. Run it only while the publisher is idle. On a clean restore target, use `python scripts/cloud_archive.py restore --into /private/new-cache`. Verify the returned scope and release. A local bootstrap captures existing inputs with their original vintages. Replay and compare an export before treating it as reproducible.
+
+Every scheduled run can restore missing pinned House ZIPs and backs up validated copies separately. A successful all-group run also captures a rolling input snapshot. Uploads are checked before switching the current index. The script bounds object operations and refuses to grow the bucket beyond 9 billion bytes including temporary growth. When old and new inputs cannot fit together it retains the previous index and alerts. [R2 pricing](https://developers.cloudflare.com/r2/pricing/) includes 10 GB-month of Standard storage, one million Class A and ten million Class B operations monthly per account. These controls bound this workflow. Other account use and billing terms remain outside the script.
+
 ### Private snapshots
 
-On a private host, set `PRIVATE_SOURCE_ARCHIVE` to a persistent directory with mode 0700. A live run that completes all seven groups without failures or holds then records a content-addressed snapshot and prints its index key. Only the runner's temporary working copy of public documents is pruned in GitHub Actions. No remote storage is configured by this repository.
+On a private host, set `PRIVATE_SOURCE_ARCHIVE` to a persistent directory with mode 0700. A live run that completes all groups without failures or holds then records a content-addressed snapshot and prints its index key. Only the runner's temporary working copy of public documents is pruned in GitHub Actions. R2 uses the separate setup described above.
 
 For a manual snapshot of a populated local cache, run the first command below. It records source blobs, checksums, release ID and Git revision. Reuse an existing index key to restore to an empty location in a fresh checkout at that revision. Use the original cutoff and access settings. Rerun the checks and compare the candidate ID with the archived release before relying on a replay. A saved index alone cannot prove that a cache matches the site. The example uses the December 27 inputs.
 
@@ -69,6 +93,6 @@ Use the setup in the [README](../README.md). These are examples with a populated
 .cache/venv/bin/python scripts/smoke.py --origin https://lobbied.org --wait 900
 ```
 
-Other independent groups are `profiles`, `contributions`, `money`, `quotes`, `annual` and `records`. A manual Actions dispatch defaults to rehearsal. It tests a candidate without publishing or advancing close dates. Live scheduled checks alone advance the public release automatically.
+Other independent groups are `profiles`, `contributions`, `money`, `quotes`, `annual`, `records`, `comments`, `election` and `states`. A manual Actions dispatch defaults to rehearsal. It tests a candidate without publishing or advancing close dates. Live scheduled checks alone advance the public release automatically.
 
 For local recovery, check the target with `scripts/refresh.py --rollback RELEASE_ID` and add `--apply` to restore a validated saved directory. Verify again and rebuild. For production, revert the release commit on main, keeping code and data together, and verify the deployed ID before attempting another run. If the release was a review branch that never reached main, keep the last good publication and correct the underlying source or mapping.

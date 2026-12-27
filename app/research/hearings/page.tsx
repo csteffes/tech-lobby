@@ -51,7 +51,7 @@ export default function HearingsPage(props: Props) {
       </Suspense>
       <p className="max-w-3xl border-t pt-4 text-xs leading-5 text-muted-foreground">
         {source.coverage === "pilot" ? "This pilot covers two House hearings. " :
-          `We screened ${source.indexed.toLocaleString("en-US")} events. ${source.pending} still need a check. `}
+          `We indexed ${source.indexed.toLocaleString("en-US")} events. Details for ${source.pending.toLocaleString("en-US")} still need a check. `}
         Listings and documents come from <SourceLink href="https://www.congress.gov/committee-schedule">Congress.gov</SourceLink> and
         the <SourceLink href="https://docs.house.gov/Committee/Calendar/ByWeek.aspx">House Committee Repository</SourceLink>.
         A written statement can differ from the remarks delivered at a hearing.

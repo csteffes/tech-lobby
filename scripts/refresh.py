@@ -66,12 +66,30 @@ def swap(source, dest, baseline):
             raise
 
 
+KEYS_BY_SCRIPT = {
+    "scripts/ingest_lda.py": {"LDA_API_KEY"},
+    "scripts/build_nonprofit_lobbying.py": {"LDA_API_KEY"},
+    "scripts/build_nonprofit_election.py": {"LDA_API_KEY", "FEC_API_KEY"},
+    "scripts/ingest_fec.py": {"FEC_API_KEY"},
+    "scripts/ingest_congress.py": {"DATA_GOV_API_KEY", "CONGRESS_API_KEY"},
+    "scripts/public_records.py": {"DATA_GOV_API_KEY", "REGULATIONS_API_KEY"},
+    "scripts/legiscan.py": {"LEGISCAN_API_KEY"},
+}
+API_KEYS = set().union(*KEYS_BY_SCRIPT.values())
+
+
+def command_env(env, cmd):
+    allowed = KEYS_BY_SCRIPT.get(cmd[2], set()) if len(cmd) >= 3 and cmd[0] == sys.executable else set()
+    return {name: value for name, value in env.items()
+            if (name not in API_KEYS or name in allowed) and not name.startswith("R2_")}
+
+
 def call(work, env, *cmd):
     print("→", *map(str, cmd), flush=True)
     # During a close the anonymous LDA rate limit also applies to late
     # amendments, missing UUIDs and every page in the overlap window.
     timeout = 14400 if "scripts/ingest_lda.py" in cmd else 7200
-    subprocess.run(list(map(str, cmd)), cwd=work, check=True, env=env, timeout=timeout)
+    subprocess.run(list(map(str, cmd)), cwd=work, check=True, env=command_env(env, cmd), timeout=timeout)
 
 
 def validate(work, env):
@@ -87,29 +105,25 @@ def pipeline(group, work, env, args, p):
              *(["--offline"] if args.offline and fetch else []))
     data = work / "data"
     if group == "core":
-        script("ingest_congress", fetch=True)
-        script("build_migration", fetch=True)
-        script("ingest_lda", fetch=True)
-        script("build_snapshot")
-        script("build_measure_references")
-        script("build_firm_bills")
-        script("build_network_evidence")
-        call(work, env, "npm", "run", "network:insights")
-        from release import validate_core
-        validate_core(data)
+        from core_pipeline import run_core
+        return run_core(work, script, lambda: call(work, env, "npm", "run", "network:insights"))
+    elif group == "states":
+        script("legiscan", fetch=True)
     elif group == "profiles":
         script("build_nonprofit_lobbying", fetch=True)
     elif group == "contributions":
         script("build_ld203", fetch=True)
+    elif group == "election":
+        if env.get("FEC_API_KEY"):
+            script("build_nonprofit_election", "--cache", env.get("FEC_CACHE") or CACHE / "fec",
+                   "--cycle", parse(data, "fec")["cycle"], "--output", data / "nonprofit-election.json", fetch=True)
     elif group == "money":
         path = Path(env.get("FEC_CACHE") or CACHE / "fec")
         current = int(parse(data, "fec")["cycle"])
         params = ["--cache", path, "--cycle", current]
         daily = [] if args.weekly else ["--daily"]
-        if env.get("FEC_API_KEY") and args.weekly:
-            script("build_nonprofit_election", *params, "--output", data / "nonprofit-election.json", fetch=True)
         script("ingest_fec", *params, *daily, "--output-dir", data, fetch=True)
-        if args.mode == "full" or p["asOf"].endswith("-01") or (args.as_of - date.fromisoformat(parse(data, "fec-discovery")["asOf"])).days >= 30:
+        if args.complete or p["asOf"].endswith("-01") or (args.as_of - date.fromisoformat(parse(data, "fec-discovery")["asOf"])).days >= 30:
             script("ingest_fec", *params, "--discovery-only", "--output-dir", data, fetch=True)
         if p["cycle"] != current:
             # Never overwrite a verified cycle with an unpublished one.
@@ -118,7 +132,7 @@ def pipeline(group, work, env, args, p):
     elif group == "quotes":
         script("verify_quotes", *(["--changed"] if args.mode != "full" else []), fetch=True)
         script("build_evidence")
-    elif group in ("annual", "records"):
+    elif group in ("annual", "records", "comments"):
         script("public_records", "--group", group, fetch=True)
 
 
@@ -127,14 +141,41 @@ def selected(args, p, jobs):
         return args.only
     if args.mode == "pulse":
         return ["core"] if p["intensive"] else []
-    if args.mode == "full" or p["rechecks"]:
+    # One complete private input capture per month, also catching up after downtime.
+    if args.mode == "full" or p["rechecks"] or (
+        args.as_of.day >= 2 and jobs.get("complete", jobs.get("annual", {})).get("success", "")[:7] != p["asOf"][:7]
+    ):
         return list(GROUPS)
     # A missed schedule catches up on the next run.
     def elapsed(group):
         value = jobs.get(group, {}).get("success")
         return (args.as_of - date.fromisoformat(value)).days if value else 999
-    return [g for g in GROUPS if elapsed(g) >= {"profiles": 7, "quotes": 7, "annual": 30}.get(g, 1)
+    return [g for g in GROUPS if elapsed(g) >= {"profiles": 7, "quotes": 7, "annual": 30, "states": 7, "election": 7}.get(g, 1)
             or g in ("core", "contributions")]
+
+
+def record_core(statuses, data, saved, env, args, p, checks, now, jobs, failures, held):
+    from core_pipeline import restore_lobbying
+    keep_previous = not statuses["lobbying"]
+    if not keep_previous and p["through"] != p["published"]:
+        eligible = not args.offline and args.as_of == now.astimezone(NY).date()
+        if not eligible or not close_ready(p, checks, now, parse(data, "lda-coverage")):
+            held.append("New quarter awaits two live checks and the seven-day close window")
+            archive(data)
+            restore_lobbying(data, saved)
+            keep_previous = True
+    if keep_previous:
+        env["LOBBIED_THROUGH"] = p["published"]
+    for stage, ok in statuses.items():
+        if not ok:
+            failures.append(stage)
+            jobs[stage] = {**jobs.get(stage, {}), "status": "stale", "failed": p["asOf"]}
+        elif not args.offline and not (stage == "lobbying" and keep_previous):
+            jobs[stage] = dict(success=p["asOf"], status="checked")
+    if not all(statuses.values()):
+        jobs["core"] = {**jobs.get("core", {}), "status": "partial", "failed": p["asOf"]}
+    elif not args.offline:
+        jobs["core"] = dict(success=p["asOf"], status="checked")
 
 
 def run(args):
@@ -145,7 +186,8 @@ def run(args):
     jobs = prior.get("jobs", {})
     groups = selected(args, p, jobs)
     last_ledger = jobs.get("ledger", {}).get("success", "2000-01-01")
-    args.weekly = (args.mode == "full" or bool(p["rechecks"]) or
+    args.complete = set(groups) == set(GROUPS)
+    args.weekly = (args.complete or args.mode == "full" or bool(p["rechecks"]) or
                    (args.as_of - date.fromisoformat(last_ledger)).days >= 7)
     print(json.dumps({**p, "groups": groups}), flush=True)
     if args.plan or not groups:
@@ -159,6 +201,12 @@ def run(args):
     failures, held = [], []
     env = {**os.environ, "LOBBIED_THROUGH": p["through"], "INPUT_AS_OF": p["asOf"],
            "PYTHONDONTWRITEBYTECODE": "1", "NEXT_TELEMETRY_DISABLED": "1"}
+    if env.get("DATA_GOV_API_KEY") and not env.get("FEC_API_KEY"):
+        env["FEC_API_KEY"] = env["DATA_GOV_API_KEY"]
+    if args.complete:
+        env["REGULATIONS_FULL_REFRESH"] = "1"
+    access = {"election": env.get("FEC_API_KEY"), "states": env.get("LEGISCAN_API_KEY"),
+              "comments": env.get("REGULATIONS_API_KEY") or env.get("DATA_GOV_API_KEY")}
     # Filings close in Eastern time. File publication and retrieval dates are UTC.
     if not args.offline and args.as_of == now.astimezone(NY).date():
         env["INPUT_AS_OF"] = now.date().isoformat()
@@ -180,18 +228,14 @@ def run(args):
             shutil.copytree(data, saved)
             started = time.monotonic()
             try:
-                pipeline(group, work, env, args, p)
-                if group == "core" and p["through"] != p["published"]:
-                    eligible = not args.offline and args.as_of == now.astimezone(NY).date()
-                    if not eligible or not close_ready(p, checks, now, parse(data, "lda-coverage")):
-                        held.append("New quarter awaits two live checks and the seven-day close window")
-                        archive(data)
-                        shutil.rmtree(data)
-                        saved.rename(data)
-                        env["LOBBIED_THROUGH"] = p["published"]
-                        continue
-                if not args.offline:
-                    jobs[group] = dict(success=p["asOf"], status="checked")
+                result = pipeline(group, work, env, args, p)
+                if group == "core":
+                    record_core(result, data, saved, env, args, p, checks, now, jobs, failures, held)
+                elif not args.offline:
+                    if group in access and not access[group]:
+                        jobs[group] = {**jobs.get(group, {}), "status": "key required"}
+                    else:
+                        jobs[group] = dict(success=p["asOf"], status="checked")
             except (subprocess.SubprocessError, ValueError, OSError, KeyError) as err:
                 failures.append(group)
                 print(f"Retained prior {group} exports. {type(err).__name__}: {err}", file=sys.stderr)
@@ -206,14 +250,8 @@ def run(args):
                     shutil.rmtree(saved)
         if args.weekly and "money" in groups and "money" not in failures and not args.offline:
             jobs["ledger"] = {"success": p["asOf"], "status": "checked"}
-        if not env.get("FEC_API_KEY") and "money" in groups and not args.offline:
-            jobs["election"] = {"status": "key required"}
-        elif args.weekly and "money" in groups and "money" not in failures and not args.offline:
-            jobs["election"] = {"status": "checked", "success": p["asOf"]}
-        if not (env.get("REGULATIONS_API_KEY") or env.get("DATA_GOV_API_KEY")) and not args.offline:
-            jobs["comments"] = {"status": "key required"}
-        elif "records" in groups and "records" not in failures and not args.offline:
-            jobs["comments"] = {"status": "checked", "success": p["asOf"]}
+        if not args.offline and not failures and not held and args.complete:
+            jobs["complete"] = {"status": "checked", "success": p["asOf"]}
         quality_review.build(original, data, p["asOf"])
         changes = review_changes(original, data)
         result = manifest(data, jobs)
@@ -226,7 +264,7 @@ def run(args):
             verify(data)
         candidate = archive(data)
         private_store = os.getenv("PRIVATE_SOURCE_ARCHIVE")
-        if private_store and not args.offline and not failures and not held and set(groups) == set(GROUPS):
+        if private_store and not args.offline and not failures and not held and args.complete:
             from source_archive import capture_release
             print("Private input snapshot", capture_release(Path(private_store), result["id"]))
         summary = dict(plan=p, id=result["id"], previous=original.name, review=changes,
@@ -236,7 +274,7 @@ def run(args):
             if not args.test and not os.getenv("GITHUB_ACTIONS"):
                 raise SystemExit("Use --test with --apply outside a disposable CI checkout")
             swap(data, DATA, original.name)
-            if checks != prior_checks and "core" not in failures:
+            if checks != prior_checks and "core" not in failures and "lobbying" not in failures:
                 save(checks_path, checks)
         print(json.dumps(summary, indent=2))
         print("Candidate at", candidate)

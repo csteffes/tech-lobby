@@ -1,0 +1,217 @@
+{
+ "mode": "pilot",
+ "checkedAt": "2026-12-27",
+ "source": "https://legiscan.com/legiscan",
+ "license": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "LegiScan LLC. Manually selected status and action facts with original summaries. LegiScan API data is licensed under CC BY 4.0.",
+ "jurisdictions": [
+  "CA",
+  "CO",
+  "IL",
+  "MO",
+  "ND",
+  "NY",
+  "TX",
+  "VA"
+ ],
+ "sessions": [
+  {
+   "id": "CA-2025",
+   "state": "CA",
+   "yearStart": 2025,
+   "yearEnd": 2026,
+   "name": "2025–2026 Regular Session",
+   "examined": 2
+  },
+  {
+   "id": "CO-2026",
+   "state": "CO",
+   "yearStart": 2026,
+   "yearEnd": 2026,
+   "name": "2026 Regular Session",
+   "examined": 1
+  },
+  {
+   "id": "IL-2025",
+   "state": "IL",
+   "yearStart": 2025,
+   "yearEnd": 2026,
+   "name": "2025–2026 104th General Assembly",
+   "examined": 1
+  },
+  {
+   "id": "MO-2027",
+   "state": "MO",
+   "yearStart": 2027,
+   "yearEnd": 2027,
+   "name": "2027 Regular Session",
+   "examined": 3
+  },
+  {
+   "id": "ND-2025",
+   "state": "ND",
+   "yearStart": 2025,
+   "yearEnd": 2026,
+   "name": "2025–2026 69th Legislative Assembly",
+   "examined": 1
+  },
+  {
+   "id": "NY-2025",
+   "state": "NY",
+   "yearStart": 2025,
+   "yearEnd": 2026,
+   "name": "2025–2026 General Assembly",
+   "examined": 1
+  },
+  {
+   "id": "TX-2025",
+   "state": "TX",
+   "yearStart": 2025,
+   "yearEnd": 2026,
+   "name": "2025–2026 89th Legislature",
+   "examined": 1
+  },
+  {
+   "id": "VA-2025",
+   "state": "VA",
+   "yearStart": 2025,
+   "yearEnd": 2025,
+   "name": "2025 Regular Session",
+   "examined": 1
+  }
+ ],
+ "records": [
+  {
+   "id": "MO-2027-HB539",
+   "state": "MO",
+   "sessionId": "MO-2027",
+   "number": "HB539",
+   "title": "Transparency for frontier AI models",
+   "description": "Proposes transparency rules for developers of frontier artificial intelligence systems.",
+   "url": "https://legiscan.com/MO/bill/HB539/2027",
+   "status": "Pre-introduction",
+   "lastActionDate": "2026-12-14",
+   "lastAction": "Prefiled in the House"
+  },
+  {
+   "id": "MO-2027-HB119",
+   "state": "MO",
+   "sessionId": "MO-2027",
+   "number": "HB119",
+   "title": "AI surveillance and civil liberties",
+   "description": "Proposes rules for the use of artificial intelligence in surveillance.",
+   "url": "https://legiscan.com/MO/bill/HB119/2027",
+   "status": "Pre-introduction",
+   "lastActionDate": "2026-12-01",
+   "lastAction": "Prefiled in the House"
+  },
+  {
+   "id": "MO-2027-HB120",
+   "state": "MO",
+   "sessionId": "MO-2027",
+   "number": "HB120",
+   "title": "Environmental impact of AI data centers",
+   "description": "Addresses environmental accountability for artificial intelligence data centers.",
+   "url": "https://legiscan.com/MO/bill/HB120/2027",
+   "status": "Pre-introduction",
+   "lastActionDate": "2026-12-01",
+   "lastAction": "Prefiled in the House"
+  },
+  {
+   "id": "CO-2026-SB189",
+   "state": "CO",
+   "sessionId": "CO-2026",
+   "number": "SB189",
+   "title": "Automated decisions with significant consequences",
+   "description": "Addresses the use of automated decision-making technology in consequential decisions and provides funding.",
+   "url": "https://legiscan.com/CO/bill/SB189/2026",
+   "status": "Passed",
+   "lastActionDate": "2026-05-14",
+   "lastAction": "Governor signed the bill"
+  },
+  {
+   "id": "NY-2025-S06953",
+   "state": "NY",
+   "sessionId": "NY-2025",
+   "number": "S06953",
+   "title": "Training and use of frontier models",
+   "description": "Defines terms and remedies for violations involving frontier artificial intelligence models.",
+   "url": "https://legiscan.com/NY/bill/S06953/2025",
+   "status": "Passed",
+   "lastActionDate": "2025-12-19",
+   "lastAction": "Governor issued approval memo 76"
+  },
+  {
+   "id": "CA-2025-SB243",
+   "state": "CA",
+   "sessionId": "CA-2025",
+   "number": "SB243",
+   "title": "Safety rules for companion chatbots",
+   "description": "Requires chatbot operators to disclose artificial intelligence use to minors and adopt safeguards against self-harm.",
+   "url": "https://legiscan.com/CA/bill/SB243/2025",
+   "status": "Passed",
+   "lastActionDate": "2025-10-13",
+   "lastAction": "Filed as Chapter 677 of the 2025 statutes"
+  },
+  {
+   "id": "CA-2025-SB53",
+   "state": "CA",
+   "sessionId": "CA-2025",
+   "number": "SB53",
+   "title": "Frontier AI safety and transparency",
+   "description": "Addresses public safety disclosures and protections for workers reporting risks involving frontier artificial intelligence models.",
+   "url": "https://legiscan.com/CA/bill/SB53/2025",
+   "status": "Passed",
+   "lastActionDate": "2025-09-29",
+   "lastAction": "Filed as Chapter 138 of the 2025 statutes"
+  },
+  {
+   "id": "IL-2025-HB1806",
+   "state": "IL",
+   "sessionId": "IL-2025",
+   "number": "HB1806",
+   "title": "Clinical oversight of AI in therapy",
+   "description": "Limits how licensed professionals can use artificial intelligence in psychotherapy, including decisions about treatment.",
+   "url": "https://legiscan.com/IL/bill/HB1806/2025",
+   "status": "Passed",
+   "lastActionDate": "2025-08-01",
+   "lastAction": "Became Public Act 104-0054"
+  },
+  {
+   "id": "TX-2025-HB149",
+   "state": "TX",
+   "sessionId": "TX-2025",
+   "number": "HB149",
+   "title": "State regulation of AI systems",
+   "description": "Regulates how artificial intelligence systems are used in Texas and establishes civil penalties.",
+   "url": "https://legiscan.com/TX/bill/HB149/2025",
+   "status": "Passed",
+   "lastActionDate": "2025-06-22",
+   "lastAction": "Governor signed the bill"
+  },
+  {
+   "id": "ND-2025-HB1167",
+   "state": "ND",
+   "sessionId": "ND-2025",
+   "number": "HB1167",
+   "title": "AI disclosures in political communications",
+   "description": "Requires disclosures for certain political messages that use artificial intelligence to impersonate a person.",
+   "url": "https://legiscan.com/ND/bill/HB1167/2025",
+   "status": "Passed",
+   "lastActionDate": "2025-04-14",
+   "lastAction": "Filing with the Secretary of State recorded"
+  },
+  {
+   "id": "VA-2025-HB2094",
+   "state": "VA",
+   "sessionId": "VA-2025",
+   "number": "HB2094",
+   "title": "High-risk AI systems",
+   "description": "Proposed rules and civil penalties for the development and use of high-risk artificial intelligence systems.",
+   "url": "https://legiscan.com/VA/bill/HB2094/2025",
+   "status": "Vetoed",
+   "lastActionDate": "2025-04-02",
+   "lastAction": "House sustained the governor’s veto"
+  }
+ ]
+}

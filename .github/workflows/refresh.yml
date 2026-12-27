@@ -68,10 +68,57 @@ jobs:
           path: .cache/congress
           key: congress-v1-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: congress-v1-
+      - name: Restore LegiScan counts and screened public results
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            .cache/sources/legiscan/usage.json
+            .cache/sources/legiscan/screened
+          key: state-usage-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: state-usage-v1-
+      - name: Restore missing verified House archives from private storage
+        id: restore
+        if: steps.plan.outputs.work == 'true'
+        continue-on-error: true
+        env: &private-archive
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: python -B scripts/cloud_archive.py restore-lda
+      - name: Check whether the private House checkpoint is needed
+        if: steps.plan.outputs.work == 'true'
+        id: checkpoint
+        env:
+          CONFIGURED: ${{ secrets.HOUSE_SOURCE_REPOSITORY != '' && secrets.HOUSE_SOURCE_DEPLOY_KEY != '' }}
+        run: |
+          if test "$CONFIGURED" = true && ! test -f .cache/lda/2025_2ndQuarter_XML.zip &&
+            jq -e '.periods[] | select(.id == "2025-q2" and .sha256 == "a790ba07efd5eb305a9b4599b619a8aa7fa755f477178ba878207e30e95fc40c")' data/lda-coverage.json >/dev/null; then
+            echo "needed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Read the private historical House file
+        id: read-house
+        if: steps.checkpoint.outputs.needed == 'true'
+        continue-on-error: true
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ secrets.HOUSE_SOURCE_REPOSITORY }}
+          ref: 60412cee6d34e4e2c012b3bf88c4b9dc3d6300cf
+          ssh-key: ${{ secrets.HOUSE_SOURCE_DEPLOY_KEY }}
+          persist-credentials: false
+          path: .cache/house-checkpoint
+      - name: Verify the historical ZIP before staging
+        if: steps.read-house.outcome == 'success'
+        run: |
+          file=2025_2ndQuarter_XML.zip
+          hash=$(jq -r '.periods[] | select(.id == "2025-q2") | .sha256' data/lda-coverage.json)
+          echo "$hash  .cache/house-checkpoint/$file" | sha256sum -c -
+          mkdir -p .cache/lda
+          install -m 600 ".cache/house-checkpoint/$file" ".cache/lda/$file"
       - name: Stage and reconcile independent collections
         id: stage
         if: steps.plan.outputs.work == 'true'
         env:
+          LEGISCAN_API_KEY: ${{ secrets.LEGISCAN_API_KEY }}
           LDA_API_KEY: ${{ secrets.LDA_API_KEY }}
           FEC_API_KEY: ${{ secrets.FEC_API_KEY }}
           DATA_GOV_API_KEY: ${{ secrets.DATA_GOV_API_KEY }}
@@ -83,6 +130,14 @@ jobs:
           test -f .cache/refresh/latest.json
           test "$result" = 0 || test "$result" = 2
           echo "result=$result" >> "$GITHUB_OUTPUT"
+      - name: Count LegiScan attempts even on failed runs or rehearsals
+        if: always() && steps.plan.outputs.work == 'true' && hashFiles('.cache/sources/legiscan/usage.json') != ''
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            .cache/sources/legiscan/usage.json
+            .cache/sources/legiscan/screened
+          key: state-usage-v1-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Validate the staged site
         if: steps.plan.outputs.work == 'true'
         run: |
@@ -112,9 +167,20 @@ jobs:
             .cache/refresh/closes.json
             .cache/lda/posting-watermark.json
           key: filings-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Preserve verified archives before publication
+        if: steps.plan.outputs.work == 'true' && env.REHEARSAL == 'false'
+        id: backup
+        continue-on-error: true
+        env: *private-archive
+        run: python -B scripts/cloud_archive.py sync
       - name: Publish routine facts or open a review branch
         if: steps.plan.outputs.work == 'true'
         run: python scripts/publish_refresh.py
+      - name: Report private storage errors
+        if: steps.restore.outcome == 'failure' || steps.backup.outcome == 'failure'
+        run: |
+          echo "::error::Private archive unavailable. Inspect the last verified restore point."
+          exit 1
       - name: Alert on stale sources
         if: steps.stage.outputs.result == '2'
         run: |

@@ -19,6 +19,11 @@ from email.utils import parsedate_to_datetime
 from functools import lru_cache
 from pathlib import Path
 
+if __package__:
+    from .source_io import api_failure, check_api_url, reject_key_echo
+else:
+    from source_io import api_failure, check_api_url, reject_key_echo
+
 BULK = "https://www.fec.gov/files/bulk-downloads/"
 API = "https://api.open.fec.gov/v1/"
 
@@ -58,11 +63,15 @@ def request(url, headers=None, method="GET"):
             "www.fec.gov", "api.open.fec.gov", "lda.gov", "disclosurespreview.house.gov"
     ) and not (parts.hostname or "").endswith(".s3-us-gov-west-1.amazonaws.com"):
         raise ValueError("Unexpected source host")
+    secret = next((value for name, value in (headers or {}).items()
+                   if value and name.lower() in ("x-api-key", "authorization")), None)
+    if secret:
+        check_api_url(url, API, secret)
     for attempt in range(5):
         try:
             req = urllib.request.Request(url, method=method)
             for name, value in (headers or {}).items():
-                if name.lower() in ("x-api-key", "authorization"):
+                if secret:
                     req.add_unredirected_header(name, value)
                 else:
                     req.add_header(name, value)
@@ -71,11 +80,15 @@ def request(url, headers=None, method="GET"):
             if exc.code == 304:
                 return exc
             if exc.code not in (429, 500, 502, 503, 504) or attempt == 4:
+                if secret:
+                    raise api_failure("OpenFEC", exc) from None
                 raise
             wait = exc.headers.get("Retry-After", "")
             time.sleep(min(int(wait), 120) if wait.isdigit() else 2 ** (attempt + 1))
-        except (OSError, http.client.IncompleteRead):
+        except (OSError, http.client.HTTPException) as exc:
             if attempt == 4:
+                if secret:
+                    raise api_failure("OpenFEC", exc) from None
                 raise
             time.sleep(2 ** (attempt + 1))
 
@@ -99,10 +112,11 @@ def _read_response(url, headers, consume):
         time.sleep(2 ** (attempt + 1))
 
 
-def _read_json(response):
+def _read_json(response, secret=None):
     raw = response.read()
+    reject_key_echo(raw, secret)
     size = getattr(response, "headers", {}).get("Content-Length")
-    if size is not None and len(raw) != int(size):
+    if size is not None and (not str(size).isdecimal() or len(raw) != int(size)):
         raise _ShortResponse("Incomplete OpenFEC response")
     return json.loads(raw)
 
@@ -212,6 +226,7 @@ class Sources:
         expected = None
         while True:
             query = urllib.parse.urlencode(sorted(params.items()), doseq=True)
+            check_api_url(url + "?" + query, API, key)
             if query in visited:
                 raise ValueError("Stalled FEC pagination")
             visited.add(query)
@@ -220,12 +235,19 @@ class Sources:
             meta = file.with_suffix(".meta")
             if self.offline:
                 saved = json.loads(meta.read_text())
+                reject_key_echo(saved, key)
                 if (saved["url"] != url + "?" + query or saved["sha256"] != digest(file)
                         or saved["sourceDate"] > self.cutoff):
                     raise ValueError("Incomplete or outdated OpenFEC page history")
                 data = json.loads(file.read_text())
+                reject_key_echo(data, key)
             else:
-                data = _read_response(url + "?" + query, {"X-Api-Key": key}, _read_json)
+                try:
+                    data = _read_response(url + "?" + query, {"X-Api-Key": key},
+                                          lambda reply: _read_json(reply, key))
+                except (http.client.HTTPException, OSError, ValueError) as err:
+                    raise api_failure("OpenFEC", err) from None
+                reject_key_echo(data, key)
                 if "results" not in data or "pagination" not in data:
                     raise ValueError("Malformed OpenFEC page")
                 write_json(file, data, indent=None)

@@ -14,10 +14,27 @@ from scripts import fec_sources as source
 from scripts.build_nonprofit_election import electioneering
 from scripts.fec_discovery import committee_leads, corroborate
 from scripts.fec_schedule import cents, current_reports, effective_notices, receipt_class, reconcile, schedule_e
-from scripts.ingest_fec import PendingCycle, daily, executive_identity, iso, publish_cycle, unique_match
+from scripts.ingest_fec import PendingCycle, daily, executive_identity, iso, publish_cycle, publish_report_index, unique_match
 
 
 class FilingReview(unittest.TestCase):
+    def test_keep_reconciled_pointers_without_private_fields(self):
+        with tempfile.TemporaryDirectory() as folder:
+            work = Path(folder)
+            cached, target = work / "periodic.json", work / "fec-sources.json"
+            row = dict(committee="C00550970", archive="20260331", file="1456789", sha256="a" * 64)
+            source.write_json(target, {"2024": ["earlier cycle"]})
+            source.write_json(cached, [row])
+            publish_report_index(cached, target, 2026)
+            saved = json.loads(target.read_bytes())
+            self.assertEqual(saved, {"2024":["earlier cycle"], "2026":[row]})
+            for bad in ([], [row, row], [dict(row, address="unexpected")], [dict(row, archive="../invalid")]):
+                source.write_json(cached, bad)
+                with self.assertRaises(ValueError):
+                    publish_report_index(cached, target, 2026)
+                self.assertEqual(json.loads(target.read_bytes()), saved)
+
+
     @staticmethod
     def report(number, version=0, committee="C1", amount="12.98"):
         entry = [""] * 44

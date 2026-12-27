@@ -18,6 +18,7 @@ PATHS = {
     "/": "AI", "/companies": "Companies", "/companies/nvidia": "NVIDIA", "/trends": "Trends",
     "/filings": "AI filings", "/firms": "Firms", "/bills": "Bills", "/bills/catalog": "Congress",
     "/bills/s6088": "6088", "/money": "PAC", "/nonprofits/code-org": "Annual tax returns",
+    "/research/states": "LegiScan",
     "/research/records?q=Cohere": "Cohere-AI-RFI-2025.pdf", "/research/hearings": "testimony",
     "/research/disclosures?q=301842991": "Playground", "/feed": "AI policy feed", "/watch": "watchlist",
     "/research/disclosures?view=contributions&q=Shopify": "SHOPIFY INC",

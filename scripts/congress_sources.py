@@ -9,6 +9,7 @@ import os
 import tempfile
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 import zipfile
@@ -66,6 +67,18 @@ def save(path: Path, obj, *, pretty=False) -> None:
     atomic(path, json.dumps(obj, ensure_ascii=False, indent=2 if pretty else None).encode())
 
 
+class UnsafeResponse(ValueError):
+    """A credential must never enter a source file or manifest."""
+
+
+def check_credentials(api_key, meta, raw):
+    # The raw body is archived privately, while response validators and links
+    # are published. Check both, including escaped strings in JSON documents.
+    if api_key and (api_key.encode() in raw or api_key in json.dumps(meta) or
+                    api_key in json.dumps(json.loads(raw), ensure_ascii=False)):
+        raise UnsafeResponse("Congress API reflected a credential")
+
+
 class Sources:
     """Cache immutable bytes by digest, then point a logical page at the last verified object."""
 
@@ -74,23 +87,42 @@ class Sources:
         self.used = {}
 
     def read(self, key: str, url: str, kind="json", *, headers=None, reuse=False) -> bytes:
-        if "api_key=" in url:
+        params = urllib.parse.parse_qs(urllib.parse.urlsplit(url).query, keep_blank_values=True)
+        if any(name.lower().replace("-", "_") in ("api_key", "x_api_key") for name in params):
             raise ValueError("Supply API keys as request headers")
+        api_key = next((v for k, v in (headers or {}).items() if k.lower() == "x-api-key"), None)
+        if api_key and (not url.startswith("https://api.congress.gov/") or kind != "json"
+                        or api_key in key or api_key in urllib.parse.unquote(url)):
+            raise ValueError("Unsafe Congress API request")
+        try:
+            return self._read(key, url, kind, headers, reuse, api_key)
+        except (OSError, EOFError, http.client.HTTPException, ValueError) as exc:
+            if not api_key:
+                raise
+            # Provider errors and malformed headers can contain reflected keys.
+            status = f" (HTTP {exc.code})" if isinstance(exc, urllib.error.HTTPError) else ""
+            raise ValueError(f"Congress API check failed for {key}{status}") from None
+
+    def _read(self, key, url, kind, headers, reuse, api_key):
         ref = self.cache / "refs" / (key + ".json")
         meta = json.loads(ref.read_text()) if ref.exists() else None
         if meta and meta["url"] != url:
             meta = None
         if meta:
             path = self.cache / "raw" / meta["sha256"]
-            if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != meta["sha256"]:
+            cached = path.read_bytes() if path.is_file() else None
+            if cached is None or hashlib.sha256(cached).hexdigest() != meta["sha256"]:
                 meta = None
+            else:
+                check_credentials(api_key, meta, cached)
         if self.offline or reuse or key in self.used:
             if meta:
                 self.used[key] = meta
-                return path.read_bytes()
+                return cached
             if self.offline:
                 raise ValueError(f"Missing or corrupt archive for {key}")
-        request_headers = {**UA, **(headers or {})}
+        cached = None  # Avoid holding old GovInfo ZIPs in memory during revalidation.
+        request_headers = UA.copy()
         if kind == "json":
             request_headers["Accept"] = "application/json"
         if meta:
@@ -100,7 +132,12 @@ class Sources:
                 request_headers["If-Modified-Since"] = meta["modified"]
         for attempt in range(4):
             try:
-                with urllib.request.urlopen(urllib.request.Request(url, headers=request_headers), timeout=180) as response:
+                request = urllib.request.Request(url, headers=request_headers)
+                for name, value in (headers or {}).items():
+                    request.add_unredirected_header(name, value)
+                with urllib.request.urlopen(request, timeout=180) as response:
+                    if api_key and response.geturl() != url:
+                        raise UnsafeResponse("Unexpected Congress API redirect")
                     raw = response.read()
                     mime = response.headers.get_content_type()
                     if not raw or (kind != "html" and mime == "text/html"):
@@ -112,15 +149,19 @@ class Sources:
                     elif kind == "xml":
                         if ET.fromstring(raw).tag.lower().endswith("html"):
                             raise ValueError(f"HTML instead of XML for {key}")
-                    elif kind == "json":
+                    elif kind == "json" and not api_key:
                         json.loads(raw)
                     digest = hashlib.sha256(raw).hexdigest()
+                    candidate = dict(url=url, sha256=digest, bytes=len(raw), modified=response.headers.get("Last-Modified"),
+                                     etag=response.headers.get("ETag"), mime=mime)
+                    check_credentials(api_key, candidate, raw)
                     path = self.cache / "raw" / digest
                     if not path.exists() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
                         atomic(path, raw)
-                    meta = dict(url=url, sha256=digest, bytes=len(raw), modified=response.headers.get("Last-Modified"),
-                                etag=response.headers.get("ETag"), mime=mime)
+                    meta = candidate
                 break
+            except UnsafeResponse:
+                raise
             except urllib.error.HTTPError as exc:
                 if exc.code == 304 and meta:
                     raw = path.read_bytes()

@@ -7,7 +7,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from quote_claims import claims, valid
-from refresh import archive, swap
+from refresh import archive, swap, record_core, selected, command_env, API_KEYS
+from types import SimpleNamespace
 from regulations import pages
 from release import due, close_ready, plan, shift, identity, inventory, validate_core
 from source_io import DATA, save
@@ -16,6 +17,14 @@ from unittest.mock import patch
 
 
 class CalendarTests(unittest.TestCase):
+    def test_collectors_only_receive_their_own_credentials(self):
+        env = {**dict.fromkeys(API_KEYS, "fixture"), "R2_SECRET_ACCESS_KEY": "private", "PATH": "/bin"}
+        self.assertEqual(command_env(env, ["npm", "run", "network:insights"]), {"PATH": "/bin"})
+        self.assertEqual(set(command_env(env, [sys.executable, "-B", "scripts/ingest_lda.py"])),
+                         {"PATH", "LDA_API_KEY"})
+        self.assertEqual(set(command_env(env, [sys.executable, "-B", "scripts/legiscan.py"])),
+                         {"PATH", "LEGISCAN_API_KEY"})
+
     def test_rollover_and_holidays(self):
         self.assertEqual(shift("2026-q4", 1), "2027-q1")
         self.assertEqual(due("2026-q4"), date(2027, 1, 20))
@@ -36,6 +45,45 @@ class CalendarTests(unittest.TestCase):
         self.assertTrue(close_ready(p, checks, now + timedelta(hours=1), coverage))
         self.assertFalse(close_ready(p, checks, now, {**coverage, "status": "review"}))
         self.assertFalse(close_ready(p, checks, now, {**coverage, "checkedAt": "2027-01-20"}))
+
+    def test_historical_hold_cannot_substitute_for_live_new_quarter_or_postings(self):
+        now = datetime(2027, 1, 27, 12, tzinfo=timezone.utc)
+        p = plan(now.date(), "2026-q3")
+        newest = dict(id="2026-q4", published=1200, sha256="file", checkedAt=p["asOf"])
+        old = dict(id="2025-q2", checkedAt="2026-12-27", fallback="missing-from-house-manifest")
+        coverage = dict(throughPeriod="2026-q4", status="reconciled", checkedAt=old["checkedAt"],
+                        periods=[old, newest], apiWindow={"through": p["asOf"]})
+        checks = {}
+        self.assertFalse(close_ready(p, checks, now - timedelta(days=1), coverage))
+        self.assertTrue(close_ready(p, checks, now, coverage))
+        for override in ({"periods": [old, dict(newest, fallback="missing")]},
+                         {"periods": [old, dict(newest, checkedAt="2027-01-26")]},
+                         {"apiWindow": {"through": "2027-01-26"}}):
+            self.assertFalse(close_ready(p, checks, now, {**coverage, **override}))
+
+    def test_partial_core_keeps_healthy_checks_and_previous_period(self):
+        now = datetime(2027, 1, 27, 12, tzinfo=timezone.utc)
+        p = plan(now.date(), "2026-q3")
+        args = SimpleNamespace(offline=False, as_of=now.date())
+        env, jobs, failures = {}, {"lobbying": {"success": "2027-01-24"}}, []
+        record_core(dict(votes=True, lobbying=False), None, None, env, args,
+                    p, {}, now, jobs, failures, [])
+        self.assertEqual(env["LOBBIED_THROUGH"], "2026-q3")
+        self.assertEqual(failures, ["lobbying"])
+        self.assertEqual(jobs["lobbying"]["success"], "2027-01-24")
+        self.assertEqual(jobs["lobbying"]["status"], "stale")
+        self.assertEqual(jobs["votes"]["status"], "checked")
+
+    def test_state_and_monthly_refresh_catch_up(self):
+        now = date(2027, 2, 4)
+        args = SimpleNamespace(as_of=now, offline=False, only=None, mode="daily")
+        p = plan(now, "2026-q4")
+        jobs = dict(states={"success":"2027-01-29"}, complete={"success":"2027-02-02"})
+        self.assertNotIn("states", selected(args, p, jobs))
+        jobs["states"]["success"] = "2027-01-28"
+        self.assertIn("states", selected(args, p, jobs))
+        jobs["complete"]["success"] = "2027-01-16"
+        self.assertIn("states", selected(args, p, jobs))
 
     def test_existing_archive_has_unique_quarterly_series(self):
         snap = validate_core(DATA)

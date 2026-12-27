@@ -62,12 +62,13 @@ def needs_check(old, updated, checked, cutoff):
     return any((checked-event).days < gap <= (cutoff-event).days for gap in (7, 30, 90))
 
 
-def collect_meetings(src, congresses, tracked):
+def collect_meetings(src, congresses, tracked, *, replay=None):
     key = os.getenv("CONGRESS_API_KEY") or os.getenv("DATA_GOV_API_KEY")
     # Without a registered key, the publicly documented demo key is limited to two fixed examples.
     headers = {"X-Api-Key": key or "DEMO_KEY"}
     indexed = dict.fromkeys(PILOT)
-    if key:
+    inventory = bool(key) if replay is None else any(name.startswith("meeting-list/") for name in replay)
+    if inventory:
         for congress in congresses:
             offset, total = 0, 1
             while offset < total:
@@ -87,6 +88,11 @@ def collect_meetings(src, congresses, tracked):
     limit = int(os.getenv("CONGRESS_MEETING_BUDGET", "300"))
     for (congress, chamber, event), updated in indexed.items():
         name = f"meetings/{congress}/{chamber}/{event}"
+        # A checked partial inventory can be replayed on a private host without
+        # API credentials or extra cached pages from a later collection.
+        if replay is not None and inventory and name not in replay:
+            pending += 1
+            continue
         ref = src.cache / "refs" / (name + ".json")
         previous = json.loads(ref.read_bytes()) if ref.exists() else None
         old = None
@@ -95,7 +101,7 @@ def collect_meetings(src, congresses, tracked):
             if saved.exists():
                 old = json.loads(saved.read_bytes())["committeeMeeting"]
         revisit = not key or not old or needs_check(old, updated, date.fromisoformat(previous["checkedAt"][:10]), as_of())
-        if key and revisit and fresh >= limit:
+        if key and not src.offline and revisit and fresh >= limit:
             pending += 1
             if not old:
                 continue
@@ -106,10 +112,12 @@ def collect_meetings(src, congresses, tracked):
             fresh += 1
         url = f"{BASE}/{congress}/{chamber}/{event}?format=json"
         item = normalize(src.json(name, url, headers=headers, reuse=not revisit)["committeeMeeting"])
+        if replay is not None and name in replay and replay[name]["sha256"] != src.used[name]["sha256"]:
+            raise ValueError("Meeting details differ from the checked release")
         if item["id"] != f"{congress}-{chamber}-{event}":
             raise ValueError("Committee meeting returned an unexpected ID")
         if (congress, chamber, event) in PILOT or TITLE.search(item["title"]) or tracked.intersection(item["bills"]):
             meetings.append(item)
-    return dict(coverage=("backfill" if pending else "inventory") if key else "pilot", pending=pending,
-                indexed=len(indexed), checkedAt=src.checked("meeting-list/" if key else "meetings/"),
+    return dict(coverage=("backfill" if pending else "inventory") if inventory else "pilot", pending=pending,
+                indexed=len(indexed), checkedAt=src.checked("meeting-list/" if inventory else "meetings/"),
                 meetings=sorted(meetings, key=lambda m: (m["date"], m["id"]), reverse=True))

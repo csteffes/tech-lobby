@@ -9,7 +9,6 @@ import json
 import re
 import urllib.parse
 import xml.etree.ElementTree as ET
-from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime
 
 if __package__:
@@ -401,36 +400,81 @@ def selected_votes(src, bills, legislators, indexes):
     return list(votes.values())
 
 
-def build(src):
+# Each stage owns its export files and a disjoint part of the source manifest.
+# A failed stage can therefore retain *both* the old data and its source checks.
+STAGES = {
+    "rosters": (("legislators.json",), ("roster/",)),
+    "catalog": (("bill-catalog.json", "bills.json"), ("BILLSTATUS/",)),
+    "votes": (("votes.json",), ("rolls/", "votes/")),
+    "rules": (("federal-register.json", "register-review.json"), ("register/",)),
+    "hearings": (("committee-meetings.json",), ("meetings/", "meeting-list/")),
+}
+
+
+def build(src, only=None):
     congresses = active_congresses()
-    with ThreadPoolExecutor(max_workers=3) as pool:
-        people = pool.submit(roster, src, congresses)
-        register = pool.submit(collect_register, src)
-        rolls = pool.submit(chamber_rolls, src, congresses)
+    selected = [only] if only else list(STAGES)
+    outputs = {}
+
+    def current(name):
+        return outputs[name] if name in outputs else json.loads((DATA / f"{name}.json").read_bytes())
+
+    manifest = current("congress-sources") if only else {"status": {}, "sources": {}}
+    status = manifest["status"]
+    if "rosters" in selected:
+        outputs["legislators"], manifest["roster"] = roster(src, congresses)
+    if "catalog" in selected:
         bills, catalog = collect_bills(src, congresses)
-        legislators, roster_stats = people.result()
-        records, leads, register_stats = register.result()
-        indexes = rolls.result()
-    meetings = collect_meetings(src, congresses, {b["slug"] for b in bills})
-    votes = selected_votes(src, bills, legislators, indexes)
-    if not any(v["bill"] == "s6088" and v["id"] == "house-2026-382" and (v["yes"], v["no"]) == (331, 0) for v in votes):
-        raise ValueError("Missing or revised S. 6088 roll")
-    stamp = src.checked("BILLSTATUS/")
-    status = dict(checkedAt=stamp, congresses=congresses, measures=len(catalog), tracked=len(bills),
-                  votes=len(votes), indexedVotes=len(indexes), pendingText=sum(not b["hasText"] for b in catalog))
-    for filename, dataset in {
-        "bill-catalog": dict(retrievedAt=stamp, congresses=congresses, bills=catalog),
-        "bills": dict(retrievedAt=stamp, congress=congresses[-1], congresses=congresses, bills=bills),
-        "votes": votes, "legislators": legislators, "committee-meetings": meetings,
-        "federal-register": records, "register-review": leads,
-        "congress-sources": dict(asOf=str(as_of()), status=status, roster=roster_stats,
-                                 register=register_stats, sources=dict(sorted(src.used.items()))),
-    }.items():
+        people = {p["id"] for p in current("legislators")}
+        for bill in bills:
+            if bill["sponsor"] and bill["sponsor"] not in people:
+                raise ValueError(f"Unknown sponsor {bill['slug']}")
+        # Old roll calls, bill text and filing citations must remain usable if
+        # any downstream source is unavailable during this run.
+        if (DATA / "bills.json").exists():
+            missing = {b["slug"] for b in current("bills")["bills"]} - {b["slug"] for b in bills}
+            if missing:
+                raise ValueError(f"Tracked measures disappeared: {sorted(missing)[:5]}")
+        stamp = src.checked("BILLSTATUS/")
+        if "checkedAt" in status:
+            # Older releases used a single check date for bills and rolls.
+            status.setdefault("votesCheckedAt", status["checkedAt"])
+        status.update(checkedAt=stamp, congresses=congresses, measures=len(catalog), tracked=len(bills),
+                      pendingText=sum(not b["hasText"] for b in catalog))
+        outputs["bill-catalog"] = dict(retrievedAt=stamp, congresses=congresses, bills=catalog)
+        outputs["bills"] = dict(retrievedAt=stamp, congress=congresses[-1], congresses=congresses, bills=bills)
+    if "votes" in selected:
+        indexes = chamber_rolls(src, congresses)
+        votes = selected_votes(src, current("bills")["bills"], current("legislators"), indexes)
+        if not any(v["bill"] == "s6088" and v["id"] == "house-2026-382" and (v["yes"], v["no"]) == (331, 0) for v in votes):
+            raise ValueError("Missing or revised S. 6088 roll")
+        status.update(votes=len(votes), indexedVotes=len(indexes), votesCheckedAt=src.checked("votes/"))
+        outputs["votes"] = votes
+    if "rules" in selected:
+        outputs["federal-register"], outputs["register-review"], manifest["register"] = collect_register(src)
+    if "hearings" in selected:
+        replay = current("congress-sources")["sources"] if src.offline and (DATA / "congress-sources.json").exists() else None
+        meetings = collect_meetings(src, congresses, {b["slug"] for b in current("bills")["bills"]}, replay=replay)
+        if (DATA / "committee-meetings.json").exists():
+            prior = current("committee-meetings")
+            if prior["coverage"] != "pilot" and meetings["coverage"] == "pilot":
+                raise ValueError("Cannot replace committee inventory with demo records")
+            if meetings["pending"] and {m["id"] for m in prior["meetings"]} - {m["id"] for m in meetings["meetings"]}:
+                raise ValueError("Incomplete committee backfill would drop published meetings")
+        outputs["committee-meetings"] = meetings
+    prefixes = tuple(prefix for stage in selected for prefix in STAGES[stage][1])
+    sources = {k: v for k, v in manifest["sources"].items() if not k.startswith(prefixes)}
+    sources.update(src.used)
+    manifest.update(asOf=str(as_of()), sources=dict(sorted(sources.items())))
+    outputs["congress-sources"] = manifest
+    for filename, dataset in outputs.items():
         save(DATA / f"{filename}.json", dataset)
-    print(status, roster_stats, register_stats, "meetings", len(meetings["meetings"]))
+    print("Refreshed", ", ".join(selected), "from", len(src.used), "source checks")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--offline", action="store_true", help="Verify and replay archived files without network access")
-    build(Sources(offline=parser.parse_args().offline))
+    parser.add_argument("--only", choices=STAGES, help="Refresh a single source against existing validated exports")
+    args = parser.parse_args()
+    build(Sources(offline=args.offline), args.only)
