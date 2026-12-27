@@ -1,6 +1,7 @@
 import json
 import tempfile
 from datetime import date
+from http.client import IncompleteRead
 from pathlib import Path
 from unittest import TestCase
 from unittest.mock import patch
@@ -74,6 +75,19 @@ class LDARefresh(TestCase):
             report, error = reconcile(house, None, api, True)
             self.assertIsNone(error)
             self.assertEqual(report["activity_source"], "house+print")
+
+    def test_anonymous_cold_start_retries_truncated_body(self):
+        body = b'{"count":1,"results":[{"filing_uuid":"ok"}],"next":null}'
+        with tempfile.TemporaryDirectory() as temp, patch.object(lda_sources, "API", Path(temp)), \
+                patch.object(lda_sources, "API_KEY", None), patch.object(lda_sources, "reserve_request") as reserve, \
+                patch("urllib.request.urlopen") as fetch, patch("time.sleep") as wait:
+            fetch.return_value.__enter__.return_value.read.side_effect = [IncompleteRead(b'{"count":'), body]
+            result = lda_sources.posted(date(2026, 12, 1), date(2026, 12, 1))
+            self.assertEqual(result, [{"filing_uuid": "ok"}])
+            self.assertEqual(reserve.call_count, 2)
+            self.assertIsNone(fetch.call_args.args[0].get_header("Authorization"))
+            wait.assert_called_once()
+            self.assertEqual(json.loads(next(Path(temp).glob("*.json")).read_text())["data"], json.loads(body))
 
     def test_incomplete_page_does_not_succeed(self):
         with tempfile.TemporaryDirectory() as temp, patch.object(lda_sources, "API", Path(temp)), patch.object(

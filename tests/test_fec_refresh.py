@@ -1,4 +1,5 @@
 import hashlib
+import http.client
 import io
 import json
 import os
@@ -6,6 +7,7 @@ from pathlib import Path
 import re
 import tempfile
 import unittest
+import zipfile
 from unittest.mock import patch
 
 from scripts import fec_sources as source
@@ -128,6 +130,105 @@ class FilingReview(unittest.TestCase):
             s.pages = lambda *args: [ad]
             with self.assertRaises(ValueError):
                 electioneering(s)
+
+
+class Response(io.BytesIO):
+    def __init__(self, body, expected=None):
+        super().__init__(body)
+        self.status = 200
+        self.headers = {"Content-Length": str(len(body) if expected is None else expected),
+                        "Last-Modified": "Sat, 26 Dec 2026 08:00:00 GMT", "ETag": "test"}
+
+
+class NetworkRecovery(unittest.TestCase):
+    @patch("scripts.fec_sources.time.sleep")
+    def test_bulk_retry_preserves_verified_cache_on_exhaustion(self, sleep):
+        with tempfile.TemporaryDirectory() as temp:
+            src = source.Sources(temp, 2026)
+            src.cutoff = "2026-12-27"
+            with patch.object(source, "request", side_effect=[Response(b"abc", 12), Response(b"correct")]):
+                path = src.bulk("test.csv")
+            self.assertEqual(path.read_bytes(), b"correct")
+            prior = (src.cache / "test.csv.json").read_bytes()
+            with patch.object(source, "request", side_effect=lambda *a: Response(b"x", 12)) as req:
+                with self.assertRaisesRegex(ValueError, "Incomplete FEC source"):
+                    src.bulk("test.csv")
+                self.assertEqual(req.call_count, 3)
+            self.assertEqual(path.read_bytes(), b"correct")
+            self.assertEqual((src.cache / "test.csv.json").read_bytes(), prior)
+            self.assertFalse(list(src.cache.glob("*.partial")))
+
+    @patch("scripts.fec_sources.time.sleep")
+    def test_incomplete_api_response_retries_same_page(self, sleep):
+        class Interrupted(Response):
+            def read(self, *args):
+                raise http.client.IncompleteRead(b"partial")
+        with tempfile.TemporaryDirectory() as temp, patch.dict(os.environ, FEC_API_KEY="test-fixture"):
+            src = source.Sources(temp, 2026)
+            page = Response(b'{"pagination":{"count":1,"pages":1},"results":[1]}')
+            with patch.object(source, "request", side_effect=[Interrupted(b""), page]) as req:
+                self.assertEqual(list(src.pages("filings", {})), [1])
+                self.assertEqual(req.call_args_list[0], req.call_args_list[1])
+
+    @patch("scripts.fec_sources.time.sleep")
+    def test_cold_unkeyed_daily_run_with_truncated_electronic_archive(self, sleep):
+        def zipped(name, body):
+            stream = io.BytesIO()
+            with zipfile.ZipFile(stream, "w") as archive:
+                archive.writestr(name, body)
+            return stream.getvalue()
+
+        summary = ["C1"] + [""] * 22 + ["12.98", "03/31/2026"]
+        cover = [""] * 53
+        cover[0], cover[1], cover[9] = "F3XN", "C1", "Q1"
+        cover[13], cover[14], cover[52] = "20260101", "20260331", "12.98"
+        form = "\n".join("\x1c".join(row) for row in [
+            ["HDR", "FEC", "8.5", "", "", "", "0"], cover, FilingReview.report("10")["rows"][0]
+        ]).encode()
+        bodies = {
+            "cm26.zip": zipped("cm.txt", "C1|Committee"),
+            "cn26.zip": zipped("cn.txt", "H1|DOE, JANE|DEM||OH|H|01"),
+            "webk26.zip": zipped("webk.txt", "|".join(summary)),
+            "independent_expenditure_2026.csv": b"spe_id,file_num,prev_file_num\n",
+            "20260415.zip": zipped("10.fec", form),
+        }
+        ranges = []
+        def fetch(req, **kwargs):
+            name = req.full_url.rsplit("/", 1)[-1]
+            if req.get_method() == "HEAD":
+                response = Response(b"", len(bodies.get(name, b"")))
+                response.url = req.full_url
+                return response
+            payload = bodies[name]
+            if name != "20260415.zip":
+                return Response(payload)
+            ranges.append(req.get_header("Range"))
+            response = Response(payload if len(ranges) > 1 else payload[:2], len(payload))
+            response.status = 206
+            response.headers["Content-Range"] = f"bytes 0-{len(payload)-1}/{len(payload)}"
+            return response
+
+        source.remote_archive.cache_clear()
+        self.addCleanup(source.remote_archive.cache_clear)
+        with tempfile.TemporaryDirectory() as temp, patch.dict(os.environ, FEC_API_KEY=""):
+            work = Path(temp)
+            src = source.Sources(work / "cache", 2026)
+            src.cutoff = "2026-12-27"
+            old = {n: dict(sourceDate="2026-12-20", etag="test") for n in source.download_list(2026)}
+            prior = dict(cycle=2026, receiptClassifications={}, superPacs=[dict(committeeId="C1", slug="test")],
+                         companyPacSummaries=[], bulkDates={n: v["sourceDate"] for n, v in old.items()},
+                         unverifiedExecutiveMatches=0, orgGifts=[])
+            proof = dict(cycle=2026, asOf="2026-12-20", inputs=old, receiptChecks=[], receiptClassifications={})
+            publish_cycle(work, prior, dict(cycle=2026, funding=[], pacGifts=[]), proof)
+            source.write_json(work / "fec-sources.json", {"2026": [dict(committee="C1", archive="20260415",
+                              file="10", sha256=hashlib.sha256(form).hexdigest())]})
+            with patch("scripts.ingest_fec.DATA", work), patch("urllib.request.urlopen", side_effect=fetch):
+                daily(src, work)
+            self.assertEqual(len(ranges), 2)
+            self.assertEqual(ranges[0], ranges[1])
+            latest = json.loads((work / "fec.json").read_text())
+            self.assertEqual(latest["independentExpenditures"][0]["amount"], 12.98)
+            self.assertEqual(latest["bulkDates"]["indiv26.zip"], "2026-12-20")
 
 
 class Refresh(unittest.TestCase):

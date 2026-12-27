@@ -92,6 +92,17 @@ jobs:
           npm run lint
           npm run build
           python scripts/smoke.py --start
+      - name: Limit the runner cache to current public documents
+        if: steps.plan.outputs.work == 'true'
+        shell: python
+        run: |
+          import json
+          from pathlib import Path
+          cache = Path(".cache/congress")
+          active = {json.loads(ref.read_bytes())["sha256"] for ref in (cache / "refs").rglob("*.json")}
+          for blob in (cache / "raw").glob("*"):
+              if blob.name not in active and len(blob.name) == 64 and blob.is_file():
+                  blob.unlink()
       - name: Persist verified close checks only
         if: steps.plan.outputs.work == 'true' && env.REHEARSAL == 'false'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0

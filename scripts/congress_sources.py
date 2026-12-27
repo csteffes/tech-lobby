@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import hashlib
+import http.client
 import io
 import json
 import os
@@ -127,7 +128,9 @@ class Sources:
                 if exc.code not in (429, 500, 502, 503, 504) or attempt == 3:
                     raise
                 time.sleep(min(90, int(exc.headers.get("Retry-After") or 2 ** attempt)))
-            except (OSError, EOFError, zipfile.BadZipFile, ValueError, ET.ParseError):
+            except (OSError, EOFError, http.client.HTTPException, zipfile.BadZipFile, ValueError, ET.ParseError):
+                # IncompleteRead isn't an OSError. GovInfo rebuilds ZIPs in place,
+                # so retry the entire file rather than joining different versions.
                 if attempt == 3:
                     raise
                 time.sleep(2 ** attempt)

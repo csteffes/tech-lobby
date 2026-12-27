@@ -1,8 +1,11 @@
 """Regression fixtures for temporal joins, source validation and discovery."""
 import json
+import io
 import tempfile
 import unittest
+import zipfile
 from datetime import date, datetime, timezone
+from http.client import IncompleteRead
 from pathlib import Path
 from unittest.mock import patch
 from xml.etree import ElementTree as ET
@@ -103,3 +106,30 @@ class CongressionalSources(unittest.TestCase):
             (root / "raw/wrong").write_bytes(b"{}")
             with self.assertRaises(ValueError):
                 source.read("check", "https://example.com")
+
+    @patch("scripts.congress_sources.time.sleep")
+    @patch("scripts.congress_sources.urllib.request.urlopen")
+    def test_truncated_govinfo_archive_retries_then_preserves_good_bytes(self, open_url, sleep):
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w") as z:
+            z.writestr("bill.xml", b"<bill/>")
+        body = buf.getvalue()
+        response = open_url.return_value.__enter__.return_value
+        response.headers.get_content_type.return_value = "application/zip"
+        response.headers.get.return_value = None
+        interrupted = IncompleteRead(body[:20], len(body)-20)
+        response.read.side_effect = [interrupted, body[:-9], body]
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            args = ("bill", "https://example.com/bill.zip", "zip")
+            self.assertEqual(Sources(cache=root).read(*args), body)
+            self.assertEqual(sleep.call_count, 2)
+            ref = root / "refs/bill.json"
+            before = ref.read_bytes()
+            response.read.side_effect = IncompleteRead(b"x", 10)
+            with self.assertRaises(IncompleteRead):
+                Sources(cache=root).read(*args)
+            self.assertEqual(open_url.call_count, 7)
+            self.assertEqual(ref.read_bytes(), before)
+            self.assertEqual(Sources(offline=True, cache=root).read(*args), body)
+            self.assertEqual(len(list((root / "raw").iterdir())), 1)

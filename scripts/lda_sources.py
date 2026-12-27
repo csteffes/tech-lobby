@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import hashlib
+from http.client import IncompleteRead
 import sqlite3
 import io
 import json
@@ -80,7 +81,7 @@ def request(url, api=False, etag=None):
                 if not data:
                     raise ValueError(f"Empty response from {url}")
                 return data, reply.headers.get("ETag")
-        except (OSError, urllib.error.URLError) as err:
+        except (OSError, urllib.error.URLError, IncompleteRead) as err:
             status = getattr(err, "code", 0)
             if status == 304 and etag:
                 return None, etag

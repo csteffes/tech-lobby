@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import http.client
 import io
 import json
 import os
@@ -73,10 +74,37 @@ def request(url, headers=None, method="GET"):
                 raise
             wait = exc.headers.get("Retry-After", "")
             time.sleep(min(int(wait), 120) if wait.isdigit() else 2 ** (attempt + 1))
-        except OSError:
+        except (OSError, http.client.IncompleteRead):
             if attempt == 4:
                 raise
             time.sleep(2 ** (attempt + 1))
+
+
+class _ShortResponse(ValueError):
+    """The server closed a body before its advertised length."""
+
+
+def _read_response(url, headers, consume):
+    """Retry body reads separately from opening the request. Restart at byte zero
+    (or the same requested range) so bytes from different versions never mix.
+    """
+    for attempt in range(3):
+        with request(url, headers) as response:
+            try:
+                return consume(response)
+            except (http.client.IncompleteRead, ConnectionError, TimeoutError, _ShortResponse,
+                    json.JSONDecodeError, zipfile.BadZipFile):
+                if attempt == 2:
+                    raise
+        time.sleep(2 ** (attempt + 1))
+
+
+def _read_json(response):
+    raw = response.read()
+    size = getattr(response, "headers", {}).get("Content-Length")
+    if size is not None and len(raw) != int(size):
+        raise _ShortResponse("Incomplete OpenFEC response")
+    return json.loads(raw)
 
 
 def digest(path):
@@ -119,11 +147,14 @@ class Sources:
                 headers["If-None-Match"] = prior["etag"]
             elif prior.get("lastModified"):
                 headers["If-Modified-Since"] = prior["lastModified"]
-        with request(url, headers) as response:
+
+        def download(response):
             if response.status == 304:
                 if not valid:
                     raise ValueError("304 without trusted cached file")
-                state = prior
+                return prior
+            if response.status != 200:
+                raise ValueError(f"Unexpected bulk response status: {response.status}")
             else:
                 modified = response.headers.get("Last-Modified")
                 day = parsedate_to_datetime(modified).date().isoformat() if modified else datetime.now(timezone.utc).date().isoformat()
@@ -138,7 +169,7 @@ class Sources:
                             handle.write(block)
                     size = temp.stat().st_size
                     if not size or int(response.headers.get("Content-Length", size)) != size:
-                        raise ValueError(f"Incomplete FEC source: {name}")
+                        raise _ShortResponse(f"Incomplete FEC source: {name}")
                     if name.endswith(".zip"):
                         with zipfile.ZipFile(temp) as z:
                             if not any(f.file_size for f in z.infolist()):
@@ -157,8 +188,11 @@ class Sources:
                             os.link(path, archive / name)
                             write_json(archive / meta.name, prior)
                     temp.replace(path)
+                    return state
                 finally:
                     temp.unlink(missing_ok=True)
+
+        state = _read_response(url, headers, download)
         if state["sourceDate"] > self.cutoff:
             raise ValueError(f"{name} is newer than INPUT_AS_OF")
         state["checkedAt"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -191,8 +225,7 @@ class Sources:
                     raise ValueError("Incomplete or outdated OpenFEC page history")
                 data = json.loads(file.read_text())
             else:
-                with request(url + "?" + query, {"X-Api-Key": key}) as response:
-                    data = json.load(response)
+                data = _read_response(url + "?" + query, {"X-Api-Key": key}, _read_json)
                 if "results" not in data or "pagination" not in data:
                     raise ValueError("Malformed OpenFEC page")
                 write_json(file, data, indent=None)
@@ -287,13 +320,20 @@ class _Archive(io.RawIOBase):
         if not self.start <= self.pos <= self.start + len(self.block) - n:
             start = max(0, self.size-524288) if self.pos > self.size-524288 else self.pos
             end = min(self.size, self.pos + max(131072, n))
-            with request(self.url, {"Range": f"bytes={start}-{end-1}"}) as response:
+
+            def read_range(response):
                 if response.status != 206 or self.etag != response.headers.get("ETag"):
                     raise ValueError("FEC archive unavailable or changed mid-read")
-                self.block = response.read()
-                self.start = start
-                if len(self.block) != end - start:
-                    raise ValueError("Incomplete FEC archive range")
+                expected = f"bytes {start}-{end - 1}/{self.size}"
+                if response.headers.get("Content-Range") != expected:
+                    raise ValueError("Incorrect FEC archive range")
+                block = response.read()
+                if len(block) != end - start:
+                    raise _ShortResponse("Incomplete FEC archive range")
+                return block
+
+            self.block = _read_response(self.url, {"Range": f"bytes={start}-{end-1}"}, read_range)
+            self.start = start
         result = self.block[self.pos-self.start:self.pos-self.start+n]
         self.pos += len(result)
         return result

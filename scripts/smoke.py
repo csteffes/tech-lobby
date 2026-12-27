@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import http.client
 import json
 import socket
 import subprocess
@@ -25,10 +26,16 @@ PATHS = {
 
 def get(url):
     request = urllib.request.Request(url, headers={"User-Agent": "Lobbied release verification", "Cache-Control": "no-cache"})
-    with urllib.request.urlopen(request, timeout=50) as response:
-        if response.status != 200:
-            raise RuntimeError(f"{url} returned {response.status}")
-        return response.read().decode("utf-8")
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(request, timeout=50) as response:
+                if response.status != 200:
+                    raise RuntimeError(f"{url} returned {response.status}")
+                return response.read().decode("utf-8")
+        except (OSError, http.client.HTTPException) as exc:
+            if attempt == 2 or getattr(exc, "code", 0) not in (0, 408, 429, 500, 502, 503, 504):
+                raise
+            time.sleep(2 ** attempt)
 
 
 @contextmanager
@@ -52,10 +59,10 @@ def check(base, deadline):
     while True:
         try:
             actual = json.loads(get(base + "/release.json"))
-            if actual["id"] != release["id"] or actual["files"] != release["files"]:
+            if actual != release:
                 raise ValueError("Waiting for release " + release["id"])
             break
-        except (ValueError, OSError, KeyError):
+        except (ValueError, OSError, KeyError, http.client.HTTPException):
             if time.monotonic() >= deadline:
                 raise
             time.sleep(2 if base.startswith("http://127.") else 15)
@@ -66,7 +73,7 @@ def check(base, deadline):
             if (expected.lower() not in html.lower() or 'id="__next_error__"' in html or
                     "NEXT_HTTP_ERROR_FALLBACK;404" in html or (path == "/method" and release["id"] not in html)):
                 errors.append(path)
-        except OSError as err:
+        except (OSError, http.client.HTTPException) as err:
             errors.append(path + " " + str(err))
     items = ET.fromstring(get(base + "/feed.xml")).findall(".//item")
     if not items or len(items) != len({item.findtext("guid") for item in items}):
