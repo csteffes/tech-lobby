@@ -44,8 +44,8 @@ export function LobbyingMap({ data, windows, research }: {
   const compare = graph.nodes.get("company:" + params.get("compare"));
   const second = selected?.kind === "company" && selected !== compare ? compare : undefined;
   const pair = useMemo(() => selected && second ? compareCompanies(graph, selected, second) : undefined, [graph, selected, second]);
-  // Existing profile links scoped to a four-quarter period retain their full window.
-  const quarter = params.has("quarter") ? periods.findIndex((p) => p.id === params.get("quarter")) : params.has("period") ? -1 : 3;
+  // A missing quarter or "all" selects the full four-quarter window (-1).
+  const quarter = periods.findIndex((p) => p.id === params.get("quarter"));
   const ranking = useMemo(() => rankNetwork(graph, quarter), [graph, quarter]);
   const hub = selected ?? ranking.leaders[0] ?? ranking.ordered.find((e) => e.kind === "firm" && e.links.some(ranking.reported)) ?? ranking.ordered[0];
   let all = params.get("all") === "1";
