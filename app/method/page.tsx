@@ -182,7 +182,7 @@ async function MethodContent({
 
       <Card className="max-w-3xl">
         <CardHeader>
-          <CardTitle>Campaign money</CardTitle>
+          <CardTitle><span id="financial-network" className="scroll-mt-28">Campaign money</span></CardTitle>
         </CardHeader>
         <CardContent className="space-y-3 text-sm leading-6 text-muted-foreground">
           <p>
@@ -193,6 +193,22 @@ async function MethodContent({
             <a className="text-primary" href="https://www.fec.gov/campaign-finance-data/pac-and-party-summary-file-description/">FEC committee summary</a>.
             We report PAC contributions separately from lobbying. Employee totals may include named executives,
             so adding the two categories would double count gifts.
+          </p>
+          <p>
+            The financial network separates affiliated PAC checks, executives’ personal gifts, a parent’s PAC
+            and independent spending. A parent’s checks count only during documented ownership. SpaceXSI shows
+            Elon Musk’s founder ties across the cycle separately from SpaceX PAC checks since February 2, 2026.
+            If a PAC reports a missing or obsolete candidate ID, we use the recipient committee only when the
+            FEC links it to a single authorized House or Senate candidate. We retain the reported ID for review.
+          </p>
+          <p>
+            For outside spending we follow selected corporate or executive receipts and up to one documented
+            committee transfer. A receipt is an example, before any refunds. We count a committee once per race
+            and direction across the full cycle, even if spending preceded a gift. We keep support and opposition
+            separate and never attribute spending against an opponent to the other candidate. If the candidate ID
+            is blank, we require a unique full name, state, office and district match in the FEC candidate file.
+            A committee can appear on multiple company pages. Don’t add their totals together.
+            These broader records stay separate from the site’s tracked AI super PAC totals.
           </p>
           <p>
             We rank sitting members by contributions to their campaigns from affiliated PACs and tracked executives

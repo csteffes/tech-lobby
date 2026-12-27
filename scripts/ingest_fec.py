@@ -1,10 +1,11 @@
-"""Build data/fec.json from FEC bulk files for the 2025-2026 cycle.
+"""Build data/fec.json and data/financial-network.json for the 2025-2026 cycle.
 
-Keeps the categories the FEC keeps apart, apart:
+The FEC bulk files supply separate categories.
   superPacs      receipts and independent expenditures of tracked AI super PACs
   companyPacs    corporate PAC contributions to candidates (type 24K)
-  orgGifts       contributions made in an organization's own name (super PACs only, by law)
+  orgGifts       selected receipts reported in an organization’s name
   execGifts      contributions of the named executives in data/executives.json
+  financial-network.json  itemized PAC checks, reviewed funding paths and separate independent spending
   employeeGifts  totals from individuals who listed a tracked company as employer
   employerCampaigns  separate itemized individual receipts by employer and campaign
 
@@ -25,6 +26,11 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
+if __package__:
+    from .financial_network import build_network, candidate_index, expenditure_candidate
+else:
+    from financial_network import build_network, candidate_index, expenditure_candidate
+
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = Path(os.environ.get("FEC_CACHE", ROOT / ".cache" / "fec"))
 BASE = "https://www.fec.gov/files/bulk-downloads/2026/"
@@ -35,9 +41,9 @@ OUT = ROOT / "data" / "fec.json"
 EARMARK_MEMO = re.compile(r"earmark", re.I)
 
 
-def download() -> None:
+def download(files=FILES) -> None:
     CACHE.mkdir(parents=True, exist_ok=True)
-    for name in FILES:
+    for name in files:
         target = CACHE / name
         if target.exists() and not os.environ.get("FEC_REFRESH"):
             continue
@@ -130,8 +136,53 @@ def committee_summary(row):
     }
 
 
-def main() -> None:
-    download()
+def campaign_pacs(records, corp_pacs, candidates, campaigns):
+    """Resolve obsolete IDs via a unique authorized campaign, never a name match."""
+    transactions = []
+    pac_gifts = defaultdict(lambda: {"amount": 0.0, "count": 0, "last": None})
+    for p in records:
+        if p[0] in corp_pacs and p[5] == "24K" and p[19] != "X":
+            # A valid historical House ID must survive a subsequent Senate run.
+            candidate = p[16] if p[16] in candidates else campaigns.get(p[15])
+            if p[16] and candidate and p[16][0] != candidate[0]:
+                continue
+            if candidate not in candidates or candidates[candidate]["office"] not in ("H", "S"):
+                continue
+            item = pac_gifts[(p[0], candidate)]
+            transactions.append(dict(pac=p[0], candidate=candidate, recipient=p[15],
+                                     reported=p[16], election=p[3], date=iso(p[13]),
+                                     amount=number(p[14]), image=p[4]))
+            item["amount"] += number(p[14])
+            item["count"] += 1
+            item["last"] = max(filter(None, [item["last"], iso(p[13])]), default=None)
+    company_pacs = []
+    for (cid, cand), item in pac_gifts.items():
+        if item["amount"] <= 0:
+            continue
+        known = candidates[cand]
+        company_pacs.append(
+            {
+                "committeeId": cid,
+                "entity": corp_pacs[cid]["slug"],
+                "candidateId": cand,
+                "candidate": known["name"],
+                "party": known["party"],
+                "state": known["state"],
+                "district": known["district"],
+                "office": known["office"],
+                "amount": round(item["amount"], 2),
+                "count": item["count"],
+                "last": item["last"],
+                "sourceUrl": f"https://www.fec.gov/data/disbursements/?committee_id={cid}&two_year_transaction_period=2026&recipient_name={known['name'].split()[-1]}",
+            }
+        )
+    company_pacs.sort(key=lambda r: -r["amount"])
+    return company_pacs, transactions
+
+
+def main(network_only=False) -> None:
+    download([name for name in FILES if name not in ("indiv26.zip", "oth26.zip", "webk26.zip")]
+             if network_only else FILES)
     entities = json.loads((ROOT / "data" / "entities.json").read_text())
     executives = json.loads((ROOT / "data" / "executives.json").read_text())
 
@@ -152,6 +203,13 @@ def main() -> None:
         p[0]: {"name": person_case(p[1]), "party": p[2], "state": p[4], "office": p[5], "district": p[6]}
         for p in rows("cn26.zip")
     }
+    lookup = candidate_index(rows("cn26.zip"))
+    company_pacs, transactions = campaign_pacs(rows("pas226.zip"), corp_pacs, candidates, campaigns)
+    if network_only:
+        result = json.loads(OUT.read_text())
+        result["companyPacGifts"] = company_pacs
+        write_data(result, transactions, committees, lookup)
+        return
     summary = {}
     for p in rows("webk26.zip"):
         if p[0] in super_pacs or p[0] in corp_pacs:
@@ -166,20 +224,7 @@ def main() -> None:
     for r in ie_rows:
         if r["file_num"] in superseded:
             continue
-        cand_id = r["cand_id"]
-        if not cand_id:
-            surname = r["cand_name"].split(",")[0].lower()
-            cand_id = next(
-                (
-                    o["cand_id"]
-                    for o in ie_rows
-                    if o["cand_id"]
-                    and o["cand_name"].split(",")[0].lower() == surname
-                    and o["can_office_state"] == r["can_office_state"]
-                    and o["can_office_dis"] == r["can_office_dis"]
-                ),
-                "",
-            )
+        cand_id = expenditure_candidate(r, lookup)
         amount = number(r["exp_amo"])
         item = expenditures[(r["spe_id"], cand_id, r["sup_opp"])]
         item["amount"] += amount
@@ -220,39 +265,6 @@ def main() -> None:
             }
         )
     independent.sort(key=lambda r: -r["amount"])
-
-    # Corporate PAC contributions to candidates
-    pac_gifts = defaultdict(lambda: {"amount": 0.0, "count": 0, "last": None})
-    for p in rows("pas226.zip"):
-        if p[0] in corp_pacs and p[5] == "24K" and p[16] and p[19] != "X":
-            item = pac_gifts[(p[0], p[16])]
-            item["amount"] += number(p[14])
-            item["count"] += 1
-            item["last"] = max(filter(None, [item["last"], iso(p[13])]), default=None)
-    company_pacs = []
-    for (cid, cand), item in pac_gifts.items():
-        if item["amount"] <= 0:
-            continue
-        known = candidates.get(cand)
-        if not known:
-            continue
-        company_pacs.append(
-            {
-                "committeeId": cid,
-                "entity": corp_pacs[cid]["slug"],
-                "candidateId": cand,
-                "candidate": known["name"],
-                "party": known["party"],
-                "state": known["state"],
-                "district": known["district"],
-                "office": known["office"],
-                "amount": round(item["amount"], 2),
-                "count": item["count"],
-                "last": item["last"],
-                "sourceUrl": f"https://www.fec.gov/data/disbursements/?committee_id={cid}&two_year_transaction_period=2026&recipient_name={known['name'].split()[-1]}",
-            }
-        )
-    company_pacs.sort(key=lambda r: -r["amount"])
 
     # Money into the tracked super PACs from other committees
     transfers = defaultdict(lambda: {"amount": 0.0, "count": 0, "last": None})
@@ -457,9 +469,19 @@ def main() -> None:
             if entry["amount"] > 0 and cid in committees
         ],
     }
+    write_data(result, transactions, committees, lookup)
+
+
+def write_data(result, transactions, committees, lookup):
+    network = build_network(CACHE, result, transactions, committees, lookup, iso)
+    (ROOT / "data" / "financial-network.json").write_text(json.dumps(network, ensure_ascii=False, indent=0))
     OUT.write_text(json.dumps(result, ensure_ascii=False, indent=0))
     print("wrote", OUT, {k: len(v) for k, v in result.items() if isinstance(v, (list, dict))})
 
 
 if __name__ == "__main__":
-    main()
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--network-only", action="store_true",
+                        help="Rebuild PAC gifts and financial networks with existing individual receipts")
+    main(parser.parse_args().network_only)

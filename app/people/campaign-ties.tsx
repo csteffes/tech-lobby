@@ -4,12 +4,13 @@ import { CompanyLogo } from "@/components/company-logo";
 import { CompanyPin } from "@/components/company-priority";
 import { Portrait } from "@/components/dashboard";
 import { ContributionScope, EmployerRanking } from "@/components/employer-giving";
+import { FinancialExplorer } from "@/components/financial-network";
+import { financialNetwork } from "@/lib/financial-network";
 import { FilterSelect } from "@/components/filter-select";
 import { PartyMark } from "@/components/party-mark";
 import { campaignCompanies, campaignRecipients, campaignTiePreview, type CompanyTie } from "@/lib/campaign-ties";
 import { priorityCompanySlugs } from "@/lib/company-priority";
 import { formatDay, seatLabel } from "@/lib/congress";
-import { employerRecipients } from "@/lib/employer-campaigns";
 import { employerName, entityName, fec, independentForCandidate } from "@/lib/fec";
 import { electionMoney } from "@/lib/nonprofit-election";
 import { withQuery } from "@/lib/query";
@@ -197,13 +198,8 @@ export async function CampaignTies({ searchParams }: { searchParams: Promise<Cam
   const query = await searchParams;
   const selected = query.company === "spacexsi" ? "xai" : query.company;
   const company = campaignCompanies.find((e) => e.slug === selected);
-  const employer = company && employerRecipients(company.slug);
   const matches = company ? campaignRecipients(company.slug) : [];
   const expanded = query.ties === "all";
-  const hasReceipts = !!(employer?.count || employer?.other.length);
-  const description = !matches.length && hasReceipts ? "Personal contributions"
-    : matches.length >= 5 ? (expanded ? "Top five and ties" : "Top five campaigns")
-    : `${matches.length} matching campaign${matches.length === 1 ? "" : "s"}`;
   const prompt = { value: "", label: "More companies", href: "/people" };
   const options = campaignCompanies.filter(e => !featured.includes(e.slug))
     .map(e => ({ value: e.slug, label: e.name, href: withQuery("/people", { company: e.slug === "xai" ? "spacexsi" : e.slug }) }));
@@ -237,13 +233,18 @@ export async function CampaignTies({ searchParams }: { searchParams: Promise<Cam
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="font-heading flex items-center gap-2 text-lg font-bold">
               <CompanyLogo slug={company.logo ?? company.slug} name={company.name} />
-              {companyLabel(company.slug)} · {description}
+              {companyLabel(company.slug)} · Financial network
             </h3>
             {company.slug === "xai"
-              ? <Link href="/companies/spacex?tab=money#spacexsi" className="home-link">SpaceX and SpaceXSI →</Link>
+              ? <Link href="/companies/spacexsi" className="home-link">SpaceXSI profile →</Link>
               : <Link href={`/companies/${company.logo ?? company.slug}?tab=money`} className="home-link">Company profile →</Link>}
           </div>
-          {matches.length ? <>
+          <FinancialExplorer data={financialNetwork(company.slug)} />
+          {matches.length > 0 && <details open={expanded} className="group/combined border-t">
+            <summary className={disclosure + " justify-between text-sm font-semibold"}>
+              Compare campaign contributions across companies
+              <ChevronDown aria-hidden size={16} className="group-open/combined:rotate-180" />
+            </summary>
             <p className="mt-1 mb-3 text-sm leading-6 text-muted-foreground">
               <ContributionScope entity={company.slug} hasPac={!!company.fec.length} />
               {" "}Select a member to see the donors and compare other company ties.
@@ -259,8 +260,8 @@ export async function CampaignTies({ searchParams }: { searchParams: Promise<Cam
               {expanded ? "Show only five" : `Show ${matches.length - 5} more tied at ${electionMoney(matches[4].selected.amount)}`}
             </Link>}
             <CampaignMethod />
-          </> : !hasReceipts && <p className="mt-2 text-sm">No matching contributions to sitting members’ campaigns in this dataset. Other forms of political spending may exist.</p>}
-          <EmployerRanking entity={company.slug} secondary={!!matches.length} />
+          </details>}
+          <EmployerRanking entity={company.slug} secondary={!!matches.length || company.slug === "xai"} />
         </div>
       )}
     </section>

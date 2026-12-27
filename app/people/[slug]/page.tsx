@@ -105,8 +105,8 @@ async function PersonContent({ params }: { params: Promise<{ slug: string }> }) 
       <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Stat label="AI bills sponsored" value={sponsored.length} />
         <Stat label="AI bills cosponsored" value={cosponsored.length} />
-        <Stat label="Super PAC spending for" value={formatMoney(support)} note={raceNote("support")} />
-        <Stat label="Super PAC spending against" value={formatMoney(oppose)} note={raceNote("oppose")} />
+        <Stat label="Tracked AI PAC spending for" value={formatMoney(support)} note={raceNote("support")} />
+        <Stat label="Tracked AI PAC spending against" value={formatMoney(oppose)} note={raceNote("oppose")} />
       </section>
 
       <MemberCompanyTies member={person} ties={ties} />

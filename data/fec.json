@@ -2170,6 +2170,20 @@
 "sourceUrl": "https://www.fec.gov/data/disbursements/?committee_id=C00411116&two_year_transaction_period=2026&recipient_name=Wittman"
 },
 {
+"committeeId": "C00411116",
+"entity": "spacex",
+"candidateId": "H2TX00064",
+"candidate": "Keith Alan Self",
+"party": "REP",
+"state": "TX",
+"district": "03",
+"office": "H",
+"amount": 10000.0,
+"count": 2,
+"last": "2025-02-26",
+"sourceUrl": "https://www.fec.gov/data/disbursements/?committee_id=C00411116&two_year_transaction_period=2026&recipient_name=Self"
+},
+{
 "committeeId": "C00196725",
 "entity": "hewlett-packard-enterprise",
 "candidateId": "H0WI05113",
@@ -5458,6 +5472,20 @@
 "count": 5,
 "last": "2026-10-09",
 "sourceUrl": "https://www.fec.gov/data/disbursements/?committee_id=C00360354&two_year_transaction_period=2026&recipient_name=Figures"
+},
+{
+"committeeId": "C00369751",
+"entity": "dell-technologies",
+"candidateId": "H2TX00064",
+"candidate": "Keith Alan Self",
+"party": "REP",
+"state": "TX",
+"district": "03",
+"office": "H",
+"amount": 7000.0,
+"count": 3,
+"last": "2026-07-08",
+"sourceUrl": "https://www.fec.gov/data/disbursements/?committee_id=C00369751&two_year_transaction_period=2026&recipient_name=Self"
 },
 {
 "committeeId": "C00369751",
@@ -15388,6 +15416,20 @@
 {
 "committeeId": "C00502906",
 "entity": "meta-platforms",
+"candidateId": "S6NE00129",
+"candidate": "Pete Ricketts",
+"party": "REP",
+"state": "NE",
+"district": "00",
+"office": "S",
+"amount": 2500.0,
+"count": 1,
+"last": "2026-06-23",
+"sourceUrl": "https://www.fec.gov/data/disbursements/?committee_id=C00502906&two_year_transaction_period=2026&recipient_name=Ricketts"
+},
+{
+"committeeId": "C00502906",
+"entity": "meta-platforms",
 "candidateId": "S2TX00312",
 "candidate": "Rafael Edward Ted Cruz",
 "party": "REP",
@@ -17362,6 +17404,20 @@
 {
 "committeeId": "C00360354",
 "entity": "amazon",
+"candidateId": "H8CA39174",
+"candidate": "Gilbert Cisneros",
+"party": "DEM",
+"state": "CA",
+"district": "31",
+"office": "H",
+"amount": 2000.0,
+"count": 2,
+"last": "2026-05-14",
+"sourceUrl": "https://www.fec.gov/data/disbursements/?committee_id=C00360354&two_year_transaction_period=2026&recipient_name=Cisneros"
+},
+{
+"committeeId": "C00360354",
+"entity": "amazon",
 "candidateId": "H2OH13264",
 "candidate": "Emilia Sykes",
 "party": "DEM",
@@ -18534,20 +18590,6 @@
 "count": 1,
 "last": "2026-06-02",
 "sourceUrl": "https://www.fec.gov/data/disbursements/?committee_id=C00339085&two_year_transaction_period=2026&recipient_name=Latta"
-},
-{
-"committeeId": "C00369751",
-"entity": "dell-technologies",
-"candidateId": "H2TX00064",
-"candidate": "Keith Alan Self",
-"party": "REP",
-"state": "TX",
-"district": "03",
-"office": "H",
-"amount": 2000.0,
-"count": 2,
-"last": "2026-07-08",
-"sourceUrl": "https://www.fec.gov/data/disbursements/?committee_id=C00369751&two_year_transaction_period=2026&recipient_name=Self"
 },
 {
 "committeeId": "C00196725",
@@ -20358,6 +20400,20 @@
 {
 "committeeId": "C00227546",
 "entity": "microsoft",
+"candidateId": "H2NY04244",
+"candidate": "Laura Gillen",
+"party": "DEM",
+"state": "NY",
+"district": "04",
+"office": "H",
+"amount": 1000.0,
+"count": 3,
+"last": "2025-09-05",
+"sourceUrl": "https://www.fec.gov/data/disbursements/?committee_id=C00227546&two_year_transaction_period=2026&recipient_name=Gillen"
+},
+{
+"committeeId": "C00227546",
+"entity": "microsoft",
 "candidateId": "H2NC07096",
 "candidate": "David Rouzer",
 "party": "REP",
@@ -20844,6 +20900,20 @@
 "count": 1,
 "last": "2025-06-26",
 "sourceUrl": "https://www.fec.gov/data/disbursements/?committee_id=C00323048&two_year_transaction_period=2026&recipient_name=Clarke"
+},
+{
+"committeeId": "C00323048",
+"entity": "oracle",
+"candidateId": "H2MD04232",
+"candidate": "Glenn Frederick Ivey",
+"party": "DEM",
+"state": "MD",
+"district": "04",
+"office": "H",
+"amount": 1000.0,
+"count": 1,
+"last": "2025-06-16",
+"sourceUrl": "https://www.fec.gov/data/disbursements/?committee_id=C00323048&two_year_transaction_period=2026&recipient_name=Ivey"
 },
 {
 "committeeId": "C00323048",
@@ -22664,20 +22734,6 @@
 "count": 1,
 "last": "2026-05-12",
 "sourceUrl": "https://www.fec.gov/data/disbursements/?committee_id=C00360354&two_year_transaction_period=2026&recipient_name=Bera"
-},
-{
-"committeeId": "C00360354",
-"entity": "amazon",
-"candidateId": "H8CA39174",
-"candidate": "Gilbert Cisneros",
-"party": "DEM",
-"state": "CA",
-"district": "31",
-"office": "H",
-"amount": 1000.0,
-"count": 1,
-"last": "2026-05-14",
-"sourceUrl": "https://www.fec.gov/data/disbursements/?committee_id=C00360354&two_year_transaction_period=2026&recipient_name=Cisneros"
 },
 {
 "committeeId": "C00360354",

@@ -2,6 +2,8 @@ import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import { CampaignMethod, cycle, MemberRow } from "@/app/people/campaign-ties";
 import { ContributionScope, EmployerRanking } from "@/components/employer-giving";
+import { FinancialExplorer } from "@/components/financial-network";
+import { financialNetwork, networkKey } from "@/lib/financial-network";
 import { SourceLink } from "@/components/ui-bits";
 import type { profileCampaignTies } from "@/lib/company-profile";
 import { legislatorById } from "@/lib/congress";
@@ -38,6 +40,7 @@ function OtherDisclosures({ records }: { records: Campaign["disclosures"] }) {
 
 export function CongressTies({ campaign }: { campaign: Campaign }) {
   const { entity, rows, disclosures, employerCount } = campaign;
+  const key = networkKey(entity?.slug ?? campaign.slug);
   const extra = rows.length - 5;
   const recipients = rows.map((row, index) => (
     <MemberRow key={row.member.id} row={row} peak={rows[0].selected.amount} compare={false}
@@ -46,12 +49,17 @@ export function CongressTies({ campaign }: { campaign: Campaign }) {
   return (
     <section className="min-w-0 text-sm tabular-nums not-first:border-t not-first:pt-4" aria-labelledby="congress-ties">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <h2 id="congress-ties" className="font-heading text-lg font-semibold tracking-tight">
-          {rows.length ? "Top congressional recipients" : employerCount ? "Top recipients by reported employer" : "Congressional campaign ties"}
+        <h2 id="congress-ties" className="scroll-mt-24 font-heading text-lg font-semibold tracking-tight">
+          {key ? "Financial network" : "Congressional campaign ties"}
         </h2>
         <span className="text-xs text-muted-foreground">{cycle} election cycle · independent of lobbying filters</span>
       </div>
-      {entity && rows.length ? <>
+      {key && <FinancialExplorer key={key} data={financialNetwork(key)} />}
+      {entity && rows.length ? <details className="group/combined border-t">
+        <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-3 font-semibold">
+          {entity.fec.length ? "Campaign contributions · PAC and executive breakdown" : "Executive contributions and sources"}
+          <ChevronDown size={16} aria-hidden className="group-open/combined:rotate-180" />
+        </summary>
         <p className="mt-1 mb-3 leading-5 text-muted-foreground">
           <ContributionScope entity={entity.slug} hasPac={!!entity.fec.length} />
           {" "}Select a member to see the FEC records.
@@ -68,7 +76,7 @@ export function CongressTies({ campaign }: { campaign: Campaign }) {
           </details>
         )}
         <CampaignMethod />
-      </> : employerCount ? null : (
+      </details> : key || employerCount ? null : (
         <p className="mt-1 leading-5 text-muted-foreground">
           {entity
             ? "We found no matching contributions to sitting members’ campaigns in the PAC and executive records we track for this cycle."
@@ -76,7 +84,12 @@ export function CongressTies({ campaign }: { campaign: Campaign }) {
         </p>
       )}
       {entity && <EmployerRanking entity={entity.slug} secondary={!!rows.length} />}
-      {entity?.slug === "spacex" && <EmployerRanking entity="xai" secondary />}
+      {entity?.slug === "spacex" && <>
+        <Link href="/companies/spacexsi" className="home-link flex min-h-11 items-center gap-2 border-t font-semibold">
+          Explore SpaceXSI’s financial network →
+        </Link>
+        <EmployerRanking entity="xai" secondary />
+      </>}
       <OtherDisclosures records={disclosures} />
     </section>
   );

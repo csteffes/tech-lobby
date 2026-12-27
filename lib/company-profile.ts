@@ -30,7 +30,7 @@ export function profileCampaignTies(company: CompanyProfile) {
     ...employeeSamples.filter(matches),
   ];
   const employerCount = entity ? employerRecipients(entity.slug).count : 0;
-  return { entity, rows, disclosures, employerCount };
+  return { slug: company.slug, entity, rows, disclosures, employerCount };
 }
 
 export function profileHistory(company: CompanyProfile, params: DirectoryParams) {

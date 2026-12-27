@@ -63,8 +63,7 @@ export function EmployerRanking({ entity, secondary = false }: { entity: string;
   const { top, count, other } = employerRecipients(entity);
   if (!top.length && !other.length) return null;
   const name = entityName(entity);
-  const title = entity === "xai" ? "SpaceXSI · formerly xAI" : `Personal contributions by reported employer (${count} ${count === 1 ? "member" : "members"})`;
-  const pac = fec.companyPacSummaries.find(p => p.entity === entity);
+  const title = entity === "xai" ? "SpaceXSI · individual gifts by reported employer" : `Personal contributions by reported employer (${count} ${count === 1 ? "member" : "members"})`;
   const rows = top.map(({ member, rank, tied, receipts, amount }) => (
     <li key={member.id}>
       <details className="group/receipt">
@@ -90,7 +89,7 @@ export function EmployerRanking({ entity, secondary = false }: { entity: string;
   ));
   const body = <>
     <p className="mb-3 text-sm leading-5 text-muted-foreground">
-      {!secondary && pac?.through && <>No matching gifts to sitting members from the <SourceLink href={pac.url}>{name} PAC</SourceLink> through {formatDay(pac.through)}.{" "}</>}
+      {!secondary && <strong className="block text-foreground">{title}</strong>}
       {entity === "xai" && <>We group X.AI and SpaceXAI filings under <SourceLink href="https://media.x.ai/v1/website/public-summary-of-training-content-for-grok-121626-c15c42d5.pdf#page=1">SpaceXSI</SourceLink>. SpaceX and X Corp. are separate.{" "}</>}
       These are personal gifts from people who listed {name}{entity === "xai" ? " or a former name" : ""} as their employer.
       {secondary && count ? "These amounts can overlap with executive gifts above." : "The records don’t show that the company directed the gifts."}
@@ -136,11 +135,11 @@ export function MemberEmployers({ memberId }: { memberId: string }) {
       <p className="mb-2 text-xs text-muted-foreground">Individual donors reported these employers. These amounts can overlap with executive gifts and are counted separately.</p>
       <ul className="divide-y border-y">
         {rows.map(({ entity, receipts, amount }) => {
-          const profile = companySlugForEntity(entity);
+          const profile = entity === "xai" ? "spacexsi" : companySlugForEntity(entity);
           return <li key={entity}>
             <details className="group/receipt">
               <summary className={toggle}>
-                <CompanyLogo slug={profile ?? entity} name={entityName(entity)} />
+                <CompanyLogo slug={entity === "xai" ? "spacex" : profile ?? entity} name={entityName(entity)} />
                 <span className="mr-auto font-semibold">{entityName(entity)}</span>
                 <strong>{electionMoney(amount)}</strong>
                 <ChevronDown className={arrow} aria-hidden />
