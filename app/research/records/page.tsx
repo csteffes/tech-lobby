@@ -40,7 +40,7 @@ async function Results({ searchParams }: { searchParams: Params }) {
       <Link href="/research/records#responses" className={link}>Reset</Link>
     </form>
     <div className="flex justify-between text-sm text-muted-foreground" role="status">
-      <span>{matches.length.toLocaleString("en-US")} submissions</span>
+      <span>{matches.length.toLocaleString("en-US")} {matches.length === 1 ? "submission" : "submissions"}</span>
       <span>Page {page} of {pages}</span>
     </div>
     <ul className="divide-y border-y text-sm">

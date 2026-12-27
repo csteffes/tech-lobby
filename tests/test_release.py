@@ -11,7 +11,8 @@ from refresh import archive, swap
 from regulations import pages
 from release import due, close_ready, plan, shift, identity, inventory, validate_core
 from source_io import DATA, save
-from verify_quotes import VisibleText, locate, check
+from verify_quotes import VisibleText, locate, check, extract
+from unittest.mock import patch
 
 
 class CalendarTests(unittest.TestCase):
@@ -58,6 +59,21 @@ class CalendarTests(unittest.TestCase):
 
 
 class EvidenceTests(unittest.TestCase):
+    def test_access_screen_is_distinct_from_a_removed_passage(self):
+        url = "https://example.org/article"
+        prior = dict(status="found", url=url, sha256="a"*64, spans=[[1, 4]], verifiedAt="2026-12-20")
+        for title, accessible in (("Just a moment...", False), ("Article", True)):
+            body = f"<title>{title}</title><article>{'Different text ' * 20}</article>".encode()
+            with patch("verify_quotes.fetch", return_value=(body, {})):
+                docs = {url: extract(url, False)}
+            self.assertEqual(check("earlier passage", [url], {}, docs)["status"],
+                             "missing" if accessible else "unreachable")
+            hit = check("earlier passage", [url], prior, docs)
+            self.assertEqual(hit["status"], "missing" if accessible else "found")
+            if not accessible:
+                self.assertEqual(hit["availability"], "unreachable")
+                self.assertEqual(hit["verifiedAt"], prior["verifiedAt"])
+
     def test_proof_cannot_move_between_records_or_sides(self):
         side = dict(text="specific words", source={"url": "https://example.org/source"})
         record = {"id": "a", "left": side, "right": {**side, "source": {"url": "https://example.org/other"}}}

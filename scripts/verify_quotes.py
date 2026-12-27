@@ -58,6 +58,11 @@ def extract(url, offline):
                 if proc.returncode == 0:
                     texts.append(proc.stdout.decode(errors="replace"))
         else:
+            # An HTTP 200 access screen cannot tell us if a passage was removed.
+            # A previously unverified claim remains withheld in either case.
+            if re.search(rb"<title[^>]*>\s*(?:Just a moment\.{0,3}|Access Denied|Attention Required! \| Cloudflare|Request Access|Checking your browser)\s*</title>",
+                         raw[:16384], re.I):
+                return {}, []
             parser = VisibleText()
             parser.feed(raw.decode("utf-8", "replace"))
             parser.close()

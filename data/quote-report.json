@@ -5066,7 +5066,7 @@
   "f87133647b69135161bc1b8791ff9eaab5570b23523bf7ffb7b980fb61c75406/quote": {
    "status": "found",
    "url": "https://www.washingtonexaminer.com/policy/technology/3908559/desantis-ai-regulation-proposal-trump-warns-states-defer-authorities/",
-   "sha256": "2acabafe041a675d357874275e53dfd6ccb2a8cd57c3c8d76b30f2e5ce47a612",
+   "sha256": "ddc88e77f4c4809da0ed48daec6a56fdfccd0789a1dfa02804cc61d08d39ffd4",
    "verifiedAt": "2026-12-27",
    "layout": false,
    "spans": [
@@ -5138,20 +5138,20 @@
    "normalization": "normalized",
    "startPage": 1
   },
-  "19848d662b81608a083c093801e26d365240a26ff33f987d085e3b284d6d13df/quote": {
+  "03611e4473e1738b775ca44978d67ed2ff4b84171eb3901d4939ab1c1500273c/quote": {
    "status": "found",
-   "url": "https://www.federalregister.gov/documents/full_text/html/2026/07/07/2026-13628.html",
-   "sha256": "f94d6726aa97e8666919927c57ad5da168b4551966e75a8f22eeb4cf73088c98",
+   "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-07/pdf/2026-13628.pdf#page=4",
+   "sha256": "f9364f74523ac674ac376bb19697b47018fafeeaf6e29576bb359772b77ff2a0",
    "verifiedAt": "2026-12-27",
    "layout": false,
    "spans": [
     [
-     16128,
-     16221
+     6172,
+     6265
     ]
    ],
    "normalization": "normalized",
-   "startPage": 1
+   "startPage": 4
   },
   "2fbc5fc652080e1a038ff3f2c24f92570b6d47489464f0a215b76d5c49803633/quote": {
    "status": "found",
@@ -5606,7 +5606,7 @@
   "8d1c3837601ee27ffb487e97ffe5d02097786259fe67d11fa953cd8e3e1c6169/events[0].quote": {
    "status": "found",
    "url": "https://www.washingtonexaminer.com/policy/technology/3908559/desantis-ai-regulation-proposal-trump-warns-states-defer-authorities/",
-   "sha256": "2acabafe041a675d357874275e53dfd6ccb2a8cd57c3c8d76b30f2e5ce47a612",
+   "sha256": "ddc88e77f4c4809da0ed48daec6a56fdfccd0789a1dfa02804cc61d08d39ffd4",
    "verifiedAt": "2026-12-27",
    "layout": false,
    "spans": [
@@ -8534,7 +8534,7 @@
    "status": "found"
   },
   "State law is impliedly preempted to the extent it conflicts with a Federal regulatory scheme.": {
-   "url": "https://www.federalregister.gov/documents/full_text/html/2026/07/07/2026-13628.html",
+   "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-07/pdf/2026-13628.pdf#page=4",
    "status": "found"
   },
   "the Colorado law violates the Equal Protection Clause of the Fourteenth Amendment": {
