@@ -19,7 +19,7 @@ export default function WatchPage() {
   ]);
   const featured = [...bills].sort((a, b) => (b.introduced ?? "").localeCompare(a.introduced ?? ""));
   const people = new Set(featured.map((b) => legislatorById(b.sponsor)));
-  const available = new Set(feedItems().flatMap((item) => item.keys));
+  const available = new Set(feedItems(new Date(0)).flatMap((item) => item.keys));
   for (const p of evidence.provisions) available.add("issue:" + p.issue);
   const suggestions: Follow[] = [
     ...MAJOR_AI_COMPANIES.slice(0, 4).map(({ slug, name }) => ({ kind: "org", slug, name })),

@@ -25,7 +25,7 @@ describe("editorial shortlist", () => {
   it("uses the Network's actual reporting window, peer comparisons and original sources", () => {
     assert.match(review, /Q4 2025 – Q3 2026/);
     assert.match(review, /Unusual overlap \(11\)/);
-    assert.match(review, /Persistent overlap \(4\)[\s\S]+out of 750 pairs/);
+    assert.match(review, /Persistent overlap \(4\)[\s\S]+out of 737 pairs/);
     assert.match(review, /Amazon and Meta.*Jeffries Strategies, Mindset Advocacy/);
     assert.match(review, /Oracle and TSMC.*Sightline Advocacy.*7 matching bill numbers/);
     assert.match(review, /Stewart Jeffries at Jeffries Strategies.*4 clients, 16 reports.*name-only/);

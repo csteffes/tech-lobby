@@ -10,7 +10,7 @@ export function NonprofitPeriod({ slug, year }: { slug?: string; year: ReportYea
           <Link key={item ?? "all"} aria-current={item === year ? "page" : undefined}
             className="flex min-h-11 items-center border-b-2 border-transparent font-medium hover:text-primary aria-[current=page]:border-primary aria-[current=page]:text-primary"
             href={nonprofitHref(slug, item)} scroll={false}>
-            {item ?? "2025–26"}
+            {item ?? "All years"}
           </Link>
         ))}
       </div>

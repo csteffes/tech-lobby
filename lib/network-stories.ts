@@ -63,7 +63,7 @@ export function congressActivities(url: string) {
 // filing. Equal headcounts can otherwise mask substitutions between clients.
 function sameMehlmanTeam(links: MapLink[]) {
   const reports = links.flatMap((l) => l.reports);
-  if (links.length !== 5 || reports.length !== 20) return false;
+  if (links.length !== 5 || reports.length !== 20 || new Set(reports.map((r) => r.url)).size !== 20) return false;
   const base = reports.find((r) => r.quarter === 0)!;
   const ids = new Set(congressActivities(base.url).flatMap((row) => row.lobbyists.map((p) => p.id)));
   if (ids.has(null) || ids.size !== 23 || ids.has(155107)) return false;
@@ -435,11 +435,12 @@ export function networkStories(map: LobbyingMapData): NetworkStory[] {
   const filingsAtFirm = franklinLinks.flatMap((l) => l.reports.map((r) => ({
     client: l.company, rows: congressActivities(r.url),
   })));
-  const ids = filingsAtFirm.map(({ rows }) => new Set(rows.flatMap((row) => row.lobbyists.map((p) => p.id)).filter((id) => id != null)));
+  const ids = filingsAtFirm.map(({ rows }) => new Set(rows.flatMap((row) => row.lobbyists.map((p) => p.id))));
   const shared = [...(ids[0] ?? [])].filter((id) => ids.every((set) => set.has(id)));
   const platforms = recurring(franklin, ["reddit", "roblox"]);
   if (platforms.length === 2 && platforms.every((l) => l.reports.length === 4) &&
       franklinLinks.length === 13 && filingsAtFirm.length === 43 && shared.length === 6 &&
+      ids.every((set) => !set.has(null)) &&
       filingsAtFirm.every(({ client, rows }, i) => {
         if (!["reddit", "roblox"].includes(client)) return !rows.some((row) => /take it down act/i.test(row.description));
         return ids[i].size === (client === "reddit" ? 6 : 8) &&

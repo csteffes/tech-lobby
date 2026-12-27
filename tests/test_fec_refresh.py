@@ -1,0 +1,215 @@
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+import re
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from scripts import fec_sources as source
+from scripts.build_nonprofit_election import electioneering
+from scripts.fec_discovery import committee_leads, corroborate
+from scripts.fec_schedule import cents, current_reports, effective_notices, receipt_class, reconcile, schedule_e
+from scripts.ingest_fec import PendingCycle, daily, executive_identity, iso, publish_cycle, unique_match
+
+
+class FilingReview(unittest.TestCase):
+    @staticmethod
+    def report(number, version=0, committee="C1", amount="12.98"):
+        entry = [""] * 44
+        entry[0], entry[1], entry[2] = "SE", committee, "SE1"
+        entry[19], entry[20] = "20260301", amount
+        entry[26], entry[27], entry[33] = "S", "H1", "H"
+        return dict(committee=committee, form="F3XA" if version else "F3XN", family="10",
+                    version=version, file=number, start="2026-01-01", end="2026-03-31",
+                    rows=[entry], independentCents=cents(amount))
+
+    def test_latest_version_scope_memo_and_sign(self):
+        expected = self.report("12", 2)
+        old = self.report("10", 0)
+        other = self.report("21", 1, "C2")
+        result = current_reports([old, expected, self.report("11", 1), other])
+        self.assertEqual(set(result), {"12", "21"})
+        self.assertEqual(result["12"]["replaces"], ["10", "11"])
+        memo = expected["rows"][0].copy()
+        memo[42] = "X"
+        expected["rows"].append(memo)
+        self.assertEqual(len(schedule_e(expected)), 1)
+        with self.assertRaises(ValueError):
+            current_reports([old, self.report("99")])
+        with self.assertRaises(ValueError):
+            current_reports([old, {**self.report("99"), "family": "99"}])
+        with self.assertRaises(ValueError):
+            schedule_e({**old, "independentCents": 1000})
+        with self.assertRaises(ValueError):
+            cents("1.005")
+        self.assertEqual(cents(-45.17), -4517)
+
+    def test_only_newer_notices_are_provisional_and_zero_gap_required(self):
+        def notice(file, day, prev="", received=""):
+            return dict(spe_id="C1", file_num=file, prev_file_num=prev, tran_id="A",
+                        dissem_dt=day, exp_date="", receipt_dat=received)
+        notices = [notice("20", "31-MAR-26"), notice("21", "01-APR-26"), notice("22", "01-APR-26", "21"),
+                   notice("23", "01-APR-26", "22", "01-MAY-26"), notice("24", "01-MAY-26")]
+        reports = {"10": self.report("10")}
+        def verify(total):
+            return reconcile(reports, notices, {"C1": dict(through="2026-03-31", independentExpenditures=total)},
+                             "2026-04-30", iso)
+        regular, early, coverage = verify(12.98)
+        self.assertEqual([r["file_num"] for r in regular], ["10"])
+        self.assertEqual([r["file_num"] for r in early], ["22"])
+        self.assertTrue(coverage["C1"]["reconciled"])
+        regular, early, coverage = verify(12.99)
+        self.assertEqual(regular, [])
+        self.assertEqual(coverage["C1"]["gap"], 0.01)
+        self.assertFalse(coverage["C1"]["reconciled"])
+        with self.assertRaises(ValueError):
+            effective_notices([notice("1", "", "2"), notice("2", "", "1")])
+        with self.assertRaises(ValueError):
+            effective_notices([notice("1", "", "2"), notice("3", "", "2")])
+
+    def test_receipt_classification_preserves_line_17_contributions(self):
+        for purpose, expected in (
+            ("Ad Revenue; Non-Contribution Account", "advertising revenue"),
+            ("Non-Contribution Account - Ad Revenue", "advertising revenue"),
+            ("DIGITAL REVENUE", "platform revenue"),
+            ("Social media content monetization earnings", "platform revenue"),
+            ("Non-Contribution Account", "purpose review"),
+            ("CONTRIBUTION NON CONTRIBUTION ACCOUNT", "contribution"),
+            ("IN KIND OFFSET: LEGAL CONSULTING", "offset"),
+            ("IN-KIND CONTRIBUTION", "in-kind"),
+            ("Transfer", "transfer"), ("Refund", "refund or rebate"),
+            ("Loan", "other income or loan"), ("", "purpose review"),
+        ):
+            self.assertEqual(receipt_class("SA17", purpose, False, "ORG"), expected)
+        self.assertEqual(receipt_class("SA11AI", "CONTRIBUTION", True, "ORG"), "memo")
+        self.assertEqual(receipt_class("SA11AI", "", False, "IND"), "identity review")
+
+    def test_generic_names_occupations_and_shared_employer_aliases_do_not_suffice(self):
+        def greg(name, employer):
+            return executive_identity({"slug": "greg-brockman"}, name, employer, "PRESIDENT", re.compile("."))
+        self.assertTrue(greg("BROCKMAN, GREG", "OPENAI"))
+        self.assertFalse(greg("BROCKMAN, ANNA", "OPENAI"))
+        self.assertFalse(greg("BROCKMAN, GREG", ""))
+        self.assertFalse(greg("BROCKMAN, GREG", "SELF EMPLOYED"))
+        self.assertIsNone(unique_match([(1, re.compile("ABC")), (2, re.compile("ABC"))], "ABC", True))
+
+    def test_pac_discovery_and_ld203_never_infer_ambiguous_or_individual_transactions(self):
+        committee = ["C1", "ACME PAC"] + [""] * 12
+        committee[9], committee[13] = "Q", "Acme LLC"
+        profile = dict(name="Acme Inc.", slug="acme", orgType="tech-company")
+        self.assertEqual(list(committee_leads([profile], {"C1": committee}, set(), 2026))[0]["status"], "Review only")
+        self.assertEqual(list(committee_leads([profile] * 2, {"C1": committee}, set(), 2026)), [])
+        claim = dict(type="FECA", date="02/20/2026", contributor="Acme PAC", payee="Example", amount=10)
+        report = dict(role="organization", houseDocument="x", noContributions=False, pacs=["Acme PAC"], items=[claim])
+        checks = {("C1", "2026-02-20", 1000, "EXAMPLE"): [("10", "A1", "C2")]}
+        def match(reports):
+            return list(corroborate(reports, {"C1": committee}, checks))
+        self.assertEqual(match([report])[0]["transactionId"], "A1")
+        self.assertEqual(match([report, report]), [])
+        self.assertEqual(match([{**report, "role": "lobbyist"}]), [])
+        next(iter(checks.values())).append(("11", "A1", "C2"))
+        self.assertEqual(match([report]), [])
+
+    def test_one_communication_with_two_candidates_is_one_disbursement(self):
+        ad = dict(committee_id="C30003586", file_number=2, sb_link_id="T1", number_of_candidates=2,
+                  candidate_id="A", candidate_name="SMITH, ALICE", public_distribution_date="2026-01-05",
+                  amendment_indicator="N", sb_image_num="001", payee_name="Payee", purpose_description="Notice",
+                  disbursement_amount=100.34, disbursement_date="2026-01-01")
+        with tempfile.TemporaryDirectory() as temp:
+            s = source.Sources(temp, 2026, True)
+            s.cutoff = "2026-06-30"
+            s.pages = lambda *args: [ad, {**ad, "candidate_id": "B", "candidate_name": "SMITH, BOB"}]
+            results = electioneering(s)
+            self.assertEqual(len(results), 1)
+            self.assertEqual(len(results[0]["candidates"]), 2)
+            s.pages = lambda *args: [ad]
+            with self.assertRaises(ValueError):
+                electioneering(s)
+
+
+class Refresh(unittest.TestCase):
+    def test_verified_cache_rejects_corruption_and_future_source_dates(self):
+        with tempfile.TemporaryDirectory() as temp:
+            src = source.Sources(temp, 2026, True)
+            src.cutoff = "2026-10-01"
+            path = src.cache / "example.csv"
+            path.write_bytes(b"records")
+            meta = dict(bytes=7, url=source.BULK + "2026/example.csv",
+                        sha256=hashlib.sha256(b"records").hexdigest(), sourceDate="2026-10-01")
+            source.write_json(src.cache / "example.csv.json", meta)
+            self.assertEqual(src.bulk(path.name), path)
+            src.cutoff = "2026-09-30"
+            with self.assertRaises(ValueError):
+                src.bulk(path.name)
+            src.cutoff = "2026-10-01"
+            path.write_bytes(b"RECORDS")
+            with self.assertRaises(ValueError):
+                src.bulk(path.name)
+
+    def test_keyset_pagination_checks_cursor_replay_and_secret_redaction(self):
+        def page(results, cursor):
+            return io.BytesIO(json.dumps(dict(results=results, pagination=dict(
+                count=3, is_count_exact=True, last_indexes={"last_index": cursor}))).encode())
+        secret = "private-test-access"
+        with tempfile.TemporaryDirectory() as temp, patch.dict(os.environ, FEC_API_KEY=secret):
+            src = source.Sources(temp, 2026)
+            args = "schedules/schedule_a", {"committee_id": "C1"}
+            with patch.object(source, "request", side_effect=[page([1, 2], "abc"), page([3], "def")]) as fetch:
+                self.assertEqual(list(src.pages(*args, keyset=True)), [1, 2, 3])
+                self.assertIn("last_index=abc", fetch.call_args.args[0])
+                self.assertNotIn(secret, fetch.call_args.args[0])
+            for f in (src.cache / "pages").iterdir():
+                self.assertNotIn(secret, f.read_text())
+            self.assertEqual(list(source.Sources(temp, 2026, True).pages(*args, keyset=True)), [1, 2, 3])
+            with patch.object(source, "request", side_effect=[page([1], "abc"), page([2], "abc")]):
+                with self.assertRaisesRegex(ValueError, "Stalled"):
+                    list(src.pages(*args, keyset=True))
+
+    def test_daily_reuses_weekly_ledger_and_only_fetches_small_inputs(self):
+        with tempfile.TemporaryDirectory() as temp:
+            work = Path(temp)
+            src = source.Sources(temp, 2026, True)
+            src.cutoff = "2026-12-27"
+            with self.assertRaises(PendingCycle):
+                daily(src, work)
+            old = {name: dict(sourceDate="2026-12-20") for name in source.download_list(2026)}
+            prior = dict(cycle=2026, receiptClassifications={}, superPacs=[], companyPacSummaries=[],
+                         bulkDates={name: info["sourceDate"] for name, info in old.items()})
+            prior_proof = dict(cycle=2026, asOf="2026-12-20", inputs=old, receiptChecks=[], receiptClassifications={})
+            publish_cycle(work, prior, dict(cycle=2026, funding=[], pacGifts=["retained"]), prior_proof)
+            def fetch(name):
+                src.loaded[name] = dict(sourceDate="2026-12-27")
+                return name
+            def records(name):
+                if name == "webk26.zip":
+                    return [["C1"] + [""] * 22 + ["0", "12/24/2026"]]
+                return [["H1", "DOE, JANE", "DEM", "", "OH", "H", "01"]]
+            with patch.object(src, "bulk", side_effect=fetch) as download, \
+                    patch("scripts.ingest_fec.rows", side_effect=records), \
+                    patch("scripts.ingest_fec.finish_spending") as finish:
+                daily(src, work)
+                self.assertEqual([c.args[0] for c in download.call_args_list], [
+                    "cm26.zip", "cn26.zip", "webk26.zip", "independent_expenditure_2026.csv"])
+                self.assertEqual(finish.call_args.args[2]["bulkDates"]["indiv26.zip"], "2026-12-20")
+                self.assertEqual(finish.call_args.args[2]["bulkDates"]["webk26.zip"], "2026-12-27")
+                self.assertEqual(finish.call_args.args[3], ["retained"])
+                self.assertEqual(finish.call_args.args[-1]["cm26.zip"]["sourceDate"], "2026-12-20")
+
+    def test_2028_publication_preserves_history_and_2026_archive(self):
+        with tempfile.TemporaryDirectory() as temp:
+            dest = Path(temp)
+            publish_cycle(dest, {"cycle": 2026}, {"tag": 1}, {"tag": 2})
+            publish_cycle(dest, {"cycle": 2028}, {"tag": 3}, {"tag": 4})
+            self.assertEqual(json.loads((dest / "fec.json").read_text()), {"cycle": 2026})
+            self.assertEqual(json.loads((dest / "fec-cycles.json").read_text()), {"2028": {"cycle": 2028}})
+            self.assertEqual(json.loads((dest / "elections/2028/financial-network.json").read_text()), {"tag": 3})
+            self.assertEqual(source.cycle_dates(2028), ("2027-01-01", "2028-12-31"))
+            with self.assertRaises(ValueError):
+                source.cycle_dates(2027)
+
+
+if __name__ == "__main__":
+    unittest.main()

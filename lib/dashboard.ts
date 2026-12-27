@@ -1,12 +1,13 @@
 import type { IndependentExpenditure } from "@/lib/fec";
 
-export function isStandaloneBill(bill: { type: string; vehicle?: boolean }) {
-  return !bill.vehicle && (bill.type === "hr" || bill.type === "s");
+export function isStandaloneBill(bill: { type: string; vehicle?: boolean; scope?: string }) {
+  return bill.scope !== "provision" && !bill.vehicle && (bill.type === "hr" || bill.type === "s");
 }
 
 type Measure = {
   type: string;
   vehicle?: boolean;
+  scope?: string;
   sponsor: string | null;
   cosponsors: { id: string }[];
 };

@@ -42,14 +42,14 @@ describe("reporting-basis growth", () => {
   });
 
   it("compares the same quarter a year earlier when that window is selected", () => {
-    const board = trendBoard("tech-company", "yoy");
+    const board = trendBoard("tech-company", "yoy", "2026-q3");
     assert.equal(board.window, "yoy");
     assert.equal(board.priorId, "2025-q3");
     assert.equal(board.windowsComplete, true);
   });
 
   it("leaves four-quarter growth unmarked when the prior window is incomplete", () => {
-    const board = trendBoard("tech-company", "trailing4");
+    const board = trendBoard("tech-company", "trailing4", "2026-q3");
     assert.equal(board.window, "trailing4");
     assert.equal(board.currentPeriodIds.length, 4);
     assert.equal(board.windowsComplete, false);
@@ -59,7 +59,7 @@ describe("reporting-basis growth", () => {
   });
 
   it("excludes non-comparable Verizon growth from Trends movers", () => {
-    const board = trendBoard("all");
+    const board = trendBoard("all", "qoq", "2026-q3");
     const verizon = board.movers.find((row) => row.slug === "verizon");
     assert.ok(verizon);
     const first = snapshot.companies.find((company) => company.slug === "verizon")?.byPeriod["2025-q1"];
@@ -75,13 +75,17 @@ describe("reporting-basis growth", () => {
 });
 
 describe("organization counts", () => {
-  it("keeps the four labeled 2026 Q3 tech-company counts distinct", () => {
-    const periodId = "2026-q3";
-    assert.equal(overviewCongressCount(periodId, "tech-company").count, 221);
-    assert.equal(overviewBroaderCount(periodId, "tech-company").count, 252);
-    assert.equal(trendsFilingCount(periodId, "tech-company").count, 233);
-    assert.equal(directoryAllTimeCount("tech-company").count, 341);
-    assert.equal(directoryQuarterCongressCount(periodId, "tech-company").count, 221);
+  it("reconciles the four denominators to the filings and quarterly totals", () => {
+    const clients = snapshot.companies.filter(c => ["tech-company", "venture"].includes(c.orgType));
+    assert.equal(directoryAllTimeCount("tech-company").count, clients.length);
+    for (const {id} of snapshot.periods) {
+      const rows = clients.flatMap(c => c.byPeriod[id] ?? []);
+      const contact = rows.filter(c => c.lobbiedHouse || c.lobbiedSenate).length;
+      assert.equal(overviewCongressCount(id, "tech-company").count, contact);
+      assert.equal(overviewBroaderCount(id, "tech-company").count, rows.length);
+      assert.equal(trendsFilingCount(id, "tech-company").count, rows.filter(c => c.amount > 0).length);
+      assert.equal(directoryQuarterCongressCount(id, "tech-company").count, contact);
+    }
   });
 });
 

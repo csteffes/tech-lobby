@@ -6,6 +6,7 @@ import { isStandaloneBill, sponsorshipCounts } from "../lib/dashboard";
 import { billClients, billClientCount, filingBillSlugs, heldBillReferences, heldFilingsForBill, quarterOf } from "../lib/filing-bills";
 import { snapshot } from "../lib/snapshot";
 import { billIntroductions } from "../lib/trends";
+import terms from "../data/legislators.json";
 
 test("bill titles and aliases find enacted legislation while exact citations target all types", () => {
   assert.equal(billSearchKey("H. R. 1"), "hr1");
@@ -50,10 +51,45 @@ test("table and trend counts agree, chamber dates and at-large districts are ind
   assert.equal(billsSponsoredBy(greg.id).filter(isStandaloneBill).length, sponsorshipCounts(bills).sponsored.get(greg.id));
   assert.equal(legislatorBySlug("edward-j-markey")?.since, "2013");
   assert.equal(legislatorBySlug("james-lankford")?.since, "2015");
-  assert.match(seatLabel(legislatorBySlug("harriet-m-hageman")!), /at-large/);
+  const hageman = legislatorBySlug("harriet-m-hageman")!;
+  const office = terms.find(p => p.id === hageman.id)?.terms.find(t => t.start === "2025-01-03");
+  assert.ok(office && office.type === "rep");
+  assert.match(seatLabel({ ...hageman, chamber: "House", district: office.district }), /at-large/);
+  for (const bill of bills) {
+    const citation = bill.type + bill.number;
+    assert.equal(bill.slug, bill.congress === 119 ? citation : bill.congress + "-" + citation);
+    assert.equal(billBySlug(bill.slug), bill);
+  }
   const m = migrations.find((row) => row.from === "hr5388" && row.to === "hr1")!;
   assert.equal(m.toVersion, "eh");
   assert.ok(m.absentFrom.some((v) => v.code === "enr"));
   assert.equal(billBySlug("hr1")?.summaryExcerpt, true);
   assert.ok(billBySlug("hr1")?.summary.endsWith("."));
+});
+
+test("reviewed provisions are independently searchable and excluded from title trends", async () => {
+  const { votesForBill, registerDocs, congresses } = await import("../lib/congress");
+  assert.ok(congresses.includes(119));
+  for (const slug of ["hr8994", "s6088"]) {
+    const bill = billBySlug(slug)!;
+    assert.equal(bill.congress, 119);
+    assert.equal(bill.scope, "provision");
+    assert.ok(bill.provisionUrl?.includes("BILLS-119" + slug));
+    assert.equal(isStandaloneBill(bill), false);
+  }
+  const roll = votesForBill("s6088").find(vote => vote.key === "119-2-house-382")!;
+  assert.deepEqual([roll.yes, roll.no, roll.kind], [331, 0, "passage"]);
+  assert.equal(votesForBill("hr5764").find(v => v.roll === "33")?.date, "2026-01-20");
+  assert.equal(registerDocs.find(d => d.id === "2026-23539")?.deadlineTime, "2027-01-19T10:00:00-05:00");
+  assert.ok(registerDocs.find(d => d.id === "2025-00636")?.rins.includes("0694-AJ90"));
+  for (const row of migrations) {
+    const [from, to] = [row.fromDate, row.toDate];
+    const expected = !from || !to ? "unknown" : from === to ? "same-day" : from < to ? "source-earlier" : "target-earlier";
+    assert.equal(row.chronology, expected);
+  }
+});
+
+test("a previously empty snapshot reference list cannot hide a refreshed match", () => {
+  const filing = [...billClients("s1367").values()].flat()[0];
+  assert.ok(filingBillSlugs({ ...filing, bills: [] }).includes("s1367"));
 });

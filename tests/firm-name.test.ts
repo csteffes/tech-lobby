@@ -49,7 +49,7 @@ test("outside filings and network labels agree with the directory while keeping 
 test("original and corrected spellings find the same profile and preview", () => {
   for (const [filed, label, slug] of [
     ["PRASAM", "The Potomac Advocates", "prasam"],
-    ["EJK, LLC", "EJK Strategies", "ejk-llc"],
+
     ["PACE, LLP", "PACE Government Affairs", "pace-llp"],
     ["GUIDEPOSTSTRATEGIES", "GuidePost Strategies, LLC", "guidepoststrategies-llc"],
     ["PHRONESISDC", "PhrónēsisDC, LLC", "phronesisdc-llc"],

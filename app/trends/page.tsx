@@ -1,3 +1,4 @@
+import { congressLabel } from "@/lib/congress";
 import { ExactValue } from "@/components/exact-value";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -217,7 +218,7 @@ async function TrendsContent({ searchParams }: Props) {
       <details className="border-t pt-4">
         <summary className="cursor-pointer font-semibold">AI bills introduced by month</summary>
         <p className="mt-2 text-sm text-muted-foreground">
-          119th Congress through {cutoff}. Excludes large defense and budget bills tracked only for AI text.
+          {congressLabel} through {cutoff}. Excludes large defense and budget bills tracked only for AI text.
         </p>
         <div className="mt-3 grid grid-cols-2 gap-x-6 gap-y-2 text-xs sm:grid-cols-3">
           {months.map(({ month, count }) => (

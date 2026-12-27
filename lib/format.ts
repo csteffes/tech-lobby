@@ -6,6 +6,7 @@ export type ScopeId = "tech-company" | "tech-all" | "all";
 export type Period = {
   id: string;
   year: number;
+  provisional?: boolean;
   period: string;
   label: string;
 };
@@ -80,6 +81,18 @@ export type CompanyProfile = {
 
 export type Filing = {
   uuid: string;
+  formType?: string;
+  amountStatus?: "reported" | "zero" | "below-threshold" | "undisclosed";
+  expenseMethod?: string | null;
+  replaces?: string[];
+  registrantId?: number | null;
+  clientId?: number | null;
+  houseId?: string;
+  houseDocument?: string;
+  replacedUuids?: string[];
+  activitySource?: string;
+  aiContactHouse?: boolean;
+  aiContactSenate?: boolean;
   companySlug: string;
   companyName: string;
   orgType: OrgType;

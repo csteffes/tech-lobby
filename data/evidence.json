@@ -403,7 +403,7 @@
    "summary": "Public First Action is a 501(c)(4) organization that says it educates Americans on AI issues and advances an AI policy agenda supporting safeguards.",
    "sources": [
     {
-     "url": "https://publicfirstaction.org/",
+     "url": "https://publicfirstaction.us/home",
      "title": "Public First Action",
      "publisher": "Public First Action",
      "date": "2026-12-25",
@@ -2207,6 +2207,72 @@
  ],
  "positions": [
   {
+   "entity": "cohere",
+   "issue": "procurement",
+   "proposal": "startup-procurement",
+   "stance": "support",
+   "date": "2025-03-15",
+   "summary": "Cohere asked federal buyers to make it easier to procure AI from startups.",
+   "quote": "Reform and modernize government procurement: Place technologies from innovative startups in the hands of the government",
+   "speaker": "Cohere",
+   "target": "U.S. AI Action Plan",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://files.nitrd.gov/90-fr-9088/Cohere-AI-RFI-2025.pdf#page=1",
+     "title": "Cohere comments on the AI Action Plan",
+     "publisher": "Cohere",
+     "date": "2025-03-15",
+     "kind": "primary"
+    }
+   ],
+   "_file": "action-plan.json"
+  },
+  {
+   "entity": "hugging-face",
+   "issue": "open-source",
+   "proposal": "open-research",
+   "stance": "support",
+   "date": "2025-03",
+   "summary": "Hugging Face called for investment in open science, data and research infrastructure.",
+   "quote": "Strengthen Open and Open-Source AI Ecosystems: technical innovation comes from diverse actors across institutions.",
+   "speaker": "Hugging Face",
+   "target": "U.S. AI Action Plan",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://files.nitrd.gov/90-fr-9088/Hugging-Face-AI-RFI-2025.pdf#page=1",
+     "title": "Hugging Face comments on the AI Action Plan",
+     "publisher": "Hugging Face",
+     "date": "2025-03",
+     "kind": "primary"
+    }
+   ],
+   "_file": "action-plan.json"
+  },
+  {
+   "entity": "intel",
+   "issue": "safety-requirements",
+   "proposal": "sector-governance",
+   "stance": "support",
+   "date": "2025",
+   "summary": "Intel recommended sector-specific rules informed by international standards and voluntary risk frameworks.",
+   "quote": "Intel supports a risk-based, multi-stakeholder approach to proposed AI policy measures that is informed by international standards",
+   "speaker": "Intel",
+   "target": "U.S. AI Action Plan",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://files.nitrd.gov/90-fr-9088/Intel-AI-RFI-2025.pdf#page=1",
+     "title": "Intel comments on the AI Action Plan",
+     "publisher": "Intel",
+     "date": "2025",
+     "kind": "primary"
+    }
+   ],
+   "_file": "action-plan.json"
+  },
+  {
    "entity": "iti",
    "issue": "export-controls",
    "stance": "oppose",
@@ -2327,7 +2393,7 @@
    "confidence": "verified",
    "sources": [
     {
-     "url": "https://files.nitrd.gov/90-fr-9088/Google-RFI-2025.pdf#page=4",
+     "url": "https://files.nitrd.gov/90-fr-9088/Google-RFI-2025.pdf#page=3",
      "title": "AI Action Plan response, pp. 3–4",
      "publisher": "Google",
      "date": "2025-03-13",
@@ -2767,7 +2833,7 @@
    "confidence": "verified",
    "sources": [
     {
-     "url": "https://downloads.regulations.gov/COLC-2023-0006-8906/attachment_1.pdf",
+     "url": "https://www.law.berkeley.edu/wp-content/uploads/2023/11/OpenAI-COLC-2023-0006-8906_attachment_1.pdf",
      "title": "OpenAI comments on Copyright Office NOI",
      "publisher": "OpenAI",
      "date": "2023-10-30",
@@ -4061,27 +4127,6 @@
      "title": "Microsoft comments on the AI Action Plan RFI",
      "publisher": "Microsoft",
      "date": "2025-03",
-     "kind": "primary"
-    }
-   ],
-   "_file": "company-positions.json"
-  },
-  {
-   "entity": "microsoft",
-   "issue": "open-source",
-   "stance": "support",
-   "date": "2024-04",
-   "summary": "Microsoft’s NTIA comment recommended voluntary risk-based frameworks for release of foundation models and model weights, and said widely available weights can drive open innovation.",
-   "quote": "Developing and adopting voluntary risk-based and outcome-focused frameworks and guidance for the responsible release of foundation models and model weights.",
-   "speaker": null,
-   "target": "NTIA RFC on dual-use foundation models with widely available weights",
-   "confidence": "verified",
-   "sources": [
-    {
-     "url": "https://www.medianama.com/wp-content/uploads/2024/04/NTIA-Microsoft.pdf",
-     "title": "Microsoft comments on NTIA RFC Dual Use Foundation AI Models with Widely Available Model Weights",
-     "publisher": "Microsoft",
-     "date": "2024",
      "kind": "primary"
     }
    ],
@@ -5447,7 +5492,7 @@
    "confidence": "verified",
    "sources": [
     {
-     "url": "https://publicfirstaction.org/",
+     "url": "https://publicfirstaction.us/home",
      "title": "Public First Action",
      "publisher": "Public First Action",
      "date": "2026-12-25",
@@ -5468,7 +5513,7 @@
    "confidence": "verified",
    "sources": [
     {
-     "url": "https://publicfirstaction.org/",
+     "url": "https://publicfirstaction.us/home",
      "title": "Public First Action",
      "publisher": "Public First Action",
      "date": "2026-12-25",
@@ -5489,7 +5534,7 @@
    "confidence": "verified",
    "sources": [
     {
-     "url": "https://publicfirstaction.org/",
+     "url": "https://publicfirstaction.us/home",
      "title": "Public First Action",
      "publisher": "Public First Action",
      "date": "2026-12-25",
@@ -8120,7 +8165,7 @@
    "confidence": "verified",
    "sources": [
     {
-     "url": "https://downloads.regulations.gov/COLC-2023-0006-8906/attachment_1.pdf",
+     "url": "https://www.law.berkeley.edu/wp-content/uploads/2023/11/OpenAI-COLC-2023-0006-8906_attachment_1.pdf",
      "title": "OpenAI comments on Copyright Office NOI",
      "publisher": "OpenAI",
      "date": "2023-10-30",
@@ -14959,11 +15004,11 @@
      "jurisdiction": "US",
      "kind": "standalone",
      "text": "The later discussion draft says the act shall not be construed to preempt a state law that is at least as protective, with listed exceptions.",
-     "excerpt": "shall be construed to preempt any law, 18 regulation, order, or requirement of a State that is at least 19 as protective of persons or property, including personal 20 data, as the provisions of this Act",
+     "excerpt": "nothing in this Act, or any regulation prescribed under this Act, shall be construed to preempt any law, regulation, order, or requirement of a State that is at least as protective of persons or property, including personal data, as the provisions of this Act",
      "confidence": "verified",
      "sources": [
       {
-       "url": "https://trahan.house.gov/uploadedfiles/frontier_2.0.pdf",
+       "url": "https://trahan.house.gov/uploadedfiles/frontier_2.0.pdf#page=138",
        "title": "FRONTIER Act discussion draft 2.0",
        "publisher": "Office of Rep. Lori Trahan",
        "date": "2026-12-03",
@@ -21417,6 +21462,28 @@
    "_file": "state-bills.json"
   },
   {
+   "entity": "cohere",
+   "issue": "procurement",
+   "proposal": "startup-procurement",
+   "stance": "support",
+   "date": "2025-03-15",
+   "summary": "Cohere asked federal buyers to make it easier to procure AI from startups.",
+   "quote": "Reform and modernize government procurement: Place technologies from innovative startups in the hands of the government",
+   "speaker": "Cohere",
+   "target": "U.S. AI Action Plan",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://files.nitrd.gov/90-fr-9088/Cohere-AI-RFI-2025.pdf#page=1",
+     "title": "Cohere comments on the AI Action Plan",
+     "publisher": "Cohere",
+     "date": "2025-03-15",
+     "kind": "primary"
+    }
+   ],
+   "_file": "action-plan.json"
+  },
+  {
    "entity": "control-ai",
    "issue": "licensing",
    "stance": "support",
@@ -21804,7 +21871,7 @@
    "confidence": "verified",
    "sources": [
     {
-     "url": "https://files.nitrd.gov/90-fr-9088/Google-RFI-2025.pdf#page=4",
+     "url": "https://files.nitrd.gov/90-fr-9088/Google-RFI-2025.pdf#page=3",
      "title": "AI Action Plan response, pp. 3–4",
      "publisher": "Google",
      "date": "2025-03-13",
@@ -21941,6 +22008,28 @@
    "_file": "company-positions.json"
   },
   {
+   "entity": "hugging-face",
+   "issue": "open-source",
+   "proposal": "open-research",
+   "stance": "support",
+   "date": "2025-03",
+   "summary": "Hugging Face called for investment in open science, data and research infrastructure.",
+   "quote": "Strengthen Open and Open-Source AI Ecosystems: technical innovation comes from diverse actors across institutions.",
+   "speaker": "Hugging Face",
+   "target": "U.S. AI Action Plan",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://files.nitrd.gov/90-fr-9088/Hugging-Face-AI-RFI-2025.pdf#page=1",
+     "title": "Hugging Face comments on the AI Action Plan",
+     "publisher": "Hugging Face",
+     "date": "2025-03",
+     "kind": "primary"
+    }
+   ],
+   "_file": "action-plan.json"
+  },
+  {
    "entity": "ibm",
    "issue": "copyright",
    "stance": "support",
@@ -22025,6 +22114,28 @@
     }
    ],
    "_file": "company-positions.json"
+  },
+  {
+   "entity": "intel",
+   "issue": "safety-requirements",
+   "proposal": "sector-governance",
+   "stance": "support",
+   "date": "2025",
+   "summary": "Intel recommended sector-specific rules informed by international standards and voluntary risk frameworks.",
+   "quote": "Intel supports a risk-based, multi-stakeholder approach to proposed AI policy measures that is informed by international standards",
+   "speaker": "Intel",
+   "target": "U.S. AI Action Plan",
+   "confidence": "verified",
+   "sources": [
+    {
+     "url": "https://files.nitrd.gov/90-fr-9088/Intel-AI-RFI-2025.pdf#page=1",
+     "title": "Intel comments on the AI Action Plan",
+     "publisher": "Intel",
+     "date": "2025",
+     "kind": "primary"
+    }
+   ],
+   "_file": "action-plan.json"
   },
   {
    "entity": "iti",
@@ -23317,7 +23428,7 @@
    "confidence": "verified",
    "sources": [
     {
-     "url": "https://publicfirstaction.org/",
+     "url": "https://publicfirstaction.us/home",
      "title": "Public First Action",
      "publisher": "Public First Action",
      "date": "2026-12-25",
@@ -23338,7 +23449,7 @@
    "confidence": "verified",
    "sources": [
     {
-     "url": "https://publicfirstaction.org/",
+     "url": "https://publicfirstaction.us/home",
      "title": "Public First Action",
      "publisher": "Public First Action",
      "date": "2026-12-25",
@@ -23359,7 +23470,7 @@
    "confidence": "verified",
    "sources": [
     {
-     "url": "https://publicfirstaction.org/",
+     "url": "https://publicfirstaction.us/home",
      "title": "Public First Action",
      "publisher": "Public First Action",
      "date": "2026-12-25",
@@ -24134,6 +24245,7 @@
  ],
  "meta": {
   "files": [
+   "action-plan.json",
    "chips.json",
    "company-positions.json",
    "influence-network.json",
@@ -24144,7 +24256,7 @@
   "quotesChecked": true,
   "counts": {
    "entities": 127,
-   "positions": 238,
+   "positions": 240,
    "objectives": 44,
    "comparisons": 25,
    "relationships": 106,
@@ -24155,6 +24267,6 @@
    "moves": 50,
    "events": 69
   },
-  "rejected": 11
+  "rejected": 12
  }
 }

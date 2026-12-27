@@ -1,5 +1,4 @@
 """Company-linked independent spending, separate from the AI committee universe."""
-import csv
 import json
 import re
 from collections import defaultdict
@@ -12,7 +11,7 @@ DATA = Path(__file__).resolve().parents[1] / "data"
 ORG_RECEIPTS = {("amd", "C00892471"), ("google", "C00685719"), ("amazon", "C00685719")}
 
 
-def funding_paths(fec, committees):
+def funding_paths(fec, committees, nonprofit=None):
     companies = {e["slug"]: e for e in json.loads((DATA / "entities.json").read_text())
                  if e["type"] == "company"}
     people = {e["slug"]: e for e in json.loads((DATA / "executives.json").read_text())}
@@ -46,13 +45,16 @@ def funding_paths(fec, committees):
     for row in fec["superPacReceipts"]:
         if row["kind"] == "tracked-committee" and row.get("contributorId") == "C00916114" and row["amount"] > 0:
             transfers[(row["contributorId"], row["committeeId"])] = row["sourceUrl"]
-    for row in json.loads((DATA / "nonprofit-election.json").read_text())["receipts"]:
+    if nonprofit is None:
+        nonprofit = json.loads((DATA / "nonprofit-election.json").read_text()) if fec["cycle"] == 2026 else {}
+    for row in nonprofit.get("receipts", []):
         if row.get("donorCommittee") == "C00930503" and row["amount"] > 0:
             transfers[(row["donorCommittee"], row["recipientId"])] = (
                 "https://docquery.fec.gov/cgi-bin/fecimg/?" + row["image"])
     # Texas PAC's receipts from SLF, filings 2025770 and 2025952.
-    transfers["C00571703", "C00960211"] = (
-        "https://www.fec.gov/data/receipts/?committee_id=C00960211&contributor_id=C00571703&two_year_transaction_period=2026")
+    if fec["cycle"] == 2026:
+        transfers["C00571703", "C00960211"] = (
+            "https://www.fec.gov/data/receipts/?committee_id=C00960211&contributor_id=C00571703&two_year_transaction_period=2026")
     paths = list(examples.values())
     for (source, recipient), url in transfers.items():
         for row in examples.values():
@@ -80,29 +82,33 @@ def expenditure_candidate(row, lookup):
         row["cand_name"], row["can_office_state"], row["can_office"], row["can_office_dis"]), "")
 
 
-def spending(rows, lookup, iso):
-    superseded = {r["prev_file_num"] for r in rows if r["prev_file_num"]}
+def spending(rows, lookup, iso, cycle=2026):
+    if __package__:
+        from .fec_schedule import effective_notices
+    else:
+        from fec_schedule import effective_notices
+    rows = effective_notices(rows)
     groups = defaultdict(list)
     for row in rows:
-        if row["file_num"] in superseded or row["sup_opp"] not in ("S", "O"):
+        if row["sup_opp"] not in ("S", "O"):
             continue
         candidate = expenditure_candidate(row, lookup)
         day = iso(row["dissem_dt"]) or iso(row["exp_date"])
-        if candidate.startswith(("H", "S")) and day and "2025-01-01" <= day <= "2026-12-31":
+        if candidate.startswith(("H", "S")) and day and f"{cycle - 1}-01-01" <= day <= f"{cycle}-12-31":
             groups[row["spe_id"], candidate, row["sup_opp"]].append(
-                (Decimal(row["exp_amo"] or 0), day, row["image_num"], not row["cand_id"]))
+                (Decimal(row["exp_amo"] or 0), day, row["image_num"], not row["cand_id"], row["file_num"]))
     for (committee, candidate, side), entries in sorted(groups.items()):
         total = sum(r[0] for r in entries)
         if total > 0:
             dates = [r[1] for r in entries]
             yield dict(committeeId=committee, candidate=candidate, side=side, amount=float(total),
                        count=len(entries), first=min(dates), last=max(dates), image=max(entries)[2],
-                       matched=sum(r[3] for r in entries))
+                       matched=sum(r[3] for r in entries), file=max(entries)[4], reports=sorted({r[4] for r in entries}))
 
 
-def build_network(cache, fec, transactions, committees, lookup, iso):
-    paths = funding_paths(fec, committees)
+def build_network(fec, transactions, paths, lookup, iso, regular, coverage):
     linked = {p["committeeId"] for p in paths}
-    with (cache / "independent_expenditure_2026.csv").open(encoding="latin-1") as handle:
-        rows = [r for r in csv.DictReader(handle) if r["spe_id"] in linked]
-    return dict(pacGifts=transactions, funding=paths, spending=list(spending(rows, lookup, iso)))
+    rows = [r for r in regular if r["spe_id"] in linked]
+    return dict(cycle=fec["cycle"], pacGifts=transactions, funding=paths,
+                spending=list(spending(rows, lookup, iso, fec["cycle"])),
+                held=sorted(cid for cid in linked if not coverage[cid]["reconciled"]))

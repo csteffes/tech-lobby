@@ -1,0 +1,110 @@
+name: Public data refresh
+on:
+  schedule:
+    - cron: "17 10 * * *"
+    - cron: "17 4,16,22 17-24 1,4,7,10 *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Refresh frequency
+        type: choice
+        options: [daily, full, pulse]
+        default: daily
+      rehearsal:
+        description: Validate without publishing
+        type: boolean
+        default: true
+
+concurrency:
+  group: public-data-publisher
+  cancel-in-progress: false
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      NODE_OPTIONS: "--max-old-space-size=6144"
+      MODE: ${{ inputs.mode || (github.event.schedule == '17 10 * * *' && 'daily' || 'pulse') }}
+      REHEARSAL: ${{ inputs.rehearsal && 'true' || 'false' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - name: Restore non-sensitive close dates and the LDA cursor
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            .cache/refresh/closes.json
+            .cache/lda/posting-watermark.json
+          key: filings-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: filings-v1-
+      - name: Plan work in Eastern time
+        id: plan
+        run: |
+          python scripts/refresh.py --plan --mode "$MODE" | tee /tmp/plan.json
+          echo "work=$(jq -r '.groups | length > 0' /tmp/plan.json)" >> "$GITHUB_OUTPUT"
+      - name: Install pinned helpers
+        if: steps.plan.outputs.work == 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y poppler-utils
+          pip install -r scripts/requirements.txt
+          npm ci
+      - name: Reuse public congressional documents and hearing inventory
+        if: steps.plan.outputs.work == 'true'
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/congress
+          key: congress-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: congress-v1-
+      - name: Stage and reconcile independent collections
+        id: stage
+        if: steps.plan.outputs.work == 'true'
+        env:
+          LDA_API_KEY: ${{ secrets.LDA_API_KEY }}
+          FEC_API_KEY: ${{ secrets.FEC_API_KEY }}
+          DATA_GOV_API_KEY: ${{ secrets.DATA_GOV_API_KEY }}
+          CONGRESS_API_KEY: ${{ secrets.CONGRESS_API_KEY }}
+          REGULATIONS_API_KEY: ${{ secrets.REGULATIONS_API_KEY }}
+        run: |
+          result=0
+          python -B scripts/refresh.py --mode "$MODE" --apply || result=$?
+          test -f .cache/refresh/latest.json
+          test "$result" = 0 || test "$result" = 2
+          echo "result=$result" >> "$GITHUB_OUTPUT"
+      - name: Validate the staged site
+        if: steps.plan.outputs.work == 'true'
+        run: |
+          python scripts/refresh.py --check
+          python -B -m unittest discover -s tests -p 'test_*.py'
+          npm test
+          npm run typecheck
+          npm run lint
+          npm run build
+          python scripts/smoke.py --start
+      - name: Persist verified close checks only
+        if: steps.plan.outputs.work == 'true' && env.REHEARSAL == 'false'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            .cache/refresh/closes.json
+            .cache/lda/posting-watermark.json
+          key: filings-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Publish routine facts or open a review branch
+        if: steps.plan.outputs.work == 'true'
+        run: python scripts/publish_refresh.py
+      - name: Alert on stale sources
+        if: steps.stage.outputs.result == '2'
+        run: |
+          echo "::error::At least one collection failed and retained its last checked records."
+          exit 1

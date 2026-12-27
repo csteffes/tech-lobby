@@ -1,10 +1,10 @@
+import { correction, RetiredProfile } from "@/components/retired-profile";
 import { researchMetadata } from "@/lib/research-card";
 import Link from "next/link";
 import { Supplement } from "@/components/nonprofit-links";
 import { FirmElection } from "@/components/nonprofit-election";
 import { nonprofitBySlug, nonprofitHref } from "@/lib/nonprofits";
 import { Suspense } from "react";
-import { notFound } from "next/navigation";
 import { CompanyIdentity } from "@/components/company-logo";
 import { CompanyPin } from "@/components/company-priority";
 import { FilingSearch } from "@/components/filing-search";
@@ -27,7 +27,10 @@ export function generateStaticParams() {
 type Props = { params: Promise<{ slug: string }>; searchParams: Promise<DirectoryParams> };
 
 export async function generateMetadata({ params }: Props) {
-  return researchMetadata("firms", (await params).slug);
+  const { slug } = await params;
+  const archived = correction("firms", slug);
+  if (archived) return { title: archived.name + " · Filing correction · Lobbied" };
+  return researchMetadata("firms", slug);
 }
 
 export default function FirmPage(props: Props) {
@@ -51,7 +54,7 @@ async function FirmContent({ params, searchParams }: Props) {
   const range = window === "trailing4" ? `Last 4 quarters · ${dates}` : dates;
   if (!firm) {
     const unfiltered = firmBySlug(slug);
-    if (!unfiltered) notFound();
+    if (!unfiltered) return <RetiredProfile section="firms" slug={slug} />;
     return (
       <main className="page-shell gap-5">
         <Link href={directory} className="text-sm text-primary hover:underline">← Lobbying firms</Link>

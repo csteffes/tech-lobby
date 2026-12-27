@@ -1,4 +1,5 @@
 {
+  "cycle": 2026,
   "reviewed": "2026-12-26",
   "pacs": [
     {
@@ -5450,13 +5451,19 @@
       "filerId": "C30003586",
       "file": 1952561,
       "image": "202603119837935484",
-      "candidateId": "H2IL13153",
-      "candidate": "Nikki Budzinski",
       "payee": "BRYSON GILLETTE LLC",
       "purpose": "TV- AD BUDZINSKI FIGHT FOR CENTRAL IL",
       "amount": 104964.75,
       "paid": "2026-03-05",
-      "distributed": "2026-03-09"
+      "distributed": "2026-03-09",
+      "candidateId": "H2IL13153",
+      "candidate": "Nikki Budzinski",
+      "candidates": [
+        {
+          "candidateId": "H2IL13153",
+          "candidate": "Nikki Budzinski"
+        }
+      ]
     }
   ]
 }

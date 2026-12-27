@@ -2,7 +2,8 @@ import { researchMetadata } from "@/lib/research-card";
 import { ExactValue } from "@/components/exact-value";
 import Link from "next/link";
 import { RecordLinks } from "@/components/nonprofit-links";
-import { electionLinksForCommittee, electionMoney, receiptCommittees } from "@/lib/nonprofit-election";
+import { CycleLinks, EarlyReports } from "../filing-status";
+import { electionCycle, electionLinksForCommittee, electionMoney, receiptCommittees } from "@/lib/nonprofit-election";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { FollowButton } from "@/components/follow-button";
@@ -11,7 +12,7 @@ import { PageHeading, Pill, SourceLink, Stat } from "@/components/ui-bits";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { formatDay, legislators } from "@/lib/congress";
-import { employerName, entityName, fec, seatLabel, superPacBySlug } from "@/lib/fec";
+import { campaignData, cycleLabel, cycleQuery, employerName, entityName, seatLabel, superPacBySlug, transactionDates } from "@/lib/fec";
 import { formatCompactMoney, formatMoney } from "@/lib/format";
 import { LoadingState } from "@/components/loading-state";
 
@@ -27,21 +28,26 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return researchMetadata("money", (await params).slug);
 }
 
-export default function SuperPacPage({ params }: { params: Promise<{ slug: string }> }) {
+type Props = { params: Promise<{ slug: string }>; searchParams: Promise<{ cycle?: string | string[] }> };
+
+export default function SuperPacPage(props: Props) {
   return (
     <Suspense fallback={<LoadingState label="Loading committee…" />}>
-      <SuperPacContent params={params} />
+      <SuperPacContent {...props} />
     </Suspense>
   );
 }
 
-async function SuperPacContent({ params }: { params: Promise<{ slug: string }> }) {
+async function SuperPacContent({ params, searchParams }: Props) {
   const { slug } = await params;
-  const pac = superPacBySlug(slug);
+  const fec = campaignData((await searchParams).cycle);
+  if (!fec) notFound();
+  const query = cycleQuery(fec.cycle);
+  const pac = superPacBySlug(slug, fec);
   if (!pac) notFound();
 
   const spending = fec.independentExpenditures.filter((item) => item.committee === slug);
-  const nonprofitReceipts = receiptCommittees.some(({ committee }) => committee.committeeId === pac.committeeId);
+  const nonprofitReceipts = fec.cycle === electionCycle && receiptCommittees.some(({ committee }) => committee.committeeId === pac.committeeId);
   const donors = fec.superPacReceipts.filter((item) => item.committee === slug);
   const fundedBy = fec.superPacReceipts.filter((item) => item.fromEntity === slug);
   const support = spending.filter((s) => s.side === "support").reduce((sum, s) => sum + s.amount, 0);
@@ -51,32 +57,35 @@ async function SuperPacContent({ params }: { params: Promise<{ slug: string }> }
   return (
     <main className="page-shell gap-6">
       <div className="space-y-2">
-        <Link href="/money" className="text-sm text-muted-foreground hover:text-foreground">
+        <Link href={"/money" + query} className="text-sm text-muted-foreground hover:text-foreground">
           ← Campaign money
         </Link>
         <PageHeading eyebrow={`Super PAC · FEC ${pac.committeeId}`} title={pac.name}>
-          Independent-expenditure committee. Figures cover the 2025–26 cycle through {formatDay(pac.through)}.{" "}
+          Independent-expenditure committee. The {cycleLabel(fec.cycle)} summary covers activity through {formatDay(pac.through)}.{" "}
           <SourceLink href={pac.url}>FEC committee page</SourceLink>
         </PageHeading>
+        <CycleLinks cycle={fec.cycle} path={`/money/${slug}`} />
         <FollowButton kind="org" slug={pac.slug} name={pac.name} />
       </div>
 
       <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Stat label="Raised" value={balance(pac.receipts)} note="FEC committee summary" />
-        <Stat label="Spent for candidates" value={balance(support)} note="Itemized" />
-        <Stat label="Spent against candidates" value={balance(oppose)} note="Itemized" />
+        <Stat label="Spent for candidates" value={balance(support)} note="Regular Schedule E" />
+        <Stat label="Spent against candidates" value={balance(oppose)} note="Regular Schedule E" />
         <Stat label="Cash on hand" value={balance(pac.cashOnHand)} note={formatDay(pac.through)} />
       </section>
 
-      <RecordLinks heading="Related nonprofit records" links={electionLinksForCommittee(pac.committeeId)} />
+      <RecordLinks heading="Related nonprofit records" links={electionLinksForCommittee(pac.committeeId, fec.cycle)} />
 
-      {Math.abs(gap) > 1000 ? (
+      {Math.abs(gap) >= 0.005 ? (
         <p className="rounded-lg border border-border bg-muted px-3 py-2 text-xs leading-5 text-muted-foreground">
           The committee&apos;s summary reports {formatMoney(pac.independentExpenditures ?? 0)} in independent
           expenditures, while itemized records add to {formatMoney(pac.itemizedIndependentExpenditures)}. The
-          difference comes from reports filed after the bulk data was posted, or from spending not yet itemized.
+          difference is under review.
         </p>
       ) : null}
+
+      <EarlyReports rows={fec.provisionalExpenditures.filter(item => item.committee === slug)} />
 
       {fundedBy.length > 0 ? (
         <Card>
@@ -85,7 +94,7 @@ async function SuperPacContent({ params }: { params: Promise<{ slug: string }> }
           </CardHeader>
           <CardContent className="flex flex-wrap gap-2 text-sm">
             {fundedBy.map((item) => (
-              <Link key={item.committeeId} href={`/money/${item.committee}`} className="rounded-lg border border-border px-3 py-1.5">
+              <Link key={item.committeeId} href={`/money/${item.committee}${query}`} className="rounded-lg border border-border px-3 py-1.5">
                 {entityName(item.committee)} · {formatMoney(item.amount)}
               </Link>
             ))}
@@ -97,7 +106,8 @@ async function SuperPacContent({ params }: { params: Promise<{ slug: string }> }
         <CardHeader>
           <CardTitle>Itemized receipts</CardTitle>
           <CardDescription>
-            Grouped by source, including reported in-kind support. Transfers from other tracked committees are marked.
+            Itemized files dated {formatDay(transactionDates(fec).receipts)} include reported in-kind support.
+            Transfers from other tracked committees are marked.
             {nonprofitReceipts && (
               <>{" "}Review <Link className="text-primary" href="/nonprofits/public-first-action#election">Public First Action’s Schedule A records</Link> separately from the Public First super PAC.</>
             )}
@@ -117,7 +127,7 @@ async function SuperPacContent({ params }: { params: Promise<{ slug: string }> }
                 <TableRow key={item.contributor}>
                   <TableCell className="whitespace-normal">
                     {item.fromEntity && item.kind === "tracked-committee" ? (
-                      <Link className="font-medium text-primary hover:underline" href={"/money/" + item.fromEntity}>{entityName(item.fromEntity)}</Link>
+                      <Link className="font-medium text-primary hover:underline" href={"/money/" + item.fromEntity + query}>{entityName(item.fromEntity)}</Link>
                     ) : item.contributor === "Public First Action" ? (
                       <Link href="/nonprofits/public-first-action#election" className="font-medium text-primary hover:underline">{item.contributor}</Link>
                     ) : <span className="font-medium">{item.contributor}</span>}
@@ -139,10 +149,11 @@ async function SuperPacContent({ params }: { params: Promise<{ slug: string }> }
       <Card>
         <CardHeader>
           <CardTitle>Candidates supported or opposed</CardTitle>
+          <CardDescription>Regular Schedule E reports through {formatDay(pac.through)}. Each row uses the latest version of each filing.</CardDescription>
         </CardHeader>
         <CardContent>
           {spending.length === 0 ? (
-            <p className="text-sm text-muted-foreground">This committee reported no independent expenditures.</p>
+            <p className="text-sm text-muted-foreground">The committee reported no independent spending through {formatDay(pac.through)}.</p>
           ) : (
             <Table>
               <TableHeader>
@@ -170,6 +181,12 @@ async function SuperPacContent({ params }: { params: Promise<{ slug: string }> }
                           )}
                         </span>
                         <span className="block text-xs text-muted-foreground">{seatLabel(item)}</span>
+                        <details className="text-xs text-muted-foreground">
+                          <summary className="cursor-pointer">Schedule E · {item.reports.length} {item.reports.length === 1 ? "report" : "reports"}</summary>
+                          <span className="flex flex-wrap gap-2">
+                            {item.reports.map(file => <SourceLink key={file} href={`https://docquery.fec.gov/cgi-bin/forms/${pac.committeeId}/${file}/`}>{file}</SourceLink>)}
+                          </span>
+                        </details>
                       </TableCell>
                       <TableCell>
                         <Pill tone={item.side === "support" ? "good" : "bad"}>{item.side === "support" ? "For" : "Against"}</Pill>

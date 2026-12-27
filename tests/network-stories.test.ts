@@ -132,7 +132,7 @@ describe("reviewed Network highlights on Home and in the archive", () => {
     assert.equal(reports.length, 16);
     assert.ok(reports.every((f) => f.amountKind === "income" && f.amount === 45_000));
     assert.match(people.copy, /\$720,000 across all issues/);
-    assert.match(bridge.copy, /750 company pairs.*only 4/);
+    assert.match(bridge.copy, /737 company pairs.*only 4/);
     assert.deepEqual([params(separate.action.href).get("company"), params(separate.action.href).get("compare")], ["openai", "anthropic"]);
     const labs = ["openai", "anthropic", "google", "meta-platforms"];
     const firms = data.links.filter((l) => labs.includes(l.company)).map((l) => l.firm);
@@ -184,7 +184,14 @@ describe("reviewed Network highlights on Home and in the archive", () => {
       assert.equal(bills.length, count);
       for (const item of story.diagram.labels.slice(1)) assert.ok(bills.includes(item.href));
     }
-    assert.equal(platforms.sources.flatMap((row) => row.urls.flat()).length, 43);
+    const reports = platforms.sources.flatMap((row) => row.urls.flat());
+    assert.equal(reports.length, 43);
+    // The abbreviated House names alone cannot establish these identities.
+    const common = [38958, 38979, 69064, 139305, 142910, 145334];
+    for (const url of reports) {
+      const ids = new Set(activities(url).flatMap((row) => row.lobbyists.map((p) => p.id)));
+      assert.ok(!ids.has(null) && common.every((id) => ids.has(id)));
+    }
   });
 
   it("withholds stories in other windows or when a premise no longer holds", () => {

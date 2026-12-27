@@ -1,0 +1,47 @@
+import Link from "next/link";
+import release from "@/data/release.json";
+import lda from "@/data/lda-coverage.json";
+import congress from "@/data/congress-sources.json";
+import fec from "@/data/fec-coverage.json";
+import { formatDay } from "@/lib/congress";
+
+export function SourceCoverage() {
+  const jobs = release.jobs as Record<string, { status?: string }>;
+  return <section id="sources" className="max-w-3xl scroll-mt-24 space-y-3 text-sm">
+    <h2 className="font-heading text-xl font-bold">Data coverage</h2>
+    <p className="leading-6 text-muted-foreground">
+      Release <a className="font-mono text-primary" href="/release.json">{release.id}</a> assembled {formatDay(release.assembledAt.slice(0,10))} UTC.
+      A check date tells you when we inspected a source. The reporting period can end earlier.
+    </p>
+    <div className="overflow-x-auto">
+      <table className="w-full text-left text-sm">
+        <thead className="border-b"><tr><th className="py-2">Source</th><th>Coverage</th><th className="text-right">Checked</th></tr></thead>
+        <tbody className="divide-y">{release.sources.map(r => <tr key={r.name}>
+          <th scope="row" className="py-2 pr-2 font-medium">{r.name}
+            {jobs[r.group]?.status === "stale" && <span className="block text-xs">Last refresh failed</span>}</th>
+          <td className="py-2 pr-2 text-muted-foreground">{r.checked ? r.count.toLocaleString("en-US") + " " + r.unit : "Awaiting access"}</td>
+          <td className="text-right tabular-nums">{r.checked ? formatDay(r.checked.slice(0,10)) : "Pending"}</td>
+        </tr>)}</tbody>
+      </table>
+    </div>
+    <div className="space-y-2 leading-6 text-muted-foreground">
+      <p>Federal Register inventory through {formatDay(congress.register.through)}.
+        The bill catalog covers {congress.status.measures.toLocaleString("en-US")} measures. The tracked collection is a subset.
+        Committee coverage is {fec.periodicSource === "verified archive" ? "based on the archived FEC reports linked from Money" : "shown for each committee on Money"}.
+        The nonprofit election pilot is updated separately.</p>
+      <p>We verified quotations individually. {release.heldQuotes} passages await evidence.
+        {release.unreachable > 0 && " " + release.unreachable + " previously verified citations were unreachable at the last check."}</p>
+      <details>
+        <summary className="cursor-pointer font-medium text-foreground">Quarterly report reconciliation</summary>
+        <ul className="my-2 space-y-2">{lda.periods.map(r =>
+          <li key={r.id}><a className="text-primary" href={r.archive}>{r.id.toUpperCase()} House XML ↗</a> · {r.forms.toLocaleString("en-US")} forms · {r.published.toLocaleString("en-US")} matching reports · {r.held} pending</li>)}</ul>
+        <p>{lda.citation}</p>
+      </details>
+    </div>
+    <div className="flex flex-wrap gap-4 font-medium text-primary">
+      <Link href="/research/records">Agency records and IRS returns →</Link>
+      <Link href="/research/disclosures">Registrations and contributions →</Link>
+      <Link href="/research/hearings">Testimony →</Link>
+    </div>
+  </section>;
+}

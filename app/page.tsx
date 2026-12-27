@@ -98,7 +98,7 @@ async function HomeContent({ searchParams }: Props) {
         <HomeBills />
       </div>
       <HomePac />
-      <WeeklyBrief />
+      <Suspense fallback={null}><WeeklyBrief /></Suspense>
       {map?.preview && <LobbyingMapPreview map={map} />}
       <nav aria-label="Explore more" className="mt-5 flex flex-wrap gap-x-6 gap-y-3">
         <Link className="home-link" href="/feed">All policy updates →</Link>

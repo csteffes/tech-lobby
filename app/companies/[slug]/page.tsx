@@ -1,3 +1,5 @@
+import { correction, RetiredProfile } from "@/components/retired-profile";
+import { congressLabel } from "@/lib/congress";
 import { formatDateShort } from "@/lib/format";
 import Link from "next/link";
 import { CompanyGifts, Supplement } from "@/components/nonprofit-links";
@@ -53,9 +55,11 @@ export async function generateMetadata({ params }: PageProps) {
   const name = billOnlyFirms.get(slug);
   if (name) return {
     title: `${name} · Bill connections · Lobbied`,
-    description: `Explore documented connections between ${name} and bills in the 119th Congress, with links to the original records.`,
+    description: `Explore documented connections between ${name} and bills in the ${congressLabel}, with links to the original records.`,
   };
   const card = shareCard("companies", slug);
+  const archived = correction("companies", slug);
+  if (!card && archived) return { title: archived.name + " · Filing correction · Lobbied" };
   if (!card) notFound();
   return shareMetadata(card);
 }
@@ -117,9 +121,9 @@ function BillOverview({ slug, href }: { slug: string; href: string }) {
         </Link>}
       </div>
       {!rows.length ? <p className="mt-1 text-muted-foreground">
-        We found no bill connections in the 119th Congress records reviewed.
+        We found no bill connections in the {congressLabel} records reviewed.
       </p> : <>
-        <p className="mt-1 text-xs text-muted-foreground">119th Congress · Bills and resolutions across all reporting periods</p>
+        <p className="mt-1 text-xs text-muted-foreground">{congressLabel} · Bills and resolutions across all reporting periods</p>
         <dl className="mt-4 grid gap-3 sm:grid-cols-3 sm:gap-6">
           {[
             ["Bill activity", "Lobbying report or public endorsement"],
@@ -170,7 +174,7 @@ function BillsPanel({ history, company }: { history: History; company: CompanyPr
         </summary>
         <div className="border-t py-3">{disclosures}</div>
       </details>
-      <BillConnections key={company.slug} slug={company.slug} rows={companyBillTies(company.slug)} filters={history.filters} />
+      <BillConnections congressLabel={congressLabel} key={company.slug} slug={company.slug} rows={companyBillTies(company.slug)} filters={history.filters} />
     </div>
   );
 }
@@ -407,7 +411,7 @@ async function CompanyContent({ params, searchParams }: PageProps) {
   const company = companyBySlug(slug);
   if (!company) {
     const name = billOnlyFirms.get(slug);
-    if (!name) notFound();
+    if (!name) return <RetiredProfile section="companies" slug={slug} />;
     return (
       <main className="page-shell gap-5 [overflow-wrap:anywhere]">
         <Link href="/bills" className="text-sm text-muted-foreground hover:text-foreground">← All AI bills</Link>
@@ -417,7 +421,7 @@ async function CompanyContent({ params, searchParams }: PageProps) {
           </h1>
           <p className="text-sm text-muted-foreground">This firm appears in the bill records. We have no separate lobbying profile for it.</p>
         </div>
-        <BillConnections key={slug} slug={slug} rows={companyBillTies(slug)} />
+        <BillConnections congressLabel={congressLabel} key={slug} slug={slug} rows={companyBillTies(slug)} />
       </main>
     );
   }

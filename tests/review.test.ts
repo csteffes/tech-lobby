@@ -1,3 +1,4 @@
+import { decemberReports } from "./fec-dates";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import displayNames from "../data/company-display-names.json";
@@ -12,13 +13,15 @@ import { directoryFilters, directoryRows } from "../lib/directory";
 
 test("Q3 issue matches appear in the excerpts and self-filers stay out of firm rankings", () => {
   const latest = snapshot.filings.filter(row => row.periodId === "2026-q3");
-  assert.equal(latest.length, 1325);
+  assert.equal(latest.length, snapshot.totalsByScope.all.find(t => t.periodId === "2026-q3")!.filingCount);
+  assert.equal(latest.find(f => f.uuid === "90de8d9f-7c60-425b-9ea9-035418a55e84")?.amount, 5_810_000);
+  assert.equal(latest.find(f => f.uuid === "1ad9d081-53b6-4730-9b34-20c056adeac7")?.amount, 4_570_000);
   for (const row of latest) {
     assert.ok(row.matchedPhrase && row.excerpt.includes(row.matchedPhrase), row.uuid);
     if (row.selfFiled) assert.ok(!isOutsideFirmFiling(row));
   }
-  assert.equal(companyBySlug("bsa-the-software-alliance")?.latestAmount, 430000);
-  assert.equal(companyBySlug("software-information-industry-association-siia")?.latestAmount, 1424847);
+  assert.equal(companyBySlug("bsa-the-software-alliance")?.byPeriod["2026-q3"]?.amount, 430000);
+  assert.equal(companyBySlug("software-information-industry-association-siia")?.byPeriod["2026-q3"]?.amount, 1424847);
   for (const old of ["siia", "bsa-business-software-alliance", "american-society-of-composers-authors-and-publishers"]) {
     assert.ok(!snapshot.companies.some(c => c.slug === old));
   }
@@ -38,16 +41,20 @@ test("tracked committee transfers and closing balances reconcile separately from
   const totals = networkTotals();
   const receipts = fec.superPacReceipts.filter(r => r.contributorId === "C00916114");
   assert.ok(receipts.every(r => r.kind === "tracked-committee" && r.fromEntity === "leading-the-future"));
-  assert.equal(receipts.reduce((n, r) => n + r.count, 0), 11);
-  assert.equal(receipts.reduce((n, r) => n + r.amount, 0), 47000000);
-  assert.equal(totals.outsideReceipts, 104515602.67);
-  assert.equal(totals.transfers, 51349000);
-  assert.equal(totals.itemized, 59545198.19);
-  assert.equal(totals.reported, 61456332.98);
-  const leading = fec.superPacs.find(p => p.committeeId === "C00916114")!;
-  assert.equal(leading.cashOnHand, 23746169.32);
-  assert.equal(leading.disbursements, 52275749.76);
-  assert.equal(fec.superPacs.reduce((n, r) => n + Math.round(r.cashOnHand! * 100), 0), 2925331420);
+  assert.equal(totals.itemized, totals.reported);
+  assert.equal(Math.round(totals.transfers * 100), fec.superPacReceipts
+    .filter(row => row.kind === "tracked-committee").reduce((sum, row) => sum + Math.round(row.amount * 100), 0));
+  if (decemberReports) {
+    assert.equal(receipts.reduce((n, r) => n + r.count, 0), 11);
+    assert.equal(receipts.reduce((n, r) => n + r.amount, 0), 47000000);
+    assert.equal(totals.outsideReceipts, 104515602.67);
+    assert.equal(totals.transfers, 51349000);
+    assert.equal(totals.reported, 61456332.98);
+    const leading = fec.superPacs.find(p => p.committeeId === "C00916114")!;
+    assert.equal(leading.cashOnHand, 23746169.32);
+    assert.equal(leading.disbursements, 52275749.76);
+    assert.equal(fec.superPacs.reduce((n, r) => n + Math.round(r.cashOnHand! * 100), 0), 2925331420);
+  }
   assert.equal(employerName("Openai"), "OpenAI");
   assert.equal(employerName("Iheartmedia"), "iHeartMedia");
   assert.equal(employerName("Clear-Eyed Ai"), "Clear-Eyed AI");

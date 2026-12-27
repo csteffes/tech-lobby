@@ -76,18 +76,18 @@ describe("Homepage spending and company trends", () => {
     const view = homeSpending({ ...overview, leaders: [nvidia, vertiv] });
     assert.deepEqual(view.featured.map(row => row.slug), ["openai", "anthropic"]);
     assert.equal(view.leaders[1].amount, null);
-    assert.deepEqual(view.leaders[1].history, [null, null, null, 10_000, null]);
+    assert.deepEqual(view.leaders[1].history, [null, null, 140_000, 10_000, null]);
     assert.equal(view.leaders[1].delta, null);
   });
 
-  it("breaks the history at basis switches and excludes quarters without congressional contact", () => {
+  it("restores the in-house reporting series and excludes quarters without congressional contact", () => {
     const view = homeSpending(quarterOverview("2026-q3", "all", "trailing4"));
     const roundtable = view.leaders.find(row => row.slug === "business-roundtable")!;
-    assert.deepEqual(roundtable.history.slice(-2), [6_950_000, 300_000]);
-    assert.deepEqual(roundtable.breaks, [6]);
-    assert.equal(roundtable.pct, null);
-    assert.equal(roundtable.delta, null);
-    assert.ok(!view.decreases.some(row => row.slug === roundtable.slug));
+    assert.deepEqual(roundtable.history.slice(-2), [6_950_000, 5_810_000]);
+    assert.deepEqual(roundtable.breaks, []);
+    assert.equal(roundtable.pct, -1_140_000 / 6_950_000 * 100);
+    assert.equal(roundtable.delta, -1_140_000);
+    assert.ok(view.decreases.some(row => row.slug === roundtable.slug));
 
     const q2 = homeSpending(quarterOverview("2026-q2", "all"));
     const ctia = q2.decreases.find(row => row.slug === "ctia-the-wireless-association")!;

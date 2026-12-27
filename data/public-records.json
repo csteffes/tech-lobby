@@ -1,0 +1,5512 @@
+{
+ "submissions": {
+  "source": {
+   "url": "https://www.nitrd.gov/data-tables/rfi-90fr9088/responses.txt",
+   "sha256": "72deea10d3109744e11ab85d49259fc938f316ce28a65c9a180e50ed6508bc96",
+   "bytes": 2360844,
+   "etag": "\"24060c-63f0239e41f80-gzip\"",
+   "modified": "Wed, 17 Sep 2025 17:04:14 GMT",
+   "checkedAt": "2026-12-27",
+   "retrievedAt": "2026-12-27",
+   "contentType": "text/plain; charset=UTF-8"
+  },
+  "examined": 10067,
+  "matched": 176,
+  "records": [
+   {
+    "id": "1Day-Sooner-RFI-2025",
+    "name": "1Day Sooner",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/1Day-Sooner-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "3C-AI-RFI-2025",
+    "name": "3C - Connected Commerce Council",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/3C-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-0845",
+    "name": "40 North Labs LLC",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-0845.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Abnormal-Security-AI-RFI-2025",
+    "name": "Abnormal Security",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Abnormal-Security-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Abundance-Institute-AI-RFI-2025",
+    "name": "Abundance Institute",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/Abundance-Institute-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1515",
+    "name": "ACA International",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1515.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Accelerate-Science-Now-AI-RFI-2025",
+    "name": "Accelerate Science Now",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/Accelerate-Science-Now-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Accenture-AI-RFI-2025",
+    "name": "Accenture",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Accenture-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Accolade-AI-RFI-2025",
+    "name": "Accolade",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Accolade-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1657",
+    "name": "ACT | The App Association",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1657.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "ACE-AI-RFI-2025",
+    "name": "Adaptive Computing Enterprises",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/ACE-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AdditiveAI-AI-RFI-2025",
+    "name": "AdditiveAI",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AdditiveAI-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Adobe-RFI-2025",
+    "name": "Adobe",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Adobe-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AdvaMed-AI-RFI-2025",
+    "name": "AdvaMed",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AdvaMed-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "ARM-AI-RFI-2025",
+    "name": "Advanced Robotics for Manufacturing Institute",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/ARM-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Advocate-Health-AI-RFI-2025",
+    "name": "Advocate Health",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/Advocate-Health-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1363",
+    "name": "AE Studio",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1363.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AIA-AI-RFI-2025",
+    "name": "Aerospace Industries Association",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AIA-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AFL-AI-RFI-2025",
+    "name": "AFL Telecommunications LLC",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AFL-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AFRICA4DEV-AI-RFI-2025",
+    "name": "Africa Tech for Development Initiative",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/AFRICA4DEV-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-9586",
+    "name": "AI & Democracy Foundation",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-9586.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1306",
+    "name": "AI & Partners, B.V.",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1306.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1371",
+    "name": "AI Alliance",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1371.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-Applied-Consortium-AI-RFI-2025",
+    "name": "AI Applied Consortium",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-Applied-Consortium-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-Coalition-for-Data-Integrity-AI-RFI-2025",
+    "name": "AI Coalition for Data Integrity",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-Coalition-for-Data-Integrity-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-0843",
+    "name": "AI For All Now - aiforallnow.com",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-0843.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1540",
+    "name": "AI Futures Project",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1540.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-Healthcare-Coalition-AI-RFI-2025",
+    "name": "AI Healthcare Coalition",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-Healthcare-Coalition-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1398",
+    "name": "AI in Education at Oxford University",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1398.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "ARNI-AI-RFI-2025",
+    "name": "AI Institute for Artificial and Natural Intelligence",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/ARNI-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "IAIFI-AI-RFI-2025",
+    "name": "AI Institute for Artificial Intelligence and Fundamental Interactions",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/IAIFI-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-5437",
+    "name": "AI Institute for Resilient Agriculture",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-5437.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "RAI-AI-RFI-2025",
+    "name": "AI LA Responsible Reading Group",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/RAI-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1767",
+    "name": "AI Literacy Foundation",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1767.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AOI-AI-RFI-2025",
+    "name": "AI Objectives Institute",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/AOI-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-Policy-Network-AI-RFI-2025",
+    "name": "AI Policy Network",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-Policy-Network-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Avoq-AI-RFI-2025",
+    "name": "AI Progress",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/Avoq-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AISafetyInitiative-AI-RFI-2025",
+    "name": "AI Safety Initiative, Georgia Institute of Technology",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/AISafetyInitiative-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-6195",
+    "name": "AI Salon",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-6195.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-Tennessee-AI-RFI-2025",
+    "name": "AI Tennessee",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-Tennessee-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-Trust-Foundation-AI-RFI-2025",
+    "name": "AI Trust Foundation",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-Trust-Foundation-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Roy-McNeil-AI-RFI-2025",
+    "name": "AI World",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/Roy-McNeil-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-in-Gov-Council-AI-RFI-2025",
+    "name": "AI-in-Gov Council",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-in-Gov-Council-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Ai-Fish-RFI-2025",
+    "name": "Ai.Fish LLC",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Ai-Fish-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI2030-AI-RFI-2025",
+    "name": "AI2030",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI2030-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Andreea-Bodnari-AI-RFI-2025",
+    "name": "Alignment AI",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Andreea-Bodnari-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Ai2-RFI-2025",
+    "name": "Allen Institue for AI",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/Ai2-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Allen-Institute-AI-RFI-2025",
+    "name": "Allen Institute",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/Allen-Institute-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AutosInnovate-AI-RFI-2025",
+    "name": "Alliance for Automotive Innovation",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AutosInnovate-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "ADI-AI-RFI-2025",
+    "name": "Alliance for Digital Innovation",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/ADI-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Alliance-For-Future-AI-RFI-2025",
+    "name": "Alliance For Future",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/Alliance-For-Future-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "ALI-AI-RFI-2025",
+    "name": "Alliance for Learning Innovation",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/ALI-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "ATAI-AI-RFI-2025",
+    "name": "Alliance for Trust in AI",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/ATAI-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "ACHP-AI-RFI-2025",
+    "name": "Alliance of Community Health Plans",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/ACHP-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Alteryx-AI-RFI-2025",
+    "name": "Alteryx",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Alteryx-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AM-AI-RFI-2025",
+    "name": "Alvarez & Marshall Federal LLC",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AM-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Amazon-AI-RFI-2025",
+    "name": "Amazon",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Amazon-AI-RFI-2025.pdf",
+    "reviewed": "amazon"
+   },
+   {
+    "id": "AI-RFI-2025-1575",
+    "name": "America's Credit Unions",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1575.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AHIP-AI-RFI-2025",
+    "name": "America's Health Insurance Plans (AHIP)",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AHIP-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AAN-AI-RFI-2025",
+    "name": "American Academy of Nursing",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AAN-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AAP-AI-RFI-2025",
+    "name": "American Academy of Pediatrics",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AAP-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "RIIA-AI-RFI-2025",
+    "name": "American Association of Independent Music, American Federation of Musicians of America and Canada, Artist Rights Alliance, Department for Professional Employees, AFL-CIO, The International Alliance of Theatrical Stage Employees, Nashville Songwriters Association International, National Music Publishers’ Association, Recording Academy, Recording Industry Association of America, and Screen Actors Guild-American Federation of Television and Radio Artists",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/RIIA-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AANA-RFI-2025",
+    "name": "American Association of Nurse Anesthesiology",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AANA-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "ABA-AI-RFI-2025",
+    "name": "American Bankers Association",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/ABA-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1385",
+    "name": "American Chamber of Commerce in Portugal",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1385.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "ACS-AI-RFI-2025",
+    "name": "American Chemical Society",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/ACS-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "ACC-AI-RFI-2025",
+    "name": "American Chemistry Council",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/ACC-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "ACLA-AI-RFI-2025",
+    "name": "American Clinical Laboratory Association",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/ACLA-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1420",
+    "name": "American College of Cardiology",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1420.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1480",
+    "name": "American College of Emergency Physicians",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1480.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1781",
+    "name": "American College of Gastroenterology",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1781.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "ACR-AI-RFI-2025",
+    "name": "American College of Radiology",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/ACR-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "American-Consumer-Institute-AI-RFI-2025",
+    "name": "American Consumer Institute",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/American-Consumer-Institute-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "ACLI-RFI-2025",
+    "name": "American Council of Life Insurers",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/ACLI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "ACLI-2-RFI-2025",
+    "name": "American Council of Life Insurers",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/ACLI-2-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1432",
+    "name": "American Council on Education",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1432.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AFB-AI-RFI-2025",
+    "name": "American Foundation for the Blind",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/AFB-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AHIMA-AI-RFI-2025",
+    "name": "American Health Information Management Association",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AHIMA-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AIAI-AI-RFI-2025",
+    "name": "American Institute of Artificial Intelligence",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AIAI-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AICPA-AI-RFI-2025",
+    "name": "American Institute of CPAs",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AICPA-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AIR-AI-RFI-2025",
+    "name": "American Institutes for Research",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/AIR-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "LCA-AI-RFI-2025",
+    "name": "American Library Association and Association of Research Libraries",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/LCA-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AMS-AI-RFI-2025",
+    "name": "American Mathematical Society",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AMS-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1378",
+    "name": "American Medical Association",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1378.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-9031",
+    "name": "American Medical Informatics Association (AMIA)",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-9031.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1421",
+    "name": "American National Standards Institute",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1421.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "ANA-RFI-2025",
+    "name": "American Nurses Association",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/ANA-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1353",
+    "name": "American Optometric Association",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1353.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AOA-AI-RFI-2025",
+    "name": "American Osteopathic Association",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AOA-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "APHSA-AI-RFI-2025",
+    "name": "American Public Human Services Association",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/APHSA-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "American-Security-Fund-AI-RFI-2025",
+    "name": "American Security Fund",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/American-Security-Fund-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "ASFAI-AI-RFI-2025",
+    "name": "American Society for AI",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/ASFAI-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "ASCAP-AI-RFI-2025",
+    "name": "American Society of Composers, Authors and Publishers",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/ASCAP-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "ASE-AI-RFI-2025",
+    "name": "American Society of Echocardiography",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/ASE-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "ASHP-AI-RFI-2025",
+    "name": "American Society of Health-System Pharmacists",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/ASHP-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1443",
+    "name": "American Statistical Association",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1443.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AFP-AI-RFI-2025",
+    "name": "Americans for Prosperity",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/AFP-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "ARI2-AI-RFI-2025",
+    "name": "Americans for Responsible Innovation",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/ARI2-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-6112",
+    "name": "Americans for Tax Reform",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-6112.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AHCapitalManagement-AI-RFI-2025",
+    "name": "Andreeseen Horowitz Capital Management",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AHCapitalManagement-AI-RFI-2025.pdf",
+    "reviewed": "a16z"
+   },
+   {
+    "id": "AI-RFI-2025-6145",
+    "name": "Anime Herald",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-6145.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Anote-AI-RFI-2025",
+    "name": "Anote",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Anote-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Anthology-AI-RFI-2025",
+    "name": "Anthology",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Anthology-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Anthropic-AI-RFI-2025",
+    "name": "Anthropic",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Anthropic-AI-RFI-2025.pdf",
+    "reviewed": "anthropic"
+   },
+   {
+    "id": "APAC-GATES-RFI-2025",
+    "name": "APAC Gates and Digital Rights Asia",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/APAC-GATES-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Applied-Digital-AI-RFI-2025",
+    "name": "Applied Digital",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Applied-Digital-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-3076",
+    "name": "Applied Intuition",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-3076.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "ARI-AI-RFI-2025",
+    "name": "Applied Research Institute",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/ARI-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "ARCPrize-RFI-2025",
+    "name": "ARC Prize Foundation",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/ARCPrize-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-9319",
+    "name": "ArcadeCastle",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-9319.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Arch-Systems-RFI-2025",
+    "name": "Arch Systems",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Arch-Systems-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Ardent-AI-RFI-2025",
+    "name": "Ardent Management Consulting, LLC",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Ardent-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-6964",
+    "name": "Arizona State University",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-6964.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-5664",
+    "name": "Arm, Inc.",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-5664.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-3479",
+    "name": "Artificial Intelligence Infrastructure Coalition (AIC)",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-3479.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Artist-Rights-Institute-AI-RFI-2025",
+    "name": "Artist Rights Institute",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/Artist-Rights-Institute-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "ATIA-AI-RFI-2025",
+    "name": "Assistive Technology Industry Association",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/ATIA-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "ASCO-AI-RFI-2025",
+    "name": "Association for Clinical Oncology",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/ASCO-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "ACM-AI-RFI-2025",
+    "name": "Association for Computing Machinery",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/ACM-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1343",
+    "name": "Association for Intelligent Information Management",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1343.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AAAI-AI-RFI-2025",
+    "name": "Association for the Advancement of Artificial Intelligence",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AAAI-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AABA-RFI-2025",
+    "name": "Association for the Advancement of Business AI",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AABA-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Assoc-of-American-Publishers-AI-RFI-2025",
+    "name": "Association of American Publishers",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/Assoc-of-American-Publishers-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AAU-AI-RFI-2025",
+    "name": "Association of American Universities",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/AAU-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1364",
+    "name": "Association of Home Appliance Manufacturers",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1364.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AMWA-AI-RFI-2025",
+    "name": "Association of Metropolitan Water Agencies",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AMWA-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "APLU-AI-RFI-2025",
+    "name": "Association of Public and Land-Grant Universities",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/APLU-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "aupresses-AI-RFI-2025",
+    "name": "Association of University Presses",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/aupresses-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Atlassian-AI-RFI-2025",
+    "name": "Atlassian",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Atlassian-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Authors-Alliance-AI-RFI-2025",
+    "name": "Authors Alliance",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/Authors-Alliance-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1511",
+    "name": "Authors Guild",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1511.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AutogenAI-AI-RFI-2025",
+    "name": "AutogenAI",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AutogenAI-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AVIA-AI-RFI-2025",
+    "name": "Autonomous Vehicle Industry Association",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AVIA-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-2872",
+    "name": "Aymara",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-2872.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "BPI-AI-RFI-2025",
+    "name": "Bank Policy Institute",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/BPI-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Basecamp-Tech-Fest-AI-RFI-2025",
+    "name": "Basecamp Tech Fest",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/Basecamp-Tech-Fest-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1357",
+    "name": "Beacon College",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1357.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Besxar-AI-RFI-2025",
+    "name": "Besxar",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Besxar-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "BevelCloud-AI-RFI-2025",
+    "name": "BevelCloud",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/BevelCloud-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "BIO-ISAC-AI-RFI-2025",
+    "name": "Bioeconomy Information Sharing and Analysis Center",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/BIO-ISAC-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1366",
+    "name": "BioMADE",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1366.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "BIO-AI-RFI-2025",
+    "name": "Biotechnology Innovation Organization",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/BIO-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "BPC-AI-RFI-2025",
+    "name": "Bipartisan Policy Center",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/BPC-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Bleeding-Hearts-AI-RFI-2025",
+    "name": "Bleeding Hearts",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/Bleeding-Hearts-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "BLEN-AI-RFI-2025",
+    "name": "BLEN",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/BLEN-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Bloom-AI-RFI-2025",
+    "name": "Bloom Energy",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Bloom-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "BCBSA-AI-RFI-2025",
+    "name": "Blue Cross Blue Shield Association",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/BCBSA-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1339",
+    "name": "Blueprint.Inc",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1339.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Boeing-AI-RFI-2025",
+    "name": "Boeing Company",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Boeing-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Boise-State-Uni-AI-RFI-2025",
+    "name": "Boise State University",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/Boise-State-Uni-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "BoozAllenResponse-AI-RFI-2025",
+    "name": "Booz Allen",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/BoozAllenResponse-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Boston-Dynamics-AI-RFI-2025",
+    "name": "Boston Dynamics",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Boston-Dynamics-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Boston-University-RFI-2025",
+    "name": "Boston University",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/Boston-University-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "BriaAI-AI-RFI-2025",
+    "name": "Bria Artificial Intelligence, Inc.",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/BriaAI-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "BrightQuery-AI-RFI-2025",
+    "name": "Bright Query",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/BrightQuery-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Brightband-AI-RFI-2025",
+    "name": "Brightband",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Brightband-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1942",
+    "name": "Brooklyn Law Incubator & Policy Clinic",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1942.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-9562",
+    "name": "Brown AI Safety Initiative",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-9562.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Brown-University-AI-RFI-2025",
+    "name": "Brown University",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/Brown-University-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1397",
+    "name": "Business Roundtable",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1397.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Business-Software-Alliance-RFI-2025",
+    "name": "Business Software Alliance",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/Business-Software-Alliance-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Cambio-AI-RFI-2025",
+    "name": "Cambio Digital Transformations",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Cambio-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "CaRCC-AI-RFI-2025",
+    "name": "Campus Research Computing Consortium",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/CaRCC-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Cara-AI-RFI-2025",
+    "name": "Cara",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Cara-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1416",
+    "name": "Care New England Health System",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1416.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "CMU-AI-RFI-2025",
+    "name": "Carnegie Mellon University",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/CMU-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "CarstensAllenGourley-AI-RFI-2025",
+    "name": "Carstens, Allen, & Gourley LLP",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/CarstensAllenGourley-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Andrew-Hoffman2-AI-RFI-2025",
+    "name": "Catalyst Science Solutions, Inc.",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Andrew-Hoffman2-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "CNAS-AI-RFI-2025",
+    "name": "Center for a New American Security",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/CNAS-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "CAIDP-AI-RFI-2025",
+    "name": "Center for AI and Digital Policy",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/CAIDP-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "CASE-AI-RFI-2025",
+    "name": "Center for AI in Society and Ethics (NCCU/NCSU)",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/CASE-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "CAIP-RFI-2025",
+    "name": "Center for AI Policy",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/CAIP-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "CARMA-AI-RFI-2025",
+    "name": "Center for AI Risk Management and Alignment",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/CARMA-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "CAIS-AI-RFI-2025",
+    "name": "Center for AI Safety Action Fund",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/CAIS-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Center-for-Data-Innovation-AI-RFI-2025",
+    "name": "Center for Data Innovation",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/Center-for-Data-Innovation-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "CDT-AI-RFI-2025",
+    "name": "Center for Democracy & Technology",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/CDT-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Center-for-Existential-Safety-AI-RFI-2025",
+    "name": "Center for Existential Safety",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/Center-for-Existential-Safety-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "CIS-AI-RFI-2025",
+    "name": "Center for Industrial Strategy",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/CIS-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "CIRAT-AI-RFI-2025",
+    "name": "Center for Intelligence, Research, Analysis, and Training (CIRAT)/Mercyhurst University",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/CIRAT-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Oschinski-et-al-AI-RFI-2025",
+    "name": "Center for Security and Emerging Technology",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/Oschinski-et-al-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "CSET-AI-RFI-2025",
+    "name": "Center for Security and Emerging Technology",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/CSET-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1352",
+    "name": "Center for Telehealth and e-Health Law",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1352.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "CFM-AI-RFI-2025",
+    "name": "Center for the Future of Management",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/CFM-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "CIPL-AI-RFI-2025",
+    "name": "Centre for Information Policy Leadership",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/CIPL-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "CGI-AI-RFI-2025",
+    "name": "CGI Federal, Inc.",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/CGI-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1158",
+    "name": "Chamber of Progress",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1158.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Chenyi-Ang-CSDA-AI-RFI-2025",
+    "name": "Chartered Software Developer Association",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Chenyi-Ang-CSDA-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Chemours-Company-AI-RFI-2025",
+    "name": "Chemours Company",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Chemours-Company-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Chickasaw-Federal-RFI-2025",
+    "name": "Chickasaw Federal",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Chickasaw-Federal-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Cisco-AI-RFI-2025",
+    "name": "Cisco",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Cisco-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "City-of-Hope-AI-RFI-2025",
+    "name": "City of Hope",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/City-of-Hope-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "CivAI-AI-RFI-2025",
+    "name": "CivicAI Security Program",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/CivAI-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-8735",
+    "name": "Civilis Consultants",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-8735.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "ClearOps-AI-RFI-2025",
+    "name": "ClearOps",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/ClearOps-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1909",
+    "name": "Click Therapeutics",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1909.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "CSA-AI-RFI-2025",
+    "name": "Cloud Security Alliance",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/CSA-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Cloudflare-AI-RFI-2025",
+    "name": "Cloudflare",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Cloudflare-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Kathryn-Kelley-RFI-2025",
+    "name": "Coalition for Academic Scientific Computation (CASC)",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/Kathryn-Kelley-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1508",
+    "name": "Coalition for Content Provenance and Authenticity",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1508.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1488",
+    "name": "Coalition for Health AI (CHAI)",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1488.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1471",
+    "name": "Coalition of Services Industries (CSI)",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1471.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "CodeOrg-RFI-2025",
+    "name": "Code.Org",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/CodeOrg-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Kristin-West-AI-RFI-2025",
+    "name": "COGR",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/Kristin-West-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Cohere-AI-RFI-2025",
+    "name": "Cohere",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Cohere-AI-RFI-2025.pdf",
+    "reviewed": "cohere"
+   },
+   {
+    "id": "CAP-AI-RFI-2025",
+    "name": "College of American Pathologists",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/CAP-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "CHIME-RFI-2025",
+    "name": "College of Healthcare Information Management Executives",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/CHIME-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "CommitteeForJustice-AI-RFI-2025",
+    "name": "Committee For Justice",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/CommitteeForJustice-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Common-Sense-Media-AI-RFI-2025",
+    "name": "Common Sense Media",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/Common-Sense-Media-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-0848",
+    "name": "Compsim LLC",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-0848.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Compute-Exchange-AI-RFI-2025",
+    "name": "Compute Exchange",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Compute-Exchange-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "CCIA-AI-RFI-2025",
+    "name": "Computer and Communications Industry Association",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/CCIA-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "CRA-AI-RFI-2025",
+    "name": "Computing Research Association",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/CRA-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1622",
+    "name": "Connected Health Initiative",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1622.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Connected-Nation-AI-RFI-2025",
+    "name": "Connected Nation",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/Connected-Nation-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1778",
+    "name": "Consumer Choice Center",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1778.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1317",
+    "name": "Consumer Technology Association (CTA)",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1317.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "ControlAI-AI-RFI-2025",
+    "name": "ControlAI",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/ControlAI-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1365",
+    "name": "Convergence Analysis",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1365.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "CooperativeAI-AI-RFI-2025",
+    "name": "Cooperative AI Foundation",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/CooperativeAI-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Copyright-Alliance-AI-RFI-2025",
+    "name": "Copyright Alliance",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/Copyright-Alliance-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Copyright-Clearance-Center-RFI-2025",
+    "name": "Copyright Clearance Center",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Copyright-Clearance-Center-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1426",
+    "name": "Corewell Health",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1426.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Corning-AI-RFI-2025",
+    "name": "Corning",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Corning-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "CQA-AI-RFI-2025",
+    "name": "Cost Quest Associates",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/CQA-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "C4IP-RFI-2025",
+    "name": "Council for Innovation Promotion",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/C4IP-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "CASP-AI-RFI-2025",
+    "name": "Council of Autism Service Providers",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/CASP-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Council-on-Competitiveness-AI-RFI-2025",
+    "name": "Council on Competitiveness",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/Council-on-Competitiveness-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Credo-AI-RFI-2025",
+    "name": "Credo",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Credo-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Credtent-RFI-2025",
+    "name": "Credtent",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Credtent-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Keith-Wadley-AI-RFI-2025",
+    "name": "Crew Training International, Inc.",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Keith-Wadley-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1604",
+    "name": "CrowdSmart",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1604.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1514",
+    "name": "CrowdStrike",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1514.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "CTIA-AI-RFI-2025",
+    "name": "CTIA",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/CTIA-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-4436",
+    "name": "Cunningham Concept Design",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-4436.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "DAIMLAS-AI-RFI-2025",
+    "name": "DAIMLAS - AI Ecosystem Builders",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/DAIMLAS-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "DakotaStateUniversity-AI-RFI-2025",
+    "name": "Dakota State University",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/DakotaStateUniversity-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1370",
+    "name": "Darktrace",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1370.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "DataBoiler-AI-RFI-2025",
+    "name": "Data Boiler Technologies",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/DataBoiler-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "DCC-AI-RFI-2025",
+    "name": "Data Center Coalition",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/DCC-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "DDN-AI-RFI-2025",
+    "name": "Data Direct Networks",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/DDN-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1433",
+    "name": "Data Foundation",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1433.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "DQC-AI-RFI-2025",
+    "name": "Data Quality Campaign",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/DQC-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "DS4Everyone-AI-RFI-2025",
+    "name": "Data Science 4 Everyone",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/DS4Everyone-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Data2-AI-RFI-2025",
+    "name": "Data Squared USA Inc.",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Data2-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1393",
+    "name": "Data Transfer Initiative",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1393.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1312",
+    "name": "Databricks, Inc.",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1312.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Datavant-AI-RFI-2025",
+    "name": "Datavant",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Datavant-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "DKCM-AI-RFI-2025",
+    "name": "Davidson Kempner Capital Management",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/DKCM-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Dcode-RFI-2025",
+    "name": "Dcode",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Dcode-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Decision-Zone-USA-AI-RFI-2025",
+    "name": "Decision Zone USA",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Decision-Zone-USA-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "DIA-AI-RFI-2025",
+    "name": "Defense Industry Advisors, LLC and Pryon Incorporated",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/DIA-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Dell-Technologies-RFI-2025",
+    "name": "Dell Technologies",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Dell-Technologies-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Deloitte-AI-RFI-2025",
+    "name": "Deloitte",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Deloitte-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Developers-Alliance-AI-RFI-2025",
+    "name": "Developers Alliance",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/Developers-Alliance-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "DCN-AI-RFI-2025",
+    "name": "Digital Content Next",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/DCN-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "DEC-AI-RFI-2025",
+    "name": "Digital Energy Council",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/DEC-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Nathan-Leamer-RFI-2025",
+    "name": "Digital First Project",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/Nathan-Leamer-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "DMLA-AI-RFI-2025",
+    "name": "Digital Media Licensing Association",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/DMLA-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1349",
+    "name": "DIGITALEUROPE",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1349.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Divergent-AI-RFI-2025",
+    "name": "Divergent Industries",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Divergent-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "DomelabsAI-AI-RFI-2025",
+    "name": "Domelabs AI",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/DomelabsAI-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Double-Eagle-Technologies-RFI-2025",
+    "name": "Double Eagle Technologies",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Double-Eagle-Technologies-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Dreadnode-AI-RFI-2025",
+    "name": "Dreadnode",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Dreadnode-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Duke-Energy-AI-RFI-2025",
+    "name": "Duke Energy",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Duke-Energy-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "DukeHealth-AI-RFI-2025",
+    "name": "Duke Health",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/DukeHealth-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Duke-University-RFI-2025",
+    "name": "Duke University",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/Duke-University-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Eclipse-AI-RFI-2025",
+    "name": "Eclipse",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Eclipse-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Sebastien-Laye-AI-RFI-2025",
+    "name": "Economic Singularity Institute",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/Sebastien-Laye-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "ECRI-AI-RFI-2025",
+    "name": "ECRI",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/ECRI-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "EdgeConneX-AI-RFI-2025",
+    "name": "EdgeConneX",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/EdgeConneX-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "EEI-AI-RFI-2025",
+    "name": "Edison Electric Institute",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/EEI-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Efovinity-AI-RFI-2025",
+    "name": "Efovinity",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Efovinity-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Eightfold-AI-RFI-2025",
+    "name": "Eightfold AI",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Eightfold-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Electronic-Frontier-Foundation-RFI-2025",
+    "name": "Electronic Frontier Foundation",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/Electronic-Frontier-Foundation-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Emory-University-AI-RFI-2025",
+    "name": "Emory University",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/Emory-University-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-8655",
+    "name": "Encode",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-8655.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "ESC-RFI-2025",
+    "name": "Energy Sciences Coalition",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/ESC-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Nathan-Lindfors-AI-RFI-2025",
+    "name": "Engine Advocacy",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/Nathan-Lindfors-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "ERI-AI-RFI-2025",
+    "name": "Engineering & Research International",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/ERI-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1603",
+    "name": "Engineering Biology Research Consortium",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1603.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Entertainment-Software-Association-AI-RFI-2025",
+    "name": "Entertainment Software Association",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/Entertainment-Software-Association-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "ESA-AI-RFI-2025",
+    "name": "Entomological Soceity of America",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/ESA-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Enzai-AI-RFI-2025",
+    "name": "Enzai",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Enzai-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-2587",
+    "name": "Enzai Technologies Limited",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-2587.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "EPIC-RFI-2025",
+    "name": "EPIC",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/EPIC-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Equifax-AI-RFI-2025",
+    "name": "Equifax",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Equifax-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Equinix-AI-RFI-2025",
+    "name": "Equinix",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Equinix-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-9583",
+    "name": "Equity and Access in Algorithms, Mechanisms, and Optimization",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-9583.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Ericsson-AI-RFI-2025",
+    "name": "Ericsson",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Ericsson-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "EY-US-AI-RFI-2025",
+    "name": "Ernst & Young LLP",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/EY-US-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Ethical-AI-Training-RFI-2025",
+    "name": "Ethical AI Training Organization",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/Ethical-AI-Training-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1504",
+    "name": "Ethical Web Data Collection Initiative",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1504.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "EEWDF-AI-RFI-2025",
+    "name": "Event Education and Workforce Development Federation",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/EEWDF-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Ever-Diligent-AI-RFI-2025",
+    "name": "Ever Diligent Consulting, LLC",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Ever-Diligent-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Everfox-AI-RFI-2025",
+    "name": "Everfox",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Everfox-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "FRC-AI-RFI-2025",
+    "name": "Family Research Council",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/FRC-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-7001",
+    "name": "Fast Machine Learning Collaboration and AI-Accelerated Algorithms for Data-Driven Discovery Institute",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-7001.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Fathom-AI-RFI-2025",
+    "name": "Fathom",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Fathom-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1395",
+    "name": "Federation of American Hospitals",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1395.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-3221",
+    "name": "Federation of American Scientists",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-3221.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "FASEB-AI-RFI-2025",
+    "name": "Federation of American Societies for Experimental Biology",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/FASEB-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "FerootAI-AI-RFI-2025",
+    "name": "Feroot Security Inc",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/FerootAI-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "FBA-AI-RFI-2025",
+    "name": "Fiber Broadband Association",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/FBA-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-7243",
+    "name": "Figure Eight Federal",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-7243.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "FSSCC-AI-RFI-2025",
+    "name": "Financial Services Sector Coordinating Council",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/FSSCC-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "FTA-AI-RFI-2025",
+    "name": "Financial Technology Association",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/FTA-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Flagship-Pioneering-AI-RFI-2025",
+    "name": "Flagship Pioneering",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Flagship-Pioneering-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Cyber-Florida-AI-RFI-2025",
+    "name": "Florida Center for Cybersecurity",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/Cyber-Florida-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1320",
+    "name": "Florida State University",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1320.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "For-Every-Child-RFI-2025",
+    "name": "For Every Child",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/For-Every-Child-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "ForHumanity-AI-RFI-2025",
+    "name": "ForHumanity",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/ForHumanity-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Frederick-County-AI-RFI-2025",
+    "name": "Frederick County",
+    "sector": "Non-federal government",
+    "url": "https://files.nitrd.gov/90-fr-9088/Frederick-County-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Friends-of-Cancer-Research-AI-RFI-2025",
+    "name": "Friends of Cancer Research",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/Friends-of-Cancer-Research-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Frontier-Model-Forum-AI-RFI-2025",
+    "name": "Frontier Model Forum",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/Frontier-Model-Forum-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "FLI-AI-RFI-2025",
+    "name": "Future of Life Institute",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/FLI-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "FPF-AI-RFI-2025",
+    "name": "Future of Privacy Forum",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/FPF-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "FWD.us-AI-RFI-2025",
+    "name": "FWD.us",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/FWD.us-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "GE-Vernova-AI-RFI-2025",
+    "name": "GE Vernova",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/GE-Vernova-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "GeckoRobotics-AI-RFI-2025",
+    "name": "Gecko Robotics",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/GeckoRobotics-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "GenAI-Collective-AI-RFI-2025",
+    "name": "GenAI Collective",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/GenAI-Collective-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "GCI-AI-RFI-2025",
+    "name": "General Catalyst Institute",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/GCI-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Felipe-Castro-Quiles-GENIA-AI-RFI-2025",
+    "name": "GENIA AI",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Felipe-Castro-Quiles-GENIA-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Georgia-Tech-AI-RFI-2025",
+    "name": "Georgia Institute of Technology",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/Georgia-Tech-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "GETTING-Plurality-AI-RFI-2025",
+    "name": "GETTing-Plurality network, Harvard Kennedy School of Government",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/GETTING-Plurality-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "GettyImages-AI-RFI-2025",
+    "name": "Getty Images",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/GettyImages-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "GitHub-AI-RFI-2025",
+    "name": "GitHub",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/GitHub-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "GitLab-AI-RFI-2025",
+    "name": "GitLab",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/GitLab-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "GladstoneAI-AI-RFI-2025",
+    "name": "Gladstone AI",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/GladstoneAI-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "GliaNet-AI-RFI-2025",
+    "name": "GliaNet Alliance",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/GliaNet-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1172",
+    "name": "Global Data Alliance",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1172.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "GMR-AI-RFI-2025",
+    "name": "Global Music Rights, LLC",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/GMR-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Goldilock-AI-RFI-2025",
+    "name": "Goldilock",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Goldilock-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Google-RFI-2025",
+    "name": "Google",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Google-RFI-2025.pdf",
+    "reviewed": "google"
+   },
+   {
+    "id": "AgTech-AI-RFI-2025",
+    "name": "Grand Farm Research and Education Initiative",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AgTech-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "GNYHA-AI-RFI-2025",
+    "name": "Greater New York Hospital Association",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/GNYHA-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1400",
+    "name": "Group of economic and AI experts coordinated by the NYU Stern Center for the Future of Management",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1400.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Guidehouse-AI-RFI-2025",
+    "name": "Guidehouse",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Guidehouse-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1572",
+    "name": "Gusto",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1572.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "HMH-AI-RFI-2025",
+    "name": "Hackensack Meridian Health",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/HMH-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1404",
+    "name": "HackerOne Inc.",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1404.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Hacking-Policy-Council-AI-RFI-2025",
+    "name": "Hacking Policy Council",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/Hacking-Policy-Council-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1458",
+    "name": "Hazel AI Technologies, Inc.",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1458.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Health-AI-Institute-AI-RFI-2025",
+    "name": "Health AI Institute",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/Health-AI-Institute-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "HL7-AI-RFI-2025",
+    "name": "Health Level Seven International",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/HL7-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "HIMSS-AI-RFI-2025",
+    "name": "Healthcare Information and Management Systems Society (HIMSS)",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/HIMSS-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-2521",
+    "name": "Healthcare Leadership Council",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-2521.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1533",
+    "name": "Healthcare Trust Institute",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1533.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Helion-AI-RFI-2025",
+    "name": "Helion Energy",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Helion-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Heritage-Foundation-AI-RFI-2025",
+    "name": "Heritage Foundation",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/Heritage-Foundation-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "HiddenLayer-RFI-2025",
+    "name": "HiddenLayer",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/HiddenLayer-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "HTTP-AI-RFI-2025",
+    "name": "Hispanic Tech and Telecommunications Partnership",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/HTTP-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-2696",
+    "name": "Hitachi Ltd.",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-2696.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "HIVE-AI-RFI-2025",
+    "name": "HIVE",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/HIVE-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Julie-Khani-RFI-2025",
+    "name": "Hologic",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Julie-Khani-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Homer-City-Redevel-AI-RFI-2025",
+    "name": "Homer City Redevelopment LLC",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Homer-City-Redevel-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Houghton-Mifflin-Harcourt-AI-RFI-2025",
+    "name": "Houghton Mifflin Harcourt",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Houghton-Mifflin-Harcourt-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Mark-Guiton-AI-RFI-2025",
+    "name": "HPE",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Mark-Guiton-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Hugging-Face-AI-RFI-2025",
+    "name": "Hugging Face",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Hugging-Face-AI-RFI-2025.pdf",
+    "reviewed": "hugging-face"
+   },
+   {
+    "id": "HFH-AI-RFI-2025",
+    "name": "Human Flourishing Program, Harvard University",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/HFH-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1716",
+    "name": "Hydra Host",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1716.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "IASA-AI-RFI-2025",
+    "name": "IASA",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/IASA-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Ryan-Hagemann-IBM-AI-RFI-2025",
+    "name": "IBM",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Ryan-Hagemann-IBM-AI-RFI-2025.pdf",
+    "reviewed": "ibm"
+   },
+   {
+    "id": "ICF-AI-RFI-2025",
+    "name": "ICF Incorporated",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/ICF-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1423",
+    "name": "IEEE",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1423.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "iForAI-RFI-2025",
+    "name": "iForAI",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/iForAI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Imbue-AI-RFI-2025",
+    "name": "Imbue",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Imbue-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "IMO-Health-RFI-2025",
+    "name": "IMO Health",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/IMO-Health-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "INCOMPAS-AI-RFI-2025",
+    "name": "INCOMPAS",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/INCOMPAS-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Indeed-AI-RFI-2025",
+    "name": "Indeed",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Indeed-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "ICBA-RFI-2025",
+    "name": "Independent Community Bankers of America (ICBA)",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/ICBA-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1157",
+    "name": "Independent Community Bankers of America (ICBA)",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1157.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Infineon-AI-RFI-2025",
+    "name": "Infineon Technologies Americas Corp",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Infineon-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "ISACA-RFI-2025",
+    "name": "Information Systems Audit and Control Association",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/ISACA-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-3147",
+    "name": "Information Technology Industry Council",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-3147.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Innocense-Project-AI-RFI-2025",
+    "name": "Innocence Project",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/Innocense-Project-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Innovate-Boise-AI-RFI-2025",
+    "name": "Innovate Boise",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/Innovate-Boise-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "IAPS-AI-RFI-2025",
+    "name": "Institute for AI Policy and Strategy",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/IAPS-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "IFP-AI-RFI-2025",
+    "name": "Institute for Progress",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/IFP-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "IST-AI-RFI-2025",
+    "name": "Institute for Security and Technology",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/IST-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "IIA-RFI-2025",
+    "name": "Institute of Internal Auditors",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/IIA-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Insurance-Marketing-Coalition-AI-RFI-2025",
+    "name": "Insurance Marketing Coalition",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/Insurance-Marketing-Coalition-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Integral-AI-AI-RFI-2025",
+    "name": "Integral AI",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Integral-AI-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Intel-AI-RFI-2025",
+    "name": "Intel",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Intel-AI-RFI-2025.pdf",
+    "reviewed": "intel"
+   },
+   {
+    "id": "INSA-AI-RFI-2025",
+    "name": "Intelligence and National Security Alliance",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/INSA-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1542",
+    "name": "Intelligent Transportation Society of America",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1542.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1258",
+    "name": "International Association of Privacy Professionals",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1258.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1823",
+    "name": "International Association of Scientific, Technical and Medical Publishers",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1823.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1409",
+    "name": "International Association of Venue Managers (IAVM)",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1409.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "ICLE-AI-RFI-2025",
+    "name": "International Center for Law & Economics",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/ICLE-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "INCITS-RFI-2025",
+    "name": "International Committee for Information Technology Standards (INCITS)",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/INCITS-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "IPTC-AI-RFI-2025",
+    "name": "International Press Telecommunications Council and the PLUS Coalition",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/IPTC-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-2542",
+    "name": "International Trademark Association (INTA)",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-2542.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1501",
+    "name": "Internet Infrastructure Coalition",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1501.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1995",
+    "name": "Internet Works",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1995.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Intuit-AI-RFI-2025",
+    "name": "Intuit",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Intuit-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "IAHR-AI-RFI-2025",
+    "name": "Investor Alliance for Human Rights",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/IAHR-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "IPC-AI-RFI-2025",
+    "name": "IPC",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/IPC-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "iProov-RFI-2025",
+    "name": "iProov",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/iProov-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Irepa-International-RFI-2025",
+    "name": "Irepa International",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Irepa-International-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1124",
+    "name": "ISACA",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1124.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "ISA-AI-RFI-2025",
+    "name": "IsAdvice and Consulting",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/ISA-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "JA-Analytics-AI-RFI-2025",
+    "name": "JA Analytics & Insights",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/JA-Analytics-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Jeopardizing-Justice-AI-RFI-2025",
+    "name": "Jeopardizing Justice",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/Jeopardizing-Justice-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1879",
+    "name": "Jobs for the Future",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1879.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-3303",
+    "name": "Johns Hopkins Center for Health Security",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-3303.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "JnJ-AI-RFI-2025",
+    "name": "Johnson & Johnson",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/JnJ-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "JCPES-AI-RFI-2025",
+    "name": "Joint Center for Political and Economic Studies",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/JCPES-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Joint-Commission-Enterprise-AI-RFI-2025",
+    "name": "Joint Commission Enterprise",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/Joint-Commission-Enterprise-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "JPMC-AI-RFI-2025",
+    "name": "JP Morgan Chase",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/JPMC-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "KP-AI-RFI-2025",
+    "name": "Kaiser Permanente",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/KP-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "KBR-RFI-2025",
+    "name": "KBR Services, LLC",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/KBR-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "KEEL-AI-RFI-2025",
+    "name": "KEEL",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/KEEL-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Keysight-RFI-2025",
+    "name": "Keysight Technologies",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Keysight-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Knightscope-AI-RFI-2025",
+    "name": "Knightscope",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Knightscope-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1451",
+    "name": "Knowledge Alliance",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1451.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "KEI-AI-RFI-2025",
+    "name": "Knowledge Ecology International (KEI)",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/KEI-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1262",
+    "name": "Knowledge Enterprise",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1262.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-2271",
+    "name": "Kudzu Technologies, Inc.",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-2271.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "MarkMontgomery-AI-RFI-2025",
+    "name": "KYield",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/MarkMontgomery-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1337",
+    "name": "Land Trust Alliance",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1337.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "LavaCrypt-RFI-2025",
+    "name": "LavaCrypt",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/LavaCrypt-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Adam-Hayes-AI-RFI-2025",
+    "name": "Lazarus Enterprises, Inc.",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Adam-Hayes-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1456",
+    "name": "LearnerStudio",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1456.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Lehigh-University-AI-RFI-2025",
+    "name": "Lehigh University",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/Lehigh-University-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Leo-Zhang-AI-RFI-2025",
+    "name": "Leo Zhang",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/Leo-Zhang-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Lexset-AI-RFI-2025",
+    "name": "Lexset",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Lexset-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-9592",
+    "name": "Lilly USA",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-9592.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1741",
+    "name": "LILT",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1741.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "LineVision-AI-RFI-2025",
+    "name": "LineVision",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/LineVision-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1555",
+    "name": "Liquidax Capital",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1555.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-6540",
+    "name": "LL-Squared LLC",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-6540.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-5309",
+    "name": "Loam LLC",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-5309.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "LMCO-AI-RFI-2025",
+    "name": "Lockheed Martin",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/LMCO-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "LSEG-AI-RFI-2025",
+    "name": "London Stock Exchange Group",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/LSEG-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1608",
+    "name": "Los Angeles County Business Federation",
+    "sector": "Non-federal government",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1608.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1445",
+    "name": "Los Angeles County Chief Sustainability Office",
+    "sector": "Non-federal government",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1445.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Lubrizol-AI-RFI-2025",
+    "name": "Lubrizol",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Lubrizol-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Lumen-AI-RFI-2025",
+    "name": "Lumen Tech",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Lumen-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "EnergyforAI-AI-RFI-2025",
+    "name": "Luminary Strategies",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/EnergyforAI-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "MInDS-AI-RFI-2025",
+    "name": "Machine Intelligence and Data Science Center and Advanced Scalable Computing, Extreme Networks & Data Center, Tennessee Tech",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/MInDS-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "MIRI-TGT-AI-RFI-2025",
+    "name": "Machine Intelligence Research Institute",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/MIRI-TGT-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Making-AI-Work-AI-RFI-2025",
+    "name": "Making AI Work for all Americans",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/Making-AI-Work-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "ManTech-AI-RFI-2025",
+    "name": "ManTech Advanced Systems International",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/ManTech-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Mantel-Technologies-AI-RFI-2025",
+    "name": "Mantel Technologies",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Mantel-Technologies-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "MartaAliStudios-AI-RFI-2025",
+    "name": "Marta Ali Studios",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/MartaAliStudios-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Massive-Bio-AI-RFI-2025",
+    "name": "Massive Bio",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Massive-Bio-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "MDI-AI-RFI-2025",
+    "name": "Massive Data Institute",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/MDI-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Mathematica-AI-RFI-2025",
+    "name": "Mathematica",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/Mathematica-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "MATTIQ-AI-RFI-2025",
+    "name": "MATTIQ",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/MATTIQ-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Syreeta-Mcdaniel-AI-RFI-2025",
+    "name": "McDaniel Consulting",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Syreeta-Mcdaniel-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Entertainment-AI-RFI-2025",
+    "name": "Members of America's entertainment industry",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/Entertainment-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Menlo-Microsystems-AI-RFI-2025",
+    "name": "Menlo Microsystems",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Menlo-Microsystems-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1356",
+    "name": "Messaging, Malware and Mobile Anti-Abuse Working Group (M3AAWG)",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1356.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Meta-AI-RFI-2025",
+    "name": "Meta Platforms, Inc.",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Meta-AI-RFI-2025.pdf",
+    "reviewed": "meta-platforms"
+   },
+   {
+    "id": "MetaEthicsAI-AI-RFI-2025",
+    "name": "MetaEthics AI",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/MetaEthicsAI-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Metrify-Health-AI-RFI-2025",
+    "name": "Metrify Health",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/Metrify-Health-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Harrison-Mayotte-AI-RFI-2025",
+    "name": "MetroGov Solutions, Inc.",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Harrison-Mayotte-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Microsoft-AI-RFI-2025",
+    "name": "Microsoft",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Microsoft-AI-RFI-2025.pdf",
+    "reviewed": "microsoft"
+   },
+   {
+    "id": "MEI-RFI-2025",
+    "name": "Middle East Institute",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/MEI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1329",
+    "name": "Mindset DC (Insurance Coalition)",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1329.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "MistralAI-AI-RFI-2025",
+    "name": "MistralAI",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/MistralAI-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "MIT-AI-RFI-2025",
+    "name": "MIT ad hoc group on AI governance",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/MIT-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "MIT-CSAIL-AI-RFI-2025",
+    "name": "MIT Computer Science and Artificial Engineering Lab",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/MIT-CSAIL-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Priya-Donti-AI-RFI-2025",
+    "name": "MIT Laboratory for Information and Decision Systems",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/Priya-Donti-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "MITRE-RFI-2025",
+    "name": "MITRE",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/MITRE-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "MLCommons-AI-RFI-2025",
+    "name": "MLCommons",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/MLCommons-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "METR-AI-RFI-2025",
+    "name": "Model Evaluation and Threat Research",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/METR-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Anonymous-34-RFI-2025",
+    "name": "Modern Language Association",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/Anonymous-34-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1225",
+    "name": "Modern Logic, LLC",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1225.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Modine-AI-RFI-2025",
+    "name": "Modine Manufacturing",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Modine-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "MPA-AI-RFI-2025",
+    "name": "Motion Picture Association",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/MPA-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Mount-Sinai-Health-AI-RFI-2025",
+    "name": "Mount Sinai Health System",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/Mount-Sinai-Health-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Mozilla-AI-RFI-2025",
+    "name": "Mozilla",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Mozilla-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "MMTC-AI-RFI-2025",
+    "name": "Multicultural Media, Telecom and Internet Council",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/MMTC-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-2394",
+    "name": "Musicaloft LLC",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-2394.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "MX-Technologies-RFI-2025",
+    "name": "MX Technologies",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/MX-Technologies-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "MythWorx-AI-RFI-2025",
+    "name": "MythWorx",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/MythWorx-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "NSAI-AI-RFI-2025",
+    "name": "Nashville Songwriters Association International",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/NSAI-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "NAIA-AI-RFI-2025",
+    "name": "National Artificial Intelligence Association",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/NAIA-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "NABH-RFI-2025",
+    "name": "National Association for Behavioral Healthcare",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/NABH-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "NAB-AI-RFI-2025",
+    "name": "National Association of Broadcasters",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/NAB-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "NACHC-AI-RFI-2025",
+    "name": "National Association of Community Health Centers",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/NACHC-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "NACo-AI-RFI-2025",
+    "name": "National Association of Counties",
+    "sector": "Non-federal government",
+    "url": "https://files.nitrd.gov/90-fr-9088/NACo-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "NAM-AI-RFI-2025",
+    "name": "National Association of Manufacturers",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/NAM-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "NAMIC-RFI-2025",
+    "name": "National Association of Mutual Insurance Companies",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/NAMIC-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "NAW-AI-RFI-2025",
+    "name": "National Association of Wholesaler-Distributors",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/NAW-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Natcast-AI-RFI-2025",
+    "name": "National Center for the Advancement of Semiconductor Technology",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/Natcast-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Natcast-2-AI-RFI-2025",
+    "name": "National Center for the Advancement of Semiconductor Technology",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/Natcast-2-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "NCQA-AI-RFI-2025",
+    "name": "National Committee for Quality Assurance",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/NCQA-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "NCSL-AI-RFI-2025",
+    "name": "National Conference of State Legislatures (NCSL)",
+    "sector": "Non-federal government",
+    "url": "https://files.nitrd.gov/90-fr-9088/NCSL-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "NARF-AI-RFI-2025",
+    "name": "National Congress of American Indians",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/NARF-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1772",
+    "name": "National Congress of American Indians",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1772.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "NCAI-AI-RFI-2025",
+    "name": "National Congress of American Indians",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/NCAI-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "NCLC-AI-RFI-2025",
+    "name": "National Consumer Law Center",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/NCLC-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Colin-Brehm-RFI-2025",
+    "name": "National Court Reporters Association",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/Colin-Brehm-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "NDIA-AI-RFI-2025",
+    "name": "National Defense Industry Association",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/NDIA-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "NEA-AI-RFI-2025",
+    "name": "National Education Association",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/NEA-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "NEMA-AI-RFI-2025",
+    "name": "National Electrical Manufacturers Association",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/NEMA-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "NELP-AI-RFI-2025",
+    "name": "National Employment Law Project",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/NELP-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "NFHA-AI-RFI-2025",
+    "name": "National Fair Housing Alliance",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/NFHA-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "NFTC-AI-RFI-2025",
+    "name": "National Foreign Trade Council",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/NFTC-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "NLC-AI-RFI-2025",
+    "name": "National League of Cities",
+    "sector": "Non-federal government",
+    "url": "https://files.nitrd.gov/90-fr-9088/NLC-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "NMHC-AI-RFI-2025",
+    "name": "National Multifamily Housing Council (NMHC), National Apartment Association (NAA) and Real Estate Technology and Transformation Center",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/NMHC-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "NPRC-AI-RFI-2025",
+    "name": "National Payroll Reporting Consortium",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/NPRC-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "NRF-AI-RFI-2025",
+    "name": "National Retail Federation",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/NRF-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "NSBA-AI-RFI-2025",
+    "name": "National Small Business Association",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/NSBA-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "National-Taxpayers-Union-Foundation-AI-RFI-2025",
+    "name": "National Taxpayers Union Foundation",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/National-Taxpayers-Union-Foundation-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "NVCA-AI-RFI-2025",
+    "name": "National Venture Capital Association",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/NVCA-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Natural-Intelligence-Systems-AI-RFI-2025",
+    "name": "Natural Intelligence Systems",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Natural-Intelligence-Systems-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "NCTA-AI-RFI-2025",
+    "name": "NCTA - The Internet and Television Association",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/NCTA-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "NetChoice-AI-RFI-2025",
+    "name": "NetChoice",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/NetChoice-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "NewAmerica-AI-RFI-2025",
+    "name": "New America",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/NewAmerica-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "New-York-State-AI-RFI-2025",
+    "name": "New York State",
+    "sector": "Non-federal government",
+    "url": "https://files.nitrd.gov/90-fr-9088/New-York-State-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "NewDEAL-Forum-AI-RFI-2025",
+    "name": "NewDEAL Forum",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/NewDEAL-Forum-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "News-Corporation-AI-RFI-2025",
+    "name": "News Corporation",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/News-Corporation-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "NewsMediaAlliance-AI-RFI-2025",
+    "name": "News Media Alliance",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/NewsMediaAlliance-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "NGE-AI-RFI-2025",
+    "name": "NextGen Energy Partners",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/NGE-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Nielsen-AI-RFI-2025",
+    "name": "Nielsen",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Nielsen-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "NJEdge-AI-RFI-2025",
+    "name": "NJEdge",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/NJEdge-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Noble-Research-AI-RFI-2025",
+    "name": "NobleReach Foundation",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/Noble-Research-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Noema-Research-RFI-2025",
+    "name": "Noema Research",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/Noema-Research-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1138",
+    "name": "Noema Research",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1138.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "NDUS-AI-RFI-2025",
+    "name": "North Dakota University System",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/NDUS-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "NVTC-AI-RFI-2025",
+    "name": "Northern Virginia Technology Council",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/NVTC-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Athena-AI-RFI-2025",
+    "name": "NSF AI Institute for Edge Computing",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/Athena-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "OSU-AI-RFI-2025",
+    "name": "NSF AI-EDGE (AI Institute)",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/OSU-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1492",
+    "name": "NSF AI2ES",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1492.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Sandra-Gesing-AI-RFI-2025",
+    "name": "NSF Center of Excellence to Extend Access, Expand the Community, and Exemplify Good Practices for CI Through Science Gateways",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/Sandra-Gesing-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "ID4-AI-RFI-2025",
+    "name": "NSF Institute for Data-Driven Dynamical Design",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/ID4-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "TRAILS-AI-RFI-2025",
+    "name": "NSF Trustworthy AI in Law and Society AI Institute",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/TRAILS-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "CosmicAI-AI-RFI-2025",
+    "name": "NSF-Simons AI Institute for Cosmic Origins",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/CosmicAI-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "NTI-Bio-RFI-2025",
+    "name": "NTI Bio",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/NTI-Bio-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1430",
+    "name": "Nuclear Energy Institute",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1430.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-7749",
+    "name": "Numobility LLC",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-7749.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "NYU-AI-RFI-2025",
+    "name": "NYU",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/NYU-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "ORF-AI-RFI-2025",
+    "name": "Observer Research Foundation",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/ORF-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "OCHIN-AI-RFI-2025",
+    "name": "OCHIN",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/OCHIN-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1887",
+    "name": "OHSU",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1887.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Oklo-AI-RFI-2025",
+    "name": "Oklo",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Oklo-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "OODA-RFI-2025",
+    "name": "OODA",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/OODA-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "OMI-AI-RFI-2025",
+    "name": "Open Markets Institute",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/OMI-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "OSI-AI-RFI-2025",
+    "name": "Open Source Initiative",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/OSI-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "OpenSSF-AI-RFI-2025",
+    "name": "Open Source Security Foundation",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/OpenSSF-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "OpenAI-RFI-2025",
+    "name": "OpenAI",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/OpenAI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-6390",
+    "name": "OpenMined Foundation",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-6390.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "OpenPolicy-AI-RFI-2025",
+    "name": "OpenPolicy",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/OpenPolicy-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "OxfordMartin-AI-RFI-2025",
+    "name": "Oxford Martin AI Governance Initiative",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/OxfordMartin-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Nate-Favini-AI-RFI-2025",
+    "name": "Pair Team",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Nate-Favini-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Paladin-AI-RFI-2025",
+    "name": "Paladin Capital Group",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Paladin-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Palantir-AI-RFI-2025",
+    "name": "Palantir Technologies",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Palantir-AI-RFI-2025.pdf",
+    "reviewed": "palantir"
+   },
+   {
+    "id": "Palo-Alto-Networks-AI-RFI-2025",
+    "name": "Palo Alto Networks",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Palo-Alto-Networks-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Paragon-AI-RFI-2025",
+    "name": "Paragon Health Institute",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/Paragon-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Partnershipforaiinfrastructure-AI-RFI-2025",
+    "name": "Partnership for AI Infrastructure",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/Partnershipforaiinfrastructure-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Partnership-for-Public-Service-RFI-2025",
+    "name": "Partnership for Public Service",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/Partnership-for-Public-Service-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Pathway-For-Patient-Health-AI-RFI-2025",
+    "name": "Pathway For Patient Health",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/Pathway-For-Patient-Health-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1495",
+    "name": "PauseAI NYC",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1495.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-3555",
+    "name": "PauseAI US",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-3555.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1460",
+    "name": "Payments Leadership Council",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1460.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "PepsiCo-AI-RFI-2025",
+    "name": "PepsiCo",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/PepsiCo-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Permion-Inc-AI-RFI-2025",
+    "name": "Permion Inc",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Permion-Inc-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "PMC-AI-RFI-2025",
+    "name": "Personalized Medicine Coalition",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/PMC-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Nathan-Favini-AI-RFI-2025",
+    "name": "Pharmaceutical Research and Manufacturers of America",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/Nathan-Favini-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1389",
+    "name": "Pindrop Security, Inc.",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1389.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Planet-Labs-AI-RFI-2025",
+    "name": "Planet Labs",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Planet-Labs-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Operational-Earthquake-Forecasting-AI-RFI-2025",
+    "name": "PRECURSOR SPC",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Operational-Earthquake-Forecasting-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Premier-AI-RFI-2025",
+    "name": "Premier, Inc.",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Premier-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "PrivaSapien-AI-RFI-2025",
+    "name": "Privasapien Technologies Private Limited",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/PrivaSapien-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "PSC-AI-RFI-2025",
+    "name": "Professional Services Council",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/PSC-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-2700",
+    "name": "Project Management Institute (PMI)",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-2700.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1672",
+    "name": "Proof.com",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1672.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Protect-AI-AI-RFI-2025",
+    "name": "Protect AI",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Protect-AI-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "NRP-AIRE-RFI-2025",
+    "name": "Prototype NRP",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/NRP-AIRE-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-8591",
+    "name": "Public AI Network",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-8591.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-9401",
+    "name": "Public Knowledge",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-9401.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Purdue-University-AI-RFI-2025",
+    "name": "Purdue University",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/Purdue-University-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "PWC-AI-RFI-2025",
+    "name": "PWC",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/PWC-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Qualcomm-AI-RFI-2025",
+    "name": "Qualcomm",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Qualcomm-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Quantum-Connect-AI-AI-RFI-2025",
+    "name": "Quantum Connect AI",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Quantum-Connect-AI-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "QinAI-AI-RFI-2025",
+    "name": "Queer in AI",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/QinAI-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-4767",
+    "name": "Queuethulu Games LLC",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-4767.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "R-Street-Institute-AI-RFI-2025",
+    "name": "R Street Institute's Cybersecurity and Emerging Threats Team",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/R-Street-Institute-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Brooke-Motta-AI-RFI-2025",
+    "name": "RAD Security",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Brooke-Motta-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "RSNA-AI-RFI-2025",
+    "name": "Radiological Society of North America",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/RSNA-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "RAND-RFI-2025",
+    "name": "RAND",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/RAND-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Michael-Sanchez-RFI-2025",
+    "name": "Raptive, Inc.",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Michael-Sanchez-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Reason-Foundation-AI-RFI-2025",
+    "name": "Reason Foundation",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/Reason-Foundation-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Recogni-AI-RFI-2025",
+    "name": "Recogni, Inc.",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Recogni-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Red-Hat-RFI-2025",
+    "name": "Red Hat, Inc.",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Red-Hat-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Reexpress-AI-RFI-2025",
+    "name": "Reexpress AI",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Reexpress-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1500",
+    "name": "RERC",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1500.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Responsible-Innovation-Labs-AI-RFI-2025",
+    "name": "Responsible Innovation Labs",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Responsible-Innovation-Labs-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "RikkaLaw-AI-RFI-2025",
+    "name": "Rikka Law PLLC",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/RikkaLaw-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-7811",
+    "name": "Rise Up Animation",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-7811.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Ronawk-AI-RFI-2025",
+    "name": "Ronawk",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Ronawk-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-7539",
+    "name": "Roots Automation",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-7539.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1313",
+    "name": "Rutgers University",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1313.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1380",
+    "name": "S&P Global",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1380.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1348",
+    "name": "SAFE Center for Grid Security",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1348.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-6972",
+    "name": "Safeway",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-6972.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "SAIC-AI-RFI-2025",
+    "name": "SAIC",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/SAIC-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1557",
+    "name": "Salesforce",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1557.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "SambaNova-AI-RFI-2025",
+    "name": "SambaNova Systems",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/SambaNova-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "SDSC-AI-RFI-2025",
+    "name": "San Diego Supercomputing Center/UC San Diego",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/SDSC-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-2329",
+    "name": "SandboxAQ",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-2329.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1399",
+    "name": "SAS Institute Inc.",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1399.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-2110",
+    "name": "Save Our Standards",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-2110.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1988",
+    "name": "Scale AI",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1988.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Schneider-Electric-AI-RFI-2025",
+    "name": "Schneider Electric",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Schneider-Electric-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Robert-Serabin-AI-RFI-2025",
+    "name": "SCORE-NYC",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/Robert-Serabin-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-9289",
+    "name": "Scott County, Minnesota",
+    "sector": "Non-federal government",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-9289.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "SAG-AFTRA-AI-RFI-2025",
+    "name": "Screen Actors Guild - American Federation of Television and Radio Artists",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/SAG-AFTRA-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1512",
+    "name": "Secure AI Future",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1512.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "SecureBio-AI-RFI-2025",
+    "name": "SecureBio",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/SecureBio-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "SIA-AI-RFI-2025",
+    "name": "Security Industry Association",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/SIA-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1470",
+    "name": "SeedAI",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1470.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "SEMI-AI-RFI-2025",
+    "name": "SEMI",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/SEMI-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "SemiAnalysis-AI-RFI-2025",
+    "name": "SemiAnalysis LLC",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/SemiAnalysis-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1494",
+    "name": "Semiconductor Industry Association (SIA)",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1494.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "ServiceNow-AI-RFI-2025",
+    "name": "ServiceNow",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/ServiceNow-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "shiftIQ-AI-RFI-2025",
+    "name": "ShiftIQ.AI",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/shiftIQ-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1493",
+    "name": "SHRM",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1493.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-5914",
+    "name": "Shyco",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-5914.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Siemens-AI-RFI-2025",
+    "name": "Siemens USA",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Siemens-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1182",
+    "name": "SIFMA",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1182.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Silicon-Valley-Leadership-Group-AI-RFI-2025",
+    "name": "Silicon Valley Leadership Group",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/Silicon-Valley-Leadership-Group-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "SBECouncil-AI-RFI-2025",
+    "name": "Small Business & Entrepreneurship Council",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/SBECouncil-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Snorkel-AI-RFI-2025",
+    "name": "Snorkel AI",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Snorkel-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Snowflake-AI-RFI-2025",
+    "name": "Snowflake",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Snowflake-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "SIAM-AI-RFI-2025",
+    "name": "Society for Industrial and Applied Mathematics",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/SIAM-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "SIOP-AI-RFI-2025",
+    "name": "Society for Industrial and Organizational Psychology",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/SIOP-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "SCCT-AI-RFI-2025",
+    "name": "Society of Cardiovascular Computed Tomography",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/SCCT-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "SIIA-AI-RFI-2025",
+    "name": "Software & Information Industry Association",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/SIIA-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-2163",
+    "name": "Solar Energy Industries Association",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-2163.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "SEIA-AI-RFI-2025",
+    "name": "Solar Energy Industries Association (SEIA)",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/SEIA-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1581",
+    "name": "Songwriters Guild of America, the Society of Composers & Lyricists, and the US Members of Music Creators North America",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1581.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "South-Dakota-State-Uni-AI-RFI-2025",
+    "name": "South Dakota State University",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/South-Dakota-State-Uni-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1497",
+    "name": "South Dakota State University",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1497.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "SCSP-AI-RFI-2025",
+    "name": "Special Competitive Studies Project",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/SCSP-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Stampy-AI-RFI-2025",
+    "name": "Stampy",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Stampy-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-7342",
+    "name": "Stanford CRFM, Stanford RegLab, and Stanford HAI",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-7342.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Starburst-RFI-2025",
+    "name": "Starburst",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Starburst-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "SETDA-AI-RFI-2025",
+    "name": "State Educational Technology Directors Association",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/SETDA-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Stone-Labs-RFI-2025",
+    "name": "Stone Labs",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Stone-Labs-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1444",
+    "name": "Stop AI",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1444.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Structure3-Creative-AI-RFI-2025",
+    "name": "Structure 3 Creative, LLC",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Structure3-Creative-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "SuperThinks-AI-RFI-2025",
+    "name": "SuperThinks",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/SuperThinks-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "FlexHEG-AI-RFI-2025",
+    "name": "Survival and Flourishing .Com, PBC",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/FlexHEG-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Sven-Cattell-AI-RFI-2025",
+    "name": "Sven Cattell",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Sven-Cattell-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Anonymous10-AI-RFI-2025",
+    "name": "Synergist Technology, LLC",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Anonymous10-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1889",
+    "name": "Syntonym",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1889.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-0893",
+    "name": "Sysfleet Consulting LLC",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-0893.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1220",
+    "name": "Tabore Info Tech Inc",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1220.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1486",
+    "name": "Taxpayers Protection Alliance",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1486.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Team-Pennsylvania-RFI-2025",
+    "name": "Team Pennsylvania",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/Team-Pennsylvania-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Tech-Policy-Institute-Cornell-Univeristy-RFI-2025",
+    "name": "Tech Policy Institute Cornell University",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/Tech-Policy-Institute-Cornell-University-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "TechFreedom-AI-RFI-2025",
+    "name": "TechFreedom",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/TechFreedom-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "TechNet-RFI-2025",
+    "name": "TechNet",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/TechNet-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1414",
+    "name": "Technology Policy Institute",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1414.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "TPI-AI-RFI-2025",
+    "name": "Technology Policy Institute",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/TPI-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1387",
+    "name": "Telecommunications Industry Association (TIA)",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1387.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "TERA-AI-RFI-2025",
+    "name": "TERA-print, LLC",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/TERA-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1696",
+    "name": "TeraDact Holdings Inc",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1696.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-2896",
+    "name": "The AI Trust Council",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-2896.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1706",
+    "name": "The AI Trust Foundation for Beneficial AI",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1706.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1412",
+    "name": "The American Counseling Association",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1412.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "CNA-AI-RFI-2025",
+    "name": "The CNA Corporation",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/CNA-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1411",
+    "name": "The College Investor LLC",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1411.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "FFS-AI-RFI-2025",
+    "name": "The Future of Free Speech, Vanderbilt",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/FFS-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "The-Future-Society-AI-RFI-2025",
+    "name": "The Future Society",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/The-Future-Society-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "GDA-AI-RFI-2025",
+    "name": "The Global Data Alliance (GDA)",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/GDA-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1256",
+    "name": "The Greenlining Institute",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1256.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "HIA-AI-RFI-2025",
+    "name": "The Health Innovation Alliance (HIA)",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/HIA-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "HTIA-AI-RFI-2025",
+    "name": "The High Tech Inventors Alliance (HTIA)",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/HTIA-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "HFES-RFI-2025",
+    "name": "The Human Factors and Ergonomics Society",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/HFES-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1417",
+    "name": "The Institute for Family Studies",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1417.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1396",
+    "name": "The Joint Commission",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1396.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Rice-Ken-Kennedy-AI-RFI-2025",
+    "name": "The Ken Kennedy Institute/Rice University",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/Rice-Ken-Kennedy-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1351",
+    "name": "The Leadership Conference on Civil and Human Rights",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1351.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "SIFMA-RFI-2025",
+    "name": "The Securities Institute and Financial Markets Association",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/SIFMA-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Spring-Group-AI-RFI-2025",
+    "name": "The SPRING Group",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/Spring-Group-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Thorn-AI-RFI-2025",
+    "name": "Thorn",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/Thorn-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "ThoughtLinks-AI-RFI-2025",
+    "name": "ThoughtLinks",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/ThoughtLinks-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Tomorrow-Companies-RFI-2025",
+    "name": "Tomorrow Companies Inc.",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Tomorrow-Companies-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-2189",
+    "name": "TourScanner",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-2189.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "TMAA-AI-RFI-2025",
+    "name": "Transformer Manufacturing Association of America",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/TMAA-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Transluce-AI-RFI-2025",
+    "name": "Transluce",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Transluce-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "TransparencyCoalition-AI-RFI-2025",
+    "name": "Transparency Coalition",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/TransparencyCoalition-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Travel-Lemming-AI-RFI-2025",
+    "name": "Travel Lemming",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Travel-Lemming-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-5611",
+    "name": "Trickster Media",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-5611.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "TRM-RFI-2025",
+    "name": "TRM Labs",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/TRM-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "True-Ventures-AI-RFI-2025",
+    "name": "True Ventures",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/True-Ventures-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Truepic-RFI-2025",
+    "name": "Truepic",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Truepic-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "TIERRA-AI-RFI-2025",
+    "name": "Trust, Innovation, and Ethics Research for Responsible AI, University of Michigan",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/TIERRA-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Trustible-RFI-2025",
+    "name": "Trustible",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Trustible-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Twilio-AI-RFI-2025",
+    "name": "Twilio",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Twilio-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Karin-Jenson-AI-RFI-2025",
+    "name": "Two Rivers AI Consulting",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Karin-Jenson-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1719",
+    "name": "Uber Technologies, Inc.",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1719.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "UCSDH-UCSFH-AI-RFI-2025",
+    "name": "UC San Diego Heath/UC San Francisco Health",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/UCSDH-UCSFH-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "UL-Solutions-AI-RFI-2025",
+    "name": "UL Solutions",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/UL-Solutions-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Ultrapass-AI-RFI-2025",
+    "name": "Ultrapass",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Ultrapass-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "UHG-AI-RFI-2025",
+    "name": "United Health Group",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/UHG-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "University-at-Albany-AI-RFI-2025",
+    "name": "University at Albany",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/University-at-Albany-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "University-of-Alabama-RFI-2025",
+    "name": "University of Alabama",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/University-of-Alabama-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "University-of-Buffalo-AI-RFI-2025",
+    "name": "University of Buffalo",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/University-of-Buffalo-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Sarkis-Daglian-AI-RFI-2025",
+    "name": "University of California, Irvine",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/Sarkis-Daglian-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "UCI-HSSOE-AI-RFI-2025",
+    "name": "University of California, Irvine School of Engineering",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/UCI-HSSOE-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "University-of-Cincinnati-AI-RFI-2025",
+    "name": "University of Cincinnati",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/University-of-Cincinnati-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "University-of-Illinois-Urbana-Champaign-AI-RFI-2025",
+    "name": "University of Illinois Urbana Champaign",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/University-of-Illinois-Urbana-Champaign-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "UIC-AI-RFI-2025",
+    "name": "University of Illinois, Chicago",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/UIC-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "University-of-Notre-Dame-AI-RFI-2025",
+    "name": "University of Notre Dame",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/University-of-Notre-Dame-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "David-Ebert-AI-RFI-2025",
+    "name": "University of Oklahoma",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/David-Ebert-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "UniversityofRochester-AI-RFI-2025",
+    "name": "University of Rochester",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/UniversityofRochester-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "University-of-Vermont-AI-RFI-2025",
+    "name": "University of Vermont",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/University-of-Vermont-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1322",
+    "name": "University of Virginia",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1322.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1477",
+    "name": "University of Wyoming",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1477.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "US-Chamber-of-Commerce-AI-RFI-2025",
+    "name": "US Chamber of Commerce",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/US-Chamber-of-Commerce-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1362",
+    "name": "USTelecom",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1362.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AIPolicyStateUtah-AI-RFI-2025",
+    "name": "Utah Department of Commerce",
+    "sector": "Non-federal government",
+    "url": "https://files.nitrd.gov/90-fr-9088/AIPolicyStateUtah-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1717",
+    "name": "Utah Responsible AI Community Consortium",
+    "sector": "Non-federal government",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1717.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Utilidata-AI-RFI-2025",
+    "name": "Utilidata",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Utilidata-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "UVA-RFI-2025",
+    "name": "UVA",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/UVA-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "VAIL-RFI-2025",
+    "name": "VAIL, Inc.",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/VAIL-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Padma-Raghavan-AI-RFI-2025",
+    "name": "Vanderbilt University",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/Padma-Raghavan-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Vanta-AI-RFI-2025",
+    "name": "Vanta",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Vanta-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Vantage-AI-RFI-2025",
+    "name": "Vantage Data Centers",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Vantage-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "VAST-AI-RFI-2025",
+    "name": "VAST Federal",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/VAST-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "VEIR-AI-RFI-2025",
+    "name": "VEIR",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/VEIR-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1384",
+    "name": "Velatura Public Benefit Corporation",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1384.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Verance-AI-RFI-2025",
+    "name": "Verance Corporation",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Verance-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Veriten-AI-RFI-2025",
+    "name": "Veriten",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Veriten-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Verizon-AI-RFI-2025",
+    "name": "Verizon",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Verizon-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Vermillio-AI-RFI-2025",
+    "name": "Vermillio",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Vermillio-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Jesse-Hamel-AI-RFI-2025",
+    "name": "VICTUS Technologies, Inc.",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Jesse-Hamel-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Vistra-AI-RFI-2025",
+    "name": "Vistra Corp.",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Vistra-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Volvo-Group-AI-RFI-2025",
+    "name": "Volvo Group",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Volvo-Group-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "WWICS-AI-RFI-2025",
+    "name": "Wahba Institute for Strategic Competition",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/WWICS-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1698",
+    "name": "WalletHub",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1698.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Washington-State-University-AI-RFI-2025",
+    "name": "Washington State University",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/Washington-State-University-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Whiterabbit-AI-RFI-2025",
+    "name": "Whiterabbit.ai",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Whiterabbit-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "WhitworthKee-AI-RFI-2025",
+    "name": "WhitworthKee Consulting",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/WhitworthKee-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Wichita-State-University-AI-RFI-2025",
+    "name": "Wichita State University",
+    "sector": "Academia",
+    "url": "https://files.nitrd.gov/90-fr-9088/Wichita-State-University-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "WindBorne-AI-RFI-2025",
+    "name": "Windborne Systems",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/WindBorne-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Wired-Real-Estate-Group-AI-RFI-2025",
+    "name": "Wired Real Estate Group",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Wired-Real-Estate-Group-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-2325",
+    "name": "Wireless Infrastructure Association (WIA)",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-2325.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "AI-RFI-2025-1561",
+    "name": "Wiz, Inc.",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1561.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "WaltersKluwer-AI-RFI-2025",
+    "name": "Wolters Kluwer",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/WaltersKluwer-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Workday-RFI-2025",
+    "name": "Workday",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Workday-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Workforce-AI-AI-RFI-2025",
+    "name": "Workforce AI",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Workforce-AI-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "WATT-AMP-AI-RFI-2025",
+    "name": "Working for Advanced Transmission Technologies (WATT) and Advancing Modern Powerlines (AMP) Coalitions",
+    "sector": "Industry/professional/scientific association",
+    "url": "https://files.nitrd.gov/90-fr-9088/WATT-AMP-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "World-Privacy-Forum-AI-RFI-2025",
+    "name": "World Privacy Forum",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/World-Privacy-Forum-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "YRCI-AI-RFI-2025",
+    "name": "Your Recruiting Company Inc.",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/YRCI-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Zayo-Group-AI-RFI-2025",
+    "name": "Zayo Group",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Zayo-Group-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "ZealStrat-AI-RFI-2025",
+    "name": "ZealStrat",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/ZealStrat-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Zillow-AI-RFI-2025",
+    "name": "Zillow",
+    "sector": "Private sector",
+    "url": "https://files.nitrd.gov/90-fr-9088/Zillow-AI-RFI-2025.pdf",
+    "reviewed": null
+   },
+   {
+    "id": "Æthos-Foundation-AI-RFI-2025",
+    "name": "Æthos Foundation",
+    "sector": "Non-profit",
+    "url": "https://files.nitrd.gov/90-fr-9088/Ethos-Foundation-AI-RFI-2025.pdf",
+    "reviewed": null
+   }
+  ]
+ },
+ "meetings": {
+  "source": {
+   "url": "https://www.reginfo.gov/public/do/eom12866SearchResults?pubId=&rin=0694-AJ90&viewRule=true",
+   "sha256": "2e2dad258464270ea99e0548072d573b71cd18c30cefcc1e97977682bb11b544",
+   "bytes": 55047,
+   "etag": null,
+   "modified": null,
+   "checkedAt": "2026-12-27",
+   "retrievedAt": "2026-12-27",
+   "contentType": "text/html;charset=UTF-8"
+  },
+  "rin": "0694-AJ90",
+  "records": [
+   {
+    "id": "989323",
+    "date": "2025-06-12",
+    "agency": "0694-DOC/BIS",
+    "title": "Rescinding: Framework for Artificial Intelligence Diffusion",
+    "stage": "Final Rule Stage",
+    "status": "No Show",
+    "requester": "lance raikoglo",
+    "client": "",
+    "materials": [],
+    "url": "https://www.reginfo.gov/public/do/viewEO12866Meeting?viewRule=true&rin=0694-AJ90&meetingId=989323&acronym=0694-DOC/BIS",
+    "sha256": "6e9cffbd28ab1894fe44e51df0cdb471a635d755e9d3e91fdcc26ae66a39ee3f"
+   },
+   {
+    "id": "944023",
+    "date": "2025-05-14",
+    "agency": "0694-DOC/BIS",
+    "title": "Rescinding: Framework for Artificial Intelligence Diffusion",
+    "stage": "Final Rule Stage",
+    "status": "Completed",
+    "requester": "Mario Loyola",
+    "client": "",
+    "materials": [],
+    "url": "https://www.reginfo.gov/public/do/viewEO12866Meeting?viewRule=true&rin=0694-AJ90&meetingId=944023&acronym=0694-DOC/BIS",
+    "sha256": "c8a4461b8e8eeba8bb24ffe271db184208a19c3d4db16a4b8691d8d45be84e94"
+   },
+   {
+    "id": "813873",
+    "date": "2025-01-07",
+    "agency": "0694-DOC/BIS",
+    "title": "Export Control Framework for Artificial Intelligence Diffusion",
+    "stage": "Interim Final Rule Stage",
+    "status": "Completed",
+    "requester": "Tiber Creek Group",
+    "client": "Nvidia",
+    "materials": [
+     "https://www.reginfo.gov/public/do/eoDownloadDocument?pubId=&eodoc=true&documentID=778342",
+     "https://www.reginfo.gov/public/do/eoDownloadDocument?pubId=&eodoc=true&documentID=778343",
+     "https://www.reginfo.gov/public/do/eoDownloadDocument?pubId=&eodoc=true&documentID=778344",
+     "https://www.reginfo.gov/public/do/eoDownloadDocument?pubId=&eodoc=true&documentID=778345",
+     "https://www.reginfo.gov/public/do/eoDownloadDocument?pubId=&eodoc=true&documentID=778346"
+    ],
+    "url": "https://www.reginfo.gov/public/do/viewEO12866Meeting?viewRule=true&rin=0694-AJ90&meetingId=813873&acronym=0694-DOC/BIS",
+    "sha256": "842807ae3c5c07a48b1e5c31da129e54d857c12016e5ad2df9e9adbc47822669"
+   },
+   {
+    "id": "786373",
+    "date": "2024-12-20",
+    "agency": "0694-DOC/BIS",
+    "title": "Export Control Framework for Artificial Intelligence Diffusion",
+    "stage": "Interim Final Rule Stage",
+    "status": "Completed",
+    "requester": "Information Technology Industry Council (ITI)",
+    "client": "",
+    "materials": [],
+    "url": "https://www.reginfo.gov/public/do/viewEO12866Meeting?viewRule=true&rin=0694-AJ90&meetingId=786373&acronym=0694-DOC/BIS",
+    "sha256": "0fc53a3d8561d21d32fe4f36d57b0e5b084bbd2299d050574446010ba84b3f9b"
+   }
+  ]
+ },
+ "comments": {
+  "status": "key required",
+  "dockets": {
+   "FDA-2026-N-15491": [
+    "2026-26039"
+   ],
+   "FDA-2026-N-12384": [
+    "2026-22593"
+   ],
+   "USCG-2026-0374": [
+    "2026-21723"
+   ],
+   "FDA-2026-N-9907": [
+    "2026-18612"
+   ],
+   "FDA-2026-N-6535": [
+    "2026-12166"
+   ],
+   "FDA-2026-N-4390": [
+    "2026-10602",
+    "2026-08281"
+   ],
+   "ED-2025-OS-0118": [
+    "2026-07087",
+    "2025-13650"
+   ],
+   "FDA-2025-N-2338": [
+    "2025-17651"
+   ],
+   "FDA-2024-D-4488": [
+    "2024-31543"
+   ],
+   "FDA-2024-D-4689": [
+    "2024-31542"
+   ]
+  },
+  "records": [],
+  "checkedAt": null
+ },
+ "grants": {
+  "source": {
+   "url": "https://www.gatesfoundation.org/wp-json/gfo/v1/grants-report",
+   "sha256": "5fc4ada8e8f1b258c7ce444c9db9ec2d05953672541eb523f4b6c94ddb7403ff",
+   "bytes": 13151951,
+   "etag": null,
+   "modified": "Tue, 15 Dec 2026 17:30:26 GMT",
+   "checkedAt": "2026-12-27",
+   "retrievedAt": "2026-12-27",
+   "contentType": "text/csv; charset=UTF-8"
+  },
+  "edition": "Updated 15 December, 2026",
+  "examined": 42864,
+  "pending": 0,
+  "records": [
+   "INV-093914",
+   "INV-056849",
+   "INV-009928",
+   "OPP1129712"
+  ]
+ },
+ "california": {
+  "source": {
+   "url": "https://www.sos.ca.gov/campaign-lobbying/helpful-resources/raw-data-campaign-finance-and-lobbying-activity",
+   "sha256": "019daee6c27d731918088985338fdd6261934b6542ac0475a7d6a096281d29a4",
+   "bytes": 30936,
+   "etag": null,
+   "modified": null,
+   "checkedAt": "2026-12-27",
+   "retrievedAt": "2026-12-27",
+   "contentType": "text/html; charset=UTF-8"
+  },
+  "export": "https://campaignfinance.cdn.sos.ca.gov/dbwebexport.zip",
+  "bills": {
+   "url": "https://downloads.leginfo.legislature.ca.gov/",
+   "sha256": "9f21dee92dec244c39e9deedcb01b4627037530929a7206fd3eaa452b84ecfed",
+   "bytes": 8735,
+   "etag": null,
+   "modified": null,
+   "checkedAt": "2026-12-27",
+   "retrievedAt": "2026-12-27",
+   "contentType": "text/html;charset=ISO-8859-1"
+  },
+  "sessions": [
+   "pubinfo_1989.zip",
+   "pubinfo_1991.zip",
+   "pubinfo_1993.zip",
+   "pubinfo_1995.zip",
+   "pubinfo_1997.zip",
+   "pubinfo_1999.zip",
+   "pubinfo_2001.zip",
+   "pubinfo_2003.zip",
+   "pubinfo_2005.zip",
+   "pubinfo_2007.zip",
+   "pubinfo_2009.zip",
+   "pubinfo_2011.zip",
+   "pubinfo_2013.zip",
+   "pubinfo_2015.zip",
+   "pubinfo_2017.zip",
+   "pubinfo_2019.zip",
+   "pubinfo_2021.zip",
+   "pubinfo_2023.zip",
+   "pubinfo_2025.zip",
+   "pubinfo_2027.zip"
+  ],
+  "tables": [
+   {
+    "table": "CVR2_LOBBY_DISCLOSURE",
+    "sha256": "69540d4dec8672c8426ff49ef2c09b000de5c9fbb4017cedb1c010e9c419f874",
+    "columns": "073debfa0583d26d88958634c45c6ba163e3c2b243512efa513caadb2660ea76",
+    "lines": 209928
+   },
+   {
+    "table": "LOBBYING_CHG_LOG",
+    "sha256": "75df7bbae9107d4d744770b7c545010e7b91e5d32b2be3f103b97c4df96c9456",
+    "columns": "37c2f595c37b3e0bd3577d0a15fd514123b3724d2fdf1c9f10c7fa23b27adfaf",
+    "lines": 86430
+   },
+   {
+    "table": "LOBBY_AMENDMENTS",
+    "sha256": "bdd5a11528f556433e442ef269a86ef9f8d6a52c81b99b6572c1263244775a8b",
+    "columns": "a2872a37ceab8a1d7b32781aa14424d6cd3be6793b40daa33f32057d99d1b31f",
+    "lines": 25659
+   }
+  ],
+  "billDelta": {
+   "url": "https://downloads.leginfo.legislature.ca.gov/pubinfo_daily_Sat.zip",
+   "sha256": "4554e5b02997f795dbfd6b53afef6b3ddb34a071dcbcaea8ace609dfdadd49be",
+   "bytes": 2575305,
+   "etag": "\"274bc9-663887632b280\"",
+   "modified": "Sat, 26 Dec 2026 12:20:10 GMT",
+   "checkedAt": "2026-12-27",
+   "retrievedAt": "2026-12-27",
+   "contentType": "application/zip"
+  },
+  "billPublished": "2026-12-26 04:20"
+ }
+}

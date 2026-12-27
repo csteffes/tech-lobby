@@ -20,6 +20,12 @@
  {
   "file": "company-positions.json",
   "kind": "positions",
+  "reason": "quote unreachable: quote Developing and adopting voluntary risk-based and outcome-foc",
+  "label": "microsoft open-source"
+ },
+ {
+  "file": "company-positions.json",
+  "kind": "positions",
   "reason": "held for review",
   "label": "microsoft kids-safety"
  },

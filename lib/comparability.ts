@@ -1,11 +1,12 @@
 import type { CompanyPeriodSummary, CompanyProfile } from "@/lib/format";
 
-export type PeriodLike = Pick<CompanyPeriodSummary, "amount" | "basis"> | undefined;
+export type PeriodLike = Pick<CompanyPeriodSummary, "amount" | "basis" | "countedFilings" | "fullQuarter"> | undefined;
 
 /** Two quarters compare only when both totals exist, rest on the same reporting basis, and the baseline is above zero. */
 export function periodsComparable(before: PeriodLike, now: PeriodLike): boolean {
   if (!before || !now) return false;
-  if (before.basis !== now.basis) return false;
+  if (before.basis !== now.basis || before.countedFilings === 0 || now.countedFilings === 0) return false;
+  if (Boolean(before.fullQuarter) !== Boolean(now.fullQuarter)) return false;
   if (!(before.amount > 0)) return false;
   return true;
 }
@@ -48,8 +49,5 @@ export function comparabilityNote(
   before: PeriodLike,
   now: PeriodLike,
 ): "Not comparable" | null {
-  if (!before || !now) return "Not comparable";
-  if (before.basis !== now.basis) return "Not comparable";
-  if (!(before.amount > 0)) return "Not comparable";
-  return null;
+  return periodsComparable(before, now) ? null : "Not comparable";
 }

@@ -1,29 +1,17 @@
 #!/usr/bin/env python3
-"""Check every quote in data/evidence/*.json against the sources cited with it.
-
-Downloads are cached in .cache/quotes. A quote passes when each passage between
-" ... " appears in the text of at least one cited source, ignoring case,
-whitespace, curly quotes and dashes. PDFs are read with pypdf. Sources that could
-not be downloaded are reported as unreachable, which is not the same as a quote
-being absent. Writes data/quote-report.json. Pass --changed to check only new
-quotations, changed URLs and previously unreachable records.
-"""
+"""Verify each excerpt against its own citation. Recheck changed or expired sources monthly."""
 import argparse
-import glob
-import hashlib
-import io
 import json
-import os
 import re
 import subprocess
-import sys
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
+from datetime import date
 from html.parser import HTMLParser
+from urllib.parse import urldefrag
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CACHE = os.path.join(ROOT, ".cache/quotes")
-os.makedirs(CACHE, exist_ok=True)
-UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+from quote_claims import claims, valid
+from source_io import CACHE, DATA, fetch, read, save, today
 
 
 def norm(t):
@@ -38,28 +26,6 @@ def norm(t):
 def loose(t):
     """Letters and digits only, so PDF line breaks and punctuation cannot hide a match."""
     return re.sub(r"[^a-z0-9]", "", norm(t))
-
-
-def fetch(url):
-    h = hashlib.sha1(url.encode()).hexdigest()
-    path = os.path.join(CACHE, h)
-    meta = path + ".code"
-    if os.path.exists(path) and os.path.exists(meta) and os.path.getsize(path) > 0 and open(meta).read().strip() == "200":
-        return "200", path
-    ua = "CongressTracker research (public records check)" if "sec.gov" in url else UA
-    # A cached failure is retried; a cached success is reused.
-    if os.path.exists(meta) and open(meta).read().strip() != "200":
-        os.remove(meta)
-    p = subprocess.run(["curl", "-sSL", "--compressed", "-m", "60", "-A", ua, "-o", path, "-w", "%{http_code}", url],
-                       capture_output=True, text=True)
-    code = p.stdout.strip() or "000"
-    if code != "200" and os.path.exists(meta) and open(meta).read().strip() == "200" and os.path.getsize(path) > 0:
-        return "200", path
-    open(meta, "w").write(code)
-    return code, path
-
-
-TEXT = {}
 
 
 class VisibleText(HTMLParser):
@@ -82,123 +48,110 @@ class VisibleText(HTMLParser):
             self.parts.append(data)
 
 
-def text_of(url):
-    if url in TEXT:
-        return TEXT[url]
-    code, path = fetch(url)
-    text = None
-    if code == "200" and os.path.exists(path) and os.path.getsize(path) > 0:
-        raw = open(path, "rb").read()
-        if raw[:4] == b"%PDF":
-            try:
-                from pypdf import PdfReader
-                text = " ".join((pg.extract_text() or "") for pg in PdfReader(io.BytesIO(raw)).pages)
-            except Exception:
-                text = None
+def extract(url, offline):
+    try:
+        raw, meta = fetch(url, cache=CACHE / "quotes", offline=offline)
+        if raw.startswith(b"%PDF"):
+            texts = []
+            for switch in ([], ["-layout"]):
+                proc = subprocess.run(["pdftotext", *switch, "-", "-"], input=raw, capture_output=True, timeout=45)
+                if proc.returncode == 0:
+                    texts.append(proc.stdout.decode(errors="replace"))
         else:
-            s = raw.decode("utf-8", "ignore")
-            try:
-                from bs4 import BeautifulSoup
-                soup = BeautifulSoup(s, "lxml")
-                for x in soup(["script", "style", "noscript"]):
-                    x.decompose()
-                s = soup.get_text(" ") + " " + s
-            except Exception:
-                parser = VisibleText()
-                parser.feed(s)
-                parser.close()
-                s = " ".join(parser.parts) + " " + s
-            import html
-            text = html.unescape(s)
-        if text is not None:
-            # Congressional Record page breaks and bill line numbers sit inside sentences.
-            text = re.sub(r"\[\[Page [^\]]+\]\]", " ", text)
-        if text is not None and len(text.strip()) < 200:
-            text = None
-    TEXT[url] = (code, text)
-    return TEXT[url]
+            parser = VisibleText()
+            parser.feed(raw.decode("utf-8", "replace"))
+            parser.close()
+            texts = [" ".join(parser.parts)]
+        texts = [re.sub(r"\[\[Page [^\]]+\]\]", " ", t) for t in texts if len(t.strip()) >= 100]
+        return meta, texts
+    except (OSError, ValueError, subprocess.TimeoutExpired):
+        return {}, []
 
 
-def collect():
-    """quote -> set of urls cited alongside it."""
-    found = {}
+def locate(q, text, url):
+    """Offsets in normalized text. Ellipses must preserve order, and use the same source."""
+    parts = [part for part in re.split(r"\s+\.\.\.\s+", q) if part.strip()]
+    fragment = re.search(r"#page=(\d+)", url)
+    if fragment:
+        page = int(fragment[1])
+        text = "\f".join(text.split("\f")[page-1:page+1])
+    else:
+        page = 1
+    for mode in ("normalized", "alphanumeric", "bill-lines"):
+        if mode == "bill-lines":
+            if not any(host in url for host in ("govinfo.gov/", "congress.gov/", ".house.gov/", ".senate.gov/")):
+                continue
+            text = re.sub(r"(?m)^\s*\d{1,2}\s+", "", text)
+        transform = norm if mode == "normalized" else loose
+        pages = [transform(p) for p in text.split("\f")]
+        corpus = (" " if mode == "normalized" else "").join(pages)
+        spans = []
+        offset = 0
+        for part in parts:
+            query = transform(part)
+            start = corpus.find(query, offset)
+            if start == -1 or not query:
+                break
+            offset = start + len(query)
+            spans.append([start, offset])
+        else:
+            if spans:
+                return {"spans": spans, "normalization": mode, "startPage": page}
+    return None
 
-    def add(q, urls):
-        if isinstance(q, str) and q.strip():
-            found.setdefault(q, set()).update(u for u in urls if u)
 
-    def srcs(o):
-        return [s.get("url") for s in (o.get("sources") or []) if isinstance(s, dict)]
-
-    for path in sorted(glob.glob(os.path.join(ROOT, "data/evidence/*.json"))):
-        d = json.load(open(path))
-        for p in d.get("positions", []):
-            add(p.get("quote"), srcs(p))
-        for o in d.get("objectives", []):
-            add(o.get("requestQuote"), srcs(o))
-        for c in d.get("comparisons", []):
-            for side in ("left", "right", "before"):
-                s = c.get(side) or {}
-                add(s.get("text"), [(s.get("source") or {}).get("url")])
-        for t in d.get("timelines", []):
-            for e in t.get("events", []):
-                add(e.get("quote"), srcs(e))
-        for pv in d.get("provisions", []):
-            for s in pv.get("steps", []):
-                add(s.get("excerpt"), srcs(s))
-        for b in d.get("burdens", []):
-            for item in (b.get("thresholds") or []) + (b.get("requirements") or []):
-                add(item.get("quote"), srcs(b))
-    return found
+def check(q, urls, previous, documents):
+    for url in urls:
+        meta, texts = documents[urldefrag(url)[0]]
+        for i, text in enumerate(texts):
+            span = locate(q, text, url)
+            if span:
+                return dict(status="found", url=url, sha256=meta["sha256"], verifiedAt=meta["checkedAt"],
+                            layout=bool(i), **span)
+    if valid(previous, urls) and not documents[urldefrag(previous["url"])[0]][1]:
+        return {**previous, "availability": "unreachable"}
+    return {"status": "missing" if any(documents[urldefrag(u)[0]][1] for u in urls) else "unreachable",
+            "url": None}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--changed", action="store_true")
+    parser.add_argument("--offline", action="store_true")
     args = parser.parse_args()
-    quotes = collect()
-    path = os.path.join(ROOT, "data/quote-report.json")
-    prior = json.load(open(path))["quotes"] if args.changed and os.path.exists(path) else {}
-    pending = {q: us for q, us in quotes.items()
-               if prior.get(q, {}).get("sources") != sorted(us) or prior[q]["status"] == "unreachable"}
-    urls = sorted({u for s in pending.values() for u in s})
-    print(f"{len(pending)} quotes, {len(urls)} sources", flush=True)
-    with ThreadPoolExecutor(8) as pool:
-        list(pool.map(text_of, urls))
-    report = {}
-    for q, us in quotes.items():
-        if q not in pending:
-            report[q] = prior[q]
+    report = DATA / "quote-report.json"
+    prior = read(report, {}).get("claims", {})
+    targets = {}
+    for path in sorted((DATA / "evidence").glob("*.json")):
+        for kind, records in read(path).items():
+            if isinstance(records, list):
+                for record in records:
+                    if isinstance(record, dict):
+                        for key, q, urls in claims(kind, record):
+                            targets[key] = (q, urls)
+    pending = {}
+    for key, (q, urls) in targets.items():
+        prev = prior.get(key, {})
+        if (args.changed and valid(prev, urls) and not prev.get("availability") and
+                0 <= (today() - date.fromisoformat(prev["verifiedAt"])).days < 30):
             continue
-        parts = [p for p in q.split(" ... ") if p.strip()]
-        texts = [(u,) + text_of(u) for u in us]
-        readable = [(u, t) for u, code, t in texts if t]
-        status = "unreachable"
-        where = None
-        for u, t in readable:
-            nt, lt = norm(t), loose(t)
-            if all(norm(p) in nt for p in parts) or all(loose(p) in lt for p in parts):
-                status, where = "found", u
-                break
-            # Bill PDFs print a line number between words. Drop a number only when the quote itself does not use it.
-            kept = set(re.findall(r"\d+", q))
-            stripped = re.sub(r"(?<=\s)\d{1,3}(?=\s)", lambda m: m.group(0) if m.group(0) in kept else " ", t)
-            if all(loose(p) in loose(stripped) for p in parts):
-                status, where = "found", u
-        if status != "found" and readable:
-            status = "missing"
-        report[q] = {"status": status, "url": where, "sources": sorted(us),
-                     "codes": {u: code for u, code, t in texts}}
-    counts = {}
-    for r in report.values():
-        counts[r["status"]] = counts.get(r["status"], 0) + 1
-    json.dump({"counts": counts, "quotes": report}, open(path, "w"),
-              indent=1, ensure_ascii=False)
-    print(counts)
-    for q, r in report.items():
-        if r["status"] != "found":
-            print(r["status"].upper(), q[:110], "|", r["sources"][:1])
+        pending[key] = urls
+    urls = sorted({urldefrag(u)[0] for us in pending.values() for u in us})
+    print(f"{len(pending)} claims, {len(urls)} sources", flush=True)
+    with ThreadPoolExecutor(5) as pool:
+        documents = dict(zip(urls, pool.map(lambda u: extract(u, args.offline), urls)))
+    proofs, quotes = {}, {}
+    for key, (q, urls) in targets.items():
+        hit = check(q, urls, prior.get(key, {}), documents) if key in pending else prior[key]
+        proofs[key] = hit
+        # Compatibility index for the comparison view. Only claims authorize publication.
+        quotes.setdefault(q, {"url": hit["url"], "status": hit["status"]})
+        if hit["status"] != "found":
+            print(hit["status"], q[:65], urls[:1])
+    counts = Counter(v["status"] for v in proofs.values())
+    print(counts, flush=True)
+    save(report, {"counts": counts, "claims": proofs, "quotes": quotes})
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()

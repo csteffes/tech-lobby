@@ -1,7 +1,8 @@
+import { deadlineClosed } from "@/lib/reporting-periods";
 import { isOutsideFirmFiling } from "@/lib/firms";
 import { firmDisplayName } from "@/lib/firm-name";
 import {
-  billBySlug, bills, billsRetrievedAt, legislatorById, legislators, registerDocs, votes, type Bill,
+  billBySlug, bills, billsRetrievedAt, congressLabel, registerRetrievedAt, legislatorById, legislators, registerDocs, votes, type Bill,
 } from "@/lib/congress";
 import { companySlugForEntity, evidence, issues, orgHref, orgName, type Source } from "@/lib/evidence";
 import { entityName, fec } from "@/lib/fec";
@@ -120,15 +121,17 @@ function billContext(item: FeedItem, bill: Bill) {
 }
 
 function lobbying(items: FeedItem[]) {
-  const records = snapshot.filings.filter((f) => f.periodId === period && f.posted);
+  const records = snapshot.filings.filter((f) => f.posted);
   const expenses = new Map<string, Filing[]>();
   for (const f of records) {
-    if (f.amountKind === "expenses" && !isOutsideFirmFiling(f)) {
-      expenses.set(f.companySlug, [...(expenses.get(f.companySlug) ?? []), f]);
+    if (f.amount != null && f.amountKind === "expenses" && !isOutsideFirmFiling(f)) {
+      const key = f.periodId + "/" + f.companySlug;
+      expenses.set(key, [...(expenses.get(key) ?? []), f]);
     }
   }
   for (const filing of records) {
     const { amount, amountKind, companySlug, documentUrl } = filing;
+    const quarter = periodLabel(filing.periodId);
     const name = filing.companyName.replace(/\bOF\b/g, "of");
     // An outside firm can check the expenses box. Credit the actual registrant.
     const own = !isOutsideFirmFiling(filing);
@@ -143,13 +146,16 @@ function lobbying(items: FeedItem[]) {
       : !money ? "Outside firm" : amountKind === "expenses" ? "Reported expenses" : "Firm income";
     const item = create({
       id: "lda-" + filing.uuid, date: filing.posted!.slice(0, 10), kind: "lobbying", title, amount,
-      reference: quarter, status,
-      summary: money ? "The figure covers all issues in this filing, including AI." : "This filing mentions AI and gives no exact dollar amount.",
+      reference: quarter, status: filing.replaces?.length ? "Amended · " + status : status,
+      summary: (filing.replaces?.length ? "This update replaces an earlier disclosure. " : "") +
+        (money ? "The figure covers all issues in this filing, including AI." : filing.amountStatus === "below-threshold"
+          ? "The filer checked the box for less than $5,000." : "This filing mentions AI and gives no exact dollar amount."),
       source: { label: "LDA filing", url: documentUrl },
     });
+    for (const prior of filing.replacedUuids ?? []) item.aliases.push("lda-" + prior);
     addOrg(item, companySlug);
     item.terms.push(filing.clientName, filing.registrantName);
-    const clientReports = expenses.get(companySlug) ?? [];
+    const clientReports = expenses.get(filing.periodId + "/" + companySlug) ?? [];
     if (!own && clientReports.length) {
       item.detailLabel = name + "’s own " + (clientReports.length === 1 ? "report" : "reports");
       for (const r of clientReports) {
@@ -208,25 +214,25 @@ function campaign(items: FeedItem[]) {
   }
 }
 
-function register(items: FeedItem[]) {
-  const through = registerDocs.reduce((max, d) => d.date > max ? d.date : max, billsRetrievedAt);
+function register(items: FeedItem[], now: Date) {
   for (const doc of registerDocs) {
     const acus = doc.id === "2026-23539";
     const due = doc.commentsClose && doc.commentsClose >= doc.date ? doc.commentsClose : null;
-    const closed = due && due < through;
+    const closed = due && deadlineClosed(due, doc.deadlineTime, now);
     const abstract = doc.abstract.replace(/\\\d+\\/g, "").replace(/-{6,}/g, "").trim();
     const date = due && feedDate(due);
     const item = create({
       id: "fr-" + doc.id, date: doc.date, kind: "regulation",
-      status: closed ? "Comment period ended" : due ? "Public comment" : doc.type === "Proposed Rule" ? "Proposed rule" : doc.type,
+      status: doc.deadlineNeedsReview ? "Check latest notice" : closed ? "Comment period ended" : due ? "Public comment" : doc.type === "Proposed Rule" ? "Proposed rule" : doc.type,
       title: acus ? "ACUS seeks input on how agencies use AI to decide cases" : doc.title,
-      summary: date ? (closed ? "Comments closed " : "Comments due ") + date + (acus ? " at 10 a.m. ET." : ".")
+      summary: doc.deadlineNeedsReview ? "Check the agency’s latest instructions before commenting." : date ? (closed ? "Comments closed " : "Comments due ") + date + (acus ? " at 10 a.m. ET." : ".")
         : doc.agencies.join(", ") || doc.type,
       source: acus ? { label: "Notice and submission details", url: "https://www.govinfo.gov/content/pkg/FR-2026-11-19/html/2026-23539.htm" }
-        : { label: "Federal Register", url: doc.url },
+        : { label: "Federal Register", url: doc.officialUrl ?? doc.url },
       detailLabel: "Notice details",
       details: [date ? doc.agencies.join(", ") : "", abstract, doc.docket ? "Docket " + doc.docket : ""].filter(Boolean),
     });
+    if (doc.relatedDeadlineNotice) addSource(item, { label: "Deadline update", url: "https://www.federalregister.gov/d/" + doc.relatedDeadlineNotice });
     if (acus) addSource(item, { label: "Federal Register", url: doc.url });
     item.terms.push(doc.title, doc.id, ...doc.agencies);
     items.push(item);
@@ -263,7 +269,11 @@ function policy(items: FeedItem[], byAction: Map<string, FeedItem>) {
     const sources = event.sources.map((s) => ({ label: sourceLabel(s), url: s.url }));
     if (!sources.length) continue;
     const label = event.legislation;
-    const bill = label === "Public Law 119-21" ? billBySlug("hr1") : label && bills.find((b) => b.label === label);
+    const year = Number(event.date.slice(0, 4));
+    const term = Math.floor((year - 1789) / 2) + 1;
+    const congress = event.date.length === 10 && year % 2 === 1 && event.date.slice(5) < "01-03" ? term - 1 : term;
+    const bill = label === "Public Law 119-21" ? billBySlug("hr1")
+      : label && bills.find((b) => b.label === label && b.congress === congress);
     const action = label ? event.date + "/" + (bill ? bill.label : label) : "";
     let item = action ? byAction.get(action) : undefined;
     if (!item) {
@@ -275,7 +285,10 @@ function policy(items: FeedItem[], byAction: Map<string, FeedItem>) {
         title: event.title, summary: event.summary.replaceAll("BILLSTATUS", "Official congressional records"),
         amount: event.amount, source: sources[0], ...editorial[event.id],
       });
-      if (bill) addBill(item, bill);
+      if (bill) {
+        addBill(item, bill);
+        item.aliases.push("bill-" + bill.slug + "-" + event.date);
+      }
       if (action) byAction.set(action, item);
       items.push(item);
     } else {
@@ -356,7 +369,7 @@ function legislation(items: FeedItem[], byAction: Map<string, FeedItem>) {
     } as Record<string, string>)[bill.stage] ?? "Bill action";
     let item = byAction.get(key);
     if (item) {
-      item.aliases.push(id);
+      if (!item.aliases.includes(id)) item.aliases.push(id);
       item.kind = "legislation";
       addSource(item, source);
       if (bill.latestAction.text !== item.summary) item.details.push(bill.latestAction.text);
@@ -402,7 +415,7 @@ function legislation(items: FeedItem[], byAction: Map<string, FeedItem>) {
       byAction.set(key, item);
     } else {
       item.kind = "legislation";
-      item.aliases.push(id);
+      if (!item.aliases.includes(id)) item.aliases.push(id);
       item.status = status;
       if (!item.legislation) addBill(item, bill);
       if (!item.sources.some((s) => s.label === status)) addSource(item, source);
@@ -501,14 +514,15 @@ function mergeVerifiedRecords(items: FeedItem[]) {
   }
 }
 
-let cache: { all: FeedItem[]; followed: FeedItem[]; byId: Map<string, FeedItem> } | undefined;
-function index() {
-  if (cache) return cache;
+let cache: { deadlines: string; all: FeedItem[]; followed: FeedItem[]; byId: Map<string, FeedItem> } | undefined;
+function index(now = new Date()) {
+  const deadlines = registerDocs.filter(d => d.commentsClose && deadlineClosed(d.commentsClose, d.deadlineTime, now)).map(d => d.id).join("/");
+  if (cache && cache.deadlines === deadlines) return cache;
   const items: FeedItem[] = [];
   const byAction = new Map<string, FeedItem>();
   policy(items, byAction);
   legislation(items, byAction);
-  register(items);
+  register(items, now);
   campaign(items);
   mergeVerifiedRecords(items);
   lobbying(items);
@@ -520,12 +534,12 @@ function index() {
     byId.set(item.id, item);
     for (const alias of item.aliases) byId.set(alias, item);
   }
-  cache = { all, followed: items.sort(byDate), byId };
+  cache = { deadlines, all, followed: items.sort(byDate), byId };
   return cache;
 }
 
-export function feedItems(): FeedItem[] {
-  return index().all;
+export function feedItems(now?: Date): FeedItem[] {
+  return index(now).all;
 }
 
 export function feedItemById(id: string) {
@@ -544,11 +558,11 @@ export function feedCoverage(): FeedCoverage[] {
   const items = feedItems();
   const count = items.filter((i) => i.kind === "lobbying").length.toLocaleString("en-US");
   const descriptions: Record<FeedKind, [string, string?]> = {
-    lobbying: [count + " dated AI disclosures for " + quarter + ", including those without an exact amount.", snapshot.retrievedAt ?? undefined],
-    legislation: ["Latest action on tracked bills in the 119th Congress, plus selected roll calls.", billsRetrievedAt],
+    lobbying: [count + " dated AI disclosures through " + quarter + ", including those without an exact amount.", snapshot.retrievedAt ?? undefined],
+    legislation: ["Latest action on tracked bills in the " + congressLabel + ", plus selected roll calls.", billsRetrievedAt],
     campaign: ["Independent spending by tracked super PACs and cumulative receipts of $250,000 or more per donor and committee.", fec.retrievedAt],
     policy: ["Selected developments from public records and reporting. Some dates are known only to the month."],
-    regulation: ["Selected federal notices, rules and presidential documents. Deadlines reflect the cited notice."],
+    regulation: ["Selected federal notices, rules and presidential documents. Deadlines reflect the cited notice.", registerRetrievedAt],
   };
   return (Object.keys(feedKinds) as FeedKind[]).map((kind) => ({
     kind, latest: items.find((i) => i.kind === kind)?.date ?? "", scope: descriptions[kind][0], retrieved: descriptions[kind][1],

@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import registrations from "../data/lda-registrations.json";
 import entities from "../data/entities.json";
 import { quarterOverview } from "../lib/developments";
 import { directoryFilters, directoryRows } from "../lib/directory";
@@ -21,7 +22,12 @@ describe("technology companies and venture firms", () => {
       assert.ok(entity.match, "Missing client-name rule");
       const pattern = new RegExp(entity.match, "i");
       const filings = snapshot.filings.filter((f) => pattern.test(f.clientName));
-      assert.ok(filings.length, "No matching client in the snapshot");
+      if (!filings.length) {
+        // A registration can describe anticipated work before any LD-2 reports it.
+        const events = registrations.records.filter(r => pattern.test(r.client));
+        assert.ok(events.length && events.every(r => ["RR", "RA"].includes(r.formType)));
+        return;
+      }
       const slugs = new Set(filings.map((f) => f.companySlug));
       assert.equal(slugs.size, 1, `Split client profiles: ${[...slugs].join(", ")}`);
       assert.equal(profiles.get(filings[0].companySlug)?.orgType, "venture");
@@ -95,12 +101,10 @@ function quarterClients(period: string) {
     const congress = filings.filter((f) => f.lobbiedHouse || f.lobbiedSenate);
     const expenses = filings.filter((f) => f.amountKind === "expenses");
     const counted = expenses.length ? expenses : filings.filter((f) => f.amountKind === "income");
-    // A full-quarter figure can include non-AI reports absent from the excerpt dataset.
-    if (expenses.length) assert.equal(entry.basis, "expenses", key);
-    if (!entry.fullQuarter) {
-      const amount = counted.reduce((sum, f) => sum + (f.amount ?? 0), 0);
-      assert.equal(entry.amount.toFixed(2), amount.toFixed(2), key);
-    }
+    assert.equal(entry.basis, expenses.length ? "expenses" : "income", key);
+    const amount = counted.reduce((sum, f) => sum + (f.amount ?? 0), 0);
+    assert.equal(entry.amount.toFixed(2), amount.toFixed(2), key);
+    assert.equal(entry.countedFilings, counted.length, key);
     const reported = Boolean(counted.length || entry.countedFilings || entry.amount);
     return { slug, company, filings, congress, amount: entry.amount, reported };
   });

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { filingBillSlugs, heldBillReferences } from "../lib/filing-bills";
+import { isOutsideFirmFiling } from "../lib/firms";
 import { getLobbyingMap } from "../lib/lobbying-map";
 import { networkEvidence } from "../lib/network-evidence";
 import { snapshot } from "../lib/snapshot";
@@ -28,14 +29,17 @@ describe("LD-2 activity evidence", () => {
         }
       }
     }
-    assert.equal(seen.size, 2005);
+    const eligible = snapshot.filings.filter((row) => ["tech-company", "venture"].includes(row.orgType) &&
+      (row.lobbiedHouse || row.lobbiedSenate) && isOutsideFirmFiling(row));
+    assert.deepEqual(seen, new Set(eligible.map(row => row.documentUrl)));
+    assert.ok(seen.size >= 2000);
     assert.equal(networkEvidence(""), null);
     assert.equal(networkEvidence("00000000-0000-0000-0000-000000000000"), null);
   });
 
   it("keeps Mercury's undotted Senate citations on AT&T's technology activities", () => {
     const reports = snapshot.filings.filter((f) => f.companySlug === "at-t" &&
-      f.registrantName === "MERCURY STRATEGIES, LLC" && f.periodId >= "2025-q4");
+      f.registrantName === "MERCURY STRATEGIES, LLC" && f.periodId >= "2025-q4" && f.periodId <= "2026-q3");
     assert.equal(reports.length, 4);
     for (const filing of reports) {
       const activities = networkEvidence(filing.uuid)!;
@@ -56,7 +60,7 @@ describe("LD-2 activity evidence", () => {
 
   it("retains all five Joseph Group reports for DuckDuckGo and the disclosed covered positions", () => {
     const filings = snapshot.filings.filter((f) => f.companySlug === "duckduckgo" &&
-      f.registrantName === "THE JOSEPH GROUP, LLC");
+      f.registrantName === "THE JOSEPH GROUP, LLC" && f.periodId <= "2026-q3");
     assert.deepEqual(filings.map((f) => f.periodId).sort(), ["2025-q3", "2025-q4", "2026-q1", "2026-q2", "2026-q3"]);
     for (const filing of filings) {
       const activities = networkEvidence(filing.uuid)!;
@@ -103,12 +107,13 @@ describe("LD-2 activity evidence", () => {
   it("distinguishes AI text and congressional contacts on each individual activity", () => {
     const records = getLobbyingMap("2026-q3")!.links.flatMap((link) =>
       link.reports.map((report) => networkEvidence(report.url)!));
-    assert.equal(records.length, 1256);
-    assert.equal(records.filter((rows) => rows.some((a) => a.ai)).length, 1235);
+    assert.equal(records.length, 1264);
+    assert.equal(records.filter((rows) => rows.some((a) => a.ai)).length, records.length);
     assert.equal(records.filter((rows) => rows.some((a) => a.ai &&
-      (a.entities.includes("House") || a.entities.includes("Senate")))).length, 1226);
-    const [syenta] = networkEvidence("f2fa6fcd-6d82-40a9-921f-16abd6dc423b")!;
-    assert.equal(syenta.ai, false);
-    assert.match(syenta.description, /Semiconductor Manufacturing/);
+      (a.entities.includes("House") || a.entities.includes("Senate")))).length, 1255);
+    // Syenta reported semiconductor manufacturing without a current AI term.
+    assert.equal(networkEvidence("f2fa6fcd-6d82-40a9-921f-16abd6dc423b"), null);
+    const vm = networkEvidence("978e8aaf-6afc-4f2d-bbad-3c60462fc56c")!;
+    assert.ok(vm.some(row => row.ai && /AI adoption within the DOD/i.test(row.description)));
   });
 });

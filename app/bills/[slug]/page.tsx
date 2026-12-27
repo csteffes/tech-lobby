@@ -122,16 +122,19 @@ async function BillContent({ params, searchParams }: Props) {
           {origin ? <Link href={profileHref(origin)} className="hover:text-foreground">← {companyBySlug(origin)?.name ?? extraNames[origin]}</Link> : null}
           <Link href={back} className="hover:text-foreground">← {back === "/bills" ? "All AI bills" : "Back to results"}</Link>
         </div>
-        <PageHeading eyebrow={`${bill.label} · 119th Congress`} title={bill.title}>
+        <PageHeading eyebrow={`${bill.label} · ${bill.congress}th Congress`} title={bill.title}>
           {bill.officialTitle !== bill.title ? bill.officialTitle : null}
         </PageHeading>
         <div className="flex flex-wrap items-center gap-2 text-sm">
           <StagePill stage={bill.stage} />
+          {bill.scope === "provision" && <Pill tone="info">Reviewed AI provision</Pill>}
+          {!bill.versions.length && <Pill>Text pending</Pill>}
           {bill.vehicle ? <Pill tone="info">Large bill tracked for AI provisions</Pill> : null}
           <a href="#tech-ties" className="font-medium text-primary underline-offset-2 hover:underline">
             Tech ties{ties.length ? ` (${ties.length})` : ""}
           </a>
           <SourceLink href={bill.url}>Congress.gov record</SourceLink>
+          {bill.provisionUrl && <SourceLink href={bill.provisionUrl}>{bill.inclusionReason}</SourceLink>}
           <FollowButton kind="bill" slug={bill.slug} name={`${bill.label} ${bill.title}`} />
         </div>
       </div>
@@ -213,6 +216,11 @@ async function BillContent({ params, searchParams }: Props) {
                     <SourceLink href={item.fromUrl}>{item.fromLabel} · {from.label} · {formatDay(from.date)}</SourceLink>
                     {" and "}
                     <SourceLink href={item.toUrl}>{item.toLabel} · {to.label} · {formatDay(to.date)}</SourceLink>
+                  </p>
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    {item.chronology === "unknown" ? "The source catalog does not date both versions." :
+                      item.chronology === "same-day" ? "Both versions are dated the same day." :
+                      `The ${item.chronology === "source-earlier" ? item.fromLabel : item.toLabel} version is dated earlier.`}
                   </p>
                   {item.absentFrom.some((v) => v.code === "enr") && (
                     <p className="mt-1 text-sm font-semibold">
@@ -361,7 +369,7 @@ async function BillContent({ params, searchParams }: Props) {
             {votes.map((vote) => (
               <div key={vote.id + (vote.amendment ?? "")} className="rounded-lg border border-border p-3 text-sm">
                 <p className="font-medium">
-                  {vote.chamber} roll call {vote.roll} · {formatDay(vote.date)}
+                  {vote.chamber} roll call {vote.roll} · {vote.kind} · {formatDay(vote.date)}
                 </p>
                 <p className="text-muted-foreground">{vote.amendment ? `${vote.amendment}: ${vote.purpose}` : vote.question}</p>
                 <p className="mt-1">

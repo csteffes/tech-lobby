@@ -21,7 +21,7 @@ function byFirm(bills: MemberBill[], query: string) {
   const exact = /^(?:hr|s)\d+$/.test(query);
   let total = 0;
   for (const bill of bills) {
-    if (exact && bill.slug !== query) continue;
+    if (exact && bill.slug.split("-").at(-1) !== query) continue;
     const full = !query || billMatchesQuery(bill, query) || bill.sponsor.toLowerCase().includes(query);
     const matches = full ? bill.firms : bill.firms.filter(tie =>
       tie.name.toLowerCase().includes(query) || tie.slug.includes(query));
@@ -111,7 +111,7 @@ function FirmRow({ row }: { row: Row }) {
   );
 }
 
-export function MemberBillConnections({ member, rows }: { member: string; rows: MemberBill[] }) {
+export function MemberBillConnections({ member, rows, congressLabel }: { member: string; rows: MemberBill[]; congressLabel: string }) {
   const [query, setQuery] = useState("");
   const [role, setRole] = useState<boolean | null>(null);
   const [showAll, setShowAll] = useState(false);
@@ -138,7 +138,7 @@ export function MemberBillConnections({ member, rows }: { member: string; rows: 
       className="min-w-0 border-t pt-4 text-sm tabular-nums [overflow-wrap:anywhere]">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <h2 id="bill-connections-title" className="home-heading">Bill connections</h2>
-        <span className="text-xs text-muted-foreground">119th Congress · All reporting periods</span>
+        <span className="text-xs text-muted-foreground">{congressLabel} · All reporting periods</span>
       </div>
       {!connected.length ? (
         <p className="mt-1.5 text-muted-foreground">{rows.length

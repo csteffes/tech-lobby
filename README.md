@@ -32,23 +32,21 @@ Open [http://127.0.0.1:43187](http://127.0.0.1:43187).
 
 ## Refresh the data
 
+The [scheduled worker](.github/workflows/refresh.yml) builds each release in dependency order and tests the complete application. The [operations guide](docs/refresh.md) covers credentials, quarterly close, review, recovery and rollback.
+
+Use Node 24, Python 3.12, curl, unzip and Poppler’s pdftotext. Run these commands from the repository root.
+
 ```bash
-python3 scripts/ingest_lda.py
-python3 scripts/build_snapshot.py
-python3 scripts/ingest_fec.py
-python3 scripts/ingest_congress.py
-python3 scripts/build_migration.py
-python3 scripts/verify_quotes.py
-python3 scripts/build_evidence.py
-python3 scripts/build_firm_bills.py
-npm run network:evidence -- --download
-python3 scripts/fetch_logos.py
+npm ci
+python3.12 -m venv .cache/venv
+.cache/venv/bin/python -m pip install -r scripts/requirements.txt
+.cache/venv/bin/python scripts/refresh.py --plan
+.cache/venv/bin/python scripts/refresh.py --check
+.cache/venv/bin/python scripts/refresh.py --mode full
 ```
 
-The Lobbying Network uses the four quarters ending at the selected period. Its evidence builder reads the LDA cache and fills gaps from House quarterly XML files and individual LD-2 forms. Run it after refreshing the snapshot and bill references. Omit `--download` for a cached rebuild. Keep the generated `data/network-evidence.json` with the snapshot.
+A normal run saves a candidate under `.cache/refresh/releases`. It leaves the checked-in exports alone. Use `--test --apply` to validate and install a local candidate. Editorial research lives under `data/evidence`. Only published records with claim-specific verification enter comparisons. The [network shortlist](docs/network-insights.md) is for review.
 
-Both `npm run snapshot` and `npm run network:evidence` regenerate the local [homepage story shortlist](docs/network-insights.md). Use the one generated after the evidence refresh for editorial review, or run `npm run network:insights` separately. Only reviewed stories in `lib/network-stories.ts` can appear on the homepage.
-
-LDA downloads need network access and, without `LDA_API_KEY`, run at the anonymous rate limit. FEC bulk files are read from `FEC_CACHE` (default `.cache/fec`). Curated research lives in `data/evidence/*.json` and must follow `docs/evidence-schema.md`. `scripts/build_evidence.py` publishes only records that pass those rules and whose quotes were found in the cited source.
+Visit [/method#sources](https://lobbied.org/method#sources) for current coverage and [/release.json](https://lobbied.org/release.json) for checksums. Search [agency records](https://lobbied.org/research/records), [hearings](https://lobbied.org/research/hearings), [registrations and contributions](https://lobbied.org/research/disclosures) and the [full reference catalog](https://lobbied.org/bills/catalog).
 
 Senate Office of Public Records cannot vouch for the data or analyses derived from these data after the data have been retrieved from LDA.gov.

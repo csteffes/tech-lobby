@@ -1,3 +1,4 @@
+import lobbying from "@/data/nonprofit-lobbying.json";
 import { withQuery } from "@/lib/query";
 
 // These are legal entities, not keyword matches. In particular, "public-first-pac"
@@ -18,7 +19,7 @@ export function nonprofitForEntity(slug: string) {
   return nonprofits.find((org) => org.slug === slug || org.alias === slug);
 }
 
-export const reportingYears = ["2025", "2026"] as const;
+export const reportingYears = [...new Set(Object.values(lobbying.coverage).flatMap(c => c.searchedYears.map(String)))].sort();
 export type ReportYear = (typeof reportingYears)[number] | undefined;
 export type NonprofitQuery = Promise<{ year?: string | string[] }>;
 

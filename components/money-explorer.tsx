@@ -16,7 +16,7 @@ const selectStyle = "h-11 w-full min-w-0 truncate rounded-md border border-input
 const pageSize = 30;
 type Side = SpendingRow["side"] | "all";
 
-export function MoneyExplorer({ rows }: { rows: SpendingRow[] }) {
+export function MoneyExplorer({ rows, cycleQuery = "" }: { rows: SpendingRow[]; cycleQuery?: string }) {
   const [query, setQuery] = useState("");
   const [committee, setCommittee] = useState("all");
   const [candidate, setCandidate] = useState("all");
@@ -148,11 +148,11 @@ export function MoneyExplorer({ rows }: { rows: SpendingRow[] }) {
                 </span>
                 <span className="block text-xs text-muted-foreground">
                   {item.seat}{item.party && " · " + item.party.slice(0, 3)}
-                  <Link href={`/money/${item.committee}`} className="hover:underline sm:hidden"> · {item.committeeName}</Link>
+                  <Link href={`/money/${item.committee}${cycleQuery}`} className="hover:underline sm:hidden"> · {item.committeeName}</Link>
                 </span>
               </TableCell>
               <TableCell className="hidden sm:table-cell">
-                <Link href={`/money/${item.committee}`} className="hover:underline">{item.committeeName}</Link>
+                <Link href={`/money/${item.committee}${cycleQuery}`} className="hover:underline">{item.committeeName}</Link>
               </TableCell>
               <TableCell className="text-xs">{sides[item.side]}</TableCell>
               <TableCell className="text-right max-sm:px-1 max-sm:text-xs">

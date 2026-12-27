@@ -55,8 +55,8 @@ describe("exploring The Lobbying Network", () => {
       return [rank.clients.length, rank.firms.length, ...rank.leaders.map((node) => node.shortName).sort()];
     });
     assert.deepEqual(results, [
-      [69, 132, "Mehlman"], [53, 102, "Mehlman"], [56, 109, "Invariant", "Mehlman"],
-      [61, 114, "Invariant", "Mehlman"], [59, 114, "Invariant"],
+      [70, 136, "Mehlman"], [54, 105, "Mehlman"], [56, 111, "Invariant", "Mehlman"],
+      [61, 116, "Invariant", "Mehlman"], [60, 116, "Invariant", "Mehlman"],
     ]);
   });
 
@@ -85,12 +85,17 @@ describe("exploring The Lobbying Network", () => {
     const mehlman = firm("mehlman-consulting-inc");
     const scale = company("scale-ai");
     const current = mapView(graph, mehlman, 3, 1);
-    assert.equal(current.shared.length, 7);
+    assert.equal(current.shared.length, 8);
     assert.equal(current.entries.length, 12);
-    const remaining = current.edges.find((e) => e.node === scale)!;
+    const replacement = current.edges.find((e) => e.node === scale)!;
+    assert.ok(replacement.wasShared && replacement.shared);
+    assert.deepEqual(replacement.peers.map(p => p.slug), ["the-vm-group"]);
+    const waymo = company("waymo");
+    const remaining = mapView(graph, firm("monument-advocacy"), 3, 1).edges.find(e => e.node === waymo)!;
     assert.ok(remaining.wasShared && !remaining.shared);
     assert.equal(remaining.peers.length, 0);
-    assert.equal(mapView(graph, scale, 3, 1).edges[0].node, mehlman);
+    assert.equal(mapView(graph, waymo, 3, 1).edges[0].node, firm("monument-advocacy"));
+    assert.equal(mapView(graph, scale, 3, 1).edges.length, 2);
     assert.equal(mapView(graph, scale, 2, 1).edges.length, 2);
     assert.equal(mapView(graph, firm("cornerstone-government-affairs-inc"), 3, 1, true).entries.some((e) => e.node === scale), false);
   });
@@ -112,8 +117,8 @@ describe("exploring The Lobbying Network", () => {
 
   it("reconciles changes, including churn behind unchanged totals", () => {
     const { gained, lost, joined, departed, added, dropped, before, now } = networkChanges(graph, 3);
-    assert.deepEqual([before.links.length, now.links.length, gained.length, lost.length], [193, 190, 16, 19]);
-    assert.deepEqual([joined.length, departed.length, added.length, dropped.length], [9, 9, 3, 5]);
+    assert.deepEqual([before.links.length, now.links.length, gained.length, lost.length], [196, 194, 17, 19]);
+    assert.deepEqual([joined.length, departed.length, added.length, dropped.length], [9, 9, 3, 4]);
     assert.ok(dropped.every((node) => node.links.filter(now.reported).length === 1));
   });
 });

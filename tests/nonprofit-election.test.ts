@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { FirmElection, NonprofitElection } from "@/components/nonprofit-election";
 import {
   electionLinksForCandidate, electionLinksForCommittee, electionMember, electionPac, electionPacs,
-  electionRecordUrl, publicFirstReceipts, receiptCommittees,
+  electionCycle, electionRecordUrl, electionReviewed, publicFirstReceipts, publicKnowledgeReports, receiptCommittees,
 } from "@/lib/nonprofit-election";
 import { publicFirstTransfers, reviewedSuperPacReceipts, totalReceipts } from "@/lib/nonprofit-election-receipts";
 import { fec, type SuperPacReceipt } from "@/lib/fec";
@@ -35,11 +35,11 @@ test("Dentons' amended LD-203 and its FEC entry identify one payment to Jason Sm
 
 test("PAC records use unique transaction IDs, current LD reports, and preserve ARI campaign totals", () => {
   for (const pac of electionPacs) {
-    const ids = new Set(pac.gifts.map((g) => g.id));
+    const ids = new Set(pac.gifts.map((g) => g.file + "/" + g.id));
     assert.equal(ids.size, pac.gifts.length);
     assert.ok(pac.reports.length && pac.gifts.some((g) => g.ld));
     for (const gift of pac.gifts) {
-      assert.ok(gift.date >= "2025-01-01" && gift.date <= "2026-12-31");
+      assert.ok(gift.date >= `${electionCycle - 1}-01-01` && gift.date <= `${electionCycle}-12-31`);
       assert.ok(gift.file && gift.image && gift.recipientId && gift.candidateId);
       if (gift.ld) assert.ok(pac.reports.some((r) => r.id === gift.ld));
     }
@@ -55,15 +55,19 @@ test("PAC records use unique transaction IDs, current LD reports, and preserve A
 });
 
 test("Public First Action, Public First PAC and independent expenditures remain distinct", () => {
-  assert.equal(new Set(publicFirstReceipts.map((r) => r.recipientId + r.id)).size, 18);
-  assert.equal(totalReceipts(publicFirstReceipts), 24334052.67);
-  assert.equal(totalReceipts(publicFirstTransfers), 4349000);
+  assert.equal(new Set(publicFirstReceipts.map((r) => [r.recipientId, r.file, r.id].join("/"))).size, publicFirstReceipts.length);
+  const totalCents = receiptCommittees.reduce((sum, r) => sum + Math.round(r.amount * 100), 0);
+  assert.equal(totalCents / 100, totalReceipts(publicFirstReceipts));
   assert.ok(publicFirstReceipts.every((r) => r.donor.startsWith("PUBLIC FIRST ACTION") && !r.donorCommittee));
-  assert.equal(publicFirstReceipts.filter((r) => r.purpose.includes("IN-KIND")).length, 4);
-  const publicFirst = receiptCommittees.find((row) => row.committee.committeeId === "C00930503")!;
-  assert.equal(publicFirst.amount, 1000000);
-  assert.equal(publicFirst.receipts[0].line, "17");
-  assert.equal(publicFirst.spending.length, 0);
+  if (electionReviewed === "2026-12-26") {
+    assert.equal(publicFirstReceipts.length, 18);
+    assert.equal(totalReceipts(publicFirstReceipts), 24334052.67);
+    assert.equal(totalReceipts(publicFirstTransfers), 4349000);
+    assert.equal(publicFirstReceipts.filter((r) => r.purpose.includes("IN-KIND")).length, 4);
+    const publicFirst = receiptCommittees.find((row) => row.committee.committeeId === "C00930503")!;
+    assert.equal(publicFirst.amount, 1000000);
+    assert.equal(publicFirst.receipts[0].line, "17");
+  }
   const allSpending = receiptCommittees.flatMap((row) => row.spending);
   assert.ok(allSpending.some((row) => row.side === "oppose"));
   assert.ok(allSpending.some((row) => row.side === "support"));
@@ -81,12 +85,12 @@ test("merging verified receipts replaces bulk aliases and excludes intra-network
   assert.deepEqual(reviewedSuperPacReceipts(reviewed), reviewed);
   const nonprofit = reviewed.filter((r) => r.contributor === "Public First Action");
   const transfers = reviewed.filter((r) => r.fromEntity === "public-first-pac");
-  assert.equal(nonprofit.length, 3);
-  assert.equal(nonprofit.reduce((n, r) => n + r.count, 0), 18);
+  assert.equal(nonprofit.length, new Set(publicFirstReceipts.map(r => r.recipientId)).size);
+  assert.equal(nonprofit.reduce((n, r) => n + r.count, 0), publicFirstReceipts.length);
   assert.ok(nonprofit.every((r) => r.kind === "organization"));
-  assert.equal(transfers.length, 2);
+  assert.equal(transfers.length, new Set(publicFirstTransfers.map(r => r.recipientId)).size);
   assert.ok(transfers.every((r) => r.kind === "tracked-committee"));
-  assert.equal(transfers.reduce((sum, r) => sum + r.amount, 0), 4349000);
+  assert.equal(transfers.reduce((sum, r) => sum + Math.round(100 * r.amount), 0), Math.round(totalReceipts(publicFirstTransfers) * 100));
 });
 
 test("a client profile never inherits its outside firm’s PAC payments", () => {
@@ -101,7 +105,9 @@ test("a client profile never inherits its outside firm’s PAC payments", () => 
 
 test("Public Knowledge's no-contributions statement covers the verified half-year reports only", () => {
   const html = renderToStaticMarkup(createElement(NonprofitElection, { slug: "public-knowledge" }));
-  assert.ok(html.includes("No Contributions") && html.includes("through June 2026"));
+  const last = publicKnowledgeReports.at(-1)!;
+  assert.ok(html.includes("No Contributions") && html.includes(`through ${last.period === "mid_year" ? "June" : "December"} ${last.year}`));
+  if (electionReviewed === "2026-12-26") assert.ok(html.includes("through June 2026"));
   assert.ok(html.includes("8253262b-37b9-4e02-a8f4-299d1ad2db2d"));
   assert.ok(!html.includes("5e426b3f-78db-4fda-9212-f7226fef470b"));
 });

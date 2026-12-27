@@ -1,3 +1,4 @@
+import sourceStatus from "@/data/congress-sources.json";
 import billsJson from "@/data/bills.json";
 import legislatorsJson from "@/data/legislators.json";
 import migrationsJson from "@/data/migrations.json";
@@ -18,6 +19,9 @@ export type Amendment = {
   votes: { url: string; chamber: string; roll: string; date: string }[];
 };
 export type Bill = {
+  congress: number;
+  scope: "core" | "context" | "provision";
+  provisionUrl: string | null;
   slug: string;
   type: string;
   number: string;
@@ -46,6 +50,10 @@ export type Bill = {
   vehicle: boolean;
 };
 export type Vote = {
+  key: string;
+  congress: number;
+  session: number;
+  kind: "passage" | "amendment" | "procedure";
   id: string;
   bill: string;
   amendment: string | null;
@@ -80,6 +88,9 @@ export type Legislator = {
 };
 export type TextSection = { from: string; to: string; toTrail: string[]; share: number; fromText: string; toText: string; size: number };
 export type Migration = {
+  chronology: "source-earlier" | "target-earlier" | "same-day" | "unknown";
+  fromDate: string | null;
+  toDate: string | null;
   from: string;
   fromVersion: string;
   to: string;
@@ -122,9 +133,23 @@ export type RegisterDoc = {
   abstract: string;
   commentsClose: string | null;
   docket: string | null;
+  docketIds: string[];
+  rins: string[];
+  event: string;
+  officialUrl: string | null;
+  effectiveOn: string | null;
+  deadlineTime: string | null;
+  deadlineNeedsReview: boolean;
+  relatedDeadlineNotice?: string;
 };
 
-const billData = billsJson as unknown as { retrievedAt: string; congress: number; bills: Bill[] };
+const billData = billsJson as unknown as { retrievedAt: string; congress: number; congresses: number[]; bills: Bill[] };
+export const congresses = billData.congresses;
+export const congressLabel = congresses.length === 1
+  ? `${congresses[0]}th Congress`
+  : `${congresses[0]}th–${congresses.at(-1)}th Congresses`;
+export const registerRetrievedAt = sourceStatus.register.checkedAt;
+export const rosterRetrievedAt = sourceStatus.roster.checkedAt;
 export const billsRetrievedAt = billData.retrievedAt;
 export const bills = billData.bills;
 export const votes = votesJson as unknown as Vote[];

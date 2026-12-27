@@ -1,0 +1,100 @@
+import json
+import sys
+import tempfile
+import unittest
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from quote_claims import claims, valid
+from refresh import archive, swap
+from regulations import pages
+from release import due, close_ready, plan, shift, identity, inventory, validate_core
+from source_io import DATA, save
+from verify_quotes import VisibleText, locate, check
+
+
+class CalendarTests(unittest.TestCase):
+    def test_rollover_and_holidays(self):
+        self.assertEqual(shift("2026-q4", 1), "2027-q1")
+        self.assertEqual(due("2026-q4"), date(2027, 1, 20))
+        self.assertEqual(due("2026-q4", True), date(2027, 2, 1))
+        self.assertEqual(due("2024-q4"), date(2025, 1, 21))
+        self.assertEqual(due("2025-q1"), date(2025, 4, 21))
+        self.assertEqual(plan(date(2027, 1, 1), "2026-q3")["cycle"], 2028)
+        self.assertIn("2026-q4", plan(date(2027, 4, 20), "2026-q4")["rechecks"])
+
+    def test_two_distinct_closes(self):
+        checks = {}
+        coverage = dict(throughPeriod="2026-q4", status="reconciled", checkedAt="2027-01-27",
+                        periods=[dict(published=1400, sha256="example")])
+        now = datetime(2027, 1, 27, 10, tzinfo=timezone.utc)
+        p = plan(now.date(), "2026-q3")
+        self.assertFalse(close_ready(p, checks, now - timedelta(hours=23), coverage))
+        self.assertFalse(close_ready(p, checks, now, coverage))
+        self.assertTrue(close_ready(p, checks, now + timedelta(hours=1), coverage))
+        self.assertFalse(close_ready(p, checks, now, {**coverage, "status": "review"}))
+        self.assertFalse(close_ready(p, checks, now, {**coverage, "checkedAt": "2027-01-20"}))
+
+    def test_existing_archive_has_unique_quarterly_series(self):
+        snap = validate_core(DATA)
+        for f in snap["filings"]:
+            if f["amountStatus"] in ("below-threshold", "undisclosed"):
+                self.assertIsNone(f["amount"])
+        self.assertEqual(len(snap["filings"]), snap["filingCount"])
+
+    def test_rehearse_restore_and_reject_parallel_edits(self):
+        with tempfile.TemporaryDirectory() as root:
+            a, b, original = (Path(root) / d for d in ("data", "candidate", "prior"))
+            for d, n in ((a, 1), (original, 1), (b, 2)):
+                save(d / "snapshot.json", {"value": n})
+            key = identity(inventory(a))
+            swap(b, a, key)
+            self.assertEqual(inventory(a), inventory(b))
+            with self.assertRaises(RuntimeError):
+                swap(original, a, key)
+            swap(original, a, identity(inventory(a)))
+            self.assertEqual(identity(inventory(a)), key)
+
+
+class EvidenceTests(unittest.TestCase):
+    def test_proof_cannot_move_between_records_or_sides(self):
+        side = dict(text="specific words", source={"url": "https://example.org/source"})
+        record = {"id": "a", "left": side, "right": {**side, "source": {"url": "https://example.org/other"}}}
+        targets = list(claims("comparisons", record))
+        self.assertEqual(len(targets), 2)
+        self.assertNotEqual(targets[0][0], targets[1][0])
+        self.assertNotEqual(targets[0][0], next(claims("comparisons", {**record, "id": "b"}))[0])
+        proof = dict(status="found", url=side["source"]["url"], sha256="a"*64, spans=[[0, 9]], verifiedAt="2026-12-26")
+        self.assertTrue(valid(proof, targets[0][2]))
+        self.assertFalse(valid(proof, targets[1][2]))
+        self.assertFalse(valid({}, targets[0][2]))
+        held = check(side["text"], targets[0][2], proof, {proof["url"]: ({}, [])})
+        self.assertEqual(held["availability"], "unreachable")
+        self.assertEqual(held["verifiedAt"], proof["verifiedAt"])
+
+    def test_passage_order_page_and_hidden_text(self):
+        parser = VisibleText()
+        parser.feed("<p>works</p><script>invented</script>")
+        self.assertEqual(parser.parts, ["works"])
+        self.assertFalse(locate("a ... b", "b then a", "https://example.org/"))
+        self.assertFalse(locate("first", "first\fsecond", "https://example.org/#page=2"))
+
+
+class CursorTests(unittest.TestCase):
+    def test_inclusive_cursor_handles_duplicates(self):
+        calls = []
+        def example(_, params):
+            calls.append(params.copy())
+            start = 2 if "filter[lastModifiedDate][ge]" in params else 0
+            ids = [("a","b"), ("c","d"), ("d","e"), ("f",)][start+params["page[number]"]-1]
+            return dict(data=[dict(id=x, attributes=dict(lastModifiedDate="2025-01-10T13:00:00Z"))
+                              for x in ids], meta={"totalElements": 6})
+        self.assertEqual(len(pages(example, "comments", {}, 2, 2)), 6)
+        self.assertEqual(calls[2]["filter[lastModifiedDate][ge]"], "2025-01-10 08:00:00")
+
+    def test_repeated_page_stops(self):
+        def repeated(*_):
+            return {"data": [{"id": "a"}], "meta": {"totalElements": 3}}
+        with self.assertRaises(ValueError):
+            pages(repeated, "comments", {}, 1, 2)

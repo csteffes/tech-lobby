@@ -1,3 +1,4 @@
+import returns from "@/data/tax-returns.json";
 import { researchMetadata } from "@/lib/research-card";
 import { Suspense } from "react";
 import Link from "next/link";
@@ -85,6 +86,16 @@ async function ProfileContent({ params, searchParams }: Props) {
         <Funding {...records} />
         <Lobbying {...records} />
       </div>
+      <section id="returns" className="max-w-3xl scroll-mt-24 space-y-3 border-t pt-5 text-sm">
+        <h2 className="font-heading text-xl font-bold">Annual tax returns</h2>
+        <p className="text-muted-foreground">We matched the filer and EIN in the IRS public XML. Tax periods are independent of the funding filter. Schedule C covers lobbying or political activity and Schedule I covers certain domestic grants.</p>
+        {returns.records.filter(r => r.slug === slug).map(r => <div key={r.objectId}>
+          <SourceLink href={r.url}>Form {r.form} · Year ended {formatDay(r.period)}</SourceLink>
+          {r.amended && " · Amendment"}{r.schedules.length ? " · Schedule " + r.schedules.join(" and ") : ""}
+          <p className="mt-1 break-words text-xs text-muted-foreground">EIN {r.ein.slice(0,2)}-{r.ein.slice(2)} · {r.batch} · Object {r.objectId}</p>
+        </div>)}
+        <Link className="home-link" href="/research/records#returns">Tax return coverage →</Link>
+      </section>
       <NonprofitElection slug={slug} />
       {firmPacs.length > 0 && (
         <section className="space-y-2 text-sm">

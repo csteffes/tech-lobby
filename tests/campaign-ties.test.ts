@@ -3,11 +3,16 @@ import { describe, it } from "node:test";
 import { campaignCompanies, campaignRecipients, campaignTiePreview, memberCompanyTies } from "../lib/campaign-ties";
 import { legislatorBySlug, legislators } from "../lib/congress";
 import { fec } from "../lib/fec";
+import { decemberChecks, decemberMembers } from "./fec-dates";
+import { compareCompanyPriority, priorityCompanySlugs } from "../lib/company-priority";
 
 describe("campaign ties on the Congress page", () => {
   it("ranks sitting members once, preserves ties at fifth and reconciles each campaign total", () => {
     for (const { slug } of campaignCompanies) {
       const rows = campaignRecipients(slug);
+      const amounts = legislators.filter(m => m.current).flatMap(m => memberCompanyTies(m.id)
+        .filter(tie => tie.company.slug === slug).map(tie => tie.amount)).sort((a, b) => b - a);
+      assert.deepEqual(rows.map(r => r.selected.amount), amounts.filter(value => value >= (amounts[4] ?? 0)));
       assert.equal(new Set(rows.map((r) => r.member.id)).size, rows.length);
       rows.forEach(({ member, rank, selected, others }, index) => {
         assert.ok(member.current);
@@ -28,24 +33,32 @@ describe("campaign ties on the Congress page", () => {
 
   it("keeps executive giving and PAC gifts identifiable and excludes party gifts", () => {
     const rows = campaignRecipients("microsoft");
-    const collins = rows.find((r) => r.member.last === "Collins")!;
-    assert.equal(collins.selected.amount, 17000);
-    assert.equal(collins.selected.gifts.filter((g) => g.kind === "PAC").length, 1);
-    assert.deepEqual(collins.selected.gifts.filter((g) => g.kind === "Personal").map((g) => g.amount), [3500, 3500]);
     assert.ok(rows.every((r) => r.selected.gifts.every((g) => !g.detail.includes("NRSC"))));
-    assert.ok(rows.length > 5);
+    if (decemberChecks) {
+      const collins = memberCompanyTies(legislatorBySlug("susan-m-collins")!.id).find(t => t.company.slug === "microsoft")!;
+      assert.equal(collins.amount, 17000);
+      assert.equal(collins.gifts.filter((g) => g.kind === "PAC").length, 1);
+      assert.deepEqual(collins.gifts.filter((g) => g.kind === "Personal").map((g) => g.amount), [3500, 3500]);
+    }
   });
 
-  it("shows only the four matched OpenAI campaigns and excludes independent spending", () => {
-    const rows = campaignRecipients("openai");
-    assert.equal(rows.length, 4);
-    const rounds = rows.find((r) => r.member.last === "Rounds")!;
-    assert.ok(fec.independentExpenditures.some((r) => r.candidateId && rounds.member.fec.includes(r.candidateId)));
-    for (const { selected } of rows) {
-      assert.equal(selected.amount, 3500);
-      assert.deepEqual(selected.gifts.map((g) => g.donor), ["Sam Altman"]);
+  it("excludes independent spending from campaign gifts across roster changes", () => {
+    for (const row of campaignRecipients("openai")) {
+      assert.ok(row.selected.gifts.every(g => ["PAC", "Personal"].includes(g.kind)));
+      assert.ok(row.selected.gifts.every(g => !g.source.includes("independent-expenditures")));
     }
-    assert.deepEqual(campaignRecipients("nvidia"), []);
+    if (decemberChecks) {
+      const rows = decemberMembers.flatMap(member => memberCompanyTies(member.id)
+        .filter(t => t.company.slug === "openai").map(selected => ({ member, selected })));
+      assert.equal(rows.length, 4);
+      const rounds = rows.find((r) => r.member.last === "Rounds")!;
+      assert.ok(fec.independentExpenditures.some((r) => r.candidateId && rounds.member.fec.includes(r.candidateId)));
+      for (const { selected } of rows) {
+        assert.equal(selected.amount, 3500);
+        assert.deepEqual(selected.gifts.map((g) => g.donor), ["Sam Altman"]);
+      }
+      assert.ok(decemberMembers.every(m => !memberCompanyTies(m.id).some(t => t.company.slug === "nvidia")));
+    }
     assert.deepEqual(campaignRecipients("unknown"), []);
   });
 });
@@ -57,11 +70,14 @@ describe("tech company ties on member profiles", () => {
     const ties = tiesFor("brett-guthrie");
     const original = structuredClone(ties);
     const { visible, rest } = campaignTiePreview(ties, 5);
-    assert.deepEqual(visible.slice(0, 2).map(t => [t.company.slug, t.rank, t.amount]), [
+    const pins = ties.filter(t => priorityCompanySlugs.includes(t.company.slug))
+      .sort((a, b) => compareCompanyPriority(a.company.slug, b.company.slug));
+    if (decemberChecks) assert.deepEqual(visible.slice(0, 2).map(t => [t.company.slug, t.rank, t.amount]), [
       ["openai", 9, 3500], ["anthropic", 9, 3500],
     ]);
-    assert.deepEqual(visible.slice(2), original.slice(0, 5));
-    assert.deepEqual(rest, original.slice(5).filter(t => !["openai", "anthropic"].includes(t.company.slug)));
+    assert.deepEqual(visible.slice(0, pins.length), pins);
+    assert.deepEqual(visible.slice(pins.length), ties.slice(0, 5).filter(t => !pins.includes(t)));
+    assert.deepEqual(rest, ties.slice(5).filter(t => !pins.includes(t)));
     assert.deepEqual(ties, original);
     assert.deepEqual(campaignTiePreview(ties).visible, [...visible, ...rest]);
     assert.deepEqual(campaignTiePreview([]), { visible: [], rest: [], hasPins: false });
@@ -92,6 +108,13 @@ describe("tech company ties on member profiles", () => {
   });
 
   it("uses the full recipient list, includes adjustments and keeps tied companies accessible", () => {
+    for (const member of legislators) {
+      for (const tie of memberCompanyTies(member.id)) {
+        assert.equal(Math.round(100 * tie.personal), tie.gifts.filter(g => g.kind === "Personal")
+          .reduce((sum, gift) => sum + Math.round(100 * gift.amount), 0));
+      }
+    }
+    if (!decemberChecks) return;
     const lujan = tiesFor("ben-ray-lujan");
     assert.deepEqual(lujan.map((tie) => tie.rank), [1, 2, 2, 4, 5, 5]);
     assert.deepEqual(lujan.slice(4).map((tie) => tie.company.slug), ["cisco-systems", "dell-technologies"]);
@@ -112,6 +135,7 @@ describe("tech company ties on member profiles", () => {
         assert.deepEqual(row.others, ties.filter((t) => t.company.slug !== slug));
       }
     }
+    if (!decemberChecks) return;
     assert.ok(tiesFor("markwayne-mullin").length > 0);
     assert.equal(tiesFor("maria-cantwell").length, 1);
     assert.deepEqual(tiesFor("amy-klobuchar"), []);

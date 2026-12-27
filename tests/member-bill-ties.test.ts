@@ -50,10 +50,11 @@ test("a VC's financial records retain the named sponsor and co-lead on a cospons
   assert.ok(firm.records.some(r => r.role === "Co-lead · Raja Krishnamoorthi"));
 });
 
-test("profiles distinguish larger bills, no matching evidence and no tracked bills", () => {
+test("119th Congress profiles distinguish larger bills, no matching evidence and no tracked bills", () => {
+  const reviewed = bills.filter(b => b.congress === 119);
   function render(slug: string) {
     const { id, name } = legislatorBySlug(slug)!;
-    return renderToStaticMarkup(createElement(MemberBillConnections, { member: name, rows: memberBillTies(id, bills) }));
+    return renderToStaticMarkup(createElement(MemberBillConnections, { member: name, rows: memberBillTies(id, reviewed) }));
   }
   assert.match(render("jodey-c-arrington"), /larger bills with AI provisions/);
   assert.match(render("tammy-baldwin"), /no documented tech or venture firm connections/);

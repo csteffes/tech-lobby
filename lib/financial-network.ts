@@ -1,7 +1,7 @@
 import records from "@/data/financial-network.json";
 import { memberCompanyTies } from "@/lib/campaign-ties";
 import { formatDay, legislators, seatLabel, type Legislator } from "@/lib/congress";
-import { entityBySlug, entityName, fec } from "@/lib/fec";
+import { entityBySlug, entityName, fec, transactionDates } from "@/lib/fec";
 
 type Parent = { name: string; slug: string; since?: string; source: string };
 const spaceParent = {
@@ -58,7 +58,7 @@ function pacEntry(gift: Check, slug: string): NetworkEntry {
     detail: [formatDay(gift.date), race, gift.recipient].filter(Boolean).join(" · "),
     ...(gift.reported === gift.candidate ? {} : {
       correction: (gift.reported || "Missing ID") + " → " + gift.candidate,
-      recordsUrl: "https://www.fec.gov/data/committee/" + gift.recipient + "/?cycle=2026",
+      recordsUrl: "https://www.fec.gov/data/committee/" + gift.recipient + "/?cycle=" + records.cycle,
     }),
   };
 }
@@ -101,7 +101,7 @@ function expenditure(row: typeof records.spending[number]): NetworkEntry {
   const { committeeId, candidate, amount, count, first, last, side, image, matched } = row;
   const dates = first === last ? formatDay(first) : formatDay(first) + " – " + formatDay(last);
   const query = new URLSearchParams({
-    committee_id: committeeId, cycle: "2026", support_oppose_indicator: side,
+    committee_id: committeeId, cycle: String(records.cycle), support_oppose_indicator: side,
     // A candidate ID filter would hide reports where the ID field was blank.
     ...(matched ? {} : { candidate_id: candidate }),
   });
@@ -109,7 +109,8 @@ function expenditure(row: typeof records.spending[number]): NetworkEntry {
     committeeId, name: funding.find(f => f.committeeId === committeeId)!.name,
     amount, detail: dates + " · " + count + (count === 1 ? " entry" : " entries") +
       (matched ? " · " + matched + " matched by full name and race" : ""),
-    source: documentUrl(image), recordsUrl: "https://www.fec.gov/data/independent-expenditures/?" + query,
+    source: image ? documentUrl(image) : `https://docquery.fec.gov/cgi-bin/forms/${committeeId}/${row.file}/`,
+    recordsUrl: "https://www.fec.gov/data/independent-expenditures/?" + query,
   };
 }
 
@@ -135,8 +136,10 @@ export function financialNetwork(slug: string) {
     (row.side === "S" ? support : oppose).push([member, expenditure(row)]);
   }
   return {
-    slug, name, parent, paths, pac, asOf: formatDay(fec.retrievedAt),
+    slug, name, parent, paths, pac, asOf: formatDay(transactionDates(fec).summaries),
+    checksDate: formatDay(transactionDates(fec).pac), giftsDate: formatDay(transactionDates(fec).individual),
     direct: pacRanking(slug), leadership: leaderRanking(slug), parentPac: pacRanking(parent?.slug, parent?.since),
+    pending: (records.held as string[]).filter(id => linked.has(id)),
     support: ranking(support), oppose: ranking(oppose),
   };
 }

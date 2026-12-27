@@ -10,21 +10,23 @@ from __future__ import annotations
 
 import json
 import re
-import time
+import argparse
 import unicodedata
-import urllib.error
 import urllib.parse
-import urllib.request
 from collections import defaultdict
-from datetime import datetime, timezone
+from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from build_snapshot import bill_refs, clean_text, match_categories
-from ingest_lda import API_KEY, BASE, MIN_INTERVAL, UA
+from lda_sources import BASE, query
+from lda_calendar import calendar, as_of
+from source_io import CACHE, fetch
 
 DATA = Path(__file__).resolve().parents[1] / "data"
 OUTPUT = DATA / "nonprofit-lobbying.json"
-YEARS = (2025, 2026)
+YEARS = range(2025, as_of().year + 1)
+OFFLINE = False
 QUARTERS = ("first_quarter", "second_quarter", "third_quarter", "fourth_quarter")
 
 # Client IDs are specific to each registrant. Review new pairs before adding
@@ -94,23 +96,7 @@ CONTACTS = {
 def read_url(url: str) -> str:
     if urllib.parse.urlsplit(url).hostname != "lda.gov" or not url.startswith("https://"):
         raise ValueError("Unexpected LDA URL")
-    headers = {"User-Agent": UA}
-    if url.startswith(BASE):
-        time.sleep(MIN_INTERVAL)
-        headers["Accept"] = "application/json"
-        if API_KEY:
-            headers["Authorization"] = f"Token {API_KEY}"
-    else:
-        time.sleep(0.5)
-    for attempt in range(3):
-        try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=25) as res:
-                return res.read().decode()
-        except urllib.error.HTTPError as exc:
-            if attempt == 2 or exc.code not in (429, 500, 502, 503, 504):
-                raise
-            time.sleep(int(exc.headers.get("Retry-After", "30" if exc.code == 429 else "5")))
-    raise ValueError("LDA request failed")
+    return fetch(url, refresh=False, offline=OFFLINE, cache=CACHE / "nonprofit")[0].decode()
 
 
 def mentions(name: str, text: str) -> bool:
@@ -170,7 +156,10 @@ def report(slug, versions, issues, members, bills):
     for section in html.split("15. General issue area code ")[1:]:
         code = section.split("</p>")[0].strip()
         if code:
-            activities.append(activity(uuid, code, section, issues, members, bills))
+            entry = activity(uuid, code, section, issues, members, set(bills))
+            pid = f'{r["filing_year"]}-q{QUARTERS.index(r["filing_period"]) + 1}'
+            entry["billSlugs"] = bill_refs(entry["description"], bills, r["dt_posted"], pid)
+            activities.append(entry)
     if bool(activities) == no_activity:
         raise ValueError("Issue pages require review")
     # Print and API can order pages differently. Check comparable fields
@@ -198,19 +187,12 @@ def report(slug, versions, issues, members, bills):
     }
 
 
-def search(url):
-    """Iterate all pages. Calling code records the year only after the last page."""
-    while url:
-        data = json.loads(read_url(url))
-        yield from data["results"]
-        url = data["next"]
-
-
 def build():
     members = {m["id"]: m["last"] for m in json.loads((DATA / "legislators.json").read_text())}
-    bills = {b["slug"] for b in json.loads((DATA / "bills.json").read_text())["bills"]}
-    today = datetime.now(timezone.utc).date()
+    bills = {b["slug"]: b for b in json.loads((DATA / "bills.json").read_text())["bills"]}
+    today = as_of()
     coverage, rows = {}, []
+    through = calendar()[-1][0]
     for slug, (name, pairs) in CLIENTS.items():
         groups, issues, gaps, searched, queries = defaultdict(dict), {}, [], [], []
         for year in YEARS:
@@ -219,7 +201,12 @@ def build():
                 url = BASE + "?" + urllib.parse.urlencode({"client_name": term, "filing_year": year})
                 queries.append(url)
                 try:
-                    for r in search(url):
+                    for r in query({"client_name": term, "filing_year": year}, refresh=True, offline=OFFLINE):
+                        if datetime.fromisoformat(r["dt_posted"]).astimezone(ZoneInfo("America/New_York")).date() > today:
+                            continue
+                        if (r["filing_period"] in QUARTERS and
+                                f'{year}-q{QUARTERS.index(r["filing_period"])+1}' > through):
+                            continue
                         pair = r["registrant"]["id"], r["client"]["id"]
                         if pair not in pairs or r["filing_year"] != year:
                             gaps.append(f'{year} client match awaiting review ({r["filing_uuid"]}).')
@@ -244,7 +231,6 @@ def build():
                 )
         coverage[slug] = {"searchedYears": searched, "searchUrls": queries, "gaps": gaps}
     quarter = (today.month - 1) // 3 + 1
-    through = f"{today.year}-q{quarter - 1}" if quarter > 1 else f"{today.year - 1}-q4"
     return {
         "checkedAt": today.isoformat(), "coverage": coverage,
         "throughPeriod": min(through, f"{max(YEARS)}-q4"),
@@ -254,6 +240,9 @@ def build():
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--offline", action="store_true")
+    OFFLINE = parser.parse_args().offline
     snapshot = build()
     gaps = [gap for c in snapshot["coverage"].values() for gap in c["gaps"]]
     if gaps and OUTPUT.exists():

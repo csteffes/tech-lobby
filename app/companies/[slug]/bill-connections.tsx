@@ -54,7 +54,8 @@ function ConnectionRow({ bill, href, open, toggle }: {
   );
 }
 
-export function BillConnections({ slug, rows, filters }: {
+export function BillConnections({ slug, rows, filters, congressLabel }: {
+  congressLabel: string;
   slug: string; rows: ConnectedBill[]; filters?: DirectoryFilters;
 }) {
   const [query, setQuery] = useState("");
@@ -82,7 +83,7 @@ export function BillConnections({ slug, rows, filters }: {
     <section id="bill-connections" aria-labelledby="bill-connections-title" className="min-w-0 text-sm">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="home-heading" id="bill-connections-title">Bill connections</h2>
-        <span className="text-xs text-muted-foreground">119th Congress · All reporting periods</span>
+        <span className="text-xs text-muted-foreground">{congressLabel} · All reporting periods</span>
       </div>
       {!rows.length ? (
         <p className="mt-2 text-muted-foreground">We found no bill connections in the records reviewed. Coverage is selective.</p>

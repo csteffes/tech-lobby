@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build evidence for Lobbied's outside-firm map, retaining LD-2 activity boundaries.
 
-Use scripts/ingest_lda.py's filings.jsonl and tracked.jsonl in LDA_CACHE for
+Use scripts/ingest_lda.py's reconciled filings.jsonl in LDA_CACHE for
 published lobbyist IDs. Run python3 scripts/build_network_evidence.py --download
 to cache the House's quarterly XML archives and any needed original prints.
 Rebuild offline without --download. The bulk House files do not supply IDs.
@@ -37,6 +37,15 @@ CHAMBERS = {
 
 def key(text):
     return re.sub(r"[^A-Z0-9]", "", clean_text(text).upper().replace("&", " AND "))
+
+
+def surnames(names):
+    def surname(name):
+        parts = [key(s) for s in name.split() if key(s)]
+        if len(parts) > 1 and parts[-1] in {"JR", "SR", "II", "III", "IV", "V"}:
+            parts.pop()
+        return parts[-1] if parts else ""
+    return Counter(surname(name) for name in names)
 
 
 def eligible(row):
@@ -143,7 +152,7 @@ def valid_pages(filing, pages):
 
 
 def cached_api(wanted):
-    for filename in ("filings.jsonl", "tracked.jsonl"):
+    for filename in ("filings.jsonl",):
         path = CACHE / filename
         if path.exists():
             with path.open() as records:
@@ -169,9 +178,12 @@ def build(fetch=False):
     if not issues_path.exists() and fetch:
         with urllib.request.urlopen(ISSUES, timeout=30) as response:
             issues_path.write_text(json.dumps({r["value"]: r["name"] for r in json.load(response)}))
-    issues = json.loads(issues_path.read_text()) if issues_path.exists() else {}
+    prior = json.loads(OUT.read_text()) if OUT.exists() else {}
+    issues = dict(prior.get("issues", {}))
+    if issues_path.exists():
+        issues.update(json.loads(issues_path.read_text()))
     api = dict(cached_api(wanted))
-    house = house_records(wanted, fetch)
+    house = house_records({uid: r for uid, r in wanted.items() if uid not in api}, fetch)
 
     reports, documents, sources = {}, {}, Counter()
     people, activities = {}, {}
@@ -190,8 +202,21 @@ def build(fetch=False):
                 sources["unavailable"] += 1
                 continue
             sources["print"] += 1
+        if row.get("houseDocument"):
+            documents[uid] = row["houseDocument"]
+        # Reuse the original LDA roster as a unit on the identical UUID and
+        # activity. House XML often omits middle names, uses a nickname, or
+        # omits a suffix. Never infer a person's ID from a similar name.
+        old_rosters, previous_ids = defaultdict(list), defaultdict(set)
+        for old_index in prior.get("reports", {}).get(uid, []):
+            code, description, *_, old_people = prior["activities"][old_index]
+            old_rosters[code, key(description)].append([prior["people"][i] for i in old_people])
+            for idx in old_people:
+                person_id, name, _ = prior["people"][idx]
+                if person_id is not None:
+                    previous_ids[code, key(description), key(name)].add(person_id)
         # The map cannot reintroduce references held back by the Bills directory.
-        accepted = set(row.get("bills", reviewed.get(uid, []))) - set(held.get(uid, {}))
+        accepted = set(reviewed.get(uid, [])) - set(held.get(uid, {}))
         reports[uid] = []
         for page in pages:
             code = page["code"]
@@ -200,8 +225,15 @@ def build(fetch=False):
             text = clean_text(page["description"])
             entities = tuple(CHAMBERS.get(e, e) for e in page["entities"] if e)
             refs = tuple(b for b in bill_refs(text, bills, row["posted"], row["periodId"]) if b in accepted)
+            rosters = old_rosters[code, key(text)]
+            roster = page.get("api_lobbyists") or page["lobbyists"]
+            if (len(rosters) == 1 and len(rosters[0]) == len(roster)
+                    and surnames(p["name"] for p in roster) == surnames(name for _, name, _ in rosters[0])
+                    and any(person_id for person_id, _, _ in rosters[0])
+                    and not any(p.get("id") for p in roster)):
+                roster = [dict(id=person_id, name=name, covered=covered) for person_id, name, covered in rosters[0]]
             persons = []
-            for p in page["lobbyists"]:
+            for p in roster:
                 name = clean_text(p["name"])
                 if name:
                     if name.isupper():
@@ -209,15 +241,17 @@ def build(fetch=False):
                     covered = clean_text(p["covered"])
                     if covered.lower() in ("n/a", "none", "unknown"):
                         covered = ""
-                    item = (p.get("id"), name, covered or None)
+                    known_ids = previous_ids[code, key(text), key(name)]
+                    pid = p.get("id") or (next(iter(known_ids)) if len(known_ids) == 1 else None)
+                    item = (pid, name, covered or None)
                     persons.append(people.setdefault(item, len(people)))
             entry = (code, text, "ai" in match_categories(text), entities, refs, tuple(persons))
             reports[uid].append(activities.setdefault(entry, len(activities)))
-    if not reports:
-        raise ValueError("No matching source records. Use --download or set LDA_CACHE.")
+    if not reports or set(reports) != set(wanted):
+        raise ValueError("Incomplete network source records. Rebuild the LDA cache.")
     print(len(reports), "of", len(wanted), "reports", dict(sources), len(activities), "distinct activities")
     return {
-        "retrievedAt": datetime.now(timezone.utc).date().isoformat(),
+        "retrievedAt": snapshot["retrievedAt"],
         "sources": {"house": HOUSE, "api": "https://lda.gov/api/v1/filings/",
                     "print": "https://lda.gov/filings/public/filing/{uuid}/print/"},
         "issues": {code: issues[code] for code in sorted({a[0] for a in activities}) if code in issues},

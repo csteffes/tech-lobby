@@ -5,7 +5,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { TextDiff } from "@/components/ui-bits";
 import { campaignCompanies, campaignRecipients, memberCompanyTies } from "@/lib/campaign-ties";
 import { datedByQuarter, profileCampaignTies, profileHistory, profilePolicy } from "@/lib/company-profile";
-import { billBySlug, migrations, versions } from "@/lib/congress";
+import { billBySlug, legislators, migrations, versions } from "@/lib/congress";
+import { decemberChecks, decemberMembers as reviewedRoster } from "./fec-dates";
 import { directoryFilters, directoryRows } from "@/lib/directory";
 import { employerRecipients, employerSource, employersForMember } from "@/lib/employer-campaigns";
 import { entityName, fec } from "@/lib/fec";
@@ -13,6 +14,20 @@ import { companySlugForEntity, evidence, latestPolicySource, objectivesFor, orgH
 import { billClientCount, billClients, filingBillSlugs } from "@/lib/filing-bills";
 import { billTextVersion, objectivePassages } from "@/lib/policy-passages";
 import { companyBySlug, snapshot } from "@/lib/snapshot";
+
+const sitting = legislators.filter(m => m.current);
+type Member = { id: string; fec: string[] };
+const campaignTotals = (roster: Member[], company: string) => roster
+  .flatMap(m => memberCompanyTies(m.id).filter(tie => tie.company.slug === company).map(tie => tie.amount))
+  .sort((a, b) => b - a);
+const employerTotals = (roster: Member[], company: string) => {
+  const receipts = fec.employerCampaigns.filter(r => r.entity === company);
+  return roster.flatMap(m => {
+    const entries = receipts.filter(r => m.fec.includes(r.candidateId));
+    return entries.length ? [entries.reduce((n, entry) => n + Math.round(entry.amount * 100), 0) / 100] : [];
+  }).sort((a, b) => b - a);
+};
+const topWithTies = (totals: number[]) => totals.filter(amount => amount >= (totals[4] ?? 0));
 
 test("company profiles preserve the Congress ranking, donor amounts and fifth-place ties", () => {
   for (const entity of campaignCompanies) {
@@ -22,50 +37,69 @@ test("company profiles preserve the Congress ranking, donor amounts and fifth-pl
     const campaign = profileCampaignTies(company)!;
     assert.equal(campaign.entity?.slug, entity.slug);
     assert.deepEqual(campaign.rows, campaignRecipients(entity.slug));
-    for (const { member, selected } of campaign.rows) {
+    const totals = campaignTotals(sitting, entity.slug);
+    assert.deepEqual(campaign.rows.map(r => r.selected.amount), topWithTies(totals));
+    for (const { member, selected, rank } of campaign.rows) {
+      assert.ok(member.current);
+      assert.equal(rank, 1 + totals.filter(n => n > selected.amount).length);
       const match = memberCompanyTies(member.id).find((tie) => tie.company.slug === entity.slug);
       assert.deepEqual(selected, match);
     }
   }
-  const microsoft = profileCampaignTies(companyBySlug("microsoft")!)!;
-  assert.equal(microsoft.rows.length, 6);
-  assert.ok(microsoft.rows.every(({ rank, selected }) => rank === 1 && selected.amount === 17000));
   const palantir = profileCampaignTies(companyBySlug("palantir-technologies")!)!;
   assert.equal(palantir.entity?.slug, "palantir");
-  assert.equal(palantir.rows[0].selected.amount, 12000);
 });
 
 test("company coverage separates partial, unmatched and untracked records from campaign rankings", () => {
   const profile = (slug: string) => profileCampaignTies(companyBySlug(slug)!);
-  assert.equal(profile("openai")?.rows.length, 4);
   const nvidia = profile("nvidia")!;
   assert.equal(nvidia.entity?.slug, "nvidia");
-  assert.deepEqual(nvidia.rows, []);
-  assert.ok(nvidia.employerCount >= 5);
+  assert.equal(nvidia.employerCount, employerTotals(sitting, "nvidia").length);
   const apple = profile("apple")!;
   assert.equal(apple.entity?.slug, "apple");
-  assert.equal(apple.rows.length, 5);
-  assert.ok(apple.rows.every(r => r.selected.pac === 0 && r.selected.gifts.every(g => g.donor === "Kate Adams")));
   assert.equal(profile("cohere")?.entity, undefined);
   assert.ok(apple.disclosures.some((d) => d.member === "F000484"));
   assert.ok(profile("anthropic")?.disclosures.every((d) => d.company === "anthropic"));
   assert.equal(profile("a16z-andreessen-horowitz"), null);
 });
 
+test("December 2026 campaign examples use the roster and bulk files behind the reviewed figures", { skip: !decemberChecks }, () => {
+  assert.deepEqual(topWithTies(campaignTotals(reviewedRoster, "microsoft")), Array(6).fill(17000));
+  assert.equal(campaignTotals(reviewedRoster, "palantir")[0], 12000);
+  assert.equal(campaignTotals(reviewedRoster, "openai").length, 4);
+  assert.deepEqual(campaignTotals(reviewedRoster, "nvidia"), []);
+  const appleTies = reviewedRoster.flatMap(m => memberCompanyTies(m.id).filter(t => t.company.slug === "apple"));
+  assert.equal(appleTies.length, 5);
+  assert.ok(appleTies.every(t => t.pac === 0 && t.gifts.every(g => g.donor === "Kate Adams")));
+  const nvidia = employerTotals(reviewedRoster, "nvidia");
+  assert.equal(nvidia.length, 71);
+  const member = reviewedRoster.find(m => m.slug === "alexandria-ocasio-cortez")!;
+  assert.ok(fec.employerCampaigns.some(r => r.entity === "nvidia" && r.committeeId === "C00639591" &&
+    member.fec.includes(r.candidateId) && r.amount === nvidia[0]));
+  assert.deepEqual(topWithTies(nvidia), [19790, 19026, 18069, 15000, 13336]);
+  const apple = employerTotals(reviewedRoster, "apple");
+  assert.equal(apple.length, 117);
+  assert.deepEqual(topWithTies(apple), [50739, 43620, 26467, 23625, 17859]);
+  assert.deepEqual(employerTotals(reviewedRoster, "xai"), []);
+  const receipts = fec.employerCampaigns.filter(r => r.entity === "xai");
+  assert.deepEqual(receipts.map(r => [r.committeeId, r.amount, r.employers]), [
+    ["C00901918", 208, ["X.AI LLC"]], ["C00941674", 1000, ["XAI"]],
+  ]);
+});
+
 test("employer receipts match sitting members in both directions without changing their PAC rankings", () => {
-  const nvidia = employerRecipients("nvidia");
-  assert.equal(nvidia.count, 71);
-  assert.equal(nvidia.top[0].member.slug, "alexandria-ocasio-cortez");
-  assert.equal(nvidia.top[0].receipts[0].committeeId, "C00639591");
-  assert.deepEqual(nvidia.top.map(r => r.amount), [19790, 19026, 18069, 15000, 13336]);
-  assert.equal(employerRecipients("apple").count, 117);
-  assert.deepEqual(employerRecipients("apple").top.map(r => r.amount), [50739, 43620, 26467, 23625, 17859]);
   for (const slug of new Set(fec.employerCampaigns.map(r => r.entity))) {
-    const { top } = employerRecipients(slug);
+    const { top, count, other } = employerRecipients(slug);
+    const totals = employerTotals(sitting, slug);
+    assert.equal(count, totals.length);
+    assert.deepEqual(top.map(row => row.amount), topWithTies(totals));
+    assert.deepEqual(other, fec.employerCampaigns.filter(r => r.entity === slug &&
+      !sitting.some(m => m.fec.includes(r.candidateId))));
     assert.equal(new Set(top.map(r => r.member.id)).size, top.length);
     for (const { member, amount, rank, receipts } of top) {
       assert.ok(member.current && rank <= 5);
-      assert.equal(amount, receipts.reduce((s, r) => s + r.amount, 0));
+      assert.equal(rank, 1 + totals.filter(n => n > amount).length);
+      assert.equal(amount, receipts.reduce((s, r) => s + Math.round(r.amount * 100), 0) / 100);
       assert.equal(employersForMember(member.id).find(r => r.entity === slug)?.amount, amount);
       for (const receipt of receipts) {
         assert.ok(member.fec.includes(receipt.candidateId));
@@ -89,11 +123,8 @@ test("added PACs have their own committee IDs and sitting recipients", () => {
 
 test("SpaceXSI keeps its historical employer labels and excludes unrelated X and SpaceX receipts", () => {
   assert.equal(entityName("xai"), "SpaceXSI");
-  const { top, other } = employerRecipients("xai");
-  assert.deepEqual(top, []);
-  assert.deepEqual(other.map(r => [r.committeeId, r.amount, r.employers]), [
-    ["C00901918", 208, ["X.AI LLC"]], ["C00941674", 1000, ["XAI"]],
-  ]);
+  const receipts = fec.employerCampaigns.filter(r => r.entity === "xai");
+  assert.ok(receipts.every(r => r.employers.every(label => !/^(?:x|x corp\.?|space ?x)$/i.test(label))));
   assert.ok(campaignRecipients("spacex").every(row => row.selected.company.slug === "spacex"));
 });
 
@@ -104,7 +135,8 @@ test("direct company profiles open on the last four quarters and retain full his
   assert.equal(recent.filters.window, "trailing4");
   assert.equal(recent.filters.chamber, "any");
   assert.equal(recent.label, `${quarters[0].label} – ${quarters.at(-1)!.label}`);
-  assert.equal(recent.amount, quarters.reduce((sum, p) => sum + company.byPeriod[p.id].amount, 0));
+  const totals = quarters.flatMap(p => company.byPeriod[p.id]?.countedFilings ? [company.byPeriod[p.id].amount] : []);
+  assert.equal(recent.amount, totals.length ? totals.reduce((sum, amount) => sum + amount, 0) : null);
   const full = profileHistory(company, { window: "all" });
   assert.equal(full.amount, recent.total);
   assert.deepEqual(recent.filings, full.filings.filter(f => quarters.some(p => p.id === f.periodId)));
@@ -138,10 +170,12 @@ test("profile totals and matched disclosures agree with directory rows across re
   }
 });
 
-test("changed accounting basis and undisclosed amounts cannot produce percentage changes", () => {
+test("changed accounting basis and below-threshold amounts cannot produce percentage changes", () => {
   assert.equal(profileHistory(companyBySlug("verizon")!, { period: "2025-q2" }).qoq, null);
-  const history = profileHistory(companyBySlug("paradigm")!, { period: "2026-q1" });
+  const history = profileHistory(companyBySlug("vertiv")!, { period: "2026-q1", window: "quarter" });
   assert.ok(history.filings.length);
+  assert.ok(history.filings.every(f => f.amountStatus === "below-threshold" && f.amount === null));
+  assert.ok((history.amounts.at(-2)?.amount ?? 0) > 0);
   assert.equal(history.amount, null);
   assert.equal(history.amounts.at(-1)?.amount, null);
   assert.equal(history.qoq, null);

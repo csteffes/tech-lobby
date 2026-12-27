@@ -1,3 +1,4 @@
+import retired from "../data/lda-retired-profiles.json";
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
@@ -30,7 +31,7 @@ describe("Nonprofit funding disclosures", () => {
       assert.ok(!disclosures.has(key), key);
       disclosures.add(key);
       if (gift.companySlug !== null) {
-        assert.ok(companyBySlug(gift.companySlug), gift.companySlug);
+        assert.ok(companyBySlug(gift.companySlug) || retired.companies.some(c => c.slug === gift.companySlug), gift.companySlug);
         assert.ok(giftsForCompany(gift.companySlug).includes(gift));
       }
       assert.ok(["announced", "committed", "received", "listed", "paid"].includes(gift.status));

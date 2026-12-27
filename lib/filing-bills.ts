@@ -23,7 +23,9 @@ function holdReason(filing: Filing, slug: string) {
 }
 
 export function filingBillSlugs(filing: Filing): string[] {
-  const references = filing.bills ?? byId[filing.uuid] ?? [];
+  // The reconciled map is authoritative. An empty embedded array must
+  // never hide a fresh full-text match or recover a superseded citation.
+  const references = byId[filing.uuid] ?? [];
   return [...new Set(references)].filter((slug) => !holdReason(filing, slug));
 }
 

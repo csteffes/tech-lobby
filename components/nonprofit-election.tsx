@@ -2,9 +2,9 @@ import Link from "next/link";
 import { PartyMark } from "@/components/party-mark";
 import { SourceLink } from "@/components/ui-bits";
 import { formatDay } from "@/lib/congress";
-import { fec } from "@/lib/fec";
+import { cycleLabel, cycleQuery, fec } from "@/lib/fec";
 import {
-  disclosureUrl, electionCommitteeUrl, electionRecordUrl, electionMember, electionMoney,
+  disclosureUrl, electionCycle, electionCommitteeUrl, electionRecordUrl, electionMember, electionMoney,
   electionPac, electionReviewed, electioneeringCommunications, publicKnowledgeReports, receiptCommittees, type CampaignPayment, type ReviewedPac,
 } from "@/lib/nonprofit-election";
 
@@ -14,7 +14,7 @@ function Candidate({ id, name, party }: { id: string | null; name: string; party
     <span className="inline-flex items-center gap-1.5">
       <PartyMark party={party} />
       {member ? <Link className="home-link" href={`/people/${member.slug}`}>{member.name}</Link>
-        : id ? <SourceLink href={`https://www.fec.gov/data/candidate/${id}/?cycle=2026`}>{name}</SourceLink> : name}
+        : id ? <SourceLink href={`https://www.fec.gov/data/candidate/${id}/?cycle=${electionCycle}`}>{name}</SourceLink> : name}
     </span>
   );
 }
@@ -67,7 +67,7 @@ function CampaignPayments({ pac, firm }: { pac: ReviewedPac; firm: boolean }) {
       {featured && <ul className="max-w-3xl border-y"><Payment gift={featured} committeeId={pac.committeeId} /></ul>}
       <details className="max-w-3xl">
         <summary className="cursor-pointer font-medium text-primary">Other campaign payments and adjustments ({others.length})</summary>
-        <ul className="divide-y">{others.map((gift) => <Payment key={gift.id} gift={gift} committeeId={pac.committeeId} />)}</ul>
+        <ul className="divide-y">{others.map((gift) => <Payment key={gift.file + "-" + gift.id} gift={gift} committeeId={pac.committeeId} />)}</ul>
       </details>
       <details className="max-w-3xl text-xs text-muted-foreground">
         <summary className="cursor-pointer">How we matched the reports</summary>
@@ -100,17 +100,18 @@ function ActionReceipts() {
       <section id="electioneering" className="max-w-3xl scroll-mt-20 space-y-2 border-b pb-4">
         <h3 className="font-semibold">Electioneering communications by Public First Action</h3>
         {electioneeringCommunications.map((ad) => (
-          <div key={ad.file} className="space-y-1">
+          <div key={ad.file + "-" + ad.image} className="space-y-1">
             <p>
-              Public First Action Inc. reported paying <strong>{electionMoney(ad.amount)}</strong> to {ad.payee} on {formatDay(ad.paid)} for a TV ad
-              naming <Candidate id={ad.candidateId} name={ad.candidate} party={electionMember(ad.candidateId)?.party ?? ""} />.
+              Public First Action Inc. reported paying <strong>{electionMoney(ad.amount)}</strong> to {ad.payee} on {formatDay(ad.paid)} for a communication
+              naming {ad.candidates.map(({ candidateId, candidate }, index) =>
+                <span key={candidateId}>{index ? ", " : ""}<Candidate id={candidateId} name={candidate} party={electionMember(candidateId)?.party ?? ""} /></span>)}.
               The reported distribution date was {formatDay(ad.distributed)}.
             </p>
             <p className="text-muted-foreground">
-              The filing identifies the candidate without specifying support or opposition. This record does not link a particular donor to the ad.
+              The filing names candidates without specifying support or opposition. This record does not link a particular donor to the ad.
               We count this payment separately from campaign receipts and independent expenditures.
             </p>
-            <SourceLink href={`https://www.fec.gov/data/electioneering-communications/?committee_id=${ad.filerId}&max_date=12-31-2026&min_date=01-01-2025`}>
+            <SourceLink href={`https://www.fec.gov/data/electioneering-communications/?committee_id=${ad.filerId}&max_date=12-31-${electionCycle}&min_date=01-01-${electionCycle - 1}`}>
               FEC electioneering report · {ad.file}
             </SourceLink>
           </div>
@@ -120,7 +121,7 @@ function ActionReceipts() {
         <h3 className="font-semibold">Receipts from Public First Action</h3>
         <p className="text-muted-foreground">
           These committees identified <SourceLink href={electionCommitteeUrl("C30003586")}>Public First Action Inc.</SourceLink> as a source of receipts.
-          We matched the reported names and addresses. <Link className="home-link" href="/money/public-first-pac">Public First</Link> is a separate super PAC.
+          We matched the reported names and addresses. <Link className="home-link" href={"/money/public-first-pac" + cycleQuery(electionCycle)}>Public First</Link> is a separate super PAC.
           Payments it made are excluded. Receipt values include reported services in kind.
         </p>
       </div>
@@ -128,7 +129,7 @@ function ActionReceipts() {
         {receiptCommittees.map(({ committee, receipts, amount }) => (
           <div className="space-y-1 py-3" key={committee.committeeId}>
             <div className="flex items-baseline justify-between gap-3">
-              <Link className="home-link" href={`/money/${committee.slug}`}>{committee.name}</Link>
+              <Link className="home-link" href={`/money/${committee.slug}${cycleQuery(electionCycle)}`}>{committee.name}</Link>
               <strong className="shrink-0 tabular-nums">{electionMoney(amount)}</strong>
             </div>
             <p className="text-xs text-muted-foreground">
@@ -138,7 +139,7 @@ function ActionReceipts() {
               <summary className="cursor-pointer text-primary">View {receipts.length} {receipts.length === 1 ? "receipt" : "receipts"}</summary>
               <ul className="divide-y">
                 {receipts.map((r) => (
-                  <li className="flex flex-wrap items-baseline justify-between gap-x-4 py-2" key={r.id}>
+                  <li className="flex flex-wrap items-baseline justify-between gap-x-4 py-2" key={r.file + "-" + r.id}>
                     <div>
                       <p>{r.donor} · {formatDay(r.date)}</p>
                       <p className="my-1 text-muted-foreground">
@@ -185,7 +186,7 @@ function ActionReceipts() {
             No itemized independent expenditures in the {committee.name} snapshot through {formatDay(committee.through)}.
           </p>
         ))}
-        <p className="text-xs text-muted-foreground">Itemized spending from the FEC snapshot dated {formatDay(fec.retrievedAt)} can differ from committee summary totals.</p>
+        <p className="text-xs text-muted-foreground">The FEC snapshot dated {formatDay(fec.retrievedAt)} uses regular Schedule E filings. Provisional notices are separate.</p>
       </div>
     </div>
   );
@@ -196,7 +197,7 @@ function ElectionSection({ children, firm = false }: { children: React.ReactNode
     <section id="election" className="scroll-mt-20 space-y-4 border-t pt-5 text-sm leading-6 [overflow-wrap:anywhere]">
       <div>
         <h2 className="home-heading">{firm ? "Firm PAC contributions" : "Campaign records"}</h2>
-        <p className="text-xs text-muted-foreground">2025–26 federal election cycle · Reviewed {formatDay(electionReviewed)} · Separate from the selected reporting period</p>
+        <p className="text-xs text-muted-foreground">{cycleLabel(electionCycle)} federal election cycle · Reviewed {formatDay(electionReviewed)} · Separate from the selected reporting period</p>
       </div>
       {children}
     </section>
@@ -205,11 +206,12 @@ function ElectionSection({ children, firm = false }: { children: React.ReactNode
 
 export function NonprofitElection({ slug }: { slug: string }) {
   const pac = electionPac(slug);
+  const last = publicKnowledgeReports.at(-1);
   return (
     <ElectionSection>
       {slug === "public-first-action" ? <ActionReceipts /> : slug === "public-knowledge" ? (
         <div className="max-w-3xl space-y-2 text-muted-foreground">
-          <p>Public Knowledge marked “No Contributions” on its organization reports through June 2026. We have not reviewed the second half of 2026.</p>
+          {last && <p>Public Knowledge marked “No Contributions” on the organization reports listed here through {last.period === "mid_year" ? "June" : "December"} {last.year}.</p>}
           <ul className="flex flex-wrap gap-x-5 text-xs">
             {publicKnowledgeReports.map((report) => (
               <li key={report.id}>

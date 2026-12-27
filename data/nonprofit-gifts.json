@@ -25,6 +25,12 @@
       "publisher": "Gates Foundation",
       "date": "2023-11"
     },
+    "gates-2017": {
+      "url": "https://www.gatesfoundation.org/about/committed-grants/2017/11/inv-009928",
+      "title": "Grant INV-009928 to Code.org",
+      "publisher": "Gates Foundation",
+      "date": "2017-11"
+    },
     "gates-2015": {
       "url": "https://www.gatesfoundation.org/about/committed-grants/2015/08/opp1129712",
       "title": "Grant OPP1129712 to Code.org",
@@ -1971,6 +1977,27 @@
       "sources": [
         "code-annual",
         "ferdowsi"
+      ]
+    },
+    {
+      "id": "code-org-gates-2017",
+      "nonprofit": "code-org",
+      "donor": "Gates Foundation",
+      "donorType": "foundation",
+      "companySlug": "microsoft",
+      "connection": "indirect",
+      "role": "Microsoft co-founder Bill Gates chairs the foundation.",
+      "status": "committed",
+      "date": "2017-11",
+      "amountKind": "exact",
+      "amount": 4000000,
+      "minimum": null,
+      "maximum": null,
+      "purpose": "Support Code.org’s programs and evaluation work.",
+      "note": "The grant record identifies the commitment month and leaves payment dates open.",
+      "sources": [
+        "gates-2017",
+        "gates-chair"
       ]
     },
     {

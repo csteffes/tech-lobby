@@ -50,6 +50,7 @@ const companyLabels: Record<string, string> = {
   "rego-payment-architectures": "REGO",
   "resilient-solutions-21-inc-rs21": "RS21",
   "sb-technology-inc-d-b-a-sandboxaq": "SandboxAQ",
+  "sentinel-cyber-security": "Sentinel Cyber",
   "sk-americas-sk-hynix": "SK Americas / hynix",
   "unity-technologies-sf": "Unity",
   "wiz": "Wiz",

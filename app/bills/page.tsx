@@ -1,16 +1,18 @@
+import Link from "next/link";
 import { Suspense } from "react";
 import { BillExplorer, type BillRow } from "@/components/bill-explorer";
 import { LoadingState } from "@/components/loading-state";
 import { isStandaloneBill } from "@/lib/dashboard";
 import { billTies, extraNames, tiePreview } from "@/lib/bill-ties";
-import { STAGE_LABEL, STAGE_ORDER, bills, billsRetrievedAt, formatDay, legislatorById, migrations, partyLetter } from "@/lib/congress";
+import { STAGE_LABEL, STAGE_ORDER, bills, billsRetrievedAt, congressLabel, formatDay, legislatorById, migrations, partyLetter } from "@/lib/congress";
 import { billClients, quarterOf } from "@/lib/filing-bills";
 import { billTextVersion } from "@/lib/policy-passages";
+import { fec } from "@/lib/fec";
 import { snapshot } from "@/lib/snapshot";
 
 export const metadata = {
   title: "AI bills in Congress · Lobbied",
-  description: "AI-related bills tracked in the 119th Congress, their status, shared legislative wording and the clients named in lobbying disclosures.",
+  description: "AI-related bills tracked in Congress, their status, shared legislative wording and the clients named in lobbying disclosures.",
 };
 
 export default function BillsPage() {
@@ -32,12 +34,13 @@ export default function BillsPage() {
     });
     return {
       slug: bill.slug,
+      congress: bill.congress,
       label: bill.label,
       title: bill.title,
       officialTitle: bill.officialTitle,
       aliases: bill.aliases,
       stage: bill.stage,
-      kind: bill.vehicle ? "larger" : isStandaloneBill(bill) ? "bills" : "resolutions",
+      kind: bill.scope === "provision" ? "provisions" : bill.vehicle ? "larger" : isStandaloneBill(bill) ? "bills" : "resolutions",
       sponsor: sponsor ? `${sponsor.name} (${partyLetter(sponsor.party)}-${sponsor.state})` : (bill.sponsorName ?? ""),
       sponsorParty: sponsor?.party ?? null,
       latestDate: bill.latestAction.date ?? "",
@@ -59,20 +62,23 @@ export default function BillsPage() {
     <main className="page-shell gap-3 sm:gap-5">
       <header className="space-y-2 sm:space-y-3">
         <p className="flex flex-wrap justify-between gap-x-4 gap-y-1 text-xs sm:text-sm font-semibold text-muted-foreground">
-          <span>119th Congress · Bills updated {formatDay(billsRetrievedAt)}</span>
+          <span>{congressLabel} · Bills checked {formatDay(billsRetrievedAt)}</span>
           <span>Lobbying reports · {snapshot.periods[0].label} – {snapshot.periods.at(-1)?.label}</span>
         </p>
         <h1 className="font-heading text-[2rem] leading-[1.02] font-extrabold sm:text-[2.75rem]">AI bills in Congress</h1>
+        <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-primary">
+          <Link href="/bills?kind=provisions" className="hover:underline">Bills with reviewed AI provisions →</Link>
+          <Link href="/bills/catalog" className="hover:underline">Search the full legislative catalog →</Link>
+        </div>
       </header>
 
       <Suspense fallback={<LoadingState label="Loading bills…" />}>
-        <BillExplorer rows={rows} stages={stages} names={names} />
+        <BillExplorer cycle={fec.cycle} rows={rows} stages={stages} names={names} />
       </Suspense>
 
       <p className="text-xs leading-5 text-muted-foreground">
-        We track AI-related measures by title or by an artificial intelligence subject tag and related language.
-        Resolutions and large bills containing AI provisions are counted separately.{" "}
-        <a className="underline underline-offset-2" href="https://www.govinfo.gov/bulkdata/BILLSTATUS/119">GovInfo bill records</a>
+        Standalone bills use the AI title screen. Reviewed AI provisions, resolutions and large legislative vehicles are listed separately.{" "}
+        <a className="underline underline-offset-2" href="https://www.govinfo.gov/bulkdata/BILLSTATUS">GovInfo bill records</a>
       </p>
     </main>
   );

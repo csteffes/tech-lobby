@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { CompanyLogo } from "@/components/company-logo";
 import { priorityCompanies } from "@/lib/company-priority";
 import { companySlugForEntity } from "@/lib/evidence";
-import { fec } from "@/lib/fec";
+import { fec, type FecData } from "@/lib/fec";
 import { formatMoney, formatRankedMoney } from "@/lib/format";
 
 function Figure({ value }: { value?: number }) {
@@ -16,13 +16,13 @@ export function moneyHref(slug: string) {
   return `/companies/${companySlugForEntity(slug) ?? slug}?tab=money`;
 }
 
-export function FeaturedCompanies({ pacTotals }: { pacTotals: ReadonlyMap<string, number> }) {
+export function FeaturedCompanies({ pacTotals, data = fec }: { pacTotals: ReadonlyMap<string, number>; data?: FecData }) {
   return (
     <section aria-labelledby="featured-companies" className="space-y-2">
       <h2 id="featured-companies" className="font-heading text-lg font-bold">Featured companies</h2>
       <div className="grid divide-y border-y md:grid-cols-3 md:divide-x md:divide-y-0">
         {priorityCompanies.map(({ slug, name }) => {
-          const personal = fec.employeeGifts[slug]?.amount;
+          const personal = data.employeeGifts[slug]?.amount;
           const pac = pacTotals.get(slug);
           return (
             <Link key={slug} href={moneyHref(slug)}

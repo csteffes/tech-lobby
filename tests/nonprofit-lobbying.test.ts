@@ -8,7 +8,7 @@ import {
   nonprofitLobbyingForFirm,
   nonprofitLobbyingForMember,
 } from "../lib/nonprofit-lobbying";
-import { nonprofits } from "../lib/nonprofits";
+import { nonprofits, reportingYears } from "../lib/nonprofits";
 
 describe("nonprofit LD-2 reports", () => {
   const reports = nonprofits.flatMap(({ slug }) => nonprofitLobbyingFor(slug));
@@ -91,7 +91,7 @@ describe("nonprofit LD-2 reports", () => {
     assert.equal(bose.amountNote, "Less than $5,000");
     assert.ok(nonprofitLobbyingCoverage("code-org").searchUrls.some((url) => url.includes("CodeAI")));
     assert.deepEqual(nonprofitLobbyingFor("public-first-action"), []);
-    assert.deepEqual(nonprofitLobbyingCoverage("public-first-action").searchedYears, [2025, 2026]);
+    assert.deepEqual(nonprofitLobbyingCoverage("public-first-action").searchedYears, reportingYears.map(Number));
     assert.deepEqual(nonprofitLobbyingCoverage("public-first-pac").searchedYears, []);
   });
 });

@@ -1,9 +1,11 @@
+import { io } from "next/cache";
 import Link from "next/link";
 import { feedDate, feedHref, feedItems, kindLabel } from "@/lib/feed";
 
 // Anchor the seven days to the newest dated record. Month-only sources
 // cannot reliably be assigned to a week. Prefer distinct bills and topics.
-export function WeeklyBrief() {
+export async function WeeklyBrief() {
+  await io();
   const dated = feedItems().filter(item => /^\d{4}-\d{2}-\d{2}$/.test(item.date));
   const end = dated[0]?.date;
   if (!end) return null;

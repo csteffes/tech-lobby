@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { PageHeading } from "@/components/ui-bits";
 import { CampaignTies, type CampaignQuery } from "./campaign-ties";
 import { PeopleExplorer } from "@/components/people-explorer";
-import { bills, billsRetrievedAt, formatDay, legislators, seatLabel, votes } from "@/lib/congress";
+import { bills, congressLabel, rosterRetrievedAt, formatDay, legislators, seatLabel, votes } from "@/lib/congress";
 import { sponsorshipCounts } from "@/lib/dashboard";
 import { fec } from "@/lib/fec";
 
@@ -26,13 +26,13 @@ export default function PeoplePage({ searchParams }: { searchParams: Promise<Cam
 
   return (
     <main className="page-shell gap-6">
-      <PageHeading eyebrow={`119th Congress · records retrieved ${formatDay(billsRetrievedAt)}`} title="Members of Congress">
+      <PageHeading eyebrow={`${congressLabel} · roster checked ${formatDay(rosterRetrievedAt)}`} title="Members of Congress">
         Explore campaign funding and see who sponsored or cosponsored standalone AI bills.
       </PageHeading>
       <Suspense fallback={<div className="h-20 border-y py-5 text-sm text-muted-foreground">Loading campaign ties…</div>}>
         <CampaignTies searchParams={searchParams} />
       </Suspense>
-      <PeopleExplorer people={current.sort((a, b) => a.last.localeCompare(b.last)).map((person) => ({
+      <PeopleExplorer cycle={fec.cycle} people={current.sort((a, b) => a.last.localeCompare(b.last)).map((person) => ({
         id: person.id,
         slug: person.slug,
         name: person.name,
@@ -47,7 +47,7 @@ export default function PeoplePage({ searchParams }: { searchParams: Promise<Cam
       }))} />
       <p className="text-xs text-muted-foreground">
         The House includes delegates and the resident commissioner. Member profiles include votes from {votes.length} tracked roll calls on AI bills and amendments.{" "}
-        <a className="underline" href="https://www.govinfo.gov/bulkdata/BILLSTATUS/119">GovInfo bill records</a>
+        <a className="underline" href="https://www.govinfo.gov/bulkdata/BILLSTATUS">GovInfo bill records</a>
       </p>
     </main>
   );

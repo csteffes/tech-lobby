@@ -44,7 +44,7 @@ export function shareCard(section: string, slug: string): ShareCard | undefined 
       section, slug, headline: bill.title,
       title: shorten(`${bill.label} · ${bill.title}`, 85),
       detail: `${bill.label}  ·  ${stageLabel(bill.stage)}`,
-      description: `${bill.label}, 119th Congress. ${shorten(bill.title, 125)}`,
+      description: `${bill.label}, ${bill.congress}th Congress. ${shorten(bill.title, 125)}`,
     };
   }
 

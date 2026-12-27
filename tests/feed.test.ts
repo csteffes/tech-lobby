@@ -17,9 +17,19 @@ function record(id: string) {
   return item;
 }
 
+// A reviewed item can move off page one as later filings arrive.
+function searchRows(filters: Parameters<typeof feedPage>[0]) {
+  const { total, rows } = feedPage(filters);
+  for (let offset = PAGE_SIZE; offset < total; offset += PAGE_SIZE) {
+    rows.push(...feedPage({ ...filters, offset }).rows);
+  }
+  assert.equal(rows.length, total);
+  return rows;
+}
+
 describe("activity feed", () => {
   it("includes every dated filing, including missing amounts, without duplicate IDs", () => {
-    const expected = snapshot.filings.filter((f) => f.periodId === snapshot.latestPeriodId && f.posted);
+    const expected = snapshot.filings.filter((f) => f.posted);
     const actual = all.filter((i) => i.kind === "lobbying");
     assert.equal(actual.length, expected.length);
     assert.equal(new Set(all.map((i) => i.id)).size, all.length);
@@ -77,10 +87,11 @@ describe("activity feed", () => {
     assert.match(notice.summary, /Jan 19, 2027 at 10 a.m. ET/);
     assert.ok(notice.source.url.includes("FR-2026-11-19"));
   });
-  it("normalizes punctuation and finds bill references outside the tracked bill collection", () => {
-    assert.deepEqual(feedPage({ q: "S4784" }), feedPage({ q: "s. 4784" }));
-    assert.equal(feedPage({ q: "S4784" }).rows[0].status, "Senate vote 340");
-    assert.equal(feedPage({ q: "6088" }).rows[0].id, "ev-trump-says-will-sign");
+  it("normalizes punctuation and finds historical bill references after the quarter changes", () => {
+    const results = searchRows({ q: "S4784" });
+    assert.deepEqual(results, searchRows({ q: "s. 4784" }));
+    assert.equal(results.find(row => row.id === "ev-senate-cloture-fails-s4784")?.status, "Senate vote 340");
+    assert.ok(searchRows({ q: "6088" }).some(row => row.id === "ev-trump-says-will-sign"));
     assert.ok(feedPage({ q: "hr 8800", kind: "lobbying" }).total > 0);
   });
   it("keeps the feed's order and shows shared updates once across company-filtered pages", () => {
@@ -98,8 +109,8 @@ describe("activity feed", () => {
   });
   it("intersects company filters with search, type and followed items and explains related bills once", () => {
     const filters = { companies: ["nvidia"], kind: "legislation", q: "S. 4784" };
-    const result = feedPage({ ...filters, following: ["org:nvidia"] });
-    const vote = result.rows.find(row => row.id === "ev-senate-cloture-fails-s4784");
+    const result = searchRows({ ...filters, following: ["org:nvidia"] });
+    const vote = result.find(row => row.id === "ev-senate-cloture-fails-s4784");
     assert.deepEqual(vote?.matched, ["A filing for NVIDIA mentions S. 4784"]);
     assert.equal(feedPage({ ...filters, following: [] }).total, 0);
     assert.equal(feedPage({ ...filters, kind: "campaign" }).total, 0);
@@ -130,18 +141,24 @@ describe("activity feed", () => {
     const xml = await (await GET(new Request("https://lobbied.org/feed.xml"))).text();
     assert.equal(xml.match(/<item>/g)?.length, 60);
     assert.doesNotMatch(xml, /Invalid Date|Why it matters:/);
-    assert.match(xml, /<guid isPermaLink="false">/);
-    assert.match(xml, /vote_119_2_00340.htm/);
-    assert.match(xml, /BILLS-119s6088enr/);
+    const entries = xml.split("<item>").slice(1);
+    const escape = (text: string) => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+    for (const [i, item] of all.slice(0, 60).entries()) {
+      assert.ok(entries[i].includes('<guid isPermaLink="false">' + escape(item.id) + "</guid>"));
+      for (const source of item.sources) assert.ok(entries[i].includes(escape(source.url)), item.id);
+    }
+    assert.ok(record("ev-senate-cloture-fails-s4784").sources.some(s => s.url.includes("vote_119_2_00340.htm")));
+    assert.ok(record("ev-trump-says-will-sign").sources.some(s => s.url.includes("BILLS-119s6088enr")));
   });
 });
 
 describe("watchlist", () => {
   it("matches a newly introduced bill by sponsor, dated cosponsorships and individual roll calls", () => {
     const following = ["person:greg-landsman"];
-    const result = feedPage({ following, q: "H.R. 11497" });
-    assert.ok(result.rows.some((row) => row.matched?.includes("Greg Landsman · Bill sponsor")));
-    assert.ok(feedPage({ following }).rows.some((row) => row.matched?.some((r) => r.includes("cosponsor"))));
+    const result = searchRows({ following, q: "H.R. 11497" });
+    assert.ok(result.some((row) => row.matched?.includes("Greg Landsman · Bill sponsor")));
+    assert.ok(searchRows({ following }).some((row) => row.matched?.some((r) => r.includes("cosponsor"))));
     const vote = votes[0];
     const member = Object.keys(vote.members).map(legislatorById).find(Boolean)!;
     const item = record("vote-" + vote.id);

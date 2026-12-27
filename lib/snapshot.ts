@@ -1,3 +1,4 @@
+import { closedWindow } from "@/lib/reporting-periods";
 import snapshotJson from "@/data/snapshot.json";
 import type {
   CategoryId,
@@ -35,15 +36,11 @@ export function resolveScope(scope?: string): ScopeId {
 }
 
 export function previousPeriodId(periodId: string): string | null {
-  const index = snapshot.periods.findIndex((period) => period.id === periodId);
-  if (index <= 0) return null;
-  return snapshot.periods[index - 1]?.id ?? null;
+  return closedWindow(snapshot.periods, periodId, 2)[0]?.id ?? null;
 }
 
 export function yoyPeriodId(periodId: string): string | null {
-  const index = snapshot.periods.findIndex((period) => period.id === periodId);
-  if (index < 4) return null;
-  return snapshot.periods[index - 4]?.id ?? null;
+  return closedWindow(snapshot.periods, periodId, 5)[0]?.id ?? null;
 }
 
 export function totalsForScope(scope: ScopeId): CategoryTotal[] {

@@ -13,8 +13,8 @@ import { billMatchesQuery, billSearchKey, billSearchText } from "@/lib/bill-sear
 import type { Bill } from "@/lib/congress";
 import { withQuery } from "@/lib/query";
 
-export type BillRow = Pick<Bill, "slug" | "label" | "title" | "officialTitle" | "aliases" | "stage"> & {
-  kind: "bills" | "larger" | "resolutions";
+export type BillRow = Pick<Bill, "congress" | "slug" | "label" | "title" | "officialTitle" | "aliases" | "stage"> & {
+  kind: "provisions" | "bills" | "larger" | "resolutions";
   sponsor: string;
   sponsorParty: string | null;
   latestDate: string;
@@ -33,15 +33,16 @@ const modes = [
 const grid = "grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 md:grid-cols-[minmax(0,1fr)_16%_14%_10.5rem_4.5rem] lg:grid-cols-[minmax(0,1fr)_16%_14%_12rem_5.5rem]";
 const select = "h-11 min-w-0 rounded-md border border-input bg-background px-2 text-sm";
 const pageSize = 30;
-const defaults = { q: "", stage: "", sort: "clients", view: "all", kind: "bills", overlap: "" };
+const defaults = { q: "", stage: "", sort: "clients", view: "all", kind: "bills", overlap: "", congress: "" };
 
 type Props = {
   rows: BillRow[];
+  cycle: number;
   stages: { id: string; label: string }[];
   names: Record<string, string>;
 };
 
-export function BillExplorer({ rows, stages, names }: Props) {
+export function BillExplorer({ rows, stages, names, cycle }: Props) {
   const params = useSearchParams();
   const [limit, setLimit] = useState(pageSize);
   const [q, setQuery] = useState(params.get("q") ?? "");
@@ -59,8 +60,10 @@ export function BillExplorer({ rows, stages, names }: Props) {
   const sort = params.get("sort") === "date" ? "date" : "clients";
   const view = params.get("view") === "related" ? "related" : modes.find(([key]) => key === params.get("view"))?.[0] ?? "all";
   const comparing = view === "shared" || view === "related";
-  const kind = ["larger", "resolutions"].find((key) => key === params.get("kind")) ?? "bills";
-  const filters = { q, stage, sort, view, kind, overlap };
+  const kind = ["larger", "resolutions", "provisions"].find((key) => key === params.get("kind")) ?? "bills";
+  const congresses = [...new Set(rows.map(row => String(row.congress)))].sort();
+  const congress = congresses.find(term => term === params.get("congress")) ?? "";
+  const filters = { q, stage, sort, view, kind, overlap, congress };
 
   function urlFor(next: typeof filters) {
     const changed = Object.entries(next).filter(([key, value]) => value !== defaults[key as keyof typeof defaults]);
@@ -75,21 +78,23 @@ export function BillExplorer({ rows, stages, names }: Props) {
     setLimit(pageSize);
   }
 
-  const all = rows.filter((r) => r.kind === "bills");
+  const selected = rows.filter(r => !congress || String(r.congress) === congress);
+  const all = selected.filter((r) => r.kind === "bills");
   const laws = all.filter((r) => r.stage === "law");
   const advanced = all.filter((r) => r.stage !== "introduced");
   const citation = billSearchKey(q);
-  const exact = rows.find((r) => r.slug === citation);
+  const cited = selected.filter(r => r.slug === citation || r.slug.split("-").at(-1) === citation);
+  const exact = cited[0];
   const term = billSearchText(q);
   const focusFirm = term && Object.keys(names).find(id => billSearchText(names[id]) === term || billSearchText(id) === term ||
     (term === "a16z" && id === "a16z-andreessen-horowitz"));
-  const matches = rows.filter((r) => {
-    if (exact ? r !== exact : r.kind !== kind) return false;
+  const matches = selected.filter((r) => {
+    if (exact ? !cited.includes(r) : r.kind !== kind) return false;
     if (stage && stage !== r.stage) return false;
     if (overlap && !r.ties.overlaps) return false;
     if (view === "named" && !r.clients.length) return false;
     if (comparing && !r.shared.some((match) => match.larger === (view === "shared"))) return false;
-    if (billMatchesQuery(r, q) || (term && billSearchText(r.sponsor).includes(term))) return true;
+    if (exact || billMatchesQuery(r, q) || (term && billSearchText(r.sponsor).includes(term))) return true;
     if (!term) return false;
     const firms = overlap ? r.ties.slugs.slice(0, r.ties.overlaps) : [...r.clients, ...r.ties.slugs];
     return firms.some(id => (view !== "named" || r.clients.includes(id)) &&
@@ -109,7 +114,7 @@ export function BillExplorer({ rows, stages, names }: Props) {
       <p className="text-sm leading-5 sm:text-[15px] sm:leading-6 text-muted-foreground">
         Of {all.length} standalone AI-related bills tracked, {advanced.length} advanced past introduction.{" "}
         {laws.length === 1 ? <>Only the <button type="button" className="font-semibold text-primary hover:underline"
-          onClick={() => update({ ...defaults, stage: "law" })}>{laws[0].title}</button> became law.</> :
+          onClick={() => update({ ...defaults, stage: "law", congress })}>{laws[0].title}</button> became law.</> :
           <>{laws.length} became law.</>}
       </p>
       <div className="grid grid-cols-[1.2fr_1fr] gap-2 pt-1 md:grid-cols-[minmax(0,1fr)_12rem_10rem]">
@@ -149,6 +154,13 @@ export function BillExplorer({ rows, stages, names }: Props) {
             focusFirm ? <> · {named} in this firm’s filings</> :
             <> · {named} named<span className="hidden min-[380px]:inline"> in filings</span></>}
         </p>
+        {congresses.length > 1 && (
+          <select className="min-h-8 bg-background text-xs" aria-label="Congress" value={congress}
+            onChange={event => update({ congress: event.target.value })}>
+            <option value="">All Congresses</option>
+            {congresses.map(term => <option key={term} value={term}>{term}th Congress</option>)}
+          </select>
+        )}
         {comparing ? (
           <select className="min-h-8 bg-background text-xs text-muted-foreground" aria-label="Compare wording with"
             value={view} onChange={(e) => update({ view: e.target.value })}>
@@ -161,6 +173,7 @@ export function BillExplorer({ rows, stages, names }: Props) {
             <option value="bills">Standalone bills</option>
             <option value="resolutions">Resolutions</option>
             <option value="larger">Larger bills</option>
+            <option value="provisions">Reviewed AI provisions</option>
           </select>
         )}
         {returned && <button type="button" onClick={() => update(defaults)} className="min-h-8 shrink-0 font-medium text-primary hover:underline">Clear all</button>}
@@ -184,7 +197,7 @@ export function BillExplorer({ rows, stages, names }: Props) {
               number of evidence types, endorsements, quarters reported and the largest single PAC or executive total. Remaining ties sort alphabetically.
             </p>
             <p className="py-1">
-              Clients count once per bill. We match 2025–26 campaigns by FEC candidate ID. Employee, household, nonprofit, position and co-lead coverage is selective.
+              Clients count once per bill. We match {cycle - 1}–{String(cycle).slice(-2)} campaigns by FEC candidate ID. Employee, household, nonprofit, position and co-lead coverage is selective.
               We don’t attribute outside spending or a nonprofit’s position to its donors. Missing records don’t rule out a connection.
             </p>
           </details>
@@ -239,7 +252,7 @@ function BillItem({ row, ties, larger, names, stage, returned, term }: {
         <div className="min-w-0 wrap-anywhere">
           <Link href={href} className="font-semibold leading-snug tracking-tight underline-offset-2 hover:underline">
             <span className="block">{row.title}</span>
-            <span className="mr-2 text-[13px] font-medium tracking-normal text-primary">{row.label}</span>
+            <span className="mr-2 text-[13px] font-medium tracking-normal text-primary">{row.label} · {row.congress}th</span>
           </Link>
           {row.sponsor && <span className="mt-0.5 inline-flex max-w-full items-center gap-1.5 text-[13px] leading-5 text-muted-foreground">
             {row.sponsorParty && <PartyMark party={row.sponsorParty} />}{row.sponsor}

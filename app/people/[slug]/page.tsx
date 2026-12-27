@@ -10,6 +10,7 @@ import { PartyMark } from "@/components/party-mark";
 import { EmptyNote, PageHeading, Pill, SourceLink, StagePill, Stat } from "@/components/ui-bits";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import {
+  congressLabel,
   billLabel,
   billsCosponsoredBy,
   billsSponsoredBy,
@@ -21,7 +22,7 @@ import {
 } from "@/lib/congress";
 import { isStandaloneBill } from "@/lib/dashboard";
 import { companySlugForEntity } from "@/lib/evidence";
-import { entityName, independentForCandidate, pacGiftsForCandidate, seatLabel as raceLabel } from "@/lib/fec";
+import { fec, entityName, independentForCandidate, pacGiftsForCandidate, seatLabel as raceLabel } from "@/lib/fec";
 import { formatMoney } from "@/lib/format";
 import { LoadingState } from "@/components/loading-state";
 import { memberCompanyTies } from "@/lib/campaign-ties";
@@ -56,7 +57,8 @@ async function PersonContent({ params }: { params: Promise<{ slug: string }> }) 
   const joined = billsCosponsoredBy(person.id);
   const sponsored = authored.filter(isStandaloneBill);
   const cosponsored = joined.filter(isStandaloneBill);
-  const resolutions = [...authored, ...joined].filter((b) => !b.vehicle && !isStandaloneBill(b));
+  const resolutions = [...authored, ...joined].filter((b) => b.type.endsWith("res"));
+  const campaignPeriod = `${fec.cycle - 1}–${String(fec.cycle).slice(-2)}`;
   const votes = votesForMember(person.id);
   const outside = person.fec.flatMap((id) => independentForCandidate(id));
   const ties = memberCompanyTies(person.id);
@@ -65,7 +67,7 @@ async function PersonContent({ params }: { params: Promise<{ slug: string }> }) 
     .sort((a, b) => b.amount - a.amount);
   const raceNote = (side: "support" | "oppose") => {
     const races = [...new Set(outside.filter(row => row.side === side).map(raceLabel))];
-    return [...races, "2025–26 cycle, itemized"].join(" · ");
+    return [...races, `${campaignPeriod} cycle, itemized`].join(" · ");
   };
   const support = outside.filter((o) => o.side === "support").reduce((s, o) => s + o.amount, 0);
   const oppose = outside.filter((o) => o.side === "oppose").reduce((s, o) => s + o.amount, 0);
@@ -90,7 +92,7 @@ async function PersonContent({ params }: { params: Promise<{ slug: string }> }) 
           {person.fec.map((id) => (
             <span key={id}>
               {" · "}
-              <SourceLink href={`https://www.fec.gov/data/candidate/${id}/?cycle=2026`}>
+              <SourceLink href={`https://www.fec.gov/data/candidate/${id}/?cycle=${fec.cycle}`}>
                 FEC {id.startsWith("S") ? "Senate" : id.startsWith("H") ? "House" : "presidential"} record
               </SourceLink>
             </span>
@@ -110,7 +112,7 @@ async function PersonContent({ params }: { params: Promise<{ slug: string }> }) 
       </section>
 
       <MemberCompanyTies member={person} ties={ties} />
-      <MemberBillConnections member={person.name} rows={memberBillTies(person.id, [...authored, ...joined])} />
+      <MemberBillConnections congressLabel={congressLabel} member={person.name} rows={memberBillTies(person.id, [...authored, ...joined])} />
       <MemberLobbyingLinks id={person.id} />
       <RecordLinks links={electionLinksForCandidate(person.fec)} heading="Related campaign records" />
 
@@ -156,7 +158,7 @@ async function PersonContent({ params }: { params: Promise<{ slug: string }> }) 
             ) : null}
             {pacGifts.length > 0 ? (
               <div>
-                <p className="mb-2 text-xs font-semibold text-muted-foreground">PAC contributions to candidates, 2025–26</p>
+                <p className="mb-2 text-xs font-semibold text-muted-foreground">PAC contributions to candidates, {campaignPeriod}</p>
                 <ul className="divide-y divide-border">
                   {pacGifts.map((gift) => (
                     <li key={gift.committeeId + gift.candidateId} className="flex items-center justify-between gap-3 py-2">

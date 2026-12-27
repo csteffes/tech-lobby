@@ -1,6 +1,7 @@
 import records from "@/data/nonprofit-election.json";
 import type { SuperPacReceipt } from "@/lib/fec";
 
+export const electionCycle = records.cycle;
 export const publicFirstReceipts = records.receipts.filter((row) => !row.donorCommittee);
 export const publicFirstTransfers = records.receipts.filter((row) => row.donorCommittee === "C00930503");
 
@@ -10,12 +11,13 @@ export function totalReceipts(rows: typeof records.receipts) {
 
 function receiptUrl(committeeId: string, transfer: boolean) {
   const filter = transfer ? "contributor_id=C00930503" : "contributor_name=PUBLIC+FIRST+ACTION";
-  return `https://www.fec.gov/data/receipts/?committee_id=${committeeId}&two_year_transaction_period=2026&${filter}`;
+  return `https://www.fec.gov/data/receipts/?committee_id=${committeeId}&two_year_transaction_period=${electionCycle}&${filter}`;
 }
 
 /** Replace only reviewed payer/recipient pairs. The two legally distinct
  * payers appear under several spellings in the bulk receipt extracts. */
-export function reviewedSuperPacReceipts(rows: SuperPacReceipt[]): SuperPacReceipt[] {
+export function reviewedSuperPacReceipts(rows: SuperPacReceipt[], cycle = electionCycle): SuperPacReceipt[] {
+  if (cycle !== electionCycle) return rows;
   const committees = new Map(rows.map((row) => [row.committeeId, row.committee]));
   const reviewed = new Set(records.receipts.map((row) => row.recipientId));
   const result = rows.filter((row) => {

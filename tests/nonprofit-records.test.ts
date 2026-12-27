@@ -95,7 +95,9 @@ describe("nonprofit profiles", () => {
     const disclosure = (slug: string) => renderToStaticMarkup(createElement(Supplement, {
       slug, firm: true, filters: firmFilters({}),
     }));
-    assert.ok(disclosure("bg-advocacy-llc").includes("$23,800"));
+    assert.equal(disclosure("bg-advocacy-llc"), "", "The recovered BG report must not be displayed twice");
+    assert.ok(nonprofitRecords("future-of-life-institute", undefined).ai.some(r =>
+      r.firmSlug === "bg-advocacy-llc" && r.amount === 23_800 && r.firmPeriod === r.periodId));
     assert.ok(disclosure("bose-public-affairs-group").includes("Less than $5,000"));
     assert.equal(disclosure("dentons-us-llp"), "");
   });

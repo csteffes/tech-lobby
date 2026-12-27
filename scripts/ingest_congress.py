@@ -1,30 +1,27 @@
-"""Build data/bills.json, data/votes.json and data/legislators.json.
-
-Sources: GovInfo BILLSTATUS and BILLS bulk data (119th Congress), Clerk of the House and
-Senate roll-call XML, the @unitedstates legislator files, and the Federal Register API.
-A bill is included when a title names an AI term, or the Library of Congress assigned it
-the subject "Artificial intelligence" AND a title or summary mentions one.
-"""
+"""Refresh the full GovInfo catalog, public selections, official votes, rosters and rules."""
 
 from __future__ import annotations
 
+import argparse
+import hashlib
 import html
 import json
-import os
 import re
-import time
 import urllib.parse
-import urllib.request
 import xml.etree.ElementTree as ET
-import zipfile
-from datetime import date, datetime, timezone
-from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
+from datetime import date, datetime
 
-ROOT = Path(__file__).resolve().parents[1]
-CACHE = Path(os.environ.get("CONGRESS_CACHE", ROOT / ".cache" / "congress"))
-CONGRESS = 119
-TYPES = ["hr", "s", "hjres", "sjres", "hconres", "sconres", "hres", "sres"]
-UA = {"User-Agent": "congress-tracker/1.0 (public research)"}
+if __package__:
+    from .congress_sources import DATA, EASTERN, Sources, active_congresses, archives, as_of, save, slug_for, start_year
+    from .congress_rolls import chamber_rolls
+    from .federal_register import collect_register
+    from .committee_meetings import collect_meetings
+else:
+    from congress_sources import DATA, EASTERN, Sources, active_congresses, archives, as_of, save, slug_for, start_year
+    from congress_rolls import chamber_rolls
+    from federal_register import collect_register
+    from committee_meetings import collect_meetings
 
 AI_TITLE = re.compile(
     r"artificial intelligence|(?<![A-Za-z.])A\.?I\.?(?![A-Za-z])|machine learning|deep ?fake|\bgenerative (?:AI|artificial intelligence|models?)\b|large language model|foundation model|"
@@ -32,7 +29,11 @@ AI_TITLE = re.compile(
     re.I,
 )
 AI_BODY = re.compile(r"artificial intelligence|machine learning|generative AI|chatbot|deepfake", re.I)
-AI_SUBJECT = {"Artificial intelligence"}
+# Manually verified operative provisions, outside the comparable title series.
+PROVISIONS = {
+    "s6088": ("AI strategy and chip export controls", "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm"),
+    "hr8994": ("Section 3 addresses collective licensing for generative AI", "https://www.govinfo.gov/content/pkg/BILLS-119hr8994ih/html/BILLS-119hr8994ih.htm"),
+}
 # Large vehicles that carried AI provisions; kept for the provision histories.
 VEHICLES = {"hr1", "s1071", "hr3838", "s2296", "hr8800", "s4784", "hr11244"}
 
@@ -41,23 +42,6 @@ SITE = {
     "hconres": "house-concurrent-resolution", "sconres": "senate-concurrent-resolution", "hres": "house-resolution", "sres": "senate-resolution",
 }
 LABEL = {"hr": "H.R.", "s": "S.", "hjres": "H.J.Res.", "sjres": "S.J.Res.", "hconres": "H.Con.Res.", "sconres": "S.Con.Res.", "hres": "H.Res.", "sres": "S.Res."}
-
-
-def get(url: str, target: Path) -> Path:
-    if target.exists() and not os.environ.get("CONGRESS_REFRESH"):
-        return target
-    target.parent.mkdir(parents=True, exist_ok=True)
-    for attempt in range(4):
-        try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=300) as response:
-                target.write_bytes(response.read())
-            return target
-        except OSError as error:
-            if attempt == 3:
-                raise
-            print("retry", url, error)
-            time.sleep(4 * 2**attempt)
-    return target
 
 
 def plain(value: str | None) -> str:
@@ -86,20 +70,36 @@ def stage(actions: list[dict], laws: bool, origin: str) -> str:
     return "introduced"
 
 
-def parse_bill(root: ET.Element, kind: str) -> dict | None:
+def vote_date(raw):
+    if raw and "T" in raw:
+        dt = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+        if dt.tzinfo:
+            return dt.astimezone(EASTERN).date().isoformat()
+    return (raw or "")[:10]
+
+
+def parse_bill(root: ET.Element, kind: str, catalog=None) -> dict | None:
     bill = root.find("bill")
     if bill is None:
         return None
     number = bill.findtext("number") or ""
-    slug = f"{kind}{number}"
+    congress = int(bill.findtext("congress"))
+    slug = slug_for(congress, f"{kind}{number}")
+    label = f"{LABEL[kind]} {number}"
+    bill_url = f"https://www.congress.gov/bill/{congress}th-congress/{SITE[kind]}/{number}"
     titles = [t.findtext("title") or "" for t in bill.findall("titles/item")]
     official = bill.findtext("title") or ""
     summaries = [s for s in bill.findall("summaries/summary")]
     summary = plain(summaries[-1].findtext("text") or summaries[-1].findtext("cdata/text")) if summaries else ""
     subjects = [e.text or "" for e in bill.findall(".//legislativeSubjects/item/name")]
     named = next((m for t in [official, *titles] if (m := AI_TITLE.search(t))), None)
-    tagged = bool(AI_SUBJECT & set(subjects)) and AI_BODY.search(" ".join([official, *titles, summary]))
-    if slug not in VEHICLES and not named and not tagged:
+    if catalog is not None:
+        catalog.append(dict(slug=slug, congress=congress, type=kind, number=number, label=label, title=official,
+                            introduced=bill.findtext("introducedDate"), url=bill_url,
+                            updated=bill.findtext("updateDateIncludingText") or bill.findtext("updateDate"),
+                            hasText=bool(bill.findall("textVersions/item")), summaryHit=bool(AI_BODY.search(summary)),
+                            stage=plain(bill.findtext("latestAction/text"))[:200]))
+    if slug not in VEHICLES and not named and slug not in PROVISIONS:
         return None
 
     actions = []
@@ -111,17 +111,18 @@ def parse_bill(root: ET.Element, kind: str) -> dict | None:
         for vote in item.findall("recordedVotes/recordedVote"):
             url = vote.findtext("url")
             if url and url not in {v["url"] for v in votes}:
-                votes.append({"url": url, "chamber": vote.findtext("chamber"), "roll": vote.findtext("rollNumber"), "date": (vote.findtext("date") or "")[:10], "question": text[:300]})
+                votes.append({"url": url, "chamber": vote.findtext("chamber"), "roll": vote.findtext("rollNumber"), "date": vote_date(vote.findtext("date")), "question": text[:300]})
         if (date, text) in seen:
             continue
         seen.add((date, text))
-        actions.append({"date": date, "text": text})
+        event = hashlib.sha256(f"{slug}/{date}/{text}".encode()).hexdigest()[:16]
+        actions.append({"date": date, "text": text, "id": event, "code": item.findtext("actionCode")})
 
     amendments = []
     for item in bill.findall("amendments/amendment"):
         purpose = plain(item.findtext("purpose") or item.findtext("description"))
         amendment_votes = [
-            {"url": v.findtext("url"), "chamber": v.findtext("chamber"), "roll": v.findtext("rollNumber"), "date": (v.findtext("date") or "")[:10]}
+            {"url": v.findtext("url"), "chamber": v.findtext("chamber"), "roll": v.findtext("rollNumber"), "date": vote_date(v.findtext("date"))}
             for v in item.findall(".//recordedVotes/recordedVote")
         ]
         if slug in VEHICLES and not re.search(r"artificial intelligence|(?<![A-Za-z.])AI(?![A-Za-z])|moratorium", purpose):
@@ -136,7 +137,7 @@ def parse_bill(root: ET.Element, kind: str) -> dict | None:
                 "submitted": (item.findtext("submittedDate") or "")[:10],
                 "latest": plain(item.findtext("latestAction/text"))[:300],
                 "latestDate": item.findtext("latestAction/actionDate"),
-                "votes": amendment_votes,
+                "votes": list({v["url"]:v for v in amendment_votes if v["url"]}.values()),
             }
         )
 
@@ -154,13 +155,15 @@ def parse_bill(root: ET.Element, kind: str) -> dict | None:
         "slug": slug,
         "type": kind,
         "number": number,
-        "label": f"{LABEL[kind]} {number}",
+        "label": label,
+        "congress": congress,
+        "scope": "context" if slug in VEHICLES else "provision" if slug in PROVISIONS else "core",
+        "provisionUrl": PROVISIONS[slug][1] if slug in PROVISIONS else None,
         "title": display,
         "officialTitle": official,
         "aliases": sorted(set(titles) - {"", display, official}),
         "inclusionReason": ("Large bill tracked for AI provisions" if slug in VEHICLES else
-                            f"Title mentions “{named.group().strip()}”" if named else
-                            "Artificial intelligence subject and related title or summary"),
+                            PROVISIONS[slug][0] if slug in PROVISIONS else f"Title mentions “{named.group().strip()}”"),
         "introduced": bill.findtext("introducedDate"),
         "sponsor": sponsor.findtext("bioguideId") if sponsor is not None else None,
         "sponsorName": sponsor.findtext("fullName") if sponsor is not None else None,
@@ -189,24 +192,23 @@ def parse_bill(root: ET.Element, kind: str) -> dict | None:
             key=lambda v: v["date"] or "",
         ),
         "related": [
-            {"slug": f"{(r.findtext('type') or '').lower()}{r.findtext('number')}", "title": r.findtext("title"), "relation": r.findtext("relationshipDetails/item/type")}
+            {"slug": slug_for(congress, f"{(r.findtext('type') or '').lower()}{r.findtext('number')}"), "title": r.findtext("title"), "relation": r.findtext("relationshipDetails/item/type")}
             for r in bill.findall("relatedBills/item")
-            if r.findtext("congress") == str(CONGRESS)
-        ][:12],
+            if r.findtext("congress") == str(congress)
+        ],
         "stage": stage(actions, bill.find("laws/item") is not None, bill.findtext("originChamber") or ""),
         "latestAction": {"date": bill.findtext("latestAction/actionDate"), "text": plain(bill.findtext("latestAction/text"))},
-        "url": f"https://www.congress.gov/bill/{CONGRESS}th-congress/{SITE[kind]}/{number}",
+        "url": bill_url,
         "vehicle": slug in VEHICLES,
     }
 
 
-def vote_record(url: str) -> dict | None:
-    name = re.sub(r"[^A-Za-z0-9]+", "_", url)[-120:] + ".xml"
-    try:
-        root = ET.fromstring(get(url, CACHE / "votes" / name).read_bytes())
-    except (OSError, ET.ParseError) as error:
-        print("vote unavailable", url, error)
-        return None
+def vote_record(src, url: str) -> dict:
+    target = urllib.parse.urlsplit(url)
+    if target.scheme != "https" or target.hostname not in {"clerk.house.gov", "www.senate.gov"}:
+        raise ValueError(f"Unrecognized roll-call source {url}")
+    name = "/".join(target.path.split("/")[-2:])
+    root = ET.fromstring(src.read(f"votes/{name}", url, "xml"))
     if "clerk.house.gov" in url:
         meta = root.find("vote-metadata")
         members = {
@@ -245,70 +247,27 @@ def chamber_since(terms: list[dict]) -> str:
     return first["start"][:4]
 
 
-def federal_register() -> list[dict]:
-    """Presidential documents and rules whose title names AI, since January 2025."""
-    title_terms = re.compile(
-        r"artificial intelligence|super intelligence|(?<![A-Za-z.])AI(?![A-Za-z])|advanced computing|data center|"
-        r"integrated circuit|semiconductor|genesis mission|ratepayer protection pledge",
-        re.I,
-    )
-    found = []
-    for kind in ("PRESDOCU", "RULE", "PRORULE", "NOTICE"):
-        params = [
-            ("per_page", "200"),
-            ("order", "newest"),
-            ("conditions[term]", '"artificial intelligence"'),
-            ("conditions[publication_date][gte]", "2025-01-01"),
-            ("conditions[type][]", kind),
-            *[("fields[]", f) for f in ("title", "type", "publication_date", "html_url", "agencies", "abstract", "document_number", "comments_close_on", "docket_ids")],
-        ]
-        for page in range(1, 11):
-            url = "https://www.federalregister.gov/api/v1/documents.json?" + urllib.parse.urlencode([*params, ("page", str(page))])
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as response:
-                data = json.load(response)
-            for doc in data.get("results") or []:
-                if not title_terms.search(doc["title"]):
-                    continue
-                found.append(
-                    {
-                        "id": doc["document_number"],
-                        "title": doc["title"],
-                        "type": doc["type"],
-                        "date": doc["publication_date"],
-                        "url": doc["html_url"],
-                        "agencies": [a.get("name") for a in doc.get("agencies") or [] if a.get("name")],
-                        "abstract": (doc.get("abstract") or "")[:600],
-                        # Published notice corrects impossible pre-publication API date.
-                        # https://www.govinfo.gov/content/pkg/FR-2026-11-19/html/2026-23539.htm
-                        "commentsClose": ("2027-01-19" if doc["document_number"] == "2026-23539"
-                                          and doc.get("comments_close_on") == "2026-01-19"
-                                          else doc.get("comments_close_on")),
-                        "docket": (doc.get("docket_ids") or [None])[0],
-                    }
-                )
-            if page >= (data.get("total_pages") or 1):
-                break
-    found.sort(key=lambda d: d["date"], reverse=True)
-    return found
-
-
-def main() -> None:
-    bills = []
-    for kind in TYPES:
-        path = get(f"https://www.govinfo.gov/bulkdata/BILLSTATUS/{CONGRESS}/{kind}/BILLSTATUS-{CONGRESS}-{kind}.zip", CACHE / f"st-{CONGRESS}-{kind}.zip")
-        with zipfile.ZipFile(path) as archive:
-            for name in archive.namelist():
-                parsed = parse_bill(ET.fromstring(archive.read(name)), kind)
-                if parsed:
-                    bills.append(parsed)
-    bills.sort(key=lambda b: (b["latestAction"]["date"] or "", b["slug"]), reverse=True)
-    print("bills", len(bills))
-
+def roster(src, congresses):
     people_url = "https://unitedstates.github.io/congress-legislators/"
-    current = json.loads(get(people_url + "legislators-current.json", CACHE / "legislators-current.json").read_text())
-    historical = json.loads(get(people_url + "legislators-historical.json", CACHE / "legislators-historical.json").read_text())
-    committees = json.loads(get(people_url + "committees-current.json", CACHE / "committees-current.json").read_text())
-    membership = json.loads(get(people_url + "committee-membership-current.json", CACHE / "committee-membership-current.json").read_text())
+    current, historical, committees, membership = [src.json("roster/"+key, people_url+key+".json") for key in
+        ("legislators-current", "legislators-historical", "committees-current", "committee-membership-current")]
+    house = ET.fromstring(src.read("roster/house", "https://clerk.house.gov/xml/lists/MemberData.xml", "xml"))
+    senate = ET.fromstring(src.read("roster/senate-assignments", "https://www.senate.gov/legislative/LIS_MEMBER/cvc_member_data.xml", "xml"))
+    house_members = {m.findtext("member-info/bioguideID"): m for m in house.findall("members/member")
+                     if m.findtext("member-info/bioguideID")}
+    senate_members = {m.findtext("bioguideId"): m for m in senate.findall("senator") if m.findtext("bioguideId")}
+    if not (380 <= len(house_members) <= 441 and 90 <= len(senate_members) <= 100):
+        raise ValueError("Unusable chamber rosters")
+    official = set(house_members) | set(senate_members)
+    latest = {p["id"]["bioguide"] for p in current}
+    mismatches = sorted(official ^ latest)
+    if len(mismatches) > 10:
+        raise ValueError("Roster transition incomplete. Keep the previous release.")
+    if int(house.findtext("title-info/congress-num")) != congresses[-1]:
+        raise ValueError("House directory has not yet switched to the new Congress")
+    previous = {p["id"]: p for p in json.loads((DATA / "legislators.json").read_bytes())} if (DATA / "legislators.json").exists() else {}
+    occupied = {p["slug"] for p in previous.values()}
+    issues = []
     recent = [p for p in historical if p["terms"][-1]["end"] >= "2025-01-03"]
 
     by_committee: dict[str, list] = {}
@@ -321,6 +280,16 @@ def main() -> None:
         term = person["terms"][-1]
         ids = person["id"]
         name = person["name"].get("official_full") or f"{person['name']['first']} {person['name']['last']}"
+        code = ids["bioguide"]
+        if code in senate_members and senate_members[code].get("lis_member_id") != ids.get("lis"):
+            raise ValueError(f"Senate LIS crosswalk conflict for {code}")
+        if code in house_members and house_members[code].find("member-info/state").get("postal-code") != term["state"]:
+            issues.append({"id":code, "reason":"state mismatch"})
+        if code in senate_members and senate_members[code].findtext("state") != term["state"]:
+            issues.append({"id":code, "reason":"state mismatch"})
+        for fec_id in ids.get("fec") or []:
+            if not re.fullmatch(r"[HSP][A-Z0-9]{8}", fec_id):
+                issues.append({"id":code,"reason":"unrecognized FEC candidate ID"})
         legislators.append(
             {
                 "id": ids["bioguide"],
@@ -335,57 +304,133 @@ def main() -> None:
                 "chamber": "Senate" if term["type"] == "sen" else "House",
                 "since": chamber_since(person["terms"]),
                 "termEnd": term["end"],
-                "current": person in current,
+                "current": code in latest and code in official,
+                "terms": [{k: t.get(k) for k in ("type", "start", "end", "state", "district", "party")}
+                          for t in person["terms"] if t["end"] >= "2025-01-03"],
                 "committees": by_committee.get(ids["bioguide"], []),
                 "url": f"https://www.congress.gov/member/{ids['bioguide']}",
             }
         )
-    seen: dict[str, int] = {}
-    for item in legislators:
-        seen[item["slug"]] = seen.get(item["slug"], 0) + 1
-        if seen[item["slug"]] > 1:
-            item["slug"] = f"{item['slug']}-{item['state'].lower()}"
+        item = legislators[-1]
+        if code in previous:
+            item["slug"] = previous[code]["slug"]
+        elif item["slug"] in occupied:
+            item["slug"] += "-" + code.lower()
+        occupied.add(item["slug"])
+        if code in house_members:
+            item["committeeCodes"] = [c.get("comcode") for c in house_members[code].findall("committee-assignments/committee")]
+        elif code in senate_members:
+            item["committeeCodes"] = [c.get("code") for c in senate_members[code].findall("committees/committee")]
+        else:
+            item["committeeCodes"] = []
+    if len({m["id"] for m in legislators}) != len(legislators) or len({m["slug"] for m in legislators}) != len(legislators):
+        raise ValueError("Duplicate Bioguide ID or profile URL")
+    if set(previous) - {m["id"] for m in legislators}:
+        raise ValueError("A historical profile disappeared")
+    return legislators, dict(checkedAt=src.checked("roster/"), mismatches=mismatches, issues=issues,
+                             housePublished=house.get("publish-date"), senatePublished=senate.findtext("lastUpdate/date"),
+                             house=len(house_members), senate=len(senate_members))
 
+
+def collect_bills(src, congresses):
+    bills, catalog = [], []
+    for congress, _, kind, archive in archives(src, congresses, "BILLSTATUS"):
+        for name in archive.namelist():
+            root = ET.fromstring(archive.read(name))
+            if (root.findtext("bill/congress") != str(congress) or (root.findtext("bill/type") or "").lower() != kind
+                    or not (root.findtext("bill/number") or "").isdigit()):
+                raise ValueError(f"Unexpected GovInfo record {name}")
+            if (root.findtext("bill/introducedDate") or "") > str(as_of()):
+                continue
+            parsed = parse_bill(root, kind, catalog)
+            if parsed:
+                if (parsed["latestAction"]["date"] or "") > str(as_of()):
+                    raise ValueError("Use an archived source snapshot for a past INPUT_AS_OF")
+                bills.append(parsed)
+    if len({r["slug"] for r in catalog}) != len(catalog):
+        raise ValueError("Duplicate status records")
+    if not set(PROVISIONS).issubset({b["slug"] for b in bills}):
+        raise ValueError("Missing reviewed AI provisions")
+    previous = DATA / "bill-catalog.json"
+    if previous.exists():
+        missing = {b["slug"] for b in json.loads(previous.read_bytes())["bills"]} - {r["slug"] for r in catalog}
+        if missing:
+            raise ValueError(f"Missing previously collected measures {sorted(missing)[:5]}")
+    bills.sort(key=lambda b: (b["latestAction"]["date"] or "", b["slug"]), reverse=True)
+    return bills, sorted(catalog, key=lambda b: b["slug"])
+
+
+def selected_votes(src, bills, legislators, indexes):
     lis = {p["lis"]: p["id"] for p in legislators if p["lis"]}
-    votes = []
+    people = {p["id"] for p in legislators}
+    indexed = {v["url"]:v for v in indexes}
+    votes = {}
     for bill in bills:
+        if bill["sponsor"] and bill["sponsor"] not in people:
+            raise ValueError(f"Unknown sponsor {bill['slug']}")
+        # A vote on the full budget/defense vehicle is not a specific vote on AI.
         listed = [(v, None) for v in bill["votes"]] if not bill["vehicle"] else []
+        if not bill["vehicle"]:
+            for row in indexes:
+                if row["bill"] == bill["slug"] and row["url"] not in {v["url"] for v in bill["votes"]}:
+                    listed.append((row, None))
         listed += [(v, a) for a in bill["amendments"] for v in a["votes"]]
         for vote, amendment in listed:
-            record = vote_record(vote["url"])
-            if not record:
-                continue
-            positions = {(lis.get(k) if record["idType"] == "lis" else k): v for k, v in record["members"].items()}
-            votes.append(
-                {
-                    "id": f"{(vote['chamber'] or '').lower()}-{vote['date'][:4]}-{vote['roll']}",
-                    "bill": bill["slug"],
-                    "amendment": amendment["number"] if amendment else None,
-                    "purpose": amendment["purpose"] if amendment else None,
-                    "chamber": vote["chamber"],
-                    "roll": vote["roll"],
-                    "date": vote["date"],
-                    "question": record["question"],
-                    "subject": record["subject"],
-                    "result": record["result"],
-                    "yes": record["yes"],
-                    "no": record["no"],
-                    "url": vote["url"],
-                    "members": {k: v for k, v in positions.items() if k},
-                }
-            )
-    unique = list({(v["id"], v["bill"], v["amendment"]): v for v in votes}.values())
-    print("votes", len(unique))
+            if vote["url"] not in indexed:
+                raise ValueError(f"Missing official chamber index record {vote['url']}")
+            if any(str(vote[k]) != indexed[vote["url"]][k] for k in ("chamber", "roll", "date")):
+                raise ValueError(f"Chamber record and BILLSTATUS disagree {vote['url']}")
+            record = vote_record(src, vote["url"])
+            members = {(lis.get(k) if record["idType"] == "lis" else k): v for k, v in record["members"].items()}
+            if not members or set(members) - people or len(members) != len(record["members"]):
+                raise ValueError(f"Unresolved roll call member for {vote['url']}")
+            if (sum(v in ("Yea", "Aye") for v in members.values()) != record["yes"] or
+                    sum(v in ("Nay", "No") for v in members.values()) != record["no"]):
+                raise ValueError(f"Vote totals differ from member positions {vote['url']}")
+            congress = bill["congress"]
+            session = int(vote["date"][:4]) - start_year(congress) + 1
+            key = f"{congress}-{session}-{vote['chamber'].lower()}-{vote['roll']}"
+            kind = ("amendment" if amendment else "passage" if re.search(r"\bpass(age)?\b", record["question"], re.I)
+                    else "procedure")
+            legacy_id = f"{vote['chamber'].lower()}-{vote['date'][:4]}-{vote['roll']}"
+            votes[key] = dict(id=legacy_id if congress == 119 else key, key=key, congress=congress, session=session,
+                              kind=kind, bill=bill["slug"], amendment=amendment["number"] if amendment else None,
+                              purpose=amendment["purpose"] if amendment else None, chamber=vote["chamber"],
+                              roll=vote["roll"], date=vote["date"], question=record["question"], subject=record["subject"],
+                              result=record["result"], yes=record["yes"], no=record["no"], url=vote["url"], members=members)
+    return list(votes.values())
 
-    stamp = datetime.now(timezone.utc).date().isoformat()
-    data = ROOT / "data"
-    data.joinpath("bills.json").write_text(json.dumps({"retrievedAt": stamp, "congress": CONGRESS, "bills": bills}, ensure_ascii=False))
-    data.joinpath("votes.json").write_text(json.dumps(unique, ensure_ascii=False))
-    data.joinpath("legislators.json").write_text(json.dumps(legislators, ensure_ascii=False))
-    register = federal_register()
-    data.joinpath("federal-register.json").write_text(json.dumps(register, ensure_ascii=False, indent=0))
-    print("legislators", len(legislators), "federal register", len(register))
+
+def build(src):
+    congresses = active_congresses()
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        people = pool.submit(roster, src, congresses)
+        register = pool.submit(collect_register, src)
+        rolls = pool.submit(chamber_rolls, src, congresses)
+        bills, catalog = collect_bills(src, congresses)
+        legislators, roster_stats = people.result()
+        records, leads, register_stats = register.result()
+        indexes = rolls.result()
+    meetings = collect_meetings(src, congresses, {b["slug"] for b in bills})
+    votes = selected_votes(src, bills, legislators, indexes)
+    if not any(v["bill"] == "s6088" and v["id"] == "house-2026-382" and (v["yes"], v["no"]) == (331, 0) for v in votes):
+        raise ValueError("Missing or revised S. 6088 roll")
+    stamp = src.checked("BILLSTATUS/")
+    status = dict(checkedAt=stamp, congresses=congresses, measures=len(catalog), tracked=len(bills),
+                  votes=len(votes), indexedVotes=len(indexes), pendingText=sum(not b["hasText"] for b in catalog))
+    for filename, dataset in {
+        "bill-catalog": dict(retrievedAt=stamp, congresses=congresses, bills=catalog),
+        "bills": dict(retrievedAt=stamp, congress=congresses[-1], congresses=congresses, bills=bills),
+        "votes": votes, "legislators": legislators, "committee-meetings": meetings,
+        "federal-register": records, "register-review": leads,
+        "congress-sources": dict(asOf=str(as_of()), status=status, roster=roster_stats,
+                                 register=register_stats, sources=dict(sorted(src.used.items()))),
+    }.items():
+        save(DATA / f"{filename}.json", dataset)
+    print(status, roster_stats, register_stats, "meetings", len(meetings["meetings"]))
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--offline", action="store_true", help="Verify and replay archived files without network access")
+    build(Sources(offline=parser.parse_args().offline))

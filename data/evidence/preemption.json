@@ -2199,11 +2199,11 @@
           "jurisdiction": "US",
           "kind": "standalone",
           "text": "The later discussion draft says the act shall not be construed to preempt a state law that is at least as protective, with listed exceptions.",
-          "excerpt": "shall be construed to preempt any law, 18 regulation, order, or requirement of a State that is at least 19 as protective of persons or property, including personal 20 data, as the provisions of this Act",
+          "excerpt": "nothing in this Act, or any regulation prescribed under this Act, shall be construed to preempt any law, regulation, order, or requirement of a State that is at least as protective of persons or property, including personal data, as the provisions of this Act",
           "confidence": "verified",
           "sources": [
             {
-              "url": "https://trahan.house.gov/uploadedfiles/frontier_2.0.pdf",
+              "url": "https://trahan.house.gov/uploadedfiles/frontier_2.0.pdf#page=138",
               "title": "FRONTIER Act discussion draft 2.0",
               "publisher": "Office of Rep. Lori Trahan",
               "date": "2026-12-03",

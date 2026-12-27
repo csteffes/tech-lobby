@@ -1,20 +1,10 @@
 #!/usr/bin/env python3
-"""Classify downloaded LDA filings and write the Congress Tracker snapshot.
+"""Publish an audited, AI-matched LD-2 snapshot from the reconciled source cache.
 
-Inputs, all written by scripts/ingest_lda.py:
-  filings.jsonl  every filing whose specific-issue text matched an AI term
-  tracked.jsonl  every filing naming a tracked organization, whether or not it mentions AI
-  ld203.jsonl    LD-203 contribution reports filed by tracked organizations
-
-Rules that matter for the numbers:
-  - amendments are collapsed before anything else, so a superseded report never counts
-  - a filing counts as AI only when its specific-issue text says so
-  - a tracked organization's quarterly total is its all-issue total for that quarter,
-    taken from its in-house report when one exists, and only in quarters where at least
-    one of its filings discussed AI
-  - in-house expenses already include outside-firm fees, so the two are never added
+All customers use the same selection rule. Count qualifying in-house expenses
+when present, otherwise qualifying outside income. LD-1 and LD-203 histories
+stay outside these aggregates. Missing amounts remain distinguishable from zero.
 """
-
 from __future__ import annotations
 
 import html
@@ -22,36 +12,31 @@ import json
 import os
 import re
 from collections import Counter, defaultdict
+from datetime import datetime
+from decimal import Decimal
 from pathlib import Path
 
 if __package__:
     from .bill_references import bill_refs
+    from .lda_calendar import calendar
+    from .lda_sources import save, digest
 else:
     from bill_references import bill_refs
+    from lda_calendar import calendar
+    from lda_sources import save, digest
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = Path(os.environ.get("LDA_CACHE", ROOT / ".cache" / "lda"))
 RAW_PATH = CACHE / "filings.jsonl"
-TRACKED_PATH = CACHE / "tracked.jsonl"
-LD203_PATH = CACHE / "ld203.jsonl"
 META_PATH = CACHE / "meta.json"
 ENTITIES_PATH = ROOT / "data" / "entities.json"
 DISPLAY_NAMES = json.loads((ROOT / "data" / "company-display-names.json").read_text())
 OUT_PATH = ROOT / "data" / "snapshot.json"
-LOBBY_PATH = ROOT / "data" / "lobbying.json"
 BILLS_PATH = ROOT / "data" / "bills.json"
 
 REGISTRY_TYPE = {"company": "tech-company", "venture": "venture", "trade-association": "tech-association", "nonprofit": "nonprofit"}
 
-PERIODS = [
-    ("2025-q1", 2025, "first_quarter", "2025 Q1"),
-    ("2025-q2", 2025, "second_quarter", "2025 Q2"),
-    ("2025-q3", 2025, "third_quarter", "2025 Q3"),
-    ("2025-q4", 2025, "fourth_quarter", "2025 Q4"),
-    ("2026-q1", 2026, "first_quarter", "2026 Q1"),
-    ("2026-q2", 2026, "second_quarter", "2026 Q2"),
-    ("2026-q3", 2026, "third_quarter", "2026 Q3"),
-]
+PERIODS = calendar()
 
 CATEGORIES = [
     {
@@ -332,6 +317,20 @@ REGISTRY = [
 ]
 
 
+# Preserve public profile URLs even when the entity registry uses a shorter ID.
+PUBLIC_SLUGS = {
+    "iti": "information-technology-industry-council-iti",
+    "ccia": "computer-communications-industry-association-ccia",
+    "us-chamber": "u-s-chamber-of-commerce",
+    "nvca": "national-venture-capital-association-nvca",
+    "palantir": "palantir-technologies",
+    "encode": "encode-ai",
+    "fli": "future-of-life-institute",
+    "cais": "center-for-ai-safety-action-fund",
+    "control-ai": "control-ai-us",
+}
+
+
 def canonicalize_company(raw_name: str) -> tuple[str, str, str | None]:
     """Return (canonical_key, display_name, forced_org_type)."""
     cleaned = normalize_raw_name(raw_name)
@@ -342,7 +341,7 @@ def canonicalize_company(raw_name: str) -> tuple[str, str, str | None]:
 
     for pattern, slug, name, kind in REGISTRY:
         if pattern.search(cleaned):
-            return (slug, name, kind)
+            return (PUBLIC_SLUGS.get(slug, slug), name, kind)
 
     for pattern, canonical_name, forced_type in CANONICAL_RULES:
         if pattern.search(upper):
@@ -420,14 +419,28 @@ def read_jsonl(path: Path) -> list[dict]:
 
 
 def collapse_amendments(filings: list[dict]) -> list[dict]:
-    """Keep the latest report for each registrant, client, year and quarter."""
-    latest: dict[tuple, dict] = {}
-    for filing in filings:
-        key = (filing.get("registrant_id"), filing.get("client_id"), filing.get("filing_year"), filing.get("filing_period"))
-        current = latest.get(key)
-        if current is None or (filing.get("dt_posted") or "") >= (current.get("dt_posted") or ""):
-            latest[key] = filing
-    return list(latest.values())
+    """Apply the latest LD-2 before screening. Never collapse two unknown identities."""
+    latest = {}
+    for f in filings:
+        if not re.fullmatch(r"(?:Q[1-4]|[1-4][TA@])Y?", f.get("filing_type") or ""):
+            continue
+        reg, client = f.get("registrant_id"), f.get("client_id")
+        if reg and client:
+            identity = ("lda", reg, client)
+        elif f.get("house_id"):
+            identity = ("house", f["house_id"])
+        else:
+            raise ValueError("Cannot resolve the LD-2 filing family")
+        key = (*identity, f["filing_year"], f["filing_period"])
+        posted = datetime.fromisoformat(f["dt_posted"].replace("Z", "+00:00"))
+        if key in latest:
+            before, prior = latest[key]
+            if posted == before and f["filing_uuid"] != prior["filing_uuid"]:
+                raise ValueError("Conflicting LD-2 filings at the same timestamp")
+            if posted <= before:
+                continue
+        latest[key] = posted, f
+    return [f for _, f in latest.values()]
 
 
 def match_categories(text: str) -> list[str]:
@@ -474,17 +487,23 @@ def annotate(filing: dict, known_bills: dict) -> dict:
     expenses = money(filing.get("expenses"))
     amount, kind = (expenses, "expenses") if expenses is not None else ((income, "income") if income is not None else (None, None))
     entities = set()
+    ai_entities = set()
     lobbyists = {}
     text = []
     for activity in filing.get("activities") or []:
         for ent in activity.get("entities") or []:
             if clean_text(ent):
                 entities.add(clean_text(ent))
+                if match_categories(clean_text(activity.get("description"))):
+                    ai_entities.add(clean_text(ent))
         for person in activity.get("lobbyists") or []:
             if person.get("name"):
                 lobbyists[person["name"]] = person
         text.append(clean_text(activity.get("description")))
     slug, display, forced = canonicalize_company(filing.get("client_name") or "")
+    if filing.get("previous_slug"):
+        slug, display = filing["previous_slug"], filing["previous_name"]
+        forced = filing["previous_type"]
     return {
         **filing,
         "period_id": period_id(int(filing["filing_year"]), filing["filing_period"]),
@@ -498,6 +517,8 @@ def annotate(filing: dict, known_bills: dict) -> dict:
         "forced_type": forced,
         "lobbied_house": "HOUSE OF REPRESENTATIVES" in entities,
         "lobbied_senate": "SENATE" in entities,
+        "ai_contact_house": "HOUSE OF REPRESENTATIVES" in ai_entities,
+        "ai_contact_senate": "SENATE" in ai_entities,
         "agencies": sorted(entities - {"HOUSE OF REPRESENTATIVES", "SENATE"}),
         "lobbyists": list(lobbyists.values()),
         "bills": bill_refs(" ".join(text), known_bills, filing.get("dt_posted"),
@@ -509,13 +530,44 @@ def quarter_total(rows: list[dict]) -> tuple[float, str, int]:
     """All-issue quarterly total: in-house expenses when the organization filed them, else firm income."""
     expense_rows = [r for r in rows if r["amount_kind"] == "expenses"]
     if expense_rows:
-        return sum(r["amount"] for r in expense_rows), "expenses", len(expense_rows)
+        return float(sum(Decimal(str(r["amount"])) for r in expense_rows)), "expenses", len(expense_rows)
     income_rows = [r for r in rows if r["amount_kind"] == "income"]
-    return sum(r["amount"] for r in income_rows), "income", len(income_rows)
+    return float(sum(Decimal(str(r["amount"])) for r in income_rows)), "income", len(income_rows)
 
 
 def pct(now: float, before: float) -> float | None:
     return round(((now - before) / before) * 100, 1) if before > 0 else None
+
+
+def retired_profiles(snapshot, retired, prior):
+    """Keep former company and firm links resolvable without counting withdrawn rows."""
+    def firm(row):
+        label = re.sub(r"[^a-z0-9]+", "-", row["registrantName"].lower().replace("&", " and ")).strip("-")
+        client = re.sub(r"[^a-z0-9]", "", row["clientName"].lower().replace("&", " and "))
+        outside = row.get("selfFiled") is False or (row.get("selfFiled") is None and row.get("amountKind") != "expenses")
+        return label if outside and label.replace("-", "") != client else None
+
+    active = {"companies": {r["companySlug"] for r in snapshot["filings"]},
+              "firms": {firm(r) for r in snapshot["filings"]}}
+    index = {section: {p["slug"]: p for p in prior.get(section, []) if p["slug"] not in slugs}
+             for section, slugs in active.items()}
+    for row in retired:
+        reason = row.get("reason") or "The latest report no longer qualifies for the AI activity dataset."
+        receipt = {k: row.get(k) for k in ("uuid", "documentUrl", "periodId", "formType", "houseDocument",
+                                         "archive", "clientName", "registrantName")}
+        receipt["reason"] = reason
+        for section, slug, name, kind in [
+            ("companies", row["companySlug"], row["companyName"], row["orgType"]),
+            ("firms", firm(row), row["registrantName"], "firm"),
+        ]:
+            if not slug or slug in active[section]:
+                continue
+            profile = index[section].setdefault(slug, dict(slug=slug, name=name, orgType=kind, reason=reason, records=[]))
+            if not any(r["uuid"] == row["uuid"] for r in profile["records"]):
+                profile["records"].append(receipt)
+            if profile["reason"] != reason:
+                profile["reason"] = "No current AI activity report remains for this profile."
+    return {k: [rows[slug] for slug in sorted(rows)] for k, rows in index.items()}
 
 
 def main() -> None:
@@ -523,13 +575,14 @@ def main() -> None:
         raise SystemExit(f"missing raw filings at {RAW_PATH}; run scripts/ingest_lda.py")
 
     known_bills = {b["slug"]: b for b in json.loads(BILLS_PATH.read_text())["bills"]} if BILLS_PATH.exists() else {}
-    ai_rows = read_jsonl(RAW_PATH)
-    tracked_rows = read_jsonl(TRACKED_PATH)
-    retrieved_at = json.loads(META_PATH.read_text()).get("retrieved_at") if META_PATH.exists() else None
-    retrieved_at = retrieved_at or (ai_rows[0].get("retrieved_at") if ai_rows else None)
-
-    # Amendments first: the latest report for a registrant, client and quarter replaces earlier ones.
-    collapsed = collapse_amendments([*ai_rows, *tracked_rows])
+    meta = json.loads(META_PATH.read_text())
+    if meta["sha256"] != digest(RAW_PATH.read_bytes()):
+        raise ValueError("Source cache and LDA release manifest disagree")
+    coverage = meta["coverage"]
+    if coverage["status"] != "reconciled" or coverage["throughPeriod"] != PERIODS[-1][0]:
+        raise ValueError("Incomplete or mismatched LDA period")
+    retrieved_at = meta["retrieved_at"]
+    collapsed = collapse_amendments(read_jsonl(RAW_PATH))
     seen_uuid = set()
     annotated = []
     for filing in collapsed:
@@ -541,6 +594,8 @@ def main() -> None:
             annotated.append(row)
 
     kept = [r for r in annotated if r["categories"]]
+    if len(kept) != coverage["reports"] or len(kept) != len(collapsed):
+        raise ValueError("Reconciled LD-2 counts changed. Review IDs, periods and issue text.")
     for r in kept:
         r["excerpt"] = excerpt_for(r, r["categories"])
 
@@ -550,19 +605,14 @@ def main() -> None:
         if any(r["period_id"] == pid for r in kept)
     ]
     period_ids = [p["id"] for p in present_periods]
+    if period_ids != [p[0] for p in PERIODS]:
+        raise ValueError("Missing one or more reporting periods")
     latest_period = period_ids[-1]
     prior_period = period_ids[-2] if len(period_ids) >= 2 else None
     yoy_candidate = f"{int(latest_period[:4]) - 1}{latest_period[4:]}"
     yoy_period = yoy_candidate if yoy_candidate in period_ids else None
     first_period = period_ids[0]
     trailing4 = set(period_ids[-4:])
-
-    # Every filing of a tracked organization, AI or not, grouped by quarter.
-    registry_slugs = {slug for _, slug, _, _ in REGISTRY}
-    all_by_company: dict[str, dict[str, list[dict]]] = defaultdict(lambda: defaultdict(list))
-    for r in annotated:
-        if r["company_slug"] in registry_slugs:
-            all_by_company[r["company_slug"]][r["period_id"]].append(r)
 
     by_company: dict[str, list[dict]] = defaultdict(list)
     for r in kept:
@@ -597,18 +647,12 @@ def main() -> None:
             if not prows:
                 continue
             amount, basis, counted = quarter_total(prows)
-            full = False
-            # Tracked organizations: use every filing of the quarter, so a quarter is never
-            # measured on an outside firm's fee just because the in-house report omitted AI.
-            if slug in registry_slugs and all_by_company[slug].get(pid):
-                amount, basis, counted = quarter_total(all_by_company[slug][pid])
-                full = True
             entry = {
                 "amount": round(amount, 2),
                 "filingCount": len(prows),
                 "countedFilings": counted,
                 "basis": basis,
-                "fullQuarter": full,
+                "reported": counted > 0,
                 "categories": sorted({c for r in prows for c in r["categories"]}),
                 "lobbiedHouse": any(r["lobbied_house"] for r in prows),
                 "lobbiedSenate": any(r["lobbied_senate"] for r in prows),
@@ -624,7 +668,8 @@ def main() -> None:
             """Two quarters compare only when both totals rest on the same reporting basis."""
             if not a or not b or a not in period_summary or b not in period_summary:
                 return False
-            return period_summary[a]["basis"] == period_summary[b]["basis"]
+            return (period_summary[a]["reported"] and period_summary[b]["reported"]
+                    and period_summary[a]["basis"] == period_summary[b]["basis"])
 
         latest_amt, prior_amt = amount_at(latest_period), amount_at(prior_period)
         yoy_amt, first_amt = amount_at(yoy_period), amount_at(first_period)
@@ -730,11 +775,22 @@ def main() -> None:
             "categories": r["categories"],
             "lobbiedHouse": r["lobbied_house"],
             "lobbiedSenate": r["lobbied_senate"],
-            "agencies": r["agencies"][:4],
+            "agencies": r["agencies"],
+            "aiContactHouse": r["ai_contact_house"],
+            "aiContactSenate": r["ai_contact_senate"],
+            "formType": r["filing_type"],
+            "amountStatus": r["amount_status"],
+            "expenseMethod": r.get("expense_method"),
+            "registrantId": r.get("registrant_id"),
+            "clientId": r.get("client_id"),
+            "houseDocument": r["house_document"],
+            "houseId": r["house_id"],
+            "activitySource": r["activity_source"],
+            "replaces": r["replaces"],
+            "replacedUuids": r.get("replaced_uuids", []),
             "excerpt": r["excerpt"],
             "selfFiled": r.get("self_filed"),
             "matchedPhrase": next(m.group() for _, patterns in COMPILED for rx in patterns if (m := rx.search(r["excerpt"]))),
-            "bills": r["bills"],
             "documentUrl": r.get("document_url") or f"https://lda.gov/filings/public/filing/{r['filing_uuid']}/print/",
         }
         for r in sorted(kept, key=lambda r: r.get("dt_posted") or "", reverse=True)
@@ -755,64 +811,13 @@ def main() -> None:
         "filings": snapshot_filings,
         "filingCount": len(snapshot_filings),
     }
-    OUT_PATH.write_text(json.dumps(snapshot, ensure_ascii=False))
-
-    # Lobbyists and covered positions, for the revolving-door pages.
-    people: dict[str, dict] = {}
-    for r in annotated:
-        for person in r["lobbyists"]:
-            key = person["name"].upper()
-            entry = people.setdefault(key, {"name": person["name"].title(), "covered": [], "clients": {}, "periods": set(), "aiFilings": 0})
-            if person.get("covered") and person["covered"] not in entry["covered"]:
-                entry["covered"].append(person["covered"])
-            client = entry["clients"].setdefault(r["company_slug"], {"slug": r["company_slug"], "name": r["company_display"], "registrants": set(), "ai": False})
-            client["registrants"].add(clean_text(r.get("registrant_name")))
-            client["ai"] = client["ai"] or bool(r["categories"])
-            entry["periods"].add(r["period_id"])
-            entry["aiFilings"] += 1 if r["categories"] else 0
-    lobbyists = sorted(
-        (
-            {
-                "name": p["name"],
-                "covered": p["covered"],
-                "clients": [{**c, "registrants": sorted(x for x in c["registrants"] if x)} for c in p["clients"].values()],
-                "periods": sorted(p["periods"]),
-                "aiFilings": p["aiFilings"],
-            }
-            for p in people.values()
-            if p["covered"] or p["aiFilings"]
-        ),
-        key=lambda p: p["name"],
-    )
-
-    contributions = []
-    for row in read_jsonl(LD203_PATH):
-        for item in row.get("items") or []:
-            contributions.append(
-                {
-                    "entity": row.get("entity"),
-                    "filer": row.get("lobbyist") or row.get("registrant_name"),
-                    "filerType": row.get("filer_type"),
-                    "period": f"{row.get('filing_year')} {row.get('filing_period')}",
-                    "type": item.get("type"),
-                    "payee": item.get("payee"),
-                    "honoree": item.get("honoree"),
-                    "amount": money(item.get("amount")),
-                    "date": item.get("date"),
-                    "url": row.get("document_url"),
-                }
-            )
-    # The same gift is reported by the registrant and again by the lobbyist; keep one.
-    unique = {}
-    for c in contributions:
-        unique.setdefault((c["entity"], c["payee"], c["honoree"], c["amount"], c["date"]), c)
-    LOBBY_PATH.write_text(json.dumps({"lobbyists": lobbyists, "contributions": sorted(unique.values(), key=lambda c: c["date"] or "", reverse=True)}, ensure_ascii=False))
-
-    print(
-        f"wrote {OUT_PATH} filings={len(snapshot_filings)} companies={len(companies_sorted)} "
-        f"lobbyists={len(lobbyists)} contributions={len(unique)} "
-        f"types={dict(Counter(c['orgType'] for c in companies_sorted))}"
-    )
+    retired_path = OUT_PATH.with_name("lda-retired-profiles.json")
+    previous = json.loads(retired_path.read_text()) if retired_path.exists() else {}
+    save(retired_path, retired_profiles(snapshot, meta.get("retired", []), previous))
+    save(OUT_PATH, snapshot)
+    save(OUT_PATH.with_name("lda-coverage.json"), coverage)
+    save(OUT_PATH.with_name("lda-registrations.json"), json.loads((CACHE / "registrations.json").read_text()))
+    print(f"wrote {OUT_PATH} filings={len(snapshot_filings)} companies={len(companies_sorted)}")
 
 
 if __name__ == "__main__":

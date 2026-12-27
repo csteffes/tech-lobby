@@ -128,8 +128,8 @@ describe("Homepage rankings and highlights", () => {
 
   it("keeps the Q3 2026 comparison and exact source values", () => {
     const view = quarterOverview("2026-q3", "tech-company");
-    assert.equal(view.count, 221);
-    assert.equal(formatCompactMoney(view.amount), "$85.8M");
+    assert.equal(view.count, 226);
+    assert.equal(formatCompactMoney(view.amount), "$86.0M");
     assert.equal(view.leaders[2].slug, "google");
     assert.equal(formatRankedMoney(view.leaders[0].amount), "$5.88M");
     assert.equal(view.highlight.slug, "nvidia");

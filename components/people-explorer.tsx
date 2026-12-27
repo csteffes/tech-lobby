@@ -25,7 +25,7 @@ export type PersonRow = {
 const selectClass = "h-11 w-full min-w-0 truncate rounded-md border border-input bg-background px-2 text-base focus-visible:outline-2 focus-visible:outline-ring lg:h-10 lg:text-sm";
 const pageSize = 30;
 
-export function PeopleExplorer({ people }: { people: PersonRow[] }) {
+export function PeopleExplorer({ people, cycle }: { people: PersonRow[]; cycle: number }) {
   const [query, setQuery] = useState("");
   const [party, setParty] = useState("all");
   const [state, setState] = useState("all");
@@ -112,7 +112,7 @@ export function PeopleExplorer({ people }: { people: PersonRow[] }) {
         ))}
       </div>
       {sort === "spending" && <p className="text-xs text-muted-foreground">
-        Tracked independent spending for or against current members in the 2025–26 cycle. Spending alone cannot explain a vote.
+        Tracked independent spending for or against current members in the {cycle - 1}–{String(cycle).slice(-2)} cycle. Spending alone cannot explain a vote.
       </p>}
       <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
         <p role="status" className="text-muted-foreground">

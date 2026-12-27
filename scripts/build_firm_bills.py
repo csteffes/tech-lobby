@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Record 119th Congress AI bills named in in-house and outside-firm disclosures.
+"""Record approved AI bills named in in-house and outside-firm disclosures.
 
 The site snapshot keeps only a short excerpt of each filing. Bill numbers often
 sit later in the specific-issue text, so this reads the cached LDA filings and
@@ -9,6 +9,7 @@ writes the bill slugs found on each snapshot filing.
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 if __package__:
@@ -21,17 +22,13 @@ SNAPSHOT = ROOT / "data" / "snapshot.json"
 BILLS = ROOT / "data" / "bills.json"
 HELD = ROOT / "data" / "held-bill-references.json"
 OUT = ROOT / "data" / "firm-filing-bills.json"
-CACHES = [
-    ROOT / ".cache" / "lda" / "filings.jsonl",
-    ROOT / ".cache" / "lda" / "tracked.jsonl",
-]
+CACHES = [Path(os.environ.get("LDA_CACHE", ROOT / ".cache" / "lda")) / "filings.jsonl"]
 
 
 def filing_text(row: dict) -> str:
     parts = []
     for activity in row.get("activities") or []:
         parts.append(activity.get("description") or "")
-        parts.append(activity.get("issue") or "")
     return " ".join(parts)
 
 
@@ -52,6 +49,8 @@ def main() -> None:
                 if uuid in wanted:
                     texts[uuid] = filing_text(row)
 
+    if texts and set(texts) != wanted:
+        raise ValueError("Partial LDA cache. Rebuild the reconciled snapshot first.")
     accepted, review = {}, {}
     for filing in snapshot["filings"]:
         uuid = filing["uuid"]

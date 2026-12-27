@@ -21,10 +21,10 @@ describe("directory rankings and reporting windows", () => {
 
   it("keeps rank before search and labels only chamber exceptions", () => {
     const rows = directoryRows(directoryFilters({ period: "2026-q3" }));
-    assert.equal(rows.length, 221);
+    assert.equal(rows.length, totalFor("ai", "2026-q3", "tech-company")!.congressClientCount);
     assert.equal(rows.find((row) => row.slug === "google")?.rank, 3);
-    assert.equal(rows.filter((row) => !row.exception).length, 214);
-    assert.equal(rows.reduce((sum, row) => sum + row.amount, 0), 85_830_156);
+    assert.equal(rows.filter((row) => !row.exception).length, 219);
+    assert.equal(rows.reduce((sum, row) => sum + row.amount, 0), 85_985_156);
   });
 
   it("keeps single-quarter totals in sync with the overview for every scope", () => {
@@ -100,7 +100,8 @@ describe("outside firm totals", () => {
     assert.equal(filters.scope, "all");
     assert.equal(filters.chamber, "any");
     const firms = firmsForScope(filters.scope, filters);
-    const missing = firms.find((item) => item.slug === "alta-crest-llc");
+    assert.ok(!firms.some(f => f.slug === "alta-crest-llc"), "A registration alone cannot create a ranked firm");
+    const missing = firms.find((item) => item.unreportedCount > 0 && item.unreportedCount === item.filingCount);
     assert.ok(missing);
     assert.equal(missing.income, null);
     assert.equal(missing.unreportedCount, missing.filingCount);

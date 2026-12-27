@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { connection } from "next/server";
 import { FeedList } from "@/components/feed-list";
 import { feedCoverage, feedPage } from "@/lib/feed";
 import { Rss } from "lucide-react";
@@ -18,7 +20,12 @@ export default function FeedPage() {
           <Rss aria-hidden size={15} />RSS
         </a>
       </div>
-      <FeedList initial={feedPage()} coverage={feedCoverage()} />
+      <Suspense fallback={<p>Loading updates…</p>}><CurrentFeed /></Suspense>
     </main>
   );
+}
+
+async function CurrentFeed() {
+  await connection();
+  return <FeedList initial={feedPage()} coverage={feedCoverage()} />;
 }

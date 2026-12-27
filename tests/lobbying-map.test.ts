@@ -48,8 +48,8 @@ describe("The Lobbying Network", () => {
         assert.ok(source.orgType === "tech-company" || source.orgType === "venture");
       }
     }
-    assert.equal(seen.size, 1256);
-    assert.equal(map.links.length, 411);
+    assert.equal(seen.size, 1264);
+    assert.equal(map.links.length, 413);
     assert.equal(new Set(map.links.map((l) => l.firm + "/" + l.company)).size, map.links.length);
     assert.ok(edge(mehlman, "a16z-andreessen-horowitz").shared);
     const accenture = edge("invariant-llc", "accenture");
@@ -64,7 +64,8 @@ describe("The Lobbying Network", () => {
     assert.equal(phoenix.reports[0].quarter, 2);
     assert.equal(harbinger.reports[0].quarter, 3);
     assert.equal(phoenix.shared | harbinger.shared, 0);
-    assert.equal(edge(mehlman, "scale-ai").shared, 0b0111);
+    assert.equal(edge(mehlman, "scale-ai").shared, 0b1111);
+    assert.equal(edge("the-vm-group", "scale-ai").shared, 0b1000);
     assert.equal(edge(cornerstone, "scale-ai").shared, 0b0111);
     assert.ok(edge(mehlman, "scale-ai").reports.some((r) => r.quarter === 3));
     assert.ok(!edge(cornerstone, "scale-ai").reports.some((r) => r.quarter === 3));
@@ -109,16 +110,16 @@ describe("The Lobbying Network", () => {
 
   it("ranks by distinct shared clients, with at most one count per client per firm", () => {
     const shared = map.links.filter((link) => link.shared);
-    assert.equal(shared.length, 236);
-    assert.equal(new Set(shared.map((link) => link.company)).size, 69);
-    assert.equal(new Set(shared.map((link) => link.firm)).size, 132);
+    assert.equal(shared.length, 242);
+    assert.equal(new Set(shared.map((link) => link.company)).size, 70);
+    assert.equal(new Set(shared.map((link) => link.firm)).size, 136);
     const scores = map.firms.map(({ slug, shortName }) => {
       const links = shared.filter((link) => link.firm === slug);
       const counts = map.periods.map((_, i) => links.filter((link) => link.shared & (1 << i)).length);
       return { shortName, total: links.length, counts };
     }).sort((a, b) => b.total - a.total || a.shortName.localeCompare(b.shortName));
     assert.deepEqual(scores.slice(0, 3), [
-      { shortName: "Mehlman", total: 10, counts: [9, 8, 8, 7] },
+      { shortName: "Mehlman", total: 10, counts: [9, 8, 8, 8] },
       { shortName: "Akin Gump", total: 9, counts: [7, 7, 6, 5] },
       { shortName: "Invariant", total: 9, counts: [7, 8, 8, 8] },
     ]);

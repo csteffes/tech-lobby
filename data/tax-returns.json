@@ -1,0 +1,195 @@
+{
+ "checkedAt": "2026-12-27",
+ "indexes": [
+  {
+   "url": "https://apps.irs.gov/pub/epostcard/990/xml/2025/index_2025.csv",
+   "sha256": "e54ba6938d98b1746f2fd464a0f77e520efd956dc3da737d73843dc0013c6770",
+   "bytes": 93053080,
+   "etag": "\"6b2430ee-58be098\"",
+   "modified": "Thu, 17 Dec 2026 18:58:54 GMT",
+   "checkedAt": "2026-12-27",
+   "retrievedAt": "2026-12-27",
+   "contentType": "text/plain"
+  },
+  {
+   "url": "https://apps.irs.gov/pub/epostcard/990/xml/2026/index_2026.csv",
+   "sha256": "02a4bf7223f1c2d189e25b4814ba19282c4bfe902cc61faf8fbbc9824aa6d412",
+   "bytes": 83680029,
+   "etag": "\"6b24313d-4fcdb1d\"",
+   "modified": "Thu, 17 Dec 2026 19:00:13 GMT",
+   "checkedAt": "2026-12-27",
+   "retrievedAt": "2026-12-27",
+   "contentType": "text/plain"
+  }
+ ],
+ "records": [
+  {
+   "slug": "americans-for-responsible-innovation",
+   "name": "AMERICANS FOR RESPONSIBLE INNOVATION LTD",
+   "ein": "933248564",
+   "period": "2025-12-31",
+   "form": "990",
+   "schedules": [
+    "C",
+    "I"
+   ],
+   "amended": false,
+   "objectId": "202633179349310548",
+   "sha256": "247d22b3b5d6b634ba8bd230f7aa3c9c947e6bbde60c38b08643bc46f3ddd822",
+   "batch": "2026_TEOS_XML_11A",
+   "url": "https://apps.irs.gov/app/eos/details/?ein=933248564"
+  },
+  {
+   "slug": "public-first-action",
+   "name": "PUBLIC FIRST ACTION",
+   "ein": "412857315",
+   "period": "2025-12-31",
+   "form": "990EZ",
+   "schedules": [
+    "C"
+   ],
+   "amended": false,
+   "objectId": "202603219349202255",
+   "sha256": "21e99bcb939fe7e784d2e71da2d32ce0e611a40b408810739d8adfba4b5caab1",
+   "batch": "2026_TEOS_XML_11C",
+   "url": "https://apps.irs.gov/app/eos/details/?ein=412857315"
+  },
+  {
+   "slug": "future-of-life-institute",
+   "name": "FUTURE OF LIFE INSTITUTE",
+   "ein": "471052538",
+   "period": "2025-12-31",
+   "form": "990",
+   "schedules": [
+    "C",
+    "I"
+   ],
+   "amended": false,
+   "objectId": "202603109349302575",
+   "sha256": "028d026e37d7e8cfaf5e719d2af34ebf17a46b6ba78e1ae8a540ad5fd386e02d",
+   "batch": "2026_TEOS_XML_11C",
+   "url": "https://apps.irs.gov/app/eos/details/?ein=471052538"
+  },
+  {
+   "slug": "code-org",
+   "name": "CODEORG",
+   "ein": "460858543",
+   "period": "2025-08-31",
+   "form": "990",
+   "schedules": [
+    "C",
+    "I"
+   ],
+   "amended": false,
+   "objectId": "202620719349301522",
+   "sha256": "dc1d026afa56b93eef51ba6001a7d3e42085b8a616af8cd1b58a1f9fe5da106c",
+   "batch": "2026_TEOS_XML_03A",
+   "url": "https://apps.irs.gov/app/eos/details/?ein=460858543"
+  },
+  {
+   "slug": "public-knowledge",
+   "name": "PUBLIC KNOWLEDGE",
+   "ein": "522336690",
+   "period": "2024-12-31",
+   "form": "990",
+   "schedules": [
+    "C"
+   ],
+   "amended": false,
+   "objectId": "202533149349301903",
+   "sha256": "5f215e06b07e5b588f6698b4bee7e943b7eec8b6c75fcf9f56a83686e0e046b4",
+   "batch": "2025_TEOS_XML_11B",
+   "url": "https://apps.irs.gov/app/eos/details/?ein=522336690"
+  },
+  {
+   "slug": "future-of-life-institute",
+   "name": "FUTURE OF LIFE INSTITUTE",
+   "ein": "471052538",
+   "period": "2024-12-31",
+   "form": "990",
+   "schedules": [
+    "C",
+    "I"
+   ],
+   "amended": false,
+   "objectId": "202523119349303667",
+   "sha256": "ebfc21f7420fd30bb994b85a12860b47cfdca91e1de78ddd57231bcd145f6d8d",
+   "batch": "2025_TEOS_XML_11C",
+   "url": "https://apps.irs.gov/app/eos/details/?ein=471052538"
+  },
+  {
+   "slug": "americans-for-responsible-innovation",
+   "name": "AMERICANS FOR RESPONSIBLE INNOVATION LTD",
+   "ein": "933248564",
+   "period": "2024-12-31",
+   "form": "990",
+   "schedules": [],
+   "amended": false,
+   "objectId": "202503209349302380",
+   "sha256": "0640156dddaee1513e09ef8c8d273b6cc07a9528d8c013f2a868ef54c5887eb8",
+   "batch": "2025_TEOS_XML_11A",
+   "url": "https://apps.irs.gov/app/eos/details/?ein=933248564"
+  },
+  {
+   "slug": "code-org",
+   "name": "CODEORG",
+   "ein": "460858543",
+   "period": "2024-08-31",
+   "form": "990",
+   "schedules": [
+    "C",
+    "I"
+   ],
+   "amended": false,
+   "objectId": "202501339349307055",
+   "sha256": "10d43b24c5755c49f8e83ff7dcd6c935d40de7a57bd2d3b4e751dba82b5e6391",
+   "batch": "2025_TEOS_XML_05A",
+   "url": "https://apps.irs.gov/app/eos/details/?ein=460858543"
+  },
+  {
+   "slug": "americans-for-responsible-innovation",
+   "name": "AMERICANS FOR RESPONSIBLE INNOVATION LTD",
+   "ein": "933248564",
+   "period": "2023-12-31",
+   "form": "990",
+   "schedules": [],
+   "amended": false,
+   "objectId": "202541059349301504",
+   "sha256": "b3b35b8c3fe489933cea2a11bd627d64d0ef64e83ff581845a05fd1f1ba1723a",
+   "batch": "2025_TEOS_XML_04A",
+   "url": "https://apps.irs.gov/app/eos/details/?ein=933248564"
+  },
+  {
+   "slug": "future-of-life-institute",
+   "name": "FUTURE OF LIFE INSTITUTE",
+   "ein": "471052538",
+   "period": "2023-12-31",
+   "form": "990",
+   "schedules": [
+    "C",
+    "I"
+   ],
+   "amended": false,
+   "objectId": "202521139349301937",
+   "sha256": "d7274ed95ce31edd9fe75fe896ccdd9e0d697b98b186964a50efca5420b4799a",
+   "batch": "2025_TEOS_XML_04A",
+   "url": "https://apps.irs.gov/app/eos/details/?ein=471052538"
+  },
+  {
+   "slug": "future-of-life-institute",
+   "name": "FUTURE OF LIFE INSTITUTE",
+   "ein": "471052538",
+   "period": "2022-12-31",
+   "form": "990",
+   "schedules": [
+    "C",
+    "I"
+   ],
+   "amended": false,
+   "objectId": "202510309349301606",
+   "sha256": "98685dc9063506609d1b25504e00e43d36ac1c0dada5aa1cf56f8a5a81a88733",
+   "batch": "2025_TEOS_XML_02A",
+   "url": "https://apps.irs.gov/app/eos/details/?ein=471052538"
+  }
+ ]
+}

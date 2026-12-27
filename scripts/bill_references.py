@@ -4,6 +4,11 @@ from __future__ import annotations
 import re
 from datetime import date
 
+if __package__:
+    from .congress_sources import FIRST_CONGRESS, slug_for, start_year
+else:
+    from congress_sources import FIRST_CONGRESS, slug_for, start_year
+
 # Filers use S 2750, S2750 and S-2750 as well as S. 2750. Avoid treating
 # possessives, U.S. abbreviations and truncated numbers as Senate bills.
 CITATION = re.compile(
@@ -25,17 +30,31 @@ OTHER_TITLE = {
 }
 
 
-def conflicts(text: str, match: re.Match, slug: str) -> str | None:
+def named_congress(text, match):
     before = text[max(0, match.start() - 48):match.start()]
+    after = text[match.end():match.end() + 48].lstrip(" ,:-(–—")
+    named = (re.search(r"(\d{3})(?:st|nd|rd|th) congress[ :,(-]*$", before, re.I) or
+             re.match(r"(\d{3})(?:st|nd|rd|th) congress\b", after, re.I))
+    return int(named[1]) if named else None
+
+
+def period_congress(period):
+    if not re.fullmatch(r"\d{4}-q[1-4]", period or ""):
+        return FIRST_CONGRESS
+    return (int(period[:4]) - 1789) // 2 + 1
+
+
+def conflicts(text: str, match: re.Match, slug: str) -> str | None:
     after = text[match.end():match.end() + 110].lstrip(" ,:-(–—")
-    if re.search(r"(?:11[0-8]th|120th) congress[ :,(-]*$", before, re.I) or re.match(
-        r"(?:11[0-8]th|120th) congress\b", after, re.I
-    ):
+    named = named_congress(text, match)
+    congress = int(slug.split("-")[0]) if "-" in slug else FIRST_CONGRESS
+    if named and named != congress:
         return "Different Congress named"
     after = re.sub(r"^(?:/\s*(?:S\.?|H\.?R\.?)\s*\d+[, -]*)?(?:the )?", "", after, flags=re.I)
     if slug in OTHER_TITLE and re.match(OTHER_TITLE[slug], after, re.I):
         return "Different title in the filing"
-    if re.match(r"[A-Za-z ’'–-]{2,78} Act of (?:202[0-4]|201\d)\b", after):
+    year = re.match(r"[A-Za-z ’'–-]{2,78} Act of (20\d\d)\b", after)
+    if year and int(year[1]) < start_year(congress):
         return "Earlier title year"
     return None
 
@@ -63,13 +82,34 @@ def review_refs(text: str, known: dict, posted: str | None, period: str | None, 
     confirmed = set()
     for match in CITATION.finditer(text or ""):
         kind = re.sub(r"[.\s]", "", match[1]).lower()
-        slug = f"{kind}{int(match[2])}"
-        if slug in known:
-            reason = conflicts(text, match, slug)
-            title = known[slug]["title"].lower()
-            if not reason and text[match.end():match.end() + len(title) + 12].lstrip(" ,:-(–—").lower().startswith(title):
-                confirmed.add(slug)
-            decisions[slug] = None if slug in confirmed else reason or decisions.get(slug)
+        citation = f"{kind}{int(match[2])}"
+        congress = period_congress(period)
+        named = named_congress(text, match)
+        slug = slug_for(named or congress, citation)
+        if slug not in known and named:
+            slug = slug_for(congress, citation)
+        # A Q4 filed in January still names the old Congress. A Q1 spanning
+        # both terms needs a Congress qualifier or an unambiguous exact title.
+        transition = (congress > FIRST_CONGRESS and period == f"{start_year(congress)}-q1" and not named)
+        options = [slug, slug_for(congress - 1, citation)] if transition else [slug]
+        matches = []
+        for option in options:
+            if option not in known:
+                continue
+            title = (known[option].get("title") or "").lower()
+            tail = text[match.end():match.end() + len(title) + 12].lstrip(" ,:-(–—").lower()
+            if title and tail.startswith(title) and not conflicts(text, match, option):
+                matches.append(option)
+        if len(matches) == 1:
+            confirmed.add(matches[0])
+            decisions[matches[0]] = None
+            continue
+        for option in options:
+            if option in known and option not in confirmed:
+                reason = conflicts(text, match, option)
+                if transition:
+                    reason = reason or "Reporting period spans two Congresses"
+                decisions[option] = reason or decisions.get(option)
     return {slug: date_conflict(known[slug], posted, period) or reason
             for slug, reason in decisions.items() if slug in known}
 
@@ -77,7 +117,14 @@ def review_refs(text: str, known: dict, posted: str | None, period: str | None, 
 def bill_refs(text: str, known: dict | set, posted: str | None = None, period: str | None = None) -> list[str]:
     # Nonprofit extracts also use the citation tokenizer without quarter metadata.
     if isinstance(known, set):
-        return list(dict.fromkeys(slug for m in CITATION.finditer(text or "")
-                                  if (slug := re.sub(r"[.\s]", "", m[1]).lower() + str(int(m[2]))) in known
-                                  and not conflicts(text, m, slug)))
+        result = {}
+        for match in CITATION.finditer(text or ""):
+            key = re.sub(r"[.\s]", "", match[1]).lower() + str(int(match[2]))
+            number = named_congress(text, match)
+            if not period and not number and any(slug.endswith("-" + key) for slug in known):
+                continue
+            slug = slug_for(number or period_congress(period), key)
+            if slug in known and not conflicts(text, match, slug):
+                result[slug] = None
+        return list(result)
     return [slug for slug, reason in review_refs(text, known, posted, period).items() if not reason]

@@ -1,4 +1,4 @@
-"""Build data/fec.json and data/financial-network.json for the 2025-2026 cycle.
+"""Build data/fec.json and data/financial-network.json from a cycle-scoped, reproducible source manifest.
 
 The FEC bulk files supply separate categories.
   superPacs      receipts and independent expenditures of tracked AI super PACs
@@ -15,61 +15,53 @@ added to outside receipts, so the same dollar is counted once.
 
 from __future__ import annotations
 
+import argparse
 import csv
 import io
 import json
 import os
 import re
-import urllib.request
+import urllib.error
 import zipfile
-from collections import defaultdict
-from datetime import datetime, timezone
+from collections import Counter, defaultdict
+from datetime import datetime
 from pathlib import Path
 
 if __package__:
-    from .financial_network import build_network, candidate_index, expenditure_candidate
+    from .financial_network import build_network, candidate_index, expenditure_candidate, funding_paths
+    from .fec_individuals import index_individuals
+    from .fec_schedule import classify_organizations, load_periodic, reconcile, cents
+    from .fec_sources import BULK, request, Sources, cycle_dates, download_list, write_json
 else:
-    from financial_network import build_network, candidate_index, expenditure_candidate
+    from financial_network import build_network, candidate_index, expenditure_candidate, funding_paths
+    from fec_individuals import index_individuals
+    from fec_schedule import classify_organizations, load_periodic, reconcile, cents
+    from fec_sources import BULK, request, Sources, cycle_dates, download_list, write_json
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = Path(os.environ.get("FEC_CACHE", ROOT / ".cache" / "fec"))
-BASE = "https://www.fec.gov/files/bulk-downloads/2026/"
-FILES = ["cm26.zip", "cn26.zip", "ccl26.zip", "webk26.zip", "pas226.zip", "oth26.zip", "indiv26.zip", "independent_expenditure_2026.csv"]
-OUT = ROOT / "data" / "fec.json"
-
-# A contribution row is superseded when the same transaction is reported again in an amendment.
-EARMARK_MEMO = re.compile(r"earmark", re.I)
+DATA = ROOT / "data"
+CYCLE = 2026
 
 
-def download(files=FILES) -> None:
-    CACHE.mkdir(parents=True, exist_ok=True)
-    for name in files:
-        target = CACHE / name
-        if target.exists() and not os.environ.get("FEC_REFRESH"):
-            continue
-        print("downloading", name)
-        urllib.request.urlretrieve(BASE + name, target)
-
-
-def rows(archive: str, member_hint: str | None = None):
-    with zipfile.ZipFile(CACHE / archive) as zf:
+def rows(archive: Path):
+    with zipfile.ZipFile(archive) as zf:
         names = [n for n in zf.namelist() if "/" not in n]
-        name = next((n for n in names if member_hint and member_hint in n), names[0])
+        if len(names) != 1:
+            raise ValueError(f"Ambiguous archive members in {archive.name}")
+        name = names[0]
         with zf.open(name) as raw:
             for line in io.TextIOWrapper(raw, encoding="latin-1", newline="\n"):
                 yield line.rstrip("\r\n").split("|")
 
 
 def number(value: str | None) -> float:
-    try:
-        return float(value or 0)
-    except ValueError:
-        return 0.0
+    return cents(value) / 100
 
 
 def iso(value: str) -> str | None:
     """FEC bulk dates are MMDDYYYY, DD-MON-YY or MM/DD/YYYY."""
-    for fmt in ("%m%d%Y", "%d-%b-%y", "%m/%d/%Y"):
+    for fmt in ("%m%d%Y", "%d-%b-%y", "%m/%d/%Y", "%Y-%m-%d"):
         try:
             return datetime.strptime(value.strip().title(), fmt).date().isoformat()
         except ValueError:
@@ -91,28 +83,29 @@ def filing_url(image: str) -> str:
     return f"https://docquery.fec.gov/cgi-bin/fecimg/?{image}"
 
 
-def committee_url(cid: str) -> str:
-    return f"https://www.fec.gov/data/committee/{cid}/?cycle=2026"
+def committee_url(cid: str, cycle=CYCLE) -> str:
+    return f"https://www.fec.gov/data/committee/{cid}/?cycle={cycle}"
 
 
-def authorized_campaigns(links):
+def authorized_campaigns(links, period=CYCLE):
     """Use only principal/authorized House and Senate committees with one candidate."""
     ids = defaultdict(set)
     for candidate, _, cycle, committee, office, designation, *_ in links:
-        if (cycle == "2026" and office in ("H", "S") and candidate.startswith(office)
+        if (cycle == str(period) and office in ("H", "S") and candidate.startswith(office)
                 and designation in ("A", "P")):
             ids[committee].add(candidate)
     return {cid: next(iter(candidates)) for cid, candidates in ids.items() if len(candidates) == 1}
 
 
-def add_employer_receipt(receipts, campaigns, company, fields):
+def add_employer_receipt(receipts, campaigns, company, fields, cycle=CYCLE):
     # Receipt side only. Exclude memos, conduit disbursements and joint fundraisers.
     cid = fields[0]
     if (cid not in campaigns or fields[5] not in ("15", "15E")
             or fields[6] != "IND" or fields[18] == "X"):
         return
     day = iso(fields[13])
-    if not day or not "2025-01-01" <= day <= "2026-12-31":
+    start, end = cycle_dates(cycle)
+    if not day or not start <= day <= end:
         return
     # Aggregate without retaining individuals' identities, addresses or occupations.
     key = (company, cid)
@@ -136,12 +129,20 @@ def committee_summary(row):
     }
 
 
-def campaign_pacs(records, corp_pacs, candidates, campaigns):
+def campaign_pacs(records, corp_pacs, candidates, campaigns, cycle=CYCLE):
     """Resolve obsolete IDs via a unique authorized campaign, never a name match."""
     transactions = []
     pac_gifts = defaultdict(lambda: {"amount": 0.0, "count": 0, "last": None})
+    seen = set()
     for p in records:
         if p[0] in corp_pacs and p[5] == "24K" and p[19] != "X":
+            if not (iso(p[13]) and cycle_dates(cycle)[0] <= iso(p[13]) <= cycle_dates(cycle)[1]):
+                continue
+            if p[17] and p[18]:
+                key = p[0], p[18], p[17]
+                if key in seen:
+                    raise ValueError(f"Duplicate PAC transaction {key}")
+                seen.add(key)
             # A valid historical House ID must survive a subsequent Senate run.
             candidate = p[16] if p[16] in candidates else campaigns.get(p[15])
             if p[16] and candidate and p[16][0] != candidate[0]:
@@ -151,7 +152,7 @@ def campaign_pacs(records, corp_pacs, candidates, campaigns):
             item = pac_gifts[(p[0], candidate)]
             transactions.append(dict(pac=p[0], candidate=candidate, recipient=p[15],
                                      reported=p[16], election=p[3], date=iso(p[13]),
-                                     amount=number(p[14]), image=p[4]))
+                                     amount=number(p[14]), image=p[4], file=p[18], transactionId=p[17]))
             item["amount"] += number(p[14])
             item["count"] += 1
             item["last"] = max(filter(None, [item["last"], iso(p[13])]), default=None)
@@ -173,75 +174,41 @@ def campaign_pacs(records, corp_pacs, candidates, campaigns):
                 "amount": round(item["amount"], 2),
                 "count": item["count"],
                 "last": item["last"],
-                "sourceUrl": f"https://www.fec.gov/data/disbursements/?committee_id={cid}&two_year_transaction_period=2026&recipient_name={known['name'].split()[-1]}",
+                "sourceUrl": f"https://www.fec.gov/data/disbursements/?committee_id={cid}&two_year_transaction_period={cycle}&recipient_name={known['name'].split()[-1]}",
             }
         )
     company_pacs.sort(key=lambda r: -r["amount"])
     return company_pacs, transactions
 
 
-def main(network_only=False) -> None:
-    download([name for name in FILES if name not in ("indiv26.zip", "oth26.zip", "webk26.zip")]
-             if network_only else FILES)
-    entities = json.loads((ROOT / "data" / "entities.json").read_text())
-    executives = json.loads((ROOT / "data" / "executives.json").read_text())
-
-    fec_owner = {cid: e for e in entities for cid in e["fec"]}
-    super_pacs = {cid: e for cid, e in fec_owner.items() if e["type"] == "super-pac"}
-    corp_pacs = {cid: e for cid, e in fec_owner.items() if e["type"] != "super-pac"}
-    # An individual's employer alias is not sufficient to attribute a gift
-    # made in an organization's own name.
-    organizations = [(e, re.compile(e["match"], re.I)) for e in entities if e.get("match")]
-    companies = [(e, re.compile(e.get("employerMatch") or e["match"], re.I))
-                 for e in entities if e.get("employerMatch") or e.get("match")]
-    campaigns = authorized_campaigns(rows("ccl26.zip"))
-    employer_receipts = {}
-    committee_ids = set(fec_owner)
-
-    committees = {p[0]: {"name": p[1], "type": p[9], "party": p[10], "candidate": p[14]} for p in rows("cm26.zip")}
-    candidates = {
-        p[0]: {"name": person_case(p[1]), "party": p[2], "state": p[4], "office": p[5], "district": p[6]}
-        for p in rows("cn26.zip")
-    }
-    lookup = candidate_index(rows("cn26.zip"))
-    company_pacs, transactions = campaign_pacs(rows("pas226.zip"), corp_pacs, candidates, campaigns)
-    if network_only:
-        result = json.loads(OUT.read_text())
-        result["companyPacGifts"] = company_pacs
-        write_data(result, transactions, committees, lookup)
-        return
-    summary = {}
-    for p in rows("webk26.zip"):
-        if p[0] in super_pacs or p[0] in corp_pacs:
-            summary[p[0]] = committee_summary(p)
-
-    # Independent expenditures, tracked super PACs only
-    with (CACHE / "independent_expenditure_2026.csv").open(encoding="latin-1") as handle:
-        ie_rows = [r for r in csv.DictReader(handle) if r["spe_id"] in super_pacs]
-    # An amendment replaces the filing it names, and everything that filing named before it.
-    superseded = {r["prev_file_num"] for r in ie_rows if r["prev_file_num"]}
-    expenditures = defaultdict(lambda: {"amount": 0.0, "count": 0, "first": None, "last": None, "images": []})
-    for r in ie_rows:
-        if r["file_num"] in superseded:
+def independent_rows(records, super_pacs, candidates, lookup, cycle):
+    expenditures = defaultdict(lambda: {"cents": 0, "count": 0, "first": None, "last": None, "reports": set()})
+    for r in records:
+        if r["spe_id"] not in super_pacs:
             continue
         cand_id = expenditure_candidate(r, lookup)
-        amount = number(r["exp_amo"])
+        if not cand_id or r["sup_opp"] not in ("S", "O"):
+            raise ValueError(f"Unresolved candidate or side on {r['file_num']} requires review")
         item = expenditures[(r["spe_id"], cand_id, r["sup_opp"])]
-        item["amount"] += amount
+        item["cents"] += cents(r["exp_amo"])
         item["count"] += 1
         date = iso(r["dissem_dt"]) or iso(r["exp_date"])
-        if date:
-            item["first"] = min(filter(None, [item["first"], date]))
-            item["last"] = max(filter(None, [item["last"], date]))
+        if not date:
+            raise ValueError(f"Undated expenditure on {r['file_num']}")
+        item["first"] = min(filter(None, [item["first"], date]))
+        item["last"] = max(filter(None, [item["last"], date]))
         item["name"] = person_case(r["cand_name"])
         item["party"] = r["cand_pty_aff"].title()
         item["seat"] = (r["can_office_state"], r["can_office_dis"], r["can_office"])
-        item["images"].append((amount, r["image_num"]))
+        item["reports"].add(r["file_num"])
+        item["basis"] = r["basis"]
 
     independent = []
     for (cid, cand, side), item in expenditures.items():
-        if item["amount"] <= 0:
+        if item["cents"] == 0:
             continue
+        if item["cents"] < 0:
+            raise ValueError(f"Check net negative expenditure for {cid} / {cand}")
         known = candidates.get(cand, {})
         state, district, office = item["seat"]
         independent.append(
@@ -255,22 +222,120 @@ def main(network_only=False) -> None:
                 "district": district,
                 "office": office,
                 "side": "support" if side == "S" else "oppose",
-                "amount": round(item["amount"], 2),
+                "amount": item["cents"] / 100,
+                "basis": item["basis"],
+                "reports": sorted(item["reports"]),
                 "count": item["count"],
                 "first": item["first"],
                 "last": item["last"],
-                "sourceUrl": f"https://www.fec.gov/data/independent-expenditures/?committee_id={cid}&cycle=2026"
+                "sourceUrl": f"https://www.fec.gov/data/independent-expenditures/?committee_id={cid}&cycle={cycle}"
                 + (f"&candidate_id={cand}" if cand else ""),
-                "topFilingUrl": filing_url(max(item["images"])[1]),
+                "topFilingUrl": f"https://docquery.fec.gov/cgi-bin/forms/{cid}/{max(item['reports'])}/",
             }
         )
     independent.sort(key=lambda r: -r["amount"])
+    return independent
 
+
+def unique_match(patterns, name, exact=False):
+    matches = [e for e, rx in patterns if (rx.fullmatch(name) if exact else rx.search(name))]
+    return matches[0] if len(matches) == 1 else None
+
+
+# Candidate name patterns alone include many unrelated people. Confirm the
+# employer as an entire reviewed string, independently of occupation and name.
+PARTNERSHIP = (r"(?:ANDREESSEN|ANDREESEN|ANDRESSEN|ANDREESSEEN) (?:AND )?HOR[O]?WITZ(?: A16Z)?"
+               r"|(?:GENERAL PARTNER )?A16Z(?: CAPITAL MANAGEMENT)?|AH CAPITAL MANAGEMENT|AH PARTNERS")
+EMPLOYERS = {
+    "greg-brockman": r"OPEN ?AI",
+    "sam-altman": r"OPEN ?AI|OAI|Y COMBINATOR",
+    "marc-andreessen": PARTNERSHIP,
+    "ben-horowitz": PARTNERSHIP,
+    "dario-amodei": r"ANTHROPIC",
+    "daniela-amodei": r"ANTHROPIC",
+    "reid-hoffman": r"GREYLOCK(?: PARTNERS)?",
+    "elon-musk": r"SPACE ?X|SPACE EXPLORATION TECHNOLOGIES(?: CORPORA)?",
+    "ron-conway": r"SV ANGEL(?: MANAGEMENT)?",
+    "joe-lonsdale": r"8VC|EIGHT VC|PALANTIR(?: TECHNOLOGIES)?",
+    "sundar-pichai": r"GOOGLE|ALPHABET",
+    "brad-smith": r"MICROSOFT(?: CORPORATOIN)?",
+    "satya-nadella": r"MICROSOFT",
+    "kate-adams": r"APPLE",
+    "alex-karp": r"PALANTIR(?: TECHNOLOGIES)?",
+    "jensen-huang": r"NVIDIA",
+    "mark-zuckerberg": r"FACEBOOK|META(?: PLATFORMS)?",
+}
+
+
+def executive_identity(person, name, employer, occupation, employer_rx):
+    slug = person["slug"]
+    normalized = re.sub(r"[^A-Z0-9]+", " ", employer.upper()).strip()
+    if slug not in EMPLOYERS or not re.fullmatch(
+            rf"(?:{EMPLOYERS[slug]})(?: INC| CORP| CORPORATION| LLC| PBC)?", normalized):
+        return False
+    if slug == "greg-brockman" and not re.match(r"^BROCKMAN, GREG(?:ORY)?\b", name, re.I):
+        return False
+    return bool(employer_rx.search(f"{employer} {occupation}") or (slug == "sam-altman" and normalized == "OAI"))
+
+
+class PendingCycle(ValueError):
+    """The FEC has not yet published a complete reference period."""
+
+
+def build(sources, output):
+    cycle = sources.cycle
+    if sources.start > sources.cutoff:
+        raise PendingCycle("The cycle has not begun")
+    files = {}
+    for name in download_list(cycle):
+        if sources.offline and not (sources.cache / name).exists():
+            raise PendingCycle(f"{name} is absent in the offline archive")
+        try:
+            files[name] = sources.bulk(name)
+        except urllib.error.HTTPError as exc:
+            if exc.code != 404:
+                raise
+            raise PendingCycle(f"{name} has not been published") from exc
+    def bulk(stem):
+        return rows(files[f"{stem}{cycle % 100:02}.zip"])
+
+    entities = json.loads((ROOT / "data" / "entities.json").read_text())
+    executives = json.loads((ROOT / "data" / "executives.json").read_text())
+
+    fec_owner = {cid: e for e in entities for cid in e["fec"]}
+    super_pacs = {cid: e for cid, e in fec_owner.items() if e["type"] == "super-pac"}
+    corp_pacs = {cid: e for cid, e in fec_owner.items() if e["type"] != "super-pac"}
+    # An individual's employer alias is not sufficient to attribute a gift
+    # made in an organization's own name.
+    organizations = [(e, re.compile(e["match"], re.I)) for e in entities if e.get("match")]
+    companies = [(e, re.compile(e["employerMatch"], re.I))
+                 for e in entities if e.get("employerMatch")]
+    campaigns = authorized_campaigns(bulk("ccl"), cycle)
+    employer_receipts = {}
+    committee_ids = set(fec_owner)
+    if len(fec_owner) != sum(len(e["fec"]) for e in entities):
+        raise ValueError("Overlapping committee IDs")
+
+    committees = {p[0]: {"name": p[1], "type": p[9], "party": p[10], "candidate": p[14]} for p in bulk("cm")}
+    candidates = {
+        p[0]: {"name": person_case(p[1]), "party": p[2], "state": p[4], "office": p[5], "district": p[6]}
+        for p in bulk("cn")
+    }
+    lookup = candidate_index(bulk("cn"))
+    company_pacs, transactions = campaign_pacs(bulk("pas2"), corp_pacs, candidates, campaigns, cycle)
+
+    summary = {p[0]: committee_summary(p) for p in bulk("webk")}
+    if not summary or not committees or not candidates or not campaigns:
+        raise ValueError("Missing FEC reference data")
+    if any(cid not in committees for cid in super_pacs):
+        raise PendingCycle("Tracked super PAC absent from committee master")
+    if any(not summary.get(cid, {}).get("through") for cid in super_pacs):
+        raise PendingCycle("Awaiting first summary reports for all tracked super PACs")
     # Money into the tracked super PACs from other committees
     transfers = defaultdict(lambda: {"amount": 0.0, "count": 0, "last": None})
-    for p in rows("oth26.zip"):
+    for p in bulk("oth"):
         # receipt side only (transaction types 10-19), so a transfer is not read twice
-        if p[0] in super_pacs and p[5][:1] == "1" and p[18] != "X":
+        if p[0] in super_pacs and p[5] in ("10", "15", "15K", "15Z", "18G", "18K", "18U") and p[18] != "X":
             item = transfers[(p[0], p[15] or p[7])]
             item["amount"] += number(p[14])
             item["count"] += 1
@@ -287,9 +352,16 @@ def main(network_only=False) -> None:
     exec_gifts = []
     employee = defaultdict(lambda: {"amount": 0.0, "count": 0, "toSuperPacs": 0.0, "toCandidates": 0.0, "toPartyOther": 0.0, "toOwnPac": 0.0})
     org_gifts = []
-    seen = 0
-    for p in rows("indiv26.zip", "itcont"):
-        seen += 1
+    seen = set()
+    held_executives = 0
+    for p in index_individuals(sources, entities, executives):
+        key = (p[0], p[17], p[16])
+        if p[16] and key in seen:
+            raise ValueError(f"Duplicate FEC individual transaction {key}")
+        seen.add(key)
+        date = iso(p[13])
+        if not date or not sources.start <= date <= min(sources.cutoff, sources.end):
+            continue
         cid, form, image, kind, entity_type, name, employer, occupation = p[0], p[3], p[4], p[5], p[6], p[7], p[11], p[12]
         amount = number(p[14])
         memo = p[18] == "X"
@@ -312,7 +384,7 @@ def main(network_only=False) -> None:
             # A corporate PAC's own gifts are counted from its disbursements, not again here.
             own_pac = re.search(r"\bPAC\b|POLITICAL ACTION|SEPARATE SEGREGATED", name, re.I)
             if amount >= 5000 and not memo and not own_pac:
-                owner = next((e for e, rx in organizations if rx.search(name)), None)
+                owner = unique_match(organizations, name)
                 if owner:
                     org_gifts.append(
                         {
@@ -322,6 +394,7 @@ def main(network_only=False) -> None:
                             "committeeName": committees.get(cid, {}).get("name", cid),
                             "committeeType": committees.get(cid, {}).get("type"),
                             "tracked": cid in committee_ids,
+                            "file": p[17], "transactionId": p[16], "image": p[4],
                             "amount": amount,
                             "date": iso(p[13]),
                             "sourceUrl": filing_url(image),
@@ -329,13 +402,18 @@ def main(network_only=False) -> None:
                     )
             continue
         # Type 15E/24T memo lines and conduit totals repeat money already itemized elsewhere.
-        if memo or kind in ("24T", "24I"):
+        if entity_type != "IND" or memo or kind in ("24T", "24I"):
             continue
         matched_executive_orgs = None
         if exec_hint.search(name):
             matched_executive_orgs = set()
             for person, name_rx, employer_rx in executive_patterns:
-                if name_rx.search(name) and employer_rx.search(f"{employer} {occupation}"):
+                if not name_rx.search(name):
+                    continue
+                if not executive_identity(person, name, employer, occupation, employer_rx):
+                    held_executives += 1
+                    continue
+                if person["org"] not in matched_executive_orgs:
                     matched_executive_orgs.add(person["org"])
                     exec_gifts.append(
                         {
@@ -345,16 +423,17 @@ def main(network_only=False) -> None:
                             "committeeType": committees.get(cid, {}).get("type"),
                             "candidateId": committees.get(cid, {}).get("candidate") or None,
                             "reportedEmployer": employer,
+                            "file": p[17], "transactionId": p[16],
                             "amount": amount,
                             "date": iso(p[13]),
                             "sourceUrl": filing_url(image),
                         }
                     )
         if employer and employer_hint.search(employer.strip()):
-            owner = next((e for e, rx in companies if rx.search(employer.strip())), None)
+            owner = unique_match(companies, employer.strip(), exact=True)
             if owner:
                 if owner.get("employerMatch"):
-                    add_employer_receipt(employer_receipts, campaigns, owner["slug"], p)
+                    add_employer_receipt(employer_receipts, campaigns, owner["slug"], p, cycle)
                 info = committees.get(cid, {})
                 item = employee[owner["slug"]]
                 item["amount"] += amount
@@ -369,7 +448,7 @@ def main(network_only=False) -> None:
                     item["toPartyOther"] += amount
                 if matched_executive_orgs and owner["slug"] in matched_executive_orgs:
                     item["namedExecutives"] = item.get("namedExecutives", 0.0) + amount
-    print("individual rows read", seen)
+    print("Selected FEC individual rows checked", len(seen))
 
     merged = defaultdict(lambda: {"amount": 0.0, "count": 0, "last": None, "best": 0.0})
     itemized_transfers = defaultdict(lambda: {"amount": 0.0, "count": 0, "last": None})
@@ -420,7 +499,7 @@ def main(network_only=False) -> None:
             "amount": round(item["amount"], 2),
             "count": item["count"],
             "last": item["last"],
-            "sourceUrl": f"https://www.fec.gov/data/receipts/?committee_id={cid}&two_year_transaction_period=2026" + (f"&contributor_id={source}" if source in committees else ""),
+            "sourceUrl": f"https://www.fec.gov/data/receipts/?committee_id={cid}&two_year_transaction_period={cycle}" + (f"&contributor_id={source}" if source in committees else ""),
         }
         for (cid, source), item in transfers.items()
         if item["amount"] > 0
@@ -428,36 +507,40 @@ def main(network_only=False) -> None:
     # Schedule A confirmed these two pairs (6 + 5 receipts). A missing ID on
     # the old bulk extract cannot be resolved by the contributor name alone.
     reviewed = {("C00923417", "202601309794859767"): (6, 24500000),
-                ("C00916692", "202601309794868430"): (5, 22500000)}
+                ("C00916692", "202601309794868430"): (5, 22500000)} if cycle == 2026 else {}
     for row in receipts:
         pair = (row["committeeId"], row["sourceUrl"].split("?")[-1])
         if row["contributor"] == "LEADING THE FUTURE" and pair in reviewed:
             if reviewed[pair] != (row["count"], row["amount"]):
                 raise ValueError("Reconcile changed Leading the Future receipts with FEC Schedule A")
             row.update(kind="tracked-committee", contributorId="C00916114", fromEntity="leading-the-future",
-                       contributor="Leading the Future", sourceUrl=f"https://www.fec.gov/data/receipts/?committee_id={pair[0]}&two_year_transaction_period=2026&contributor_id=C00916114")
+                       contributor="Leading the Future", sourceUrl=f"https://www.fec.gov/data/receipts/?committee_id={pair[0]}&two_year_transaction_period={cycle}&contributor_id=C00916114")
     receipts.sort(key=lambda r: -r["amount"])
 
+    classified = classify_organizations(org_gifts, sources)
+    write_json(sources.cache / "receipt-review.json", classified)
+    org_gifts = [r for r in classified if r["classification"] in ("contribution", "in-kind")]
+    covered = {k: v["sourceDate"] for k, v in sources.loaded.items()}
     result = {
-        "retrievedAt": datetime.fromtimestamp((CACHE / "indiv26.zip").stat().st_mtime, timezone.utc).date().isoformat(),
-        "cycle": 2026,
+        "retrievedAt": max(covered.values()), "bulkDates": covered,
+        "cycle": cycle,
         "source": "https://www.fec.gov/data/browse-data/?tab=bulk-data",
         "superPacs": [
             {
                 "committeeId": cid,
                 "slug": e["slug"],
                 "name": e["name"],
-                "url": committee_url(cid),
-                "itemizedIndependentExpenditures": round(sum(r["amount"] for r in independent if r["committeeId"] == cid), 2),
+                "url": committee_url(cid, cycle),
+
                 **summary.get(cid, {}),
             }
             for cid, e in super_pacs.items()
         ],
         "companyPacSummaries": [
-            {"committeeId": cid, "entity": e["slug"], "name": committees.get(cid, {}).get("name", cid), "url": committee_url(cid), **summary.get(cid, {})}
+            {"committeeId": cid, "entity": e["slug"], "name": committees.get(cid, {}).get("name", cid), "url": committee_url(cid, cycle), **summary.get(cid, {})}
             for cid, e in corp_pacs.items()
         ],
-        "independentExpenditures": independent,
+
         "superPacReceipts": receipts,
         "companyPacGifts": company_pacs,
         "orgGifts": sorted(org_gifts, key=lambda r: -r["amount"]),
@@ -469,19 +552,174 @@ def main(network_only=False) -> None:
             if entry["amount"] > 0 and cid in committees
         ],
     }
-    write_data(result, transactions, committees, lookup)
+
+    nonprofit = {}
+    if cycle == CYCLE:
+        path = output / "nonprofit-election.json"
+        nonprofit = json.loads((path if path.exists() else DATA / path.name).read_text())
+    else:
+        path = output / "elections" / str(cycle) / "nonprofit-election.json"
+        if path.exists():
+            nonprofit = json.loads(path.read_text())
+    if nonprofit and nonprofit.get("cycle", CYCLE) != cycle:
+        raise ValueError("Election and PAC cycles disagree")
+    paths = funding_paths(result, committees, nonprofit)
+    evidence = [{k: r.get(k) for k in ("committeeId", "file", "transactionId", "line", "amountCents",
+                                            "classification", "purpose", "sha256", "archive", "sourceUrl")}
+                for r in classified]
+    result.update(independentExpenditures=[], provisionalExpenditures=[],
+                  receiptClassifications=dict(sorted(Counter(r["classification"] for r in classified).items())),
+                  unverifiedExecutiveMatches=held_executives)
+    finish_spending(sources, output, result, transactions, paths, candidates, lookup, files, summary, evidence)
 
 
-def write_data(result, transactions, committees, lookup):
-    network = build_network(CACHE, result, transactions, committees, lookup, iso)
-    (ROOT / "data" / "financial-network.json").write_text(json.dumps(network, ensure_ascii=False, indent=0))
-    OUT.write_text(json.dumps(result, ensure_ascii=False, indent=0))
-    print("wrote", OUT, {k: len(v) for k, v in result.items() if isinstance(v, (list, dict))})
+def daily(sources, output):
+    """Refresh statement and rapid spending without reconstructing the weekly receipts ledger."""
+    cycle = sources.cycle
+    target = output if cycle == CYCLE else output / "elections" / str(cycle)
+    if not (target / "fec.json").exists():
+        raise PendingCycle("A complete weekly ingestion is required before a daily update")
+    result = json.loads((target / "fec.json").read_text())
+    network = json.loads((target / "financial-network.json").read_text())
+    proof = json.loads((target / "fec-coverage.json").read_text())
+    if (any(obj["cycle"] != cycle for obj in (result, network, proof))
+            or proof["asOf"] > sources.cutoff or proof["receiptClassifications"] != result["receiptClassifications"]
+            or {k: v["sourceDate"] for k, v in proof["inputs"].items()} != result["bulkDates"]):
+        raise ValueError("Incompatible prior FEC transaction ledger")
+    suffix = f"{cycle % 100:02}.zip"
+    catalog = ("cm" + suffix, "cn" + suffix, "webk" + suffix, f"independent_expenditure_{cycle}.csv")
+    static = {n: m for n, m in proof["inputs"].items() if n not in catalog}
+    if set(static) | set(catalog) != set(download_list(cycle)):
+        raise ValueError("Incomplete prior FEC source list")
+    # Check retained inputs without downloading them. Their published dates and
+    # hashes stay unchanged until the full weekly reconciliation succeeds.
+    if not sources.offline:
+        poll = {}
+        for name, meta in static.items():
+            with request(f"{BULK}{cycle}/{name}", method="HEAD") as response:
+                tag = response.headers.get("ETag")
+                poll[name] = dict(changed=not tag or meta["etag"] != tag, etag=tag,
+                                  lastModified=response.headers.get("Last-Modified"))
+        write_json(sources.cache / "weekly-inputs.json", dict(asOf=sources.cutoff, files=poll))
+    files = {name: sources.bulk(name) for name in catalog}
+    for name, info in sources.loaded.items():
+        if info["sourceDate"] < result["bulkDates"][name]:
+            raise ValueError(f"Refusing FEC date regression for {name}")
+    retained = proof.get("transactionInputs") or {k: v for k, v in proof["inputs"].items()
+                                                   if not (k.startswith("webk") or k.endswith(".csv"))}
+    sources.loaded = {name: sources.loaded[name] if name in files else static[name] for name in download_list(cycle)}
+    result["bulkDates"] = {k: v["sourceDate"] for k, v in sources.loaded.items()}
+    result["retrievedAt"] = max(result["bulkDates"].values())
+    ids = {p[0] for p in rows(files["cm" + suffix])}
+    candidates = {
+        p[0]: dict(name=person_case(p[1]), party=p[2], state=p[4], office=p[5], district=p[6])
+        for p in rows(files["cn" + suffix])
+    }
+    lookup = candidate_index(rows(files["cn" + suffix]))
+    summary = {p[0]: committee_summary(p) for p in rows(files["webk" + suffix])}
+    if not candidates or not ids or not summary:
+        raise ValueError("Missing daily FEC reference files")
+    for pac in result["superPacs"] + result["companyPacSummaries"]:
+        cid = pac["committeeId"]
+        if cid not in ids or (summary.get(cid, {}).get("through") or "") < (pac.get("through") or ""):
+            raise ValueError(f"Missing or regressing summary for {cid}")
+        pac.update(summary.get(cid, {}))
+    finish_spending(sources, output, result, network["pacGifts"], network["funding"], candidates, lookup,
+                    files, summary, proof["receiptChecks"], retained)
+
+
+def finish_spending(sources, output, result, transactions, paths, candidates, lookup, files, summary,
+                    evidence, retained=None):
+    cycle = sources.cycle
+    super_pacs = {r["committeeId"]: r for r in result["superPacs"]}
+    ids = set(super_pacs) | {p["committeeId"] for p in paths}
+    reports, mode = load_periodic(sources, ids, DATA / "fec-sources.json")
+    with files[f"independent_expenditure_{cycle}.csv"].open(encoding="latin-1") as handle:
+        notices = [r for r in csv.DictReader(handle) if r["spe_id"] in ids]
+    regular, provisional, coverage = reconcile(
+        reports, notices, {cid: summary.get(cid, {}) for cid in ids}, sources.cutoff, iso)
+    unresolved = {cid: coverage[cid]["gap"] for cid in sorted(super_pacs) if not coverage[cid]["reconciled"]}
+    if unresolved:
+        write_json(sources.cache / "unreconciled.json", coverage)
+        if cycle > CYCLE and not (output / "elections" / str(cycle) / "fec.json").exists():
+            raise PendingCycle("Awaiting verifiable regular filings for " + ", ".join(unresolved))
+        raise ValueError(f"Unreconciled independent spending. Retaining previous release. {unresolved}")
+
+    independent = independent_rows(regular, super_pacs, candidates, lookup, cycle)
+    rapid = independent_rows(provisional, super_pacs, candidates, lookup, cycle)
+    for pac in result["superPacs"]:
+        cid = pac["committeeId"]
+        itemized = sum(cents(row["amount"]) for row in independent if row["committeeId"] == cid)
+        if itemized != cents(pac["independentExpenditures"]):
+            raise ValueError(f"Candidate totals do not match reported spending for {cid}")
+        pac.update(itemizedIndependentExpenditures=itemized / 100, reconciled=True,
+                   provisionalIndependentExpenditures=sum(cents(row["amount"]) for row in rapid if row["committeeId"] == cid) / 100)
+    result.update(independentExpenditures=independent, provisionalExpenditures=rapid)
+    network = build_network(result, transactions, paths, lookup, iso, regular, coverage)
+    proof = dict(cycle=cycle, asOf=sources.cutoff, inputs=sources.loaded, periodicSource=mode,
+                 receiptChecks=evidence,
+                 committees=coverage, receiptClassifications=result["receiptClassifications"],
+                 unverifiedExecutiveMatches=result["unverifiedExecutiveMatches"], heldLinkedCommittees=network["held"])
+    if retained:
+        proof["transactionInputs"] = retained
+    publish_cycle(output, result, network, proof)
+    print(f"{cycle} cycle: {len(regular)} Schedule E entries across {len(ids)} committees, "
+          f"{len(network['held'])} held. {len(result['orgGifts'])} of {len(evidence)} organization receipts accepted.")
+
+
+def publish_cycle(output, result, network, proof):
+    """Keep the historical site cycle intact. Money can select each fully reconciled newer cycle."""
+    cycle = result["cycle"]
+    target = output if cycle == CYCLE else output / "elections" / str(cycle)
+    write_json(target / "fec-coverage.json", proof)
+    write_json(target / "financial-network.json", network, indent=None)
+    write_json(target / "fec.json", result, indent=None)
+    index = output / "fec-cycles.json"
+    if cycle != CYCLE:
+        others = json.loads(index.read_text()) if index.exists() else {}
+        others[str(cycle)] = result
+        write_json(index, others, indent=None)
+    elif not index.exists():
+        write_json(index, {})
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--cycle", type=int, default=CYCLE)
+    parser.add_argument("--cache", type=Path, default=CACHE)
+    parser.add_argument("--output-dir", type=Path, default=DATA)
+    parser.add_argument("--offline", action="store_true")
+    parser.add_argument("--allow-pending", action="store_true", help="Keep the previous cycle live until new files exist")
+    actions = parser.add_mutually_exclusive_group()
+    actions.add_argument("--daily", action="store_true", help="Refresh spending and summaries, retaining dated weekly receipts")
+    actions.add_argument("--check-only", action="store_true")
+    actions.add_argument("--discovery-only", action="store_true")
+    args = parser.parse_args()
+    sources = Sources(args.cache, args.cycle, args.offline)
+    if args.discovery_only or args.check_only:
+        if __package__:
+            from .fec_discovery import discover, check
+        else:
+            from fec_discovery import discover, check
+        if args.discovery_only:
+            discover(sources, args.output_dir, rows)
+        else:
+            check(sources)
+    else:
+        pending = args.output_dir / "fec-pending.json"
+        status = json.loads(pending.read_text()) if pending.exists() else {}
+        try:
+            (daily if args.daily else build)(sources, args.output_dir)
+        except PendingCycle as exc:
+            if not args.allow_pending or args.cycle <= CYCLE:
+                raise
+            status[str(args.cycle)] = dict(asOf=sources.cutoff, reason=str(exc))
+            write_json(pending, status)
+            print(f"Pending {args.cycle} cycle: {exc}")
+        else:
+            if status.pop(str(args.cycle), None):
+                write_json(pending, status)
 
 
 if __name__ == "__main__":
-    import argparse
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--network-only", action="store_true",
-                        help="Rebuild PAC gifts and financial networks with existing individual receipts")
-    main(parser.parse_args().network_only)
+    main()

@@ -53,7 +53,7 @@ function About({ view, data }: { view: View; data: FinancialNetwork }) {
   if (view === "outside" && !data.paths.length) return <>We look for committees that reported gifts from {name} or its tracked executives.</>;
   if (view === "outside") return <>
     Committees linked to {[...new Set(data.paths.map(path => path.donor))].join(" and ")} through reported gifts.
-    {" "}Amounts cover each committee’s full cycle, including spending before a gift. We can’t trace a donor’s dollars to a specific race.
+    {" "}Amounts use regular Schedule E filings and can include spending before a gift. We can’t trace a donor’s dollars to a specific race.
   </>;
   if (view === "parentPac") return parent ? <>
     <SourceLink href={parent.source}>{parent.name} is the parent company</SourceLink>.{" "}
@@ -64,7 +64,7 @@ function About({ view, data }: { view: View; data: FinancialNetwork }) {
   if (view === "leadership") return slug === "xai"
     ? <>Founder Elon Musk’s personal contributions across the full cycle. He listed SpaceX as his employer, including before the acquisition.</>
     : <>Personal gifts from tracked executives who listed {name} as their employer. These can overlap with gifts grouped by reported employer.</>;
-  return pac ? <>Contributions from the <SourceLink href={pac.url}>{name} PAC</SourceLink> to members’ campaigns{pac.through && " through " + formatDateShort(pac.through)}.</>
+  return pac ? <>Contributions from the <SourceLink href={pac.url}>{name} PAC</SourceLink> to members’ campaigns.</>
     : <>No separate {name} PAC is linked in our records. Executive gifts and outside spending are shown separately.</>;
 }
 
@@ -127,6 +127,12 @@ export function FinancialExplorer({ data }: { data: FinancialNetwork }) {
       </div>
       <div aria-live="polite" aria-atomic="false">
         <p className="mt-3 max-w-3xl text-[13px] leading-5 text-muted-foreground"><About view={view} data={data} /></p>
+        {outside && data.pending.length > 0 && (
+          <p className="mt-2 text-xs leading-5 text-muted-foreground">
+            We excluded spending by {data.pending.map(id => data.paths.find(p => p.committeeId === id)?.name ?? id).join(" and ")}.
+            The itemized records we could verify do not match the committees’ totals.
+          </p>
+        )}
         {outside && data.paths.length > 0 && <details className="group/paths max-w-3xl">
           <summary className={summary + " text-[13px] font-medium text-primary"}>
             Funding sources and transfers ({data.paths.length})
@@ -161,7 +167,7 @@ export function FinancialExplorer({ data }: { data: FinancialNetwork }) {
       </div>
       <p className="my-3 text-xs leading-5 text-muted-foreground">
         {outside ? "Outside committees spend independently of the campaign. Several companies may share a committee." : "Campaign gifts don’t establish personal payments or political influence."}
-        {" "}FEC records retrieved {data.asOf}. <Link className="text-primary hover:underline" href="/method#financial-network">How we match records →</Link>
+        {" "}FEC file dated {outside ? data.asOf : view === "leadership" ? data.giftsDate : data.checksDate}. <Link className="text-primary hover:underline" href="/method#financial-network">How we match records →</Link>
       </p>
     </div>
   );

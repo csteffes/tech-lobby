@@ -10,17 +10,20 @@ down-weighted by ignoring eight-word runs that occur in more than six different 
 
 from __future__ import annotations
 
+import argparse
 import difflib
 import json
-import os
 import re
 import xml.etree.ElementTree as ET
-import zipfile
 from collections import defaultdict
-from pathlib import Path
+if __package__:
+    from .congress_sources import DATA, FIRST_CONGRESS, Sources, archives, save, slug_for
+    from .ingest_congress import AI_BODY
+else:
+    from congress_sources import DATA, FIRST_CONGRESS, Sources, archives, save, slug_for
+    from ingest_congress import AI_BODY
 
-ROOT = Path(__file__).resolve().parents[1]
-CACHE = Path(os.environ.get("CONGRESS_CACHE", ROOT / ".cache" / "congress"))
+SCREEN = re.compile(AI_BODY.pattern.encode(), re.I)
 N = 8
 MIN_SHARE = 0.35
 MIN_RUNS = 60
@@ -72,10 +75,14 @@ def sections(xml: bytes) -> list[dict]:
         for child in node:
             walk(child, trail + extra)
 
-    for body in root.iter("legis-body"):
+    for body in root:
+        if body.tag not in ("legis-body", "engrossed-amendment-body", "resolution-body"):
+            continue
         if body.get("changed") == "deleted" or body.get("reported-display-style") == "strikethrough":
             continue
         walk(body, ())
+        if not found and body.tag == "resolution-body":
+            found.append(dict(enum="", header="Resolution", text=tidy(text_of(body)), trail=()))
     return found
 
 
@@ -88,36 +95,90 @@ def substantive(section: dict) -> bool:
     return not re.fullmatch(r"(short titles?.*|table of contents.*|definitions?|severability|effective date)", section["header"].strip(), re.I)
 
 
-def load(bills: list[dict]) -> dict[str, dict[str, list[dict]]]:
-    wanted = {b["slug"] for b in bills}
-    library: dict[str, dict[str, list[dict]]] = defaultdict(dict)
-    for session in (1, 2):
-        for kind in ("hr", "s"):
-            with zipfile.ZipFile(CACHE / f"tx-119-{session}-{kind}.zip") as archive:
-                for name in archive.namelist():
-                    match = re.search(r"BILLS-119([a-z]+)(\d+)([a-z]+)\d*\.xml", name)
-                    if not match or f"{match[1]}{match[2]}" not in wanted:
-                        continue
-                    try:
-                        library[f"{match[1]}{match[2]}"][match[3]] = sections(archive.read(name))
-                    except ET.ParseError as error:
-                        print("skip", name, error)
-    return library
+def package(slug, version):
+    congress, separator, name = slug.partition("-")
+    return f"BILLS-{congress if separator else FIRST_CONGRESS}{name if separator else slug}{version}"
+
+
+def text_url(slug: str, version: str) -> str:
+    key = package(slug, version)
+    return f"https://www.govinfo.gov/content/pkg/{key}/html/{key}.htm"
 
 
 def order(version: str) -> int:
     return VERSION_ORDER.index(version) if version in VERSION_ORDER else 99
 
 
-def text_url(slug: str, version: str) -> str:
-    return f"https://www.govinfo.gov/content/pkg/BILLS-119{slug}{version}/html/BILLS-119{slug}{version}.htm"
+def chronology(left, right):
+    if not left or not right:
+        return "unknown"
+    if left == right:
+        return "same-day"
+    return "source-earlier" if left < right else "target-earlier"
 
 
-def main() -> None:
-    bills = json.loads((ROOT / "data" / "bills.json").read_text())["bills"]
-    info = {b["slug"]: b for b in bills}
-    library = load(bills)
-    print("bills with text", len(library))
+def load(src, tracked, catalog, congresses):
+    library = defaultdict(dict)
+    # Only parse entire XML trees when a document was selected or a lexical
+    # scan finds a review lead. Keep metadata-only hits out of published results.
+    candidates = {b["slug"]: [] for b in catalog.values() if b["summaryHit"] and b["slug"] not in tracked}
+    inventory, failures = defaultdict(list), []
+    for congress, session, kind, z in archives(src, congresses, "BILLS"):
+        for name in sorted(z.namelist()):
+            match = re.fullmatch(rf"BILLS-{congress}{kind}(\d+)([a-z][a-z0-9]*)\.xml", name)
+            if not match:
+                raise ValueError(f"Unknown bill package {name}")
+            slug, version = slug_for(congress, kind + match[1]), match[2]
+            inventory[slug].append(version)
+            raw = z.read(name)
+            if slug not in tracked and not SCREEN.search(raw):
+                continue
+            try:
+                parts = sections(raw)
+            except ET.ParseError as error:
+                if slug in tracked:
+                    raise
+                failures.append(dict(package=name, reason=str(error)))
+                continue
+            if slug in tracked:
+                if parts:
+                    library[slug][version] = parts
+                elif kind in ("hr", "s"):
+                    failures.append(dict(package=name, reason="No sections available"))
+                continue
+            if slug not in catalog:
+                failures.append(dict(package=name, reason="Status pending"))
+                continue
+            text = " ".join(s["text"] for s in parts)
+            found = AI_BODY.search(text)
+            candidates.setdefault(slug, []).append(dict(version=version, url=text_url(slug, version),
+                mentions=len(AI_BODY.findall(text)), excerpt=text[max(0, found.start()-90):found.end()+140] if found else None))
+    leads = []
+    for slug, matches in sorted(candidates.items()):
+        row = catalog[slug]
+        leads.append(dict(slug=slug, title=row["title"], label=row["label"], url=row["url"], congress=row["congress"],
+                          summaryHit=row["summaryHit"], matches=matches,
+                          inventory=sorted(inventory.get(slug, [])), status="review"))
+    pending = sorted(set(catalog)-set(inventory))
+    stats = dict(checkedAt=src.checked("BILLS/"), packages=sum(map(len, inventory.values())), measures=len(inventory),
+                 pending=pending, failures=failures, candidates=len(leads), sources=dict(sorted(src.used.items())))
+    return library, leads, stats
+
+
+def main(src) -> None:
+    public = json.loads((DATA / "bills.json").read_bytes())
+    info = {b["slug"]: b for b in public["bills"]}
+    catalog = {b["slug"]: b for b in json.loads((DATA / "bill-catalog.json").read_bytes())["bills"]}
+    library, leads, stats = load(src, info, catalog, public["congresses"])
+    print("bills with text", len(library), "candidates", len(leads), "unparsed packages", len(stats["failures"]))
+    if not {"hr8994", "s6088", "hr1"}.issubset(library):
+        raise ValueError("Missing reviewed bill text packages")
+    versions_by_id = {v["url"].split("/pkg/")[1].split("/")[0]: v["date"] for b in info.values()
+                      for v in b["versions"] if "/pkg/" in (v["url"] or "")}
+    def version_date(slug, code):
+        return versions_by_id.get(package(slug, code))
+    def sort_key(slug, code):
+        return (version_date(slug, code) or "9999", order(code), code)
 
     owners: dict[int, set[str]] = defaultdict(set)
     index: dict[int, list[tuple[str, str, int]]] = defaultdict(list)
@@ -130,6 +191,7 @@ def main() -> None:
                 for gram in grams:
                     owners[gram].add(slug)
     common = {gram for gram, slugs in owners.items() if len(slugs) > 6}
+    del owners
     for key, grams in cached.items():
         for gram in grams - common:
             index[gram].append(key)
@@ -153,11 +215,11 @@ def main() -> None:
             for (other, other_version), by_section in hits.items():
                 matched = 0
                 pairs = []
-                for position, destinations in by_section.items():
+                for position, destinations in sorted(by_section.items()):
                     grams = own[position]
                     covered = set().union(*(grams & cached[(other, other_version, d)] for d in destinations))
                     matched += len(covered)
-                    best = max(destinations, key=destinations.get)
+                    best = max(destinations, key=lambda d: (destinations[d], -d))
                     share = len(covered) / max(1, len(grams))
                     if share >= 0.3 and len(covered) >= 25:
                         source, target = items[position], library[other][other_version][best]
@@ -188,20 +250,23 @@ def main() -> None:
         grouped[(item["from"], item["to"])].append(item)
     result = []
     for (source, target), items in grouped.items():
-        best = max(items, key=lambda i: (i["share"], i["matchedRuns"]))
-        carried = sorted({i["toVersion"] for i in items}, key=order)
+        best = min(items, key=lambda i: (-i["share"], -i["matchedRuns"],
+                                         sort_key(source, i["fromVersion"]), sort_key(target, i["toVersion"])))
+        left = version_date(source, best["fromVersion"])
+        right = version_date(target, best["toVersion"])
+        carried = sorted({i["toVersion"] for i in items}, key=lambda v: sort_key(target, v))
         first, second = info[source], info[target]
         companion = any(r["slug"] == target for r in first["related"]) or first["title"].lower() == second["title"].lower()
         result.append(
             {
-                **best,
+                **best, "fromDate": left, "toDate": right, "chronology": chronology(left, right),
                 "fromLabel": first["label"], "fromTitle": first["title"], "fromIntroduced": first["introduced"],
                 "toLabel": second["label"], "toTitle": second["title"], "toIntroduced": second["introduced"], "toStage": second["stage"],
                 "toVehicle": second["vehicle"],
                 "carriedIn": [{"code": v, "name": VERSION_NAME.get(v, v), "url": text_url(target, v)} for v in carried],
                 "absentFrom": [
                     {"code": v, "name": VERSION_NAME.get(v, v), "url": text_url(target, v)}
-                    for v in sorted(library[target], key=order)
+                    for v in sorted(library[target], key=lambda v: sort_key(target, v))
                     if v not in carried
                 ],
                 "fromUrl": text_url(source, best["fromVersion"]),
@@ -209,24 +274,27 @@ def main() -> None:
                 "companion": companion,
             }
         )
-    # Same pair in both directions: keep the direction that runs forward in time.
+    # Share uses the from-side denominator. Never reverse a fraction. If both
+    # comparisons exist, prefer the one with a strictly earlier source version.
+    # Otherwise preserve the metric and expose the exact chronology separately.
     keep = {}
-    for item in sorted(result, key=lambda i: -i["share"]):
+    for item in sorted(result, key=lambda i: (-i["share"], i["from"], i["to"])):
         pair = tuple(sorted((item["from"], item["to"])))
-        forward = (item["fromIntroduced"] or "") <= (item["toIntroduced"] or "")
+        forward = item["chronology"] == "source-earlier"
         if pair not in keep or (forward and not keep[pair][1] and item["share"] >= MIN_SHARE):
             keep[pair] = (item, forward)
-    result = sorted((i for i, _ in keep.values()), key=lambda i: (not i["toVehicle"], i["companion"], -i["share"]))
-    (ROOT / "data" / "migrations.json").write_text(json.dumps(result, ensure_ascii=False))
+    result = sorted((i for i, _ in keep.values()), key=lambda i: (not i["toVehicle"], i["companion"], -i["share"], i["from"], i["to"]))
     print("migrations", len(result), "into vehicles", sum(i["toVehicle"] for i in result))
 
     changes = {}
     for slug, versions in library.items():
         if info[slug]["vehicle"] or len(versions) < 2:
             continue
-        ordered = sorted(versions, key=order)
+        ordered = sorted(versions, key=lambda v: sort_key(slug, v))
         steps = []
         for before, after in zip(ordered, ordered[1:]):
+            if chronology(version_date(slug, before), version_date(slug, after)) != "source-earlier":
+                continue
             old, new = versions[before], versions[after]
             if [s["text"] for s in old] == [s["text"] for s in new]:
                 continue
@@ -260,9 +328,14 @@ def main() -> None:
                 )
         if steps:
             changes[slug] = steps
-    (ROOT / "data" / "versions.json").write_text(json.dumps(changes, ensure_ascii=False))
+    save(DATA / "migrations.json", result)
+    save(DATA / "versions.json", changes)
+    save(DATA / "congress-review.json", leads)
+    save(DATA / "bill-text-sources.json", stats)
     print("bills with text changes", len(changes))
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--offline", action="store_true")
+    main(Sources(offline=parser.parse_args().offline))

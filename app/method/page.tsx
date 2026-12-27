@@ -1,3 +1,5 @@
+import { SourceCoverage } from "@/components/source-coverage";
+import { congressLabel } from "@/lib/congress";
 import { formatDateShort } from "@/lib/format";
 import { Suspense } from "react";
 import { PageHeading } from "@/components/ui-bits";
@@ -77,6 +79,8 @@ async function MethodContent({
         </CardContent>
       </Card>
 
+      <SourceCoverage />
+
       <Card className="max-w-3xl">
         <CardHeader>
           <CardTitle>What counts as AI lobbying</CardTitle>
@@ -96,8 +100,10 @@ async function MethodContent({
             large language models (LLM or LLMs), foundation models, or the standalone term AI. The
             dollar figure attached to the organization is its reconciled quarterly total
             on those AI-matched filings. A mention in the client description alone does not qualify.
-            We checked the full issue text for Q3 2026. Earlier excerpts may omit the match, so each
-            record links to the original report.
+            We check House XML and reconcile the records with LDA filings. We use the printed form to
+            resolve missing activity pages. Registrations and semiannual contribution reports stay separate.
+            A below-threshold checkbox gives an upper bound only. Amounts cover every issue on a qualifying report.
+            Expense reporting methods may use different tax definitions.
           </p>
         </CardContent>
       </Card>
@@ -188,8 +194,10 @@ async function MethodContent({
         </CardHeader>
         <CardContent className="space-y-3 text-sm leading-6 text-muted-foreground">
           <p>
-            Campaign figures come from Federal Election Commission bulk files for the 2025–26 cycle. Super PAC
-            independent expenditures drop filings that a later amendment replaced. Transfers between tracked
+            We use Federal Election Commission bulk files and original campaign reports by cycle.
+            For independent spending, we reconcile periodic Schedule E transactions against committee totals,
+            excluding superseded versions and memo items. Rapid notices are separate. We check receipt purposes
+            before counting organizational contributions. Ad revenue, offsets and unresolved receipts stay out. Transfers between tracked
             committees are identified by FEC committee ID and excluded from outside receipts. The cash figure
             is the closing balance at the end of the reporting period in the{" "}
             <a className="text-primary" href="https://www.fec.gov/campaign-finance-data/pac-and-party-summary-file-description/">FEC committee summary</a>.
@@ -237,15 +245,17 @@ async function MethodContent({
         </CardHeader>
         <CardContent className="space-y-3 text-sm leading-6 text-muted-foreground">
           <p>
-            Bills come from GovInfo bill status and text for the 119th Congress. A bill is included when its title
+            Bills come from GovInfo bill status and text for the {congressLabel}. The main series includes a bill when its title
             names artificial intelligence or a close term, or when the Library of Congress tagged it and its title or
-            summary discusses AI. Roll calls come from the House Clerk and the Senate. Members come from the
-            unitedstates project&apos;s legislator file.
+            summary discusses AI. Separately labeled provisions and larger legislative vehicles can appear in search.
+            A vote on an entire package does not establish a vote on its AI provisions.
+            We check selected rolls against the House Clerk and Senate, and match members to congressional rosters.
+            A filing that predates introduction cannot establish a link to a later measure by number alone.
           </p>
           <p>
             Text migration compares eight-word sequences. A passage that appears in more than six bills is treated as
-            common drafting language and ignored. Companion bills are listed separately. Shared text shows that
-            language moved. It does not show who moved it.
+            common drafting language and ignored. Companion bills are listed separately. Shared text shows overlap.
+            Dates can establish sequence. Neither establishes the author or direction of influence.
           </p>
         </CardContent>
       </Card>

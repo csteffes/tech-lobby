@@ -1,0 +1,67 @@
+{
+  "positions": [
+    {
+      "entity": "cohere",
+      "issue": "procurement",
+      "proposal": "startup-procurement",
+      "stance": "support",
+      "date": "2025-03-15",
+      "summary": "Cohere asked federal buyers to make it easier to procure AI from startups.",
+      "quote": "Reform and modernize government procurement: Place technologies from innovative startups in the hands of the government",
+      "speaker": "Cohere",
+      "target": "U.S. AI Action Plan",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://files.nitrd.gov/90-fr-9088/Cohere-AI-RFI-2025.pdf#page=1",
+          "title": "Cohere comments on the AI Action Plan",
+          "publisher": "Cohere",
+          "date": "2025-03-15",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "hugging-face",
+      "issue": "open-source",
+      "proposal": "open-research",
+      "stance": "support",
+      "date": "2025-03",
+      "summary": "Hugging Face called for investment in open science, data and research infrastructure.",
+      "quote": "Strengthen Open and Open-Source AI Ecosystems: technical innovation comes from diverse actors across institutions.",
+      "speaker": "Hugging Face",
+      "target": "U.S. AI Action Plan",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://files.nitrd.gov/90-fr-9088/Hugging-Face-AI-RFI-2025.pdf#page=1",
+          "title": "Hugging Face comments on the AI Action Plan",
+          "publisher": "Hugging Face",
+          "date": "2025-03",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "entity": "intel",
+      "issue": "safety-requirements",
+      "proposal": "sector-governance",
+      "stance": "support",
+      "date": "2025",
+      "summary": "Intel recommended sector-specific rules informed by international standards and voluntary risk frameworks.",
+      "quote": "Intel supports a risk-based, multi-stakeholder approach to proposed AI policy measures that is informed by international standards",
+      "speaker": "Intel",
+      "target": "U.S. AI Action Plan",
+      "confidence": "verified",
+      "sources": [
+        {
+          "url": "https://files.nitrd.gov/90-fr-9088/Intel-AI-RFI-2025.pdf#page=1",
+          "title": "Intel comments on the AI Action Plan",
+          "publisher": "Intel",
+          "date": "2025",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}

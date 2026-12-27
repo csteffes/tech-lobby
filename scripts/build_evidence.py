@@ -2,11 +2,12 @@
 """Merge data/evidence/*.json into data/evidence.json.
 
 A record is published only when it passes the rules in docs/evidence-schema.md and,
-when data/quote-report.json exists, every quote in it was found in a cited source.
+every quote in it was found in a cited source.
 Records marked review are held back. Everything dropped is listed in
 data/evidence-rejected.json with the reason.
 """
 import glob
+from quote_claims import claims, valid
 import json
 import os
 import re
@@ -19,24 +20,8 @@ KINDS = ["entities", "positions", "objectives", "comparisons", "relationships", 
          "timelines", "provisions", "burdens", "moves", "events"]
 
 report_path = os.path.join(ROOT, "data/quote-report.json")
-REPORT = json.load(open(report_path))["quotes"] if os.path.exists(report_path) else None
-
-
-def quotes_in(rec):
-    out = []
-
-    def walk(o):
-        if isinstance(o, dict):
-            for k, v in o.items():
-                if k in ("quote", "requestQuote", "excerpt") and isinstance(v, str) and v.strip():
-                    out.append(v)
-                else:
-                    walk(v)
-        elif isinstance(o, list):
-            for v in o:
-                walk(v)
-    walk(rec)
-    return out
+with open(report_path) as proof_file:
+    REPORT = json.load(proof_file)["claims"]
 
 
 def urls_in(rec):
@@ -122,25 +107,10 @@ def check(kind, r):
     if kind == "entities" and (not r.get("slug") or not r.get("name")):
         return "entity incomplete"
 
-    if REPORT is not None and kind == "provisions":
-        kept = []
-        for step in r.get("steps") or []:
-            excerpt = step.get("excerpt")
-            if isinstance(excerpt, str) and excerpt.strip():
-                hit = REPORT.get(excerpt)
-                if not hit or hit["status"] != "found":
-                    continue
-            kept.append(step)
-        if not kept:
-            return "no provision step with a verified excerpt"
-        r["steps"] = kept
-    if REPORT is not None:
-        for q in quotes_in(r):
-            hit = REPORT.get(q)
-            if hit is None:
-                return "quote not checked"
-            if hit["status"] != "found":
-                return f"quote {hit['status']}: {q[:70]}"
+    for key, quote, urls in claims(kind, r):
+        hit = REPORT.get(key, {})
+        if not valid(hit, urls):
+            return f"quote {hit.get('status', 'unchecked')}: {key.split('/')[-1]} {quote[:60]}"
     return None
 
 

@@ -1,0 +1,20 @@
+name: Data refresh heartbeat
+on:
+  schedule:
+    - cron: "43 18 * * *"
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+jobs:
+  heartbeat:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Confirm a daily collection completed within 36 hours
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/refresh.yml/runs?branch=main&status=success&event=schedule&per_page=50" \
+            | jq -e '[.workflow_runs[] | select((.created_at | fromdateiso8601) > (now - 36*3600)) |
+              select(.created_at[11:13] | tonumber >= 10 and tonumber < 16)] | length > 0' \
+            || { echo "::error::No successful daily collection within 36 hours"; exit 1; }

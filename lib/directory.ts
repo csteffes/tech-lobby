@@ -1,3 +1,4 @@
+import { closedWindow } from "@/lib/reporting-periods";
 import { comparableGrowthPct, periodsComparable } from "@/lib/comparability";
 import {
   companiesInScope,
@@ -47,9 +48,8 @@ export function matchesChamber(
 /** Never add quarters after the selected date or shorten a four-quarter window. */
 export function directoryPeriods(periodId: string, window?: string) {
   const end = snapshot.periods.findIndex((period) => period.id === periodId) + 1;
-  if (end === 0 || (window === "trailing4" && end < 4)) return [];
-  const start = window === "all" ? 0 : window === "trailing4" ? end - 4 : end - 1;
-  return snapshot.periods.slice(start, end);
+  return closedWindow(snapshot.periods, periodId, window === "all" ? end : window === "trailing4" ? 4 : 1);
+
 }
 
 export type DirectoryParams = {

@@ -18,6 +18,20 @@ import { billSearchKey, billSearchText } from "@/lib/bill-search";
 import { ExcerptText } from "@/components/excerpt-text";
 import { formatMoney, type Filing } from "@/lib/format";
 
+function SourceDetail({ filing }: { filing: Filing }) {
+  const updates = filing.replaces?.length ?? 0;
+  return <div className="mt-1 text-xs leading-5 text-muted-foreground">
+    {filing.formType && <span>LD-2 · {filing.formType}</span>}
+    {filing.expenseMethod && <span> · Method {filing.expenseMethod}</span>}
+    {updates > 0 && <span> · Replaces {updates} earlier {updates === 1 ? "report" : "reports"}</span>}
+    {filing.replacedUuids?.map((uuid, i) => (
+      <a key={uuid} className="ml-2 text-primary hover:underline" href={"https://lda.gov/filings/public/filing/" + uuid + "/print/"}>Earlier form {i+1} ↗</a>
+    ))}
+    {filing.aiContactHouse === false && filing.aiContactSenate === false && (filing.lobbiedHouse || filing.lobbiedSenate) &&
+      <p>Congress appears elsewhere in the report, outside the AI activity.</p>}
+  </div>;
+}
+
 function contacts(filing: Filing) {
   if (filing.lobbiedHouse && filing.lobbiedSenate) return "House and Senate";
   if (filing.lobbiedHouse) return "House only";
@@ -135,7 +149,7 @@ export function FilingResults({
                     ) : null}
                   </div>
                   <div className="shrink-0 text-right">
-                    <p className="font-semibold tabular-nums">{formatMoney(filing.amount)}</p>
+                    <p className="font-semibold tabular-nums">{filing.amountStatus === "below-threshold" ? "Less than $5,000" : formatMoney(filing.amount)}</p>
                     <p className="text-xs text-muted-foreground">
                       {filing.amountKind === "expenses"
                         ? filing.selfFiled === false ? "Expenses" : "In-house"
@@ -146,6 +160,7 @@ export function FilingResults({
                   </div>
                 </div>
                 <p className="text-xs text-muted-foreground">{filing.registrantLabel} · {contacts(filing)}</p>
+                <SourceDetail filing={filing} />
                 <ExcerptText
                   text={filing.excerpt}
                   className="text-sm leading-5 text-muted-foreground"
@@ -220,12 +235,13 @@ export function FilingResults({
                     </TableCell>
                     <TableCell className="align-top whitespace-normal text-muted-foreground">
                       {filing.registrantLabel}
+                      <SourceDetail filing={filing} />
                     </TableCell>
                     <TableCell className="align-top text-right whitespace-nowrap">
-                      <div className="font-medium tabular-nums">{formatMoney(filing.amount)}</div>
+                      <div className="font-medium tabular-nums">{filing.amountStatus === "below-threshold" ? "Less than $5,000" : formatMoney(filing.amount)}</div>
                       <div className="text-xs text-muted-foreground">
                         {filing.amountKind === "expenses"
-                          ? filing.selfFiled === false ? "Client expenses" : "In-house expenses"
+                          ? filing.selfFiled === false ? "Reported expenses" : "In-house expenses"
                           : filing.amountKind === "income"
                             ? "Firm income"
                             : "No amount"}
