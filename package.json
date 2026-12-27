@@ -9,7 +9,11 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test tests/*.test.ts",
-    "snapshot": "python3 scripts/build_snapshot.py"
+    "snapshot": "python3 scripts/build_snapshot.py",
+    "postsnapshot": "npm run network:insights",
+    "network:evidence": "python3 scripts/build_network_evidence.py",
+    "postnetwork:evidence": "npm run network:insights",
+    "network:insights": "tsx scripts/network-insights.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",

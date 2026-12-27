@@ -41,11 +41,13 @@ python3 scripts/build_migration.py
 python3 scripts/verify_quotes.py
 python3 scripts/build_evidence.py
 python3 scripts/build_firm_bills.py
-python3 scripts/build_network_evidence.py --download
+npm run network:evidence -- --download
 python3 scripts/fetch_logos.py
 ```
 
 The Lobbying Network uses the four quarters ending at the selected period. Its evidence builder reads the LDA cache and fills gaps from House quarterly XML files and individual LD-2 forms. Run it after refreshing the snapshot and bill references. Omit `--download` for a cached rebuild. Keep the generated `data/network-evidence.json` with the snapshot.
+
+Both `npm run snapshot` and `npm run network:evidence` regenerate the local [homepage story shortlist](docs/network-insights.md). Use the one generated after the evidence refresh for editorial review, or run `npm run network:insights` separately. Only reviewed stories in `lib/network-stories.ts` can appear on the homepage.
 
 LDA downloads need network access and, without `LDA_API_KEY`, run at the anonymous rate limit. FEC bulk files are read from `FEC_CACHE` (default `.cache/fec`). Curated research lives in `data/evidence/*.json` and must follow `docs/evidence-schema.md`. `scripts/build_evidence.py` publishes only records that pass those rules and whose quotes were found in the cited source.
 

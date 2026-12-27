@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { CompanyLogo } from "@/components/company-logo";
+import { NetworkHighlights } from "@/components/network-highlights";
 import { directoryPeriods } from "@/lib/directory";
-import { comparisonExample, getLobbyingMap } from "@/lib/lobbying-map";
+import { getLobbyingMap } from "@/lib/lobbying-map";
 import type { LobbyingMapData, MapPeriod } from "@/lib/lobbying-map-types";
+import { networkStories } from "@/lib/network-stories";
 import { withQuery } from "@/lib/query";
 import { snapshot } from "@/lib/snapshot";
 import styles from "./lobbying-map-preview.module.css";
@@ -46,12 +48,17 @@ function duration(count: number) {
   return count === 4 ? "all four quarters" : count === 1 ? "one quarter" : numbers[count] + " quarters";
 }
 
-// Keep the network and filings on the server. Only links and logos need hydration.
+// Only send the selected stories and their source links to the browser.
 export function LobbyingMapPreview({ map }: { map: LobbyingMapData }) {
   const { preview, periods } = map;
   if (!preview) return null;
   const period = periods[3].id;
-  const comparison = comparisonExample(map);
+  const stories = networkStories(map);
+  if (stories.length) {
+    return <NetworkHighlights key={period} stories={stories} periods={periods} />;
+  }
+
+  // For other windows, keep the data-driven preview and compare the two pictured clients.
   const [left, right] = preview.firms.map((slug) => map.firms.find((f) => f.slug === slug)!.shortName);
   const [top, bottom] = preview.companies.map((slug) => map.companies.find((c) => c.slug === slug)!);
   const [first, second] = preview.counts;
@@ -69,14 +76,12 @@ export function LobbyingMapPreview({ map }: { map: LobbyingMapData }) {
           <Link href={withQuery(route, { period })} prefetch={false} className={"home-link " + styles.action}>
             Explore the network →
           </Link>
-          {comparison && (
-            <Link
-              href={withQuery(route, { period, quarter: period, company: comparison[0].slug, compare: comparison[1].slug })}
-              prefetch={false} className="home-link relative z-10"
-            >
-              Compare {comparison[0].shortName} and {comparison[1].shortName} in {periods[3].label} →
-            </Link>
-          )}
+          <Link
+            href={withQuery(route, { period, quarter: "all", company: top.slug, compare: bottom.slug })}
+            prefetch={false} className="home-link relative z-10"
+          >
+            Compare {top.shortName} and {bottom.shortName} →
+          </Link>
         </div>
       </div>
       <div className={styles.sketch} aria-hidden="true">
