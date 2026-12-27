@@ -1,6 +1,6 @@
 "use client";
 
-import { useId } from "react";
+import { useId, useState } from "react";
 import { Chart, Dashboard, Ranking } from "@/components/dashboard";
 import { CompanyLogo } from "@/components/company-logo";
 import type { CompanyDashboardData } from "@/lib/company-dashboard";
@@ -15,7 +15,8 @@ type Props = {
 };
 
 export function CompanyDashboard({ data, context, range, select }: Props) {
-  const { trend, increases, growth, total, count } = data;
+  const { trend, growth, total, count } = data;
+  const [drops, setDrops] = useState(false);
   const gradient = useId();
   const amounts = trend.flatMap((point) => point.amount == null ? [] : [point.amount]);
   const min = Math.min(...amounts);
@@ -31,11 +32,12 @@ export function CompanyDashboard({ data, context, range, select }: Props) {
     if (amount == null) segments.push([]);
     else segments[segments.length - 1].push(`${x(i)},${y(amount)}`);
   });
-  const end = trend.find((p) => p.id === context.period)?.label;
+  // The selected range can span four quarters. Movers always compare its final two.
+  const end = trend.findIndex((p) => p.id === context.period);
   const scope = { "tech-company": "Tech", "tech-association": "Trade groups", "tech-all": "Tech + trade groups", all: "All organizations" }[context.scope];
   const chamber = { house: "House", senate: "Senate", congress: "Congress", any: "All contacts" }[context.chamber];
   return (
-    <Dashboard chartLabel="Quarterly trend and biggest increases" context={`${scope} · ${chamber} · ${range}`} metrics={[
+    <Dashboard chartLabel="Quarterly trend and biggest changes" context={`${scope} · ${chamber} · ${range}`} metrics={[
       { label: "All issues", value: total == null ? "—" : formatCompactMoney(total), detail: formatMoney(total) },
       { label: "Organizations", value: count.toLocaleString("en-US") },
       { label: context.window ? "Last quarter vs last year" : "vs Q" + context.period.slice(-1) + " " + (Number(context.period.slice(0, 4)) - 1),
@@ -72,13 +74,21 @@ export function CompanyDashboard({ data, context, range, select }: Props) {
           ))}
         </div> : <p className="dash-empty">No reported amounts.</p>}
       </Chart>
-      <Ranking title="Biggest increases" unit={trend.findIndex(p => p.selected) > 0 ? end + " vs " + trend[trend.findIndex(p => p.selected) - 1].label : "First quarter"}
-        empty="No comparable increases for this quarter."
-        rows={increases.map(({ slug, name, delta }) => ({
-          key: slug, name, mark: <CompanyLogo slug={slug} name={name} />,
-          value: delta, display: "+" + formatRankedMoney(delta), detail: `${name} +${formatMoney(delta)}`,
-          href: withQuery(`/companies/${slug}`, context),
-        }))} />
+      <div className="dash-chart">
+        <Ranking title={drops ? "Biggest decreases" : "Biggest increases"}
+          unit={end > 0 ? trend[end].label + " vs " + trend[end - 1].label : "First quarter"}
+          empty="No comparable changes in this direction."
+          rows={(drops ? data.decreases : data.increases).map(({ slug, name, delta }) => ({
+            key: slug, name, mark: <CompanyLogo slug={slug} name={name} />,
+            value: Math.abs(delta), display: (delta > 0 ? "+" : "") + formatRankedMoney(delta),
+            detail: `${name} ${delta > 0 ? "+" : ""}${formatMoney(delta)}`,
+            href: withQuery(`/companies/${slug}`, context),
+          }))} />
+        {end > 0 && <button type="button" onClick={() => setDrops(!drops)}
+          className="min-h-11 text-[13px] font-medium text-primary hover:underline">
+          {drops ? "Show biggest increases" : "Show biggest decreases"}
+        </button>}
+      </div>
     </Dashboard>
   );
 }

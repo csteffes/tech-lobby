@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { displayPair, HomePac } from "../components/home-pac";
+import BillSponsorsPage from "../app/money/bill-sponsors/page";
+import { displayPair } from "../components/home-pac";
 import { pacPage } from "../components/home-pac-list";
 import { billBySlug, legislatorById } from "../lib/congress";
 import { fec } from "../lib/fec";
@@ -51,7 +52,13 @@ test("the initial three examples rank by quarters then reports and show timing a
     ["google", "s1705", 6, 12],
   ]);
   assert.equal(new Set(summary.examples.map(e => e.sponsorSlug)).size, 3);
-  const html = renderToStaticMarkup(createElement(HomePac));
+  const html = renderToStaticMarkup(createElement(BillSponsorsPage));
+  assert.match(html, /href="\/money"/);
+  assert.match(html, /PAC gifts to AI bill sponsors/);
+  assert.match(html, /aria-label="Filter pairs by company, sponsor or bill"/);
+  for (const { bills: [bill] } of summary.examples) {
+    assert.ok(html.includes(`href="/bills/${bill.slug}#evidence-timeline"`));
+  }
   assert.ok(html.includes("Explore all " + pairs.length + " pairs"));
   assert.equal(html.match(/LD-2 filing/g)?.length, 3);
   assert.equal(html.match(/FEC records/g)?.length, 3);

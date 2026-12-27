@@ -22,19 +22,21 @@ export function companyDashboard({ scope, chamber, period, window }: DirectoryFi
   const now = trend.find((p) => p.id === period)?.amount;
   const yearAgo = trend.find((p) => p.id === yoyPeriodId(period))?.amount;
   const previous = previousPeriodId(period);
-  const increases = previous ? companies.flatMap((company) => {
+  const changes = previous ? companies.flatMap((company) => {
     const before = company.byPeriod[previous];
     const current = company.byPeriod[period];
     if (!before || !current || !matchesChamber(before, chamber) || !matchesChamber(current, chamber)
       || !hasReportedAmount(company.slug, period) || !hasReportedAmount(company.slug, previous)) return [];
     const delta = companyGrowthDelta(company, previous, period);
-    return delta && delta > 0 ? [{ name: company.name, slug: company.slug, delta }] : [];
-  }).sort((a, b) => b.delta - a.delta || a.name.localeCompare(b.name)).slice(0, 5) : [];
+    return delta ? [{ name: company.name, slug: company.slug, delta, latest: current.amount }] : [];
+  }).sort((a, b) => Math.abs(b.delta) - Math.abs(a.delta)
+    || b.latest - a.latest || a.name.localeCompare(b.name)) : [];
   return {
     total: totals.length ? totals.reduce((a, b) => a + b, 0) : null,
     count: organizations.size,
     growth: now == null ? null : growthPct(now, yearAgo),
-    increases,
+    increases: changes.filter(row => row.delta > 0).slice(0, 5),
+    decreases: changes.filter(row => row.delta < 0).slice(0, 5),
     trend,
   };
 }

@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { FeedList } from "@/components/feed-list";
+import { WeeklyBrief } from "@/components/weekly-brief";
 import { feedCoverage, feedPage } from "@/lib/feed";
 import { Rss } from "lucide-react";
 
@@ -27,5 +28,10 @@ export default function FeedPage() {
 
 async function CurrentFeed() {
   await connection();
-  return <FeedList initial={feedPage()} coverage={feedCoverage()} />;
+  return (
+    <>
+      <WeeklyBrief />
+      <FeedList initial={feedPage()} coverage={feedCoverage()} />
+    </>
+  );
 }

@@ -142,7 +142,7 @@ function BillOverview({ slug, href }: { slug: string; href: string }) {
   );
 }
 
-function BillsPanel({ history, company }: { history: History; company: CompanyProfile }) {
+function BillsPanel({ history, company, showFilings }: { history: History; company: CompanyProfile; showFilings: boolean }) {
   const bills = [...billsByFilingGroup(history.filings)].sort((a, b) => b[1].length - a[1].length);
   const disclosures = (
     <section>
@@ -168,7 +168,7 @@ function BillsPanel({ history, company }: { history: History; company: CompanyPr
   if (company.orgType === "tech-association" || company.orgType === "nonprofit") return disclosures;
   return (
     <div className="space-y-5">
-      <details className="rounded-md border px-3 text-sm">
+      <details open={showFilings} className="rounded-md border px-3 text-sm">
         <summary className="cursor-pointer py-3 font-medium">
           {bills.length} {bills.length === 1 ? "measure" : "measures"} named in selected filings · {history.label}
         </summary>
@@ -475,7 +475,7 @@ async function CompanyContent({ params, searchParams }: PageProps) {
         href={profileUrl}
         overview={<ProfileOverview company={company} campaign={campaign} history={history} policy={policy} href={profileUrl} />}
         positions={<PositionsPanel policy={policy} filters={filters} />}
-        bills={<BillsPanel history={history} company={company} />}
+        bills={<BillsPanel history={history} company={company} showFilings={query.view === "disclosures"} />}
         relationships={
           <div className="space-y-6">
             <CompanyGifts slug={slug} />

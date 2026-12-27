@@ -23,6 +23,7 @@ import {
 import { BillFilings } from "@/components/bill-filings";
 import { visibleTies } from "@/lib/bill-tie-preview";
 import { billTies, extraNames, tiePreview } from "@/lib/bill-ties";
+import { billTimeline } from "@/lib/bill-timeline";
 import { billClients, heldFilingsForBill, quarterOf } from "@/lib/filing-bills";
 import { billTextVersion } from "@/lib/policy-passages";
 import { companyBySlug, snapshot } from "@/lib/snapshot";
@@ -30,10 +31,11 @@ import { directoryFilters, type DirectoryParams } from "@/lib/directory";
 import { withQuery } from "@/lib/query";
 import { LoadingState } from "@/components/loading-state";
 import { BillTechTies } from "./tech-ties";
+import { EvidenceTimeline } from "./evidence-timeline";
 
 type Props = {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<DirectoryParams & { client?: string; from?: string }>;
+  searchParams: Promise<DirectoryParams & { client?: string; from?: string; evidence?: string }>;
 };
 
 export function generateStaticParams() {
@@ -91,6 +93,7 @@ async function BillContent({ params, searchParams }: Props) {
   const steps = versions[slug] ?? [];
 
   const clients = billClients(slug);
+  const timeline = billTimeline(bill, clients);
   const ties = billTies(bill, clients);
   const preview = tiePreview(ties);
   const byFirm = new Map(ties.map(tie => [tie.slug, tie]));
@@ -133,6 +136,7 @@ async function BillContent({ params, searchParams }: Props) {
           <a href="#tech-ties" className="font-medium text-primary underline-offset-2 hover:underline">
             Tech ties{ties.length ? ` (${ties.length})` : ""}
           </a>
+          {timeline.days.length > 0 && <a href="#evidence-timeline" className="font-medium text-primary underline-offset-2 hover:underline">Timeline</a>}
           <SourceLink href={bill.url}>Congress.gov record</SourceLink>
           {bill.provisionUrl && <SourceLink href={bill.provisionUrl}>{bill.inclusionReason}</SourceLink>}
           <FollowButton kind="bill" slug={bill.slug} name={`${bill.label} ${bill.title}`} />
@@ -182,8 +186,11 @@ async function BillContent({ params, searchParams }: Props) {
         </Card>
       ) : null}
 
+      {timeline.days.length > 0 && <EvidenceTimeline key={"timeline-" + slug} {...timeline} />}
+
       <BillTechTies
-        key={slug}
+        key={slug + (query.evidence === "lobbying" ? "-lobbying" : "")}
+        showLobbying={query.evidence === "lobbying"}
         firms={firms}
         direct={preview.direct}
         nonprofit={preview.nonprofit}
@@ -321,7 +328,7 @@ async function BillContent({ params, searchParams }: Props) {
 
       <Card id="lobbying">
         <CardHeader>
-          <CardTitle>Lobbying disclosures that name {bill.label}</CardTitle>
+          <CardTitle>Who named {bill.label} in a lobbying report?</CardTitle>
           <CardDescription>
             Clients appear once, including those represented by outside firms. A mention reveals no stance or amount spent on this bill.
             Covers {snapshot.periods[0]?.label} through {snapshot.periods.at(-1)?.label}.

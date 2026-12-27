@@ -1,4 +1,5 @@
 import { comparableGrowthPct } from "@/lib/comparability";
+import { billBySlug } from "@/lib/congress";
 import type { quarterOverview } from "@/lib/developments";
 import { directoryPeriods, hasReportedAmount, matchesChamber, type DirectoryRow } from "@/lib/directory";
 import { billsByFilingGroup } from "@/lib/filing-bills";
@@ -12,6 +13,9 @@ export type HomeSpender = {
   rank: number | null;
   amount: number | null;
   measures: number;
+  bills: number;
+  /** A comparison of reported expenses requires in-house figures throughout. */
+  expensesOnly: boolean;
   history: (number | null)[];
   /** Start a new line at each index where the reporting basis changed. */
   breaks: number[];
@@ -46,11 +50,18 @@ export function homeSpending(overview: ReturnType<typeof quarterOverview>) {
     const comparison = change(slug);
     const entries = periods.map(({ id }) => reportedQuarter(slug, id));
     const filings = filingsForCompany(slug).filter(f => selected.has(f.periodId) && matchesChamber(f, "congress"));
+    const measures = billsByFilingGroup(filings);
+    const bills = [...measures.keys()].filter(slug => {
+      const type = billBySlug(slug)?.type;
+      return type === "hr" || type === "s";
+    });
     return {
       slug, name,
       rank: row?.rank ?? null,
       amount: row?.reported ? row.amount : null,
-      measures: billsByFilingGroup(filings).size,
+      measures: measures.size,
+      bills: bills.length,
+      expensesOnly: [...selected].every(id => reportedQuarter(slug, id)?.basis === "expenses"),
       history: entries.map(entry => entry?.amount ?? null),
       breaks: entries.flatMap((entry, index) => {
         const previous = entries[index - 1];

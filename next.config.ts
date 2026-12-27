@@ -20,10 +20,15 @@ const nextConfig: NextConfig = {
       { source: "/opengraph-image.jpg", destination: "/lobbied-home-v2.jpg", permanent: false },
       { source: "/feed/:id/opengraph-image", destination: "/lobbied-home-v2.jpg", permanent: false },
     ];
-    return previews.concat(Object.entries(aliases).flatMap(([old, current]) => [
+    // The old homepage controls now live on Companies. Preserve bookmarked
+    // periods and scopes without making the new landing page request-specific.
+    const rankings = ["period", "window", "scope"].map(key => ({
+      source: "/", has: [{ type: "query" as const, key }], destination: "/companies", permanent: false,
+    }));
+    return [...rankings, ...previews, ...Object.entries(aliases).flatMap(([old, current]) => [
       { source: "/companies/" + old, destination: "/companies/" + current, permanent: true },
       { source: "/share/companies/" + old + ".jpg", destination: "/share/companies/" + current + ".jpg", permanent: true },
-    ]));
+    ])];
   },
   cacheComponents: true,
   partialPrefetching: true,

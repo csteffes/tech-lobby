@@ -7,7 +7,7 @@ import { CompanyTrendsChart } from "@/components/company-trends-chart";
 import { Delta } from "@/components/delta";
 import { FilterSelect } from "@/components/filter-select";
 import { LoadingState } from "@/components/loading-state";
-import { TrendBars } from "@/components/trend-bars";
+import { QuarterChart } from "@/components/quarter-chart";
 import { TrendsTable } from "@/components/trends-table";
 import { PageHeading } from "@/components/ui-bits";
 import { companyGrowthPct } from "@/lib/comparability";
@@ -121,10 +121,7 @@ async function TrendsContent({ searchParams }: Props) {
             View organization rankings
           </Link>
         </div>
-        <div className="min-w-0 space-y-2">
-          <h3 className="text-sm font-medium">Quarterly totals</h3>
-          <TrendBars values={board.series} selectedPeriodId={period} showValues />
-        </div>
+        <QuarterChart board={board} chamber={chamber} />
       </section>
 
       <section className={majorCompanies.length ? "grid min-w-0 gap-7 lg:grid-cols-2 lg:gap-10" : "min-w-0"}>

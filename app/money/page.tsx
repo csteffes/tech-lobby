@@ -15,7 +15,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { formatDay, legislators } from "@/lib/congress";
 import { priorityCompanySlugs } from "@/lib/company-priority";
 import { companySlugForEntity } from "@/lib/evidence";
-import { campaignData, cycleLabel, cycleQuery, employerName, entityName, executives, networkTotals, seatLabel, transactionDates } from "@/lib/fec";
+import { campaignData, cycleLabel, cycleQuery, employerName, entityName, executives, fec as currentCycle, networkTotals, seatLabel, transactionDates } from "@/lib/fec";
 import { formatCompactMoney, formatMoney, formatRankedMoney } from "@/lib/format";
 
 function Amount({ value }: { value?: number | null }) {
@@ -81,7 +81,12 @@ async function MoneyContent({ searchParams }: Props) {
 
   return (
     <main className="page-shell gap-6">
-      <PageHeading eyebrow={`FEC · ${label} cycle`} title="Campaign money" />
+      <div className="flex flex-wrap items-end justify-between gap-x-5 gap-y-1">
+        <PageHeading eyebrow={`FEC · ${label} cycle`} title="Campaign money" />
+        <Link href="/money/bill-sponsors" className="home-link inline-flex min-h-11 items-center">
+          PAC gifts to AI bill sponsors{fec.cycle !== currentCycle.cycle && " · " + cycleLabel(currentCycle.cycle)} →
+        </Link>
+      </div>
       <CycleLinks cycle={fec.cycle} path="/money" />
       <p className="-mt-4 text-xs leading-5 text-muted-foreground">
         FEC file dates · PAC checks {formatDay(inputs.pac)} · Individual gifts {formatDay(inputs.individual)}

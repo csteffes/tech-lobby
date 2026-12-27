@@ -7,7 +7,15 @@ import { BillTieMark, BillTieRecord, connectionLabel, tieSummary } from "@/compo
 import type { TechTie, TiePreview } from "@/lib/bill-ties";
 
 type Firm = TechTie & { name: string; href?: string };
-type Props = Pick<TiePreview, "direct" | "nonprofit"> & { firms: Firm[]; pending: boolean };
+type Props = Pick<TiePreview, "direct" | "nonprofit"> & { firms: Firm[]; pending: boolean; showLobbying?: boolean };
+type Kind = TechTie["records"][number]["kind"];
+
+const categories: { label: string; kinds: Kind[] }[] = [
+  { label: "Lobbying", kinds: ["Lobbying"] },
+  { label: "Public positions", kinds: ["Endorsement", "Related position"] },
+  { label: "Nonprofit ties", kinds: ["Nonprofit"] },
+  { label: "Campaign contributions", kinds: ["PAC", "Executive", "Employees"] },
+];
 
 function FirmRow({ firm, open, toggle }: { firm: Firm; open: boolean; toggle: () => void }) {
   const { name, slug, records, href } = firm;
@@ -37,8 +45,11 @@ function FirmRow({ firm, open, toggle }: { firm: Firm; open: boolean; toggle: ()
   );
 }
 
-export function BillTechTies({ firms, direct, nonprofit, pending }: Props) {
+export function BillTechTies({ firms, direct, nonprofit, pending, showLobbying }: Props) {
   const [query, setQuery] = useState("");
+  const available = categories.filter(({ kinds }) => firms.some(firm => firm.records.some(r => kinds.includes(r.kind))));
+  const [category, setCategory] = useState(() =>
+    showLobbying && available.length > 1 ? available.find(c => c.kinds.includes("Lobbying")) ?? null : null);
   const [expanded, setExpanded] = useState(new Set<string>());
   // A direct link can arrive before the streamed bill replaces the loading state.
   useEffect(() => {
@@ -56,8 +67,10 @@ export function BillTechTies({ firms, direct, nonprofit, pending }: Props) {
     { title: "Lawmaker only", rows: firms.slice(direct + nonprofit) },
   ].map(group => ({
     ...group,
-    rows: group.rows.filter(firm => !search || firm.name.toLowerCase().includes(search) ||
-      firm.records.some(r => [connectionLabel(r), r.role, r.text].some(value => value?.toLowerCase().includes(search)))),
+    rows: group.rows.filter(firm =>
+      (!category || firm.records.some(r => category.kinds.includes(r.kind))) &&
+      (!search || firm.name.toLowerCase().includes(search) ||
+        firm.records.some(r => [connectionLabel(r), r.role, r.text].some(value => value?.toLowerCase().includes(search))))),
   }));
   const visible = groups.flatMap(group => group.rows);
   const allOpen = visible.every(firm => expanded.has(firm.slug));
@@ -73,10 +86,10 @@ export function BillTechTies({ firms, direct, nonprofit, pending }: Props) {
   return (
     <section id="tech-ties" aria-labelledby="tech-ties-title" className="min-w-0 border-t pt-4 text-sm">
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-        <div className="flex items-baseline gap-3">
-          <h2 id="tech-ties-title" className="home-heading">Tech ties</h2>
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <h2 id="tech-ties-title" className="home-heading">How are tech companies connected?</h2>
           {firms.length > 0 && <span role="status" className="text-[13px] text-muted-foreground">
-            {search ? `${visible.length} of ` : ""}{firms.length} {firms.length === 1 ? "firm" : "firms"}
+            {search || category ? `${visible.length} of ` : ""}{firms.length} {firms.length === 1 ? "firm" : "firms"}
           </span>}
         </div>
         {firms.length > 1 && (
@@ -97,12 +110,21 @@ export function BillTechTies({ firms, direct, nonprofit, pending }: Props) {
       </div>
       <p className="mt-1.5 leading-5 text-muted-foreground">
         {firms.length
-          ? "Select a firm to see the records. A connection alone doesn’t establish support, funding or influence."
+          ? "Select a firm to see the records. A lobbying report can name a bill without revealing the company’s position. A contribution to a sponsor doesn’t establish influence."
           : "We found no documented ties to tech companies or venture firms in the records we reviewed."}
         {pending && " This bill was introduced after the latest reporting quarter."}
       </p>
+      {available.length > 1 && <div role="group" aria-label="Filter firms by evidence" className="mt-2 flex flex-wrap gap-x-5">
+        {[null, ...available].map(option => (
+          <button key={option?.label ?? "all"} type="button" aria-pressed={category === option}
+            onClick={() => setCategory(option)}
+            className="min-h-11 border-b-2 border-transparent text-[13px] font-medium text-muted-foreground hover:text-primary aria-pressed:border-primary aria-pressed:text-primary">
+            {option?.label ?? "All firms"}
+          </button>
+        ))}
+      </div>}
       {search && !visible.length && <p className="mt-4">No matches.{" "}
-        <button type="button" className="font-medium text-primary hover:underline" onClick={() => setQuery("")}>Clear search</button>
+        <button type="button" className="font-medium text-primary hover:underline" onClick={() => { setCategory(null); setQuery(""); }}>Clear filters</button>
       </p>}
       {groups.map(({ title, rows }) => rows.length > 0 && (
         <div key={title} className="mt-4">

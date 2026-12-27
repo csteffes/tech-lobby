@@ -1,57 +1,81 @@
-import { billsRetrievedAt, formatDay, partyLetter, stageLabel } from "@/lib/congress";
-import { fec } from "@/lib/fec";
+import Link from "next/link";
+import { PartyMark } from "@/components/party-mark";
+import { formatDay, partyLetter } from "@/lib/congress";
 import { billHeadlines } from "@/lib/feed";
 import { homeBills, type HomeBill } from "@/lib/home-bills";
-import { periodLabel, snapshot } from "@/lib/snapshot";
+import { snapshot } from "@/lib/snapshot";
 import { BillLists } from "./home-bill-lists";
 
-function identity(bill: HomeBill) {
-  return { label: bill.label, slug: bill.slug, title: billHeadlines[bill.slug] ?? bill.title,
-    introduced: formatDay(bill.introduced) };
+// Short, reviewed descriptions for bills whose official title is a long sentence.
+const headlines: Record<string, string> = {
+  hr11580: "Protect U.S. AI models from copying by foreign adversaries",
+  hr11604: "Retrain workers displaced by AI or automation",
+  hr11607: "Let federal grant applicants request human review of AI decisions",
+};
+
+function Sponsor({ bill }: { bill: HomeBill }) {
+  const seat = [partyLetter(bill.sponsorParty), bill.sponsorState].filter(Boolean).join("-");
+  if (!bill.sponsorName) return null;
+  const label = <>
+    <PartyMark party={bill.sponsorParty} decorative className="mr-1.5 size-1.5 align-middle" />
+    <span className="sr-only">Sponsor </span>{bill.sponsorName}{seat && " (" + seat + ")"}
+  </>;
+  return bill.sponsorSlug
+    ? <Link className="hover:text-primary hover:underline" href={"/people/" + bill.sponsorSlug}>{label}</Link>
+    : <span>{label}</span>;
 }
 
-function recent(bill: HomeBill) {
-  const { sponsorSlug, sponsorParty, sponsorState, sponsorName } = bill;
-  // Campaign contributions concern the sponsor, even if no filing yet covers this bill.
-  const pacs = bill.campaigns.flatMap(company => company.records.flatMap(record => {
-    if (record.kind !== "PAC" || record.role !== "Sponsor · " + sponsorName || !record.campaignAmount) return [];
-    return [{
-      slug: company.slug, name: company.name, amount: record.campaignAmount, url: record.sources[0].url,
-      latest: formatDay(record.latestGift),
-      before: Boolean(record.latestGift && bill.introduced && record.latestGift < bill.introduced),
-    }];
-  })).sort((a, b) => b.amount - a.amount);
-  return {
-    ...identity(bill), sponsorName, sponsorSlug, sponsorParty,
-    seat: [partyLetter(sponsorParty), sponsorState].filter(Boolean).join("-"),
-    pending: bill.pending, stage: stageLabel(bill.stage), latest: formatDay(bill.latestAction.date),
-    action: bill.latestAction.text, pacs,
-    clients: bill.lobbying.map(c => c.name),
-  };
+function BillRow({ bill, sharedDate, filed }: { bill: HomeBill; sharedDate: boolean; filed: boolean }) {
+  const href = "/bills/" + bill.slug;
+  const names = bill.lobbying.slice(0, 3).map(c => c.name);
+  return (
+    <li className="flex flex-col justify-center border-t py-3 min-[960px]:min-h-[84px]">
+      <h3 className="text-base leading-[1.3] font-bold tracking-[-.022em] text-pretty">
+        <Link href={href} className="hover:text-primary">
+          {headlines[bill.slug] ?? billHeadlines[bill.slug] ?? bill.title}
+        </Link>
+      </h3>
+      <div className="mt-1 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-[12.5px] text-muted-foreground">
+        <span className="font-medium">{bill.label}</span>
+        {!sharedDate && bill.introduced && <span>· {formatDay(bill.introduced)}</span>}
+        {!filed && bill.sponsorName && <><span aria-hidden>·</span><Sponsor bill={bill} /></>}
+        {!!names.length && (
+          <Link className="font-semibold text-primary hover:underline" href={href + "?evidence=lobbying#tech-ties"}>
+            <span className="sr-only">Lobbying reports for </span>
+            {names.join(", ")}{bill.companyCount > names.length && " +" + (bill.companyCount - names.length)} →
+          </Link>
+        )}
+      </div>
+    </li>
+  );
 }
 
-function involvement(bill: HomeBill, group: "lobbying" | "nonprofits" | "endorsements") {
-  // Load source records only when a reader selects a firm.
-  return {
-    ...identity(bill),
-    firms: bill[group].map(({ slug, name, quarterCount, reportCount }) => ({ slug, name, quarterCount, reportCount })),
-    reports: bill.reportCount,
-  };
+function BillPanel({ rows, filed = false }: { rows: HomeBill[]; filed?: boolean }) {
+  const date = rows[0]?.introduced;
+  const sharedDate = !filed && !!date && rows.every(row => row.introduced === date);
+  const latest = snapshot.periods.at(-1)!;
+  const month = ["March", "June", "September", "December"][Number(latest.id.slice(-1)) - 1];
+  const coverage = "Lobbying reports cover activity through " + month + " " + latest.year + ".";
+  return (
+    <>
+      <p className="mb-3 text-[13px] text-muted-foreground">
+        {filed ? "Latest introductions named in tech lobbying reports" :
+          sharedDate ? "Introduced " + formatDay(date) : "Most recently introduced in Congress"}
+      </p>
+      <ul>{rows.map(bill => <BillRow key={bill.slug} bill={bill} sharedDate={sharedDate} filed={filed} />)}</ul>
+      {!rows.length && <p className="py-4 text-sm">No matching bills in the current records.</p>}
+      <p className="mt-auto min-h-[54px] border-t pt-3 text-[13px] leading-5 text-pretty text-muted-foreground">
+        {filed ? "Lobbying reports for the listed companies name these bills. A mention alone doesn’t show support or opposition."
+          : coverage + (rows.length && rows.every(row => row.pending) ? " These bills came later." : "")}
+      </p>
+    </>
+  );
 }
-
-export type RecentBill = ReturnType<typeof recent>;
-export type BillActivity = ReturnType<typeof involvement>;
 
 export function HomeBills() {
-  const ranked = homeBills("companies", Infinity);
-  const byGroup = (group: "lobbying" | "nonprofits" | "endorsements") =>
-    ranked.filter(b => b[group].length).sort((a, b) => b[group].length - a[group].length)
-      .slice(0, 3).map(bill => involvement(bill, group));
+  const all = homeBills("newest", Infinity);
   return <BillLists
-    count={ranked.length} updated={formatDay(billsRetrievedAt)} cycle={fec.cycle}
-    coverage={periodLabel(snapshot.latestPeriodId)}
-    newest={homeBills("newest", 3).map(recent)} action={homeBills("action", 3).map(recent)}
-    filed={homeBills("newest", Infinity).filter(b => b.companyCount).slice(0, 3).map(recent)}
-    groups={{ lobbying: byGroup("lobbying"), nonprofits: byGroup("nonprofits"), endorsements: byGroup("endorsements") }}
+    newest={<BillPanel rows={all.slice(0, 3)} />}
+    filed={<BillPanel rows={all.filter(bill => bill.companyCount > 0).slice(0, 3)} filed />}
   />;
 }

@@ -9,22 +9,17 @@ import { billClients, quarterOf } from "../lib/filing-bills";
 import { homeBill, homeBills } from "../lib/home-bills";
 import { companiesInScope, snapshot } from "../lib/snapshot";
 
-test("the latest bills distinguish reports still pending from earlier gifts to sponsors", () => {
+test("new introductions explain the disclosure cutoff without implying sponsor gifts concern these bills", () => {
   const html = renderToStaticMarkup(createElement(HomeBills));
   const newest = homeBills("newest", 3);
-  assert.equal(html.includes("await lobbying reports"), newest.some(b => b.pending));
-  let before = 0;
+  assert.equal(html.includes("These bills came later"), newest.every(b => b.pending));
+  assert.match(html, /Lobbying reports cover activity through/);
+  assert.match(html, /With filings/);
+  assert.doesNotMatch(html, /Tech PAC gifts|Campaign contributions|fec\.gov|Company involvement|Endorsements/);
   for (const bill of newest) {
     assert.ok(html.includes('href="/bills/' + bill.slug + '"'));
-    const gifts = bill.campaigns.flatMap(t => t.records)
-      .filter(r => r.kind === "PAC" && r.role === "Sponsor · " + bill.sponsorName);
-    if (gifts.length && gifts.every(r => r.latestGift && bill.introduced && r.latestGift < bill.introduced)) before++;
-    for (const gift of gifts) {
-      assert.ok(gift.latestGift);
-      assert.ok(html.includes(gift.sources[0].url.replaceAll("&", "&amp;")));
-    }
+    if (bill.sponsorSlug) assert.ok(html.includes('href="/people/' + bill.sponsorSlug + '"'));
   }
-  assert.equal(html.match(/All listed gifts came before the bill’s introduction/g)?.length ?? 0, before);
 });
 
 test("all three rankings use the same standalone bills and distinguish introductions from actions", () => {

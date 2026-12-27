@@ -1,40 +1,51 @@
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import Link from "next/link";
-import { formatMoney, type ScopeId } from "@/lib/format";
-import { scopeParam, withQuery } from "@/lib/query";
+import { TrendBars } from "@/components/trend-bars";
+import type { Chamber } from "@/lib/directory";
+import { withQuery } from "@/lib/query";
+import { snapshot } from "@/lib/snapshot";
+import type { TrendBoard } from "@/lib/trends";
 
-export function QuarterChart({ points, period, scope }: {
-  points: { id: string; year: number; amount: number; inRange: boolean }[];
-  period: string;
-  scope: ScopeId;
-}) {
-  const maximum = Math.max(1, ...points.map((point) => point.amount));
+/** Arrows move the comparison window. A bar opens that quarter by itself. */
+export function QuarterChart({ board, chamber }: { board: TrendBoard; chamber: Chamber }) {
+  const { scope, periodId, currentPeriodIds, window, series } = board;
+  const end = snapshot.periods.findIndex(p => p.id === periodId);
+
+  function arrow(offset: -1 | 1) {
+    const index = end + offset;
+    const target = window === "trailing4" && index < 3 ? undefined : snapshot.periods[index];
+    const Icon = offset === -1 ? ChevronLeft : ChevronRight;
+    const label = offset === -1 ? "Previous quarter" : "Next quarter";
+    const style = "grid size-11 place-items-center rounded-md";
+    return target ? (
+      <Link aria-label={label} title={target.label} scroll={false}
+        href={withQuery("/trends", { period: target.id, scope, chamber, window })}
+        className={style + " hover:bg-secondary hover:text-primary"}>
+        <Icon size={18} aria-hidden />
+      </Link>
+    ) : (
+      <span aria-disabled="true" role="link" aria-label={label} className={style + " opacity-25"}>
+        <Icon size={18} aria-hidden />
+      </span>
+    );
+  }
+
   return (
-    <div role="group" aria-label="Quarterly totals" className="-mx-[3px] flex h-[78px] min-w-0 max-w-[65%] flex-1 sm:h-[86px]">
-      {points.map(({ id, year, amount, inRange }) => {
-        const quarter = `Q${id.slice(-1)}`;
-        const label = `${quarter} ${year}, ${formatMoney(amount)}`;
-        const shortYear = "’" + String(year).slice(-2);
-        return (
-          <Link
-            href={withQuery("/", { period: id, scope: scopeParam(scope) })}
-            key={id}
-            scroll={false}
-            aria-label={`${quarter} ${shortYear}, ${formatMoney(amount)}` + (inRange ? ", included in the last 4 quarters" : "")}
-            aria-current={!inRange && id === period ? "true" : undefined}
-            data-active={inRange || id === period ? "" : undefined}
-            title={label}
-            className="group flex min-w-0 flex-1 flex-col justify-end gap-1 text-center text-[10px] min-[365px]:text-[11px] text-muted-foreground data-active:font-bold data-active:text-foreground"
-          >
-            <span className="mx-[2px] flex min-h-0 flex-1 items-end sm:mx-[3px]">
-              <span
-                className="w-full rounded-t-[3px] bg-[#bcd0ff] group-hover:bg-primary group-focus-visible:bg-primary group-data-active:bg-primary"
-                style={{ height: `${100 * amount / maximum}%` }}
-              />
-            </span>
-            <span className="leading-tight">{quarter} <span className="block min-[600px]:inline min-[960px]:max-[1150px]:block">{shortYear}</span></span>
-          </Link>
-        );
-      })}
-    </div>
+    <section aria-label="Quarterly totals" className="min-w-0 space-y-2">
+      <div className="flex flex-wrap items-center justify-between gap-x-1">
+        <h3 className="text-sm font-medium">Quarterly totals</h3>
+        <nav aria-label="Ending quarter" className="flex items-center text-[13px] font-semibold">
+          {arrow(-1)}
+          <span aria-live="polite">{snapshot.periods[end].label}</span>
+          {arrow(1)}
+        </nav>
+      </div>
+      <TrendBars values={series.map(point => ({
+        ...point,
+        inRange: currentPeriodIds.includes(point.periodId),
+        href: withQuery("/trends", { period: point.periodId, scope, chamber, window: "qoq" }),
+      }))} selectedPeriodId={periodId} showValues />
+      <p className="text-xs text-muted-foreground">Select a bar to view that quarter alone.</p>
+    </section>
   );
 }

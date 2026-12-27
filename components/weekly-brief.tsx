@@ -1,4 +1,5 @@
 import { io } from "next/cache";
+import { ChevronDown } from "lucide-react";
 import Link from "next/link";
 import { feedDate, feedHref, feedItems, kindLabel } from "@/lib/feed";
 
@@ -20,25 +21,31 @@ export async function WeeklyBrief() {
   });
 
   return (
-    <section className="mt-7" aria-labelledby="weekly-heading">
-      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b pb-3">
-        <h2 id="weekly-heading" className="home-heading">What changed this week</h2>
-        <span className="text-xs text-muted-foreground">{feedDate(start, start.slice(0, 4) === end.slice(0, 4))} – {feedDate(end)}</span>
-      </div>
-      <ul className="grid divide-y border-b md:grid-cols-3 md:divide-x md:divide-y-0 md:py-4">
+    <details id="weekly-heading" className="group/brief mt-3 scroll-mt-20 border-y">
+      <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-2 py-2 [&::-webkit-details-marker]:hidden">
+        <span className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <span className="text-sm font-semibold">Weekly highlights</span>
+          <span className="text-xs text-muted-foreground">
+            <time dateTime={start}>{feedDate(start, start.slice(0, 4) === end.slice(0, 4))}</time>
+            {" – "}<time dateTime={end}>{feedDate(end)}</time>
+          </span>
+        </span>
+        <ChevronDown aria-hidden size={16} className="shrink-0 text-primary group-open/brief:rotate-180" />
+      </summary>
+      <ul className="divide-y border-t">
         {stories.map(item => (
-          <li key={item.id} className="py-3 first:pl-0 last:pr-0 md:px-5 md:py-0">
-            <Link className="group block" href={feedHref(item.id)}>
-              <span className="flex items-center gap-2 text-xs text-muted-foreground">
+          <li key={item.id}>
+            <Link className="group grid gap-x-4 gap-y-1 py-3 sm:grid-cols-[12rem_1fr]" href={feedHref(item.id)}>
+              <span className="flex flex-wrap items-baseline gap-x-1.5 text-xs leading-5 text-muted-foreground">
                 <time dateTime={item.date}>{feedDate(item.date, true)}</time>
                 <span aria-hidden>·</span>{item.legislation?.label || item.reference || kindLabel(item.kind)}
                 {item.status === "Reported" && <span>· Reported</span>}
               </span>
-              <span className="mt-1.5 block font-heading text-base leading-snug font-bold tracking-[-0.025em] text-pretty group-hover:text-primary">{item.title}</span>
+              <span className="text-sm leading-5 font-semibold text-pretty group-hover:text-primary">{item.title}</span>
             </Link>
           </li>
         ))}
       </ul>
-    </section>
+    </details>
   );
 }

@@ -31,7 +31,6 @@ function Header({
   pathname?: string;
   filters?: DirectoryParams;
 }) {
-  const { period, scope } = filters;
   const [panel, setPanel] = useState<"menu" | "search" | null>(null);
   const header = useRef<HTMLElement>(null);
   const nav = useRef<HTMLElement>(null);
@@ -72,7 +71,7 @@ function Header({
     <header ref={header} className="sticky top-0 z-30 border-b border-border bg-background">
       <div className="relative mx-auto flex min-h-[53px] w-full max-w-[1200px] items-center gap-1.5 pr-2 pl-4 sm:px-6 min-[696px]:min-h-[59px] min-[831px]:gap-4">
         <Link
-          href={withQuery("/", { period, scope: scope === "all" ? "all" : undefined, window: filters.window === "trailing4" ? "trailing4" : undefined })}
+          href="/"
           onClick={close}
           className="mr-auto inline-flex shrink-0 items-center py-2 focus-visible:outline-2 focus-visible:outline-ring"
           aria-label="Lobbied home"
