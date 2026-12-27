@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "id": "c098f6d211074c85bfb5",
- "previous": "3e490bae5a4262d750da",
- "assembledAt": "2026-12-27T03:24:05+00:00",
+ "id": "e76f11fdea6a6e058433",
+ "previous": "c098f6d211074c85bfb5",
+ "assembledAt": "2026-12-27T17:01:12+00:00",
  "through": "2026-q3",
  "files": {
   "bill-catalog.json": "6d158e407cd55c55780f3f4892f87bbaafd6e88a4b696aa48307b3d61ecd8015",
@@ -35,7 +35,7 @@
   "firm-filing-bills.json": "2b3be1f888e21a8b5ace881925f3429ce7f7888d8b648327db7d66e2b87b9478",
   "held-bill-references.json": "e5c2e69357283ce474a7a77978240926460bdeac9bbec5c9a5f9e8556a21a85b",
   "issues.json": "8abbb51f719cd3ab1e2abd473169d60f5d4078337fe7d168e89db14838caae96",
-  "ld203.json": "997c0ac6106358ea3ac97cab6deee2e60e8ee7c3a85dcc941f36b454f9405e4b",
+  "ld203.json": "aa739b17f1154343151dc468b8e8f34e67cbd19c593db9daf659ac7faa9629b4",
   "lda-coverage.json": "27031e834a3f8ce77c4c5494ff8e033f00a03a983a4ed555fa7b00fc00b01ead",
   "lda-registrations.json": "7d09d12b10eb363dd6f2fff146141b41586b205826b01520837f510e432ed231",
   "lda-related.json": "adc178e0f85783500fba3c2c97010d7e60180e498fdf13229640d720f5dc1f61",
@@ -57,7 +57,8 @@
  "jobs": {
   "core": {
    "success": "2026-12-27",
-   "status": "checked"
+   "status": "stale",
+   "failed": "2026-12-27"
   },
   "profiles": {
    "success": "2026-12-27",
@@ -162,7 +163,7 @@
    "group": "contributions",
    "name": "Lobbyist contributions",
    "checked": "2026-12-27",
-   "count": 18822,
+   "count": 18824,
    "unit": "LD-203 reports"
   },
   {
