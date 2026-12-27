@@ -25,6 +25,8 @@ import { entityName, independentForCandidate, pacGiftsForCandidate, seatLabel as
 import { formatMoney } from "@/lib/format";
 import { LoadingState } from "@/components/loading-state";
 import { memberCompanyTies } from "@/lib/campaign-ties";
+import { memberBillTies } from "@/lib/member-bill-ties";
+import { MemberBillConnections } from "./bill-connections";
 import { MemberCompanyTies } from "./company-ties";
 
 export function generateStaticParams() {
@@ -94,7 +96,10 @@ async function PersonContent({ params }: { params: Promise<{ slug: string }> }) 
             </span>
           ))}
         </PageHeading>
-        <FollowButton kind="person" slug={person.slug} name={person.name} />
+        <div className="flex flex-wrap items-center gap-4">
+          <FollowButton kind="person" slug={person.slug} name={person.name} />
+          <a className="home-link text-sm" href="#bill-connections">Bill connections ↓</a>
+        </div>
       </div>
 
       <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
@@ -105,6 +110,7 @@ async function PersonContent({ params }: { params: Promise<{ slug: string }> }) 
       </section>
 
       <MemberCompanyTies member={person} ties={ties} />
+      <MemberBillConnections member={person.name} rows={memberBillTies(person.id, [...authored, ...joined])} />
       <MemberLobbyingLinks id={person.id} />
       <RecordLinks links={electionLinksForCandidate(person.fec)} heading="Related campaign records" />
 
