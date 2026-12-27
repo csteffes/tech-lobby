@@ -33,7 +33,7 @@ export default function WatchPage() {
     <main className="mx-auto w-full max-w-[850px] px-4 py-6 sm:px-6 sm:py-9">
       <h1 className="font-heading text-[28px] font-extrabold tracking-tight">Your watchlist</h1>
       <p className="mt-1 text-sm leading-6 text-muted-foreground">
-        Saved in this browser. Lobbied checks your selections for matching updates.{" "}
+        Your saved insights and follows stay in this browser.{" "}
         <Link href="/feed" className="text-primary hover:underline">All updates →</Link>
       </p>
       <WatchFeed overrides={overrides} suggestions={suggestions} />

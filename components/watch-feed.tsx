@@ -13,7 +13,9 @@ export function WatchFeed({ suggestions, overrides }: { suggestions: Follow[]; o
       ? { ...entry, name: displayNames[entry.slug as keyof typeof displayNames] }
       : entry,
   );
-  const keys = new Set(follows.map(followKey));
+  const saved = follows.filter((entry) => entry.kind === "insight");
+  const subscriptions = follows.filter((entry) => entry.kind !== "insight");
+  const keys = new Set(subscriptions.map(followKey));
   const available = suggestions.filter((s) => !keys.has(followKey(s)));
   const profiles = (entries: Follow[]) => (
     <ul className="mt-3 flex flex-wrap gap-2">
@@ -30,11 +32,17 @@ export function WatchFeed({ suggestions, overrides }: { suggestions: Follow[]; o
 
   return (
     <div className="mt-5 space-y-6">
-      {follows.length ? (
+      {saved.length > 0 && (
+        <section aria-labelledby="saved-insights">
+          <h2 id="saved-insights" className="font-heading text-xl font-extrabold">Saved insights</h2>
+          {profiles(saved)}
+        </section>
+      )}
+      {subscriptions.length ? (
         <>
-          <details open={follows.length <= 5}>
-            <summary className="w-fit cursor-pointer font-semibold">Following ({follows.length})</summary>
-            {profiles(follows)}
+          <details open={subscriptions.length <= 5}>
+            <summary className="w-fit cursor-pointer font-semibold">Following ({subscriptions.length})</summary>
+            {profiles(subscriptions)}
           </details>
           <section aria-labelledby="watch-updates">
             <h2 id="watch-updates" className="font-heading text-xl font-extrabold">Latest updates</h2>
@@ -42,7 +50,7 @@ export function WatchFeed({ suggestions, overrides }: { suggestions: Follow[]; o
             <FeedList watch />
           </section>
         </>
-      ) : (
+      ) : saved.length ? null : (
         <p className="border-y py-4 text-sm">Follow a company, member of Congress, bill, issue or provision to see its updates here.</p>
       )}
       {available.length > 0 && (
@@ -55,6 +63,7 @@ export function WatchFeed({ suggestions, overrides }: { suggestions: Follow[]; o
         <Link className="hover:underline" href="/companies">Browse companies</Link>
         <Link className="hover:underline" href="/people">Browse Congress</Link>
         <Link className="hover:underline" href="/bills">Browse bills</Link>
+        <Link className="hover:underline" href="/research/insights">Browse insights</Link>
       </nav>
     </div>
   );

@@ -11,6 +11,7 @@ import { MapDetails, MapRanking, plural, type Navigate, type Selection } from "@
 import { NetworkSearch } from "@/components/lobbying-map-search";
 import { NetworkChanges } from "@/components/lobbying-map-changes";
 import { NetworkResearch } from "@/components/network-research";
+import { currentCompanySlug } from "@/lib/company-aliases";
 import type { NetworkResearchData } from "@/lib/network-research-view";
 import { compareCompanies, featuredNetworkCompanies, mapView, networkFor, pageSize, profileUrl, rankNetwork, suggestedPairs, type Entity } from "@/lib/lobbying-map-view";
 import type { LobbyingMapData, MapPeriod } from "@/lib/lobbying-map-types";
@@ -41,8 +42,9 @@ export function LobbyingMap({ data, windows, research }: {
   const params = useSearchParams();
   const { periods } = data;
   const end = periods[3].id;
-  const selected = graph.nodes.get("firm:" + params.get("firm")) ?? graph.nodes.get("company:" + params.get("company"));
-  const compare = graph.nodes.get("company:" + params.get("compare"));
+  const company = (slug: string | null) => graph.nodes.get("company:" + currentCompanySlug(slug ?? ""));
+  const selected = graph.nodes.get("firm:" + params.get("firm")) ?? company(params.get("company"));
+  const compare = company(params.get("compare"));
   const second = selected?.kind === "company" && selected !== compare ? compare : undefined;
   const pair = useMemo(() => selected && second ? compareCompanies(graph, selected, second) : undefined, [graph, selected, second]);
   // A missing quarter or "all" selects the full four-quarter window (-1).
@@ -51,7 +53,8 @@ export function LobbyingMap({ data, windows, research }: {
   const hub = selected ?? ranking.leaders[0] ?? ranking.ordered.find((e) => e.kind === "firm" && e.links.some(ranking.reported)) ?? ranking.ordered[0];
   let all = params.get("all") === "1";
   const list = Math.max(0, Math.trunc(Number(params.get("list"))) || 0);
-  const target = graph.nodes.get(params.get("detail") ?? "");
+  const detailId = params.get("detail") ?? "";
+  const target = detailId.startsWith("company:") ? company(detailId.slice("company:".length)) : graph.nodes.get(detailId);
   // A direct filing link may point at a sole report or a later page of firms.
   let view = mapView(graph, hub, quarter, Number(params.get("page")), all);
   if (!pair && target && view.entries.some((e) => e.node === target) && !view.edges.some((e) => e.node === target)) {

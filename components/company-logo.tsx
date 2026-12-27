@@ -31,7 +31,9 @@ type MarkProps = {
 };
 
 export function CompanyLogo({ slug, ...props }: MarkProps & { slug: string }) {
-  return <OrganizationMark src={logos[slug]?.src} {...props} />;
+  // Accrete’s verified mark is also used on the bill connections chart.
+  const src = slug === "accrete-ai-government" ? "/logos/bill-accrete-ai-government.png" : logos[slug]?.src;
+  return <OrganizationMark src={src} {...props} />;
 }
 
 export function OrganizationMark({

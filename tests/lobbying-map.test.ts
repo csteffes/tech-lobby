@@ -48,8 +48,8 @@ describe("The Lobbying Network", () => {
         assert.ok(source.orgType === "tech-company" || source.orgType === "venture");
       }
     }
-    assert.equal(seen.size, 1252);
-    assert.equal(map.links.length, 410);
+    assert.equal(seen.size, 1256);
+    assert.equal(map.links.length, 411);
     assert.equal(new Set(map.links.map((l) => l.firm + "/" + l.company)).size, map.links.length);
     assert.ok(edge(mehlman, "a16z-andreessen-horowitz").shared);
     const accenture = edge("invariant-llc", "accenture");
@@ -68,6 +68,20 @@ describe("The Lobbying Network", () => {
     assert.equal(edge(cornerstone, "scale-ai").shared, 0b0111);
     assert.ok(edge(mehlman, "scale-ai").reports.some((r) => r.quarter === 3));
     assert.ok(!edge(cornerstone, "scale-ai").reports.some((r) => r.quarter === 3));
+  });
+
+  it("counts both X registrants together and keeps DuckDuckGo's sole firm separate", () => {
+    const joseph = "the-joseph-group-llc";
+    const twitter = edge(joseph, "x-corp");
+    const x = edge("twinlogic-strategies-llp", "x-corp");
+    assert.equal(twitter.shared, 0b1111);
+    assert.equal(x.shared, 0b1111);
+    assert.ok(twitter.reports.every(r => r.client === "X, INC. F/K/A TWITTER, INC."));
+    assert.ok(x.reports.every(r => r.client === "X CORP. (FORMERLY TWITTER, INC.)"));
+    const duck = edge(joseph, "duckduckgo");
+    assert.equal(duck.shared, 0);
+    assert.equal(duck.reports.length, 4);
+    assert.deepEqual(map.links.filter(l => l.company === "duckduckgo"), [duck]);
   });
 
   it("chooses a comparison with firms in common during the selected final quarter", () => {
@@ -95,9 +109,9 @@ describe("The Lobbying Network", () => {
 
   it("ranks by distinct shared clients, with at most one count per client per firm", () => {
     const shared = map.links.filter((link) => link.shared);
-    assert.equal(shared.length, 234);
-    assert.equal(new Set(shared.map((link) => link.company)).size, 68);
-    assert.equal(new Set(shared.map((link) => link.firm)).size, 131);
+    assert.equal(shared.length, 236);
+    assert.equal(new Set(shared.map((link) => link.company)).size, 69);
+    assert.equal(new Set(shared.map((link) => link.firm)).size, 132);
     const scores = map.firms.map(({ slug, shortName }) => {
       const links = shared.filter((link) => link.firm === slug);
       const counts = map.periods.map((_, i) => links.filter((link) => link.shared & (1 << i)).length);

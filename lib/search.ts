@@ -2,12 +2,14 @@ import { billSearchKey, billMatchesQuery } from "@/lib/bill-search";
 import { bills, legislators, stageLabel } from "@/lib/congress";
 import { issues } from "@/lib/evidence";
 import { firmsForScope } from "@/lib/firms";
+import { insightArchive } from "@/lib/insight-archive";
+import { insightMatches } from "@/lib/insight-search";
 import { nonprofits, nonprofitHref } from "@/lib/nonprofits";
 import { orgTypeLabel } from "@/lib/format";
 import { snapshot } from "@/lib/snapshot";
 
 export type SearchHit = {
-  type: "organization" | "nonprofit" | "firm" | "lawmaker" | "bill" | "issue";
+  type: "organization" | "nonprofit" | "firm" | "lawmaker" | "bill" | "issue" | "insight";
   id: string;
   title: string;
   subtitle: string;
@@ -23,6 +25,7 @@ const LABELS: Record<SearchHit["type"], string> = {
   lawmaker: "Lawmakers",
   bill: "Bills",
   issue: "Policy issues",
+  insight: "Network insights",
 };
 
 function includes(hay: string, needle: string): boolean {
@@ -103,6 +106,16 @@ export function searchSite(query: string, limitPerType = 6): SearchGroup[] {
       href: `/compare?issue=${encodeURIComponent(issue.slug)}`,
     }));
 
+  const insights: SearchHit[] = insightArchive()
+    .filter(({ summary }) => insightMatches(summary, query))
+    .map(({ summary }) => ({
+      type: "insight",
+      id: summary.slug,
+      title: summary.headline,
+      subtitle: summary.category + " · " + summary.windowLabel,
+      href: "/research/insights/" + summary.slug,
+    }));
+
   const groups: SearchGroup[] = (
     [
       ["nonprofit", profiles],
@@ -111,6 +124,7 @@ export function searchSite(query: string, limitPerType = 6): SearchGroup[] {
       ["lawmaker", lawmakers],
       ["bill", billHits],
       ["issue", issueHits],
+      ["insight", insights],
     ] as const
   )
     .filter(([, hits]) => hits.length > 0)

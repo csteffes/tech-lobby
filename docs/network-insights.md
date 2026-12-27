@@ -21,3 +21,9 @@ Each heading gives the total number of leads. The report shows up to four per he
 2. Check how often the same roster or issue appears for the firm’s other clients. Shared representation alone cannot establish agreement or coordination. Label any reported income as firm income across all issues.
 3. Add the reviewed finding to [the homepage stories](../lib/network-stories.ts) with a specific reporting window, evidence checks and source links. Confirm that changed evidence or a different window cannot display the old claim.
 4. Run `npm test` and review the headline, diagram and destination links together on desktop and mobile before publishing.
+
+## Archive and links
+
+The homepage carousel follows the order of the reviewed stories. Each insight has a stable slug under `/research/insights/` for search, watchlist saves and link previews. Keep slugs unique across editions. Include the ending quarter of each reviewed edition in [the archive](../lib/insight-archive.ts) so earlier stories keep their original dates when the homepage advances. Keep the earlier review checks and reporting data available when adding a new edition.
+
+The archive counts distinct linked disclosures, including reports used to check comparisons. An insight can focus on a subset of those reports. For example, the Crossroads story covers eight SANDBOX Act filings and links another eight reports to document the comparison with Cohere and Shield AI.

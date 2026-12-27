@@ -13,6 +13,8 @@ const nextConfig: NextConfig = {
       "general-catalyst-group-management": "general-catalyst",
       "lightspeed-management-company": "lightspeed",
       "lightspeed-venture-partners": "lightspeed",
+      "duck-duck-go": "duckduckgo",
+      "x-inc-f-k-a-twitter": "x-corp",
     };
     const previews = [
       { source: "/opengraph-image.jpg", destination: "/lobbied-home-v2.jpg", permanent: false },

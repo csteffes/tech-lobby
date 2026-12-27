@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { LoadingState } from "@/components/loading-state";
 import { LobbyingMap } from "@/components/lobbying-map";
 import { getLobbyingMap } from "@/lib/lobbying-map";
 import { getNetworkResearch } from "@/lib/network-research";
@@ -16,11 +15,14 @@ type Props = { searchParams: Promise<{ period?: string }> };
 export default function LobbyingMapPage({ searchParams }: Props) {
   return (
     <main className="page-shell gap-5">
-      <Link href="/research" className="w-fit text-sm text-primary hover:underline">← Research</Link>
-      <Suspense fallback={<LoadingState label="Loading the lobbying map…" />}>
+      <div className="flex flex-wrap justify-between gap-2 text-sm text-primary">
+        <Link href="/research" className="hover:underline">← Research</Link>
+        <Link href="/research/insights" className="font-semibold hover:underline">View all insights →</Link>
+      </div>
+      <Suspense fallback={<p role="status" className="text-sm text-muted-foreground">Loading the lobbying map…</p>}>
         <MapContent searchParams={searchParams} />
       </Suspense>
-      <details className="border-t text-sm">
+      <details id="method" className="scroll-mt-20 border-t text-sm">
         <summary className="w-fit cursor-pointer py-4 font-semibold text-primary hover:underline">How we count shared clients</summary>
         <div className="max-w-3xl space-y-3 leading-6 text-muted-foreground">
           <p>The network uses federal reports classified as AI-related in Lobbied’s data that list the House, Senate or both.

@@ -24,7 +24,7 @@ describe("directory rankings and reporting windows", () => {
     assert.equal(rows.length, 221);
     assert.equal(rows.find((row) => row.slug === "google")?.rank, 3);
     assert.equal(rows.filter((row) => !row.exception).length, 214);
-    assert.equal(rows.reduce((sum, row) => sum + row.amount, 0), 85_797_710);
+    assert.equal(rows.reduce((sum, row) => sum + row.amount, 0), 85_830_156);
   });
 
   it("keeps single-quarter totals in sync with the overview for every scope", () => {

@@ -5,7 +5,7 @@ import { billBySlug, legislatorBySlug, stageLabel } from "@/lib/congress";
 import { companyBySlug, snapshot } from "@/lib/snapshot";
 
 export type ShareSection = "companies" | "bills" | "people"
-  | "objectives" | "timelines" | "provisions" | "burdens" | "nonprofits" | "money" | "feed" | "firms";
+  | "objectives" | "timelines" | "provisions" | "burdens" | "nonprofits" | "money" | "feed" | "firms" | "insights";
 
 export type ShareCard = {
   section: ShareSection;
@@ -70,13 +70,14 @@ export function shareCard(section: string, slug: string): ShareCard | undefined 
 
 export function shareMetadata(card: ShareCard): Metadata {
   const { section, slug, title, description, headline, detail } = card;
-  const path = `/${section}/${encodeURIComponent(slug)}`;
+  const record = `/${section}/${encodeURIComponent(slug)}`;
+  const path = section === "insights" ? "/research" + record : record;
   // Refresh cards with updated names without changing any profile URLs.
   const renamed = section === "firms" || (section === "feed" && slug.startsWith("lda-")) ||
     (section === "companies" && Object.hasOwn(displayNames, slug));
   const version = renamed ? 3 : 2;
   const image = {
-    url: `/share${path}.jpg?v=${version}`,
+    url: `/share${record}.jpg?v=${version}`,
     type: "image/jpeg", width: 1200, height: 630,
     alt: `Lobbied · ${shorten(headline, 100)} · ${detail}`,
   };

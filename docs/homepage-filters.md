@@ -38,10 +38,12 @@ Every retained Q3 report includes the matching phrase. Earlier quarters retain t
 
 | Q3 2026 scope | Organizations | Positive totals | All-issue lobbying |
 | --- | ---: | ---: | ---: |
-| Tech, Congress | 221 | 212 | $85,797,710 |
-| Tech, all contacts | 252 | 233 | $87,062,710 |
+| Tech, Congress | 221 | 212 | $85,830,156 |
+| Tech, all contacts | 252 | 233 | $87,095,156 |
 
 The contact filter selects organizations. An eligible organization keeps its quarterly spending total across contacts, even if only one of its reports lists Congress. Removing a filing can change which organizations qualify and which amount takes precedence. Recalculate the quarter from the reports rather than subtracting excluded fees from the previous total.
+
+DuckDuckGo’s [in-house report](https://lda.gov/filings/public/filing/5666e99b-5d8c-4756-bf50-b0550e88cc15/print/) and [Joseph Group report](https://lda.gov/filings/public/filing/d1178716-d64e-4ee1-bee9-7e2fc766463b/print/) now count under one Tech profile. The $32,446 in-house total takes precedence. Both [TwinLogic](https://lda.gov/filings/public/filing/9cf343dc-7d63-46a3-978f-dcb854e1b198/print/) and [The Joseph Group](https://lda.gov/filings/public/filing/5603543e-1d77-4a51-ad6a-ff0f20e1b48c/print/) identify X as the former Twitter business. Their Q3 fees total $70,000.
 
 SIIA, BSA and ASCAP now have one profile each. Redirects preserve older URLs. Individual reports retain their own identifiers, client names and registrants. The filing’s self-selection flag takes precedence over spelling when identifying in-house reports.
 

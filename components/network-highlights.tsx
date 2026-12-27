@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ChevronDown, ChevronLeft, ChevronRight, Share2 } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight, Pause, Play, Share2 } from "lucide-react";
 import { CompanyLogo } from "@/components/company-logo";
 import type { MapPeriod } from "@/lib/lobbying-map-types";
 import type { NetworkStory } from "@/lib/network-stories";
@@ -11,6 +11,31 @@ import styles from "./network-highlights.module.css";
 
 // Coordinates are percentages. The lines stretch with the panel while text and logos stay legible.
 const layouts = {
+  roster: {
+    path: "M13 15 C13 42 30 50 50 50 S87 42 87 15 M50 15 V50 M23 77 Q23 50 50 50 Q77 50 77 77",
+    logos: [[13, 15], [50, 15], [23, 77], [87, 15], [77, 77]],
+    labels: [[50, 50]],
+  },
+  trio: {
+    path: "M14 65 C14 34 50 50 50 18 C50 50 86 34 86 65 M50 18 V65",
+    logos: [[14, 65], [50, 65], [86, 65]],
+    labels: [[50, 18]],
+  },
+  cloud: {
+    path: "",
+    logos: [[17, 36], [50, 36], [83, 36]],
+    labels: [[17, 83], [50, 83], [83, 83]],
+  },
+  triple: {
+    path: "",
+    logos: [[15, 64], [50, 64], [85, 64]],
+    labels: [[25, 16], [75, 16]],
+  },
+  bill: {
+    path: "M13 39 H87 M50 39 V79",
+    logos: [[13, 39], [87, 39]],
+    labels: [[50, 39], [50, 79]],
+  },
   person: {
     path: "M14 17 C33 17 28 50 50 50 S67 17 86 17 M14 74 C33 74 28 50 50 50 S67 74 86 74",
     logos: [[14, 17], [86, 17], [14, 74], [86, 74]],
@@ -37,30 +62,83 @@ function position([x, y]: number[]) {
   return { left: x + "%", top: y + "%" };
 }
 
-function Connections({ diagram }: { diagram: NetworkStory["diagram"] }) {
-  const layout = layouts[diagram.layout];
+// One satellite per distinct outside firm. Separate rings emphasize the lack of overlap.
+function FirmRing({ count }: { count: number }) {
   return (
-    <div className={styles.graph} data-layout={diagram.layout} role="group" aria-label="Explore these connections">
-      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-        <path d={layout.path} vectorEffect="non-scaling-stroke" />
-      </svg>
-      {diagram.companies.map(({ slug, label, href }, index) => (
-        <Link key={slug} href={href} prefetch={false} className={styles.logo} style={position(layout.logos[index])}>
-          <CompanyLogo slug={slug} name={label} className="size-8" />
-          <span>{label}</span>
-        </Link>
+    <span className={styles.ring} aria-hidden="true">
+      {Array.from({ length: count }, (_, i) => (
+        <i key={i} style={{ transform: `rotate(${i * 360 / count}deg) translateY(var(--radius-ring))` }} />
       ))}
-      {diagram.labels.map(({ label, href }, index) => (
-        <Link key={label} href={href} prefetch={false} style={position(layout.labels[index])}
-          className={diagram.layout === "bridge" || href.startsWith("/bills/") ? styles.tag : styles.hub}>
-          {label}
-        </Link>
-      ))}
+    </span>
+  );
+}
+
+export function Connections({ diagram, periods }: { diagram: NetworkStory["diagram"]; periods: MapPeriod[] }) {
+  const layout = layouts[diagram.layout];
+  const [quarter, setQuarter] = useState(2);
+  const [playing, setPlaying] = useState(false);
+  useEffect(() => {
+    if (!playing) return;
+    const timer = window.setTimeout(() => {
+      if (quarter === periods.length - 1) setPlaying(false);
+      else setQuarter(quarter + 1);
+    }, 1750);
+    return () => window.clearTimeout(timer);
+  }, [playing, quarter, periods.length]);
+
+  return (
+    <div>
+      <div className={styles.graph} data-layout={diagram.layout} role="group" aria-label="Explore these connections">
+        {diagram.layout !== "cloud" && (
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            {diagram.layout === "triple" ? diagram.quarters.map((mask, i) => {
+              const [x, y] = layout.labels[Math.floor(i / 3)];
+              const [to, bottom] = layout.logos[i % 3];
+              return <path key={i} opacity={mask & (1 << quarter) ? 1 : 0}
+                d={`M${x} ${y} C${x} 36 ${to} 42 ${to} ${bottom}`} vectorEffect="non-scaling-stroke" />;
+            }) : <path d={layout.path} vectorEffect="non-scaling-stroke" />}
+          </svg>
+        )}
+        {diagram.companies.map(({ slug, label, href }, index) => (
+          <Link key={slug} href={href} prefetch={false} className={styles.logo} style={position(layout.logos[index])}>
+            {diagram.layout === "cloud" && <FirmRing count={diagram.labels[index].count} />}
+            <CompanyLogo slug={slug} name={label} className="size-8" />
+            <span>{label}</span>
+          </Link>
+        ))}
+        {diagram.labels.map(({ label, href }, index) => (
+          <Link key={label} href={href} prefetch={false} style={position(layout.labels[index])}
+            aria-label={diagram.layout === "cloud" ? diagram.companies[index].label + " · " + label : undefined}
+            className={diagram.layout === "bridge" || href.startsWith("/bills/") ? styles.tag : styles.hub}>
+            {label}
+          </Link>
+        ))}
+      </div>
+      {diagram.layout === "triple" && (
+        <div className={styles.timeline} role="group" aria-label="Compare reported relationships by quarter">
+          <button type="button" aria-label={playing ? "Pause quarters" : "Play quarters"} onClick={() => {
+            if (!playing) setQuarter(0);
+            setPlaying(!playing);
+          }}>
+            {playing ? <Pause size={14} aria-hidden /> : <Play size={14} aria-hidden />}
+          </button>
+          {periods.map(({ id, label }, i) => (
+            <button key={id} type="button" aria-pressed={quarter === i} aria-label={label}
+              onClick={() => { setPlaying(false); setQuarter(i); }}>
+              {label.replace(" 20", " ’")}
+            </button>
+          ))}
+          <span className="sr-only" role="status">
+            {periods[quarter].label}. Both firms reported for {diagram.companies.filter((_, i) =>
+              diagram.quarters[i] & diagram.quarters[i + 3] & (1 << quarter)).map((c) => c.label).join(", ")}.
+          </span>
+        </div>
+      )}
     </div>
   );
 }
 
-function StorySources({ story, periods }: { story: NetworkStory; periods: MapPeriod[] }) {
+export function StorySources({ story, periods }: { story: NetworkStory; periods: MapPeriod[] }) {
   return (
     <section className={styles.sources} id="network-sources" aria-label="Original federal disclosures">
       <p>{story.note}</p>
@@ -93,6 +171,7 @@ export function NetworkHighlights({ stories, periods }: { stories: NetworkStory[
   const [showSources, setShowSources] = useState(false);
   const story = stories[index];
   const categories = [...new Set(stories.map((s) => s.category))];
+  const href = "/research/insights/" + story.slug;
   const end = periods[periods.length - 1];
   const fullMap = withQuery("/research/lobbying-map", { period: end.id, quarter: "all" });
 
@@ -141,25 +220,28 @@ export function NetworkHighlights({ stories, periods }: { stories: NetworkStory[
       <div className={styles.story}>
         <div>
           <div aria-live="polite" aria-atomic="true">
-            <h3 className="font-heading">{story.headline}</h3>
+            <h3 className="font-heading"><Link href={href}>{story.headline}</Link></h3>
             <p>{story.copy}</p>
           </div>
           <div className={styles.actions}>
-            <Link className="home-link" prefetch={false} href={story.action.href}>{story.action.label} →</Link>
+            <Link className="home-link" href={href}>Read insight →</Link>
             <button type="button" aria-expanded={showSources} aria-controls={showSources ? "network-sources" : undefined}
               onClick={() => setShowSources(!showSources)}>
               {showSources ? "Hide filings" : "Original filings"} <ChevronDown size={14} aria-hidden="true" />
             </button>
           </div>
         </div>
-        <Connections key={story.headline} diagram={story.diagram} />
+        <Connections key={story.slug} diagram={story.diagram} periods={periods} />
       </div>
       {showSources && <StorySources story={story} periods={periods} />}
       <div className={styles.footer}>
         <p>AI-related filings listing Congress. {story.category === "Bills"
           ? "A bill mention doesn’t establish a position."
           : "Shared representation doesn’t establish coordination."}</p>
-        <Link href={fullMap} prefetch={false} className="home-link">Full network →</Link>
+        <div className="flex flex-wrap gap-x-5">
+          <Link href="/research/insights" className="home-link">View all insights →</Link>
+          <Link href={fullMap} prefetch={false} className="home-link">Full network →</Link>
+        </div>
       </div>
     </section>
   );

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { filingBillSlugs } from "../lib/filing-bills";
+import { filingBillSlugs, heldBillReferences } from "../lib/filing-bills";
 import { getLobbyingMap } from "../lib/lobbying-map";
 import { networkEvidence } from "../lib/network-evidence";
 import { snapshot } from "../lib/snapshot";
@@ -28,9 +28,50 @@ describe("LD-2 activity evidence", () => {
         }
       }
     }
-    assert.equal(seen.size, 2000);
+    assert.equal(seen.size, 2005);
     assert.equal(networkEvidence(""), null);
     assert.equal(networkEvidence("00000000-0000-0000-0000-000000000000"), null);
+  });
+
+  it("keeps Mercury's undotted Senate citations on AT&T's technology activities", () => {
+    const reports = snapshot.filings.filter((f) => f.companySlug === "at-t" &&
+      f.registrantName === "MERCURY STRATEGIES, LLC" && f.periodId >= "2025-q4");
+    assert.equal(reports.length, 4);
+    for (const filing of reports) {
+      const activities = networkEvidence(filing.uuid)!;
+      const tech = activities.find((a) => a.code === "TEC")!;
+      assert.match(tech.description, /S 2750 - Strengthening Artificial Intelligence/i);
+      for (const slug of ["s1396", "s2455", "s2714", "s2750"]) {
+        assert.ok(tech.billSlugs.includes(slug) && filingBillSlugs(filing).includes(slug));
+      }
+      assert.deepEqual(activities.find((a) => a.code === "TAX")!.billSlugs, []);
+    }
+    const early = snapshot.filings.find((f) => f.uuid === "08e6a0ff-aa73-490e-8258-9b893012a8e4")!;
+    const defense = networkEvidence(early.uuid)!.find((a) => a.code === "DEF")!;
+    assert.match(defense.description, /S 2296/);
+    assert.ok(!defense.billSlugs.includes("s2296"));
+    assert.ok(heldBillReferences(early).some(({ slug, reason }) =>
+      slug === "s2296" && reason === "Reporting period before introduction"));
+  });
+
+  it("retains all five Joseph Group reports for DuckDuckGo and the disclosed covered positions", () => {
+    const filings = snapshot.filings.filter((f) => f.companySlug === "duckduckgo" &&
+      f.registrantName === "THE JOSEPH GROUP, LLC");
+    assert.deepEqual(filings.map((f) => f.periodId).sort(), ["2025-q3", "2025-q4", "2026-q1", "2026-q2", "2026-q3"]);
+    for (const filing of filings) {
+      const activities = networkEvidence(filing.uuid)!;
+      assert.equal(activities.length, 1);
+      const [row] = activities;
+      assert.equal(row.code, "TEC");
+      assert.equal(row.ai, true);
+      assert.match(row.description, /Platform competition/);
+      assert.deepEqual(row.entities, ["Senate", "House"]);
+      assert.deepEqual(row.billSlugs, []);
+      assert.deepEqual(row.lobbyists, [{
+        id: null, name: "Kevin Joseph",
+        covered: "House Energy and Commerce Committee 1987-1989 Senate Commerce Committee 1990-1999",
+      }]);
+    }
   });
 
   it("preserves recurring LDA IDs, but leaves missing IDs blank next to disclosed former positions", () => {
@@ -62,10 +103,10 @@ describe("LD-2 activity evidence", () => {
   it("distinguishes AI text and congressional contacts on each individual activity", () => {
     const records = getLobbyingMap("2026-q3")!.links.flatMap((link) =>
       link.reports.map((report) => networkEvidence(report.url)!));
-    assert.equal(records.length, 1252);
-    assert.equal(records.filter((rows) => rows.some((a) => a.ai)).length, 1231);
+    assert.equal(records.length, 1256);
+    assert.equal(records.filter((rows) => rows.some((a) => a.ai)).length, 1235);
     assert.equal(records.filter((rows) => rows.some((a) => a.ai &&
-      (a.entities.includes("House") || a.entities.includes("Senate")))).length, 1222);
+      (a.entities.includes("House") || a.entities.includes("Senate")))).length, 1226);
     const [syenta] = networkEvidence("f2fa6fcd-6d82-40a9-921f-16abd6dc423b")!;
     assert.equal(syenta.ai, false);
     assert.match(syenta.description, /Semiconductor Manufacturing/);

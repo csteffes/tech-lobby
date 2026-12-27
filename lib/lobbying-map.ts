@@ -53,7 +53,7 @@ const companyLabels: Record<string, string> = {
   "sk-americas-sk-hynix": "SK Americas / hynix",
   "unity-technologies-sf": "Unity",
   "wiz": "Wiz",
-  "x-inc-f-k-a-twitter": "X (formerly Twitter)",
+  "x-corp": "X (formerly Twitter)",
   "yahoo-inc-and-var-subs-affiliates": "Yahoo",
   "yurts-technologies-inc-d-b-a-legion-intelligence": "Legion Intelligence",
   "zestfinance-inc-dba-zest-ai": "Zest AI",

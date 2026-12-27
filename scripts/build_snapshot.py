@@ -140,7 +140,9 @@ CANONICAL_RULES: list[tuple[re.Pattern[str], str, str]] = [
     (re.compile(r"^PALANTIR\b"), "Palantir Technologies", "tech-company"),
     (re.compile(r"^NOKIA\b"), "Nokia", "tech-company"),
     (re.compile(r"^SERVICENOW\b"), "ServiceNow", "tech-company"),
-    (re.compile(r"^X CORP\b"), "X Corp.", "tech-company"),
+    (re.compile(r"^DUCK\s*DUCK\s*GO(?:,?\s+INC\.?)?$"), "DuckDuckGo", "tech-company"),
+    # The Joseph Group files under X, Inc. F/K/A Twitter. Do not match unrelated X, Inc. clients.
+    (re.compile(r"^X CORP\b|^X,?\s+INC\.?\s+\(?(?:F/?K/?A|FORMERLY)\s+TWITTER\b"), "X Corp.", "tech-company"),
     (re.compile(r"^SPACE EXPLORATION TECHNOLOGIES\b|^SPACEX\b"), "SpaceX", "tech-company"),
     (re.compile(r"^LUMEN TECHNOLOGIES\b"), "Lumen Technologies", "tech-company"),
     (re.compile(r"^DISH NETWORK\b|^ECHOSTAR\b"), "EchoStar / Dish Network", "tech-company"),

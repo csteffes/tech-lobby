@@ -50,3 +50,13 @@ class DisclosureReview(unittest.TestCase):
             ("ASCAP", "American Society of Composers, Authors and Publishers"),
         ]:
             self.assertEqual(canonicalize_company(left)[0], canonicalize_company(right)[0])
+
+    def test_tech_company_aliases_survive_refresh(self):
+        for names, expected in [
+            (("DUCK DUCK GO, INC.", "DUCKDUCKGO"), ("duckduckgo", "DuckDuckGo", "tech-company")),
+            (("X CORP. (FORMERLY TWITTER, INC.)", "X, INC. F/K/A TWITTER, INC."), ("x-corp", "X Corp.", "tech-company")),
+        ]:
+            for raw in names:
+                self.assertEqual(canonicalize_company(raw), expected)
+        self.assertNotEqual(canonicalize_company("X, INC.")[0], "x-corp")
+        self.assertNotEqual(canonicalize_company("Duck Duck Goose")[0], "duckduckgo")

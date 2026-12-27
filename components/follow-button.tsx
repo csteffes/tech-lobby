@@ -33,6 +33,7 @@ export function useFollows() {
 export function FollowButton({ kind, slug, name, href, compact = false }: Follow & { compact?: boolean }) {
   const follows = useFollows();
   const [failed, setFailed] = useState(false);
+  const bookmark = kind === "insight";
   const key = followKey({ kind, slug });
   const on = follows.some((f) => followKey(f) === key);
   function toggle() {
@@ -53,14 +54,14 @@ export function FollowButton({ kind, slug, name, href, compact = false }: Follow
       <button
         type="button"
         aria-pressed={on}
-        aria-label={(on ? "Unfollow " : "Follow ") + name}
-        title={on ? "Unfollow " + name : undefined}
+        aria-label={(bookmark ? (on ? "Remove saved insight " : "Save insight ") : (on ? "Unfollow " : "Follow ")) + name}
+        title={bookmark ? (on ? "Remove from watchlist" : "Save to watchlist") : on ? "Unfollow " + name : undefined}
         onClick={toggle}
         className={compact
           ? "text-left text-[13px] font-medium text-primary hover:underline pointer-coarse:min-h-11"
           : "shrink-0 rounded-md border px-2.5 py-1 text-xs font-semibold hover:border-foreground/40 aria-pressed:border-foreground aria-pressed:bg-foreground aria-pressed:text-background"}
       >
-        {on ? "Following" : "Follow"}{compact && " " + name}
+        {bookmark ? (on ? "Saved" : "Save") : (on ? "Following" : "Follow")}{compact && " " + name}
       </button>
       {failed && <span role="alert" className="text-xs">This browser blocked watchlist storage.</span>}
     </>

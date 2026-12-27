@@ -1,4 +1,5 @@
 import { priorityCompanies } from "@/lib/company-priority";
+import { mergedCompanies } from "@/lib/company-aliases";
 
 const colors = { nvidia: "#76B900", openai: "#10A37F", anthropic: "#D97757" };
 export const MAJOR_AI_COMPANIES = [
@@ -25,8 +26,10 @@ export function parseFollows(raw: string): Follow[] {
     const unique = new Map<string, Follow>();
     for (const entry of rows) {
       if (!entry || typeof entry.kind !== "string" || typeof entry.slug !== "string" || typeof entry.name !== "string") continue;
-      if (!["org", "person", "bill", "issue", "provision"].includes(entry.kind) || !entry.slug) continue;
-      unique.set(followKey(entry), entry);
+      if (!["org", "person", "bill", "issue", "provision", "insight"].includes(entry.kind) || !entry.slug) continue;
+      const merged = entry.kind === "org" && mergedCompanies.get(entry.slug);
+      const saved = merged ? { kind: "org", ...merged, href: "/companies/" + merged.slug } : entry;
+      unique.set(followKey(saved), saved);
     }
     return [...unique.values()];
   } catch {
@@ -36,6 +39,7 @@ export function parseFollows(raw: string): Follow[] {
 
 /** Accept only our own profile paths, including legacy follows without an href. */
 export function savedHref(entry: Follow, overrides: Record<string, string>) {
+  if (entry.kind === "insight") return "/research/insights/" + encodeURIComponent(entry.slug);
   const path = overrides[followKey(entry)] ?? entry.href;
   if (typeof path === "string" && /^\/(companies|people|bills|provisions|money|nonprofits|compare)[/?]/.test(path)) return path;
   const id = encodeURIComponent(entry.slug);

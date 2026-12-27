@@ -204,3 +204,60 @@
   .graph .tag, .reports { font-size: 11px; }
   .graph[data-layout="bridge"] .tag { font-size: 11px; }
 }
+
+.story h3 a:hover { color: var(--primary); }
+.graph { container-type: inline-size; }
+.graph[data-layout="triple"] { height: 185px; }
+.graph:is([data-layout="triple"], [data-layout="trio"], [data-layout="roster"], [data-layout="bill"]) .logo > span:last-child {
+  max-width: 30cqw;
+  text-wrap: balance;
+}
+.graph[data-layout="roster"] .logo:nth-of-type(3) > span:last-child { max-width: 45cqw; }
+.graph[data-layout="roster"] .hub { max-width: 75%; }
+.graph[data-layout="bill"] .hub { max-width: 50%; }
+.graph[data-layout="cloud"] .logo > span:last-child { top: calc(100% + var(--gap) + 8px); }
+.graph[data-layout="cloud"] {
+  --gap: clamp(13px, 4cqw, 20px);
+}
+.graph[data-layout="cloud"] .hub { padding: 8px clamp(10px, 3cqw, 17px); }
+.ring {
+  --radius-ring: calc(-22px - var(--gap));
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.ring i {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  left: -3px;
+  top: -3px;
+  border-radius: 50%;
+  background: #477be3;
+}
+.timeline {
+  display: flex;
+  justify-content: space-between;
+  max-width: 370px;
+  margin-inline: auto;
+  font-size: 12px;
+  color: var(--muted-foreground);
+  font-weight: 600;
+}
+.timeline button {
+  display: grid;
+  place-items: center;
+  flex: 1;
+  min-height: 42px;
+  border-radius: 5px;
+}
+.timeline button:first-child { flex: 0 0 40px; color: var(--primary); }
+.timeline button:hover, .timeline button[aria-pressed="true"] { background: #edf3ff; color: var(--primary); }
+@media (prefers-reduced-motion: no-preference) {
+  .graph path { transition: opacity 350ms; }
+}
+@container (width < 350px) {
+  .graph .logo > span:last-child { font-size: 11px; }
+  .graph .hub { font-size: 12px; }
+}

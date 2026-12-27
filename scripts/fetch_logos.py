@@ -178,6 +178,7 @@ DOMAIN_OVERRIDES = {
     "avathon": "avathon.com",
     "cohere": "cohere.com",
     "coretsu": "coretsu.com",
+    "duckduckgo": "duckduckgo.com",
     "ecs": "everforthecs.com",
     "elevenlabs": "elevenlabs.io",
     "leo-technologies": "leotechnologies.com",

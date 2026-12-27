@@ -63,7 +63,7 @@ export function GlobalSearch({ id, filters, onClose }: { id: string; filters: Di
         role="combobox"
         autoComplete="off"
         inputMode="search"
-        aria-label="Search organizations, nonprofits, firms, lawmakers, bills and policy issues"
+        aria-label="Search organizations, nonprofits, firms, lawmakers, bills, policy issues and insights"
         placeholder="Search companies, bills, people…"
         aria-controls={needle ? listId : undefined}
         aria-expanded={Boolean(needle)}

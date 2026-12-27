@@ -55,8 +55,8 @@ describe("exploring The Lobbying Network", () => {
       return [rank.clients.length, rank.firms.length, ...rank.leaders.map((node) => node.shortName).sort()];
     });
     assert.deepEqual(results, [
-      [68, 131, "Mehlman"], [52, 101, "Mehlman"], [55, 108, "Invariant", "Mehlman"],
-      [60, 113, "Invariant", "Mehlman"], [58, 113, "Invariant"],
+      [69, 132, "Mehlman"], [53, 102, "Mehlman"], [56, 109, "Invariant", "Mehlman"],
+      [61, 114, "Invariant", "Mehlman"], [59, 114, "Invariant"],
     ]);
   });
 
@@ -112,7 +112,7 @@ describe("exploring The Lobbying Network", () => {
 
   it("reconciles changes, including churn behind unchanged totals", () => {
     const { gained, lost, joined, departed, added, dropped, before, now } = networkChanges(graph, 3);
-    assert.deepEqual([before.links.length, now.links.length, gained.length, lost.length], [191, 188, 16, 19]);
+    assert.deepEqual([before.links.length, now.links.length, gained.length, lost.length], [193, 190, 16, 19]);
     assert.deepEqual([joined.length, departed.length, added.length, dropped.length], [9, 9, 3, 5]);
     assert.ok(dropped.every((node) => node.links.filter(now.reported).length === 1));
   });

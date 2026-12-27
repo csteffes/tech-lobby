@@ -187,7 +187,7 @@ function Results({ query, first, coverage }: { query: string; first?: FeedResult
 export function FeedList({ initial, coverage, watch = false }: {
   initial?: FeedResults; coverage?: FeedCoverage[]; watch?: boolean;
 }) {
-  const follows = useFollows();
+  const follows = useFollows().filter((entry) => entry.kind !== "insight");
   const [following, setFollowing] = useState(watch);
   const [q, setQuery] = useState("");
   const [kind, setKind] = useState("");

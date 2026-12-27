@@ -1,4 +1,5 @@
 import { evidence, orgName } from "@/lib/evidence";
+import { insightBySlug } from "@/lib/insight-archive";
 import { firmBySlug } from "@/lib/firms";
 import { snapshot } from "@/lib/snapshot";
 import { superPacBySlug } from "@/lib/fec";
@@ -22,6 +23,11 @@ export function researchCard(section: string, slug: string): ShareCard | undefin
   }
 
   switch (section) {
+    case "insights": {
+      const item = insightBySlug(slug);
+      if (item) return record(section, item.story.headline, item.story.category + " · " + item.summary.windowLabel, item.story.copy);
+      break;
+    }
     case "firms": {
       const firm = firmBySlug(slug);
       if (firm) return record(section, firm.name, "Lobbying firm · " + formatDateShort(snapshot.retrievedAt),

@@ -2,13 +2,18 @@
 from __future__ import annotations
 
 import re
+from datetime import date
 
+# Filers use S 2750, S2750 and S-2750 as well as S. 2750. Avoid treating
+# possessives, U.S. abbreviations and truncated numbers as Senate bills.
 CITATION = re.compile(
-    r"\b(H\.?\s*R\.?|S\.|[HS]\.?\s*(?:(?:J|Con)\.?\s*)?Res\.?)\s*(\d{1,5})\b(?!\.\.\.|…)", re.I,
+    r"(?<![.'’])\b(H\.?\s*R\.?|S\.?|[HS]\.?\s*(?:(?:J|Con)\.?\s*)?Res\.?)"
+    r"\s*(?:[-‐‑–—]\s*)?(\d{1,5})\b(?!\.\.\.|…|[.,/-]\d)", re.I,
 )
 # Distinguish observed title conflicts from another citation of the same
 # number in the same filing (for example both S. 2750 titles in one LD-2).
 OTHER_TITLE = {
+    "s2750": "Precision Agriculture Loan Program|Dump Investments in Troublesome Communist Holdings|DITCH Act",
     "s2714": "CREATE AI|Creating Resources for Every American To Experiment",
     "s2381": "10 Percent Credit Card Interest Rate Cap",
     "hr6461": "National Climate Adaptation and Resilience",
@@ -27,7 +32,7 @@ def conflicts(text: str, match: re.Match, slug: str) -> str | None:
         r"(?:11[0-8]th|120th) congress\b", after, re.I
     ):
         return "Different Congress named"
-    after = re.sub(r"^(?:/\s*(?:S\.|H\.?R\.?)\s*\d+[, -]*)?(?:the )?", "", after, flags=re.I)
+    after = re.sub(r"^(?:/\s*(?:S\.?|H\.?R\.?)\s*\d+[, -]*)?(?:the )?", "", after, flags=re.I)
     if slug in OTHER_TITLE and re.match(OTHER_TITLE[slug], after, re.I):
         return "Different title in the filing"
     if re.match(r"[A-Za-z ’'–-]{2,78} Act of (?:202[0-4]|201\d)\b", after):
@@ -37,11 +42,16 @@ def conflicts(text: str, match: re.Match, slug: str) -> str | None:
 
 def date_conflict(bill: dict, posted: str | None, period: str | None) -> str | None:
     introduced = bill.get("introduced")
-    if not introduced or not posted or not period:
+    if not introduced or not posted or not re.fullmatch(r"\d{4}-q[1-4]", period or ""):
         return "Date unavailable"
-    if posted[:10] < introduced:
+    try:
+        introduction = date.fromisoformat(introduced)
+        filing_date = date.fromisoformat(posted[:10])
+    except ValueError:
+        return "Date unavailable"
+    if filing_date < introduction:
         return "Posted before introduction"
-    quarter = f"{introduced[:4]}-q{(int(introduced[5:7]) + 2) // 3}"
+    quarter = f"{introduction.year}-q{(introduction.month + 2) // 3}"
     if period < quarter:
         return "Reporting period before introduction"
     return None
