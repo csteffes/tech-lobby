@@ -36,6 +36,7 @@ export function quarterOverview(requestedPeriod: string | undefined, scope: Scop
     period, window, range, amount, prior, points,
     pct: growthPct(amount, before),
     count: rows.length,
+    rows,
     positive: rows.filter(row => row.amount > 0).length,
     leaders: rows.slice(0, 5),
     featured: priorityCompanies.map(company => ({

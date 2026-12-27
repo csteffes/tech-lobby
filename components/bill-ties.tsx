@@ -12,6 +12,7 @@ type Props = {
   names: Record<string, string>;
   selection: string | null;
   choose: (slug: string | null) => void;
+  primaryKind?: TechTie["records"][number]["kind"];
 };
 
 // Some firms in the finance and disclosure records have no lobbying profile.
@@ -108,7 +109,7 @@ export function BillTieRecord({ record, showAllSources = false }: { record: Evid
   );
 }
 
-export function BillTiePanel({ bill, ties, names, selection, choose }: Props) {
+export function BillTiePanel({ bill, ties, names, selection, choose, primaryKind }: Props) {
   const [rows, setRows] = useState<TechTie[]>();
   const [error, setError] = useState(false);
   const [attempt, setAttempt] = useState(0);
@@ -131,6 +132,9 @@ export function BillTiePanel({ bill, ties, names, selection, choose }: Props) {
   const bySlug = new Map(rows?.map(row => [row.slug, row]));
   const visibleRows = rows && ties.slugs.flatMap(slug => bySlug.get(slug) ?? []);
   const active = visibleRows?.find(row => row.slug === selection);
+  const records = primaryKind
+    ? active?.records.toSorted((a, b) => Number(b.kind === primaryKind) - Number(a.kind === primaryKind))
+    : active?.records;
   const all = selection === "all";
   const count = ties.slugs.length;
   const close = () => {
@@ -155,7 +159,7 @@ export function BillTiePanel({ bill, ties, names, selection, choose }: Props) {
       {error ? <p role="alert" className="py-2 text-sm">Couldn’t load records.{" "}
         <button type="button" className="text-primary underline" onClick={() => { setError(false); setAttempt(a => a + 1); }}>Try again</button></p>
         : !visibleRows ? <p role="status" className="py-3 text-sm">Loading records…</p>
-        : active ? <div className="divide-y border-t">{active.records.map((record, i) => <BillTieRecord key={i} record={record} />)}</div>
+        : records ? <div className="divide-y border-t">{records.map((record, i) => <BillTieRecord key={i} record={record} />)}</div>
         : <div className="grid border-t sm:grid-cols-2 sm:gap-x-6">
             {visibleRows.map(row => (
               <button key={row.slug} type="button" onClick={() => choose(row.slug)}

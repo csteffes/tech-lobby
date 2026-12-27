@@ -3,7 +3,8 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { WeeklyBrief } from "@/components/weekly-brief";
-import { FeaturedCompanyStrip } from "@/components/company-priority";
+import { HomeBills } from "@/components/home-bills";
+import { HomePac } from "@/components/home-pac";
 import { ExactValue } from "@/components/exact-value";
 import { HomeFilters } from "@/components/home-filters";
 import { HomeLeaderboard } from "@/components/home-leaderboard";
@@ -12,7 +13,8 @@ import { LobbyingMapLink, LobbyingMapPreview } from "@/components/lobbying-map-p
 import { QuarterChart } from "@/components/quarter-chart";
 import { quarterOverview } from "@/lib/developments";
 import { issues } from "@/lib/evidence";
-import { formatCompactMoney, formatMoney, formatRankedMoney, formatSignedPct } from "@/lib/format";
+import { formatCompactMoney, formatMoney, formatSignedPct } from "@/lib/format";
+import { homeSpending } from "@/lib/home-spending";
 import { getLobbyingMap } from "@/lib/lobbying-map";
 import { scopeParam, withQuery } from "@/lib/query";
 import { siteShareMetadata } from "@/lib/site-preview";
@@ -22,7 +24,7 @@ const headline = "Who’s lobbying Congress on AI?";
 
 export const metadata: Metadata = {
   title: `${headline} · Lobbied`,
-  description: "See who lobbies Congress on AI, compare spending and read the original federal filings.",
+  description: "Compare lobbying trends, track new AI bills and check company ties to bill sponsors against federal records.",
   ...siteShareMetadata("/"),
 };
 
@@ -48,59 +50,54 @@ async function HomeContent({ searchParams }: Props) {
   if (scope === "tech-all") {
     redirect(withQuery("/companies", { period: resolvePeriod(params.period), scope, chamber: "congress" }));
   }
-  const { period, window, range, amount, prior, points, pct, count, positive, leaders, featured, highlight } =
-    quarterOverview(params.period, scope, params.window);
+  const overview = quarterOverview(params.period, scope, params.window);
+  const { period, window, amount, prior, pct, points, count, range } = overview;
   const context = { period, scope: scopeParam(scope), chamber: "congress", window: window === "quarter" ? undefined : window };
-  const change = highlight?.delta;
-  const hasChange = change != null && change !== 0 && highlight.pct !== null;
   const map = scope === "tech-company" ? getLobbyingMap(period) : null;
   return (
-    <main className="page-shell pt-5 pb-2 sm:pt-9">
-      <h1 className="font-heading text-[30px] leading-[1.08] font-extrabold min-[696px]:text-[clamp(28px,3.9vw,42px)]">
-        {headline}
-      </h1>
-      <HomeFilters period={period} scope={scope} rolling={window === "trailing4"} />
-      <p className="mt-3 text-[13px] leading-relaxed text-muted-foreground sm:text-sm" aria-live="polite">
-        {count.toLocaleString("en-US")} {groups[scope]} reported contact with Congress in filings that mention AI. {positive.toLocaleString("en-US")} reported positive totals.
-      </p>
-      <FeaturedCompanyStrip caption="Rank · All-issue lobbying" companies={featured.map(({ slug, name, row }) => ({
-        slug, name, href: withQuery(`/companies/${slug}`, context),
-        detail: row?.reported ? `#${row.rank} · ${formatRankedMoney(row.amount)}` : row ? "No total" : "No matching filing",
-        title: row?.reported ? `${name} · Rank ${row.rank} of ${count} · ${formatMoney(row.amount)}` : undefined,
-      }))} />
-      <div className="grid gap-5 py-[18px] min-[696px]:grid-cols-[1.45fr_1fr] min-[696px]:gap-x-[3%] min-[696px]:pt-6 min-[696px]:pb-5">
-        <HomeLeaderboard rows={leaders} count={count} context={context} prior={prior} />
-        <section aria-labelledby="total" className="flex min-w-0 flex-col border-t pt-[18px] min-[696px]:border-t-0 min-[696px]:border-l min-[696px]:pt-0 min-[696px]:pl-[6%] min-[831px]:pl-[8%]">
-          <h2 id="total" className="home-heading">All-issue lobbying</h2>
-          <div className="mt-3 flex flex-wrap items-baseline gap-x-3.5 gap-y-1">
-            <strong className="font-heading text-4xl leading-[1.08] font-extrabold tracking-[-0.055em] min-[831px]:text-[43px]">
-              <ExactValue detail={formatMoney(amount)}>{formatCompactMoney(amount)}</ExactValue>
-            </strong>
-            {range && <span className="text-[13px] text-muted-foreground">{range}</span>}
-            {pct !== null && prior && <span className="text-[13px] text-muted-foreground">{formatSignedPct(pct)} vs {periodLabel(prior)}</span>}
+    <main className="page-shell pt-5 pb-2 sm:pt-7">
+      <header className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 border-b pb-3 sm:pb-5">
+        <h1 className="font-heading text-[30px] leading-[1.08] font-extrabold sm:text-[clamp(32px,3.9vw,42px)]">{headline}</h1>
+        <nav aria-label="On this page" className="flex flex-wrap gap-x-5 text-[13px] font-medium text-primary">
+          <a href="#spending" className="py-1.5 hover:underline min-[960px]:hidden">Spending ↓</a>
+          <a href="#bills" className="py-1.5 hover:underline min-[960px]:hidden">AI bills ↓</a>
+          <a href="#campaigns" className="py-1.5 hover:underline">Campaign ties ↓</a>
+          <a href="#weekly-heading" className="py-1.5 hover:underline max-[960px]:hidden">This week ↓</a>
+        </nav>
+      </header>
+      <div className="grid gap-y-8 pt-5 sm:pt-6 min-[960px]:grid-cols-[1.11fr_1fr] min-[960px]:gap-x-[3%]">
+        <section id="spending" aria-labelledby="leaders" className="min-w-0 min-[960px]:border-r min-[960px]:pr-[5.5%]">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 id="leaders" className="home-heading">Lobbying totals</h2>
+            <Link className="home-link" href={withQuery("/companies", context)}>
+              All {count.toLocaleString("en-US")} {scope === "all" ? "organizations" : "companies"} →
+            </Link>
           </div>
-          <QuarterChart points={points} period={period} scope={scope} />
-          <p className="mb-3 text-[13px] leading-normal text-muted-foreground">
-            Federal filings combine spending across all issues. They don’t break out AI spending.
+          <HomeFilters period={period} scope={scope} rolling={window === "trailing4"} />
+          <div className="flex items-center justify-between gap-2 pt-3 pb-2">
+            <div aria-live="polite" className="shrink-0">
+              <span className="block text-xs font-medium text-muted-foreground">All-issue spending</span>
+              <strong className="font-heading text-[clamp(28px,3.5vw,40px)] leading-tight font-extrabold tracking-[-0.055em]">
+                <ExactValue detail={formatMoney(amount)}>{formatCompactMoney(amount)}</ExactValue>
+              </strong>
+              <div className="mt-0.5 text-xs text-muted-foreground sm:text-[13px]">{range ?? periodLabel(period)}</div>
+              {pct !== null && prior && <div className="text-xs text-muted-foreground">{formatSignedPct(pct)} vs {periodLabel(prior)}</div>}
+            </div>
+            <QuarterChart points={points} period={period} scope={scope} />
+          </div>
+          <p className="mb-1 text-[13px] leading-5 text-muted-foreground">
+            {count.toLocaleString("en-US")} {groups[scope]} reported lobbying Congress in filings that mention AI. Filings don’t itemize spending on AI or individual bills.
           </p>
-          <div className="mt-auto flex flex-wrap gap-4">
-            <Link className="home-link" href={withQuery("/method", context)}>How we count</Link>
+          <HomeLeaderboard key={[period, window, scope].join("/")} data={homeSpending(overview)} context={context} />
+          <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+            <Link className="home-link" href={withQuery("/trends", { ...context, scope }) + "#companies"}>Company trends →</Link>
             <Link className="home-link" href={withQuery("/filings", context)}>View filings →</Link>
+            <Link className="home-link" href={withQuery("/method", context)}>How we count</Link>
           </div>
         </section>
+        <HomeBills />
       </div>
-      {highlight && (
-        <section aria-live="polite" className="flex flex-wrap items-baseline gap-x-6 gap-y-2 bg-[#f0f5ff] p-4 sm:px-5 sm:py-[17px]">
-          <h2 className="text-xs font-semibold tracking-[0.04em] text-primary uppercase">
-            {hasChange ? `Change in Q${period.slice(-1)}` : prior || range ? "Top spender" : "First quarter tracked"}
-          </h2>
-          <Link className="font-semibold tracking-[-0.01em] underline-offset-3 hover:underline" href={withQuery(`/companies/${highlight.slug}`, context)}>
-            {hasChange
-              ? `${highlight.name}’s all-issue lobbying ${change > 0 ? "rose" : "fell"} ${Math.round(Math.abs(highlight.pct!))}%, from ${formatRankedMoney(highlight.amount - change)} to ${formatRankedMoney(highlight.amount)}.`
-              : `${highlight.name} led the ranking at ${formatRankedMoney(highlight.amount)}.`} →
-          </Link>
-        </section>
-      )}
+      <HomePac />
       <WeeklyBrief />
       {map?.preview && <LobbyingMapPreview map={map} />}
       <nav aria-label="Explore more" className="mt-5 flex flex-wrap gap-x-6 gap-y-3">
@@ -108,7 +105,6 @@ async function HomeContent({ searchParams }: Props) {
         {!map?.preview && <LobbyingMapLink period={period} compact />}
         <Link className="home-link" href="/network#funding">Follow the money</Link>
         <Link className="home-link" href="/compare">Compare positions on {issues.length} issues</Link>
-        <Link className="home-link" href={withQuery("/trends", { ...context, scope }) + "#companies"}>Company trends</Link>
       </nav>
     </main>
   );

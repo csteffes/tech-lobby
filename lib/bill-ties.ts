@@ -12,7 +12,7 @@ import { matchesScope, periodLabel, snapshot } from "@/lib/snapshot";
 
 type Link = { label: string; url: string };
 type Kind = "Lobbying" | "Endorsement" | "Related position" | "Nonprofit" | "Financial disclosure" | "PAC" | "Executive" | "Employees" | "Independent spending";
-type RecordItem = { kind: Kind; text: string; sources: Link[]; role?: string; campaignAmount?: number };
+type RecordItem = { kind: Kind; text: string; sources: Link[]; role?: string; campaignAmount?: number; latestGift?: string };
 export type TechTie = { slug: string; records: RecordItem[] };
 // A ranked list split into three contiguous groups. Keeping the cutoffs lets
 // the browser label a searched firm correctly even when it was below the fold.
@@ -61,7 +61,7 @@ function lawmakerRecords(member: Legislator, bill: Bill, add: Add) {
     const timing = bill.stage === "law" && bill.latestAction.date && gift.last > bill.latestAction.date ? ", after enactment"
       : bill.introduced && gift.last < bill.introduced ? ", before introduction" : "";
     add(slug, {
-      kind: "PAC", campaignAmount: gift.amount,
+      kind: "PAC", campaignAmount: gift.amount, latestGift: gift.last,
       text: nameOf(slug) + "’s affiliated PAC reported " + electionMoney(gift.amount) + " to " + member.name +
         "’s campaign in the " + fec.cycle + " cycle. Latest gift " + formatDay(gift.last) + timing + ".",
       sources: [link("FEC disbursements", source.href)],

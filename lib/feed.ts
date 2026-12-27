@@ -332,7 +332,7 @@ function priorRequests(item: FeedItem) {
   }
 }
 
-const billHeadlines: Record<string, string> = {
+export const billHeadlines: Record<string, string> = {
   hres1710: "House resolution would deny legal personhood to AI",
   hr11607: "Bill would let federal grant applicants request human review of AI decisions",
   hr11604: "House bill proposes retraining for workers displaced by AI or automation",
