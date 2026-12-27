@@ -1,3 +1,4 @@
+import { firmDisplayName } from "@/lib/firm-name";
 import records from "@/data/nonprofit-lobbying.json";
 import { firmSlug, isOutsideFirmFiling } from "@/lib/firms";
 import { snapshot } from "@/lib/snapshot";
@@ -27,6 +28,7 @@ export type NonprofitFiling = {
   clientName: string;
   registrantId: number;
   registrantName: string;
+  registrantLabel: string;
   amended: boolean;
   terminationDate: string | null;
   superseded: string[];
@@ -51,6 +53,7 @@ const filings: NonprofitFiling[] = records.filings.map((row) => {
   return {
     ...row,
     amountKind: row.amountKind as NonprofitFiling["amountKind"],
+    registrantLabel: row.amountKind === "income" ? firmDisplayName(name) : name,
     firmSlug: firm,
     firmPeriod: firm && indexedReports.has(row.uuid) ? row.periodId : null,
   };

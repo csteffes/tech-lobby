@@ -81,7 +81,7 @@ export function Supplement({ slug, filters, firm = false }: {
         {[...extra, ...thresholds].map((r) => (
           <li key={r.uuid}>
             <Link href={nonprofitHref(r.slug) + "#filing-" + r.uuid} className="text-primary hover:underline">
-              {quarterName(r.periodId)} · {firm ? nonprofitBySlug(r.slug)?.name : r.registrantName} · {filingValue(r)} →
+              {quarterName(r.periodId)} · {firm ? nonprofitBySlug(r.slug)?.name : r.registrantLabel} · {filingValue(r)} →
             </Link>
           </li>
         ))}

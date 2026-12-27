@@ -1,3 +1,4 @@
+import { registrantLabel } from "@/lib/firms";
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
@@ -344,7 +345,7 @@ async function BillContent({ params, searchParams }: Props) {
           <ul className="mt-2 divide-y text-xs">
             {held.map(({ filing, reason }) => (
               <li key={filing.uuid} className="py-2 leading-5">
-                <SourceLink href={filing.documentUrl}>{filing.clientName} · {filing.registrantName}</SourceLink>
+                <SourceLink href={filing.documentUrl}>{filing.clientName} · {registrantLabel(filing)}</SourceLink>
                 {" · "}{formatDay(filing.posted)} · {reason}
               </li>
             ))}

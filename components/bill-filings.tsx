@@ -1,5 +1,5 @@
 import { SourceLink } from "@/components/ui-bits";
-import { isOutsideFirmFiling } from "@/lib/firms";
+import { isOutsideFirmFiling, registrantLabel } from "@/lib/firms";
 import { periodLabel, type Filing } from "@/lib/snapshot";
 
 export function BillFilings({ filings }: { filings: Filing[] }) {
@@ -12,7 +12,7 @@ export function BillFilings({ filings }: { filings: Filing[] }) {
         {filings.map((f) => (
           <li key={f.uuid}>
             {periodLabel(f.periodId)} · {isOutsideFirmFiling(f) ? "Outside firm" : "In-house"} ·{" "}
-            <SourceLink href={f.documentUrl}>{f.registrantName}</SourceLink>
+            <SourceLink href={f.documentUrl}>{registrantLabel(f)}</SourceLink>
             {f.clientName !== f.registrantName && f.clientName !== f.companyName && <> · Filed for {f.clientName}</>}
           </li>
         ))}

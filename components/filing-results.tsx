@@ -32,7 +32,7 @@ export function FilingResults({
   periodLabels,
 }: {
   view: { scope: DirectoryScope; chamber: Chamber };
-  filings: (Filing & { billKeywords: string })[];
+  filings: (Filing & { billKeywords: string; registrantLabel: string })[];
   emptyLabel: string;
   hideCompanyLink?: boolean;
   periodLabels?: Record<string, string>;
@@ -54,6 +54,7 @@ export function FilingResults({
         filing.companyName,
         filing.clientName,
         filing.registrantName,
+        filing.registrantLabel,
         filing.excerpt,
         filing.agencies.join(" "),
       ]
@@ -132,7 +133,7 @@ export function FilingResults({
                     </p>
                   </div>
                 </div>
-                <p className="text-xs text-muted-foreground">{filing.registrantName} · {contacts(filing)}</p>
+                <p className="text-xs text-muted-foreground">{filing.registrantLabel} · {contacts(filing)}</p>
                 <ExcerptText
                   text={filing.excerpt}
                   className="text-sm leading-5 text-muted-foreground"
@@ -206,7 +207,7 @@ export function FilingResults({
                       />
                     </TableCell>
                     <TableCell className="align-top whitespace-normal text-muted-foreground">
-                      {filing.registrantName}
+                      {filing.registrantLabel}
                     </TableCell>
                     <TableCell className="align-top text-right whitespace-nowrap">
                       <div className="font-medium tabular-nums">{formatMoney(filing.amount)}</div>

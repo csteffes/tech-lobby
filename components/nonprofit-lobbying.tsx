@@ -47,7 +47,7 @@ function Issue({ activity, full = false }: { activity: Activity; full?: boolean 
 }
 
 function Report({ filing, expanded }: { filing: NonprofitFiling; expanded: boolean }) {
-  const { amountKind, registrantName, activities, documentUrl, firmSlug, periodId } = filing;
+  const { amountKind, registrantLabel, activities, documentUrl, firmSlug, periodId } = filing;
   // A single LD-2 can repeat the same description and contacts under multiple issue codes.
   const ai = activities.filter((issue) => issue.ai).filter((a, i, all) =>
     all.findIndex((b) => a.description === b.description && a.entities.join() === b.entities.join()) === i);
@@ -60,7 +60,7 @@ function Report({ filing, expanded }: { filing: NonprofitFiling; expanded: boole
         <span className="min-w-0 grow">
           <span className="font-semibold">{quarterName(periodId)}</span>
           {filing.amended && <span className="text-xs text-muted-foreground"> · Amended</span>}
-          <span className="block text-muted-foreground">{amountKind === "expenses" ? "In-house expenses" : registrantName}</span>
+          <span className="block text-muted-foreground">{amountKind === "expenses" ? "In-house expenses" : registrantLabel}</span>
         </span>
         <span className="max-w-[40%] shrink-0 text-right font-semibold tabular-nums">{filingValue(filing)}</span>
         <span aria-hidden="true" className="text-lg text-primary group-open/report:hidden">+</span>

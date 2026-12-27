@@ -6,6 +6,7 @@ import { mapView, networkFor } from "../lib/lobbying-map-view";
 import { getNetworkResearch } from "../lib/network-research";
 import { selectNetworkResearch } from "../lib/network-research-view";
 import { networkStories } from "../lib/network-stories";
+import { firmDisplayName } from "../lib/firm-name";
 import { snapshot } from "../lib/snapshot";
 
 const data = getLobbyingMap("2026-q3")!;
@@ -39,7 +40,7 @@ describe("reviewed Network highlights on Home", () => {
             const filing = filings.get(url)!;
             assert.equal(filing.periodId, data.periods[i].id);
             assert.equal(filing.clientName, client);
-            assert.equal(filing.registrantName, firm);
+            assert.equal(firmDisplayName(filing.registrantName), firm);
             assert.ok(!seen.has(url));
             seen.add(url);
           }

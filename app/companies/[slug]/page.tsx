@@ -483,8 +483,8 @@ async function CompanyContent({ params, searchParams }: PageProps) {
                 <p className="mt-1 text-sm text-muted-foreground">Firm income on disclosures mentioning AI. We exclude these fees from the sum when the client reports total expenses.</p>
                 <ul className="mt-3 divide-y border-y">
                   {firms.map((firm) => (
-                    <li key={firm.name} className="flex items-center justify-between gap-3 py-3 text-sm">
-                      <Link href={firmHref(firm.name, filters)} className="font-medium underline-offset-2 hover:underline">{firm.name}</Link>
+                    <li key={firm.registrantName} className="flex items-center justify-between gap-3 py-3 text-sm">
+                      <Link href={firmHref(firm.registrantName, filters)} className="font-medium underline-offset-2 hover:underline">{firm.name}</Link>
                       <span className="shrink-0 text-right tabular-nums">
                         {formatMoney(firm.amount)}
                         <span className="block text-xs text-muted-foreground">{firm.filingCount} {firm.filingCount === 1 ? "filing" : "filings"}</span>

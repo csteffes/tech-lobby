@@ -31,6 +31,10 @@ describe("activity feed", () => {
     }
   });
   it("separates outside firm income from all-issue expenses and cumulative campaign spending", () => {
+    const wolf = record("lda-ff1df268-82fc-463f-baba-ebb63c9fa59c");
+    assert.match(wolf.title, /^Wolf Strategies reports \$15,000 in lobbying expenses for /);
+    assert.equal(wolf.status, "Reported expenses");
+    assert.equal(wolf.detailLabel, undefined);
     const mercury = record("lda-62cac228-b504-4184-94fd-bffbb3e0cb0e");
     assert.match(mercury.title, /Mercury.*\$50,000.*income.*OpenAI/);
     assert.match(mercury.details.join(" "), /\$1,530,000.*across all issues.*Do not add/);

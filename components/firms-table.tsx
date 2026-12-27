@@ -8,7 +8,7 @@ import { withQuery } from "@/lib/query";
 import type { DirectoryParams } from "@/lib/directory";
 import type { FirmProfile } from "@/lib/firms";
 
-type FirmRow = Pick<FirmProfile, "name" | "slug" | "income" | "latestIncome" | "filingCount" | "clientCount"> & { clients: string[] };
+type FirmRow = Pick<FirmProfile, "name" | "registrantName" | "slug" | "income" | "latestIncome" | "filingCount" | "clientCount"> & { clients: string[] };
 
 export function FirmsTable({ firms, filters, end }: { firms: FirmRow[]; filters: DirectoryParams; end: string }) {
   const [query, setQuery] = useState("");
@@ -22,7 +22,8 @@ export function FirmsTable({ firms, filters, end }: { firms: FirmRow[]; filters:
   }).map((firm, index) => ({ ...firm, rank: index + 1 })), [firms, sortBy]);
   const needle = query.trim().toLowerCase();
   const rows = needle ? ranked.filter((firm) =>
-    firm.name.toLowerCase().includes(needle) || firm.clients.some((name) => name.toLowerCase().includes(needle))
+    firm.name.toLowerCase().includes(needle) || firm.registrantName.toLowerCase().includes(needle) ||
+    firm.clients.some((name) => name.toLowerCase().includes(needle))
   ) : ranked;
   const latest = sortBy === "latest";
 

@@ -30,7 +30,7 @@ function includes(hay: string, needle: string): boolean {
 }
 
 // The snapshot is static. Avoid rebuilding firm profiles from all filings on each keystroke.
-const firmNames = firmsForScope("all").map(({ name, slug }) => ({ name, slug }));
+const firmNames = firmsForScope("all").map(({ name, slug, registrantName }) => ({ name, slug, registrantName }));
 
 export function searchSite(query: string, limitPerType = 6): SearchGroup[] {
   const needle = query.trim().toLowerCase();
@@ -59,7 +59,7 @@ export function searchSite(query: string, limitPerType = 6): SearchGroup[] {
     }));
 
   const firms: SearchHit[] = firmNames
-    .filter((firm) => includes(`${firm.name} ${firm.slug}`, needle))
+    .filter((firm) => includes(`${firm.name} ${firm.registrantName} ${firm.slug}`, needle))
     .slice(0, limitPerType)
     .map((firm) => ({
       type: "firm",

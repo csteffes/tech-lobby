@@ -1,4 +1,4 @@
-import { firmWord } from "@/lib/firm-name";
+import { firmDisplayName } from "@/lib/firm-name";
 import { directoryPeriods, matchesChamber } from "@/lib/directory";
 import { firmSlug, isOutsideFirmFiling } from "@/lib/firms";
 import type { LobbyingMapData, MapCompany, MapFirm, MapLink } from "@/lib/lobbying-map-types";
@@ -61,10 +61,10 @@ const companyLabels: Record<string, string> = {
 
 function firmLabel(slug: string, name: string) {
   const label = firmLabels[slug] ?? name
-    .replace(/\s+(?:\(|DBA\b).*/, "")
-    .replace(/,?\s+(?:LLC|LLP|PLLC|INC|INCORPORATED|L\.L\.C|P\.A)\.?$/, "")
-    .replace(/^THE | (?:& )?(?:GOVERNMENT (?:AFFAIRS|RELATIONS)|PUBLIC (?:AFFAIRS|STRATEGIES)|STRATEGIES AND SOLUTIONS|STRATEGY GROUP)$/g, "")
-    .replace(/\b(?:LOBBYIT\.COM|[A-Z]{3,})\b/g, (word) => word === "AND" ? "&" : firmWord(word));
+    .replace(/\s+(?:\(|dba\b).*/, "")
+    .replace(/,?\s+(?:LLC|LLP|PLLC|PA|Inc|Incorporated|L\.L\.C|P\.A)\.?$/, "")
+    .replace(/^The | (?:& )?(?:Government (?:Affairs|Relations)|Public (?:Affairs|Strategies)|Strategies and Solutions|Strategy Group)$/g, "")
+    .replace(/ and /g, " & ");
   if (label.length <= 20) return label;
   return label.replace(/ (?:Strategies|Group|Advisors|Associates|Consulting|Partners|Solutions|International|& Company|& Associates|& Hollister|Cadwalader US)$/, "");
 }
@@ -146,10 +146,12 @@ export function getLobbyingMap(period = snapshot.latestPeriodId): LobbyingMapDat
         !matchesScope(filing.orgType, "tech-company") || !matchesChamber(filing, "congress") ||
         !isOutsideFirmFiling(filing)) continue;
 
-    const name = filing.registrantName.trim();
-    const firm = firmSlug(name);
+    const firm = firmSlug(filing.registrantName);
     const company = filing.companySlug;
-    if (!firms.has(firm)) firms.set(firm, { slug: firm, name, shortName: firmLabel(firm, name) });
+    if (!firms.has(firm)) {
+      const name = firmDisplayName(filing.registrantName);
+      firms.set(firm, { slug: firm, name, shortName: firmLabel(firm, name) });
+    }
     if (!companies.has(company)) {
       companies.set(company, {
         slug: company,

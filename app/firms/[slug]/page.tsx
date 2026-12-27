@@ -62,7 +62,7 @@ async function FirmContent({ params, searchParams }: Props) {
     );
   }
 
-  const filings = filingsForFirm(firm.name, scope, filters);
+  const filings = filingsForFirm(firm.registrantName, scope, filters);
   const contact = { congress: "Congress", house: "House", senate: "Senate", any: "All contacts" }[chamber];
   const clients = scope === "tech-association" ? "Tech trade groups" : scopeLabel(scope);
   const trend = periods.map((item) => ({

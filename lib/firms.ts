@@ -1,3 +1,4 @@
+import { firmDisplayName } from "@/lib/firm-name";
 import { filingBillSlugs } from "@/lib/filing-bills";
 import { companySlugForEntity, evidence, orgHref, orgName, type Objective } from "@/lib/evidence";
 import type { Filing, OrgType } from "@/lib/format";
@@ -32,6 +33,7 @@ export type FirmPeriod = {
 
 export type FirmProfile = {
   slug: string;
+  registrantName: string;
   name: string;
   income: number | null;
   latestIncome: number | null;
@@ -66,6 +68,15 @@ export function isOutsideFirmFiling(filing: Filing): boolean {
   const firm = key(filing.registrantName);
   if (!firm || firm === key(filing.clientName)) return false;
   return filing.selfFiled === false || filing.amountKind !== "expenses";
+}
+
+// A firm can also file for itself. Keep its label consistent in both roles
+// without applying the firm formatter to unrelated in-house registrants.
+const registeredFirms = new Set(snapshot.filings.filter(isOutsideFirmFiling).map(row => row.registrantName.trim()));
+
+export function registrantLabel(filing: Filing) {
+  const raw = filing.registrantName.trim();
+  return registeredFirms.has(raw) ? firmDisplayName(raw) : filing.registrantName;
 }
 
 type FirmWindow = Pick<DirectoryFilters, "period" | "window" | "chamber">;
@@ -171,7 +182,8 @@ export function firmsForScope(scope: DirectoryScope, selection: FirmWindow = fir
 
     firms.push({
       slug: firmSlug(name),
-      name,
+      registrantName: name,
+      name: firmDisplayName(name),
       income,
       latestIncome: byPeriod[latest]?.income ?? null,
       unreportedCount,
@@ -200,9 +212,9 @@ export function firmBySlug(slug: string, scope: DirectoryScope = "all", selectio
   return firmsForScope(scope, selection).find((firm) => firm.slug === slug);
 }
 
-export function filingsForFirm(name: string, scope: DirectoryScope = "all", selection: FirmWindow = firmFilters({})): Filing[] {
+export function filingsForFirm(registrantName: string, scope: DirectoryScope = "all", selection: FirmWindow = firmFilters({})): Filing[] {
   return firmFilings(scope, selection)
-    .filter((filing) => filing.registrantName.trim() === name)
+    .filter((filing) => filing.registrantName.trim() === registrantName)
     .sort((a, b) => (b.posted ?? "").localeCompare(a.posted ?? ""));
 }
 

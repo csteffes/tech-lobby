@@ -71,8 +71,10 @@ export function shareCard(section: string, slug: string): ShareCard | undefined 
 export function shareMetadata(card: ShareCard): Metadata {
   const { section, slug, title, description, headline, detail } = card;
   const path = `/${section}/${encodeURIComponent(slug)}`;
-  // Refresh cached cards for renamed companies without changing profile URLs.
-  const version = section === "companies" && Object.hasOwn(displayNames, slug) ? 3 : 2;
+  // Refresh cards with updated names without changing any profile URLs.
+  const renamed = section === "firms" || (section === "feed" && slug.startsWith("lda-")) ||
+    (section === "companies" && Object.hasOwn(displayNames, slug));
+  const version = renamed ? 3 : 2;
   const image = {
     url: `/share${path}.jpg?v=${version}`,
     type: "image/jpeg", width: 1200, height: 630,

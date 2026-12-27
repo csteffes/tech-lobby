@@ -1,3 +1,4 @@
+import { registrantLabel } from "@/lib/firms";
 import { coLeads, employeeSamples, endorsements, interests, publicKnowledge, relatedPositions } from "@/lib/bill-tie-sources";
 import { formatDay, legislatorById, type Bill, type Legislator } from "@/lib/congress";
 import { entities, executives, fec, superPacBySlug } from "@/lib/fec";
@@ -178,7 +179,7 @@ export function lobbyingRecord(bill: Bill, filings: Filing[]) {
     kind: "Lobbying",
     text: filings.length + (filings.length === 1 ? " report names " : " reports name ") + bill.label +
       " across " + count + (count === 1 ? " quarter." : " quarters.") + " No bill-specific dollar amount is reported.",
-    sources: filings.map(f => link(periodLabel(f.periodId) + " · " + f.registrantName, f.documentUrl)),
+    sources: filings.map(f => link(periodLabel(f.periodId) + " · " + registrantLabel(f), f.documentUrl)),
   };
   return { count, record };
 }

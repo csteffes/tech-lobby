@@ -1,3 +1,4 @@
+import { registrantLabel } from "@/lib/firms";
 import type { ComponentProps } from "react";
 import type { Filing } from "@/lib/format";
 import { billBySlug } from "@/lib/congress";
@@ -11,6 +12,7 @@ type Props = Omit<ComponentProps<typeof FilingResults>, "filings"> & { filings: 
 export function FilingSearch({ filings, ...props }: Props) {
   return <FilingResults {...props} filings={filings.map(filing => ({
     ...filing,
+    registrantLabel: registrantLabel(filing),
     billKeywords: filingBillSlugs(filing).map(slug => {
       const bill = billBySlug(slug);
       return [slug, bill?.label, bill?.title, bill?.officialTitle, ...(bill?.aliases ?? [])].join(" ");

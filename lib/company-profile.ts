@@ -1,3 +1,4 @@
+import { firmDisplayName } from "@/lib/firm-name";
 import { employeeSamples, interests } from "@/lib/bill-tie-sources";
 import { campaignCompanies, campaignRecipients } from "@/lib/campaign-ties";
 import { comparableGrowthPct } from "@/lib/comparability";
@@ -62,7 +63,7 @@ export function profileHistory(company: CompanyProfile, params: DirectoryParams)
   const filings = filingsForCompany(company.slug)
     .filter((filing) => selectedIds.has(filing.periodId) && matchesChamber(filing, chamber))
     .sort((a, b) => b.periodId.localeCompare(a.periodId) || (b.posted ?? "").localeCompare(a.posted ?? ""));
-  const firms = new Map<string, { name: string; amount: number | null; filingCount: number }>();
+  const firms = new Map<string, { name: string; registrantName: string; amount: number | null; filingCount: number }>();
   const contacts = new Set<string>();
   for (const f of filings) {
     if (f.lobbiedHouse) contacts.add("U.S. House");
@@ -70,7 +71,7 @@ export function profileHistory(company: CompanyProfile, params: DirectoryParams)
     for (const agency of f.agencies) contacts.add(agency);
     if (!isOutsideFirmFiling(f)) continue;
     const name = f.registrantName.trim() || "Unknown firm";
-    const firm = firms.get(name) ?? { name, amount: null, filingCount: 0 };
+    const firm = firms.get(name) ?? { name: firmDisplayName(name), registrantName: name, amount: null, filingCount: 0 };
     if (f.amountKind === "income" && f.amount != null) firm.amount = (firm.amount ?? 0) + f.amount;
     firm.filingCount++;
     firms.set(name, firm);

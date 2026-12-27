@@ -1,4 +1,5 @@
-import { firmWord } from "@/lib/firm-name";
+import { isOutsideFirmFiling } from "@/lib/firms";
+import { firmDisplayName } from "@/lib/firm-name";
 import {
   billBySlug, bills, billsRetrievedAt, legislatorById, legislators, registerDocs, votes, type Bill,
 } from "@/lib/congress";
@@ -118,32 +119,31 @@ function billContext(item: FeedItem, bill: Bill) {
   }
 }
 
-function firmName(raw: string) {
-  const name = raw.replace(/\s*\((?:FORMERLY|F\/K\/A|FKA)\b.*$/i, "").trim();
-  return name.replace(/\b(?:LOBBYIT\.COM|CO2EFFICIENT|[A-Z]{2,})\b/g, firmWord)
-    .replace(/\b(?:Of|And|For|The)\b(?= )/g, (w, i) => i ? w.toLowerCase() : w);
-}
-
 function lobbying(items: FeedItem[]) {
   const records = snapshot.filings.filter((f) => f.periodId === period && f.posted);
   const expenses = new Map<string, Filing[]>();
   for (const f of records) {
-    if (f.amountKind === "expenses") expenses.set(f.companySlug, [...(expenses.get(f.companySlug) ?? []), f]);
+    if (f.amountKind === "expenses" && !isOutsideFirmFiling(f)) {
+      expenses.set(f.companySlug, [...(expenses.get(f.companySlug) ?? []), f]);
+    }
   }
   for (const filing of records) {
     const { amount, amountKind, companySlug, documentUrl } = filing;
     const name = filing.companyName.replace(/\bOF\b/g, "of");
-    const own = amountKind === "expenses" || (amountKind === null &&
-      (filing.selfFiled ?? filing.registrantName === filing.clientName));
-    const firm = firmName(filing.registrantName);
+    // An outside firm can check the expenses box. Credit the actual registrant.
+    const own = !isOutsideFirmFiling(filing);
+    const firm = firmDisplayName(filing.registrantName).replace(/ \(formerly .*\)$/, "");
     const money = amount == null ? null : formatMoney(amount);
-    const title = own
-      ? money ? name + " reports " + money + " in lobbying expenses" : name + " files a lobbying disclosure"
-      : money ? firm + " reports " + money + " in lobbying income for work on behalf of " + name
-        : firm + " files a lobbying disclosure for " + name;
+    const reporter = own ? name : firm;
+    const behalf = own ? "" : (money && amountKind === "income" ? " for work on behalf of " : " for ") + name;
+    const title = money
+      ? reporter + " reports " + money + " in lobbying " + (amountKind === "expenses" ? "expenses" : "income") + behalf
+      : reporter + " files a lobbying disclosure" + behalf;
+    const status = own ? (money ? "In-house expenses" : "In-house report")
+      : !money ? "Outside firm" : amountKind === "expenses" ? "Reported expenses" : "Firm income";
     const item = create({
       id: "lda-" + filing.uuid, date: filing.posted!.slice(0, 10), kind: "lobbying", title, amount,
-      reference: quarter, status: money ? own ? "In-house expenses" : "Firm income" : own ? "In-house report" : "Outside firm",
+      reference: quarter, status,
       summary: money ? "The figure covers all issues in this filing, including AI." : "This filing mentions AI and gives no exact dollar amount.",
       source: { label: "LDA filing", url: documentUrl },
     });
@@ -153,7 +153,7 @@ function lobbying(items: FeedItem[]) {
     if (!own && clientReports.length) {
       item.detailLabel = name + "’s own " + (clientReports.length === 1 ? "report" : "reports");
       for (const r of clientReports) {
-        const filer = clientReports.length === 1 ? name : firmName(r.clientName);
+        const filer = clientReports.length === 1 ? name : firmDisplayName(r.clientName);
         item.details.push(filer + " reported " + formatMoney(r.amount!) + " in " + quarter + " lobbying expenses across all issues.");
         item.links.push({ label: filer + " filing", url: r.documentUrl });
       }

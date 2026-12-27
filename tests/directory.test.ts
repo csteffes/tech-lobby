@@ -121,7 +121,7 @@ describe("outside firm totals", () => {
     assert.equal(firms.reduce((sum, row) => sum + (row.income ?? 0), 0), expected.reduce((sum, row) => sum + (row.amount ?? 0), 0));
     const first = firms[0];
     assert.deepEqual(firmBySlug(first.slug, filters.scope, filters), first);
-    assert.equal(filingsForFirm(first.name, filters.scope, filters).length, first.filingCount);
+    assert.equal(filingsForFirm(first.registrantName, filters.scope, filters).length, first.filingCount);
   });
 
   it("keeps unreported amounts out of quarterly changes", () => {

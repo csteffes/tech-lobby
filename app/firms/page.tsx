@@ -75,8 +75,8 @@ async function FirmsContent({ searchParams }: Props) {
         key={`${period}-${scope}-${window}-${chamber}`}
         filters={filters}
         end={end}
-        firms={firms.map(({ name, slug, income, latestIncome, clientCount, filingCount, clients }) => ({
-          name, slug, income, latestIncome, clientCount, filingCount,
+        firms={firms.map(({ name, slug, registrantName, income, latestIncome, clientCount, filingCount, clients }) => ({
+          name, slug, registrantName, income, latestIncome, clientCount, filingCount,
           clients: [...clients].sort((a, b) => compareCompanyPriority(a.slug, b.slug)).map(client => client.name),
         }))}
       />

@@ -5,6 +5,7 @@ import { parse } from "opentype.js";
 import sharp from "sharp";
 import displayNames from "../data/company-display-names.json";
 import { bills, legislators } from "../lib/congress";
+import { firmsForScope } from "../lib/firms";
 import { researchCard } from "../lib/research-card";
 import { snapshot } from "../lib/snapshot";
 import { shareCard, shareMetadata } from "../lib/share-card";
@@ -41,6 +42,18 @@ test("every profile links to a distinct, page-specific preview and keeps its ide
   assert.equal(shareCard("unknown", "hr1"), undefined);
 });
 
+test("all firm names fit their preview and have glyphs for every letter", () => {
+  const load = (subset: string) => parse(Uint8Array.from(readFileSync(
+    "node_modules/@fontsource/archivo/files/archivo-" + subset + "-800-normal.woff",
+  )).buffer);
+  const font = load("latin");
+  const extended = load("latin-ext");
+  for (const { name } of firmsForScope("all")) {
+    assert.ok([...name].every(c => font.charToGlyphIndex(c) || extended.charToGlyphIndex(c)), name);
+    assert.equal(fitHeadline(font, name, false, extended).lines.join(" "), name);
+  }
+});
+
 test("company disclosures, matching bill titles and former or at-large members stay distinct", () => {
   const fedex = shareCard("companies", "fedex")!;
   assert.equal(fedex.headline, "FedEx");
@@ -68,7 +81,7 @@ test("every custom card type includes the site flag and wordmark", async () => {
     assert.ok(card, slug);
     const meta = shareMetadata(card);
     const [image] = meta.openGraph?.images as { url: string }[];
-    assert.equal(image.url, `/share/${section}/${slug}.jpg?v=2`);
+    assert.equal(image.url, `/share/${section}/${slug}.jpg?v=${section === "firms" ? 3 : 2}`);
     assert.deepEqual(meta.twitter?.images, meta.openGraph?.images);
     const bytes = await renderShareImage(card);
     const { width, height, format } = await sharp(bytes).metadata();
