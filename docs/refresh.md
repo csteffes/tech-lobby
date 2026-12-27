@@ -28,6 +28,21 @@ Set repository Actions secrets when registered credentials are available. No cre
 
 Raw filings and donor information belong in private storage. Keep `.cache` out of Git. GitHub caches public congressional documents, the LDA posting cursor and clean comparison dates. It does not retain a permanent raw archive. A durable private batch host can run the same command with persistent `SOURCE_CACHE`, `LDA_CACHE`, `CONGRESS_CACHE` and `FEC_CACHE` directories. Preserve the prior raw paths and release folders for a historical replay. Do not mix different retrieval dates while claiming an earlier vintage. A missing cache or a changed checksum can block an offline rebuild.
 
+### Private snapshots
+
+On a private host, set `PRIVATE_SOURCE_ARCHIVE` to a persistent directory with mode 0700. A live run that completes all seven groups without failures or holds then records a content-addressed snapshot and prints its index key. Only the runner's temporary working copy of public documents is pruned in GitHub Actions. No remote storage is configured by this repository.
+
+For a manual snapshot of a populated local cache, run the first command below. It records source blobs, checksums, release ID and Git revision. Reuse an existing index key to restore to an empty location in a fresh checkout at that revision. Use the original cutoff and access settings. Rerun the checks and compare the candidate ID with the archived release before relying on a replay. A saved index alone cannot prove that a cache matches the site. The example uses the December 27 inputs.
+
+```bash
+.cache/venv/bin/python scripts/source_archive.py .cache/private-inputs
+# In a new checkout with dependencies installed and no existing .cache directory
+python3.12 scripts/source_archive.py /absolute/path/to/private-inputs --restore INDEX_KEY --into .cache
+python3.12 scripts/refresh.py --as-of 2026-12-27 --offline --mode full
+```
+
+Keep the store, restored files and any copies off public CI, Git, and web servers. The snapshot contains original public filings, including raw FEC records. Keep the archive on an access-controlled volume with an appropriate retention policy.
+
 ## Checks and decisions
 
 A staged collection failure restores that collection, marks it stale and fails the workflow after independent verified work has been considered. The release manifest, underlying JSON checksums, Python and TypeScript tests, typecheck, lint, production build and HTTP/RSS checks must all succeed before pushing. For an uncomplicated change the bot publishes data only. A concurrent change to main aborts publication. A failed live check triggers a data-only revert if the bot still owns the head revision.

@@ -225,6 +225,10 @@ def run(args):
             validate(work, env)
             verify(data)
         candidate = archive(data)
+        private_store = os.getenv("PRIVATE_SOURCE_ARCHIVE")
+        if private_store and not args.offline and not failures and not held and set(groups) == set(GROUPS):
+            from source_archive import capture_release
+            print("Private input snapshot", capture_release(Path(private_store), result["id"]))
         summary = dict(plan=p, id=result["id"], previous=original.name, review=changes,
                        failures=failures, held=held, groups=groups, offline=args.offline)
         save(RUNS / "latest.json", summary)
