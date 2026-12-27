@@ -16,8 +16,9 @@ import tempfile
 import urllib.request
 import zipfile
 from contextlib import closing
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path, PurePosixPath
+from zoneinfo import ZoneInfo
 
 from lda_house import archive_name
 from lda_sources import HOUSE
@@ -29,9 +30,20 @@ BUCKET = "lobbied-sources"
 PREFIX = "lobbied/v1/"
 HEAD = PREFIX + "current"
 BLOBS = PREFIX + "blobs/"
+USAGE = PREFIX + "request-budget"
+EASTERN = ZoneInfo("America/New_York")
 CACHE = ROOT / ".cache"
 LIMIT = 9_000_000_000
 MAX_OBJECTS = 5_000
+MAX_PAGES = 6
+MAX_READS = MAX_OBJECTS + 5
+MAX_WRITES = 2_000
+ATTEMPTS = 3
+# Reserve worst-case requests over 32 UTC days, covering a billing month even
+# if a worker straddles a date boundary. Keep headroom for the dashboard, the
+# initial bucket listings, rejected runs and emergency read-only restores.
+CLASS_A_LIMIT = 800_000
+CLASS_B_LIMIT = 8_000_000
 BLOCK = 64 * 1024**2
 MAX_PIN = 192 * 1024**2
 MAX_INDEX = 16 * 1024**2
@@ -51,7 +63,8 @@ def client():
     return boto3.client("s3", endpoint_url=f"https://{account}.r2.cloudflarestorage.com",
                         aws_access_key_id=access, aws_secret_access_key=secret, region_name="auto",
                         config=Config(signature_version="s3v4", s3={"addressing_style": "path"},
-                                      retries={"total_max_attempts": 1}, connect_timeout=15, read_timeout=180,
+                                      retries={"mode": "standard", "total_max_attempts": ATTEMPTS},
+                                      connect_timeout=15, read_timeout=180,
                                       request_checksum_calculation="when_required",
                                       response_checksum_validation="when_required"))
 
@@ -111,7 +124,7 @@ class Store:
         self.reads = self.writes = 0
         self.objects = {}
         params = {}
-        for _ in range(6):
+        for _ in range(MAX_PAGES):
             page = api.list_objects_v2(Bucket=BUCKET, MaxKeys=1000, **params)
             for item in page.get("Contents", []):
                 self.objects[item["Key"]] = item["Size"]
@@ -125,9 +138,34 @@ class Store:
             raise ValueError("Bucket exceeds the storage or object budget")
         self.checked = set()
 
+    def reserve(self, *, upload, day):
+        """Charge before doing work, including failed or cancelled attempts."""
+        usage, etag = {}, None
+        if USAGE in self.objects:
+            raw, etag = self.get(USAGE, 4096)
+            rows = json.loads(raw)
+            if not etag or not isinstance(rows, dict) or not rows:
+                raise ValueError("Invalid R2 usage ledger")
+            for stamp, amounts in rows.items():
+                age = (day - date.fromisoformat(stamp)).days
+                if (age < 0 or not isinstance(amounts, list) or len(amounts) != 2
+                        or any(type(n) is not int or n < 0 for n in amounts)):
+                    raise ValueError("Invalid R2 usage reservation")
+                if age < 32:
+                    usage[stamp] = amounts
+        # The listing costs at most MAX_PAGES. A sync includes its ledger
+        # write in the write limit. Read jobs only write the reservation.
+        today = usage.setdefault(day.isoformat(), [0, 0])
+        today[0] += ATTEMPTS * (MAX_PAGES + (MAX_WRITES if upload else 1))
+        today[1] += ATTEMPTS * MAX_READS
+        if (sum(a for a, _ in usage.values()) > CLASS_A_LIMIT
+                or sum(b for _, b in usage.values()) > CLASS_B_LIMIT):
+            raise ValueError("R2 request budget reached")
+        self.put(USAGE, json.dumps(usage, sort_keys=True).encode(), etag)
+
     def get(self, key, limit):
         self.reads += 1
-        if self.reads > MAX_OBJECTS + 5 or not 0 < self.objects[key] <= limit:
+        if self.reads > MAX_READS or not 0 < self.objects[key] <= limit:
             raise ValueError("Read limit exceeded")
         obj = self.api.get_object(Bucket=BUCKET, Key=key)
         with closing(obj["Body"]) as body:
@@ -139,7 +177,7 @@ class Store:
     def put(self, key, raw, etag=None):
         self.writes += 1
         size = self.size + len(raw) - self.objects.get(key, 0)
-        if (self.writes > MAX_OBJECTS or size > LIMIT or
+        if (self.writes > MAX_WRITES or size > LIMIT or
                 (key not in self.objects and len(self.objects) >= MAX_OBJECTS)):
             raise ValueError("Upload exceeds the private storage budget")
         self.api.put_object(Bucket=BUCKET, Key=key, Body=raw, StorageClass="STANDARD",
@@ -167,18 +205,25 @@ class Store:
             self.checked.add(sha)
         return sha
 
-    def current(self):
+    def current(self, *, pins_only=False):
         if HEAD not in self.objects:
             return {"pins": [], "snapshot": None}, None, None
         raw, etag = self.get(HEAD, 64)
         sha = raw.decode("ascii")
         if not SHA.fullmatch(sha) or not etag:
             raise ValueError("Invalid archive pointer")
+        return self.index(sha, pins_only=pins_only), sha, etag
+
+    def index(self, sha, *, pins_only=False):
+        if not SHA.fullmatch(sha):
+            raise ValueError("Invalid private index digest")
         index = json.loads(self.get(BLOBS + sha, MAX_INDEX)[0])
-        references = index["pins"] + (index["snapshot"] or {"blocks": []})["blocks"]
+        references = list(index["pins"])
+        if not pins_only and index["snapshot"]:
+            references.extend(index["snapshot"]["blocks"])
         if any(not SHA.fullmatch(s) or BLOBS + s not in self.objects for s in references):
             raise ValueError("Incomplete active archive")
-        return index, sha, etag
+        return index
 
     def clean(self, index, sha, keep):
         # Collect only orphan objects from this namespace, before starting a
@@ -191,18 +236,20 @@ class Store:
         for key in list(self.objects):
             if key.startswith(BLOBS) and SHA.fullmatch(key[len(BLOBS):]) and key[len(BLOBS):] not in protected:
                 self.writes += 1
-                if self.writes > MAX_OBJECTS:
+                if self.writes > MAX_WRITES:
                     raise ValueError("Archive cleanup limit reached")
                 self.api.delete_object(Bucket=BUCKET, Key=key)
                 self.size -= self.objects.pop(key)
 
 
-def restore_lda(store, pins, folder):
+def restore_lda(store, pins, folder, *, available=None):
     if folder.is_symlink():
         raise ValueError("Unexpected cache link")
     missing = {n for n in pins if not (folder / n).exists() and not (folder / n).is_symlink()}
     restored = 0
-    for name in sorted(missing - (house_files() if missing else set())):
+    if missing and available is None:
+        available = house_files()
+    for name in sorted(missing - (available or set())):
         key = BLOBS + pins[name][0]
         if key not in store.objects:
             continue  # The ordinary collector will still attempt live reconciliation.
@@ -264,7 +311,10 @@ def capture(store, cache, release, scope, pinned):
     return dict(release=release, scope=scope, files=files, blocks=blocks, bytes=total)
 
 
-def sync(store, pins, folder, cache, release, scope=None):
+def sync(store, pins, folder, cache, release, scope=None, *, stage_for=None):
+    """Stage hosted full snapshots. Only a clean runner may promote them."""
+    if stage_for is not None and scope != "all-groups":
+        raise ValueError("Only complete runs can be staged")
     current, sha, etag = store.current()
     store.clean(current, sha, [pin[0] for pin in pins.values()])
     pinned = {}
@@ -285,20 +335,23 @@ def sync(store, pins, folder, cache, release, scope=None):
         print(f"Partial LD-2 backup ({len(pinned)}/{len(pins)}). Previous index retained.")
         return False
     snapshot = capture(store, cache, release, scope, pinned) if scope else current["snapshot"]
+    if stage_for is not None:
+        snapshot.update(asOf=stage_for.isoformat(), parent=sha)
     index = dict(pins=sorted(pinned.values()), release=release, snapshot=snapshot)
     raw = json.dumps(index, separators=(",", ":"), sort_keys=True).encode()
     if len(raw) > MAX_INDEX:
         raise ValueError("Snapshot index exceeds the size limit")
     new = store.blob(raw)
-    if new != sha:
+    if stage_for is None and new != sha:
         store.put(HEAD, new.encode(), etag)
     print(f"Verified {len(pins)} LD-2 archives. Input collection: {scope or 'unchanged'}. "
           f"Bucket bytes: {store.size}. Writes: {store.writes}.")
-    return True
+    return new
 
 
-def restore(store, dest):
-    snapshot = store.current()[0]["snapshot"]
+def restore(store, dest, *, snapshot=None):
+    if snapshot is None:
+        snapshot = store.current()[0]["snapshot"]
     if not snapshot or dest.exists() or dest.is_symlink():
         raise ValueError("Restore requires an all-family snapshot and a new directory")
     if len(snapshot["files"]) > MAX_FILES or len(snapshot["blocks"]) > MAX_OBJECTS:
@@ -342,6 +395,66 @@ def restore(store, dest):
     return snapshot["release"], snapshot["scope"]
 
 
+def verify_remote(store, pins, release, *, pins_only=False, promote=None):
+    """Prove a cold restore against the checked-out release without using local caches."""
+    index, active, etag = store.current(pins_only=pins_only)
+    if promote is not None:
+        index = store.index(promote)
+        snapshot = index["snapshot"]
+        if (pins_only or not snapshot or snapshot["scope"] != "all-groups" or
+                (active != promote and snapshot["parent"] != active)):
+            raise ValueError("Stale or incomplete archive candidate")
+        date.fromisoformat(snapshot["asOf"])
+    if (not re.fullmatch("[0-9a-f]{20}", release) or index.get("release") != release or
+            sorted(index["pins"]) != sorted(sha for sha, _ in pins.values())):
+        raise ValueError("Archive pins differ from the checked-out release")
+    # Check the original seven quarters and every subsequent published period.
+    if any(archive_name(shift("2025-q1", n)) not in pins for n in range(7)):
+        raise ValueError("Missing historical LD-2 pin")
+    summary = dict(release=release, scope="pins-only", pins=len(pins))
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        lda = root / "cache" / "lda"
+        if pins_only:
+            if restore_lda(store, pins, lda, available=set()) != len(pins):
+                raise ValueError("Incomplete LD-2 restore")
+        else:
+            snapshot = index["snapshot"]
+            if (not snapshot or snapshot["release"] != release or
+                    snapshot["scope"] not in ("all-groups", "local-bootstrap")):
+                raise ValueError("No matching all-family snapshot for this release")
+            families = {PurePosixPath(f[0]).parts[0] for f in snapshot["files"]}
+            if families != set(PATTERNS) or not set(index["pins"]) <= set(snapshot["blocks"]):
+                raise ValueError("Incomplete source families or missing archive blocks")
+            restore(store, root / "cache", snapshot=snapshot)
+            for name, pin in pins.items():
+                verify_zip(lda / name, pin)
+            summary.update(scope=snapshot["scope"], families=len(families), files=len(snapshot["files"]),
+                           bytes=snapshot["bytes"])
+        summary["pinBytes"] = sum((lda / name).stat().st_size for name in pins)
+        # Exercise the live recovery path in another empty directory. Simulate
+        # the missing Q2 manifest entry even if the House has since restored it.
+        q2 = archive_name("2025-q2")
+        probe = root / "cold"
+        count = restore_lda(store, pins, probe, available=set(pins) - {q2})
+        if count != 1 or not (probe / q2).is_file():
+            raise ValueError("Cold LD-2 recovery failed")
+        summary.update(coldQ2=count, coldQ2Bytes=(probe / q2).stat().st_size)
+    if promote is not None:
+        if active != promote:
+            store.put(HEAD, promote.encode(), etag)
+        if store.get(HEAD, 64)[0] != promote.encode():
+            raise ValueError("Archive promotion failed")
+        summary["promoted"] = True
+    return summary
+
+
+def needs_snapshot(index, day):
+    """A completed data refresh is distinct from a verified R2 backup."""
+    captured = (index.get("snapshot") or {}).get("asOf", "")
+    return day.day >= 2 and captured[:7] != day.isoformat()[:7]
+
+
 def full_run(summary, release):
     return bool(summary and summary.get("id") == release and set(summary["groups"]) == set(GROUPS)
                 and not summary["offline"] and not summary["failures"] and not summary["held"])
@@ -349,30 +462,54 @@ def full_run(summary, release):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("restore-lda", "sync", "restore"))
+    parser.add_argument("action", choices=("restore-lda", "sync", "restore", "verify"))
     parser.add_argument("--bootstrap", action="store_true")
+    parser.add_argument("--pins-only", action="store_true", help="Verify the current House pins independently")
+    parser.add_argument("--promote", help="Move the active pointer only after verifying a staged full snapshot")
     parser.add_argument("--into", type=Path)
     args = parser.parse_args()
-    if (args.action == "restore") != bool(args.into) or (args.bootstrap and args.action != "sync"):
-        parser.error("Use restore --into NEW_DIRECTORY, restore-lda, sync, or sync --bootstrap")
+    if ((args.action == "restore") != bool(args.into) or (args.bootstrap and args.action != "sync")
+            or (args.pins_only and args.action != "verify")
+            or (args.promote is not None and (args.action != "verify" or args.pins_only))):
+        parser.error("Use restore --into NEW_DIRECTORY, restore-lda, sync [--bootstrap], or verify [--pins-only | --promote SHA]")
     api = client()
+    hosted = os.environ.get("GITHUB_ACTIONS") == "true"
     if api is None:
+        if args.action == "verify" or hosted:
+            raise ValueError("R2 configuration required for this operation")
         print("R2 not configured. Private storage skipped.")
         return
     store = Store(api)
+    if args.action == "sync" or (hosted and args.action in ("restore-lda", "verify")):
+        store.reserve(upload=args.action == "sync" or args.promote is not None, day=datetime.now(timezone.utc).date())
     if args.action == "restore":
         release, scope = restore(store, args.into)
         print(f"Restored raw inputs for {release} ({scope}).")
         return
     release = verify(DATA)
     pins = published_pins(read(DATA / "lda-coverage.json"))
+    if args.action == "verify":
+        print(json.dumps(verify_remote(store, pins, release, pins_only=args.pins_only, promote=args.promote),
+                         sort_keys=True))
+        return
     folder = Path(os.getenv("LDA_CACHE", CACHE / "lda"))
     if args.action == "restore-lda":
         print("Restored verified LD-2 archives:", restore_lda(store, pins, folder))
+        if hosted and os.getenv("GITHUB_OUTPUT") and needs_snapshot(store.current()[0], datetime.now(EASTERN).date()):
+            with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+                print("due=true", file=out)
     else:
-        scope = "local-bootstrap" if args.bootstrap else (
-            "all-groups" if full_run(read(CACHE / "refresh/latest.json"), release) else None)
-        sync(store, pins, folder, CACHE, release, scope)
+        report = read(CACHE / "refresh/latest.json")
+        scope = "local-bootstrap" if args.bootstrap else ("all-groups" if full_run(report, release) else None)
+        staged = hosted and scope == "all-groups"
+        stage_for = date.fromisoformat(report["plan"]["asOf"]) if staged else None
+        result = sync(store, pins, folder, CACHE, release, scope, stage_for=stage_for)
+        if not result:
+            raise ValueError("Incomplete LD-2 backup")
+        if staged:
+            with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+                print(f"snapshot={release}", file=out)
+                print(f"candidate={result}", file=out)
 
 
 if __name__ == "__main__":
@@ -380,4 +517,7 @@ if __name__ == "__main__":
         main()
     except Exception as err:
         # Omit SDK exception text, request signatures, endpoints and environment values.
-        raise SystemExit(f"Private archive operation failed ({type(err).__name__}). Check access, integrity and limits.") from None
+        detail = type(err).__name__
+        if isinstance(err, ValueError) and str(err) == "R2 request budget reached":
+            detail = "R2 request budget reached"
+        raise SystemExit(f"Private archive operation failed ({detail}). Check access, integrity and limits.") from None

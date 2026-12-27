@@ -243,7 +243,17 @@ def refresh(path, key, offline=False):
         validate(previous)
         print("Retained state bill snapshot checked", previous["checkedAt"], "(offline)" if offline else "(no API key)")
         return
-    snapshot = collect(key, today(), USAGE.parent / "screened")
+    day = today()
+    # A full archive run may follow an earlier, successful national import.
+    # Don't spend the last requests on a repeat scan that cannot finish.
+    stamp = day.isoformat()
+    if (previous and previous.get("mode") == "api" and previous.get("checkedAt") == stamp
+            and day == datetime.now(timezone.utc).date()
+            and read(USAGE, {}).get(stamp, 0) + len(previous["sessions"]) > DAILY_LIMIT):
+        validate(previous)
+        print("LegiScan: reused a verified national scan from", stamp, "within the daily request limit")
+        return
+    snapshot = collect(key, day, USAGE.parent / "screened")
     validate(snapshot, previous)
     if key in json.dumps(snapshot):
         raise ValueError("Unexpected credential in LegiScan output")

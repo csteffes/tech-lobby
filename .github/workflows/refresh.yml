@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: Refresh frequency
+        description: Refresh frequency or private recovery test
         type: choice
-        options: [daily, full, pulse]
+        options: [daily, full, pulse, verify-pins, verify-snapshot]
         default: daily
       rehearsal:
         description: Validate without publishing
@@ -24,9 +24,12 @@ permissions:
 
 jobs:
   refresh:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && !startsWith(inputs.mode, 'verify-')
     runs-on: ubuntu-latest
     timeout-minutes: 300
+    outputs:
+      snapshot: ${{ steps.backup.outputs.snapshot }}
+      candidate: ${{ steps.backup.outputs.candidate }}
     env:
       NEXT_TELEMETRY_DISABLED: "1"
       NODE_OPTIONS: "--max-old-space-size=6144"
@@ -118,6 +121,7 @@ jobs:
         id: stage
         if: steps.plan.outputs.work == 'true'
         env:
+          SNAPSHOT_DUE: ${{ steps.restore.outputs.due }}
           LEGISCAN_API_KEY: ${{ secrets.LEGISCAN_API_KEY }}
           LDA_API_KEY: ${{ secrets.LDA_API_KEY }}
           FEC_API_KEY: ${{ secrets.FEC_API_KEY }}
@@ -126,6 +130,10 @@ jobs:
           REGULATIONS_API_KEY: ${{ secrets.REGULATIONS_API_KEY }}
         run: |
           result=0
+          if test "$MODE" = daily && test "$SNAPSHOT_DUE" = true && test "$REHEARSAL" = false; then
+            echo "No verified R2 snapshot this month. Collecting the full set of inputs."
+            MODE=full
+          fi
           python -B scripts/refresh.py --mode "$MODE" --apply || result=$?
           test -f .cache/refresh/latest.json
           test "$result" = 0 || test "$result" = 2
@@ -167,15 +175,21 @@ jobs:
             .cache/refresh/closes.json
             .cache/lda/posting-watermark.json
           key: filings-v1-${{ github.run_id }}-${{ github.run_attempt }}
-      - name: Preserve verified archives before publication
+      - name: Publish routine facts or open a review branch
+        if: steps.plan.outputs.work == 'true'
+        run: python scripts/publish_refresh.py
+      - name: Preserve verified archives for the published release
         if: steps.plan.outputs.work == 'true' && env.REHEARSAL == 'false'
         id: backup
         continue-on-error: true
         env: *private-archive
-        run: python -B scripts/cloud_archive.py sync
-      - name: Publish routine facts or open a review branch
-        if: steps.plan.outputs.work == 'true'
-        run: python scripts/publish_refresh.py
+        run: |
+          if ! jq -e '.review | length == 0' .cache/refresh/latest.json >/dev/null; then
+            echo "The review branch is not a published release. Keeping the previous archive."
+            exit 0
+          fi
+          test "$(git rev-parse HEAD)" = "$(git ls-remote origin refs/heads/main | cut -f1)"
+          python -B scripts/cloud_archive.py sync
       - name: Report private storage errors
         if: steps.restore.outcome == 'failure' || steps.backup.outcome == 'failure'
         run: |
@@ -186,3 +200,45 @@ jobs:
         run: |
           echo "::error::At least one collection failed and retained its last checked records."
           exit 1
+
+  verify-archive:
+    needs: refresh
+    if: >-
+      !cancelled() && github.ref == 'refs/heads/main' &&
+      (inputs.mode == 'verify-pins' || inputs.mode == 'verify-snapshot' ||
+      needs.refresh.outputs.snapshot != '')
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Check recovery target
+        env:
+          EXPECTED: ${{ needs.refresh.outputs.snapshot }}
+        run: |
+          if test -n "$EXPECTED"; then
+            test "$EXPECTED" = "$(jq -r '.id' data/release.json)"
+          fi
+          pip install -r scripts/requirements.txt
+      - name: Restore and verify on a runner without source caches
+        env:
+          MODE: ${{ inputs.mode }}
+          CANDIDATE: ${{ needs.refresh.outputs.candidate }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: |
+          flags=()
+          case "$MODE" in
+            verify-pins) flags+=(--pins-only) ;;
+            verify-snapshot) ;;
+            *) flags+=(--promote "${CANDIDATE:?Missing full archive candidate}") ;;
+          esac
+          python -B scripts/cloud_archive.py verify "${flags[@]}"

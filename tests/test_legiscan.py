@@ -102,6 +102,30 @@ class StateBillTests(unittest.TestCase):
             ls.reserve(path, "2026-06-01")
             self.assertEqual(ls.read(path), {"2026-06-01": 1})
 
+    @patch.object(ls, "request", side_effect=api)
+    def test_archive_retry_reuses_only_a_valid_same_day_national_scan(self, request):
+        day = date(2026, 6, 1)
+        snapshot = ls.collect("placeholder", day)
+        with tempfile.TemporaryDirectory() as directory, patch.object(ls, "today", return_value=day), \
+                patch.object(ls, "datetime") as clock, patch.object(ls, "collect", return_value=snapshot) as collect, \
+                patch.object(ls, "USAGE", Path(directory) / "usage.json"):
+            clock.now.return_value.date.return_value = day
+            path = Path(directory) / "states.json"
+            ls.save(path, snapshot)
+            ls.save(ls.USAGE, {day.isoformat(): ls.DAILY_LIMIT - 1})
+            ls.refresh(path, "placeholder")
+            collect.assert_not_called()
+            self.assertEqual(ls.read(path), snapshot)
+            ls.save(path, {**snapshot, "records": []})
+            with self.assertRaises(ValueError):
+                ls.refresh(path, "placeholder")
+            ls.save(path, {**snapshot, "checkedAt": "2026-05-31"})
+            ls.refresh(path, "placeholder")
+            collect.assert_called_once()
+            ls.save(ls.USAGE, {day.isoformat(): 0})
+            ls.refresh(path, "placeholder")
+            self.assertEqual(collect.call_count, 2)
+
     def test_rejected_requests_consume_quota_without_persisting_credentials(self):
         token = "EXAMPLE_DO_NOT_CACHE"
         with tempfile.TemporaryDirectory() as directory, patch.object(ls.time, "sleep"), \
