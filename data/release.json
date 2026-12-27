@@ -1,18 +1,18 @@
 {
  "schema": 1,
- "id": "7729bffc7f21fa1dfc9d",
- "previous": "e76f11fdea6a6e058433",
- "assembledAt": "2026-12-27T21:52:31+00:00",
+ "id": "15ad9b9ba36098839af6",
+ "previous": "7729bffc7f21fa1dfc9d",
+ "assembledAt": "2026-12-27T22:10:28+00:00",
  "through": "2026-q3",
  "files": {
   "bill-catalog.json": "ced988e73369409e35b19e1bb73ddc0fcf24309b93df6fd9bef643d9d671ec38",
-  "bill-text-sources.json": "9cc288bf921012c83d3734b6ed6d1e12445c2b2c44702263d3deb442648dbc58",
+  "bill-text-sources.json": "c69b12b2a549196fd01c697b75b711571ebde84f53d169bf1e1c6417ac22a586",
   "bills.json": "b8d86876a3407742a295ff54e26b5e1ed37f7f3cfd902babf0b41eebba5b1d89",
-  "committee-meetings.json": "6174a984b176d4a07255358cd8a988a2fc51e662e6c720dfaaaae0de56483f0e",
+  "committee-meetings.json": "7a6de62209390e7b550b86ee0ded5bb316133a890027d96f8d06c35a63a97795",
   "company-display-names.json": "294f77c7300b661f18fdf683b08fb477e264ec8298e3062efc6ceeae37e3f66e",
   "company-logos.json": "b4d06d2d4bc9bef23ea6b0418bd6302b4f18227b110005dfc704650bbaf40f66",
   "congress-review.json": "a33f7b0188a73ec694dbd4ccfe6fdbaff13da54944fb53d86bc41872b1735360",
-  "congress-sources.json": "9641670d2f6567fb462e1dce81ef681c94df3439b7f8fa74447262ce795aae52",
+  "congress-sources.json": "3099b73a74398d049f98e099de368d46abf5d6c6cf1885297ff6def533189df5",
   "entities.json": "9f4f6346885b0e18dbf38208f291b83b0a69f1fb440d1f878135443ba44be593",
   "evidence/action-plan.json": "ca0c1f830b01ea06488f205d656ec4bcb0aab604e3db184054c4507d41ebbc3f",
   "evidence/chips.json": "6a9145d5794583c87c15550931791d534d4b2696d1ce9360c95657e80afbbc14",
@@ -50,7 +50,7 @@
   "quote-report.json": "0a0b306c14a0e0cd367344aef4cb7f6b7a0556c8c6f76fa72e4402c6cdc18af5",
   "register-review.json": "ed7a88f70dbfc37a4ca3a91da6d7dc8d97ffd6665fd24669691cb69ba27250c5",
   "snapshot.json": "aeafb8fbf268ec276e282ab3cfac0f97236a1db71eb364e7103e8f2e7d3d79ae",
-  "state-bills.json": "6cb67e212bb699884617ef134f0dfc8fcbcf8c6fea1b8c9e151b4d1cb38d2091",
+  "state-bills.json": "7ed2b80f08f02756d5b20245da365808c64e4aa9980e7fa7530d020323df60a0",
   "tax-returns.json": "a2141d22bfcc6820502d613e241d6e65eff1ffec6a56ad439157dc59f95a2b5b",
   "versions.json": "5e60b3d9c0696c2e594c9d6477df6161932f23f44e478733370c207ac8a44467",
   "votes.json": "e3130eedb1a12f3cde2925ecead3060cb9cd5d0206e4b10607fb0121916a0a8a"
@@ -125,7 +125,8 @@
    "status": "checked"
   },
   "states": {
-   "status": "pending first import"
+   "success": "2026-12-27",
+   "status": "checked"
   }
  },
  "sources": [
@@ -182,14 +183,14 @@
    "group": "states",
    "name": "LegiScan",
    "checked": "2026-12-27",
-   "count": 11,
-   "unit": "selected bills in 8 states"
+   "count": 1226,
+   "unit": "matches · 51 jurisdictions screened"
   },
   {
    "group": "hearings",
    "name": "Committee meetings",
    "checked": "2026-12-27",
-   "count": 4,
+   "count": 27,
    "unit": "backfill entries"
   },
   {
