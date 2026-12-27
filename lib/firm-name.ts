@@ -28,6 +28,10 @@ export function firmWord(word: string) {
 
 // Keep punctuation and word breaks specific to the individual registrant.
 const exceptions = new Map([
+  // Public names only. Search, matching and links retain the registered names.
+  ["PRASAM", "The Potomac Advocates"],
+  ["EJK, LLC", "EJK Strategies"],
+  ["PACE, LLP", "PACE Government Affairs"],
   ["ALPINE GROUP PARTNERS, LLC.", "Alpine Group Partners, LLC"],
   ["BROOKS CONSULTING GROUP. LLC", "Brooks Consulting Group, LLC"],
   ["CARPI & CLAY, INC", "Carpi & Clay, Inc."],
