@@ -12,20 +12,20 @@
    "due": "2027-03-28"
   }
  },
- "id": "f73b431b766ba2d266aa",
- "previous": "9738cebc47e4f3ec0c0e",
- "assembledAt": "2026-12-28T05:33:22+00:00",
+ "id": "43d2f42a6ff654b9bf1e",
+ "previous": "f73b431b766ba2d266aa",
+ "assembledAt": "2026-12-28T21:02:25+00:00",
  "through": "2026-q3",
  "files": {
-  "bill-catalog.json": "18ebcf308ea05f40809eaa1c0525348f0b5fcfe335c52a162011ab326e9dc98a",
-  "bill-text-sources.json": "dac5adadb6a6f5f68540387f673c9b47b9aeaf9e12279620f33174000125b9d3",
+  "bill-catalog.json": "d3c2effc90c2118a42c6b23875e1b433eb5949b5de30c20142099bdda427429a",
+  "bill-text-sources.json": "015b992b1f2b52d21e84fe7d37f2359828d615701795b86161c697341811f5df",
   "bills.json": "1dca619f7cd2be9cdd4229a1b526eaa555849162b351983b9ee4dacf59b2a54b",
   "committee-meetings.json": "097a0b91ba5cde8770948bfbcb0c815f4a8da835b001ba63168cb4c1432771be",
   "committee-witnesses.json": "62f9ae43ca382d801452a33bda2b60acf5a81863af615deea287a5dc0cdcb1e3",
   "company-display-names.json": "294f77c7300b661f18fdf683b08fb477e264ec8298e3062efc6ceeae37e3f66e",
   "company-logos.json": "b4d06d2d4bc9bef23ea6b0418bd6302b4f18227b110005dfc704650bbaf40f66",
   "congress-review.json": "a33f7b0188a73ec694dbd4ccfe6fdbaff13da54944fb53d86bc41872b1735360",
-  "congress-sources.json": "ab06f2115e435b302a7b2a3e09d1a654e401cd9079d9def2bc2f20f89739382c",
+  "congress-sources.json": "74956e65fea505c412fb047f2b25a70794d209aebb7af92a1a3d51d9ca19d814",
   "entities.json": "9f4f6346885b0e18dbf38208f291b83b0a69f1fb440d1f878135443ba44be593",
   "evidence/action-plan.json": "ca0c1f830b01ea06488f205d656ec4bcb0aab604e3db184054c4507d41ebbc3f",
   "evidence/chips.json": "6a9145d5794583c87c15550931791d534d4b2696d1ce9360c95657e80afbbc14",
@@ -37,11 +37,11 @@
   "evidence-rejected.json": "a5bfce73a2ccd4e78586a63f2026862b9cd2e211922ade76e89831e4bb1f483e",
   "evidence.json": "878cfc788692828d9be17101e0750e93981e8dacce0e19eb7baad89635334292",
   "executives.json": "17090564b477fe3b4c96205421a59f37fe9a10a185466a74f76fe227011de00a",
-  "fec-coverage.json": "ad7ed7326494a23ec08c76e2cf0f6d27546097a90b0e728fb2c3aa0d4901a226",
+  "fec-coverage.json": "57db6dbf0505461b2df11981170191abf95c0da72e5effc515d26fa3a4ad4195",
   "fec-cycles.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
   "fec-discovery.json": "4cfcb2c70bd89de3f4807d55b5ef27bfe05a95715a6cff22986401295f7efc3c",
   "fec-sources.json": "eef73314d96e4b52c7a9af6e86ee15dfa7e84e4974d7ae4e6d6c20a8ec524c35",
-  "fec.json": "59bf1d8d5439c1df0f97a51660edfa62a8675f8e89ef2be211400ee12ac1a5dd",
+  "fec.json": "50668a67206a1c0a01a9229239b89f4be56882115f9a25742b75ae1fe6eb0a10",
   "federal-register.json": "5bb17459e370e194aeb927018b3d309a6a669ff9cfae94102ded3011c73950a5",
   "filing-measures.json": "8c59d24aac3c68c919776eccf82c4ed830cfd3edb7973e2a1e6f8f5df57a0401",
   "financial-network.json": "63f4c57bd59afe6a856c2b1062884b6c84bd2797d6f155cbdd6291382686358b",
@@ -49,18 +49,18 @@
   "held-bill-references.json": "e5c2e69357283ce474a7a77978240926460bdeac9bbec5c9a5f9e8556a21a85b",
   "issues.json": "8abbb51f719cd3ab1e2abd473169d60f5d4078337fe7d168e89db14838caae96",
   "ld203.json": "b957a6e72d6947b72e300ab33d30099fce8e3581ddee3aa4263e40a88370dfeb",
-  "lda-coverage.json": "c5ddaac456596046e17eb3bb1d48f89f0502ba417d2c72dfcc8730f87c8885c6",
+  "lda-coverage.json": "3f100850aa06b9a551cebac6c9c938ab05c7f8447ea7fedada6ff37dcb2df3c9",
   "lda-registrations.json": "fa7adfe372c58af662349ee8ca13164f47a3a98c4284b255e6f314837cd87d14",
   "lda-related.json": "adc178e0f85783500fba3c2c97010d7e60180e498fdf13229640d720f5dc1f61",
   "lda-retired-profiles.json": "00e8ed9e2515b49c17cae04f72d5f8da56353f250eed131136cf3ecab247ff85",
-  "legislators.json": "bcd1e432fbad414471fbe543b4752b9e44f30d9cad83d74fe0d115a014af3a3f",
+  "legislators.json": "a184f94efef2bc1fb9c8f08fe34fd4672276b6c30ed79bafd50f91d40aa1c2df",
   "migrations.json": "259842886a45eaadc95bcefd2679bb4c5de034d1ccbc2bdf84b0ff70e416b52c",
   "network-evidence.json": "fe600b741f8a17a5d20ce75db521cc3fe094f8dca8b5eb60a0af1312ece176df",
   "nonprofit-election.json": "6e0d4fef381d736c00b0e5ed72504a216cc2b29d812e03491fd33554dc2527b0",
   "nonprofit-gifts.json": "4a5d42c377a5c0b87ac790ab1ecbf3cfc43595d4be7607c64a684d78fb4cb9c6",
   "nonprofit-lobbying.json": "dbd1dd5c19c7da81a9b6ab77cf65890c6daeb931a2de2b610bce4b942ff63e4f",
   "printed-hearings.json": "81e830e8922458b67aac11e3bccffe505da16510d975a477ba56551827c9c6ba",
-  "public-records.json": "655e759017b0ce4177b9692b6cb8f8df793782c77be8f8e054e5032ecb6e4409",
+  "public-records.json": "038fbd42dc203de056fdb17312eaae93a85311bbe14d06a740fa9ad10622e671",
   "quote-report.json": "8f5bca1546e1da772d5b2821064cdcfd3e5ec91252241c8d711cbaf55a66a14c",
   "register-review.json": "b03e96620ccbe9e5f89cf9ae5844b282ed955bc23c0093415d4b057328d8909e",
   "snapshot.json": "fd01ea82db211d1e95f1ec5b05d269833e80743a2527d80c2b1907889a693809",
@@ -71,7 +71,7 @@
  },
  "jobs": {
   "core": {
-   "success": "2026-12-27",
+   "success": "2026-12-28",
    "status": "checked"
   },
   "profiles": {
@@ -79,11 +79,11 @@
    "status": "checked"
   },
   "contributions": {
-   "success": "2026-12-27",
+   "success": "2026-12-28",
    "status": "checked"
   },
   "money": {
-   "success": "2026-12-27",
+   "success": "2026-12-28",
    "status": "checked"
   },
   "quotes": {
@@ -91,7 +91,7 @@
    "status": "checked"
   },
   "records": {
-   "success": "2026-12-27",
+   "success": "2026-12-28",
    "status": "checked"
   },
   "annual": {
@@ -99,7 +99,7 @@
    "status": "checked"
   },
   "comments": {
-   "success": "2026-12-27",
+   "success": "2026-12-28",
    "status": "checked"
   },
   "election": {
@@ -111,31 +111,31 @@
    "status": "checked"
   },
   "rosters": {
-   "success": "2026-12-27",
+   "success": "2026-12-28",
    "status": "checked"
   },
   "catalog": {
-   "success": "2026-12-27",
+   "success": "2026-12-28",
    "status": "checked"
   },
   "votes": {
-   "success": "2026-12-27",
+   "success": "2026-12-28",
    "status": "checked"
   },
   "rules": {
-   "success": "2026-12-27",
+   "success": "2026-12-28",
    "status": "checked"
   },
   "hearings": {
-   "success": "2026-12-27",
+   "success": "2026-12-28",
    "status": "checked"
   },
   "legislation": {
-   "success": "2026-12-27",
+   "success": "2026-12-28",
    "status": "checked"
   },
   "lobbying": {
-   "success": "2026-12-27",
+   "success": "2026-12-28",
    "status": "checked"
   },
   "states": {
@@ -147,8 +147,8 @@
    "success": "2026-12-27"
   },
   "publications": {
-   "status": "checked",
-   "success": "2026-12-27"
+   "success": "2026-12-28",
+   "status": "checked"
   }
  },
  "sources": [
@@ -199,7 +199,7 @@
    "name": "Congressional rosters",
    "checked": "2026-12-28",
    "count": 537,
-   "unit": "current profiles · 538 directory entries"
+   "unit": "current profiles · 537 directory entries"
   },
   {
    "group": "states",
