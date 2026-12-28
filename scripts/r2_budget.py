@@ -54,18 +54,30 @@ def notification_rows(resource):
     if not re.fullmatch("[a-f0-9]{32}", account) or not token:
         raise BudgetBlocked("Notifications configuration missing.")
     data = get_json("api.cloudflare.com", f"/client/v4/accounts/{account}/alerting/v3/{resource}", token)
-    rows = data.get("result")
-    if (data.get("success") is not True or data.get("errors") or not isinstance(rows, list)
-            or any(not isinstance(r, dict) or not isinstance(r.get("alert_type"), str)
-                   or not r["alert_type"] for r in rows)):
-        raise BudgetBlocked("Invalid notification response.")
-    if resource.startswith("history"):
+    history = resource.startswith("history")
+    source = "history" if history else "policies"
+    if data.get("success") is not True or data.get("errors") or "result" not in data:
+        raise BudgetBlocked(f"Unsuccessful Cloudflare {source} response.")
+    rows = data["result"]
+    if history:
         # The account has just a few policies. Deny instead of overlooking another page.
         info = data.get("result_info")
-        if (not isinstance(info, dict) or info.get("total_count") != len(rows)
+        if not isinstance(info, dict) or type(info.get("total_count")) is not int:
+            raise BudgetBlocked("Missing notification history totals.")
+        # Cloudflare can serialize an empty history as null. Require two
+        # explicit zero counts before treating that as an empty list.
+        if (rows is None and info["total_count"] == 0 and type(info.get("count")) is int
+                and info["count"] == 0):
+            rows = []
+        if (not isinstance(rows, list) or info["total_count"] != len(rows)
                 or info.get("count", len(rows)) != len(rows) or info.get("page", 1) != 1
                 or info.get("total_pages", 1) not in (0, 1)):
             raise BudgetBlocked("Incomplete notification history.")
+    if not isinstance(rows, list):
+        raise BudgetBlocked(f"Unexpected Cloudflare {source} format.")
+    if any(not isinstance(r, dict) or not isinstance(r.get("alert_type"), str)
+           or not r["alert_type"] for r in rows):
+        raise BudgetBlocked(f"Missing alert type in Cloudflare {source}.")
     return rows
 
 

@@ -90,6 +90,18 @@ class BudgetTests(unittest.TestCase):
             with self.assertRaises(budget.BudgetBlocked):
                 budget.check()
 
+    def test_null_history_requires_explicit_agreeing_zero_counts(self):
+        self.history.update(result=None, result_info=dict(count=0, total_count=0, page=1))
+        budget.check()
+        for totals in [dict(count=1, total_count=0), dict(count=0, total_count=2),
+                       dict(count=0), dict(total_count=0), dict(count=False, total_count=False)]:
+            self.history["result_info"] = totals
+            with self.assertRaises(budget.BudgetBlocked):
+                budget.check()
+        self.history = dict(success=True, result_info=dict(count=0, total_count=0))
+        with self.assertRaises(budget.BudgetBlocked):
+            budget.check()
+
     def test_no_stale_in_progress_or_untrusted_permits(self):
         for fields in [dict(status="in_progress"), dict(conclusion="failure"), dict(conclusion="skipped"),
                        dict(run_attempt=2), dict(workflow_id=55), dict(head_branch="side"),
