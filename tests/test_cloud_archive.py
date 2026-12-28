@@ -282,6 +282,28 @@ class CloudArchiveTests(unittest.TestCase):
         self.assertEqual(summary["coldQ2"], 1)
         self.assertNotIn("families", summary)
 
+    def test_stored_drill_verifies_a_previous_full_snapshot_and_newer_pins_separately(self):
+        self.historical_pins()
+        prior, active = "a" * 20, "b" * 20
+        self.sync(prior, "all-groups")
+        self.assertEqual(self.verify_cli(prior, "--stored")["release"], prior)
+        (self.lda / self.name).unlink()
+        self.sync(active, None)
+        uploaded = self.api.data.copy()
+        summary = self.verify_cli(active, "--stored")
+        self.assertEqual(summary["release"], prior)
+        self.assertEqual(summary["pinRelease"], active)
+        self.assertEqual(summary["coldQ2"], 1)
+        self.assertEqual(summary["families"], 4)
+        self.assertEqual(uploaded, self.api.data)
+        with self.assertRaisesRegex(ValueError, "checked-out release"):
+            self.verify_cli(prior, "--stored")
+        old = cloud.Store(self.api).current()[0]
+        block = next(s for s in old["snapshot"]["blocks"] if s not in old["pins"])
+        self.api.data[cloud.BLOBS + block] = b"broken"
+        with self.assertRaises(cloud.CorruptBlob):
+            self.verify_cli(active, "--stored")
+
     def test_verify_rejects_missing_historical_pins_and_wrong_form_counts(self):
         release = "a" * 20
         self.sync(release)

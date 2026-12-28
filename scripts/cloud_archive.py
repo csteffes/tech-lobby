@@ -450,6 +450,28 @@ def verify_remote(store, pins, release, *, pins_only=False, promote=None):
     return summary
 
 
+def verify_stored(store, pins, release):
+    """Test the active monthly backup and today's pins as distinct generations."""
+    index, pointer, _ = store.current()
+    snapshot = index["snapshot"]
+    if (not snapshot or not re.fullmatch("[0-9a-f]{20}", snapshot["release"]) or
+            snapshot["scope"] not in ("all-groups", "local-bootstrap")):
+        raise ValueError("No complete snapshot available for recovery")
+    families = {PurePosixPath(f[0]).parts[0] for f in snapshot["files"]}
+    if families != set(PATTERNS):
+        raise ValueError("Incomplete source families")
+    if snapshot["release"] == release:
+        return verify_remote(store, pins, release)
+    summary = verify_remote(store, pins, release, pins_only=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        archived, scope = restore(store, Path(tmp) / "inputs", snapshot=snapshot)
+    if store.get(HEAD, 64)[0] != pointer.encode():
+        raise ValueError("The archive changed during verification")
+    summary.update(pinRelease=release, release=archived, scope=scope, families=len(families),
+                   files=len(snapshot["files"]), bytes=snapshot["bytes"])
+    return summary
+
+
 def needs_snapshot(index, day):
     """A completed data refresh is distinct from a verified R2 backup."""
     captured = (index.get("snapshot") or {}).get("asOf", "")
@@ -466,6 +488,7 @@ def main():
     parser.add_argument("action", choices=("restore-lda", "sync", "restore", "verify"))
     parser.add_argument("--bootstrap", action="store_true")
     parser.add_argument("--pins-only", action="store_true", help="Verify the current House pins independently")
+    parser.add_argument("--stored", action="store_true", help="Verify the stored monthly snapshot and current pins separately")
     parser.add_argument("--promote", help="Move the active pointer only after verifying a staged full snapshot")
     parser.add_argument("--pending-review", action="store_true", help="Stage a complete review release without replacing the active backup")
     parser.add_argument("--into", type=Path)
@@ -473,8 +496,9 @@ def main():
     if ((args.action == "restore") != bool(args.into) or (args.bootstrap and args.action != "sync")
             or (args.pins_only and args.action != "verify")
             or (args.promote is not None and (args.action != "verify" or args.pins_only))
+            or (args.stored and (args.action != "verify" or args.pins_only or args.promote is not None))
             or (args.pending_review and (args.action != "sync" or args.bootstrap))):
-        parser.error("Use restore --into NEW_DIRECTORY, restore-lda, sync [--bootstrap | --pending-review], or verify [--pins-only | --promote SHA]")
+        parser.error("Use restore --into NEW_DIRECTORY, restore-lda, sync [--bootstrap | --pending-review], or verify [--stored | --pins-only | --promote SHA]")
     api = client()
     hosted = os.environ.get("GITHUB_ACTIONS") == "true"
     if api is None:
@@ -492,6 +516,9 @@ def main():
     release = verify(DATA)
     pins = published_pins(read(DATA / "lda-coverage.json"))
     if args.action == "verify":
+        if args.stored:
+            print(json.dumps(verify_stored(store, pins, release), sort_keys=True))
+            return
         promote = store.get(PENDING, 64)[0].decode("ascii") if args.promote == "reviewed" else args.promote
         print(json.dumps(verify_remote(store, pins, release, pins_only=args.pins_only, promote=promote),
                          sort_keys=True))

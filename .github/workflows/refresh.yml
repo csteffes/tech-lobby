@@ -234,7 +234,7 @@ jobs:
           fi
           pip install -r scripts/requirements.txt
       - name: Select the exact archived revision before the citation recheck
-        if: inputs.previous_snapshot && (inputs.mode == 'verify-reviewed' || inputs.mode == 'verify-snapshot')
+        if: inputs.previous_snapshot && inputs.mode == 'verify-reviewed'
         run: |
           python -B scripts/refresh.py --check
           test "$(jq -r '.previous' data/release.json)" = "$(git show HEAD^:data/release.json | jq -r '.id')"
@@ -254,7 +254,7 @@ jobs:
           flags=()
           case "$MODE" in
             verify-pins) flags+=(--pins-only) ;;
-            verify-snapshot) ;;
+            verify-snapshot) flags+=(--stored) ;;
             verify-reviewed) flags+=(--promote reviewed) ;;
             *) flags+=(--promote "${CANDIDATE:?Missing full archive candidate}") ;;
           esac
