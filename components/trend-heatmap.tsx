@@ -13,7 +13,7 @@ const labels: Record<string, string> = {
   "magicschool-ai": "MagicSchool",
 };
 
-export function tileName(row: TrendCompany) {
+export function tileName(row: Pick<TrendCompany, "slug" | "name">) {
   return labels[row.slug] ?? row.name.replace(/ Technologies$/, "");
 }
 

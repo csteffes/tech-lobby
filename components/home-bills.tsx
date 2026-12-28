@@ -62,7 +62,7 @@ function BillPanel({ rows, filed = false }: { rows: HomeBill[]; filed?: boolean 
         {filed ? "Latest introductions named in tech lobbying reports" :
           sharedDate ? "Introduced " + formatDay(date) : "Most recently introduced in Congress"}
       </p>
-      <ul>{rows.map(bill => <BillRow key={bill.slug} bill={bill} sharedDate={sharedDate} filed={filed} />)}</ul>
+      <ul className="grid flex-1 auto-rows-fr">{rows.map(bill => <BillRow key={bill.slug} bill={bill} sharedDate={sharedDate} filed={filed} />)}</ul>
       {!rows.length && <p className="py-4 text-sm">No matching bills in the current records.</p>}
       <p className="mt-auto min-h-[54px] border-t pt-3 text-[13px] leading-5 text-pretty text-muted-foreground">
         {filed ? "Lobbying reports for the listed companies name these bills. A mention alone doesn’t show support or opposition."

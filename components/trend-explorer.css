@@ -93,14 +93,6 @@
 .tm-split { display: flex; flex-direction: column; width: 100%; height: 100%; }
 .tm-split > .tm-box { flex-basis: 0; }
 @container (aspect-ratio >= 1.14) { .tm-split { flex-direction: row; } }
-.tm [data-tone="-3"] { --tile: #ee9e7c; }
-.tm [data-tone="-2"] { --tile: #fac3a9; }
-.tm [data-tone="-1"] { --tile: #fce9de; }
-.tm [data-tone="0"] { --tile: #e9eef5; }
-.tm [data-tone="1"] { --tile: #d6e4ff; }
-.tm [data-tone="2"] { --tile: #9dbffa; }
-.tm [data-tone="3"] { --tile: #2256cc; color: #fff; }
-.tm [data-tone="missing"] { --tile: repeating-linear-gradient(135deg,#eef1f6 0 5px,#e4e9f0 5px 7px); }
 .tm-tile {
   display: flex;
   flex-direction: column;

@@ -6,7 +6,7 @@ Dollar figures on lobbying pages are all-issue totals. A filing counts when its 
 
 ## Pages
 
-- **Home (`/`)** shows the five highest quarterly totals among AI filers reporting House or Senate contact. Switch between **Tech** and **All organizations** and use arrows or chart bars to change quarters. See [how the filters and client totals work](docs/homepage-filters.md).
+- **Home (`/`)** shows the eight largest quarterly lobbying totals among tech companies and venture firms whose AI filings list Congress. Select a tile for an insight, switch to the four-quarter ranking, or explore recent AI bills.
 - **Trends (`/trends`)** opens a quarterly heatmap of tech companies and venture firms whose AI filings list Congress. Switch between reported lobbying totals and bills named, inspect a company’s filings or compare two organizations. Explicit scope, contact and reporting window filters still work on shared links.
 - **Filings (`/filings`)** lets readers search the underlying disclosures and open the original reports.
 - **Companies (`/companies`, `/companies/[slug]`)**: leaderboard and profiles, including positions, policy requests, bills named in filings, campaign money kept separate from lobbying, and relationships.

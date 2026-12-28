@@ -1,6 +1,17 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import "../components/home-overview.css";
+
+/* The compact homepage map and Trends share one change scale. */
+:is(.tm, .home-heatmap) [data-tone="-3"] { --tile: #ee9e7c; }
+:is(.tm, .home-heatmap) [data-tone="-2"] { --tile: #fac3a9; }
+:is(.tm, .home-heatmap) [data-tone="-1"] { --tile: #fce9de; }
+:is(.tm, .home-heatmap) [data-tone="0"] { --tile: #e9eef5; }
+:is(.tm, .home-heatmap) [data-tone="1"] { --tile: #d6e4ff; }
+:is(.tm, .home-heatmap) [data-tone="2"] { --tile: #9dbffa; }
+:is(.tm, .home-heatmap) [data-tone="3"] { --tile: #2256cc; color: #fff; }
+:is(.tm, .home-heatmap) [data-tone="missing"] { --tile: repeating-linear-gradient(135deg,#eef1f6 0 5px,#e4e9f0 5px 7px); }
 
 @custom-variant dark (&:is(.dark *));
 

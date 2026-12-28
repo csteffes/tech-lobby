@@ -1,8 +1,10 @@
 import { bills } from "@/lib/congress";
 import { quarterOverview } from "@/lib/developments";
 import { directoryPeriods } from "@/lib/directory";
+import { formatRankedMoney } from "@/lib/format";
 import { homeBill, type HomeBill } from "@/lib/home-bills";
 import { homeSpending, type HomeSpender } from "@/lib/home-spending";
+import { periodLabel } from "@/lib/snapshot";
 
 // Contrast dollars with breadth only when the filings support both statements.
 // Counts are distinct chamber-specific bill numbers, excluding resolutions.
@@ -28,6 +30,63 @@ export function homeRanking() {
   };
 }
 export type Ranking = ReturnType<typeof homeRanking>;
+
+function ordinal(rank: number) {
+  const teen = rank % 100 >= 11 && rank % 100 <= 13;
+  return rank + (teen ? "th" : ["th", "st", "nd", "rd"][rank % 10] ?? "th");
+}
+
+function quarterInsight(row: HomeSpender, prior?: HomeSpender) {
+  const { rank, bills, delta } = row;
+  const named = "named " + bills + (bills === 1 ? " tracked bill" : " tracked bills");
+  if (!rank || !prior?.rank || delta === null) return named + " in its filings.";
+  const dollars = formatRankedMoney(Math.abs(delta));
+  const change = delta > 0 ? "up " + dollars : delta < 0 ? "down " + dollars : "unchanged";
+  if (rank === 1 && prior.rank === 1 && delta < 0) {
+    return "stayed in first place despite a " + dollars + " drop.";
+  }
+  if (prior.rank !== rank) {
+    const moved = prior.rank > rank ? "climbed" : "fell";
+    const shift = moved + " from " + ordinal(prior.rank) + " to " + ordinal(rank);
+    if (prior.rank > rank && delta < 0) return shift + " despite a " + dollars + " drop.";
+    if (prior.rank < rank && delta > 0) return shift + " despite a " + dollars + " increase.";
+    return shift + ", " + (delta ? change : "with spending unchanged") + ".";
+  }
+  if (bills !== prior.bills) {
+    const direction = bills > prior.bills ? "up" : "down";
+    const contrast = (bills - prior.bills) * delta < 0
+      ? " as spending " + (delta < 0 ? "fell " : "rose ") + dollars : "";
+    return named + ", " + direction + " from " + prior.bills + contrast + ".";
+  }
+  return "ranked " + ordinal(rank) + " again, with spending " + change + ".";
+}
+
+export function homeQuarter() {
+  const overview = quarterOverview(undefined, "tech-company", "quarter");
+  const { period, prior, count } = overview;
+  const leaders = overview.rows.filter(row => row.reported && row.amount > 0).slice(0, 8);
+  const current = homeSpending({ ...overview, leaders }).leaders;
+  // Keep the prior directory ranks, including companies outside its top eight.
+  const previous = prior ? quarterOverview(prior, "tech-company", "quarter") : null;
+  const before = previous ? homeSpending({
+    ...previous, leaders: previous.rows.filter(row => leaders.some(leader => leader.slug === row.slug)),
+  }).leaders : [];
+  const tiles = current.map(row => ({
+    slug: row.slug, name: row.name, amount: row.amount!, pct: row.pct,
+    insight: quarterInsight(row, before.find(item => item.slug === row.slug)),
+  }));
+  const biggestGain = current.filter(row => (row.delta ?? 0) > 0).sort((a, b) => b.delta! - a.delta!)[0];
+  return {
+    count, contrast: spendingContrast(current),
+    filters: { period, window: overview.window, chamber: "congress" },
+    heatmap: {
+      tiles, selected: biggestGain?.slug ?? tiles[0]?.slug,
+      period, label: periodLabel(period), prior: prior ? periodLabel(prior) : null,
+    },
+  };
+}
+
+export type HomeQuarter = ReturnType<typeof homeQuarter>;
 
 // Compare only direct, accepted lobbying records. Sponsor contributions,
 // public statements and relationships through a nonprofit are separate evidence.

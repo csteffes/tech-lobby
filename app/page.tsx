@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { HomeBills } from "@/components/home-bills";
+import { HomeOverview } from "@/components/home-overview";
 import { HomeRanking, SpendingLead } from "@/components/home-ranking";
 import { InsideFilings } from "@/components/inside-filings";
-import { homeRanking } from "@/lib/home-brief";
+import { homeQuarter, homeRanking } from "@/lib/home-brief";
 import { siteShareMetadata } from "@/lib/site-preview";
 
 const headline = "Who’s lobbying Congress on AI?";
@@ -16,16 +17,14 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   const ranking = homeRanking();
+  const quarter = homeQuarter();
   return (
     <main className="page-shell pt-5 pb-0 sm:pt-8">
-      <header className="border-b-[1.5px] border-foreground pb-4 sm:pb-6">
-        <h1 className="font-heading text-[29px] leading-[1.08] font-extrabold sm:text-[clamp(34px,4.2vw,47px)]">{headline}</h1>
-        <SpendingLead ranking={ranking} />
-      </header>
-      <div className="grid min-[760px]:grid-cols-2 min-[760px]:py-6">
-        <HomeRanking ranking={ranking} />
-        <HomeBills />
-      </div>
+      <HomeOverview headline={headline} heatmap={quarter.heatmap}
+        quarterLead={<SpendingLead ranking={quarter} />}
+        annualLead={<SpendingLead ranking={ranking} />}
+        annualRanking={ranking.periods.length === 4 ? <HomeRanking ranking={ranking} /> : null}
+        bills={<HomeBills />} />
       <InsideFilings />
       <nav aria-label="More research" className="flex flex-wrap items-center gap-x-5 border-t pt-2 text-[13px] font-medium text-muted-foreground [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center [&_a]:hover:text-primary [&_a]:hover:underline">
         <Link href="/research/insights">More insights</Link>
