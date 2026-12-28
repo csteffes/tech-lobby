@@ -10,7 +10,7 @@ on:
       mode:
         description: Refresh frequency or private recovery test
         type: choice
-        options: [daily, full, pulse, verify-pins, verify-snapshot, verify-reviewed, verify-ledger]
+        options: [daily, full, pulse, verify-pins, verify-repin, verify-snapshot, verify-reviewed, verify-ledger]
         default: daily
       previous_snapshot:
         description: Verify the full snapshot directly before a citation-only recheck on main
@@ -240,7 +240,7 @@ jobs:
     if: >-
       !cancelled() && github.ref == 'refs/heads/main' &&
       (inputs.mode == 'verify-pins' || inputs.mode == 'verify-snapshot' || inputs.mode == 'verify-reviewed' ||
-      inputs.mode == 'verify-ledger' ||
+      inputs.mode == 'verify-ledger' || inputs.mode == 'verify-repin' ||
       needs.refresh.outputs.snapshot != '')
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -288,6 +288,11 @@ jobs:
           case "$MODE" in
             verify-ledger)
               python -B scripts/cloud_archive.py restore --into "$RUNNER_TEMP/ledger"
+              exit 0
+              ;;
+            verify-repin)
+              test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+              python -B scripts/cloud_archive.py repin
               exit 0
               ;;
             verify-pins) flags+=(--pins-only) ;;

@@ -283,6 +283,40 @@ class CloudArchiveTests(unittest.TestCase):
         self.assertEqual(summary["coldQ2"], 1)
         self.assertNotIn("families", summary)
 
+    def test_repin_checks_all_archives_without_replacing_the_monthly_snapshot(self):
+        self.historical_pins()
+        prior, active = "a" * 20, "b" * 20
+        self.sync(prior)
+        before = self.api.data.copy()
+        index = cloud.Store(self.api).current()[0]
+        result = cloud.repin(cloud.Store(self.api), self.pins, active, prior)
+        self.assertEqual(result["checkedRelease"], prior)
+        self.assertEqual(result["pins"], 7)
+        self.assertEqual(result["coldQ2"], 1)
+        self.assertEqual(cloud.Store(self.api).current()[0], dict(index, release=active))
+        for key, data in before.items():
+            if key != cloud.HEAD:
+                self.assertEqual(self.api.data[key], data)
+        self.assertEqual(self.verify_cli(active, "--pins-only")["pins"], 7)
+        written = self.api.puts
+        cloud.repin(cloud.Store(self.api), self.pins, active, prior)
+        self.assertEqual(self.api.puts, written)
+
+    def test_repin_preserves_last_index_on_wrong_parent_different_pins_or_corrupt_zip(self):
+        self.historical_pins()
+        prior, active = "a" * 20, "b" * 20
+        self.sync(prior)
+        written = self.api.puts
+        with self.assertRaises(ValueError):
+            cloud.repin(cloud.Store(self.api), self.pins, active, "c" * 20)
+        changed = {**self.pins, self.name: ("d" * 64, 1)}
+        with self.assertRaises(ValueError):
+            cloud.repin(cloud.Store(self.api), changed, active, prior)
+        self.api.data[cloud.BLOBS + self.pins[self.name][0]] = b"corrupt"
+        with self.assertRaises(cloud.CorruptBlob):
+            cloud.repin(cloud.Store(self.api), self.pins, active, prior)
+        self.assertEqual(self.api.puts, written)
+
     def test_stored_drill_verifies_a_previous_full_snapshot_and_newer_pins_separately(self):
         self.historical_pins()
         prior, active = "a" * 20, "b" * 20

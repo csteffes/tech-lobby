@@ -456,6 +456,26 @@ def verify_remote(store, pins, release, *, pins_only=False, promote=None):
     return summary
 
 
+def repin(store, pins, release, previous):
+    """Advance unchanged House pins by one public release without replacing the full backup."""
+    index, active, etag = store.current()
+    if not active or index.get("release") not in (previous, release):
+        raise ValueError("Archive is not the current release or its direct parent")
+    # Check every byte and simulate the missing Q2 recovery before changing the pointer.
+    result = verify_remote(store, pins, index["release"], pins_only=True)
+    if index["release"] != release:
+        if not re.fullmatch("[0-9a-f]{20}", release):
+            raise ValueError("Invalid release ID")
+        raw = json.dumps(dict(index, release=release), separators=(",", ":"), sort_keys=True).encode()
+        if len(raw) > MAX_INDEX:
+            raise ValueError("Snapshot index exceeds the size limit")
+        active = store.blob(raw)
+        store.put(HEAD, active.encode(), etag)
+    if store.get(HEAD, 64)[0] != active.encode():
+        raise ValueError("The archive changed during verification")
+    return dict(result, release=release, checkedRelease=index["release"])
+
+
 def verify_stored(store, pins, release):
     """Test the active monthly backup and today's pins as distinct generations."""
     index, pointer, _ = store.current()
@@ -491,7 +511,7 @@ def full_run(summary, release):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("restore-lda", "sync", "restore", "verify"))
+    parser.add_argument("action", choices=("restore-lda", "sync", "restore", "verify", "repin"))
     parser.add_argument("--bootstrap", action="store_true")
     parser.add_argument("--pins-only", action="store_true", help="Verify the current House pins independently")
     parser.add_argument("--stored", action="store_true", help="Verify the stored monthly snapshot and current pins separately")
@@ -504,23 +524,28 @@ def main():
             or (args.promote is not None and (args.action != "verify" or args.pins_only))
             or (args.stored and (args.action != "verify" or args.pins_only or args.promote is not None))
             or (args.pending_review and (args.action != "sync" or args.bootstrap))):
-        parser.error("Use restore --into NEW_DIRECTORY, restore-lda, sync [--bootstrap | --pending-review], or verify [--stored | --pins-only | --promote SHA]")
+        parser.error("Use restore --into NEW_DIRECTORY, restore-lda, sync [--bootstrap | --pending-review], repin, or verify [--stored | --pins-only | --promote SHA]")
     api = client()
     hosted = os.environ.get("GITHUB_ACTIONS") == "true"
     if api is None:
-        if args.action == "verify" or hosted:
+        if args.action in ("verify", "repin") or hosted:
             raise ValueError("R2 configuration required for this operation")
         print("R2 not configured. Private storage skipped.")
         return
     store = Store(api)
-    if args.action == "sync" or (hosted and args.action in ("restore", "restore-lda", "verify")):
-        store.reserve(upload=args.action == "sync" or args.promote is not None, day=datetime.now(timezone.utc).date())
+    writing = args.action in ("sync", "repin") or args.promote is not None
+    if writing or hosted:
+        store.reserve(upload=writing, day=datetime.now(timezone.utc).date())
     if args.action == "restore":
         release, scope = restore(store, args.into)
         print(f"Restored raw inputs for {release} ({scope}).")
         return
     release = verify(DATA)
     pins = published_pins(read(DATA / "lda-coverage.json"))
+    if args.action == "repin":
+        result = repin(store, pins, release, read(DATA / "release.json")["previous"])
+        print(json.dumps(result, sort_keys=True))
+        return
     if args.action == "verify":
         if args.stored:
             print(json.dumps(verify_stored(store, pins, release), sort_keys=True))
