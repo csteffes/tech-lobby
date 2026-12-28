@@ -1,0 +1,35 @@
+name: R2 budget check
+run-name: R2 budget check · ${{ inputs.action || 'check' }}
+on:
+  schedule:
+    - cron: "37 1,5,9,13,17,21 * * *"
+  workflow_dispatch:
+    inputs:
+      action:
+        description: Check, stop archive access, or arm after reviewing Cloudflare billing
+        type: choice
+        options: [check, stop, arm]
+        default: check
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  budget:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/r2_budget.py
+          sparse-checkout-cone-mode: false
+      - name: Require continuous coverage and clear Cloudflare notifications
+        env:
+          BUDGET_ACTION: ${{ inputs.action || 'check' }}
+          GH_TOKEN: ${{ github.token }}
+          R2_ACCOUNT_ID: ${{ secrets.GUARDED_R2_ACCOUNT_ID }}
+          CF_NOTIFICATIONS_READ_TOKEN: ${{ secrets.CF_NOTIFICATIONS_READ_TOKEN }}
+        run: python3 -B scripts/r2_budget.py

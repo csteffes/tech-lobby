@@ -15,6 +15,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import cloud_archive as cloud
+import r2_budget
 
 
 class FakeR2:
@@ -344,9 +345,38 @@ class CloudArchiveTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             cloud.client()
 
+    def test_budget_block_prevents_client_creation_before_any_bucket_listing(self):
+        os.environ.update(R2_ACCOUNT_ID="a" * 32, R2_ACCESS_KEY_ID="fake", R2_SECRET_ACCESS_KEY="fake")
+        with (patch.object(r2_budget, "check", side_effect=cloud.BudgetBlocked("blocked")),
+              patch("boto3.client") as client):
+            with self.assertRaises(cloud.BudgetBlocked):
+                cloud.client()
+            client.assert_not_called()
+
+    def test_budget_block_stops_botocore_retry_during_initial_listing(self):
+        from botocore.exceptions import EndpointConnectionError
+
+        os.environ.update(R2_ACCOUNT_ID="a" * 32, R2_ACCESS_KEY_ID="fake", R2_SECRET_ACCESS_KEY="fake")
+        with (patch.object(r2_budget, "time") as clock,
+              patch.object(r2_budget, "check", side_effect=[None, cloud.BudgetBlocked("blocked")]) as check):
+            clock.monotonic.return_value = 0
+            api = cloud.client()
+            self.addCleanup(api.close)
+
+            def fail_first_send(request):
+                clock.monotonic.return_value += r2_budget.RECHECK_SECONDS
+                raise EndpointConnectionError(endpoint_url="https://example.invalid")
+
+            with (patch.object(api._endpoint.http_session, "send", side_effect=fail_first_send) as send,
+                  patch("botocore.endpoint.time.sleep"),
+                  self.assertRaises(cloud.BudgetBlocked)):
+                cloud.Store(api)
+            send.assert_called_once()
+            self.assertEqual(check.call_count, 2)
+
     def test_standard_sdk_retries_are_bounded_and_tls_verification_remains_on(self):
         os.environ.update(R2_ACCOUNT_ID="a" * 32, R2_ACCESS_KEY_ID="fake", R2_SECRET_ACCESS_KEY="fake")
-        with patch("boto3.client") as client:
+        with patch.object(r2_budget, "check"), patch("boto3.client") as client:
             cloud.client()
         params = client.call_args.kwargs
         self.assertTrue(params.get("verify", True))

@@ -22,6 +22,7 @@ from zoneinfo import ZoneInfo
 
 from lda_house import archive_name
 from lda_sources import HOUSE
+from r2_budget import BudgetBlocked, BudgetGuard
 from release import GROUPS, shift, verify
 from source_archive import PATTERNS, checksum, inputs
 from source_io import DATA, ROOT, read
@@ -59,15 +60,20 @@ def client():
         return None
     if not all((account, access, secret)) or not re.fullmatch("[a-f0-9]{32}", account):
         raise ValueError("Incomplete or invalid R2 configuration")
+    guard = BudgetGuard()
+    guard()
     import boto3
     from botocore.config import Config
-    return boto3.client("s3", endpoint_url=f"https://{account}.r2.cloudflarestorage.com",
-                        aws_access_key_id=access, aws_secret_access_key=secret, region_name="auto",
-                        config=Config(signature_version="s3v4", s3={"addressing_style": "path"},
-                                      retries={"mode": "standard", "total_max_attempts": ATTEMPTS},
-                                      connect_timeout=15, read_timeout=180,
-                                      request_checksum_calculation="when_required",
-                                      response_checksum_validation="when_required"))
+    api = boto3.client("s3", endpoint_url=f"https://{account}.r2.cloudflarestorage.com",
+                       aws_access_key_id=access, aws_secret_access_key=secret, region_name="auto",
+                       config=Config(signature_version="s3v4", s3={"addressing_style": "path"},
+                                     retries={"mode": "standard", "total_max_attempts": ATTEMPTS},
+                                     connect_timeout=15, read_timeout=180,
+                                     request_checksum_calculation="when_required",
+                                     response_checksum_validation="when_required"))
+    # Recheck in-flight jobs, including the initial bucket listing and SDK retries.
+    api.meta.events.register("before-send.s3", guard)
+    return api
 
 
 def digest(raw):
@@ -555,6 +561,8 @@ def main():
 if __name__ == "__main__":
     try:
         main()
+    except BudgetBlocked:
+        raise SystemExit("Private archive access paused. Inspect the R2 budget check workflow.") from None
     except Exception as err:
         # Omit SDK exception text, request signatures, endpoints and environment values.
         detail = type(err).__name__
