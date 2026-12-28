@@ -20,6 +20,8 @@ PATHS = {
     "/bills/s6088": "6088", "/money": "PAC", "/nonprofits/code-org": "Annual tax returns",
     "/research/states": "LegiScan",
     "/research/hearings?material=published": "Hearing PDF",
+    "/research/hearings?material=statement&q=Spalter": "Jonathan Spalter",
+    "/research/hearings?material=published&q=63445": "119-senate-338140",
     "/research/records?q=Cohere": "Cohere-AI-RFI-2025.pdf", "/research/hearings": "testimony",
     "/research/disclosures?q=301842991": "Playground", "/feed": "AI policy feed", "/watch": "watchlist",
     "/research/disclosures?view=contributions&q=Shopify": "SHOPIFY INC",

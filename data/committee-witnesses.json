@@ -1,0 +1,752 @@
+{
+  "reviewedAt": "2026-12-28",
+  "panels": [
+    {
+      "id": "119-senate-338880",
+      "date": "2026-12-02",
+      "committee": "spag00",
+      "source": "https://www.aging.senate.gov/hearings/caregivers-and-ai-opportunities-challenges-and-threats",
+      "witnesses": [
+        {
+          "name": "Neal K. Shah",
+          "position": "CEO",
+          "organization": "CareYaya Health Technologies",
+          "url": "https://www.aging.senate.gov/download/testimony_shah-120226pdf"
+        },
+        {
+          "name": "Satish Movva",
+          "position": "Founder & CEO",
+          "organization": "CarePredict",
+          "url": "https://www.aging.senate.gov/download/testimony_movva-120226pdf"
+        },
+        {
+          "name": "Rita B. Choula",
+          "position": "Senior Director of Caregiving",
+          "organization": "AARP",
+          "url": "https://www.aging.senate.gov/download/testimony_choula-120226pdf"
+        },
+        {
+          "name": "Nicole Howell",
+          "position": "Director of Direct Care Workforce Development",
+          "organization": "National Council on Aging",
+          "url": "https://www.aging.senate.gov/download/testimony_howell-120226pdf"
+        }
+      ]
+    },
+    {
+      "id": "119-senate-338832",
+      "date": "2026-11-18",
+      "committee": "sscm00",
+      "source": "https://www.commerce.senate.gov/meetings/executive-session-26-11-18-2026/",
+      "witnesses": []
+    },
+    {
+      "id": "119-senate-338785",
+      "date": "2026-09-30",
+      "committee": "ssga20",
+      "source": "https://www.hsgac.senate.gov/subcommittees/dmdcc/hearings/rogue-ai-securing-the-homeland-against-ai-agent-attacks/",
+      "witnesses": [
+        {
+          "name": "Chris Painter",
+          "position": "President",
+          "organization": "Model Evaluation and Threat Research (METR)",
+          "url": "https://www.hsgac.senate.gov/subcommittees/dmdcc/hearings/rogue-ai-securing-the-homeland-against-ai-agent-attacks/chris-painter-testimony/"
+        },
+        {
+          "name": "Marius Hobbhahn",
+          "position": "Chief Executive Officer",
+          "organization": "Apollo Research",
+          "url": "https://www.hsgac.senate.gov/subcommittees/dmdcc/hearings/rogue-ai-securing-the-homeland-against-ai-agent-attacks/marius-hobbhahn-testimony/"
+        },
+        {
+          "name": "Paul Ohm",
+          "position": "Professor of Law",
+          "organization": "Georgetown University Law Center",
+          "url": "https://www.hsgac.senate.gov/subcommittees/dmdcc/hearings/rogue-ai-securing-the-homeland-against-ai-agent-attacks/paul-ohm-testimony/"
+        },
+        {
+          "name": "Kurt Gaudette",
+          "position": "Senior Vice President",
+          "organization": "Dragos",
+          "url": "https://www.hsgac.senate.gov/subcommittees/dmdcc/hearings/rogue-ai-securing-the-homeland-against-ai-agent-attacks/kurt-gaudette-testimony-2/"
+        },
+        {
+          "name": "Daniel Kokotajlo",
+          "position": "Executive Director",
+          "organization": "AI Futures Project",
+          "url": "https://www.hsgac.senate.gov/subcommittees/dmdcc/hearings/rogue-ai-securing-the-homeland-against-ai-agent-attacks/daniel-kokotajlo-testimony/"
+        }
+      ]
+    },
+    {
+      "id": "119-senate-338767",
+      "date": "2026-09-23",
+      "committee": "ssju22",
+      "source": "https://www.judiciary.senate.gov/committee-activity/hearings/always-watching-flocks-nationwide-ai-surveillance-network/",
+      "witnesses": [
+        {
+          "name": "Lindsey Isaacs",
+          "position": "Wrongfully Accused Driver",
+          "organization": null,
+          "url": "https://www.judiciary.senate.gov/download/09/23/2026/2026-09-23-pm_testimony_isaacspdf"
+        },
+        {
+          "name": "Alasdair Whitney",
+          "position": "Legislative Counsel",
+          "organization": "Institute for Justice",
+          "url": "https://www.judiciary.senate.gov/download/09/23/2026/2026-09-23-pm_testimony_whitneypdf"
+        },
+        {
+          "name": "Ross Teeple",
+          "position": "Sheriff",
+          "organization": "Pinal County Sheriff’s Office",
+          "url": "https://www.judiciary.senate.gov/download/09/23/2026/2026-09-23-pm_testimony_teeplepdf"
+        },
+        {
+          "name": "Benn Jordan",
+          "position": "Cybersecurity Engineer",
+          "organization": null,
+          "url": "https://www.judiciary.senate.gov/download/09/23/2026/2026-09-23-pm_testimony_jordanpdf"
+        },
+        {
+          "name": "Chad Marlow",
+          "position": "Senior Policy Counsel",
+          "organization": "ACLU",
+          "url": "https://www.judiciary.senate.gov/download/09/23/2026/2026-09-23-pm_testimony_marlowpdf"
+        }
+      ]
+    },
+    {
+      "id": "119-senate-338704",
+      "date": "2026-08-05",
+      "committee": "sscm00",
+      "source": "https://www.commerce.senate.gov/meetings/executive-session-24-08-05-2026/",
+      "witnesses": []
+    },
+    {
+      "id": "119-senate-338698",
+      "date": "2026-08-04",
+      "committee": "ssju22",
+      "source": "https://www.judiciary.senate.gov/committee-activity/hearings/your-data-their-profit-the-consumer-cost-of-ai-surveillance-pricing",
+      "witnesses": [
+        {
+          "name": "Hillary Caron",
+          "position": "Policy Counsel",
+          "organization": "United Food and Commercial Workers International Union",
+          "url": "https://www.judiciary.senate.gov/download/09/08/2026/2026-08-04-pm_testimony_caronpdf"
+        },
+        {
+          "name": "Robert Hedges",
+          "position": "Digital Fellow",
+          "organization": "MIT",
+          "url": "https://www.judiciary.senate.gov/download/09/08/2026/2026-08-04-pm_testimony_hedgespdf"
+        },
+        {
+          "name": "Lee Hepner",
+          "position": "Senior Legal Counsel",
+          "organization": "American Economic Liberties Project",
+          "url": "https://www.judiciary.senate.gov/download/09/08/2026/2026-08-04-pm_testimony_hepnerpdf"
+        },
+        {
+          "name": "Lindsay Owens",
+          "position": "President & CEO",
+          "organization": "Groundwork Collaborative",
+          "url": "https://www.judiciary.senate.gov/download/09/08/2026/2026-08-04-pm_testimony_owenspdf"
+        },
+        {
+          "name": "Z. John Zhang",
+          "position": "Professor of Marketing",
+          "organization": "The Wharton School at the University of Pennsylvania",
+          "url": "https://www.judiciary.senate.gov/download/09/08/2026/2026-08-04-pm_testimony_zhangpdf"
+        }
+      ]
+    },
+    {
+      "id": "119-senate-338689",
+      "date": "2026-07-30",
+      "committee": "sscm34",
+      "source": "https://www.commerce.senate.gov/meetings/intelligent-networks-powering-artificial-intelligence-and-transforming-communications/",
+      "witnesses": [
+        {
+          "name": "Jonathan Spalter",
+          "position": "President and Chief Executive Officer",
+          "organization": "USTelecom – The Broadband Association",
+          "url": "https://www.commerce.senate.gov/wp-content/uploads/meetings/379d9950-dc84-b1bf-2c6a-ee1ebb42fbe2/Spalter_Written_Testimony_7eddc348-33d3-4f43-b974-3023b1205597.pdf"
+        },
+        {
+          "name": "Dan Watermeier",
+          "position": "Commissioner",
+          "organization": "Nebraska Public Service Commission",
+          "url": "https://www.commerce.senate.gov/wp-content/uploads/meetings/379d9950-dc84-b1bf-2c6a-ee1ebb42fbe2/Watermeier-Senate-Testimony-7.30.2026-Hearing-1.pdf"
+        },
+        {
+          "name": "Bob Everson",
+          "position": "Chief Architect, Provider Mobility",
+          "organization": "Cisco Systems, Inc.",
+          "url": "https://www.commerce.senate.gov/wp-content/uploads/meetings/379d9950-dc84-b1bf-2c6a-ee1ebb42fbe2/Everson_Testimony-7.30.26-Final_d1fc268a-ed9e-42a7-abbe-d52a960f49e1.pdf"
+        },
+        {
+          "name": "Asad Ramzanali",
+          "position": "Director of Artificial Intelligence and Technology Policy",
+          "organization": "Vanderbilt Policy Accelerator, Vanderbilt University",
+          "url": "https://www.commerce.senate.gov/wp-content/uploads/meetings/379d9950-dc84-b1bf-2c6a-ee1ebb42fbe2/Written-Testimony-of-Asad-Ramzanali-SCST-AI-Telecom-Hrng-7.30.2026_448774ab-a450-4b9e-bd17-55993663da73.pdf"
+        }
+      ]
+    },
+    {
+      "id": "119-senate-338686",
+      "date": "2026-07-29",
+      "committee": "sshr11",
+      "source": "https://www.help.senate.gov/hearings/the-impact-of-ai-on-the-workforce",
+      "witnesses": [
+        {
+          "name": "Ken Clark",
+          "position": "President and Chief Executive Officer",
+          "organization": "EmployIndy",
+          "url": "https://www.help.senate.gov/download/clark-testimonypdf"
+        },
+        {
+          "name": "Carol Rogers",
+          "position": "Director",
+          "organization": "Indiana Business Research Center",
+          "url": "https://www.help.senate.gov/download/rogers-testimonypdf"
+        },
+        {
+          "name": "Liya Palagashvili",
+          "position": "Director of the Labor Policy Project",
+          "organization": "Mercatus Center at George Mason University",
+          "url": "https://www.help.senate.gov/download/palagashvili-testimonypdf"
+        },
+        {
+          "name": "Jonathan Liebert",
+          "position": "CEO",
+          "organization": "BBB of Southern Colorado",
+          "url": "https://www.help.senate.gov/download/liebert-testimonypdf"
+        },
+        {
+          "name": "Justin Heck",
+          "position": "Senior Director of Research and Data Production",
+          "organization": "Opportunity@Work",
+          "url": "https://www.help.senate.gov/download/heck-testimonypdf"
+        }
+      ]
+    },
+    {
+      "id": "119-senate-338685",
+      "date": "2026-07-29",
+      "committee": "spag00",
+      "source": "https://www.aging.senate.gov/hearings/the-ai-deception-machine-deepfakes-chatbots-and-the-new-frontier-of-senior-fraud",
+      "witnesses": [
+        {
+          "name": "David Amron",
+          "position": "Founder and Medical Director",
+          "organization": "The Roxbury Institute",
+          "url": "https://www.aging.senate.gov/download/09/10/2026/testimony_amron-072926pdf"
+        },
+        {
+          "name": "Deborah Del Mastro",
+          "position": "Victim of an AI-enabled scam",
+          "organization": null,
+          "url": "https://www.aging.senate.gov/download/09/10/2026/testimony_del-mastro-072926pdf"
+        },
+        {
+          "name": "Paul Benda",
+          "position": "Executive Vice President for Risk, Fraud and Cybersecurity",
+          "organization": "American Bankers Association",
+          "url": "https://www.aging.senate.gov/download/09/10/2026/testimony_benda-072926pdf"
+        },
+        {
+          "name": "Matthew F. Ferraro",
+          "position": "Partner",
+          "organization": "Crowell & Moring LLP",
+          "url": "https://www.aging.senate.gov/download/09/10/2026/testimony_ferraro-072926pdf"
+        },
+        {
+          "name": "Ben Winters",
+          "position": "Director of AI and Privacy",
+          "organization": "Consumer Federation of America",
+          "url": "https://www.aging.senate.gov/download/09/10/2026/testimony_winters-072926pdf"
+        }
+      ]
+    },
+    {
+      "id": "119-senate-338571",
+      "date": "2026-06-18",
+      "committee": "ssju00",
+      "source": "https://www.judiciary.senate.gov/committee-activity/hearings/executive-business-meeting-06-18-2026",
+      "witnesses": []
+    },
+    {
+      "id": "119-senate-338562",
+      "date": "2026-06-16",
+      "committee": "sshr09",
+      "source": "https://www.help.senate.gov/hearings/the-future-of-k-12-education-in-the-age-of-artificial-intelligence",
+      "witnesses": [
+        {
+          "name": "Joshua Jones",
+          "position": "CEO",
+          "organization": "QuantHub",
+          "url": "https://www.help.senate.gov/download/jones-testimonypdf"
+        },
+        {
+          "name": "Erin Mote",
+          "position": "CEO",
+          "organization": "InnovateEDU and EDSAFE AI Alliance",
+          "url": "https://www.help.senate.gov/download/mote-testimonypdf"
+        },
+        {
+          "name": "Cynthia (Cindy) Marten",
+          "position": "Secretary of Education",
+          "organization": "Delaware Department of Education",
+          "url": "https://www.help.senate.gov/download/marten-testimonypdf"
+        }
+      ]
+    },
+    {
+      "id": "119-senate-338552",
+      "date": "2026-06-11",
+      "committee": "ssbk00",
+      "source": "https://www.banking.senate.gov/hearings/ai-and-the-american-dream-promoting-innovation-affordability-and-american-dominance/",
+      "witnesses": [
+        {
+          "name": "Mike Flynn",
+          "position": "Senior Vice President and Counsel",
+          "organization": "The Information Technology Industry Council",
+          "url": "https://www.banking.senate.gov/wp-content/uploads/meetings/70C73FD8-D327-4BC2-B9AE-4897802E819A/flynn_testimony_6-11-26.pdf"
+        },
+        {
+          "name": "David Feith",
+          "position": "Senior Fellow",
+          "organization": "Hudson Institute",
+          "url": "https://www.banking.senate.gov/wp-content/uploads/meetings/70C73FD8-D327-4BC2-B9AE-4897802E819A/feith_testimony_6-11-26.pdf"
+        },
+        {
+          "name": "Will Rinehart",
+          "position": "Senior Fellow",
+          "organization": "The American Enterprise Institute",
+          "url": "https://www.banking.senate.gov/wp-content/uploads/meetings/70C73FD8-D327-4BC2-B9AE-4897802E819A/rinehart_testimony_6-11-26.pdf"
+        },
+        {
+          "name": "Sarah Myers West",
+          "position": "Co-Executive Director",
+          "organization": "AI Now",
+          "url": "https://www.banking.senate.gov/wp-content/uploads/meetings/70C73FD8-D327-4BC2-B9AE-4897802E819A/west_testimony_6-11-26.pdf"
+        }
+      ]
+    },
+    {
+      "id": "119-senate-338353",
+      "date": "2026-04-30",
+      "committee": "ssju00",
+      "source": "https://www.judiciary.senate.gov/committee-activity/hearings/executive-business-meeting-04-30-2026",
+      "witnesses": []
+    },
+    {
+      "id": "119-senate-338140",
+      "date": "2026-04-15",
+      "committee": "sseg01",
+      "source": "https://www.energy.senate.gov/hearings/hearings-subcommittee-on-energy-to-receive-testimony-on-pending-legislation/",
+      "witnesses": [
+        {
+          "name": "David L. Morenoff",
+          "position": "Deputy General Counsel",
+          "organization": "Federal Energy Regulatory Commission",
+          "url": "https://www.energy.senate.gov/wp-content/uploads/meetings/44F0458D-C261-43FF-9190-2F6BD2DC5256/Morenoff%20Testimony%20-%20SENR%20Energy%20Subcmte%20Hrg%204-15-26.pdf"
+        },
+        {
+          "name": "Kal Ayoub",
+          "position": "Director, Office of Electric Reliability",
+          "organization": "Federal Energy Regulatory Commission",
+          "url": "https://www.energy.senate.gov/wp-content/uploads/meetings/44F0458D-C261-43FF-9190-2F6BD2DC5256/Ayoub%20Testimony%20-%20SENR%20Energy%20Subcmte%20Hrg%204-15-26.pdf"
+        }
+      ]
+    },
+    {
+      "id": "119-senate-338066",
+      "date": "2026-03-19",
+      "committee": "sshr00",
+      "source": "https://www.help.senate.gov/hearings/member-day-03-19-2026",
+      "witnesses": []
+    },
+    {
+      "id": "119-senate-338022",
+      "date": "2026-03-03",
+      "committee": "sscm37",
+      "source": "https://www.commerce.senate.gov/meetings/less-hype-more-help-ai-that-improves-safety-productivity-and-care/",
+      "witnesses": [
+        {
+          "name": "Demetri Giannikopoulos",
+          "position": "Chief Innovation Officer",
+          "organization": "Rad AI",
+          "url": "https://www.commerce.senate.gov/wp-content/uploads/media/doc/Written%20Testimony%20of%20Demetri%20Giannikopoulos.pdf"
+        },
+        {
+          "name": "Brittany Ng",
+          "position": "Vice President",
+          "organization": "Siemens Digital Industries Software",
+          "url": "https://www.commerce.senate.gov/wp-content/uploads/meetings/8E4B2C68-22AF-44E2-BE77-ED4B1F30E7C6/Brittany%20Ng%20Written%20Testimony_March%203rd%20Commerce%20Hearing.pdf"
+        },
+        {
+          "name": "Damion Shelton",
+          "position": "Co-Founder and Chairman",
+          "organization": "Agility Robotics",
+          "url": "https://www.commerce.senate.gov/wp-content/uploads/media/doc/Damion%20Shelton%20Senate%20Commerce%20Testimony%20for%203-3-26%20AI%20hearing.pdf"
+        },
+        {
+          "name": "Mark Muro",
+          "position": "Senior Fellow, Metropolitan Policy Program",
+          "organization": "Brookings Institution",
+          "url": "https://www.commerce.senate.gov/wp-content/uploads/meetings/8E4B2C68-22AF-44E2-BE77-ED4B1F30E7C6/030326%20Written%20Testimony%20Senate%20Commerce.pdf"
+        }
+      ]
+    },
+    {
+      "id": "119-senate-337707",
+      "date": "2025-12-02",
+      "committee": "ssfr02",
+      "source": "https://www.foreign.senate.gov/hearings/countering-chinas-challenge-to-american-ai-leadership",
+      "witnesses": [
+        {
+          "name": "Gregory C. Allen",
+          "position": "Senior Adviser, Wadhwani AI Center",
+          "organization": "Center for Strategic and International Studies",
+          "url": "https://www.foreign.senate.gov/imo/media/doc/5c78c941-bd21-2468-1d2c-957537481348/120225_Allen_Testimony.pdf"
+        },
+        {
+          "name": "Tarun Chhabra",
+          "position": "Head of National Security Policy and Distinguished Visiting Fellow",
+          "organization": "Anthropic and Hoover Institution, respectively",
+          "url": "https://www.foreign.senate.gov/imo/media/doc/5c78c941-bd21-2468-1d2c-957537481348/120225_Chhabra_Testimony.pdf"
+        },
+        {
+          "name": "Chris Miller",
+          "position": "Professor and Nonresident Senior Fellow",
+          "organization": "The Fletcher School at Tufts University and American Enterprise Institute, respectively",
+          "url": "https://www.foreign.senate.gov/imo/media/doc/5c78c941-bd21-2468-1d2c-957537481348/120225_Miller_Testimony.pdf"
+        },
+        {
+          "name": "James Mulvenon",
+          "position": "Chief Intelligence Officer",
+          "organization": "Pamir Consulting, LLC",
+          "url": "https://www.foreign.senate.gov/imo/media/doc/5c78c941-bd21-2468-1d2c-957537481348/120225_Mulvenon_Testimony.pdf"
+        }
+      ]
+    },
+    {
+      "id": "119-senate-337474",
+      "date": "2025-10-09",
+      "committee": "sshr00",
+      "source": "https://www.help.senate.gov/hearings/ais-potential-to-support-patients-workers-children-and-families",
+      "witnesses": [
+        {
+          "name": "Russ B. Altman",
+          "position": "Kenneth Fong Professor and Senior Fellow at the Stanford Institute for Human-Centered AI",
+          "organization": "Stanford University",
+          "url": "https://www.help.senate.gov/imo/media/doc/5176fe8a-b2bd-9e83-d9e6-ce010854bd6a/Altman%20Testimony.pdf"
+        },
+        {
+          "name": "John Bailey",
+          "position": "Nonresident Senior Fellow",
+          "organization": "American Enterprise Institute",
+          "url": "https://www.help.senate.gov/imo/media/doc/5176fe8a-b2bd-9e83-d9e6-ce010854bd6a/Bailey%20Testimony.pdf"
+        },
+        {
+          "name": "Harriet Pearson",
+          "position": "Managing Principal",
+          "organization": "Axia Advisory",
+          "url": "https://www.help.senate.gov/imo/media/doc/5176fe8a-b2bd-9e83-d9e6-ce010854bd6a/Pearson%20Testimony.pdf"
+        },
+        {
+          "name": "Juliet Schor",
+          "position": "Professor of Sociology",
+          "organization": "Boston College",
+          "url": "https://www.help.senate.gov/imo/media/doc/5176fe8a-b2bd-9e83-d9e6-ce010854bd6a/Schor%20Testimony.pdf"
+        },
+        {
+          "name": "Carlos Aramayo",
+          "position": "President",
+          "organization": "UNITE HERE Local 26",
+          "url": "https://www.help.senate.gov/imo/media/doc/5176fe8a-b2bd-9e83-d9e6-ce010854bd6a/Aramayo%20Testimony.pdf"
+        }
+      ]
+    },
+    {
+      "id": "119-senate-337424",
+      "date": "2025-09-16",
+      "committee": "ssju22",
+      "source": "https://www.judiciary.senate.gov/committee-activity/hearings/examining-the-harm-of-ai-chatbots",
+      "witnesses": [
+        {
+          "name": "Jane Doe",
+          "position": "Mother",
+          "organization": null,
+          "url": "https://www.judiciary.senate.gov/download/2025-09-16-pm_-testimony_-doepdf"
+        },
+        {
+          "name": "Megan Garcia",
+          "position": "Mother",
+          "organization": null,
+          "url": "https://www.judiciary.senate.gov/download/2025-09-16-pm_-testimony_-garciapdf"
+        },
+        {
+          "name": "Matthew Raine",
+          "position": "Father",
+          "organization": null,
+          "url": "https://www.judiciary.senate.gov/download/2025-09-16-pm_-testimony_-rainepdf"
+        },
+        {
+          "name": "Robbie Torney",
+          "position": "Senior Director, AI Programs",
+          "organization": "Common Sense Media",
+          "url": "https://www.judiciary.senate.gov/download/2025-09-16-pm_-testimony_-torneypdf"
+        },
+        {
+          "name": "Mitch Prinstein",
+          "position": "Chief of Psychology Strategy and Integration",
+          "organization": "American Psychological Association",
+          "url": "https://www.judiciary.senate.gov/download/2025-09-16-pm_-testimony_-prinsteinpdf"
+        }
+      ]
+    },
+    {
+      "id": "119-senate-337395",
+      "date": "2025-09-10",
+      "committee": "sscm37",
+      "source": "https://www.commerce.senate.gov/meetings/aive-got-a-plan-americas-ai-action-plan/",
+      "witnesses": [
+        {
+          "name": "Michael Kratsios",
+          "position": "Director",
+          "organization": "White House Office of Science and Technology Policy",
+          "url": "https://www.commerce.senate.gov/wp-content/uploads/meetings/CC38A3CF-2D31-4125-802B-DD65F644F0D0/9.10.25%20WH%20OSTP%20Director%20Kratsios%20hearing%20testimony%20for%20US%20Senate%20Commerce%20Committee.pdf"
+        }
+      ]
+    },
+    {
+      "id": "119-senate-337317",
+      "date": "2025-07-30",
+      "committee": "ssbk04",
+      "source": "https://www.banking.senate.gov/hearings/guardrails-and-growth-ais-role-in-capital-and-insurance-markets/",
+      "witnesses": [
+        {
+          "name": "Kevin Kalinich",
+          "position": "Intangible Assets Global Leader",
+          "organization": "Aon",
+          "url": "https://www.banking.senate.gov/wp-content/uploads/meetings/5F1B54AE-BAB9-4EAE-8112-1DE0B29679E9/kalinich_testimony_7-30-25.pdf"
+        },
+        {
+          "name": "Tal Cohen",
+          "position": "President",
+          "organization": "Nasdaq",
+          "url": "https://www.banking.senate.gov/wp-content/uploads/meetings/5F1B54AE-BAB9-4EAE-8112-1DE0B29679E9/cohen_testimony_7-30-25.pdf"
+        },
+        {
+          "name": "David Cox",
+          "position": "Vice President for AI Models",
+          "organization": "IBM Research",
+          "url": "https://www.banking.senate.gov/wp-content/uploads/meetings/5F1B54AE-BAB9-4EAE-8112-1DE0B29679E9/cox_testimony_7-30-25.pdf"
+        }
+      ]
+    },
+    {
+      "id": "119-senate-337253",
+      "date": "2025-07-16",
+      "committee": "ssju22",
+      "source": "https://www.judiciary.senate.gov/committee-activity/hearings/too-big-to-prosecute-examining-the-ai-industrys-mass-ingestion-of-copyrighted-works-for-ai-training",
+      "witnesses": [
+        {
+          "name": "Maxwell Pritt",
+          "position": "Partner",
+          "organization": "Boies Schiller Flexner LLP",
+          "url": "https://www.judiciary.senate.gov/download/08/06/2025/2025-07-16_-testimony_-prittpdf"
+        },
+        {
+          "name": "Michael Smith",
+          "position": "Professor of Information Technology and Marketing",
+          "organization": "Carnegie Mellon University",
+          "url": "https://www.judiciary.senate.gov/download/08/06/2025/2025-07-16_-testimony_-smithpdf"
+        },
+        {
+          "name": "David Baldacci",
+          "position": "Bestselling Author",
+          "organization": null,
+          "url": "https://www.judiciary.senate.gov/download/08/06/2025/2025-07-16_-testimony_-baldaccipdf"
+        },
+        {
+          "name": "Bhamati Viswanathan",
+          "position": "Professor of Law",
+          "organization": "New England Law School",
+          "url": "https://www.judiciary.senate.gov/download/2025-07-16_-testimony_-viswanathanpdf"
+        },
+        {
+          "name": "Edward Lee",
+          "position": "Professor of Law",
+          "organization": "Santa Clara University School of Law",
+          "url": "https://www.judiciary.senate.gov/download/2025-07-16_-testimony_-leepdf"
+        }
+      ]
+    },
+    {
+      "id": "119-senate-336979",
+      "date": "2025-05-21",
+      "committee": "ssju28",
+      "source": "https://www.judiciary.senate.gov/committee-activity/hearings/the-good-the-bad-and-the-ugly-ai-generated-deepfakes-in-2025",
+      "witnesses": [
+        {
+          "name": "Martina McBride",
+          "position": "Country Music Singer-Songwriter",
+          "organization": null,
+          "url": "https://www.judiciary.senate.gov/download/2025-05-21_pm_testimony_mcbride"
+        },
+        {
+          "name": "Mitch Glazier",
+          "position": "Chief Executive Officer",
+          "organization": "Recording Industry Association of America",
+          "url": "https://www.judiciary.senate.gov/download/2025-05-21_pm_testimony_glazier"
+        },
+        {
+          "name": "Christen Price",
+          "position": "Senior Legal Counsel",
+          "organization": "National Center on Sexual Exploitation (NCOSE)",
+          "url": "https://www.judiciary.senate.gov/download/2025-05-21_pm_testimony_price"
+        },
+        {
+          "name": "Justin Brookman",
+          "position": "Director of Technology Policy",
+          "organization": "Consumer Reports",
+          "url": "https://www.judiciary.senate.gov/download/2025-05-21_pm_testimony_brookman"
+        },
+        {
+          "name": "Suzana Carlos",
+          "position": "Head of Music Policy",
+          "organization": "YouTube",
+          "url": "https://www.judiciary.senate.gov/download/2025-05-21_pm_testimony_carlos"
+        }
+      ]
+    },
+    {
+      "id": "119-senate-336923",
+      "date": "2025-05-08",
+      "committee": "sscm00",
+      "source": "https://www.commerce.senate.gov/meetings/winning-the-ai-race-strengthening-u-s-capabilities-in-computing-and-innovation/",
+      "witnesses": [
+        {
+          "name": "Sam Altman",
+          "position": "Co-Founder and Chief Executive Officer",
+          "organization": "OpenAI",
+          "url": "https://www.commerce.senate.gov/wp-content/uploads/meetings/5E6FFBDC-13B0-4BD5-9117-EAF6A1D18B82/Sam%20Altman%20-%205-8-25%20Senate%20Commerce%20Committee%20Testimony.pdf"
+        },
+        {
+          "name": "Lisa Su",
+          "position": "Chief Executive Officer and Chair",
+          "organization": "Advanced Micro Devices (AMD)",
+          "url": "https://www.commerce.senate.gov/wp-content/uploads/meetings/5E6FFBDC-13B0-4BD5-9117-EAF6A1D18B82/AMD%20CEO%20Lisa%20Su%20Senate%20Commerce%20Committee%20Prepared%20Remarks%20May%202025.pdf"
+        },
+        {
+          "name": "Michael Intrator",
+          "position": "Co-Founder and Chief Executive Officer",
+          "organization": "CoreWeave",
+          "url": "https://www.commerce.senate.gov/wp-content/uploads/meetings/5E6FFBDC-13B0-4BD5-9117-EAF6A1D18B82/CoreWeave%20Written%20Testimony%20Senate%20Commerce%2005.08.25.pdf"
+        },
+        {
+          "name": "Brad Smith",
+          "position": "Vice Chair and President",
+          "organization": "Microsoft Corporation",
+          "url": "https://www.commerce.senate.gov/wp-content/uploads/meetings/5E6FFBDC-13B0-4BD5-9117-EAF6A1D18B82/Brad%20Smith%20Senate%20Commerce%20Committee%20Written%20Testimony%205.6.pdf"
+        }
+      ]
+    },
+    {
+      "id": "119-house-118220",
+      "date": "2025-05-08",
+      "committee": "hsas35",
+      "source": "https://armedservices.house.gov/calendar/eventsingle.aspx?EventID=5112",
+      "witnesses": [
+        {
+          "name": "Katie Arrington",
+          "position": "Performing the Duties of Chief Information Officer",
+          "organization": "U.S. Department of Defense",
+          "url": "https://docs.house.gov/meetings/AS/AS35/20250508/118220/HHRG-119-AS35-Wstate-ArringtonK-20250508.pdf"
+        },
+        {
+          "name": "Douglas Matty",
+          "position": "Chief Digital and Artificial Intelligence Officer",
+          "organization": "U.S. Department of Defense",
+          "url": "https://armedservices.house.gov/uploadedfiles/5.8_matty_testimony.pdf"
+        }
+      ]
+    },
+    {
+      "id": "119-senate-336893",
+      "date": "2025-04-30",
+      "committee": "sscm00",
+      "source": "https://www.commerce.senate.gov/meetings/executive-session-9/",
+      "witnesses": []
+    },
+    {
+      "id": "119-nochamber-336816",
+      "date": "2025-04-09",
+      "committee": "jjec00",
+      "source": "https://www.jec.senate.gov/posts_joint/reducing-waste-fraud-and-abuse-through-innovation-how-ai-data-can-improve-government-efficiency-d174c7cb/",
+      "witnesses": [
+        {
+          "name": "Brian J. Miller",
+          "position": "Nonresident Fellow",
+          "organization": "American Enterprise Institute",
+          "url": "https://www.jec.senate.gov/wp-content/uploads/2026/09/61ff3480-92d4-4798-abbb-35fa2360a278-dr-brian-j-miller-testimony.pdf"
+        },
+        {
+          "name": "Sterling Thomas",
+          "position": "Chief Scientist",
+          "organization": "Government Accountability Office",
+          "url": "https://www.jec.senate.gov/wp-content/uploads/2026/09/69764851-44ba-4c6b-8c11-8dcfd2c7642b-dr-sterling-thomas-testimony.pdf"
+        },
+        {
+          "name": "Neil Chilson",
+          "position": "Head of AI Policy",
+          "organization": "Abundance Institute",
+          "url": "https://www.jec.senate.gov/wp-content/uploads/2026/09/7fd3e4f5-2b6c-483f-bc60-5fc362f91039-mr-neil-chilson-testimony.pdf"
+        },
+        {
+          "name": "Andrew Cannarsa",
+          "position": "Executive Director",
+          "organization": "Council of the Inspectors General on Integrity and Efficiency",
+          "url": "https://www.jec.senate.gov/wp-content/uploads/2026/09/c65fc1f2-f6f7-427b-8d20-6d0fa442b533-mr-andrew-cannarsa-testimony.pdf"
+        }
+      ]
+    },
+    {
+      "id": "119-senate-336752",
+      "date": "2025-03-25",
+      "committee": "ssas21",
+      "source": "https://www.armed-services.senate.gov/hearings/to-receive-testimony-on-harnessing-artificial-intelligence-cyber-capabilities",
+      "witnesses": [
+        {
+          "name": "Dan Tadross",
+          "position": "Head of Public Sector",
+          "organization": "Scale AI",
+          "url": "https://www.armed-services.senate.gov/download/testimony/tadross-testimony"
+        },
+        {
+          "name": "David Ferris",
+          "position": "Global Head of Public Sector",
+          "organization": "Cohere",
+          "url": "https://www.armed-services.senate.gov/download/testimony/ferris-testimony"
+        },
+        {
+          "name": "Jim Mitre",
+          "position": "Vice President and Director",
+          "organization": "RAND Global and Emerging Risks",
+          "url": "https://www.armed-services.senate.gov/download/testimony/mitre-testimony"
+        }
+      ]
+    },
+    {
+      "id": "119-senate-336715",
+      "date": "2025-03-12",
+      "committee": "sscm00",
+      "source": "https://www.commerce.senate.gov/meetings/executive-session-7/",
+      "witnesses": []
+    }
+  ]
+}

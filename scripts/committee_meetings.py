@@ -28,6 +28,27 @@ REPAIRS = {
         "https://docs.house.gov/meetings/IF/IF14/20250903/118560/HHRG-119-IF14-Wstate-ParkerT-20250903.pdf",
     ("119-house-118560", "HHRG-119-IF14-Wstate-IbrahimA-20250903.pdf"):
         "https://energycommerce.house.gov/uploadedfiles/Testimony_Ibrahim_09_03_2025_HE_Hearing_e20926a6c6.pdf",
+    # These Congress.gov URLs returned 200 with a PDF Content-Type but HTML bodies.
+    ("119-house-119165", "HHRG-119-ZS00-Wstate-MahmoodY-20260416.pdf"):
+        "https://docs.house.gov/meetings/ZS/ZS00/20260416/119165/HHRG-119-ZS00-Wstate-MahmoodY-20260416.pdf",
+    ("119-house-118982", "HHRG-119-HM08-Wstate-MalchanoM-20260317.pdf"):
+        "https://docs.house.gov/meetings/HM/HM08/20260317/118982/HHRG-119-HM08-Wstate-MalchanoM-20260317.pdf",
+    ("119-house-118819", "HHRG-119-ED00-Wstate-FrazierK-20260114.pdf"):
+        "https://docs.house.gov/meetings/ED/ED00/20260114/118819/HHRG-119-ED00-Wstate-FrazierK-20260114.pdf",
+    ("119-house-118625", "HHRG-119-BA21-Wstate-LauC-20250918.pdf"):
+        "https://docs.house.gov/meetings/BA/BA21/20250918/118625/HHRG-119-BA21-Wstate-LauC-20250918.pdf",
+}
+
+# Fill only missing affiliations, as listed at the hearing. The House calendar
+# contains a typo in Alperovitch's surname. Preserve the original file URLs.
+# https://chinaselectcommittee.house.gov/committee-activity/hearings/china-s-campaign-to-steal-america-s-ai-edge
+# https://www.govinfo.gov/content/pkg/CHRG-119hhrg65790/html/CHRG-119hhrg65790.htm
+REVIEWED_ROLES = {
+    ("119-house-119165", "Mr. Dmitri Alperovitch"): ("Chairman", "Silverado Policy Accelerator"),
+    ("119-house-119165", "Mr. Yusuf Mahmood"): ("Director of AI and Emerging Technology", "America First Policy Institute"),
+    ("119-house-119165", "Mr. Kyle Chan"): ("Fellow", "John L. Thornton China Center at Brookings"),
+    ("119-house-118980", "Dr. David Slykhuis"): ("Dean, Dewar College of Education and Human Services",
+                                                "Valdosta State University, representing AACTE"),
 }
 
 
@@ -35,6 +56,11 @@ def consolidate(meeting):
     """Keep panels separate, deduplicating repeated rows only within one event."""
     witnesses = {}
     for witness in meeting["witnesses"]:
+        if meeting["id"] == "119-house-119165" and witness["name"] == "Mr. Dmitri Alperotvitch":
+            witness = {**witness, "name": "Mr. Dmitri Alperovitch"}
+        role = REVIEWED_ROLES.get((meeting["id"], witness["name"]))
+        if role and not witness["position"] and not witness["organization"]:
+            witness = {**witness, "position": role[0], "organization": role[1]}
         # The committee's five-person roster confirms both versions of Wright's name.
         # https://energycommerce.house.gov/calendar/eventsingle.aspx?EventID=21152
         if (meeting["id"] == "119-house-118560" and witness["name"] == "Dr. Vaile Wright"

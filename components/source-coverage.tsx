@@ -35,6 +35,10 @@ export function SourceCoverage() {
       </table>
     </div>
     <div className="space-y-2 leading-6 text-muted-foreground">
+      <p>Committee calendars update daily. For gaps in the federal index, we reviewed
+        {" "}{release.editorial.committeeWitnesses.count} nonmember witness listings in committee programs
+        on {formatDay(release.editorial.committeeWitnesses.reviewed)}. We check hearing links weekly and review
+        these supplemental listings quarterly.</p>
       {archived.map(r => <p key={r.id} className="border-l-2 border-primary pl-3">
         The House no longer lists the {r.id.replace("-q", " Q")} archive.
         We used the copy verified on {formatDay(r.checkedAt ?? lda.checkedAt)} and checked it against its published checksum.

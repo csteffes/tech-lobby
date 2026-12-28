@@ -12,8 +12,10 @@ from zoneinfo import ZoneInfo
 
 if __package__:
     from .release import parse, plan, unique, verify
+    from .hearing_links import validate_panels
 else:
     from release import parse, plan, unique, verify
+    from hearing_links import validate_panels
 
 DAILY = {"core", "lobbying", "contributions", "rosters", "catalog", "votes", "legislation", "rules",
          "hearings", "publications", "money", "records", "comments"}
@@ -94,6 +96,9 @@ def reconcile(data):
     meeting = parse(data, "committee-meetings")
     printed = parse(data, "printed-hearings")
     hearing_coverage(congress, meeting, printed)
+    panels = validate_panels(meeting["meetings"], parse(data, "committee-witnesses"))
+    if sum(len(panel["witnesses"]) for panel in panels.values()) != release["editorial"]["committeeWitnesses"]["count"]:
+        raise ValueError("Supplemental witness count differs from the release")
     status = congress["status"]
     catalog = parse(data, "bill-catalog")["bills"]
     bills = parse(data, "bills")["bills"]
@@ -139,11 +144,16 @@ def reconcile(data):
 
 
 def reminders(release, today):
+    notes = []
     review = release.get("editorial", {}).get("nonprofitGifts")
     if review and today >= date.fromisoformat(review["due"]):
-        return [f"Quarterly review due for nonprofit funding disclosures. Last reviewed {review['reviewed']}. "
-                "Check the source pages and amounts before updating reviewedAt."]
-    return []
+        notes.append(f"Quarterly review due for nonprofit funding disclosures. Last reviewed {review['reviewed']}. "
+                     "Check the source pages and amounts before updating reviewedAt.")
+    witnesses = release.get("editorial", {}).get("committeeWitnesses")
+    if witnesses and today >= date.fromisoformat(witnesses["due"]):
+        notes.append(f"Review supplemental committee testimony, last reviewed {witnesses['reviewed']}. "
+                     "Compare the programs and statements before updating reviewedAt.")
+    return notes
 
 
 def main():

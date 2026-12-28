@@ -1,0 +1,48 @@
+import unittest
+from datetime import date
+from unittest.mock import MagicMock
+from urllib.error import HTTPError
+
+from scripts.hearing_links import links, missing_panels, official, probe, validate_panels
+
+
+class HearingLinks(unittest.TestCase):
+    def setUp(self):
+        self.event = dict(id="119-senate-1", chamber="Senate", date="2025-03-04", committees=["sscm34"],
+                          title="Hearing", type="Open Hearing", status="Scheduled", witnesses=[], documents=[])
+        self.witness = dict(name="Test Person", url="https://www.commerce.senate.gov/example.pdf")
+        self.row = dict(id=self.event["id"], date=self.event["date"], committee="sscm34",
+                        source="https://www.commerce.senate.gov/hearing", witnesses=[self.witness])
+
+    def test_check_panel_date_and_exclude_overlaps(self):
+        panel = validate_panels([self.event], {"panels": [self.row]})
+        self.assertEqual(list(links([self.event], [], panel)),
+                         [(self.row["source"], "program"), (self.witness["url"], "statement")])
+        for field in (dict(committee="another"), dict(date="2025-03-05"), dict(id="119-senate-2"),
+                      dict(source="https://example.org/"), dict(witnesses=[self.witness, self.witness])):
+            with self.assertRaises(ValueError):
+                validate_panels([self.event], {"panels": [dict(self.row, **field)]})
+        with self.assertRaises(ValueError):
+            validate_panels([dict(self.event, witnesses=[self.witness])], {"panels": [self.row]})
+
+    def test_flag_hearings_after_one_week(self):
+        day = date(2025, 3, 11)
+        self.assertEqual(list(missing_panels([self.event], {}, day)), [self.event["id"]])
+        for change in (dict(date="2025-03-05"), dict(status="Postponed"), dict(status="Canceled"),
+                       dict(type="Open Business Meeting"), dict(witnesses=[self.witness])):
+            self.assertFalse(list(missing_panels([dict(self.event, **change)], {}, day)))
+        self.assertFalse(list(missing_panels([self.event], {self.event["id"]: self.row}, day)))
+
+    def test_official_https_sources_and_pdf_bytes(self):
+        for url in ("http://www.senate.gov", "https://senate.gov.invalid", "https://user@senate.gov",
+                    "https://notsenate.gov", "https://example.org"):
+            self.assertFalse(official(url))
+        opener = MagicMock()
+        response = opener.open.return_value.__enter__.return_value
+        response.read.return_value = b"%PDF-1.4"
+        url = self.witness["url"]
+        self.assertEqual(probe(opener, url, "statement"), "ok")
+        response.read.return_value = b"<html>File removed</html>"
+        self.assertEqual(probe(opener, url, "statement"), "check PDF")
+        opener.open.side_effect = HTTPError(url, 403, "Blocked", {}, None)
+        self.assertEqual(probe(opener, url, "program"), "403")

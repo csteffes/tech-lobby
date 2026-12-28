@@ -5,17 +5,23 @@
    "reviewed": "2026-12-26",
    "count": 96,
    "due": "2027-03-26"
+  },
+  "committeeWitnesses": {
+   "reviewed": "2026-12-28",
+   "count": 87,
+   "due": "2027-03-28"
   }
  },
- "id": "9738cebc47e4f3ec0c0e",
- "previous": "ba275cd382ef89bcf565",
- "assembledAt": "2026-12-28T05:29:30+00:00",
+ "id": "f73b431b766ba2d266aa",
+ "previous": "9738cebc47e4f3ec0c0e",
+ "assembledAt": "2026-12-28T05:33:22+00:00",
  "through": "2026-q3",
  "files": {
   "bill-catalog.json": "18ebcf308ea05f40809eaa1c0525348f0b5fcfe335c52a162011ab326e9dc98a",
   "bill-text-sources.json": "dac5adadb6a6f5f68540387f673c9b47b9aeaf9e12279620f33174000125b9d3",
   "bills.json": "1dca619f7cd2be9cdd4229a1b526eaa555849162b351983b9ee4dacf59b2a54b",
-  "committee-meetings.json": "ce0ee7f1ca8387ee33082f2fdd4a313878cce99c551b07033a8ab2f76bc8ec47",
+  "committee-meetings.json": "097a0b91ba5cde8770948bfbcb0c815f4a8da835b001ba63168cb4c1432771be",
+  "committee-witnesses.json": "62f9ae43ca382d801452a33bda2b60acf5a81863af615deea287a5dc0cdcb1e3",
   "company-display-names.json": "294f77c7300b661f18fdf683b08fb477e264ec8298e3062efc6ceeae37e3f66e",
   "company-logos.json": "b4d06d2d4bc9bef23ea6b0418bd6302b4f18227b110005dfc704650bbaf40f66",
   "congress-review.json": "a33f7b0188a73ec694dbd4ccfe6fdbaff13da54944fb53d86bc41872b1735360",
@@ -53,7 +59,7 @@
   "nonprofit-election.json": "6e0d4fef381d736c00b0e5ed72504a216cc2b29d812e03491fd33554dc2527b0",
   "nonprofit-gifts.json": "4a5d42c377a5c0b87ac790ab1ecbf3cfc43595d4be7607c64a684d78fb4cb9c6",
   "nonprofit-lobbying.json": "dbd1dd5c19c7da81a9b6ab77cf65890c6daeb931a2de2b610bce4b942ff63e4f",
-  "printed-hearings.json": "6a53bb84a9b2df2b16cfb5af0d2351fc299e1f79f152653463798392c0ce7a53",
+  "printed-hearings.json": "81e830e8922458b67aac11e3bccffe505da16510d975a477ba56551827c9c6ba",
   "public-records.json": "655e759017b0ce4177b9692b6cb8f8df793782c77be8f8e054e5032ecb6e4409",
   "quote-report.json": "8f5bca1546e1da772d5b2821064cdcfd3e5ec91252241c8d711cbaf55a66a14c",
   "register-review.json": "b03e96620ccbe9e5f89cf9ae5844b282ed955bc23c0093415d4b057328d8909e",
@@ -141,8 +147,8 @@
    "success": "2026-12-27"
   },
   "publications": {
-   "success": "2026-12-27",
-   "status": "checked"
+   "status": "checked",
+   "success": "2026-12-27"
   }
  },
  "sources": [
@@ -213,7 +219,7 @@
    "group": "publications",
    "name": "Published hearings",
    "checked": "2026-12-28",
-   "count": 46,
+   "count": 48,
    "unit": "selected · 1,196 distinct volumes checked"
   },
   {

@@ -282,7 +282,11 @@ def manifest(data, states, *, published_at=None):
     review_day = date.fromisoformat(gifts["reviewedAt"])
     editorial = dict(reviewed=gifts["reviewedAt"], count=len(gifts["gifts"]),
                      due=str(review_day + timedelta(days=90)))
-    result = dict(schema=SCHEMA, editorial={"nonprofitGifts": editorial}, id=current_id, previous=previous.get("id") if previous.get("id") != current_id else previous.get("previous"),
+    panels = parse(data, "committee-witnesses")
+    witness_review = dict(reviewed=panels["reviewedAt"], count=sum(len(p["witnesses"]) for p in panels["panels"]),
+                          due=str(date.fromisoformat(panels["reviewedAt"]) + timedelta(days=90)))
+    result = dict(schema=SCHEMA, editorial={"nonprofitGifts": editorial, "committeeWitnesses": witness_review},
+                  id=current_id, previous=previous.get("id") if previous.get("id") != current_id else previous.get("previous"),
                   assembledAt=published_at or datetime.now(timezone.utc).isoformat(timespec="seconds"),
                   through=snap["latestPeriodId"], files=files, jobs=states, sources=rows,
                   heldQuotes=sum(v["status"] != "found" for v in quotes["claims"].values()),

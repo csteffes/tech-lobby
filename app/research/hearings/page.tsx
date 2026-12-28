@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { PageHeading, SourceLink } from "@/components/ui-bits";
 import { billBySlug, formatDay } from "@/lib/congress";
 import source from "@/data/committee-meetings.json";
+import supplement from "@/data/committee-witnesses.json";
 import publications from "@/data/printed-hearings.json";
 
 export const metadata = {
@@ -21,11 +22,17 @@ type Meeting = {
   committees: string[];
   url: string;
   bills: string[];
-  witnesses: { name: string; position: string | null; organization: string | null }[];
+  program?: string;
+  witnesses: { name: string; position: string | null; organization: string | null; url?: string | null }[];
   documents: { label: string; url: string; kind: string }[];
 };
 
-const meetings = source.meetings as Meeting[];
+const panels = new Map(supplement.panels.map(panel => [panel.id, panel]));
+const meetings: Meeting[] = (source.meetings as Meeting[]).map(event => {
+  const panel = panels.get(event.id);
+  if (!panel || event.witnesses.length || panel.date !== event.date || !event.committees.includes(panel.committee)) return event;
+  return { ...event, program: panel.source, witnesses: panel.witnesses };
+});
 const meetingIds = new Set(meetings.map(m => m.id));
 
 function chamberLabel(chamber: string) {
@@ -64,8 +71,10 @@ export default function HearingsPage(props: Props) {
           source.pending === 0 ?
           `We checked details for all ${source.indexed.toLocaleString("en-US")} indexed committee events. This selection includes hearings and other meetings with relevant titles or links to tracked bills. ` :
           `We indexed ${source.indexed.toLocaleString("en-US")} events. Details for ${source.pending.toLocaleString("en-US")} still need a check. `}
-        Listings and documents come from <SourceLink href="https://www.congress.gov/committee-schedule">Congress.gov</SourceLink> and
-        the <SourceLink href="https://docs.house.gov/Committee/Calendar/ByWeek.aspx">House Committee Repository</SourceLink>.
+        Listings and documents come from <SourceLink href="https://www.congress.gov/committee-schedule">Congress.gov</SourceLink>,
+        the <SourceLink href="https://docs.house.gov/Committee/Calendar/ByWeek.aspx">House Committee Repository</SourceLink>
+        {" "}and committee programs. We checked supplemental witness lists
+        on {formatDay(supplement.reviewedAt)}. They cover nonmember witnesses listed by the committees.
         A written statement can differ from the remarks delivered at a hearing. An event can have multiple listings
         or be canceled. Witness lists reflect what the committee supplied.
       </p>
@@ -82,7 +91,8 @@ async function Meetings({ searchParams }: Props) {
   const volumes = published ? publications.volumes.filter(v =>
     normalize([v.title, v.jacket, v.chamber, ...v.committees].join(" ")).includes(normalize(q))) : [];
   const matches = published ? [] : meetings.filter(meeting => {
-    if (material && !meeting.documents.some(doc => doc.kind === material)) return false;
+    if (material && !meeting.documents.some(doc => doc.kind === material)
+      && !(material === "statement" && meeting.witnesses.some(w => w.url))) return false;
     const text = [meeting.title, meeting.chamber, ...meeting.committees, ...meeting.bills,
       ...meeting.witnesses.flatMap(w => [w.name, w.position, w.organization])].join(" ");
     return normalize(text).includes(normalize(q));
@@ -142,16 +152,21 @@ async function Meetings({ searchParams }: Props) {
               {meeting.status && /cancel|postpon/i.test(meeting.status) ? " · " + meeting.status : ""}
             </p>
             <h2 className="font-heading text-xl font-bold leading-snug">{meeting.title}</h2>
+            {meeting.id === "119-house-118819" && <p className="text-sm text-muted-foreground">
+              Kevin Frazier’s statement cover says 2025. The House calendar and published record both date the hearing to January 14, 2026.
+            </p>}
             <ul className="grid gap-3 sm:grid-cols-2">
               {meeting.witnesses.map((w, index) => (
                 <li key={w.name + index} className="text-sm">
                   <strong className="font-medium">{w.name}</strong>
                   <p className="text-muted-foreground">{[w.position, w.organization].filter(Boolean).join(" · ")}</p>
+                  {w.url && <SourceLink href={w.url}>Written statement</SourceLink>}
                 </li>
               ))}
             </ul>
             <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
               <SourceLink href={meeting.url}>Committee record</SourceLink>
+              {meeting.program && <SourceLink href={meeting.program}>Committee program</SourceLink>}
               {publications.volumes.filter(v => v.meeting === meeting.id).map(v =>
                 <Link key={v.id} className="font-medium text-primary"
                   href={"/research/hearings?material=published#volume-" + v.id}>{v.id === "119-house-1" ? "Addendum · 64103" : "Published hearing · " + v.jacket}</Link>)}

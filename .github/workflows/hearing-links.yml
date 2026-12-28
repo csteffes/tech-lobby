@@ -1,0 +1,23 @@
+name: Check hearing documents
+on:
+  schedule:
+    - cron: "37 15 * * 6"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/hearing_links.py
+            /data/committee-meetings.json
+            /data/committee-witnesses.json
+            /data/printed-hearings.json
+      - name: Inspect official hearing links and panels awaiting review
+        run: python3 -B scripts/hearing_links.py --links

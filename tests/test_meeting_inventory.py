@@ -61,6 +61,17 @@ class MeetingInventory(unittest.TestCase):
         self.assertEqual(normalize(row)["url"], url)
         self.assertEqual(normalize(row)["chamber"], "NoChamber")
 
+    def test_original_program_fills_only_missing_roles_in_the_verified_event(self):
+        row = event(119165)
+        row["witnesses"] = [dict(name="Mr. Dmitri Alperotvitch"), dict(name="Mr. Kyle Chan", position="Updated")]
+        first, second = normalize(row)["witnesses"]
+        self.assertEqual(first["name"], "Mr. Dmitri Alperovitch")
+        self.assertEqual(first["organization"], "Silverado Policy Accelerator")
+        self.assertEqual(second["position"], "Updated")
+        other = normalize({**row, "eventId": "119166"})["witnesses"][0]
+        self.assertEqual(other["name"], "Mr. Dmitri Alperotvitch")
+        self.assertIsNone(other["organization"])
+
     def test_next_run_resumes_using_only_verified_saved_bytes(self):
         rows = [event(1), event(2), event(3)]
         with patch("scripts.congress_sources.urllib.request.urlopen") as fetch:

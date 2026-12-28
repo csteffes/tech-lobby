@@ -35,6 +35,12 @@
     "committee": "hsif16",
     "package": "CHRG-119hhrg60730"
   },
+  "119-house-61207": {
+    "meeting": "119-house-118300",
+    "date": "2025-05-21",
+    "committee": "hsru00",
+    "package": "CHRG-119hhrg61207"
+  },
   "119-house-61734": {
     "meeting": "119-house-118621",
     "date": "2025-09-17",
@@ -155,6 +161,13 @@
     "committee": "sscm37",
     "package": "CHRG-119shrg62739",
     "source": "https://www.commerce.senate.gov/meetings/aive-got-a-plan-americas-ai-action-plan/"
+  },
+  "119-senate-63445": {
+    "meeting": "119-senate-338140",
+    "date": "2026-04-15",
+    "committee": "sseg01",
+    "package": "CHRG-119shrg63445",
+    "source": "https://www.energy.senate.gov/hearings/hearings-subcommittee-on-energy-to-receive-testimony-on-pending-legislation/"
   },
   "119-senate-64384": {
     "meeting": "119-senate-338022",
