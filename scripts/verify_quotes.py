@@ -51,6 +51,12 @@ class VisibleText(HTMLParser):
 def extract(url, offline):
     try:
         raw, meta = fetch(url, cache=CACHE / "quotes", offline=offline)
+        # Full-text Federal Register responses identify the notice. A generic
+        # HTML response at that URL does not establish removal of a passage.
+        parts = urlsplit(url)
+        document = re.fullmatch(r"/documents/full_text/text/\d{4}/\d{2}/\d{2}/(\d{4}-\d+)\.txt", parts.path)
+        if parts.hostname == "www.federalregister.gov" and document and document[1].encode() not in raw:
+            return {}, []
         if raw.startswith(b"%PDF"):
             texts = []
             for switch in ([], ["-layout"]):

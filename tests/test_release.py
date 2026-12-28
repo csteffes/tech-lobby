@@ -119,6 +119,13 @@ class EvidenceTests(unittest.TestCase):
         doc[url] = (meta, ["Revised full text. Get Unlimited Access"])
         self.assertEqual(check("earlier passage", [url], prior, doc)["status"], "missing")
 
+    def test_federal_register_full_text_requires_the_requested_notice(self):
+        url = "https://www.federalregister.gov/documents/full_text/text/2026/06/05/2026-11415.txt"
+        for number, expected in (("2026-11415", "missing"), ("2026-20321", "unreachable"), ("", "unreachable")):
+            text = ("<pre>" + "Other passage. " * 10 + "[FR Doc. " + number + "]</pre>").encode()
+            with patch("verify_quotes.fetch", return_value=(text, {})):
+                self.assertEqual(check("former text", [url], {}, {url: extract(url, False)})["status"], expected)
+
     def test_access_screen_is_distinct_from_a_removed_passage(self):
         url = "https://example.org/article"
         prior = dict(status="found", url=url, sha256="a"*64, spans=[[1, 4]], verifiedAt="2026-12-20")

@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "id": "359c01343e08fa4af998",
- "previous": "01f02a0fa52073c23cad",
- "assembledAt": "2026-12-28T01:06:31+00:00",
+ "id": "1a92389a0c3deacc0613",
+ "previous": "359c01343e08fa4af998",
+ "assembledAt": "2026-12-28T01:13:26+00:00",
  "through": "2026-q3",
  "files": {
   "bill-catalog.json": "0e0ca99d82063760511ea1c67eaf602e391a1d40e03d72fff14af4527ce26dc4",
@@ -21,8 +21,8 @@
   "evidence/people-and-federal-bills.json": "393ce2fbb4b616952b8e8e842205e65ef9ef27ab5497b3683898164e973402af",
   "evidence/preemption.json": "93402cec12e1a0e6cf1232cd56ff823c9ff6eff78d0f05ff108d6539197166b2",
   "evidence/state-bills.json": "1ff2b2cfe5d1970cac492c46479d7fcd0b7f48c3d6d068243615f91138051458",
-  "evidence-rejected.json": "83ffa5ea9d454c4236856995bd33be2693b22acea66b52423f612cb2d4a1a406",
-  "evidence.json": "8544f93837da07e5f42d69f1d3154ada128d8b4548a75202785e34f7bea6f988",
+  "evidence-rejected.json": "a5bfce73a2ccd4e78586a63f2026862b9cd2e211922ade76e89831e4bb1f483e",
+  "evidence.json": "878cfc788692828d9be17101e0750e93981e8dacce0e19eb7baad89635334292",
   "executives.json": "c301313a561272793a81037dfc45e9632ffdfddb739e13c30115fcbbccf8f5df",
   "fec-coverage.json": "1cf2dacbbf4f447c16a5ea9e4cbdfbfdac8c6b7e27f32db7fb2971cf6a90c31b",
   "fec-cycles.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
@@ -47,7 +47,7 @@
   "nonprofit-gifts.json": "4a5d42c377a5c0b87ac790ab1ecbf3cfc43595d4be7607c64a684d78fb4cb9c6",
   "nonprofit-lobbying.json": "dbd1dd5c19c7da81a9b6ab77cf65890c6daeb931a2de2b610bce4b942ff63e4f",
   "public-records.json": "e73e4810bb15e7dfc5aa640ab95e7cf776f6ca4510201df8be0903141eb67408",
-  "quote-report.json": "dac6fd9b4952634e186a5ab036e4276ee6cebff035f5451aec1498241580cfc3",
+  "quote-report.json": "3f1faa97bec257fc8455b2d2ca3529b3997b260621877250ee464f2d3e29610f",
   "register-review.json": "ed7a88f70dbfc37a4ca3a91da6d7dc8d97ffd6665fd24669691cb69ba27250c5",
   "snapshot.json": "aeafb8fbf268ec276e282ab3cfac0f97236a1db71eb364e7103e8f2e7d3d79ae",
   "state-bills.json": "c4ebd4adc98bb13abcc2a2d0acf85d63fbc665aacce0653f06df03aedf9d42f1",
@@ -228,8 +228,8 @@
   {
    "group": "quotes",
    "name": "Quotation checks",
-   "checked": "2026-12-27",
-   "count": 491,
+   "checked": "2026-12-28",
+   "count": 493,
    "unit": "verified passages"
   },
   {
@@ -296,6 +296,6 @@
    "unit": "matches for review"
   }
  ],
- "heldQuotes": 3,
- "unreachable": 4
+ "heldQuotes": 1,
+ "unreachable": 0
 }

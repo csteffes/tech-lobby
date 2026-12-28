@@ -11,6 +11,10 @@ on:
         type: choice
         options: [daily, full, pulse, verify-pins, verify-snapshot, verify-reviewed]
         default: daily
+      previous_snapshot:
+        description: Verify the full snapshot directly before a citation-only recheck on main
+        type: boolean
+        default: false
       rehearsal:
         description: Validate without publishing
         type: boolean
@@ -216,6 +220,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
+          fetch-depth: 2
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
@@ -228,6 +233,16 @@ jobs:
             test "$EXPECTED" = "$(jq -r '.id' data/release.json)"
           fi
           pip install -r scripts/requirements.txt
+      - name: Select the exact archived revision before the citation recheck
+        if: inputs.previous_snapshot && (inputs.mode == 'verify-reviewed' || inputs.mode == 'verify-snapshot')
+        run: |
+          python -B scripts/refresh.py --check
+          test "$(jq -r '.previous' data/release.json)" = "$(git show HEAD^:data/release.json | jq -r '.id')"
+          git diff --exit-code --quiet HEAD^ HEAD -- data \
+            ':(exclude)data/release.json' ':(exclude)data/quote-report.json' \
+            ':(exclude)data/evidence.json' ':(exclude)data/evidence-rejected.json'
+          git restore --source=HEAD^ --worktree -- data
+          python -B scripts/refresh.py --check
       - name: Restore and verify on a runner without source caches
         env:
           MODE: ${{ inputs.mode }}
@@ -244,3 +259,10 @@ jobs:
             *) flags+=(--promote "${CANDIDATE:?Missing full archive candidate}") ;;
           esac
           python -B scripts/cloud_archive.py verify "${flags[@]}"
+      - name: Confirm current House pins after the citation recheck
+        if: inputs.previous_snapshot && inputs.mode == 'verify-reviewed'
+        env: *private-archive
+        run: |
+          git restore --source=HEAD --worktree -- data
+          python -B scripts/cloud_archive.py sync
+          python -B scripts/cloud_archive.py verify --pins-only

@@ -1,8 +1,7 @@
 {
  "counts": {
-  "found": 491,
-  "unreachable": 1,
-  "missing": 2
+  "found": 493,
+  "unreachable": 1
  },
  "claims": {
   "b9966e5b7024080d7a369fb0f6f19ef42310ad5dff131cbc87285868c3f03ae6/quote": {
@@ -2593,7 +2592,7 @@
    "status": "found",
    "url": "https://opensource.nvidia.com/en-us/",
    "sha256": "03d9e93b783150350d630442ae325b20df5c9eb25b2d24c93194c4e7d89beb76",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2602,8 +2601,7 @@
     ]
    ],
    "normalization": "normalized",
-   "startPage": 1,
-   "availability": "unreachable"
+   "startPage": 1
   },
   "583f40396a6eda392e7b0baf697900d0c574add70f607839560bd35574c07ec7/quote": {
    "status": "found",
@@ -5608,8 +5606,8 @@
   "8d1c3837601ee27ffb487e97ffe5d02097786259fe67d11fa953cd8e3e1c6169/events[0].quote": {
    "status": "found",
    "url": "https://www.washingtonexaminer.com/policy/technology/3908559/desantis-ai-regulation-proposal-trump-warns-states-defer-authorities/",
-   "sha256": "ddc88e77f4c4809da0ed48daec6a56fdfccd0789a1dfa02804cc61d08d39ffd4",
-   "verifiedAt": "2026-12-27",
+   "sha256": "110cbe32b86e3f53aad0ce4936a05fedbb5d66e89f29b159c99411b4d39cce72",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -5618,8 +5616,7 @@
     ]
    ],
    "normalization": "normalized",
-   "startPage": 1,
-   "availability": "unreachable"
+   "startPage": 1
   },
   "da109967279d55341fcabfe443d15c5282857da0013f48b9f5a44739461f0f7e/events[0].quote": {
    "status": "found",
@@ -5697,12 +5694,34 @@
    "startPage": 1
   },
   "b44d8005d6538d56733cee957f21f6da6a78ffffeb49a276cb83965d8985e80d/events[2].quote": {
-   "status": "missing",
-   "url": null
+   "status": "found",
+   "url": "https://www.federalregister.gov/documents/full_text/text/2026/06/05/2026-11415.txt",
+   "sha256": "6ad66b8e9936e8a3fc1b8c2044f86264f0f590aa015f6bb74708e43cfbadc2e6",
+   "verifiedAt": "2026-12-28",
+   "layout": false,
+   "spans": [
+    [
+     2080,
+     2206
+    ]
+   ],
+   "normalization": "normalized",
+   "startPage": 1
   },
   "b44d8005d6538d56733cee957f21f6da6a78ffffeb49a276cb83965d8985e80d/events[3].quote": {
-   "status": "missing",
-   "url": null
+   "status": "found",
+   "url": "https://www.federalregister.gov/documents/full_text/text/2026/10/02/2026-20321.txt",
+   "sha256": "26c825f950be0e299f410416dda98689ab20e8d72bd80f70649d5216f098ea64",
+   "verifiedAt": "2026-12-28",
+   "layout": false,
+   "spans": [
+    [
+     2209,
+     2326
+    ]
+   ],
+   "normalization": "normalized",
+   "startPage": 1
   },
   "8d082145e7804b96bc4fff1b96de8abd2591bfd37edde8c9d09cbe61ce144f52/steps[2].excerpt": {
    "status": "found",
@@ -7103,7 +7122,7 @@
    "status": "found",
    "url": "https://ftp.ilga.gov/Public%20Acts/104/104-0538.htm",
    "sha256": "6217e5047cac83f8fa5b5cb28eee74fe6320d935b788a8f8b025aa25975b469e",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -7112,8 +7131,7 @@
     ]
    ],
    "normalization": "normalized",
-   "startPage": 1,
-   "availability": "unreachable"
+   "startPage": 1
   },
   "75056e3704e5f863c7d571d56785a87b0d64b65ed7727d35f1452922506339a7/steps[0].excerpt": {
    "status": "found",
@@ -7164,7 +7182,7 @@
    "status": "found",
    "url": "https://ftp.ilga.gov/Public%20Acts/104/104-0538.htm",
    "sha256": "6217e5047cac83f8fa5b5cb28eee74fe6320d935b788a8f8b025aa25975b469e",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -7173,8 +7191,7 @@
     ]
    ],
    "normalization": "normalized",
-   "startPage": 1,
-   "availability": "unreachable"
+   "startPage": 1
   },
   "210cded25bf7793b3368a2b83b3af93909841be6bcdcd4b5f303b59764978aae/thresholds[0].quote": {
    "status": "found",
@@ -8601,12 +8618,12 @@
    "status": "found"
   },
   "It is the policy of the United States to promote AI innovation and security by working collaboratively with the private sector": {
-   "url": null,
-   "status": "missing"
+   "url": "https://www.federalregister.gov/documents/full_text/text/2026/06/05/2026-11415.txt",
+   "status": "found"
   },
   "the executive branch shall use the terms \"Super Intelligence\" and \"SI\" in place of \"Artificial Intelligence\" and \"AI\"": {
-   "url": null,
-   "status": "missing"
+   "url": "https://www.federalregister.gov/documents/full_text/text/2026/10/02/2026-20321.txt",
+   "status": "found"
   },
   "no eligible entity or political subdivision thereof to which funds made available under subsection (b)(5)(A) are obligated on or after the date of enactment of this subsection may enforce, during the 5-year period beginning on the date of enactment of this subsection, any law or regulation of that eligible entity or a political subdivision thereof limiting, restricting, or otherwise regulating artificial intelligence models, artificial intelligence systems, or automated decision systems entered into interstate commerce.": {
    "url": "https://www.govinfo.gov/content/pkg/CREC-2025-06-28/html/CREC-2025-06-28-pt1-PgS4022-4.htm",
