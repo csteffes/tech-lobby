@@ -13713,81 +13713,6 @@
    "_file": "preemption.json"
   },
   {
-   "id": "white-house-preemption-2025-2026",
-   "title": "White House actions on state AI laws",
-   "subject": "white-house",
-   "subjectType": "bill",
-   "issue": "preemption",
-   "shift": null,
-   "events": [
-    {
-     "date": "2025-12-16",
-     "kind": "action",
-     "text": "The Federal Register published Executive Order 14365, which calls for a national framework that forbids conflicting state laws and creates a litigation task force.",
-     "quote": "The resulting framework must forbid State laws that conflict with the policy set forth in this order.",
-     "confidence": "verified",
-     "sources": [
-      {
-       "url": "https://www.govinfo.gov/content/pkg/FR-2025-12-16/html/2025-23092.htm",
-       "title": "Ensuring a National Policy Framework for Artificial Intelligence",
-       "publisher": "Federal Register",
-       "date": "2025-12-16",
-       "kind": "primary"
-      }
-     ]
-    },
-    {
-     "date": "2026-03-20",
-     "kind": "statement",
-     "text": "The White House published legislative recommendations asking Congress to preempt state AI laws that impose undue burdens.",
-     "quote": "Congress should preempt state AI laws that impose undue burdens to ensure a minimally burdensome national standard consistent with these recommendations, not fifty discordant ones.",
-     "confidence": "verified",
-     "sources": [
-      {
-       "url": "https://www.whitehouse.gov/wp-content/uploads/2026/03/03.20.26-National-Policy-Framework-for-Artificial-Intelligence-Legislative-Recommendations.pdf",
-       "title": "National Policy Framework for Artificial Intelligence legislative recommendations",
-       "publisher": "The White House",
-       "date": "2026-03-20",
-       "kind": "primary"
-      }
-     ]
-    },
-    {
-     "date": "2026-06-05",
-     "kind": "action",
-     "text": "The Federal Register published Executive Order 14409 on advanced AI innovation and security. The published text does not set a moratorium on state AI laws.",
-     "quote": "It is the policy of the United States to promote AI innovation and security by working collaboratively with the private sector",
-     "confidence": "verified",
-     "sources": [
-      {
-       "url": "https://www.federalregister.gov/documents/full_text/text/2026/06/05/2026-11415.txt",
-       "title": "Promoting Advanced Artificial Intelligence Innovation and Security",
-       "publisher": "Federal Register",
-       "date": "2026-06-05",
-       "kind": "primary"
-      }
-     ]
-    },
-    {
-     "date": "2026-10-02",
-     "kind": "action",
-     "text": "The Federal Register published Executive Order 14434 on terminology for Super Intelligence. The published text does not preempt state AI laws.",
-     "quote": "the executive branch shall use the terms \"Super Intelligence\" and \"SI\" in place of \"Artificial Intelligence\" and \"AI\"",
-     "confidence": "verified",
-     "sources": [
-      {
-       "url": "https://www.federalregister.gov/documents/full_text/text/2026/10/02/2026-20321.txt",
-       "title": "Inaugurating the Era of Super Intelligence",
-       "publisher": "Federal Register",
-       "date": "2026-10-02",
-       "kind": "primary"
-      }
-     ]
-    }
-   ],
-   "_file": "preemption.json"
-  },
-  {
    "id": "sb-1047-history",
    "title": "California SB 1047, 2024",
    "subject": "California SB 1047",
@@ -24261,12 +24186,12 @@
    "comparisons": 25,
    "relationships": 106,
    "disagreements": 0,
-   "timelines": 20,
+   "timelines": 19,
    "provisions": 6,
    "burdens": 19,
    "moves": 50,
    "events": 69
   },
-  "rejected": 12
+  "rejected": 13
  }
 }
