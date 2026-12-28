@@ -7,19 +7,19 @@
    "due": "2027-03-26"
   }
  },
- "id": "ba275cd382ef89bcf565",
- "previous": "07689f2c301b53ce9577",
- "assembledAt": "2026-12-28T04:46:01+00:00",
+ "id": "9738cebc47e4f3ec0c0e",
+ "previous": "ba275cd382ef89bcf565",
+ "assembledAt": "2026-12-28T05:29:30+00:00",
  "through": "2026-q3",
  "files": {
-  "bill-catalog.json": "897abfe7a8c8fa58455dd1a132e83168f2c11457b8993b794a6fa89ec1c78b68",
-  "bill-text-sources.json": "8551fc93a2f6b91bdc203076c59cd83ff1b59fb817204919c16aee6a00845613",
+  "bill-catalog.json": "18ebcf308ea05f40809eaa1c0525348f0b5fcfe335c52a162011ab326e9dc98a",
+  "bill-text-sources.json": "dac5adadb6a6f5f68540387f673c9b47b9aeaf9e12279620f33174000125b9d3",
   "bills.json": "1dca619f7cd2be9cdd4229a1b526eaa555849162b351983b9ee4dacf59b2a54b",
   "committee-meetings.json": "ce0ee7f1ca8387ee33082f2fdd4a313878cce99c551b07033a8ab2f76bc8ec47",
   "company-display-names.json": "294f77c7300b661f18fdf683b08fb477e264ec8298e3062efc6ceeae37e3f66e",
   "company-logos.json": "b4d06d2d4bc9bef23ea6b0418bd6302b4f18227b110005dfc704650bbaf40f66",
   "congress-review.json": "a33f7b0188a73ec694dbd4ccfe6fdbaff13da54944fb53d86bc41872b1735360",
-  "congress-sources.json": "b40c35457d9790851755c93ff0632eb95c3df3dd1c8b7c77e8eb0eda8be3712e",
+  "congress-sources.json": "ab06f2115e435b302a7b2a3e09d1a654e401cd9079d9def2bc2f20f89739382c",
   "entities.json": "9f4f6346885b0e18dbf38208f291b83b0a69f1fb440d1f878135443ba44be593",
   "evidence/action-plan.json": "ca0c1f830b01ea06488f205d656ec4bcb0aab604e3db184054c4507d41ebbc3f",
   "evidence/chips.json": "6a9145d5794583c87c15550931791d534d4b2696d1ce9360c95657e80afbbc14",
@@ -141,8 +141,8 @@
    "success": "2026-12-27"
   },
   "publications": {
-   "status": "checked",
-   "success": "2026-12-27"
+   "success": "2026-12-27",
+   "status": "checked"
   }
  },
  "sources": [
