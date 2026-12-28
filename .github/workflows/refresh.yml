@@ -229,6 +229,9 @@ jobs:
         run: |
           echo "::error::At least one collection failed and retained its last checked records."
           exit 1
+      - name: Alert if the staged release still needs review
+        if: "!cancelled() && steps.publish.outputs.review == 'true'"
+        run: python -B scripts/publish_refresh.py --check-review
 
   verify-archive:
     needs: refresh

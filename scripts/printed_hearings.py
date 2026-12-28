@@ -9,6 +9,7 @@ import time
 import xml.etree.ElementTree as ET
 from collections import deque
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 from urllib.parse import urlsplit
 
 if __package__:
@@ -17,6 +18,7 @@ else:
     from committee_meetings import TITLE
 
 BASE = "https://api.congress.gov/v3/hearing"
+REVIEWED = json.loads(Path(__file__).with_name("reviewed_hearings.json").read_bytes())
 
 
 def inventory(src, congresses, headers):
@@ -119,6 +121,58 @@ def fetch_volume(src, path, name, headers, reuse, saved_gpo):
     return normalize(detail, path)
 
 
+def link_publication(item, meetings):
+    """Check event identity separately from the upstream association, which can be wrong."""
+    key = item["id"]
+    review = REVIEWED.get(key)
+    event = item["meeting"]
+    item = {**item, "meeting": None, "committeeSource": None, "note": None}
+    # Both of these HTML files are covers. The PDFs contain the records.
+    if key in ("119-house-1", "119-nochamber-60491") and item["pdf"] and review and (
+            f'/{review["package"]}/' in item["pdf"]):
+        item["text"] = None
+        if key == "119-house-1":
+            item["note"] = "Addendum to the June 25 hearing, published with jacket 64103."
+    if key == "119-senate-60836":
+        item["note"] = "This record covers the public portion following the closed session."
+    if key == "119-senate-61426":
+        item["title"] = item["title"].replace(" IN COMPUTING AND INNOVATION" * 2, " IN COMPUTING AND INNOVATION")
+    if key == "119-house-60730":
+        item["title"] = item["title"].replace("ANDFUTURE", "AND FUTURE")
+    if key == "119-senate-62328" and not item["committees"]:
+        item["committees"] = ["Senate Judiciary Subcommittee on Crime and Counterterrorism"]
+
+    if review:
+        expected = review["meeting"]
+        # Jacket 61734 links to the same-day school choice hearing. Its
+        # committee, transcript and witnesses all identify event 118621.
+        if event and event != expected and (key, event) != ("119-house-61734", "119-house-118620"):
+            raise ValueError(f"Changed Congress.gov event association for {key}. Review the original documents.")
+        target = meetings.get(expected)
+        if target is None:
+            return item
+        if (review["committee"] not in target["committees"] or target["date"] != review["date"] or
+                not all(f'/{review["package"]}/' in url for url in (item["pdf"], item["text"]) if url)):
+            raise ValueError(f"Reviewed package, committee or date changed for {key}")
+        event = expected
+    if not event or event not in meetings:
+        return item
+    meeting = meetings[event]
+    if event.rsplit("-", 1)[0] != key.rsplit("-", 1)[0] or meeting["date"] not in item["dates"]:
+        return item
+    if review:
+        item["committeeSource"] = review.get("source")
+    else:
+        # Do not join on the date or an ID alone. Two subcommittees of the
+        # same House committee met June 4, 2025 and the API links both
+        # jacket 60677 (robocalls) and 60730 (AI) to the latter event.
+        title = re.findall(r"[a-z0-9]+", item["title"].lower())
+        if len(title) < 4 or title != re.findall(r"[a-z0-9]+", meeting["title"].lower()):
+            return item
+    item["meeting"] = event
+    return item
+
+
 def collect_volumes(src, congresses, meetings, *, replay=None):
     key = os.getenv("CONGRESS_API_KEY") or os.getenv("DATA_GOV_API_KEY")
     if not key and not src.offline:
@@ -138,8 +192,10 @@ def collect_volumes(src, congresses, meetings, *, replay=None):
             raise ValueError("Hearing volume differs from the checked source")
         if not item["title"] or not (item["pdf"] or item["text"]):
             incomplete.append(item["id"])
-        elif TITLE.search(item["title"]) or item["meeting"] in meetings:
-            results.append(item)
+        else:
+            item = link_publication(item, meetings)
+            if TITLE.search(item["title"]) or item["meeting"]:
+                results.append(item)
     with ThreadPoolExecutor(max_workers=3) as pool:
         for path, row in indexed.items():
             name = "volumes/" + path

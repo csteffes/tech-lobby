@@ -472,8 +472,8 @@ def build(src, only=None):
         outputs["committee-meetings"] = meetings
     if "publications" in selected:
         replay = current("congress-sources")["sources"] if src.offline and (DATA / "printed-hearings.json").exists() else None
-        selected_ids = {r["id"] for r in current("committee-meetings")["meetings"]}
-        volumes = collect_volumes(src, congresses, selected_ids, replay=replay)
+        selected_events = {r["id"]: r for r in current("committee-meetings")["meetings"]}
+        volumes = collect_volumes(src, congresses, selected_events, replay=replay)
         if (DATA / "printed-hearings.json").exists():
             prior = current("printed-hearings")
             if (volumes["indexed"] < prior["indexed"] * 0.98 or

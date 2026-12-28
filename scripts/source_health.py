@@ -79,6 +79,12 @@ def hearing_coverage(congress, meetings, printed):
     if (len(volumes) != printed["indexed"] or len(selected) != len(set(selected)) or
             set(selected) & incomplete or (set(selected) | incomplete) - volumes):
         raise ValueError("Published hearings differ from checked source IDs")
+    calendar = {m["id"]: m.get("date") for m in meetings["meetings"]}
+    for item in printed["volumes"]:
+        event = item.get("meeting")
+        if event and (event not in calendar or calendar[event] not in item["dates"] or
+                      event.rsplit("-", 1)[0] != item["id"].rsplit("-", 1)[0]):
+            raise ValueError("Hearing link does not match the meeting calendar")
 
 
 def reconcile(data):

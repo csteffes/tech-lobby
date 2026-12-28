@@ -1,0 +1,180 @@
+{
+  "119-house-1": {
+    "meeting": "119-house-119397",
+    "date": "2026-06-25",
+    "committee": "hsha00",
+    "package": "CHRG-119hhrg64103-add1"
+  },
+  "119-house-59655": {
+    "meeting": "119-house-117884",
+    "date": "2025-02-12",
+    "committee": "hsif17",
+    "package": "CHRG-119hhrg59655"
+  },
+  "119-house-60129": {
+    "meeting": "119-house-118133",
+    "date": "2025-04-09",
+    "committee": "hsif00",
+    "package": "CHRG-119hhrg60129"
+  },
+  "119-house-60594": {
+    "meeting": "119-house-118386",
+    "date": "2025-06-12",
+    "committee": "hssy20",
+    "package": "CHRG-119hhrg60594"
+  },
+  "119-house-60631": {
+    "meeting": "119-house-118288",
+    "date": "2025-05-21",
+    "committee": "hsif17",
+    "package": "CHRG-119hhrg60631"
+  },
+  "119-house-60730": {
+    "meeting": "119-house-118333",
+    "date": "2025-06-04",
+    "committee": "hsif16",
+    "package": "CHRG-119hhrg60730"
+  },
+  "119-house-61734": {
+    "meeting": "119-house-118621",
+    "date": "2025-09-17",
+    "committee": "hsgo12",
+    "package": "CHRG-119hhrg61734"
+  },
+  "119-house-61916": {
+    "meeting": "119-house-118596",
+    "date": "2025-09-15",
+    "committee": "hsvr11",
+    "package": "CHRG-119hhrg61916"
+  },
+  "119-house-62140": {
+    "meeting": "119-house-118369",
+    "date": "2025-06-12",
+    "committee": "hsfa19",
+    "package": "CHRG-119hhrg62140"
+  },
+  "119-house-62202": {
+    "meeting": "119-house-118686",
+    "date": "2025-11-18",
+    "committee": "hssm00",
+    "package": "CHRG-119hhrg62202"
+  },
+  "119-house-62455": {
+    "meeting": "119-house-118803",
+    "date": "2026-01-14",
+    "committee": "hssy15",
+    "package": "CHRG-119hhrg62455"
+  },
+  "119-house-63128": {
+    "meeting": "119-house-118723",
+    "date": "2025-12-17",
+    "committee": "hshm08",
+    "package": "CHRG-119hhrg63128"
+  },
+  "119-house-63432": {
+    "meeting": "119-house-118625",
+    "date": "2025-09-18",
+    "committee": "hsba21",
+    "package": "CHRG-119hhrg63432"
+  },
+  "119-house-63576": {
+    "meeting": "119-house-118735",
+    "date": "2025-12-10",
+    "committee": "hsba00",
+    "package": "CHRG-119hhrg63576"
+  },
+  "119-house-63839": {
+    "meeting": "119-house-119320",
+    "date": "2026-05-20",
+    "committee": "hssm00",
+    "package": "CHRG-119hhrg63839"
+  },
+  "119-house-64103": {
+    "meeting": "119-house-119397",
+    "date": "2026-06-25",
+    "committee": "hsha00",
+    "package": "CHRG-119hhrg64103"
+  },
+  "119-house-64201": {
+    "meeting": "119-house-118982",
+    "date": "2026-03-17",
+    "committee": "hshm08",
+    "package": "CHRG-119hhrg64201"
+  },
+  "119-house-64590": {
+    "meeting": "119-house-118220",
+    "date": "2025-05-08",
+    "committee": "hsas35",
+    "package": "CHRG-119hhrg64590"
+  },
+  "119-nochamber-60491": {
+    "meeting": "119-nochamber-336816",
+    "date": "2025-04-09",
+    "committee": "jjec00",
+    "package": "CHRG-119jhrg60491",
+    "source": "https://www.jec.senate.gov/posts_joint/reducing-waste-fraud-and-abuse-through-innovation-how-ai-data-can-improve-government-efficiency-d174c7cb/"
+  },
+  "119-senate-60836": {
+    "meeting": "119-senate-336752",
+    "date": "2025-03-25",
+    "committee": "ssas21",
+    "package": "CHRG-119shrg60836",
+    "source": "https://www.armed-services.senate.gov/hearings/to-receive-testimony-on-harnessing-artificial-intelligence-cyber-capabilities"
+  },
+  "119-senate-61426": {
+    "meeting": "119-senate-336923",
+    "date": "2025-05-08",
+    "committee": "sscm00",
+    "package": "CHRG-119shrg61426",
+    "source": "https://www.commerce.senate.gov/meetings/winning-the-ai-race-strengthening-u-s-capabilities-in-computing-and-innovation/"
+  },
+  "119-senate-61677": {
+    "meeting": "119-senate-336979",
+    "date": "2025-05-21",
+    "committee": "ssju28",
+    "package": "CHRG-119shrg61677",
+    "source": "https://www.judiciary.senate.gov/committee-activity/hearings/the-good-the-bad-and-the-ugly-ai-generated-deepfakes-in-2025"
+  },
+  "119-senate-61891": {
+    "meeting": "119-senate-337253",
+    "date": "2025-07-16",
+    "committee": "ssju22",
+    "package": "CHRG-119shrg61891",
+    "source": "https://www.judiciary.senate.gov/committee-activity/hearings/too-big-to-prosecute-examining-the-ai-industrys-mass-ingestion-of-copyrighted-works-for-ai-training"
+  },
+  "119-senate-62328": {
+    "meeting": "119-senate-337424",
+    "date": "2025-09-16",
+    "committee": "ssju22",
+    "package": "CHRG-119shrg62328",
+    "source": "https://www.judiciary.senate.gov/committee-activity/hearings/examining-the-harm-of-ai-chatbots"
+  },
+  "119-senate-62739": {
+    "meeting": "119-senate-337395",
+    "date": "2025-09-10",
+    "committee": "sscm37",
+    "package": "CHRG-119shrg62739",
+    "source": "https://www.commerce.senate.gov/meetings/aive-got-a-plan-americas-ai-action-plan/"
+  },
+  "119-senate-64384": {
+    "meeting": "119-senate-338022",
+    "date": "2026-03-03",
+    "committee": "sscm37",
+    "package": "CHRG-119shrg64384",
+    "source": "https://www.commerce.senate.gov/meetings/less-hype-more-help-ai-that-improves-safety-productivity-and-care/"
+  },
+  "119-senate-64451": {
+    "meeting": "119-senate-338685",
+    "date": "2026-07-29",
+    "committee": "spag00",
+    "package": "CHRG-119shrg64451",
+    "source": "https://www.aging.senate.gov/hearings/the-ai-deception-machine-deepfakes-chatbots-and-the-new-frontier-of-senior-fraud"
+  },
+  "119-senate-65509": {
+    "meeting": "119-senate-338689",
+    "date": "2026-07-30",
+    "committee": "sscm34",
+    "package": "CHRG-119shrg65509",
+    "source": "https://www.commerce.senate.gov/meetings/intelligent-networks-powering-artificial-intelligence-and-transforming-communications/"
+  }
+}

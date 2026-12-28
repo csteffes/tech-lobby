@@ -6,7 +6,7 @@ from copy import deepcopy
 from datetime import datetime, timezone, timedelta
 from unittest.mock import Mock, patch
 
-from scripts.printed_hearings import MODS, PACKAGE, SPECIAL_PATH, collect_volumes, fetch_volume, inventory, normalize
+from scripts.printed_hearings import MODS, PACKAGE, SPECIAL_PATH, collect_volumes, fetch_volume, inventory, link_publication, normalize
 from scripts.source_health import DAILY, WEEKLY, MONTHLY, freshness, hearing_coverage, reminders
 
 
@@ -78,11 +78,35 @@ class PrintedHearings(unittest.TestCase):
             src = Mock(offline=False, cache=Path(folder))
             src.json.side_effect = get
             src.checked.return_value = "2026-12-28"
-            result = collect_volumes(src, [119], set())
+            result = collect_volumes(src, [119], {})
         self.assertEqual(sleep.call_count, 5)
         self.assertEqual(result["indexed"], 5)
         self.assertEqual(result["incomplete"], ["119-house-3"])
         self.assertEqual([v["jacket"] for v in result["volumes"]], ["5", "4", "1"])
+
+    def test_same_day_and_explicit_id_alone_do_not_establish_an_event_link(self):
+        meeting = "119-house-118333"
+        events = {meeting: dict(date="2025-06-04", title="AI in the Everyday")}
+        item = dict(id="119-house-60677", title="Stopping illegal robocalls and robotexts",
+                    dates=["2025-06-04"], meeting=meeting)
+        self.assertIsNone(link_publication(item, events)["meeting"])
+        same = {**item, "title": "‘AI in the Everyday’"}
+        self.assertEqual(link_publication(same, events)["meeting"], meeting)
+        self.assertIsNone(link_publication(dict(same, dates=["2025-06-05"]), events)["meeting"])
+        self.assertIsNone(link_publication(dict(same, meeting=None), events)["meeting"])
+
+    def test_reviewed_cross_reference_is_bound_to_the_exact_package_committee_and_date(self):
+        meeting = "119-house-118621"
+        events = {meeting: dict(date="2025-09-17", committees=["hsgo12"])}
+        item = dict(id="119-house-61734", title="Shaping Tomorrow", dates=["2025-09-17"],
+                    text=None, pdf="https://congress.gov/119/chrg/CHRG-119hhrg61734/file.pdf",
+                    meeting="119-house-118620")
+        self.assertEqual(link_publication(item, events)["meeting"], meeting)
+        for change in (dict(meeting="119-house-118622"), dict(pdf=item["pdf"].replace("61734", "2"))):
+            with self.assertRaises(ValueError):
+                link_publication({**item, **change}, events)
+        with self.assertRaises(ValueError):
+            link_publication(item, {meeting: dict(date="2025-09-17", committees=["hsgo00"])})
 
     def test_official_fallback_is_limited_to_the_confirmed_jacket_and_status(self):
         src = Mock(offline=False)

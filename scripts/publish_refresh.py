@@ -1,7 +1,7 @@
 """Publish only tested data exports from the scheduled worker. Never force push."""
 from __future__ import annotations
 
-import json
+import argparse
 import os
 import subprocess
 import sys
@@ -19,6 +19,22 @@ def note(message):
     print(message, flush=True)
     with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
         out.write(message + "\n\n")
+
+
+def review_branch():
+    return "data-review/" + os.environ["GITHUB_RUN_ID"] + "-" + os.environ["GITHUB_RUN_ATTEMPT"]
+
+
+def check_review():
+    # Only called for a branch created by this attempt. The archive may
+    # take long enough for the approved data to have reached main already.
+    git("fetch", "--no-tags", "--depth=1", "origin", "refs/heads/main")
+    if git("rev-parse", "HEAD:data") == git("rev-parse", "FETCH_HEAD:data"):
+        note("The reviewed data is already on main.")
+        return
+    print(f"::error title=Data review required::The candidate on {review_branch()} has not reached main. "
+          "Use the comparison link in the run summary to review the changes.")
+    raise SystemExit(1)
 
 
 def main():
@@ -57,7 +73,7 @@ def main():
     if report["review"] or start != remote:
         if start != remote:
             note("Main advanced during validation. Review and retest the data against the new revision.")
-        branch = "data-review/" + os.environ["GITHUB_RUN_ID"] + "-" + os.environ["GITHUB_RUN_ATTEMPT"]
+        branch = review_branch()
         git("push", "origin", "HEAD:refs/heads/" + branch)
         with open(os.environ["GITHUB_OUTPUT"], "a") as out:
             print("review=true", file=out)
@@ -78,4 +94,9 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check-review", action="store_true", help="Alert if this attempt still needs review after backup")
+    if parser.parse_args().check_review:
+        check_review()
+    else:
+        main()

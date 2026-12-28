@@ -52,6 +52,7 @@ def consolidate(meeting):
         if url not in docs or docs[url]["kind"] == "supporting":
             docs[url] = {**doc, "url": url}
     return {**meeting, "documents": list(docs.values()), "witnesses": list(witnesses.values()),
+            "committees": list(dict.fromkeys(meeting.get("committees", []))),
             "bills": list(dict.fromkeys(meeting["bills"]))}
 
 

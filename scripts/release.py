@@ -145,6 +145,28 @@ def cents(value):
 def review_changes(old, new):
     """Do not silently accept changes in identity, attribution, or published leaders."""
     warnings = []
+    # A complete inventory with a stable count can still lose a published
+    # event or point a volume to a different proceeding. Compare against
+    # the last approved selections, independent of ordering or new records.
+    def links(row, field):
+        return row[field] if field == "meeting" else set(row[field])
+
+    for name, key, label, fields in (
+        ("committee-meetings", "meetings", "committee events", ("bills", "committees")),
+        ("printed-hearings", "volumes", "published hearings", ("meeting", "committees")),
+    ):
+        previous = read(old / f"{name}.json")
+        if not previous:
+            continue
+        before = {row["id"]: row for row in previous[key]}
+        after = {row["id"]: row for row in parse(new, name)[key]}
+        removed = sorted(before.keys() - after.keys())
+        if removed:
+            warnings.append(f"Removed {label} ({len(removed)}) include {', '.join(removed[:5])}")
+        for field in fields:
+            changed = sorted(k for k in before.keys() & after.keys() if links(before[k], field) != links(after[k], field))
+            if changed:
+                warnings.append(f"{label.capitalize()} with revised {field} ({len(changed)}) include {', '.join(changed[:5])}")
     for name, key in (("bills", "bills"), ("fec", "orgGifts"), ("federal-register", None)):
         a, b = (parse(d, name) for d in (old, new))
         x, y = (a[key], b[key]) if key else (a, b)

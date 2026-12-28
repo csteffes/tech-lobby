@@ -112,20 +112,23 @@ async function Meetings({ searchParams }: Props) {
           We checked {publications.indexed.toLocaleString("en-US")} distinct Congress.gov records on {formatDay(publications.checkedAt)}.
           {" "}{publications.incomplete.length} lacked a title or accessible file link.
           {" "}<SourceLink href="https://www.govinfo.gov/help/chrg">Published hearings</SourceLink> can appear months after an event.
-          We select relevant titles and volumes that Congress.gov links directly to selected meetings.
-          Dates below are hearing dates. Volumes and committee events can overlap.
+          We select relevant titles and publications linked to selected events. We check links against the
+          event date and title or review the original documents. An event can have more than one publication.
+          Dates below are hearing dates.
         </p>}
         {volumes.map(v => (
           <article id={"volume-" + v.id} key={v.id} className="scroll-mt-20 space-y-2 py-5">
             <p className="text-xs font-semibold text-muted-foreground">
-              {chamberLabel(v.chamber)} · {v.congress}th Congress · Jacket {v.jacket}
+              {chamberLabel(v.chamber)} · {v.congress}th Congress · {v.id === "119-house-1" ? "Jacket 64103 · Addendum 1" : "Jacket " + v.jacket}
               {v.dates.length > 0 && " · " + v.dates.map(d => formatDay(d)).join(", ")}
             </p>
             <h2 className="font-heading text-lg font-bold leading-snug">{v.title}</h2>
             <p className="text-sm text-muted-foreground">{v.committees.join(" · ")}</p>
+            {v.note && <p className="text-sm">{v.note}</p>}
             <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
               {v.text && <SourceLink href={v.text}>Read hearing</SourceLink>}
               {v.pdf && <SourceLink href={v.pdf}>Hearing PDF</SourceLink>}
+              {v.committeeSource && <SourceLink href={v.committeeSource}>Committee notice</SourceLink>}
               {v.meeting && meetingIds.has(v.meeting) &&
                 <Link className="font-medium text-primary" href={"/research/hearings#" + v.meeting}>Committee event</Link>}
             </div>
@@ -151,7 +154,7 @@ async function Meetings({ searchParams }: Props) {
               <SourceLink href={meeting.url}>Committee record</SourceLink>
               {publications.volumes.filter(v => v.meeting === meeting.id).map(v =>
                 <Link key={v.id} className="font-medium text-primary"
-                  href={"/research/hearings?material=published#volume-" + v.id}>Published hearing · {v.jacket}</Link>)}
+                  href={"/research/hearings?material=published#volume-" + v.id}>{v.id === "119-house-1" ? "Addendum · 64103" : "Published hearing · " + v.jacket}</Link>)}
               {meeting.bills.map(slug => {
                 const bill = billBySlug(slug);
                 return bill && <Link key={slug} className="font-medium text-primary" href={"/bills/" + slug}>{bill.label}</Link>;
