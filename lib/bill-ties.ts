@@ -1,7 +1,8 @@
 import { registrantLabel } from "@/lib/firms";
 import { coLeads, employeeSamples, endorsements, interests, publicKnowledge, relatedPositions } from "@/lib/bill-tie-sources";
 import { formatDay, legislatorById, type Bill, type Legislator } from "@/lib/congress";
-import { entities, executives, fec, superPacBySlug } from "@/lib/fec";
+import { entities, executiveGiftGroups, fec, superPacBySlug } from "@/lib/fec";
+import { receiptLinks } from "@/lib/receipt-sources";
 import { billClients } from "@/lib/filing-bills";
 import type { Filing } from "@/lib/format";
 import { publicFirstTransfers } from "@/lib/nonprofit-election-receipts";
@@ -32,15 +33,7 @@ const profile = new Map(entities.filter(e => e.type === "company" || e.type === 
 const link = (label: string, url: string) => ({ label, url });
 type Add = (slug: string, item: RecordItem) => void;
 
-// Personal contributions require both a tracked name and a corroborating
-// employer. For a founder with multiple affiliations use the reported one.
-const employers: Record<string, RegExp> = {
-  a16z: /\b(?:A16Z|ANDREESSEN|AH CAPITAL|AH PARTNERS)\b/i, microsoft: /\bMICROSOFT\b/i,
-  spacex: /\bSPACEX\b/i, palantir: /\bPALANTIR\b/i, openai: /\b(?:OPEN ?AI|OAI)\b/i,
-  "sv-angel": /\bSV ANGEL\b/i, greylock: /\bGREYLOCK\b/i, "8vc": /\b8VC\b/i,
-  anthropic: /\bANTHROPIC\b/i, google: /\b(?:GOOGLE|ALPHABET)\b/i,
-  "meta-platforms": /\b(?:META PLATFORMS|FACEBOOK)\b/i, nvidia: /\bNVIDIA\b/i,
-};
+const personal = executiveGiftGroups();
 
 function lawmakerRecords(member: Legislator, bill: Bill, add: Add) {
   const ids = new Set(member.fec.filter(id => /^[HS]/.test(id)));
@@ -67,12 +60,11 @@ function lawmakerRecords(member: Legislator, bill: Bill, add: Add) {
       sources: [link("FEC disbursements", source.href)],
     });
   }
-  const personal = fec.executiveGifts.filter(g => g.candidateId && ids.has(g.candidateId) &&
-    g.date && g.committeeType === g.candidateId[0] && g.person !== "greg-brockman");
-  for (const person of executives) {
-    const gifts = personal.filter(g => g.person === person.slug);
-    const org = person.slug === "joe-lonsdale" ? "8vc" : person.org;
-    if (!gifts.length || !gifts.every(g => employers[org]?.test(g.reportedEmployer))) continue;
+  for (const person of personal) {
+    const org = person.org;
+    const gifts = person.gifts.filter(g => g.candidateId && ids.has(g.candidateId) &&
+      g.date && g.committeeType === g.candidateId[0]);
+    if (!gifts.length) continue;
     const net = gifts.reduce((sum, g) => sum + g.amount, 0);
     if (net <= 0) continue;
     // The same Schedule A image can contain separate primary and general
@@ -112,7 +104,7 @@ function lawmakerRecords(member: Legislator, bill: Bill, add: Add) {
           kind: "Independent spending",
           text: payer + " gave to Leading the Future, which transferred funds to " + spender.name + ". " + spending +
             " The records don’t trace this donor’s money to those ads.",
-          sources: [link("Donor receipt", gift.sourceUrl), link("PAC transfers", transfer.sourceUrl), expense],
+          sources: [...receiptLinks(gift, "Donor receipt"), ...receiptLinks(transfer, "PAC transfer"), expense],
         });
       }
     }
@@ -126,7 +118,7 @@ function lawmakerRecords(member: Legislator, bill: Bill, add: Add) {
       text: "Dario Amodei personally gave to Public First, which transferred funds to " + spender.name + ". " + spending +
         " The records don’t trace his money to those ads. Anthropic’s separate grants to Public First Action excluded election spending.",
       sources: [link("Personal gift", personalGift.sourceUrl),
-        link("Transfer", "https://docquery.fec.gov/cgi-bin/fecimg/?" + transferAfterGift.image), expense,
+        link("Transfer", transferAfterGift.sourceUrl), expense,
         link("Grant restrictions", "https://www.anthropic.com/news/donation-public-first-action")],
     });
   }

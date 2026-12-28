@@ -11,7 +11,8 @@ import { PartyMark } from "@/components/party-mark";
 import { campaignCompanies, campaignRecipients, campaignTiePreview, type CompanyTie } from "@/lib/campaign-ties";
 import { priorityCompanySlugs } from "@/lib/company-priority";
 import { formatDay, seatLabel } from "@/lib/congress";
-import { employerName, entityName, fec, independentForCandidate } from "@/lib/fec";
+import { cycleQuery, employerName, entityName, fec, independentForCandidate } from "@/lib/fec";
+import { ReceiptSources } from "@/components/receipt-sources";
 import { electionMoney } from "@/lib/nonprofit-election";
 import { withQuery } from "@/lib/query";
 
@@ -66,10 +67,10 @@ function PacFunders({ slug, upstream = false }: { slug: string; upstream?: boole
       {funders.map((r) => (
         <div key={r.contributor}>
           <div className="flex items-center justify-between gap-2">
-            <span>{r.fromEntity ? <Link className="text-primary hover:underline" href={"/money/" + r.fromEntity}>{r.contributor} →</Link> : r.contributor}
+            <span>{r.fromEntity ? <Link className="text-primary hover:underline" href={"/money/" + r.fromEntity + cycleQuery(fec.cycle)}>{r.contributor} →</Link> : r.contributor}
               {r.kind === "individual" && r.employer && ` · employer listed as ${employerName(r.employer)}`}
             </span>
-            <Evidence url={r.sourceUrl} amount={r.amount} label={r.contributor} />
+            <div className="shrink-0 text-right font-semibold"><ReceiptSources receipt={r}>{electionMoney(r.amount)}</ReceiptSources></div>
           </div>
           {!upstream && r.kind === "tracked-committee" && r.fromEntity && (
             <div className="mb-2 border-l-2 border-primary/20 pl-3">
@@ -98,7 +99,7 @@ function OutsideSpending({ member }: Pick<Recipient, "member">) {
       {spending.map((item) => (
         <div key={item.committeeId + item.candidateId + item.side} className="mt-2">
           <div className="flex flex-wrap items-center justify-between gap-x-3">
-            <Link className="font-semibold hover:underline" href={"/money/" + item.committee}>
+            <Link className="font-semibold hover:underline" href={"/money/" + item.committee + cycleQuery(fec.cycle)}>
               {entityName(item.committee)} · {item.side === "support" ? "In support" : "In opposition"}
             </Link>
             <Evidence url={item.sourceUrl} amount={item.amount} label={entityName(item.committee)} />
@@ -189,7 +190,7 @@ export function CampaignMethod() {
         <span className="inline-flex items-center gap-1 font-medium text-primary">How we rank <ChevronDown size={13} className="group-open/method:rotate-180" /></span>
       </summary>
       <p className="max-w-3xl">We match sitting members by FEC candidate ID across House and Senate campaigns. For each company, we add its affiliated PAC’s reported contributions and personal gifts from tracked executives whose filings list that employer. We include negative adjustments. Ties share a rank and appear alphabetically by surname.</p>
-      <p className="mt-2 max-w-3xl">We show individual giving by reported employer separately because it can include the same executive gifts. We exclude party committees, lobbying fees and independent spending from this ranking. FEC records retrieved {formatDay(fec.retrievedAt)}. <Link href="/money" className="text-primary">Explore campaign money →</Link></p>
+      <p className="mt-2 max-w-3xl">We show individual giving by reported employer separately because it can include the same executive gifts. We exclude party committees, lobbying fees and independent spending from this ranking. FEC records retrieved {formatDay(fec.retrievedAt)}. <Link href={"/money" + cycleQuery(fec.cycle)} className="text-primary">Explore campaign money →</Link></p>
     </details>
   );
 }

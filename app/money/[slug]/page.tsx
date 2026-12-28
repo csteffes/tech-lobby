@@ -15,6 +15,8 @@ import { formatDay, legislators } from "@/lib/congress";
 import { campaignData, cycleLabel, cycleQuery, employerName, entityName, seatLabel, superPacBySlug, transactionDates } from "@/lib/fec";
 import { formatCompactMoney, formatMoney } from "@/lib/format";
 import { LoadingState } from "@/components/loading-state";
+import { ReceiptSources } from "@/components/receipt-sources";
+import coverage from "@/data/fec-coverage.json";
 
 function balance(value?: number | null) {
   return value == null ? "Not reported" : (
@@ -43,6 +45,7 @@ async function SuperPacContent({ params, searchParams }: Props) {
   const fec = campaignData((await searchParams).cycle);
   if (!fec) notFound();
   const query = cycleQuery(fec.cycle);
+  const filingUrls: Record<string, string> = fec.cycle === coverage.cycle ? coverage.filingUrls : {};
   const pac = superPacBySlug(slug, fec);
   if (!pac) notFound();
 
@@ -106,7 +109,7 @@ async function SuperPacContent({ params, searchParams }: Props) {
         <CardHeader>
           <CardTitle>Itemized receipts</CardTitle>
           <CardDescription>
-            Itemized files dated {formatDay(transactionDates(fec).receipts)} include reported in-kind support.
+            Regular filings checked against the {formatDay(transactionDates(fec).receipts)} FEC summaries include reported in-kind support.
             Transfers from other tracked committees are marked.
             {nonprofitReceipts && (
               <>{" "}Review <Link className="text-primary" href="/nonprofits/public-first-action#election">Public First Action’s Schedule A records</Link> separately from the Public First super PAC.</>
@@ -128,7 +131,7 @@ async function SuperPacContent({ params, searchParams }: Props) {
                   <TableCell className="whitespace-normal">
                     {item.fromEntity && item.kind === "tracked-committee" ? (
                       <Link className="font-medium text-primary hover:underline" href={"/money/" + item.fromEntity + query}>{entityName(item.fromEntity)}</Link>
-                    ) : item.contributor === "Public First Action" ? (
+                    ) : nonprofitReceipts && item.contributor === "Public First Action" ? (
                       <Link href="/nonprofits/public-first-action#election" className="font-medium text-primary hover:underline">{item.contributor}</Link>
                     ) : <span className="font-medium">{item.contributor}</span>}
                     <span className="block text-xs text-muted-foreground">
@@ -137,7 +140,7 @@ async function SuperPacContent({ params, searchParams }: Props) {
                   </TableCell>
                   <TableCell className="hidden text-muted-foreground sm:table-cell">{formatDay(item.last)}</TableCell>
                   <TableCell className="text-right tabular-nums">
-                    <SourceLink href={item.sourceUrl}>{electionMoney(item.amount)}</SourceLink>
+                    <ReceiptSources receipt={item}>{electionMoney(item.amount)}</ReceiptSources>
                   </TableCell>
                 </TableRow>
               ))}
@@ -184,7 +187,7 @@ async function SuperPacContent({ params, searchParams }: Props) {
                         <details className="text-xs text-muted-foreground">
                           <summary className="cursor-pointer">Schedule E · {item.reports.length} {item.reports.length === 1 ? "report" : "reports"}</summary>
                           <span className="flex flex-wrap gap-2">
-                            {item.reports.map(file => <SourceLink key={file} href={`https://docquery.fec.gov/cgi-bin/forms/${pac.committeeId}/${file}/`}>{file}</SourceLink>)}
+                            {item.reports.map(file => <SourceLink key={file} href={filingUrls[file] ?? `https://www.fec.gov/data/filings/?committee_id=${pac.committeeId}&file_number=${file}`}>{file}</SourceLink>)}
                           </span>
                         </details>
                       </TableCell>

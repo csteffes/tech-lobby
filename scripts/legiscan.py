@@ -153,7 +153,7 @@ def recent(path, seconds, key, fetch):
     return payload
 
 
-def collect(key, as_of, cache=None):
+def collect(key, as_of, cache=None, previous=None):
     sessions, records = [], []
     for state in STATES:
         def session_list():
@@ -169,7 +169,6 @@ def collect(key, as_of, cache=None):
                                  yearEnd=end, name=clean(item["session_title"])))
     if {s["state"] for s in sessions} != set(STATES) or len(sessions) + len(STATES) > DAILY_LIMIT:
         raise ValueError("LegiScan session coverage or volume changed")
-    sessions.sort(key=lambda s: (s["state"], s["yearStart"], s["id"]))
     for session in sessions:
         def screen_session():
             payload = request(key, "getMasterList", id=session["id"])
@@ -179,6 +178,15 @@ def collect(key, as_of, cache=None):
         screened = recent(path, 3600, key, screen_session)
         session["examined"] = screened["examined"]
         records.extend(screened["records"])
+    # Keep closed sessions searchable without charging for them again or
+    # redating them on each national scan. A reopened session takes precedence.
+    if previous and previous["mode"] == "api":
+        active = {s["id"] for s in sessions}
+        archive = {s["id"]: dict(s, archivedCheckedAt=s.get("archivedCheckedAt", previous["checkedAt"]))
+                   for s in previous["sessions"] if s["yearEnd"] < as_of.year - 1 and s["id"] not in active}
+        sessions.extend(archive.values())
+        records.extend(r for r in previous["records"] if r["sessionId"] in archive)
+    sessions.sort(key=lambda s: (s["state"], s["yearStart"], s["id"]))
     records.sort(key=lambda r: (r["state"], r["number"], r["id"]))
     records.sort(key=lambda r: r["lastActionDate"] or "", reverse=True)
     return dict(mode="api", checkedAt=as_of.isoformat(), source=SOURCE, license=LICENSE,
@@ -198,6 +206,7 @@ def validate(snapshot, previous=None):
     if len(sessions) != len(snapshot["sessions"]) or sorted({s["state"] for s in sessions.values()}) != states:
         raise ValueError("Invalid LegiScan session inventory")
     examined = Counter()
+    archived = set()
     matches = Counter()
     ids = set()
     for row in rows:
@@ -218,19 +227,34 @@ def validate(snapshot, previous=None):
     for sid, session in sessions.items():
         if not session["name"] or session["yearStart"] > session["yearEnd"] or session["examined"] < matches[sid]:
             raise ValueError("Invalid state bill session")
+        if "archivedCheckedAt" in session:
+            checked = date.fromisoformat(session["archivedCheckedAt"])
+            if not api or session["yearEnd"] >= day.year - 1 or checked > day or session["yearEnd"] < checked.year - 1:
+                raise ValueError("Invalid archived session check date")
+            archived.add(sid)
+            continue
+        if api and session["yearEnd"] < day.year - 1:
+            raise ValueError("Missing archived session check date")
         examined[session["state"]] += session["examined"]
-    if api and (states != STATES or min(examined.values()) < 1 or len(rows) < 100):
+    current_matches = sum(n for sid, n in matches.items() if sid not in archived)
+    if api and (states != STATES or any(examined[state] < 1 for state in STATES) or current_matches < 100):
         raise ValueError("Insufficient national coverage")
     if previous:
         if previous["checkedAt"] > snapshot["checkedAt"]:
             raise ValueError("State bill check date regressed")
         if previous["mode"] == "api":
             prior = Counter(r["sessionId"] for r in previous["records"])
+            if ({r["id"]: r for r in previous["records"] if r["sessionId"] in archived} !=
+                    {r["id"]: r for r in rows if r["sessionId"] in archived}):
+                raise ValueError("Archived LegiScan records changed")
             for s in previous["sessions"]:
-                if s["yearEnd"] < day.year - 1:
-                    continue
                 sid = s["id"]
-                if (not api or sid not in sessions or sessions[sid]["examined"] < 0.95 * s["examined"]
+                if sid in archived:
+                    if sessions[sid] != dict(s, archivedCheckedAt=s.get("archivedCheckedAt", previous["checkedAt"])):
+                        raise ValueError("Archived LegiScan session changed")
+                    continue
+                if (not api or sid not in sessions or sessions[sid]["state"] != s["state"]
+                        or sessions[sid]["examined"] < 0.95 * s["examined"]
                         or (prior[sid] >= 10 and matches[sid] < 0.8 * prior[sid])):
                     raise ValueError("State bill coverage fell. Review the earlier snapshot.")
 
@@ -249,11 +273,11 @@ def refresh(path, key, offline=False):
     stamp = day.isoformat()
     if (previous and previous.get("mode") == "api" and previous.get("checkedAt") == stamp
             and day == datetime.now(timezone.utc).date()
-            and read(USAGE, {}).get(stamp, 0) + len(previous["sessions"]) > DAILY_LIMIT):
+            and read(USAGE, {}).get(stamp, 0) + sum("archivedCheckedAt" not in s for s in previous["sessions"]) > DAILY_LIMIT):
         validate(previous)
         print("LegiScan: reused a verified national scan from", stamp, "within the daily request limit")
         return
-    snapshot = collect(key, day, USAGE.parent / "screened")
+    snapshot = collect(key, day, USAGE.parent / "screened", previous=previous)
     validate(snapshot, previous)
     if key in json.dumps(snapshot):
         raise ValueError("Unexpected credential in LegiScan output")

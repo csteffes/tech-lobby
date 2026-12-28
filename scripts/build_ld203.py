@@ -15,12 +15,14 @@ from pathlib import Path
 if __package__:
     from .build_network_evidence import clean_text, key
     from .lda_calendar import as_of
+    from .lda_history import check_contributions
     from .lda_house import parse, signed
     from .lda_sources import CACHE, save
     from .source_io import fetch
 else:
     from build_network_evidence import clean_text, key
     from lda_calendar import as_of
+    from lda_history import check_contributions
     from lda_house import parse, signed
     from lda_sources import CACHE, save
     from source_io import fetch
@@ -123,10 +125,13 @@ def build(offline=False):
         periods.append(dict(id=pid, archive=meta["url"], sha256=meta["sha256"], forms=len(members),
                             matchedReports=len(latest), held=len(held), matchedVersions=len(selected)))
         reports.extend(latest)
+    output = DATA / "ld203.json"
+    previous = json.loads(output.read_text()) if output.exists() else {"reports": [], "periods": []}
+    check_contributions(previous, reports, queue)
     reports.sort(key=lambda r: (r["postedLocal"], r["houseDocument"]), reverse=True)
     save(CACHE / "LC" / "held.json", queue)
-    save(DATA / "ld203.json", dict(checkedAt=min(checks), throughPeriod=periods[-1]["id"], source=MANIFEST,
-                                   periods=periods, reports=reports))
+    save(output, dict(checkedAt=min(checks), throughPeriod=periods[-1]["id"], source=MANIFEST,
+                      periods=periods, reports=reports))
     print(f"LD-203: {len(reports)} unique effective reports, {sum(map(len, queue.values()))} held")
 
 

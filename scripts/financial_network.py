@@ -11,7 +11,7 @@ DATA = Path(__file__).resolve().parents[1] / "data"
 ORG_RECEIPTS = {("amd", "C00892471"), ("google", "C00685719"), ("amazon", "C00685719")}
 
 
-def funding_paths(fec, committees, nonprofit=None):
+def funding_paths(fec, committees):
     companies = {e["slug"]: e for e in json.loads((DATA / "entities.json").read_text())
                  if e["type"] == "company"}
     people = {e["slug"]: e for e in json.loads((DATA / "executives.json").read_text())}
@@ -40,17 +40,7 @@ def funding_paths(fec, committees, nonprofit=None):
             examples[key] = dict(company=slug, donor=donor, committeeId=cid, name=committees[cid]["name"],
                                  amount=gift["amount"], date=gift["date"], source=gift["sourceUrl"])
 
-    # Only reviewed, one-hop committee transfers. No inference from names.
     transfers = {}
-    for row in fec["superPacReceipts"]:
-        if row["kind"] == "tracked-committee" and row.get("contributorId") == "C00916114" and row["amount"] > 0:
-            transfers[(row["contributorId"], row["committeeId"])] = row["sourceUrl"]
-    if nonprofit is None:
-        nonprofit = json.loads((DATA / "nonprofit-election.json").read_text()) if fec["cycle"] == 2026 else {}
-    for row in nonprofit.get("receipts", []):
-        if row.get("donorCommittee") == "C00930503" and row["amount"] > 0:
-            transfers[(row["donorCommittee"], row["recipientId"])] = (
-                "https://docquery.fec.gov/cgi-bin/fecimg/?" + row["image"])
     # Texas PAC's receipts from SLF, filings 2025770 and 2025952.
     if fec["cycle"] == 2026:
         transfers["C00571703", "C00960211"] = (
@@ -62,6 +52,24 @@ def funding_paths(fec, committees, nonprofit=None):
                 paths.append({**row, "via": row["name"], "transfer": url,
                               "committeeId": recipient, "name": committees[recipient]["name"]})
     return paths
+
+
+def with_committee_transfers(fec, paths):
+    """Rebuild the reviewed links from current filings, including removed amendments."""
+    tracked = {row["committeeId"]: row for row in fec["superPacs"]}
+    result = [row for row in paths if not (row.get("via") and row["committeeId"] in tracked)]
+    direct = [row for row in paths if not row.get("via")]
+    for transfer in fec["superPacReceipts"]:
+        source, recipient = transfer.get("contributorId"), transfer["committeeId"]
+        if (transfer["kind"] != "tracked-committee" or transfer["amount"] <= 0
+                or source not in ("C00916114", "C00930503")):
+            continue
+        for row in direct:
+            if row["committeeId"] == source:
+                result.append({**row, "via": row["name"], "transfer": transfer["sourceUrl"],
+                               "transferUrls": transfer["sourceUrls"],
+                               "committeeId": recipient, "name": tracked[recipient]["name"].upper()})
+    return result
 
 
 def candidate_key(name, state, office, district):

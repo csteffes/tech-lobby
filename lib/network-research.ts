@@ -42,8 +42,7 @@ function relatedRecords(data: LobbyingMapData) {
     const workers = Object.entries(fec.employeeGifts).find(([entity]) => isOrganization(entity, slug))?.[1];
     const committee = fec.companyPacSummaries.find((c) => isOrganization(c.entity, slug));
     if (!positions.length && !moves.length && !committee && !workers) continue;
-    const gifts = committee ? fec.companyPacGifts.filter((g) => g.committeeId === committee.committeeId)
-      .reduce((sum, g) => sum + g.amount, 0) : 0;
+    const gifts = committee?.candidateNet ?? 0;
     context[slug] = {
       positions, moves, compare: statements[0]?.entity,
       employees: workers && { amount: workers.amount, count: workers.count },

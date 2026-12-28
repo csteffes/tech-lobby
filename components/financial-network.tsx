@@ -6,6 +6,7 @@ import { ChevronDown } from "lucide-react";
 import { Portrait } from "@/components/dashboard";
 import { PartyMark } from "@/components/party-mark";
 import { SourceLink } from "@/components/ui-bits";
+import { ReceiptSources } from "@/components/receipt-sources";
 import { formatDateShort } from "@/lib/format";
 import type { FinancialNetwork, Funding, NetworkEntry } from "@/lib/financial-network";
 
@@ -22,7 +23,7 @@ function FundingPath({ path }: { path: Funding }) {
   return (
     <div className="text-xs leading-5 text-muted-foreground">
       <span className="font-medium text-foreground">{path.donor}</span> → {path.via ?? path.name}
-      {path.via && path.transfer && <> → <SourceLink href={path.transfer}>{path.name} transfer</SourceLink></>}
+      {path.via && path.transfer && <> → <ReceiptSources receipt={{ sourceUrl: path.transfer, sourceUrls: path.transferUrls }}>{path.name} transfer</ReceiptSources></>}
       <span className="block">Example receipt · <SourceLink href={path.source}>{money(path.amount)} on {formatDateShort(path.date)}</SourceLink>
         {path.via && " to " + path.via}
       </span>
@@ -53,7 +54,7 @@ function About({ view, data }: { view: View; data: FinancialNetwork }) {
   if (view === "outside" && !data.paths.length) return <>We look for committees that reported gifts from {name} or its tracked executives.</>;
   if (view === "outside") return <>
     Committees linked to {[...new Set(data.paths.map(path => path.donor))].join(" and ")} through reported gifts.
-    {" "}Amounts use regular Schedule E filings and can include spending before a gift. We can’t trace a donor’s dollars to a specific race.
+    {" "}Rankings cover sitting members only. Amounts use regular Schedule E filings and can include spending before a gift. We can’t trace a donor’s dollars to a specific race.
   </>;
   if (view === "parentPac") return parent ? <>
     <SourceLink href={parent.source}>{parent.name} is the parent company</SourceLink>.{" "}
@@ -133,6 +134,12 @@ export function FinancialExplorer({ data }: { data: FinancialNetwork }) {
             The itemized records we could verify do not match the committees’ totals.
           </p>
         )}
+        {outside && data.unmatched.map(row => (
+          <p className="mt-2 max-w-3xl text-xs leading-5 text-muted-foreground" key={row.id}>
+            We excluded {money(row.amount)} that <SourceLink href={row.source}>{row.name}</SourceLink> reported
+            because we couldn’t verify a match to a House or Senate candidate.
+          </p>
+        ))}
         {outside && data.paths.length > 0 && <details className="group/paths max-w-3xl">
           <summary className={summary + " text-[13px] font-medium text-primary"}>
             Funding sources and transfers ({data.paths.length})

@@ -2,11 +2,48 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { campaignCompanies, campaignRecipients, campaignTiePreview, memberCompanyTies } from "../lib/campaign-ties";
 import { legislatorBySlug, legislators } from "../lib/congress";
-import { fec } from "../lib/fec";
+import { entityName, executiveGiftGroups, fec } from "../lib/fec";
+import { companyBillTies } from "../lib/company-bill-ties";
 import { decemberChecks, decemberMembers } from "./fec-dates";
 import { compareCompanyPriority, priorityCompanySlugs } from "../lib/company-priority";
 
 describe("campaign ties on the Congress page", () => {
+  it("attributes each personal donation to its reported employer, separately from founder history", () => {
+    const receipt = { ...fec.executiveGifts[0], person: "joe-lonsdale" };
+    const groups = executiveGiftGroups({ executiveGifts: [
+      { ...receipt, amount: 100, reportedEmployer: "8VC" },
+      { ...receipt, amount: 200, reportedEmployer: "EIGHT VC LLC" },
+      { ...receipt, amount: 300, reportedEmployer: "PALANTIR TECHNOLOGIES INC." },
+      { ...receipt, amount: 400, reportedEmployer: "Investor" },
+      { ...receipt, amount: 500, reportedEmployer: "8VC / Palantir" },
+    ] });
+    assert.deepEqual(groups.map(row => [row.org, row.gifts.map(g => g.amount)]),
+      [["8vc", [100, 200]], ["palantir", [300]]]);
+    assert.equal(entityName(groups[0].org), "8VC");
+    assert.match(groups[0].note ?? "", /Palantir co-founder/);
+  });
+
+  it("keeps 8VC gifts out of Palantir profiles, bills and member rankings", () => {
+    const sources = new Set(fec.executiveGifts.filter(g =>
+      g.person === "joe-lonsdale" && g.reportedEmployer === "8VC").map(g => g.sourceUrl));
+    const groups = executiveGiftGroups();
+    assert.equal(groups.flatMap(group => group.gifts).length, fec.executiveGifts.length);
+    if (decemberChecks) {
+      assert.ok(sources.size > 0);
+      assert.ok(companyBillTies("8vc").some(b => b.records.some(r => r.text.includes("Joe Lonsdale"))));
+    }
+    for (const group of groups.filter(g => g.org === "palantir")) {
+      assert.ok(group.gifts.every(g => !sources.has(g.sourceUrl)));
+    }
+    for (const bill of companyBillTies("palantir-technologies")) {
+      assert.ok(bill.records.filter(r => r.kind === "Executive").every(r => r.sources.every(s => !sources.has(s.url))));
+    }
+    for (const member of legislators) {
+      const palantir = memberCompanyTies(member.id).find(tie => tie.company.slug === "palantir");
+      assert.ok(!palantir?.gifts.some(gift => sources.has(gift.source)));
+    }
+  });
+
   it("ranks sitting members once, preserves ties at fifth and reconciles each campaign total", () => {
     for (const { slug } of campaignCompanies) {
       const rows = campaignRecipients(slug);

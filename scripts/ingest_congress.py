@@ -16,11 +16,13 @@ if __package__:
     from .congress_rolls import chamber_rolls
     from .federal_register import collect_register
     from .committee_meetings import collect_meetings
+    from .printed_hearings import collect_volumes
 else:
     from congress_sources import DATA, EASTERN, Sources, active_congresses, archives, as_of, save, slug_for, start_year
     from congress_rolls import chamber_rolls
     from federal_register import collect_register
     from committee_meetings import collect_meetings
+    from printed_hearings import collect_volumes
 
 AI_TITLE = re.compile(
     r"artificial intelligence|(?<![A-Za-z.])A\.?I\.?(?![A-Za-z])|machine learning|deep ?fake|\bgenerative (?:AI|artificial intelligence|models?)\b|large language model|foundation model|"
@@ -408,6 +410,7 @@ STAGES = {
     "votes": (("votes.json",), ("rolls/", "votes/")),
     "rules": (("federal-register.json", "register-review.json"), ("register/",)),
     "hearings": (("committee-meetings.json",), ("meetings/", "meeting-list/")),
+    "publications": (("printed-hearings.json",), ("volumes/", "volume-list/")),
 }
 
 
@@ -467,6 +470,16 @@ def build(src, only=None):
             if meetings["pending"] and {m["id"] for m in prior["meetings"]} - {m["id"] for m in meetings["meetings"]}:
                 raise ValueError("Incomplete committee backfill would drop published meetings")
         outputs["committee-meetings"] = meetings
+    if "publications" in selected:
+        replay = current("congress-sources")["sources"] if src.offline and (DATA / "printed-hearings.json").exists() else None
+        selected_ids = {r["id"] for r in current("committee-meetings")["meetings"]}
+        volumes = collect_volumes(src, congresses, selected_ids, replay=replay)
+        if (DATA / "printed-hearings.json").exists():
+            prior = current("printed-hearings")
+            if (volumes["indexed"] < prior["indexed"] * 0.98 or
+                    set(volumes["incomplete"]) & {v["id"] for v in prior["volumes"]}):
+                raise ValueError("Published hearing coverage regressed")
+        outputs["printed-hearings"] = volumes
     prefixes = tuple(prefix for stage in selected for prefix in STAGES[stage][1])
     sources = {k: v for k, v in manifest["sources"].items() if not k.startswith(prefixes)}
     sources.update(src.used)

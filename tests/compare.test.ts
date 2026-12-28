@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { comparisonState, positionDate, positionLabel, sourceType } from "@/lib/compare";
-import { evidence, issues, latestPolicySource, positionedOrgs } from "@/lib/evidence";
+import { evidence, issues, latestPolicySource, orgHref, orgName, positionedOrgs, positionsFor, relationshipsFor } from "@/lib/evidence";
+import { entityBySlug } from "@/lib/fec";
 import quoteReport from "@/data/quote-report.json";
 
 const orgs = positionedOrgs().map((org) => ({ ...org, company: false, logo: org.slug, href: null }));
@@ -99,6 +100,19 @@ test("generated proposal histories match the client and search counts for every 
   }
   const names = orgs.filter((o) => o.slug.startsWith("cais")).map((o) => o.name);
   assert.equal(names.length, new Set(names).size);
+});
+
+test("the CAIS research nonprofit, Action Fund profile and FEC committee retain distinct identities", () => {
+  const fund = "center-for-ai-safety-action-fund";
+  assert.equal(orgName("cais"), "Center for AI Safety");
+  assert.equal(orgName("cais-action-fund"), "Center for AI Safety Action Fund");
+  assert.equal(orgHref("cais-action-fund"), "/companies/" + fund);
+  assert.notEqual(orgHref("cais"), orgHref("cais-action-fund"));
+  assert.ok(positionsFor("cais").length);
+  assert.ok(positionsFor(fund).every(row => row.entity !== "cais"));
+  assert.ok(relationshipsFor(fund).some(row => row.from === "cais-action-fund" && row.to === "cais"));
+  assert.equal(entityBySlug("cais")?.name, "Center for AI Safety Action Fund");
+  assert.ok(entityBySlug("cais")?.fec.includes("C00905257"));
 });
 
 test("GAIN AI was left out of the enacted defense bill", () => {

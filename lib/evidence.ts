@@ -159,12 +159,16 @@ export function issueName(slug: string | null | undefined): string {
 
 /** Display name for any slug used in the evidence files. */
 export function orgName(slug: string): string {
+  // The FEC registry uses "cais" for the separate Action Fund. The research
+  // organization has its own evidence and should never inherit that PAC label.
+  if (slug === "cais") return evidenceEntityIndex.get(slug)?.name ?? "Center for AI Safety";
   return companyBySlug(slug)?.name ?? entityBySlug(slug)?.name ?? evidenceEntityIndex.get(slug)?.name ?? slug;
 }
 
 /** Evidence entity slugs that differ from the lobbying-profile slug. */
 const ENTITY_COMPANY: Record<string, string> = {
   ari: "americans-for-responsible-innovation",
+  "cais-action-fund": "center-for-ai-safety-action-fund",
   ...Object.fromEntries(entities.filter((e) => e.profileSlug).map((e) => [e.slug, e.profileSlug!])),
   iti: "information-technology-industry-council-iti",
   sia: "semiconductor-industry-association-sia",
@@ -263,8 +267,7 @@ export function positionedOrgs(): { slug: string; name: string; count: number }[
   return [...counts.entries()]
     .map(([slug, count]) => ({
       slug,
-      // The campaign-finance registry uses “cais” for the separate Action Fund.
-      name: slug === "cais" ? evidenceEntityIndex.get(slug)?.name ?? orgName(slug) : orgName(slug),
+      name: orgName(slug),
       count,
     }))
     .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));

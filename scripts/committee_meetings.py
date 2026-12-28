@@ -19,6 +19,56 @@ PILOT = [(119, "house", "119623"), (119, "house", "119640")]
 TITLE = re.compile(r"artificial intelligence|\bAI\b|machine learning|advanced comput|semiconductor|deepfake|data center", re.I)
 
 
+# Alternate sources checked against the House package and the first page
+# of each statement. Only replace an exact, known-broken Congress.gov link.
+REPAIRS = {
+    ("119-house-119189", "HHRG-119-IF03-Wstate-MuseW-20260429.pdf"):
+        "https://docs.house.gov/meetings/IF/IF03/20260429/119189/HHRG-119-IF03-Wstate-MuseW-20260429.pdf",
+    ("119-house-118560", "HHRG-119-IF14-Wstate-ParkerT-20250903.pdf"):
+        "https://docs.house.gov/meetings/IF/IF14/20250903/118560/HHRG-119-IF14-Wstate-ParkerT-20250903.pdf",
+    ("119-house-118560", "HHRG-119-IF14-Wstate-IbrahimA-20250903.pdf"):
+        "https://energycommerce.house.gov/uploadedfiles/Testimony_Ibrahim_09_03_2025_HE_Hearing_e20926a6c6.pdf",
+}
+
+
+def consolidate(meeting):
+    """Keep panels separate, deduplicating repeated rows only within one event."""
+    witnesses = {}
+    for witness in meeting["witnesses"]:
+        # The committee's five-person roster confirms both versions of Wright's name.
+        # https://energycommerce.house.gov/calendar/eventsingle.aspx?EventID=21152
+        if (meeting["id"] == "119-house-118560" and witness["name"] == "Dr. Vaile Wright"
+                and witness["organization"] == "American Psychological Association"):
+            witness = {**witness, "name": "Dr. C. Vaile Wright"}
+        key = (witness["name"], witness["organization"], (witness["position"] or "").replace(".", ""))
+        witnesses.setdefault(key, witness)
+    docs = {}
+    for doc in meeting["documents"]:
+        url = doc["url"]
+        filename = url.rsplit("/", 1)[-1]
+        if url == f'https://www.congress.gov/119/meeting/house/{meeting["eventId"]}/witnesses/{filename}':
+            url = REPAIRS.get((meeting["id"], filename), url)
+        # A statement can also appear as a supporting document or biography.
+        if url not in docs or docs[url]["kind"] == "supporting":
+            docs[url] = {**doc, "url": url}
+    return {**meeting, "documents": list(docs.values()), "witnesses": list(witnesses.values()),
+            "bills": list(dict.fromkeys(meeting["bills"]))}
+
+
+def event_url(record, number, chamber, event):
+    if chamber == "house":
+        return f"https://docs.house.gov/Committee/Calendar/ByEvent.aspx?EventID={event}"
+    if chamber == "nochamber":
+        # NoChamber is an API lookup path, not a public event type. Prefer
+        # Congress's own landing page and do not infer a chamber from a room.
+        for video in record.get("videos") or []:
+            url = video.get("url") or ""
+            if re.fullmatch(rf"https://www\.congress\.gov/event/{number}th-[Cc]ongress/(?:joint|senate|house)-event/{event}", url):
+                return url
+        return "https://www.congress.gov/committee-schedule"
+    return f"https://www.congress.gov/event/{number}th-congress/{chamber}-event/{event}"
+
+
 def normalize(record):
     chamber = record["chamber"].lower()
     event = str(record["eventId"])
@@ -46,13 +96,12 @@ def normalize(record):
         if (event == "119623" and witness["name"] == "Dr. Terence Tao" and
                 witness["organization"] == "niversity of California at Los Angeles"):
             witness["organization"] = "University of California, Los Angeles"
-    return dict(id=f"{number}-{chamber}-{event}", congress=number, chamber=record["chamber"], eventId=event,
+    return consolidate(dict(id=f"{number}-{chamber}-{event}", congress=number, chamber=record["chamber"], eventId=event,
                 date=(record.get("date") or "")[:10], title=record.get("title") or "Committee meeting",
                 status=record.get("meetingStatus"), type=record.get("type"), updated=record.get("updateDate"),
                 committees=[c["systemCode"] for c in record.get("committees") or [] if c.get("systemCode")],
-                url=(f"https://docs.house.gov/Committee/Calendar/ByEvent.aspx?EventID={event}" if chamber == "house" else
-                     f"https://www.congress.gov/event/{number}th-congress/{chamber}-event/{event}"),
-                bills=bills, witnesses=witnesses, documents=documents)
+                url=event_url(record, number, chamber, event),
+                bills=bills, witnesses=witnesses, documents=documents))
 
 
 def needs_check(old, updated, checked, cutoff):

@@ -1,6 +1,6 @@
 import { legislators, type Legislator } from "@/lib/congress";
 import { compareCompanyPriority, priorityCompanySlugs } from "@/lib/company-priority";
-import { entities, entityBySlug, executives, fec, seatLabel as raceLabel, type Entity } from "@/lib/fec";
+import { entities, entityBySlug, executiveGiftGroups, executives, fec, seatLabel as raceLabel, type Entity } from "@/lib/fec";
 
 type Contribution = {
   donor: string;
@@ -17,7 +17,6 @@ const members = new Map(legislators.flatMap((p) =>
   p.fec.map((id) => [id, p] as const)));
 const byMember = new Map<string, Map<string, CompanyTie>>();
 const committees = new Map(fec.companyPacSummaries.map((pac) => [pac.committeeId, pac]));
-const officers = new Map(executives.map((person) => [person.slug, person]));
 
 // One member may run for more than one office. Match candidate IDs first,
 // then combine contributions by congressional member and company affiliation.
@@ -45,23 +44,20 @@ for (const gift of fec.companyPacGifts) {
   });
 }
 
-for (const gift of fec.executiveGifts) {
-  // A party or leadership PAC can also carry a candidate ID in the committee file.
-  if (!gift.candidateId || !["H", "S"].includes(gift.committeeType ?? "") ||
-      gift.candidateId[0] !== gift.committeeType) continue;
-  const member = members.get(gift.candidateId);
-  const officer = officers.get(gift.person);
-  const company = officer && entityBySlug(officer.org);
-  if (!member || !officer || company?.type !== "company" || !company.match) continue;
-  // Require the employer on this filing, even for founders with other affiliations.
-  const employer = gift.reportedEmployer.trim();
-  const matches = new RegExp(company.match, "i").test(employer)
-    || (company.slug === "openai" && /^(OAI|OPEN AI)$/i.test(employer));
-  if (!matches) continue;
-  add(member, company, {
-    donor: officer.name, kind: "Personal", amount: gift.amount, date: gift.date,
-    source: gift.sourceUrl, detail: `${employer} · ${gift.committeeName}`,
-  });
+for (const officer of executiveGiftGroups()) {
+  const company = entityBySlug(officer.org);
+  if (company?.type !== "company") continue;
+  for (const gift of officer.gifts) {
+    // A party or leadership PAC can also carry a candidate ID in the committee file.
+    if (!gift.candidateId || !["H", "S"].includes(gift.committeeType ?? "") ||
+        gift.candidateId[0] !== gift.committeeType) continue;
+    const member = members.get(gift.candidateId);
+    if (!member) continue;
+    add(member, company, {
+      donor: officer.name, kind: "Personal", amount: gift.amount, date: gift.date,
+      source: gift.sourceUrl, detail: `${gift.reportedEmployer.trim()} · ${gift.committeeName}`,
+    });
+  }
 }
 
 const reportedEmployers = new Set(fec.employerCampaigns.map((item) => item.entity));

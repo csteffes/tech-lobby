@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { PageHeading, SourceLink } from "@/components/ui-bits";
 import { formatDay } from "@/lib/congress";
+import { indexStateBills } from "@/lib/state-bills";
 import source from "@/data/state-bills.json";
 
 export const metadata = {
@@ -22,7 +23,8 @@ const states: Record<string, string> = {
   WV: "West Virginia", WI: "Wisconsin", WY: "Wyoming",
 };
 const sessions = new Map(source.sessions.map(s => [s.id, s]));
-const statuses = [...new Set(source.records.map(r => r.status))].sort();
+const measures = indexStateBills(source);
+const statuses = [...new Set(measures.map(r => r.displayStatus))].sort();
 const pilot = source.mode === "pilot";
 const examined = source.sessions.reduce((sum, s) => sum + s.examined, 0);
 const link = "font-medium text-primary underline-offset-2 hover:underline";
@@ -35,7 +37,7 @@ export default function StateBills(props: Props) {
     <main className="page-shell gap-6">
       <Link href="/research" className={link + " text-sm"}>← Research</Link>
       <PageHeading title="State AI bills"
-        eyebrow={`${pilot ? "Selected bills" : "LegiScan search"} · Checked ${formatDay(source.checkedAt)}`}>
+        eyebrow={`${pilot ? "Selected bills" : "LegiScan search"} · Latest check ${formatDay(source.checkedAt)}`}>
         {pilot ? `This pilot covers ${source.records.length} hand-selected bills in ${source.jurisdictions.length} states. `
           : `We screened ${examined.toLocaleString("en-US")} measures across all 50 states and DC for AI terms in their titles and descriptions. `}
         Follow each bill to its text and history. These records provide legislative context.
@@ -45,8 +47,9 @@ export default function StateBills(props: Props) {
         <summary className="cursor-pointer font-medium text-foreground">Coverage and sources</summary>
         <p className="mt-2">
           {pilot ? "We checked individual bill records and wrote short summaries. Other measures may be missing, even in the states listed here. "
-            : `The search includes sessions ending in ${Number(source.checkedAt.slice(0, 4)) - 1} or later, including prefiled bills for the following year. We look for artificial intelligence, machine learning, large language models, deepfakes, automated decision-making and selected AI phrases. We show excerpts. Terms found only in bill text can be missed. `}
-          Status labels come from <SourceLink href={source.source}>LegiScan LLC</SourceLink>. “Passed” may include resolutions.
+            : `We refresh sessions ending in ${Number(source.checkedAt.slice(0, 4)) - 1} or later, including prefiled bills for the following year. Older sessions stay searchable with their last check date. We look for artificial intelligence, machine learning, large language models, deepfakes, automated decision-making and selected AI phrases. We show excerpts. Terms found only in bill text can be missed. `}
+          <SourceLink href={source.source}>LegiScan LLC</SourceLink> supplies the status labels. “Passed” may include resolutions.
+          We group actions dated after our check under “Future-dated” until we can confirm them.
           Check the original legislation for its legal effect. LegiScan API data is licensed under{" "}
           <SourceLink href={source.license}>CC BY 4.0</SourceLink>.
         </p>
@@ -68,8 +71,8 @@ async function Results({ searchParams }: Props) {
   const state = source.jurisdictions.find(s => params.state === s) ?? "";
   const status = statuses.find(s => params.status === s) ?? "";
   const query = normalize(q);
-  const matches = source.records.filter(r => {
-    if ((state && r.state !== state) || (status && r.status !== status)) return false;
+  const matches = measures.filter(r => {
+    if ((state && r.state !== state) || (status && r.displayStatus !== status)) return false;
     if (!query) return true;
     return [r.state + r.number, states[r.state] + r.number, r.title, r.description,
       sessions.get(r.sessionId)?.name ?? ""].some(field => normalize(field).includes(query));
@@ -97,7 +100,7 @@ async function Results({ searchParams }: Props) {
         </button>
       </form>
       <div className="flex flex-wrap justify-between gap-2 text-sm text-muted-foreground" role="status">
-        <span>{matches.length.toLocaleString("en-US")} {matches.length === 1 ? "measure" : "measures"} · Latest action first</span>
+        <span>{matches.length.toLocaleString("en-US")} {matches.length === 1 ? "measure" : "measures"} · {status === "Future-dated" ? "Earliest date first" : "Latest action first"}</span>
         {(q || state || status) && <Link href="/research/states#results" className={link}>Clear filters</Link>}
       </div>
       <div className="divide-y border-y">
@@ -107,14 +110,18 @@ async function Results({ searchParams }: Props) {
               <p className="font-semibold">{states[r.state]} · {r.number}
                 <span className="font-normal text-muted-foreground"> · {sessions.get(r.sessionId)?.name}</span>
               </p>
-              <p className="text-xs font-semibold text-muted-foreground">{r.status}</p>
+              <p className="text-xs font-semibold text-muted-foreground">{r.displayStatus}</p>
             </div>
             <h2 className="font-heading text-xl font-bold leading-snug">
               <a href={r.url} className="hover:text-primary hover:underline">{r.title || r.number} ↗</a>
             </h2>
             {r.description && r.description !== r.title && <p className="max-w-3xl leading-6">{r.description}</p>}
             <p className="leading-5 text-muted-foreground">
-              {r.lastAction && <>{r.lastActionDate ? formatDay(r.lastActionDate) : "Latest action"} · {r.lastAction}{" · "}</>}
+              {r.archivedCheckedAt && <>Archived · Last checked {formatDay(r.archivedCheckedAt)}{" · "}</>}
+              {r.future && r.lastActionDate
+                ? <>LegiScan lists “{r.status}” with an action dated {formatDay(r.lastActionDate)} after our check{" · "}</>
+                : r.lastAction && <>{r.lastActionDate ? formatDay(r.lastActionDate) : "Latest action"} · </>}
+              {r.lastAction && <>{r.lastAction}{" · "}</>}
               <SourceLink href={r.url}>Text and history</SourceLink>
             </p>
           </article>

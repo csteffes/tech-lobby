@@ -27,3 +27,13 @@ jobs:
           curl --fail --silent --show-error --location --retry 3 --max-time 45 https://lobbied.org/release.json > live.json
           jq -e --slurp '.[0] == .[1] and (.[1].assembledAt | sub("\\+00:00$"; "Z") | fromdateiso8601) > (now - 36*3600)' checked.json live.json \
             || { echo "::error::Public release differs from main or is over 36 hours old. Check the publisher and pending review branches."; exit 1; }
+      - name: Load the independent age checks
+        if: always()
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: audit
+          sparse-checkout: scripts
+          persist-credentials: false
+      - name: Confirm each deployed feed is within its reporting window
+        if: always()
+        run: python3 -B audit/scripts/source_health.py --live live.json

@@ -18,12 +18,10 @@ from pathlib import Path
 if __package__:
     from . import ingest_fec as fec
     from .fec_sources import Sources, write_json
-    from .fec_schedule import receipt_class
     from .lda_sources import CONTRIBUTIONS, query
 else:
     import ingest_fec as fec
     from fec_sources import Sources, write_json
-    from fec_schedule import receipt_class
     from lda_sources import CONTRIBUTIONS, query
 
 # FEC committee ID, LD registrant ID, profile slug, alternate PAC names on LD-203.
@@ -108,51 +106,18 @@ def campaign_gifts(rows, committees, candidates, matches, sources):
     return sorted(gifts.values(), key=lambda gift: (gift["date"], gift["id"]), reverse=True)
 
 
-def public_first(sources, committees):
-    # Match the filer address on the committee master to the contribution.
-    # Keep PUBLIC FIRST (C00930503) separate and hold ambiguous names out of totals.
+def public_first(sources, committees, coverage):
+    """Keep the same current forms as the money page, including line 12."""
     identity = committees["C30003586"]
     if (identity[1] != "PUBLIC FIRST ACTION INC." or not identity[3].startswith("1930 18TH ST NW")
             or identity[7] != "20009"):
         raise ValueError("Reverify Public First Action identity")
-    receipts = {}
-    for recipient in RECIPIENTS:
-        filters = dict(committee_id=recipient, sort="-contribution_receipt_amount",
-                       two_year_transaction_period=sources.cycle)
-        for row in sources.pages("schedules/schedule_a", filters, keyset=True):
-            if row["committee_id"] != recipient:
-                raise ValueError("Receipt page for unexpected committee")
-            if row["memoed_subtotal"] or row.get("memo_code") == "X":
-                continue
-            donor = row["contributor_name"] or ""
-            tracked = row["contributor_id"] == "C00930503"
-            if not tracked and normalize(donor) not in {"PUBLICFIRSTACTION", "PUBLICFIRSTACTIONINC"}:
-                continue
-            address = normalize((row["contributor_street_1"] or "") + (row["contributor_street_2"] or ""))
-            purpose = " ".join(v for v in (row["receipt_type_full"], row.get("memo_text")) if v)
-            category = receipt_class("SA" + row["line_number"], purpose, False, row["entity_type"])
-            if not tracked and category not in ("contribution", "in-kind"):
-                raise ValueError(f"Verify receipt purpose on {row['image_number']}")
-            if tracked:
-                if row["entity_type"] != "PAC" or donor != "PUBLIC FIRST":
-                    raise ValueError(f"Check committee transfer {row['image_number']}")
-            elif (row["entity_type"] != "ORG" or row["contributor_id"] or row["contributor_zip"] != identity[7]
-                    or not address.startswith("193018THSTNWSTEB2") or row["contributor_state"] != "DC"):
-                raise ValueError(f"Verify contributor on {row['image_number']}")
-            key = (recipient, row["file_number"], row["transaction_id"])
-            if key in receipts or not all(key):
-                raise ValueError("Review receipt amendments before inclusion")
-            date = row["contribution_receipt_date"][:10]
-            if not sources.start <= date <= min(sources.cutoff, sources.end):
-                raise ValueError("Receipt outside pilot cycle")
-            receipts[key] = {
-                "id": key[2], "donor": donor, "recipientId": recipient,
-                "date": date, "amount": row["contribution_receipt_amount"],
-                "file": row["file_number"], "image": row["image_number"],
-                "amendment": row["amendment_indicator"], "donorCommittee": row["contributor_id"],
-                "line": row["line_number"], "purpose": row["receipt_type_full"],
-            }
-    return sorted(receipts.values(), key=lambda row: row["date"], reverse=True)
+    proof = json.loads(coverage.read_text())
+    if (proof["cycle"] != sources.cycle or proof["asOf"] > sources.cutoff
+            or not all(proof["committees"][cid]["reconciled"] for cid in RECIPIENTS)):
+        raise ValueError("Refresh campaign finance before nonprofit elections")
+    sources.page_dates.append(proof["asOf"])
+    return proof["publicFirstReceipts"]
 
 
 def electioneering(sources):
@@ -185,7 +150,7 @@ def electioneering(sources):
     return sorted(communications, key=lambda r: (r["distributed"], r["file"], r["image"]))
 
 
-def build(sources):
+def build(sources, coverage):
     def rows(stem):
         return fec.rows(sources.bulk(f"{stem}{sources.cycle % 100:02}.zip"))
     committees = {r[0]: r for r in rows("cm")}
@@ -203,7 +168,7 @@ def build(sources):
             "registrant": registrant, "reports": reports,
             "gifts": campaign_gifts(selected[committee], committees, candidates, matches, sources),
         })
-    receipts = public_first(sources, committees)
+    receipts = public_first(sources, committees, coverage)
     communications = electioneering(sources)
     return {
         "cycle": sources.cycle, "reviewed": min(sources.page_dates),
@@ -225,7 +190,8 @@ def main():
     if args.cycle != fec.CYCLE and args.output.resolve() == fec.DATA / "nonprofit-election.json":
         parser.error("Use a cycle-specific output file for a new cycle")
     sources = Sources(args.cache, args.cycle, args.offline)
-    output = build(sources)
+    coverage = args.output.parent / "fec-coverage.json"
+    output = build(sources, coverage if coverage.exists() else fec.DATA / coverage.name)
     prior = json.loads(args.output.read_text()) if args.output.exists() else {}
     if prior and prior.get("cycle", fec.CYCLE) != sources.cycle:
         raise ValueError("Refusing to replace another cycle")

@@ -8,16 +8,91 @@ import re
 import tempfile
 import unittest
 import zipfile
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from scripts import fec_sources as source
+from scripts import ingest_fec
 from scripts.build_nonprofit_election import electioneering
 from scripts.fec_discovery import committee_leads, corroborate
 from scripts.fec_schedule import cents, current_reports, effective_notices, receipt_class, reconcile, schedule_e
-from scripts.ingest_fec import PendingCycle, daily, executive_identity, iso, publish_cycle, publish_report_index, unique_match
+from scripts.financial_network import with_committee_transfers
+from scripts.ingest_fec import (PendingCycle, daily, executive_identity, iso, publish_cycle, publish_report_index,
+                                schedule_a_receipts, unique_match)
 
 
 class FilingReview(unittest.TestCase):
+    def test_current_schedule_a_controls_and_transfer_identity(self):
+        # A current amendment contains a transfer, a similarly named outside
+        # donor, a personal gift, interest, a refund and a repeated memo.
+        cid, payer = "C00928374", "C00930503"
+        cover = [""] * 53
+        cover[0], cover[1], cover[30], cover[44] = "F3XA", cid, "1.25", "212.48"
+
+        def row(tx, line, kind, name, amount, donor_id="", purpose="Contribution"):
+            fields = [""] * 44
+            fields[0:3], fields[5:7] = [line, cid, tx], [kind, name]
+            fields[19:21], fields[22], fields[25] = ["20261026", amount], purpose, donor_id
+            return fields
+
+        transfer = row("T", "SA12", "PAC", "PUBLIC FIRST", "100", payer)
+        org = row("O", "SA17", "ORG", "Public First Action, Inc.", "50.10")
+        org[12], org[15], org[16] = "1930 18th St NW Ste B2", "DC", "20009"
+        gift = row("I", "SA11AI", "IND", "", "50")
+        gift[7], gift[8], gift[12] = "Smith", "Example", "Private address"
+        interest = row("B", "SA17", "ORG", "Bank", "3.11", purpose="Interest income")
+        refund = row("R", "SA15", "ORG", "Vendor", "8.02", purpose="Refund")
+        memo = transfer.copy()
+        memo[42] = "X"
+        rows = [["HDR", "FEC", "8.5"], cover, transfer, org, gift, refund, interest, memo]
+        pacs = {cid: dict(committeeId=cid, slug="recipient", name="Recipient", receipts=212.48),
+                payer: dict(committeeId=payer, slug="public-first-pac", name="Public First", receipts=0)}
+        report = dict(file="100", archive="20261203", sha256="verified", start="2026-10-01",
+                      end="2026-11-23", committee=cid)
+        coverage = {cid: dict(through="2026-11-23", reports=[report]),
+                    payer: dict(through="2026-11-23", reports=[])}
+
+        def parse():
+            raw = "\n".join("\x1c".join(r) for r in rows).encode()
+            src = Mock(cutoff="2026-12-28")
+            src.form.return_value = raw
+            result = schedule_a_receipts(src, pacs, coverage, {"100": "https://www.fec.gov/data/filings/"})
+            src.form.assert_called_once_with("100", "20261203", "verified")
+            return result
+
+        receipts, public, checks = parse()
+        self.assertEqual(checks[cid], dict(outside=10010, transfers=10000, otherIncome=311,
+                                           offsets=802, unitemized=125))
+        self.assertEqual(len(receipts), 3)
+        self.assertEqual({r["id"] for r in public}, {"T", "O"})
+        self.assertNotIn("Private address", json.dumps([receipts, public]))
+        self.assertTrue(all(row["reports"] == ["100"] for row in receipts))
+        self.assertTrue(all(row["sourceUrls"] == {"100": row["sourceUrl"]} for row in receipts))
+        self.assertEqual(receipts[0]["kind"], "tracked-committee")
+        self.assertEqual(receipts[0]["contributorId"], payer)
+        self.assertEqual(receipts[1]["contributor"], "Public First Action")
+        self.assertEqual(receipts[1]["kind"], "organization")
+        direct = [dict(name="PAC", committeeId=payer)]
+        data = dict(superPacs=list(pacs.values()), superPacReceipts=receipts)
+        paths = with_committee_transfers(data, direct)
+        self.assertEqual(len(paths), 2)
+        self.assertEqual(paths[-1]["transferUrls"], receipts[0]["sourceUrls"])
+        self.assertEqual(with_committee_transfers(data, paths), paths)
+        self.assertEqual(with_committee_transfers({**data, "superPacReceipts": []}, paths), direct)
+        transfer[25] = ""
+        with self.assertRaisesRegex(ValueError, "donor identity"):
+            parse()
+        transfer[25] = payer
+        cover[44] = "212.49"
+        with self.assertRaisesRegex(ValueError, "line 19"):
+            parse()
+        cover[44] = "212.48"
+        pacs[cid]["receipts"] = 150
+        with self.assertRaisesRegex(ValueError, "committee summary"):
+            parse()
+        rows.append(gift)
+        with self.assertRaisesRegex(ValueError, "Unverified Schedule A"):
+            parse()
+
     def test_keep_reconciled_pointers_without_private_fields(self):
         with tempfile.TemporaryDirectory() as folder:
             work = Path(folder)
@@ -107,6 +182,13 @@ class FilingReview(unittest.TestCase):
         self.assertEqual(receipt_class("SA11AI", "", False, "IND"), "identity review")
 
     def test_generic_names_occupations_and_shared_employer_aliases_do_not_suffice(self):
+        officers = json.loads((Path(__file__).resolve().parents[1] / "data" / "executives.json").read_text())
+        brockman = next(r for r in officers if r["slug"] == "greg-brockman")
+        matcher = re.compile(brockman["match"], re.I)
+        self.assertTrue(matcher.match("BROCKMAN, GREGORY"))
+        self.assertFalse(matcher.match("BROCKMAN, ANNA"))
+        self.assertNotIn("spouse", brockman.get("note", ""))
+
         def greg(name, employer):
             return executive_identity({"slug": "greg-brockman"}, name, employer, "PRESIDENT", re.compile("."))
         self.assertTrue(greg("BROCKMAN, GREG", "OPENAI"))
@@ -297,7 +379,7 @@ class Refresh(unittest.TestCase):
             prior = dict(cycle=2026, receiptClassifications={}, superPacs=[], companyPacSummaries=[],
                          bulkDates={name: info["sourceDate"] for name, info in old.items()})
             prior_proof = dict(cycle=2026, asOf="2026-12-20", inputs=old, receiptChecks=[], receiptClassifications={})
-            publish_cycle(work, prior, dict(cycle=2026, funding=[], pacGifts=["retained"]), prior_proof)
+            publish_cycle(work, prior, dict(cycle=2026, funding=[], pacGifts=[{"pac": "retained"}]), prior_proof)
             def fetch(name):
                 src.loaded[name] = dict(sourceDate="2026-12-27")
                 return name
@@ -313,7 +395,7 @@ class Refresh(unittest.TestCase):
                     "cm26.zip", "cn26.zip", "webk26.zip", "independent_expenditure_2026.csv"])
                 self.assertEqual(finish.call_args.args[2]["bulkDates"]["indiv26.zip"], "2026-12-20")
                 self.assertEqual(finish.call_args.args[2]["bulkDates"]["webk26.zip"], "2026-12-27")
-                self.assertEqual(finish.call_args.args[3], ["retained"])
+                self.assertEqual(finish.call_args.args[3], [{"pac": "retained"}])
                 self.assertEqual(finish.call_args.args[-1]["cm26.zip"]["sourceDate"], "2026-12-20")
 
     def test_2028_publication_preserves_history_and_2026_archive(self):
@@ -327,6 +409,71 @@ class Refresh(unittest.TestCase):
             self.assertEqual(source.cycle_dates(2028), ("2027-01-01", "2028-12-31"))
             with self.assertRaises(ValueError):
                 source.cycle_dates(2027)
+
+    def test_2027_rollover_waits_then_refreshes_next_cycle_without_replacing_history(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            data = root / "data"
+            publish_cycle(data, {"cycle": 2026}, {"tag": 1}, {"tag": 2})
+            source.write_json(data / "nonprofit-election.json", {"cycle": 2026, "receipts": ["preserve"]})
+            history = {p: p.read_bytes() for p in data.glob("*.json") if p.name != "fec-cycles.json"}
+            src = source.Sources(root / "cache", 2028, True)
+            src.cutoff = "2027-04-21"
+            source.write_json(data / "entities.json", [
+                dict(fec=["C1"], type="super-pac", name="Example", slug="example"),
+                dict(fec=["C00800186"], type="company", name="Inactive", slug="inactive")])
+            source.write_json(data / "executives.json", [])
+            summary = ["C1"] + [""] * 22 + ["12.98", "03/31/2027"]
+            cover = [""] * 53
+            cover[0], cover[1], cover[9] = "F3XN", "C1", "Q1"
+            cover[13], cover[14], cover[52] = "20270101", "20270331", "12.98"
+            spending = FilingReview.report("10")["rows"][0]
+            spending[19] = "20270301"
+            form = "\n".join("\x1c".join(r) for r in [["HDR", "FEC", "8.5", "", "", "", "0"], cover, spending]).encode()
+            source.write_json(data / "fec-sources.json", {"2028": [
+                dict(committee="C1", archive="20270415", file="10", sha256=hashlib.sha256(form).hexdigest())]})
+            (src.cache / "forms").mkdir()
+            (src.cache / "forms/20270415-10.fec").write_bytes(form)
+            inputs = {"cm28.zip": "C1|Example" + "|" * 13, "webk28.zip": "|".join(summary),
+                      "cn28.zip": "H1|DOE, JANE|DEM||OH|H|01", "ccl28.zip": "H1||2028|C2|H|P",
+                      "independent_expenditure_2028.csv": "spe_id,file_num,prev_file_num\n"}
+            args = ["ingest_fec.py", "--cache", str(src.cache.parent), "--output-dir", str(data),
+                    "--cycle", "2028", "--offline", "--allow-pending"]
+            with patch.object(ingest_fec, "ROOT", root), patch.object(ingest_fec, "DATA", data), \
+                    patch.object(ingest_fec, "index_individuals", return_value=[]), \
+                    patch.dict(os.environ, INPUT_AS_OF=src.cutoff), patch("sys.argv", args):
+                ingest_fec.main()
+                self.assertIn("2028", json.loads((data / "fec-pending.json").read_text()))
+                self.assertEqual(json.loads((data / "fec-cycles.json").read_text()), {})
+                for name in source.download_list(2028):
+                    path = src.cache / name
+                    if name.endswith(".zip"):
+                        with zipfile.ZipFile(path, "w") as archive:
+                            archive.writestr("file.txt", inputs.get(name, ""))
+                    else:
+                        path.write_text(inputs[name])
+                    source.write_json(src.cache / (name + ".json"), dict(
+                        bytes=path.stat().st_size, sha256=source.digest(path), sourceDate=src.cutoff,
+                        url=source.BULK + "2028/" + name))
+                ingest_fec.main()
+                self.assertEqual(json.loads((data / "fec-pending.json").read_text()), {})
+                args.append("--daily")
+                ingest_fec.main()
+                path = data / "elections/2028/fec.json"
+                snapshot = json.loads(path.read_text())
+                inactive = snapshot["companyPacSummaries"][0]
+                self.assertIsNone(inactive["candidateNet"])
+                # Missing committee is only permissible while unreported.
+                inactive["through"] = "2027-03-31"
+                source.write_json(path, snapshot)
+                with self.assertRaisesRegex(ValueError, "regressing summary for C00800186"):
+                    ingest_fec.main()
+                inactive.pop("through")
+                source.write_json(path, snapshot, indent=None)
+            current = json.loads((data / "fec-cycles.json").read_text())["2028"]
+            self.assertEqual(current["independentExpenditures"][0]["amount"], 12.98)
+            self.assertEqual(json.loads((data / "elections/2028/fec.json").read_text()), current)
+            self.assertEqual(history, {p: p.read_bytes() for p in history})
 
 
 if __name__ == "__main__":

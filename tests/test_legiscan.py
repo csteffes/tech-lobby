@@ -53,6 +53,48 @@ class StateBillTests(unittest.TestCase):
             ls.screen({"session": {"session_id": 3}}, session)
 
     @patch.object(ls, "request", side_effect=api)
+    def test_year_rollover_archives_closed_sessions_once_without_more_api_calls(self, request):
+        previous = ls.collect("placeholder", date(2026, 12, 28))
+        old = dict(id="999", state="AK", name="2025 Special Session", yearStart=2025, yearEnd=2025, examined=42)
+        record = ls.measure(bill("AK", 9990, last_action_date="2025-05-01",
+                                 url="https://legiscan.com/AK/bill/AB1/2025"), old)
+        previous["sessions"].append(old)
+        previous["records"].append(record)
+        ls.validate(previous)
+        request.reset_mock()
+        with tempfile.TemporaryDirectory() as directory, patch.object(ls, "USAGE", Path(directory) / "usage.json"), \
+                patch.object(ls, "today", return_value=date(2027, 1, 4)):
+            path = Path(directory) / "states.json"
+            ls.save(path, previous)
+            ls.refresh(path, "placeholder")
+            first = ls.read(path)
+        self.assertEqual(request.call_count, 2 * 51)
+        expected = dict(old, archivedCheckedAt="2026-12-28")
+        self.assertIn(expected, first["sessions"])
+        self.assertEqual(first["records"].count(record), 1)
+        again = ls.collect("placeholder", date(2027, 1, 11), previous=first)
+        ls.validate(again, first)
+        self.assertEqual(again["sessions"], first["sessions"])
+        self.assertEqual(again["records"], first["records"])
+        lost = deepcopy(again)
+        lost["records"].remove(record)
+        with self.assertRaisesRegex(ValueError, "Archived LegiScan records"):
+            ls.validate(lost, first)
+        lost["sessions"].remove(expected)
+        with self.assertRaisesRegex(ValueError, "coverage fell"):
+            ls.validate(lost, first)
+        # Historical records must never make a missing active state look current.
+        missing = deepcopy(again)
+        missing["sessions"] = [s for s in missing["sessions"] if s["id"] != "1"]
+        missing["records"] = [r for r in missing["records"] if r["sessionId"] != "1"]
+        with self.assertRaisesRegex(ValueError, "Insufficient national"):
+            ls.validate(missing)
+        stale = deepcopy(again)
+        next(s for s in stale["sessions"] if s["id"] == "999")["archivedCheckedAt"] = "2027-01-11"
+        with self.assertRaisesRegex(ValueError, "Invalid archived session"):
+            ls.validate(stale)
+
+    @patch.object(ls, "request", side_effect=api)
     def test_national_scan_and_rollback(self, request):
         snapshot = ls.collect("placeholder", date(2026, 6, 1))
         self.assertEqual(request.call_count, 2 * 51)

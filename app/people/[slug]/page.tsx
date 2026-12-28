@@ -22,7 +22,7 @@ import {
 } from "@/lib/congress";
 import { isStandaloneBill } from "@/lib/dashboard";
 import { companySlugForEntity } from "@/lib/evidence";
-import { fec, entityName, independentForCandidate, pacGiftsForCandidate, seatLabel as raceLabel } from "@/lib/fec";
+import { cycleQuery, fec, entityName, independentForCandidate, pacGiftsForCandidate, seatLabel as raceLabel } from "@/lib/fec";
 import { formatMoney } from "@/lib/format";
 import { LoadingState } from "@/components/loading-state";
 import { memberCompanyTies } from "@/lib/campaign-ties";
@@ -141,7 +141,7 @@ async function PersonContent({ params }: { params: Promise<{ slug: string }> }) 
                 {outside.map((item) => (
                   <li key={item.committeeId + item.candidateId + item.side} className="flex items-center justify-between gap-3 py-2">
                     <span>
-                      <Link href={`/money/${item.committee}`} className="inline-flex min-h-7 items-center font-medium underline-offset-2 hover:underline">
+                      <Link href={`/money/${item.committee}${cycleQuery(fec.cycle)}`} className="inline-flex min-h-7 items-center font-medium underline-offset-2 hover:underline">
                         {entityName(item.committee)}
                       </Link>
                       <span className="block text-xs text-muted-foreground [&_a]:inline-flex [&_a]:min-h-7 [&_a]:items-center">

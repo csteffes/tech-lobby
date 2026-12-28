@@ -110,6 +110,18 @@ class HouseArchiveRecovery(TestCase):
         with self.assertRaisesRegex(ValueError, "Invalid House ZIP"):
             ingest_lda.build()
 
+    def test_valid_but_incomplete_registrations_do_not_advance_watermark(self):
+        lda_sources.save(self.cache / "lda-registrations.json", {
+            "checkedAt": "2025-08-19", "records": [{"houseDocument": "2"}],
+        })
+        self.payloads[self.reg] = self.archive("""<root>
+            <signedDate>07/16/2025 01:00:00 PM</signedDate><reportType>RA</reportType>
+            <houseID>123</houseID><specific_issues>AI policy</specific_issues></root>""")
+        with self.assertRaisesRegex(ValueError, "LD-1 lost .*including 2"):
+            ingest_lda.build()
+        self.assertFalse((self.cache / "posting-watermark.json").exists())
+        self.assertFalse((self.cache / "registrations.json").exists())
+
     def test_missing_unpublished_quarter_and_registration_fail_even_with_a_zip(self):
         for filename in (self.new, self.reg):
             with self.subTest(filename=filename):

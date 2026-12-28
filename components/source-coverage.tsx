@@ -5,6 +5,12 @@ import congress from "@/data/congress-sources.json";
 import fec from "@/data/fec-coverage.json";
 import { formatDay } from "@/lib/congress";
 
+function cadence(group: string, name: string) {
+  if (group === "annual" || name === "PAC discovery") return "Monthly";
+  if (["states", "profiles", "election", "quotes"].includes(group)) return "Weekly";
+  return "Daily";
+}
+
 export function SourceCoverage() {
   const jobs = release.jobs as Record<string, { status?: string }>;
   const archived = (lda.periods as { id: string, fallback?: string, checkedAt?: string }[]).filter(r => r.fallback);
@@ -20,6 +26,7 @@ export function SourceCoverage() {
         <thead className="border-b"><tr><th className="py-2">Source</th><th>Coverage</th><th className="text-right">Checked</th></tr></thead>
         <tbody className="divide-y">{release.sources.map(r => <tr key={r.name}>
           <th scope="row" className="py-2 pr-2 font-medium">{r.name}
+            <span className="block text-xs font-normal text-muted-foreground">{cadence(r.group, r.name)}</span>
             {jobs[r.group]?.status === "stale" && <span className="block text-xs">Last refresh failed</span>}
             {jobs[r.group]?.status === "key required" && r.checked && <span className="block text-xs">Automatic updates awaiting access</span>}</th>
           <td className="py-2 pr-2 text-muted-foreground">{r.checked ? r.count.toLocaleString("en-US") + " " + r.unit : "Awaiting access"}</td>
@@ -39,7 +46,16 @@ export function SourceCoverage() {
         The bill catalog covers {congress.status.measures.toLocaleString("en-US")} measures. The tracked collection is a subset.
         Committee coverage is {fec.periodicSource === "verified archive" ? "based on the archived FEC reports linked from Money" : "shown for each committee on Money"}.
         The nonprofit election pilot is updated separately. The California pilot monitors changes to state files. Federal totals exclude state lobbying.</p>
-      <p>We verified quotations individually. {release.heldQuotes} passages await evidence.
+      <p>Current profiles require a match between the chamber directories and the congressional member list.
+        We check committee events and printed hearings separately. Some events have several listings,
+        and a printed volume can appear months later.</p>
+      <p>We check sources on the schedule above. People review new identities, funding relationships,
+        policy positions and bill text matches before including them in editorial collections.
+        Campaign finance checks include weekly transaction files and daily committee reports.</p>
+      <p>The {release.editorial.nonprofitGifts.count} nonprofit funding disclosures were last reviewed
+        on {formatDay(release.editorial.nonprofitGifts.reviewed)}. Only the Gates commitments are reconciled
+        against an automatic grant feed. The other disclosures need editorial review.</p>
+      <p>We verified quotations individually. {release.heldQuotes === 1 ? "One passage awaits evidence." : `${release.heldQuotes} passages await evidence.`}
         {release.unreachable > 0 && " " + release.unreachable + " previously verified citations were unreachable at the last check."}</p>
       <details>
         <summary className="cursor-pointer font-medium text-foreground">Quarterly report reconciliation</summary>

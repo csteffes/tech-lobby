@@ -233,7 +233,8 @@ def run(args):
                     record_core(result, data, saved, env, args, p, checks, now, jobs, failures, held)
                 elif not args.offline:
                     if group in access and not access[group]:
-                        jobs[group] = {**jobs.get(group, {}), "status": "key required"}
+                        failures.append(group)
+                        jobs[group] = {**jobs.get(group, {}), "status": "key required", "failed": p["asOf"]}
                     else:
                         jobs[group] = dict(success=p["asOf"], status="checked")
             except (subprocess.SubprocessError, ValueError, OSError, KeyError) as err:

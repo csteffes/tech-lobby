@@ -1,15 +1,16 @@
 name: Public data refresh
-run-name: Public data refresh · ${{ inputs.mode || (github.event.schedule == '17 10 * * *' && 'daily' || 'pulse') }}
+run-name: Public data refresh · ${{ inputs.mode || (github.event.schedule == '17 3 * * *' && 'recovery' || github.event.schedule == '17 10 * * *' && 'daily' || 'pulse') }}
 on:
   schedule:
     - cron: "17 10 * * *"
+    - cron: "17 3 * * *"
     - cron: "17 4,16,22 17-24 1,4,7,10 *"
   workflow_dispatch:
     inputs:
       mode:
         description: Refresh frequency or private recovery test
         type: choice
-        options: [daily, full, pulse, verify-pins, verify-snapshot, verify-reviewed]
+        options: [daily, full, pulse, verify-pins, verify-snapshot, verify-reviewed, verify-ledger]
         default: daily
       previous_snapshot:
         description: Verify the full snapshot directly before a citation-only recheck on main
@@ -25,6 +26,7 @@ concurrency:
   cancel-in-progress: false
 permissions:
   contents: write
+  actions: read
 
 jobs:
   refresh:
@@ -37,7 +39,7 @@ jobs:
     env:
       NEXT_TELEMETRY_DISABLED: "1"
       NODE_OPTIONS: "--max-old-space-size=6144"
-      MODE: ${{ inputs.mode || (github.event.schedule == '17 10 * * *' && 'daily' || 'pulse') }}
+      MODE: ${{ inputs.mode || (github.event.schedule == '17 4,16,22 17-24 1,4,7,10 *' && 'pulse' || 'daily') }}
       REHEARSAL: ${{ inputs.rehearsal && 'true' || 'false' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -58,7 +60,21 @@ jobs:
           restore-keys: filings-v1-
       - name: Plan work in Eastern time
         id: plan
+        env:
+          RECOVERY: ${{ github.event.schedule == '17 3 * * *' }}
+          GH_TOKEN: ${{ github.token }}
         run: |
+          if test "$RECOVERY" = true; then
+            gh api "repos/$GITHUB_REPOSITORY/actions/workflows/refresh.yml/runs?branch=main&status=success&event=schedule&per_page=50" > /tmp/scheduled.json
+            if jq -e 'any(.workflow_runs[]; .display_title == "Public data refresh · daily" and
+                  (.created_at | fromdateiso8601) > now - 20*3600)' /tmp/scheduled.json >/dev/null; then
+              echo "Primary daily collection succeeded. Skipping recovery."
+              echo "work=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "No successful primary collection in 20 hours. Retrying daily collection."
+          fi
+          unset GH_TOKEN
           python scripts/refresh.py --plan --mode "$MODE" | tee /tmp/plan.json
           echo "work=$(jq -r '.groups | length > 0' /tmp/plan.json)" >> "$GITHUB_OUTPUT"
       - name: Install pinned helpers
@@ -172,6 +188,7 @@ jobs:
         if: steps.plan.outputs.work == 'true'
         run: |
           python scripts/refresh.py --check
+          python -B scripts/source_health.py
           python -B -m unittest discover -s tests -p 'test_*.py'
           npm test
           npm run typecheck
@@ -218,6 +235,7 @@ jobs:
     if: >-
       !cancelled() && github.ref == 'refs/heads/main' &&
       (inputs.mode == 'verify-pins' || inputs.mode == 'verify-snapshot' || inputs.mode == 'verify-reviewed' ||
+      inputs.mode == 'verify-ledger' ||
       needs.refresh.outputs.snapshot != '')
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -260,12 +278,19 @@ jobs:
         run: |
           flags=()
           case "$MODE" in
+            verify-ledger)
+              python -B scripts/cloud_archive.py restore --into "$RUNNER_TEMP/ledger"
+              exit 0
+              ;;
             verify-pins) flags+=(--pins-only) ;;
             verify-snapshot) flags+=(--stored) ;;
             verify-reviewed) flags+=(--promote reviewed) ;;
             *) flags+=(--promote "${CANDIDATE:?Missing full archive candidate}") ;;
           esac
           python -B scripts/cloud_archive.py verify "${flags[@]}"
+      - name: Replay the matched monthly transaction files without credentials
+        if: inputs.mode == 'verify-ledger'
+        run: python -B scripts/verify_ledger.py "$RUNNER_TEMP/ledger"
       - name: Confirm current House pins after the citation recheck
         if: inputs.previous_snapshot && inputs.mode == 'verify-reviewed'
         env: *private-archive

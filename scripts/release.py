@@ -195,22 +195,34 @@ def manifest(data, states, *, published_at=None):
     rows = []
     def add(group, label, checked, count, unit):
         rows.append(dict(group=group, name=label, checked=checked, count=count, unit=unit))
-    add("lobbying", "Quarterly lobbying", cover["checkedAt"], len(snap["filings"]), "effective reports")
-    add("lobbying", "Related policy", cover["checkedAt"], cover["related"], "reports outside rankings")
+    # A missing historical ZIP keeps its original verification date. Show the
+    # live filing window separately, so readers can tell which one was refreshed.
+    current_lda = min([p["checkedAt"] for p in cover["periods"] if not p.get("fallback")] +
+                      [cover.get("apiWindow", {}).get("through", cover["checkedAt"])])
+    add("lobbying", "Quarterly lobbying", current_lda, len(snap["filings"]), "effective reports")
+    add("lobbying", "Related policy", current_lda, cover["related"], "reports outside rankings")
     add("lobbying", "Registrations", cover.get("registrationsCheckedAt", cover["checkedAt"]), cover["registrations"], "registration records")
     add("catalog", "Legislation", congress["status"]["checkedAt"], len(parse(data, "bills")["bills"]), "tracked measures")
     add("rules", "Federal Register", congress["register"]["checkedAt"], len(parse(data, "federal-register")), "documents")
     add("votes", "Roll calls", congress["status"].get("votesCheckedAt", congress["status"]["checkedAt"]),
         congress["status"]["votes"], "tracked votes")
     roster = congress["roster"]
-    add("rosters", "Congressional rosters", roster["checkedAt"], roster["house"] + roster["senate"], "roster entries")
+    active = sum(bool(p["current"]) for p in parse(data, "legislators"))
+    add("rosters", "Congressional rosters", roster["checkedAt"], active,
+        f'current profiles · {roster["house"] + roster["senate"]} directory entries')
     state = read(data / "state-bills.json")
     if state:
         add("states", "LegiScan", state["checkedAt"], len(state["records"]),
             (f'selected bills in {len(state["jurisdictions"])} states' if state["mode"] == "pilot"
              else f'matches · {len(state["jurisdictions"])} jurisdictions screened'))
     meetings = parse(data, "committee-meetings")
-    add("hearings", "Committee meetings", meetings["checkedAt"], len(meetings["meetings"]), meetings["coverage"] + " entries")
+    checked = meetings["indexed"] - meetings["pending"]
+    add("hearings", "Committee meetings", meetings["checkedAt"], len(meetings["meetings"]),
+        f'selected · {checked:,} of {meetings["indexed"]:,} events checked')
+    publications = read(data / "printed-hearings.json")
+    if publications:
+        add("publications", "Published hearings", publications["checkedAt"], len(publications["volumes"]),
+            f'selected · {publications["indexed"]:,} distinct volumes checked')
     fc = parse(data, "fec-coverage")
     add("money", f"Campaign finance · {money['cycle']}", fc["asOf"], len(money["superPacs"]), "tracked super PACs")
     prof = parse(data, "nonprofit-lobbying")
@@ -227,7 +239,9 @@ def manifest(data, states, *, published_at=None):
     for k, title, unit in (("submissions", "AI Action Plan", "organization submissions"),
                            ("meetings", "Regulatory meetings", "meeting records")):
         add("records", title, agency[k]["source"]["checkedAt"], len(agency[k]["records"]), unit)
-    add("comments", "Regulations.gov", agency["comments"]["checkedAt"], len(agency["comments"]["records"]), "organization comments")
+    comments = agency["comments"]
+    add("comments", "Regulations.gov", comments["checkedAt"], len(comments["records"]),
+        f'organization comments · {len(comments["coverage"])} pilot dockets')
     add("annual", "IRS public XML", tax["checkedAt"], len(tax["records"]), "returns")
     add("annual", "Gates Foundation", agency["grants"]["source"]["checkedAt"], len(agency["grants"]["records"]), "Code.org commitments")
     ca = agency["california"]
@@ -242,7 +256,11 @@ def manifest(data, states, *, published_at=None):
     add("money", "FEC report reconciliation", fc["asOf"], len(fc["heldLinkedCommittees"]), "other committees held")
     add("money", "PAC discovery", parse(data, "fec-discovery")["asOf"], len(parse(data, "fec-discovery")["leads"]), "leads for review")
     add("legislation", "Bill text", parse(data, "bill-text-sources")["checkedAt"], len(parse(data, "congress-review")), "matches for review")
-    result = dict(schema=SCHEMA, id=current_id, previous=previous.get("id") if previous.get("id") != current_id else previous.get("previous"),
+    gifts = parse(data, "nonprofit-gifts")
+    review_day = date.fromisoformat(gifts["reviewedAt"])
+    editorial = dict(reviewed=gifts["reviewedAt"], count=len(gifts["gifts"]),
+                     due=str(review_day + timedelta(days=90)))
+    result = dict(schema=SCHEMA, editorial={"nonprofitGifts": editorial}, id=current_id, previous=previous.get("id") if previous.get("id") != current_id else previous.get("previous"),
                   assembledAt=published_at or datetime.now(timezone.utc).isoformat(timespec="seconds"),
                   through=snap["latestPeriodId"], files=files, jobs=states, sources=rows,
                   heldQuotes=sum(v["status"] != "found" for v in quotes["claims"].values()),

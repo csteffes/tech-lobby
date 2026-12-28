@@ -507,7 +507,7 @@ def main():
         print("R2 not configured. Private storage skipped.")
         return
     store = Store(api)
-    if args.action == "sync" or (hosted and args.action in ("restore-lda", "verify")):
+    if args.action == "sync" or (hosted and args.action in ("restore", "restore-lda", "verify")):
         store.reserve(upload=args.action == "sync" or args.promote is not None, day=datetime.now(timezone.utc).date())
     if args.action == "restore":
         release, scope = restore(store, args.into)

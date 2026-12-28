@@ -1,0 +1,58 @@
+[
+  {
+    "old": "the-ai-policy-network",
+    "slug": "ai-policy-network",
+    "name": "The AI Policy Network",
+    "orgType": "tech-association",
+    "aliases": ["THE AI POLICY NETWORK INC.", "AI POLICY NETWORK INC.", "AI POLICY NETWORK INC (FKA LIONHEART VENTURES, LLC)"],
+    "houseDocuments": ["301729748", "301725914", "301718479"]
+  },
+  {
+    "old": "cais-af-center-for-ai-safety-action-fund",
+    "slug": "center-for-ai-safety-action-fund",
+    "name": "Center for AI Safety Action Fund",
+    "orgType": "tech-association",
+    "aliases": ["CENTER FOR AI SAFETY ACTION FUND, INC.", "CAIS AF (CENTER FOR AI SAFETY ACTION FUND)"],
+    "houseDocuments": ["301502659", "301647248"]
+  },
+  {
+    "old": "td-bank",
+    "slug": "td-bank-na",
+    "name": "TD Bank, N.A.",
+    "orgType": "other",
+    "aliases": ["TD BANK, NA", "TD BANK, N.A."],
+    "houseDocuments": ["301718189", "301601432"]
+  },
+  {
+    "old": "the-capital-group-companies-inc-its-affiliates",
+    "slug": "the-capital-group-companies-inc-and-its-affiliates",
+    "name": "The Capital Group Companies, Inc. and its affiliates",
+    "orgType": "other",
+    "aliases": ["THE CAPITAL GROUP COMPANIES, INC. AND ITS AFFILIATES", "THE CAPITAL GROUP COMPANIES, INC. & ITS AFFILIATES"],
+    "houseDocuments": ["301710127", "301429595"]
+  },
+  {
+    "old": "international-longshore-warehouse-union",
+    "slug": "international-longshore-and-warehouse-union",
+    "name": "International Longshore and Warehouse Union",
+    "orgType": "other",
+    "aliases": ["INTERNATIONAL LONGSHORE AND WAREHOUSE UNION", "INTERNATIONAL LONGSHORE & WAREHOUSE UNION"],
+    "houseDocuments": ["301684565", "301926503"]
+  },
+  {
+    "old": "healthcare-privacy-forum-llc-d-b-a-healthcare-trust-institute",
+    "slug": "healthcare-privacy-forum-llc-dba-healthcare-trust-institute",
+    "name": "Healthcare Privacy Forum, LLC (DBA Healthcare Trust Institute)",
+    "orgType": "other",
+    "aliases": ["HEALTHCARE PRIVACY FORUM, LLC DBA HEALTHCARE TRUST INSTITUTE", "HEALTHCARE PRIVACY FORUM, LLC DBA, HEALTHCARE TRUST INSTITUTE", "HEALTHCARE PRIVACY FORUM, LLC D/B/A HEALTHCARE TRUST INSTITUTE"],
+    "houseDocuments": ["301639228", "301574539", "301927731"]
+  },
+  {
+    "old": "center-for-countering-digital-hate",
+    "slug": "center-for-countering-digital-harm",
+    "name": "Center for Countering Digital Harm",
+    "orgType": "tech-association",
+    "aliases": ["CENTER FOR COUNTERING DIGITAL HATE, INC.", "CENTER FOR COUNTERING DIGITAL HARM, INC."],
+    "houseDocuments": ["301858049", "301924261"]
+  }
+]

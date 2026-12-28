@@ -145,7 +145,7 @@ function ActionReceipts() {
                       <p className="my-1 text-muted-foreground">
                         {r.line === "17" ? "Other federal receipts" : "Contributions"} · {r.purpose.toLowerCase()}
                       </p>
-                      <SourceLink href={electionRecordUrl(r.recipientId, r.date)}>FEC {r.id}{r.amendment === "A" ? " · amended" : ""}</SourceLink>
+                      <SourceLink href={r.sourceUrl}>FEC {r.id}{r.amendment === "A" ? " · amended" : ""}</SourceLink>
                     </div>
                     <span className="tabular-nums">{electionMoney(r.amount)}</span>
                   </li>

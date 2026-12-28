@@ -3,13 +3,16 @@ import test from "node:test";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { FirmElection, NonprofitElection } from "@/components/nonprofit-election";
+import { ReceiptSources } from "@/components/receipt-sources";
 import {
   electionLinksForCandidate, electionLinksForCommittee, electionMember, electionPac, electionPacs,
   electionCycle, electionRecordUrl, electionReviewed, publicFirstReceipts, publicKnowledgeReports, receiptCommittees,
 } from "@/lib/nonprofit-election";
 import { publicFirstTransfers, reviewedSuperPacReceipts, totalReceipts } from "@/lib/nonprofit-election-receipts";
-import { fec, type SuperPacReceipt } from "@/lib/fec";
+import { fec, networkTotals, pacCandidateTotals, transactionDates, type SuperPacReceipt } from "@/lib/fec";
 import bulk from "@/data/fec.json";
+import proof from "@/data/fec-coverage.json";
+import network from "@/data/financial-network.json";
 
 test("Dentons' amended LD-203 and its FEC entry identify one payment to Jason Smith's campaign", () => {
   const pac = electionPac("dentons-us-llp")!;
@@ -91,6 +94,83 @@ test("merging verified receipts replaces bulk aliases and excludes intra-network
   assert.equal(transfers.length, new Set(publicFirstTransfers.map(r => r.recipientId)).size);
   assert.ok(transfers.every((r) => r.kind === "tracked-committee"));
   assert.equal(transfers.reduce((sum, r) => sum + Math.round(100 * r.amount), 0), Math.round(totalReceipts(publicFirstTransfers) * 100));
+});
+
+test("current Schedule A totals reconcile outside receipts, transfers and excluded lines to each FEC summary", () => {
+  const coverage = proof as typeof proof & {
+    superPacReceiptCents?: Record<string, Record<string, number>>;
+    publicFirstReceipts?: typeof publicFirstTransfers;
+  };
+  assert.ok(fec.receiptsAsOf);
+  assert.ok(coverage.superPacReceiptCents);
+  assert.equal(transactionDates(fec).receipts, fec.bulkDates["webk26.zip"]);
+  for (const pac of fec.superPacs) {
+    const totals = coverage.superPacReceiptCents[pac.committeeId];
+    const reports = new Set(Object.entries(proof.committees).find(([id]) => id === pac.committeeId)![1].reports.map(r => r.file));
+    const entries = fec.superPacReceipts.filter(row => row.committeeId === pac.committeeId);
+    const sum = (internal: boolean) => entries.filter(row => (row.kind === "tracked-committee") === internal)
+      .reduce((n, row) => n + Math.round(row.amount * 100), 0);
+    assert.equal(sum(false), totals.outside ?? 0);
+    assert.equal(sum(true), totals.transfers ?? 0);
+    assert.equal(Object.values(totals).reduce((a, b) => a + b, 0), Math.round(pac.receipts! * 100));
+    assert.ok(entries.every(r => r.reports?.length && r.reports.every(id => reports.has(id))));
+  }
+  assert.ok(coverage.publicFirstReceipts);
+  assert.deepEqual(coverage.publicFirstReceipts.filter(r => r.donorCommittee), publicFirstTransfers);
+  assert.deepEqual(coverage.publicFirstReceipts.filter(r => !r.donorCommittee), publicFirstReceipts);
+  const links: Record<string, string> = proof.filingUrls;
+  for (const row of [...publicFirstReceipts, ...publicFirstTransfers]) {
+    assert.equal(row.sourceUrl, links[String(row.file)]);
+    assert.ok(row.sourceUrl.startsWith("https://docquery.fec.gov/pdf/") || row.sourceUrl.startsWith("https://www.fec.gov/data/filings/"));
+  }
+  assert.ok(fec.superPacReceipts.every(r => r.reports?.some(n => links[n] === r.sourceUrl)));
+  if (fec.receiptsAsOf === "2026-12-27") {
+    assert.equal(networkTotals().outsideReceipts, 104615652.67);
+    assert.equal(networkTotals().transfers, 51599000);
+    assert.equal(totalReceipts(publicFirstTransfers.filter(r => r.line === "12")), 250000);
+    assert.equal(totalReceipts(publicFirstReceipts), 24334052.67);
+  }
+});
+
+test("PAC totals retain signed checks without adding negative pairs to candidate rankings", () => {
+  const candidateTotals = pacCandidateTotals();
+  const expected = new Map<string, number>();
+  for (const pac of fec.companyPacSummaries) {
+    const signed = network.pacGifts.filter(row => row.pac === pac.committeeId);
+    const net = signed.reduce((sum, row) => sum + Math.round(row.amount * 100), 0) / 100;
+    assert.equal(pac.candidateNet, signed.length ? net : null);
+    if (signed.length) expected.set(pac.entity, (expected.get(pac.entity) ?? 0) + net);
+  }
+  assert.deepEqual(candidateTotals, expected);
+  assert.ok(fec.companyPacGifts.every(row => row.amount > 0));
+  if (fec.bulkDates["pas226.zip"] === "2026-12-27") {
+    assert.equal([...candidateTotals.values()].reduce((a, b) => a + b, 0), 6374564);
+    assert.equal(candidateTotals.get("spacex"), 1379500);
+  }
+});
+
+test("the receipt disclosure links every supporting report without publishing transaction details", () => {
+  const urls: Record<string, string> = proof.filingUrls;
+  let multiple = 0;
+  for (const receipt of fec.superPacReceipts) {
+    assert.ok(receipt.reports?.length && receipt.sourceUrls);
+    const documents = [...new Set(receipt.reports)].map(n => [n, urls[n]]);
+    assert.deepEqual(receipt.sourceUrls, Object.fromEntries(documents));
+    const html = renderToStaticMarkup(createElement(ReceiptSources, { receipt }, "Total"));
+    assert.equal(html.split("href=").length - 1, documents.length);
+    for (const [, url] of documents) assert.ok(html.includes(url.replaceAll("&", "&amp;")));
+    if (documents.length > 1) {
+      multiple++;
+      assert.ok(html.includes(documents.length + " reports"));
+    }
+    if (receipt.kind === "individual") {
+      assert.deepEqual(Object.keys(receipt).sort(), [
+        "amount", "committee", "committeeId", "contributor", "contributorId", "count", "employer",
+        "fromEntity", "kind", "last", "reports", "sourceUrl", "sourceUrls",
+      ]);
+    }
+  }
+  if (fec.receiptsAsOf === "2026-12-27") assert.equal(multiple, 9);
 });
 
 test("a client profile never inherits its outside firm’s PAC payments", () => {

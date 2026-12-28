@@ -29,7 +29,7 @@ import { billBySlug } from "@/lib/congress";
 import { directoryPeriods } from "@/lib/directory";
 import { isOrganization, issueName, kindLabel, latestPolicySource, relationshipsFor, stanceLabel } from "@/lib/evidence";
 import { networkKey } from "@/lib/financial-network";
-import { executives, fec } from "@/lib/fec";
+import { executiveGiftGroups, fec } from "@/lib/fec";
 import { billsByFilingGroup } from "@/lib/filing-bills";
 import { firmHref } from "@/lib/firms";
 import { formatMoney, formatSignedPct, orgTypeLabel } from "@/lib/format";
@@ -179,13 +179,15 @@ function BillsPanel({ history, company, showFilings }: { history: History; compa
   );
 }
 
+const personalContributions = executiveGiftGroups();
+
 function MoneyPanel({ company }: { company: CompanyProfile }) {
   const { slug, name } = company;
   const pac = fec.companyPacSummaries.find((p) => isOrganization(p.entity, slug));
-  const pacGifts = fec.companyPacGifts.filter((g) => isOrganization(g.entity, slug));
   const employees = Object.entries(fec.employeeGifts).find(([key]) => isOrganization(key, slug))?.[1];
-  const people = new Map(executives.filter((e) => isOrganization(e.org, slug)).map((e) => [e.slug, e.name]));
-  const gifts = fec.executiveGifts.filter((g) => g.person && people.has(g.person));
+  const gifts = personalContributions.filter(person => isOrganization(person.org, slug))
+    .flatMap(person => person.gifts.map(gift => ({ ...gift, donor: person.name })))
+    .sort((a, b) => b.amount - a.amount);
   if (!pac && !employees && !gifts.length) {
     if (company.orgType === "tech-company") return null;
     return <p className="text-sm text-muted-foreground">No campaign-money records are attached to this profile. Campaign money stays separate from lobbying totals.</p>;
@@ -205,9 +207,9 @@ function MoneyPanel({ company }: { company: CompanyProfile }) {
               {pac.name}
             </a>{" "}
             {pac.receipts == null ? "has no reported receipts total here" : `raised ${formatMoney(pac.receipts)}`} this cycle.
-            {pacGifts.length
-              ? ` Itemized gifts to federal candidates totaled ${formatMoney(pacGifts.reduce((s, g) => s + g.amount, 0))}.`
-              : " We found no matching itemized PAC gifts to federal candidates."}
+            {pac.candidateNet != null
+              ? ` Net itemized contributions to House and Senate candidates totaled ${formatMoney(pac.candidateNet)}, including negative adjustments.`
+              : " We found no matching itemized PAC gifts to House or Senate candidates."}
           </p>
         ) : null}
         {employees ? (
@@ -218,7 +220,7 @@ function MoneyPanel({ company }: { company: CompanyProfile }) {
         ) : null}
         {gifts.slice(0, 8).map((g, i) => (
           <p key={i} className="text-muted-foreground">
-            {people.get(g.person)} · {formatMoney(g.amount)} {g.amount < 0 ? "adjustment for" : "to"} {g.committeeName} on {formatDateShort(g.date)}.{" "}
+            {g.donor} · {formatMoney(g.amount)} {g.amount < 0 ? "adjustment for" : "to"} {g.committeeName} on {formatDateShort(g.date)}.{" "}
             <a href={g.sourceUrl} target="_blank" rel="noreferrer" className="underline-offset-2 hover:underline">
               FEC record
             </a>

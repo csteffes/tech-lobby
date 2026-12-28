@@ -17,7 +17,10 @@ function receiptUrl(committeeId: string, transfer: boolean) {
 /** Replace only reviewed payer/recipient pairs. The two legally distinct
  * payers appear under several spellings in the bulk receipt extracts. */
 export function reviewedSuperPacReceipts(rows: SuperPacReceipt[], cycle = electionCycle): SuperPacReceipt[] {
-  if (cycle !== electionCycle) return rows;
+  // Current Schedule A ledgers already use amended filings for every payer,
+  // including the line 12 transfers missing from bulk and API extracts.
+  // Only historical bulk snapshots need the previous image-based merge.
+  if (cycle !== electionCycle || rows.some((row) => row.reports?.length)) return rows;
   const committees = new Map(rows.map((row) => [row.committeeId, row.committee]));
   const reviewed = new Set(records.receipts.map((row) => row.recipientId));
   const result = rows.filter((row) => {
@@ -29,7 +32,7 @@ export function reviewedSuperPacReceipts(rows: SuperPacReceipt[], cycle = electi
     const transfer = row.contributorId === "C00930503" || row.fromEntity === "public-first-pac" || payer === "PUBLICFIRST";
     if (!action && !transfer) return true;
     const source = action ? publicFirstReceipts : publicFirstTransfers;
-    const imageMatch = source.some((r) => r.recipientId === row.committeeId && row.sourceUrl.endsWith("?" + r.image));
+    const imageMatch = source.some((r) => "image" in r && r.recipientId === row.committeeId && row.sourceUrl.endsWith("?" + r.image));
     return !(transfer && row.contributorId === "C00930503") && !imageMatch && row.sourceUrl !== receiptUrl(row.committeeId, transfer);
   });
   for (const committeeId of reviewed) {

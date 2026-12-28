@@ -19,10 +19,12 @@ from pathlib import Path
 if __package__:
     from .bill_references import bill_refs
     from .lda_calendar import calendar
+    from .lda_history import check_registrations
     from .lda_sources import save, digest
 else:
     from bill_references import bill_refs
     from lda_calendar import calendar
+    from lda_history import check_registrations
     from lda_sources import save, digest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -214,7 +216,7 @@ CANONICAL_RULES: list[tuple[re.Pattern[str], str, str]] = [
     (re.compile(r"^THE DIGITAL CHAMBER\b|^CHAMBER OF DIGITAL COMMERCE\b"), "The Digital Chamber", "tech-association"),
     (re.compile(r"^AUTONOMOUS VEHICLE INDUSTRY ASSOCIATION\b"), "Autonomous Vehicle Industry Association", "tech-association"),
     (re.compile(r"^AMERICANS FOR RESPONSIBLE INNOVATION\b"), "Americans for Responsible Innovation", "nonprofit"),
-    (re.compile(r"^THE AI POLICY NETWORK\b"), "The AI Policy Network", "tech-association"),
+    (re.compile(r"^AI POLICY NETWORK ACTION$"), "AI Policy Network Action", "tech-association"),
     (re.compile(r"^COMPETITIVE CARRIERS ASSOCIATION\b"), "Competitive Carriers Association", "tech-association"),
     (re.compile(r"^NATIONAL TELECOMMUNICATIONS COOPERATIVE\b|^NTCA\b"), "NTCA - The Rural Broadband Association", "tech-association"),
     (re.compile(r"^NATIONAL VENTURE CAPITAL ASSOCIATION\b"), "National Venture Capital Association (NVCA)", "tech-association"),
@@ -310,10 +312,17 @@ def title_case_org(name: str) -> str:
     return " ".join(out)
 
 
+# Match the filed names exactly. The broad discovery searches for these two
+# entities also find AI Policy Network Action and the Center for AI Safety.
+REVIEWED_CLIENTS = {
+    alias: profile
+    for profile in json.loads((ROOT / "lib" / "reviewed-clients.json").read_text())
+    for alias in profile["aliases"]
+}
 REGISTRY = [
     (re.compile(item["match"], re.I), item.get("profileSlug", item["slug"]), item["name"], REGISTRY_TYPE.get(item["type"], "other"))
     for item in (json.loads(ENTITIES_PATH.read_text()) if ENTITIES_PATH.exists() else [])
-    if item.get("match")
+    if item.get("match") and item["slug"] not in {"ai-policy-network", "cais"}
 ]
 
 
@@ -333,6 +342,9 @@ PUBLIC_SLUGS = {
 
 def canonicalize_company(raw_name: str) -> tuple[str, str, str | None]:
     """Return (canonical_key, display_name, forced_org_type)."""
+    reviewed = REVIEWED_CLIENTS.get(clean_text(raw_name).upper())
+    if reviewed:
+        return reviewed["slug"], reviewed["name"], reviewed["orgType"]
     cleaned = normalize_raw_name(raw_name)
     upper = cleaned.upper()
 
@@ -500,8 +512,13 @@ def annotate(filing: dict, known_bills: dict) -> dict:
             if person.get("name"):
                 lobbyists[person["name"]] = person
         text.append(clean_text(activity.get("description")))
-    slug, display, forced = canonicalize_company(filing.get("client_name") or "")
-    if filing.get("previous_slug"):
+    raw_name = filing.get("client_name") or ""
+    slug, display, forced = canonicalize_company(raw_name)
+    # Only migrate the reviewed pair of profiles. Keep unrelated House-ID
+    # assignments even if their client text now resembles a reviewed alias.
+    reviewed = REVIEWED_CLIENTS.get(clean_text(raw_name).upper())
+    previous = filing.get("previous_slug")
+    if previous and (not reviewed or previous not in (reviewed["old"], reviewed["slug"])):
         slug, display = filing["previous_slug"], filing["previous_name"]
         forced = filing["previous_type"]
     return {
@@ -581,6 +598,12 @@ def main() -> None:
     coverage = meta["coverage"]
     if coverage["status"] != "reconciled" or coverage["throughPeriod"] != PERIODS[-1][0]:
         raise ValueError("Incomplete or mismatched LDA period")
+    reg_path = OUT_PATH.with_name("lda-registrations.json")
+    registrations = json.loads((CACHE / "registrations.json").read_text())
+    if len(registrations["records"]) != coverage["registrations"]:
+        raise ValueError("LD-1 registration count differs from the reconciled cache")
+    check_registrations(json.loads(reg_path.read_text()) if reg_path.exists() else {"records": []},
+                        registrations["records"])
     retrieved_at = meta["retrieved_at"]
     collapsed = collapse_amendments(read_jsonl(RAW_PATH))
     seen_uuid = set()
@@ -822,7 +845,7 @@ def main() -> None:
             or len({r["houseDocument"] for r in related}) != len(related)):
         raise ValueError("House review records and reconciled release differ")
     save(OUT_PATH.with_name("lda-related.json"), sorted(related, key=lambda r: r["signedLocal"], reverse=True))
-    save(OUT_PATH.with_name("lda-registrations.json"), json.loads((CACHE / "registrations.json").read_text()))
+    save(reg_path, registrations)
     print(f"wrote {OUT_PATH} filings={len(snapshot_filings)} companies={len(companies_sorted)}")
 
 

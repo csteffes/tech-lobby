@@ -20,12 +20,24 @@ FIELDS = ("title", "type", "publication_date", "html_url", "agencies", "abstract
 TERM = re.compile(r"artificial intelligence|super intelligence|\bAI\b|machine learning|foundation models?|"
                   r"large language models?|deepfakes?|generative models?|chatbots?", re.I)
 # Previously reviewed documents whose titles use adjacent terms and whose full texts discuss AI.
-CONTEXT = {"2026-23529", "2026-04645", "2026-03065", "2026-01052", "2026-00789", "2025-21665",
-           "2025-17651", "2025-14212", "2025-11170", "2025-00711"}
+# Commerce's November notice explicitly equates SI and AI in footnote 1.
+# DHS's October order covers DeepSeek and products using its implementations.
+CONTEXT = {"2026-24107", "2026-23529", "2026-21447", "2026-04645", "2026-03065", "2026-01052",
+           "2026-00789", "2025-21665", "2025-17651", "2025-14212", "2025-11170", "2025-00711"}
 ADJACENT = re.compile(r"advanced computing|data cent(?:er|re)|integrated circuit|semiconductor|digital replica", re.I)
-# The official notice controls over the impossible date returned by the API.
-VERIFIED = {"2026-23539": ("2027-01-19", "2027-01-19T10:00:00-05:00",
-                            "https://www.govinfo.gov/content/pkg/FR-2026-11-19/html/2026-23539.htm")}
+# Publication date, docket, original API date, reviewed date and Eastern cutoff.
+# Each links to its official notice below. Apply only to the reviewed source values.
+VERIFIED = {
+    # ACUS originally returned a date before publication.
+    "2026-23539": ("2026-11-19", None, "2026-01-19", "2027-01-19", "10:00:00-05:00"),
+    # Regulations.gov BIS-2026-0628-0001 and FDA-2026-N-15491-0001 give exact closing times.
+    "2026-23529": ("2026-11-19", "Docket No. 261116-0005", "2027-01-19", "2027-01-19", "23:59:59-05:00"),
+    # January 15 is the committee briefing cutoff, not the final public comment date.
+    "2026-26039": ("2026-12-22", "Docket No. FDA-2026-N-15491", None, "2027-01-25", "23:59:59-05:00"),
+    # NIST specifies a 5 p.m. ET deadline in DATES. The SEC accepts comments directly.
+    "2026-25733": ("2026-12-17", "Docket No.: 261021-0006", "2027-02-16", "2027-02-16", "17:00:00-05:00"),
+    "2026-24702": ("2026-12-07", "File No. SR-LTSE-2026-33", None, "2026-12-28", None),
+}
 
 
 def month_pages(src, first, last, reuse=False):
@@ -66,12 +78,17 @@ def normalize(doc, reason):
     due = doc.get("comments_close_on")
     due_time = None
     target = doc.get("pdf_url")
-    if number in VERIFIED and due in ("2026-01-19", "2027-01-19"):
-        due, due_time, target = VERIFIED[number]
+    dockets = doc.get("docket_ids") or []
+    if number in VERIFIED:
+        publication, docket, original, reviewed, cutoff = VERIFIED[number]
+        if (doc["publication_date"] == publication and (not docket or docket in dockets)
+                and due in (original, reviewed)):
+            due = reviewed
+            due_time = f"{due}T{cutoff}" if cutoff else None
+            target = f"https://www.govinfo.gov/content/pkg/FR-{publication}/html/{number}.htm"
     bad_deadline = due and due < doc["publication_date"]
     def doc_id(value):
         return value.get("document_number") if isinstance(value, dict) else value
-    dockets = doc.get("docket_ids") or []
     return dict(id=number, title=doc["title"], type=doc["type"], date=doc["publication_date"],
                 url=doc["html_url"], officialUrl=target, event=event_kind(doc), reason=reason,
                 agencies=[a.get("name") or a["raw_name"] for a in doc.get("agencies") or [] if a.get("name") or a.get("raw_name")],

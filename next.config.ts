@@ -1,9 +1,11 @@
 import type { NextConfig } from "next";
+import reviewedClients from "./lib/reviewed-clients.json";
 
 const nextConfig: NextConfig = {
   // Keep previously shared profiles and their preview images working after consolidation.
   async redirects() {
     const aliases = {
+      ...Object.fromEntries(reviewedClients.map(({ old, slug }) => [old, slug])),
       siia: "software-information-industry-association-siia",
       "bsa-business-software-alliance": "bsa-the-software-alliance",
       "american-society-of-composers-authors-and-publishers": "american-society-of-composers-authors-and-publishers-ascap",

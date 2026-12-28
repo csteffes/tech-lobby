@@ -49,6 +49,8 @@ export type SuperPacReceipt = {
   count: number;
   last: string | null;
   sourceUrl: string;
+  reports?: string[];
+  sourceUrls?: Record<string, string>;
 };
 export type PacGift = {
   committeeId: string;
@@ -126,6 +128,7 @@ export type Executive = { slug: string; name: string; org: string; note?: string
 
 export type FecData = {
   bulkDates: Record<string, string>;
+  receiptsAsOf?: string;
   receiptClassifications: Record<string, number>;
   unverifiedExecutiveMatches: number;
   provisionalExpenditures: IndependentExpenditure[];
@@ -133,7 +136,7 @@ export type FecData = {
   cycle: number;
   source: string;
   superPacs: SuperPac[];
-  companyPacSummaries: { committeeId: string; entity: string; name: string; url: string; receipts?: number; disbursements?: number | null; through?: string | null }[];
+  companyPacSummaries: { committeeId: string; entity: string; name: string; url: string; receipts?: number; disbursements?: number | null; through?: string | null; candidateNet?: number | null }[];
   independentExpenditures: IndependentExpenditure[];
   superPacReceipts: SuperPacReceipt[];
   companyPacGifts: PacGift[];
@@ -168,7 +171,7 @@ export function transactionDates(data = fec) {
   return {
     individual: input("indiv"),
     pac: input("pas2"),
-    receipts: [input("indiv"), input("oth")].sort()[0],
+    receipts: data.receiptsAsOf ?? [input("indiv"), input("oth")].sort()[0],
     notices: data.bulkDates[`independent_expenditure_${data.cycle}.csv`],
     summaries: input("webk"),
   };
@@ -184,17 +187,52 @@ export function cycleQuery(cycle: number) {
 
 export const entities = entitiesJson as unknown as Entity[];
 export const executives = (executivesJson as (Executive & { match: string; employerMatch: string })[]).map(
-  ({ slug, name, org, note }) => ({ slug, name, org, note: slug === "greg-brockman" ? undefined : note }),
+  ({ slug, name, org, note }) => ({ slug, name, org, note }),
 );
 
 const entityIndex = new Map(entities.map((entity) => [entity.slug, entity]));
+const officerIndex = new Map(executives.map(person => [person.slug, person]));
+const employerPatterns = new Map(entitiesJson.flatMap(e => e.employerMatch
+  ? [[e.slug, new RegExp(e.employerMatch, "i")] as const] : []));
+
+// The importer verifies the individual. Use the employer on each receipt
+// for the affiliation, even if the person founded a different company.
+export function executiveGiftEmployer(gift: Pick<ExecutiveGift, "person" | "reportedEmployer">) {
+  const person = officerIndex.get(gift.person);
+  if (!person) return;
+  const employer = gift.reportedEmployer.trim();
+  if (person.slug === "joe-lonsdale" && employerPatterns.get("palantir")?.test(employer)) return "palantir";
+  const normalized = employer.toUpperCase().replace(/[^A-Z0-9]+/g, " ").trim().replace(/ (INC|CORP|CORPORATION|LLC|PBC)$/, "");
+  if (person.slug === "sam-altman" && normalized === "Y COMBINATOR") return "y-combinator";
+  if (person.org === "openai" && normalized === "OAI") return person.org;
+  if (employerPatterns.get(person.org)?.test(employer)) return person.org;
+  // These firms do not have company-wide employee totals.
+  if (person.org === "8vc" && /^(8VC|EIGHT VC)$/.test(normalized)) return person.org;
+  if (person.org === "sv-angel" && /^SV ANGEL( MANAGEMENT)?$/.test(normalized)) return person.org;
+  if (person.org === "greylock" && /^GREYLOCK( PARTNERS)?$/.test(normalized)) return person.org;
+  if (person.org === "a16z" && /^(?:(?:ANDREESSEN|ANDREESEN|ANDRESSEN|ANDREESSEEN) (?:AND )?HORO?WITZ(?: A16Z)?|(?:GENERAL PARTNER )?A16Z(?: CAPITAL MANAGEMENT)?|AH CAPITAL MANAGEMENT|AH PARTNERS)$/.test(normalized)) return person.org;
+}
+
+export function executiveGiftGroups(data: Pick<FecData, "executiveGifts"> = fec) {
+  const groups = new Map<string, Executive & { gifts: ExecutiveGift[] }>();
+  for (const gift of data.executiveGifts) {
+    const person = officerIndex.get(gift.person);
+    const org = executiveGiftEmployer(gift);
+    if (!person || !org) continue;
+    const key = person.slug + "/" + org;
+    const group = groups.get(key) ?? { ...person, org, gifts: [] as ExecutiveGift[] };
+    group.gifts.push(gift);
+    groups.set(key, group);
+  }
+  return [...groups.values()];
+}
 
 export function entityBySlug(slug: string): Entity | undefined {
   return entityIndex.get(slug);
 }
 
 export function entityName(slug: string): string {
-  return entityIndex.get(slug)?.name ?? ({ greylock: "Greylock", "sv-angel": "SV Angel" } as Record<string, string>)[slug] ?? slug;
+  return entityIndex.get(slug)?.name ?? ({ greylock: "Greylock", "sv-angel": "SV Angel", "8vc": "8VC" } as Record<string, string>)[slug] ?? slug;
 }
 
 export function superPacBySlug(slug: string, data = fec): SuperPac | undefined {
@@ -203,6 +241,15 @@ export function superPacBySlug(slug: string, data = fec): SuperPac | undefined {
 
 export function pacGiftsForCandidate(candidateId: string): PacGift[] {
   return fec.companyPacGifts.filter((gift) => gift.candidateId === candidateId);
+}
+
+/** Net itemized checks, including negative adjustments outside the positive candidate rankings. */
+export function pacCandidateTotals(data = fec) {
+  const totals = new Map<string, number>();
+  for (const pac of data.companyPacSummaries) {
+    if (pac.candidateNet != null) totals.set(pac.entity, (totals.get(pac.entity) ?? 0) + pac.candidateNet);
+  }
+  return totals;
 }
 
 export function independentForCandidate(candidateId: string): IndependentExpenditure[] {

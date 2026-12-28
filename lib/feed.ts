@@ -5,7 +5,8 @@ import {
   billBySlug, bills, billsRetrievedAt, congressLabel, registerRetrievedAt, legislatorById, legislators, registerDocs, votes, type Bill,
 } from "@/lib/congress";
 import { companySlugForEntity, evidence, issues, orgHref, orgName, type Source } from "@/lib/evidence";
-import { entityName, fec } from "@/lib/fec";
+import { cycleQuery, entityName, fec } from "@/lib/fec";
+import { receiptLinks } from "@/lib/receipt-sources";
 import { billClients, filingBillSlugs } from "@/lib/filing-bills";
 import { formatMoney, type Filing } from "@/lib/format";
 import { periodLabel, snapshot } from "@/lib/snapshot";
@@ -69,7 +70,8 @@ function target(item: FeedItem, entry: FeedTarget) {
 function addOrg(item: FeedItem, slug: string) {
   const canonical = companySlugForEntity(slug) ?? slug;
   const name = orgName(slug).replace(/\bOF\b/g, "of");
-  const href = orgHref(slug);
+  const route = orgHref(slug);
+  const href = item.kind === "campaign" && route?.startsWith("/money/") ? route + cycleQuery(fec.cycle) : route;
   if (href) target(item, { kind: "org", slug: canonical, href, name });
   else item.entities.push({ slug: canonical, name });
   if (!item.keys.includes("org:" + slug)) item.keys.push("org:" + slug);
@@ -205,13 +207,24 @@ function campaign(items: FeedItem[]) {
       title: entityName(gift.committee) + " reports " + formatMoney(gift.amount) + " from " + gift.contributor,
       summary: gift.count === 1 ? "One itemized receipt in the 2025–26 election cycle." :
         "The committee reported " + gift.count + " receipts through " + feedDate(gift.last) + ".",
-      source: { label: "FEC receipts", url: gift.sourceUrl },
+      source: { label: "FEC receipts", url: gift.sourceUrl }, sources: receiptLinks(gift),
     });
     addOrg(item, gift.committee);
     if (gift.fromEntity) addOrg(item, gift.fromEntity);
     item.terms.push(gift.committeeId);
     items.push(item);
   }
+}
+
+const easternTime = new Intl.DateTimeFormat("en-US", {
+  timeZone: "America/New_York", hour12: true, hour: "numeric", minute: "2-digit",
+});
+
+function commentTime(value: string | null) {
+  if (!value || !Number.isFinite(Date.parse(value))) return "";
+  const time = easternTime.format(new Date(value)).replace(/:00(?=\s)/, "")
+    .replace(/\sAM$/, " a.m.").replace(/\sPM$/, " p.m.");
+  return " at " + time + " ET";
 }
 
 function register(items: FeedItem[], now: Date) {
@@ -221,19 +234,20 @@ function register(items: FeedItem[], now: Date) {
     const closed = due && deadlineClosed(due, doc.deadlineTime, now);
     const abstract = doc.abstract.replace(/\\\d+\\/g, "").replace(/-{6,}/g, "").trim();
     const date = due && feedDate(due);
+    const briefing = doc.id === "2026-26039" && due === "2027-01-25"
+      ? "FDA will share comments received by Jan 15, 2027 with the committee. FDA will consider later comments through the public deadline." : "";
     const item = create({
       id: "fr-" + doc.id, date: doc.date, kind: "regulation",
       status: doc.deadlineNeedsReview ? "Check latest notice" : closed ? "Comment period ended" : due ? "Public comment" : doc.type === "Proposed Rule" ? "Proposed rule" : doc.type,
       title: acus ? "ACUS seeks input on how agencies use AI to decide cases" : doc.title,
-      summary: doc.deadlineNeedsReview ? "Check the agency’s latest instructions before commenting." : date ? (closed ? "Comments closed " : "Comments due ") + date + (acus ? " at 10 a.m. ET." : ".")
+      summary: doc.deadlineNeedsReview ? "Check the agency’s latest instructions before commenting." : date ? (closed ? "Comments closed " : "Comments due ") + date + commentTime(doc.deadlineTime) + "."
         : doc.agencies.join(", ") || doc.type,
-      source: acus ? { label: "Notice and submission details", url: "https://www.govinfo.gov/content/pkg/FR-2026-11-19/html/2026-23539.htm" }
-        : { label: "Federal Register", url: doc.officialUrl ?? doc.url },
+      source: { label: due ? "Notice and submission details" : "Federal Register", url: doc.officialUrl ?? doc.url },
       detailLabel: "Notice details",
-      details: [date ? doc.agencies.join(", ") : "", abstract, doc.docket ? "Docket " + doc.docket : ""].filter(Boolean),
+      details: [date ? doc.agencies.join(", ") : "", briefing, abstract, doc.docket ?? ""].filter(Boolean),
     });
     if (doc.relatedDeadlineNotice) addSource(item, { label: "Deadline update", url: "https://www.federalregister.gov/d/" + doc.relatedDeadlineNotice });
-    if (acus) addSource(item, { label: "Federal Register", url: doc.url });
+    if (due) addSource(item, { label: "Federal Register", url: doc.url });
     item.terms.push(doc.title, doc.id, ...doc.agencies);
     items.push(item);
   }

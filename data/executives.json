@@ -1,6 +1,6 @@
 [
   {"slug": "kate-adams", "name": "Kate Adams", "org": "apple", "match": "^ADAMS, KATHERINE( L\\.?)?$", "employerMatch": "^APPLE(,? INC\\.?)? ATTORNEY$", "note": "Apple executive. Matched Katherine Adams on filings listing Apple as employer and attorney as occupation."},
-  { "slug": "greg-brockman", "name": "Greg Brockman", "org": "openai", "match": "^BROCKMAN, (GREG|ANNA)", "employerMatch": "OPENAI|OPEN AI|INVESTOR|SELF|NOT EMPLOYED|RETIRED|HOMEMAKER|PRESIDENT", "note": "Includes gifts by Anna Brockman, his spouse." },
+  { "slug": "greg-brockman", "name": "Greg Brockman", "org": "openai", "match": "^BROCKMAN, GREG(?:ORY)?\\b", "employerMatch": "OPEN ?AI" },
   { "slug": "sam-altman", "name": "Sam Altman", "org": "openai", "match": "^ALTMAN, SAM", "employerMatch": "OPENAI|OPEN AI|Y COMBINATOR|SELF|INVESTOR|CEO" },
   { "slug": "dario-amodei", "name": "Dario Amodei", "org": "anthropic", "match": "^AMODEI, DARIO", "employerMatch": "." },
   { "slug": "daniela-amodei", "name": "Daniela Amodei", "org": "anthropic", "match": "^AMODEI, DANIELA", "employerMatch": "." },
@@ -8,7 +8,7 @@
   { "slug": "ben-horowitz", "name": "Ben Horowitz", "org": "a16z", "match": "^HOROWITZ, BEN", "employerMatch": "A16Z|ANDREESSEN|AH CAPITAL|HOROWITZ|VENTURE" },
   { "slug": "elon-musk", "name": "Elon Musk", "org": "spacex", "match": "^MUSK, ELON", "employerMatch": "." },
   { "slug": "alex-karp", "name": "Alex Karp", "org": "palantir", "match": "^KARP, ALEX", "employerMatch": "PALANTIR" },
-  { "slug": "joe-lonsdale", "name": "Joe Lonsdale", "org": "palantir", "match": "^LONSDALE, (JOE|JOSEPH)", "employerMatch": "8VC|PALANTIR|EIGHT|SELF|INVESTOR", "note": "Palantir co-founder and 8VC managing partner." },
+  { "slug": "joe-lonsdale", "name": "Joe Lonsdale", "org": "8vc", "match": "^LONSDALE, (JOE|JOSEPH)", "employerMatch": "8VC|PALANTIR|EIGHT VC", "note": "8VC managing partner and Palantir co-founder." },
   { "slug": "jensen-huang", "name": "Jensen Huang", "org": "nvidia", "match": "^HUANG, (JENSEN|JEN-HSUN|JEN HSUN)", "employerMatch": "NVIDIA" },
   { "slug": "satya-nadella", "name": "Satya Nadella", "org": "microsoft", "match": "^NADELLA, SATYA", "employerMatch": "MICROSOFT" },
   { "slug": "brad-smith", "name": "Brad Smith", "org": "microsoft", "match": "^SMITH, (BRAD|BRADFORD)", "employerMatch": "MICROSOFT" },

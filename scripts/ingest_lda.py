@@ -20,12 +20,14 @@ if __package__:
     from .build_network_evidence import key, printed_pages, page_keys
     from .build_snapshot import match_categories
     from .lda_calendar import as_of, calendar
+    from .lda_history import check_registrations
     from .lda_sources import API, BASE, CACHE, archives, atomic, digest, posted, query, request, save
     from .lda_house import archive_name, form_quarter, read_quarter, registrations
 else:
     from build_network_evidence import key, printed_pages, page_keys
     from build_snapshot import match_categories
     from lda_calendar import as_of, calendar
+    from lda_history import check_registrations
     from lda_sources import API, BASE, CACHE, archives, atomic, digest, posted, query, request, save
     from lda_house import archive_name, form_quarter, read_quarter, registrations
 
@@ -482,8 +484,9 @@ def build(offline=False):
         all_reg.extend(rows)
         held.extend(errors)
     prior_file = DATA / "lda-registrations.json"
-    prior_regs = json.loads(prior_file.read_text())["records"] if prior_file.exists() else []
-    registration_links(all_reg, registration_api, prior_regs)
+    prior_regs = json.loads(prior_file.read_text()) if prior_file.exists() else {"records": []}
+    check_registrations(prior_regs, all_reg)
+    registration_links(all_reg, registration_api, prior_regs["records"])
     for pid, year, period, _ in periods:
         filename = archive_name(pid)
         meta = sources[filename]

@@ -1,4 +1,5 @@
 import records from "@/data/financial-network.json";
+import coverage from "@/data/fec-coverage.json";
 import { memberCompanyTies } from "@/lib/campaign-ties";
 import { formatDay, legislators, seatLabel, type Legislator } from "@/lib/congress";
 import { entityBySlug, entityName, fec, transactionDates } from "@/lib/fec";
@@ -17,9 +18,24 @@ const parents = new Map<string, Parent>([
 
 export type Funding = {
   company: string; donor: string; committeeId: string; name: string; date: string;
-  amount: number; source: string; via?: string; transfer?: string;
+  amount: number; source: string; via?: string; transfer?: string; transferUrls?: Record<string, string>;
 };
-const funding: Funding[] = records.funding;
+const funding = records.funding as Funding[];
+const filingUrls: Record<string, string> = coverage.filingUrls;
+// Subtract all candidate rows before applying the sitting-member filter.
+// An entire committee held for a statement mismatch is disclosed separately.
+const assignedCents = new Map<string, number>();
+for (const row of records.spending) {
+  assignedCents.set(row.committeeId, (assignedCents.get(row.committeeId) ?? 0) + Math.round(row.amount * 100));
+}
+const unmatchedSpending = Object.entries(coverage.committees).flatMap(([id, committee]) => {
+  if (!committee.reconciled || committee.scheduled == null) return [];
+  const cents = Math.round(committee.scheduled * 100) - (assignedCents.get(id) ?? 0);
+  return cents > 0 ? [{
+    id, amount: cents / 100, name: funding.find(row => row.committeeId === id)?.name ?? id,
+    source: `https://www.fec.gov/data/committee/${id}/?cycle=${records.cycle}`,
+  }] : [];
+});
 const members = new Map(legislators.filter(m => m.current).flatMap(m => m.fec.map(id => [id, m] as const)));
 const pacs = new Map(fec.companyPacSummaries.map(p => [p.committeeId, p]));
 const documentUrl = (image: string) => "https://docquery.fec.gov/cgi-bin/fecimg/?" + image;
@@ -109,7 +125,7 @@ function expenditure(row: typeof records.spending[number]): NetworkEntry {
     committeeId, name: funding.find(f => f.committeeId === committeeId)!.name,
     amount, detail: dates + " · " + count + (count === 1 ? " entry" : " entries") +
       (matched ? " · " + matched + " matched by full name and race" : ""),
-    source: image ? documentUrl(image) : `https://docquery.fec.gov/cgi-bin/forms/${committeeId}/${row.file}/`,
+    source: image ? documentUrl(image) : filingUrls[row.file],
     recordsUrl: "https://www.fec.gov/data/independent-expenditures/?" + query,
   };
 }
@@ -140,6 +156,7 @@ export function financialNetwork(slug: string) {
     checksDate: formatDay(transactionDates(fec).pac), giftsDate: formatDay(transactionDates(fec).individual),
     direct: pacRanking(slug), leadership: leaderRanking(slug), parentPac: pacRanking(parent?.slug, parent?.since),
     pending: (records.held as string[]).filter(id => linked.has(id)),
+    unmatched: unmatchedSpending.filter(row => linked.has(row.id)),
     support: ranking(support), oppose: ranking(oppose),
   };
 }

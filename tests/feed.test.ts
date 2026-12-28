@@ -8,6 +8,7 @@ import { evidence } from "../lib/evidence";
 import { billClients } from "../lib/filing-bills";
 import { feedDate, feedItems, feedItemById, feedPage, PAGE_SIZE } from "../lib/feed";
 import { snapshot } from "../lib/snapshot";
+import { cycleQuery, fec } from "../lib/fec";
 import { parseFollows, savedHref } from "../lib/watchlist";
 
 const all = feedItems();
@@ -28,6 +29,18 @@ function searchRows(filters: Parameters<typeof feedPage>[0]) {
 }
 
 describe("activity feed", () => {
+  it("lists each verified filing behind a cumulative campaign receipt", () => {
+    for (const gift of fec.superPacReceipts) {
+      if (!gift.last || gift.amount < 250_000) continue;
+      const entry = record("rcpt-" + gift.committeeId + "-" + gift.contributor);
+      assert.ok(entry.targets.some(target => target.href === "/money/" + gift.committee + cycleQuery(fec.cycle)));
+      for (const url of Object.values(gift.sourceUrls!)) {
+        assert.equal(entry.sources.filter(row => row.url === url).length, 1);
+      }
+      assert.equal(entry.amount, gift.amount);
+    }
+  });
+
   it("includes every dated filing, including missing amounts, without duplicate IDs", () => {
     const expected = snapshot.filings.filter((f) => f.posted);
     const actual = all.filter((i) => i.kind === "lobbying");
@@ -86,6 +99,15 @@ describe("activity feed", () => {
     const notice = record("fr-2026-23539");
     assert.match(notice.summary, /Jan 19, 2027 at 10 a.m. ET/);
     assert.ok(notice.source.url.includes("FR-2026-11-19"));
+  });
+  it("distinguishes FDA's committee cutoff from the public deadline and uses notice-specific times", () => {
+    const fda = record("fr-2026-26039");
+    assert.match(fda.summary, /Jan 25, 2027 at 11:59 p.m. ET/);
+    assert.match(fda.details.join(" "), /Jan 15, 2027/);
+    assert.equal(fda.source.url, "https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-26039.htm");
+    assert.match(record("fr-2026-25733").summary, /Feb 16, 2027 at 5 p.m. ET/);
+    assert.match(record("fr-2026-23529").summary, /Jan 19, 2027 at 11:59 p.m. ET/);
+    assert.match(record("fr-2026-24702").summary, /Dec 28, 2026\.$/);
   });
   it("normalizes punctuation and finds historical bill references after the quarter changes", () => {
     const results = searchRows({ q: "S4784" });

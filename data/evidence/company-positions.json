@@ -1262,6 +1262,13 @@
       "confidence": "verified",
       "sources": [
         {
+          "url": "https://downloads.regulations.gov/NTIA-2023-0009-0277/attachment_1.pdf",
+          "title": "Microsoft Corporation comment on NTIA-2023-0009, attachment 1",
+          "publisher": "Regulations.gov",
+          "date": "2024-04-03",
+          "kind": "primary"
+        },
+        {
           "url": "https://www.medianama.com/wp-content/uploads/2024/04/NTIA-Microsoft.pdf",
           "title": "Microsoft comments on NTIA RFC Dual Use Foundation AI Models with Widely Available Model Weights",
           "publisher": "Microsoft",

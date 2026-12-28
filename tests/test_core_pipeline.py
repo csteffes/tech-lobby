@@ -69,7 +69,7 @@ class CorePipelineTests(unittest.TestCase):
     def test_outages_retain_only_the_failed_sources(self):
         status = self.refresh("catalog", "rules", "build_migration")
         self.assertEqual({k for k, ok in status.items() if not ok}, {"catalog", "rules", "legislation"})
-        self.assertEqual(self.read("congress-sources.json"), {"rosters": "new", "votes": "new", "hearings": "new"})
+        self.assertEqual(self.read("congress-sources.json"), {"rosters": "new", "votes": "new", "hearings": "new", "publications": "new"})
         self.assertEqual(self.read("bills.json"), "prior")
         self.assertEqual(self.read("register-review.json"), "prior")
         self.assertEqual(self.read("votes.json"), "new")

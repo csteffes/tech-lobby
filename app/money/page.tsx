@@ -2,7 +2,8 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { LoadingState } from "@/components/loading-state";
 import { CycleLinks, EarlyReports } from "./filing-status";
-import { electionMoney } from "@/lib/nonprofit-election";
+import { electionCycle, electionMoney } from "@/lib/nonprofit-election";
+import { ReceiptSources } from "@/components/receipt-sources";
 import { ExactValue } from "@/components/exact-value";
 import Link from "next/link";
 import { FeaturedCompanies, moneyHref } from "./featured-companies";
@@ -15,7 +16,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { formatDay, legislators } from "@/lib/congress";
 import { priorityCompanySlugs } from "@/lib/company-priority";
 import { companySlugForEntity } from "@/lib/evidence";
-import { campaignData, cycleLabel, cycleQuery, employerName, entityName, executives, fec as currentCycle, networkTotals, seatLabel, transactionDates } from "@/lib/fec";
+import { campaignData, cycleLabel, cycleQuery, employerName, entityName, executiveGiftGroups, fec as currentCycle, networkTotals, pacCandidateTotals, seatLabel, transactionDates } from "@/lib/fec";
 import { formatCompactMoney, formatMoney, formatRankedMoney } from "@/lib/format";
 
 function Amount({ value }: { value?: number | null }) {
@@ -61,9 +62,8 @@ async function MoneyContent({ searchParams }: Props) {
   });
   const receipts = fec.superPacReceipts.filter((r) => r.amount >= 100_000).slice(0, 30);
   const orgGifts = fec.orgGifts.filter((g) => g.amount >= 25_000).slice(0, 25);
-  const execTotals = executives
-    .map((person) => {
-      const gifts = fec.executiveGifts.filter((g) => g.person === person.slug);
+  const execTotals = executiveGiftGroups(fec)
+    .map(({ gifts, ...person }) => {
       return { ...person, total: gifts.reduce((s, g) => s + g.amount, 0), gifts: gifts.length, top: gifts[0] };
     })
     .filter((p) => p.total > 0)
@@ -72,12 +72,7 @@ async function MoneyContent({ searchParams }: Props) {
     .map(([slug, item]) => ({ slug, ...item }))
     .sort((a, b) => b.amount - a.amount)
     .filter((item, index) => index < 15 || priorityCompanySlugs.includes(item.slug));
-  const pacTotals = Object.entries(
-    fec.companyPacGifts.reduce<Record<string, number>>((acc, gift) => {
-      acc[gift.entity] = (acc[gift.entity] ?? 0) + gift.amount;
-      return acc;
-    }, {}),
-  ).sort((a, b) => b[1] - a[1]);
+  const pacTotals = [...pacCandidateTotals(fec)].sort((a, b) => b[1] - a[1]);
 
   return (
     <main className="page-shell gap-6">
@@ -110,11 +105,11 @@ async function MoneyContent({ searchParams }: Props) {
         <CardHeader>
           <CardTitle>Super PACs · {label} cycle</CardTitle>
           <CardDescription>
-            In the itemized files dated {formatDay(inputs.receipts)}, the {fec.superPacs.length} committees reported{" "}
+            In regular filings checked against the {formatDay(inputs.receipts)} FEC summaries, the {fec.superPacs.length} committees reported{" "}
             <ExactValue detail={electionMoney(totals.outsideReceipts)}>{formatCompactMoney(totals.outsideReceipts)}</ExactValue>
-            {" "}in receipts from outside this group. This excludes{" "}
+            {" "}in itemized contributions from outside this group. This excludes{" "}
             <ExactValue detail={electionMoney(totals.transfers)}>{formatCompactMoney(totals.transfers)}</ExactValue>
-            {" "}in transfers between them. Each committee’s own total below includes transfers.
+            {" "}in transfers between them. The committee totals below also include transfers, refunds, interest and unitemized receipts.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -173,7 +168,7 @@ async function MoneyContent({ searchParams }: Props) {
                   <TableCell className="wrap-anywhere whitespace-normal max-sm:px-1 max-sm:text-[13px]">
                     {item.fromEntity && item.kind === "tracked-committee" ? (
                       <Link className="font-medium text-primary hover:underline" href={"/money/" + item.fromEntity + query}>{entityName(item.fromEntity)}</Link>
-                    ) : item.contributor === "Public First Action" ? (
+                    ) : fec.cycle === electionCycle && item.contributor === "Public First Action" ? (
                       <Link href="/nonprofits/public-first-action#election" className="font-medium text-primary hover:underline">{item.contributor}</Link>
                     ) : <span className="font-medium">{item.contributor}</span>}
                     <span className="block text-xs text-muted-foreground">
@@ -183,7 +178,7 @@ async function MoneyContent({ searchParams }: Props) {
                   </TableCell>
                   <TableCell className="hidden sm:table-cell"><Link href={"/money/" + item.committee + query} className="text-primary hover:underline">{entityName(item.committee)}</Link></TableCell>
                   <TableCell className="text-right tabular-nums max-sm:px-1 max-sm:text-xs">
-                    <SourceLink href={item.sourceUrl}><Amount value={item.amount} /></SourceLink>
+                    <ReceiptSources receipt={item}><Amount value={item.amount} /></ReceiptSources>
                   </TableCell>
                 </TableRow>
               ))}
@@ -197,7 +192,7 @@ async function MoneyContent({ searchParams }: Props) {
           <CardHeader>
             <CardTitle>PAC contributions to candidates</CardTitle>
             <CardDescription>
-              These contributions come from the PACs associated with each organization. They are separate from independent spending.
+              Net itemized contributions to House and Senate candidates from affiliated PACs include negative adjustments. Independent spending is separate.
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -226,7 +221,7 @@ async function MoneyContent({ searchParams }: Props) {
           <CardContent>
             <ul className="divide-y divide-border">
               {execTotals.map((person) => (
-                <li key={person.slug} className="py-2">
+                <li key={person.slug + "/" + person.org} className="py-2">
                   <div className="flex items-center justify-between gap-3">
                     <span className="inline-flex items-center gap-1.5 font-medium">
                       {person.name} <CompanyPin slug={person.org} />

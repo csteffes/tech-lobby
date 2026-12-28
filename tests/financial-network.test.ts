@@ -1,11 +1,31 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import records from "../data/financial-network.json";
+import coverage from "../data/fec-coverage.json";
 import { campaignCompanies, memberCompanyTies } from "../lib/campaign-ties";
 import { legislatorBySlug, legislators } from "../lib/congress";
 import { correctedChecks, financialNetwork, memberSpending } from "../lib/financial-network";
 import { fec } from "../lib/fec";
 import { decemberChecks, decemberMembers, decemberReports } from "./fec-dates";
+
+test("unmatched committee spending excludes held filers and does not depend on the sitting member roster", () => {
+  for (const company of new Set(records.funding.map(r => r.company))) {
+    const network = financialNetwork(company);
+    const linked = new Set(network.paths.map(r => r.committeeId));
+    for (const [id, report] of Object.entries(coverage.committees)) {
+      const assigned = records.spending.filter(r => r.committeeId === id)
+        .reduce((sum, r) => sum + Math.round(r.amount * 100), 0);
+      const missing = linked.has(id) && report.reconciled ? Math.round(report.scheduled * 100) - assigned : 0;
+      const rows = network.unmatched.filter(r => r.id === id);
+      assert.equal(rows.length, missing > 0 ? 1 : 0);
+      if (missing > 0) assert.equal(rows[0].amount, missing / 100);
+    }
+  }
+  if (fec.bulkDates["webk26.zip"] === "2026-12-27") {
+    assert.equal(financialNetwork("spacex").unmatched.find(r => r.id === "C00504530")?.amount, 26708663.82);
+    assert.equal(financialNetwork("palantir").unmatched.find(r => r.id === "C00573733")?.amount, 3842747.47);
+  }
+});
 
 test("corrected IDs recover all six PACs, without duplicating adjusted checks", () => {
   const restored = new Map<string, number>();

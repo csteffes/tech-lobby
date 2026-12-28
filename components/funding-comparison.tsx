@@ -3,7 +3,8 @@ import { ChevronDown } from "lucide-react";
 import { CompanyLogo } from "@/components/company-logo";
 import { ExactValue } from "@/components/exact-value";
 import { SourceLink } from "@/components/ui-bits";
-import { entityName, fec, seatLabel, type IndependentExpenditure, type SuperPacReceipt } from "@/lib/fec";
+import { ReceiptSources } from "@/components/receipt-sources";
+import { cycleQuery, entityName, fec, seatLabel, type IndependentExpenditure, type SuperPacReceipt } from "@/lib/fec";
 import { formatDateShort, formatRankedMoney } from "@/lib/format";
 import { electionMoney } from "@/lib/nonprofit-election";
 import { giftsForNonprofit } from "@/lib/nonprofit-gifts";
@@ -32,7 +33,7 @@ function RelatedRecords({ nonprofit }: { nonprofit: boolean }) {
     <>
       <strong>Greg Brockman</strong>
       <p>Leading the Future reported a personal contribution from Brockman, who listed OpenAI as his employer. The record does not tie his gift to a specific race.</p>
-      <SourceLink href={donor.sourceUrl}>{formatDateShort(donor.last)} · {electionMoney(donor.amount)} received</SourceLink>
+      <ReceiptSources receipt={donor}>{formatDateShort(donor.last)} · {electionMoney(donor.amount)} received</ReceiptSources>
     </>
   );
 }
@@ -45,7 +46,7 @@ function Committee({ spending, receipt, high }: {
   return (
     <article className="min-w-0 py-5 first:pl-0 last:pr-0 md:px-7">
       <h3 className="flex flex-wrap items-baseline justify-between gap-2 font-heading text-lg font-bold tracking-tight">
-        <Link className="hover:text-primary" href={"/money/" + spending.committee}>{entityName(spending.committee)} →</Link>
+        <Link className="hover:text-primary" href={"/money/" + spending.committee + cycleQuery(fec.cycle)}>{entityName(spending.committee)} →</Link>
         <span className="text-xs font-medium tracking-normal text-muted-foreground">{supports ? "In support" : "In opposition"}</span>
       </h3>
       <div className="mt-3 flex items-center gap-4">
@@ -62,11 +63,11 @@ function Committee({ spending, receipt, high }: {
       </div>
       <div className="mt-4 space-y-1 border-l-2 border-primary/25 pl-3 text-sm leading-6">
         <p className="text-xs font-medium text-muted-foreground">Selected funding received by this PAC · full cycle</p>
-        <Link className="font-semibold hover:underline" href={nonprofit ? "/nonprofits/public-first-action#election" : "/money/" + receipt.fromEntity}>
+        <Link className="font-semibold hover:underline" href={nonprofit ? "/nonprofits/public-first-action#election" : "/money/" + receipt.fromEntity + cycleQuery(fec.cycle)}>
           {receipt.contributor} →
         </Link>
         <div>
-          <SourceLink href={receipt.sourceUrl}>{electionMoney(receipt.amount)} in {receipt.count} {nonprofit ? "receipts" : "transfers"}</SourceLink>
+          <ReceiptSources receipt={receipt}>{electionMoney(receipt.amount)} in {receipt.count} {nonprofit ? "receipts" : "transfers"}</ReceiptSources>
         </div>
       </div>
       <details className="group mt-3 text-sm">

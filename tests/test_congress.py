@@ -78,6 +78,18 @@ class CongressionalSources(unittest.TestCase):
         self.assertEqual([i["kind"] for i in row["documents"]], ["statement", "transcript"])
         self.assertNotIn("stance", row["witnesses"][0])
 
+    def test_register_reviewed_notices_do_not_broaden_title_matching(self):
+        commerce = dict(document_number="2026-24107", publication_date="2026-11-27", type="Notice",
+                        title="American SI Exports Program; On-Demand Consortia for Specific Foreign Opportunities",
+                        abstract="Super Intelligence Exports Program", html_url="https://www.federalregister.gov/d/2026-24107")
+        dhs = dict(commerce, document_number="2026-21447", publication_date="2026-10-20",
+                   title="Notice of Order Regarding Exclusion and Removal of DeepSeek Products",
+                   abstract="DeepSeek Artificial Intelligence", html_url="https://www.federalregister.gov/d/2026-21447")
+        docs, leads = select([commerce, dhs, dict(commerce, document_number="other")])
+        self.assertEqual([(d["id"], d["reason"]) for d in docs],
+                         [("2026-24107", "reviewed"), ("2026-21447", "reviewed")])
+        self.assertEqual([d["id"] for d in leads], ["other"])
+
     def test_register_joins_dockets_and_deadlines(self):
         row = dict(document_number="2026-23539", publication_date="2026-11-19", title="AI rules", type="Notice",
                    comments_close_on="2026-01-19", docket_ids=["foo", "Agency-123"], html_url="https://agency.gov",
@@ -93,6 +105,29 @@ class CongressionalSources(unittest.TestCase):
         with patch.object(Sources, "json", return_value={"total_pages":2, "count":2, "results":[row]}):
             with self.assertRaisesRegex(ValueError, "pagination mismatch"):
                 month_pages(Sources(), date(2026,11,1), date(2026,11,30))
+
+    def test_register_deadlines_are_bound_to_reviewed_documents(self):
+        for number, published, docket, api_date, deadline, cutoff in (
+            ("2026-26039", "2026-12-22", "Docket No. FDA-2026-N-15491", None, "2027-01-25", "23:59:59"),
+            ("2026-24702", "2026-12-07", "File No. SR-LTSE-2026-33", None, "2026-12-28", None),
+            ("2026-25733", "2026-12-17", "Docket No.: 261021-0006", "2027-02-16", "2027-02-16", "17:00:00"),
+            ("2026-23529", "2026-11-19", "Docket No. 261116-0005", "2027-01-19", "2027-01-19", "23:59:59"),
+        ):
+            with self.subTest(number=number):
+                row = dict(document_number=number, publication_date=published, docket_ids=[docket], title="AI rules",
+                           type="Notice", html_url="https://agency.gov", pdf_url="https://agency.gov/doc.pdf",
+                           comments_close_on=api_date)
+                docs, _ = select([row])
+                self.assertEqual(docs[0]["commentsClose"], deadline)
+                self.assertEqual(docs[0]["deadlineTime"], f"{deadline}T{cutoff}-05:00" if cutoff else None)
+                self.assertEqual(docs[0]["officialUrl"],
+                                 f"https://www.govinfo.gov/content/pkg/FR-{published}/html/{number}.htm")
+                for changed in (dict(row, comments_close_on="2027-03-01"), dict(row, docket_ids=["other"]),
+                                dict(row, publication_date="2026-12-23")):
+                    docs, _ = select([changed])
+                    self.assertEqual(docs[0]["commentsClose"], changed["comments_close_on"])
+                    self.assertIsNone(docs[0]["deadlineTime"])
+                    self.assertEqual(docs[0]["officialUrl"], row["pdf_url"])
 
     def test_offline_replay_fails_on_missing_or_tampered_bytes(self):
         with tempfile.TemporaryDirectory() as folder:
