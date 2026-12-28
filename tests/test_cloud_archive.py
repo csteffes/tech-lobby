@@ -169,6 +169,39 @@ class CloudArchiveTests(unittest.TestCase):
             self.assertRegex(values["candidate"], r"^[a-f0-9]{64}$")
             self.assertIsNone(cloud.Store(self.api).current()[0]["snapshot"])
 
+    def test_pending_review_promotes_only_against_the_exact_approved_release(self):
+        self.historical_pins()
+        prior, candidate = "a" * 20, "b" * 20
+        self.sync(prior)
+        active = self.api.data[cloud.HEAD]
+        output = self.root / "actions-output"
+        summary = dict(id=candidate, groups=list(cloud.GROUPS), offline=False, held=[], failures=[],
+                       plan={"asOf": "2026-12-27"}, review=["Research records changed"])
+        (self.cache / "refresh").mkdir()
+        report = self.cache / "refresh/latest.json"
+        with (patch.dict(os.environ, {"GITHUB_ACTIONS": "true", "GITHUB_OUTPUT": str(output)}),
+              patch.object(cloud, "client", return_value=self.api),
+              patch.object(cloud, "verify", return_value=candidate),
+              patch.object(cloud, "published_pins", return_value=self.pins),
+              patch.object(cloud, "CACHE", self.cache)):
+            report.write_text(json.dumps(summary))
+            with (patch.object(sys, "argv", ["cloud_archive.py", "sync"]),
+                  self.assertRaisesRegex(ValueError, "separate staging")):
+                cloud.main()
+            with patch.object(sys, "argv", ["cloud_archive.py", "sync", "--pending-review"]):
+                report.write_text(json.dumps({**summary, "failures": ["money"]}))
+                cloud.main()
+                self.assertNotIn(cloud.PENDING, self.api.data)
+                report.write_text(json.dumps(summary))
+                cloud.main()
+            self.assertFalse(output.exists())
+            self.assertEqual(active, self.api.data[cloud.HEAD])
+            with self.assertRaisesRegex(ValueError, "checked-out release"):
+                self.verify_cli(prior, "--promote", "reviewed")
+            self.assertEqual(active, self.api.data[cloud.HEAD])
+            self.assertTrue(self.verify_cli(candidate, "--promote", "reviewed")["promoted"])
+            self.assertEqual(self.api.data[cloud.PENDING], self.api.data[cloud.HEAD])
+
     def test_only_a_verified_recovery_can_replace_the_last_good_snapshot(self):
         self.historical_pins()
         prior, candidate = "a" * 20, "b" * 20

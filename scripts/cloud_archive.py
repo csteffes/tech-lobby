@@ -29,6 +29,7 @@ from source_io import DATA, ROOT, read
 BUCKET = "lobbied-sources"
 PREFIX = "lobbied/v1/"
 HEAD = PREFIX + "current"
+PENDING = PREFIX + "pending-review"
 BLOBS = PREFIX + "blobs/"
 USAGE = PREFIX + "request-budget"
 EASTERN = ZoneInfo("America/New_York")
@@ -466,12 +467,14 @@ def main():
     parser.add_argument("--bootstrap", action="store_true")
     parser.add_argument("--pins-only", action="store_true", help="Verify the current House pins independently")
     parser.add_argument("--promote", help="Move the active pointer only after verifying a staged full snapshot")
+    parser.add_argument("--pending-review", action="store_true", help="Stage a complete review release without replacing the active backup")
     parser.add_argument("--into", type=Path)
     args = parser.parse_args()
     if ((args.action == "restore") != bool(args.into) or (args.bootstrap and args.action != "sync")
             or (args.pins_only and args.action != "verify")
-            or (args.promote is not None and (args.action != "verify" or args.pins_only))):
-        parser.error("Use restore --into NEW_DIRECTORY, restore-lda, sync [--bootstrap], or verify [--pins-only | --promote SHA]")
+            or (args.promote is not None and (args.action != "verify" or args.pins_only))
+            or (args.pending_review and (args.action != "sync" or args.bootstrap))):
+        parser.error("Use restore --into NEW_DIRECTORY, restore-lda, sync [--bootstrap | --pending-review], or verify [--pins-only | --promote SHA]")
     api = client()
     hosted = os.environ.get("GITHUB_ACTIONS") == "true"
     if api is None:
@@ -489,7 +492,8 @@ def main():
     release = verify(DATA)
     pins = published_pins(read(DATA / "lda-coverage.json"))
     if args.action == "verify":
-        print(json.dumps(verify_remote(store, pins, release, pins_only=args.pins_only, promote=args.promote),
+        promote = store.get(PENDING, 64)[0].decode("ascii") if args.promote == "reviewed" else args.promote
+        print(json.dumps(verify_remote(store, pins, release, pins_only=args.pins_only, promote=promote),
                          sort_keys=True))
         return
     folder = Path(os.getenv("LDA_CACHE", CACHE / "lda"))
@@ -502,11 +506,20 @@ def main():
         report = read(CACHE / "refresh/latest.json")
         scope = "local-bootstrap" if args.bootstrap else ("all-groups" if full_run(report, release) else None)
         staged = hosted and scope == "all-groups"
+        if args.pending_review and not staged:
+            print("Partial review release. Keeping the previous archive.")
+            return
+        if hosted and report and report.get("review") and not args.pending_review:
+            raise ValueError("Review releases require separate staging")
         stage_for = date.fromisoformat(report["plan"]["asOf"]) if staged else None
         result = sync(store, pins, folder, CACHE, release, scope, stage_for=stage_for)
         if not result:
             raise ValueError("Incomplete LD-2 backup")
-        if staged:
+        if args.pending_review:
+            etag = store.get(PENDING, 64)[1] if PENDING in store.objects else None
+            store.put(PENDING, result.encode(), etag)
+            print(f"Staged private inputs for review release {release}. Run verify-reviewed after approval on main.")
+        elif staged:
             with open(os.environ["GITHUB_OUTPUT"], "a") as out:
                 print(f"snapshot={release}", file=out)
                 print(f"candidate={result}", file=out)

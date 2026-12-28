@@ -42,8 +42,8 @@ def main():
         return
     start = os.environ["GITHUB_SHA"]
     remote = git("ls-remote", "origin", "refs/heads/main").split()[0]
-    if start != remote or git("rev-parse", "HEAD") != start:
-        raise SystemExit("Main advanced during validation. Retry against the new revision.")
+    if git("rev-parse", "HEAD") != start:
+        raise SystemExit("Unexpected checkout revision. Retry against main.")
     git("add", "--", "data")
     staged = git("diff", "--cached", "--name-only").splitlines()
     if not staged:
@@ -54,9 +54,13 @@ def main():
     git("config", "user.name", "github-actions[bot]")
     git("config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com")
     git("commit", "-m", "Refresh verified public records " + release_id)
-    if report["review"]:
+    if report["review"] or start != remote:
+        if start != remote:
+            note("Main advanced during validation. Review and retest the data against the new revision.")
         branch = "data-review/" + os.environ["GITHUB_RUN_ID"] + "-" + os.environ["GITHUB_RUN_ATTEMPT"]
         git("push", "origin", "HEAD:refs/heads/" + branch)
+        with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+            print("review=true", file=out)
         note("[Review material changes](https://github.com/" + os.environ["GITHUB_REPOSITORY"] + "/compare/main..." + branch + "?expand=1)")
         return
     git("push", "origin", "HEAD:refs/heads/main")

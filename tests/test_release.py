@@ -107,6 +107,18 @@ class CalendarTests(unittest.TestCase):
 
 
 class EvidenceTests(unittest.TestCase):
+    def test_subscription_preview_never_replaces_a_verified_claim_with_a_fresh_check(self):
+        url = "https://www.washingtonexaminer.com/policy/example/"
+        prior = dict(status="found", url=url, sha256="a"*64, spans=[[1, 4]], verifiedAt="2026-12-20")
+        meta = dict(sha256="b"*64, checkedAt="2026-12-28")
+        prompt = "Digital subscriber? Subscribe for full access to Washington Examiner. Get Unlimited Access"
+        doc = {url: (meta, ["An accessible first line. " + prompt])}
+        self.assertEqual(check("earlier passage", [url], prior, doc), {**prior, "availability": "unreachable"})
+        self.assertEqual(check("earlier passage", [url], {}, doc)["status"], "unreachable")
+        self.assertEqual(check("accessible first line", [url], {}, doc)["verifiedAt"], meta["checkedAt"])
+        doc[url] = (meta, ["Revised full text. Get Unlimited Access"])
+        self.assertEqual(check("earlier passage", [url], prior, doc)["status"], "missing")
+
     def test_access_screen_is_distinct_from_a_removed_passage(self):
         url = "https://example.org/article"
         prior = dict(status="found", url=url, sha256="a"*64, spans=[[1, 4]], verifiedAt="2026-12-20")

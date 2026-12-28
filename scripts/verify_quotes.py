@@ -8,7 +8,7 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from html.parser import HTMLParser
-from urllib.parse import urldefrag
+from urllib.parse import urldefrag, urlsplit
 
 from quote_claims import claims, valid
 from source_io import CACHE, DATA, fetch, read, save, today
@@ -106,6 +106,7 @@ def locate(q, text, url):
 
 
 def check(q, urls, previous, documents):
+    accessible = set()
     for url in urls:
         meta, texts = documents[urldefrag(url)[0]]
         for i, text in enumerate(texts):
@@ -113,9 +114,17 @@ def check(q, urls, previous, documents):
             if span:
                 return dict(status="found", url=url, sha256=meta["sha256"], verifiedAt=meta["checkedAt"],
                             layout=bool(i), **span)
-    if valid(previous, urls) and not documents[urldefrag(previous["url"])[0]][1]:
+            # The publisher sometimes serves a two-paragraph preview at the
+            # original article URL. It cannot disprove a previously seen quote.
+            if urlsplit(url).hostname == "www.washingtonexaminer.com":
+                body = norm(text)
+                if ("subscribe for full access to washington examiner" in body
+                        and "digital subscriber?" in body and "get unlimited access" in body):
+                    continue
+            accessible.add(url)
+    if valid(previous, urls) and previous["url"] not in accessible:
         return {**previous, "availability": "unreachable"}
-    return {"status": "missing" if any(documents[urldefrag(u)[0]][1] for u in urls) else "unreachable",
+    return {"status": "missing" if accessible else "unreachable",
             "url": None}
 
 

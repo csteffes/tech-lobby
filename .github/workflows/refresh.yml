@@ -9,7 +9,7 @@ on:
       mode:
         description: Refresh frequency or private recovery test
         type: choice
-        options: [daily, full, pulse, verify-pins, verify-snapshot]
+        options: [daily, full, pulse, verify-pins, verify-snapshot, verify-reviewed]
         default: daily
       rehearsal:
         description: Validate without publishing
@@ -176,20 +176,21 @@ jobs:
             .cache/lda/posting-watermark.json
           key: filings-v1-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Publish routine facts or open a review branch
+        id: publish
         if: steps.plan.outputs.work == 'true'
         run: python scripts/publish_refresh.py
-      - name: Preserve verified archives for the published release
+      - name: Back up published records or stage the full snapshot for review
         if: steps.plan.outputs.work == 'true' && env.REHEARSAL == 'false'
         id: backup
         continue-on-error: true
         env: *private-archive
         run: |
-          if ! jq -e '.review | length == 0' .cache/refresh/latest.json >/dev/null; then
-            echo "The review branch is not a published release. Keeping the previous archive."
-            exit 0
+          if test "${{ steps.publish.outputs.review }}" = true; then
+            python -B scripts/cloud_archive.py sync --pending-review
+          else
+            test "$(git rev-parse HEAD)" = "$(git ls-remote origin refs/heads/main | cut -f1)"
+            python -B scripts/cloud_archive.py sync
           fi
-          test "$(git rev-parse HEAD)" = "$(git ls-remote origin refs/heads/main | cut -f1)"
-          python -B scripts/cloud_archive.py sync
       - name: Report private storage errors
         if: steps.restore.outcome == 'failure' || steps.backup.outcome == 'failure'
         run: |
@@ -205,7 +206,7 @@ jobs:
     needs: refresh
     if: >-
       !cancelled() && github.ref == 'refs/heads/main' &&
-      (inputs.mode == 'verify-pins' || inputs.mode == 'verify-snapshot' ||
+      (inputs.mode == 'verify-pins' || inputs.mode == 'verify-snapshot' || inputs.mode == 'verify-reviewed' ||
       needs.refresh.outputs.snapshot != '')
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -239,6 +240,7 @@ jobs:
           case "$MODE" in
             verify-pins) flags+=(--pins-only) ;;
             verify-snapshot) ;;
+            verify-reviewed) flags+=(--promote reviewed) ;;
             *) flags+=(--promote "${CANDIDATE:?Missing full archive candidate}") ;;
           esac
           python -B scripts/cloud_archive.py verify "${flags[@]}"
