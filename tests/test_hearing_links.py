@@ -1,9 +1,9 @@
 import unittest
 from datetime import date
-from unittest.mock import MagicMock
+from unittest.mock import MagicMock, patch
 from urllib.error import HTTPError
 
-from scripts.hearing_links import links, missing_panels, official, probe, validate_panels
+from scripts.hearing_links import inspect_host, links, missing_panels, official, probe, validate_panels
 
 
 class HearingLinks(unittest.TestCase):
@@ -46,3 +46,20 @@ class HearingLinks(unittest.TestCase):
         self.assertEqual(probe(opener, url, "statement"), "check PDF")
         opener.open.side_effect = HTTPError(url, 403, "Blocked", {}, None)
         self.assertEqual(probe(opener, url, "program"), "403")
+
+    @patch("scripts.hearing_links.time.sleep")
+    @patch("scripts.hearing_links.probe")
+    def test_transient_failures_do_not_accumulate_across_successful_checks(self, fetch, sleep):
+        fetch.side_effect = ["502", "TimeoutError", "ok", "403", "ok", "403", "ok", "403", "ok"]
+        rows = inspect_host([(self.witness["url"], "statement")] * 7)
+        self.assertEqual([row[2] for row in rows], ["ok", "403", "ok", "403", "ok", "403", "ok"])
+        self.assertEqual(fetch.call_count, 9)
+
+    @patch("scripts.hearing_links.time.sleep")
+    @patch("scripts.hearing_links.probe")
+    def test_access_denial_and_throttling_bound_requests(self, fetch, sleep):
+        fetch.side_effect = ["429", "403", "403", "403"]
+        items = [(self.witness["url"], "statement")] * 4
+        self.assertEqual([r[2] for r in inspect_host(items)], ["429", "deferred", "deferred", "deferred"])
+        self.assertEqual([r[2] for r in inspect_host(items)], ["403", "403", "403", "deferred"])
+        self.assertEqual(fetch.call_count, 4)

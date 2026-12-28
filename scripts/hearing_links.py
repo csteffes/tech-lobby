@@ -9,7 +9,8 @@ import os
 import time
 import urllib.error
 import urllib.request
-from collections import Counter
+from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -85,10 +86,10 @@ def probe(opener, url, kind):
         return "check domain"
     pdf = kind in ("statement", "transcript", "publication")
     headers = {"User-Agent": "Lobbied.org/1.0 (public hearing source check)"}
-    if pdf:
+    if pdf or kind == "text":
         headers["Range"] = "bytes=0-8191"
     try:
-        with opener.open(urllib.request.Request(url, headers=headers), timeout=20) as response:
+        with opener.open(urllib.request.Request(url, headers=headers), timeout=40) as response:
             head = response.read(8192)
             if pdf:
                 return "ok" if b"%PDF-" in head[:1024] else "check PDF"
@@ -99,6 +100,44 @@ def probe(opener, url, kind):
         return str(err.code)
     except (ValueError, OSError, http.client.HTTPException) as err:
         return type(err).__name__
+
+
+TRANSIENT = {"408", "500", "502", "503", "504", "TimeoutError", "URLError",
+             "IncompleteRead", "RemoteDisconnected", "ConnectionResetError"}
+
+
+def inspect_host(items):
+    """Keep each host sequential. Retry transient errors, never a throttle or access denial."""
+    opener = urllib.request.build_opener(OfficialRedirects())
+    results = []
+    consecutive = 0
+    for url, kind in items:
+        if consecutive >= 3:
+            results.append((url, kind, "deferred"))
+            continue
+        for wait in (.5, 3, 12):
+            time.sleep(wait)
+            status = probe(opener, url, kind)
+            if status not in TRANSIENT:
+                break
+        results.append((url, kind, status))
+        if status == "429":
+            consecutive = 3
+        elif status in TRANSIENT or status in ("401", "403"):
+            consecutive += 1
+        else:
+            consecutive = 0
+    return results
+
+
+def check_links(targets):
+    by_host = defaultdict(list)
+    for url, kind in targets.items():
+        by_host[urlsplit(url).hostname].append((url, kind))
+    # One request in flight per host, at most three across providers.
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        for group in pool.map(inspect_host, sorted(by_host.values(), key=len, reverse=True)):
+            yield from group
 
 
 def main():
@@ -116,17 +155,8 @@ def main():
     if missing:
         notes.append("Check the committee programs for these events without witness lists. " + ", ".join(missing))
     if args.links:
-        result, unavailable = Counter(), Counter()
-        opener = urllib.request.build_opener(OfficialRedirects())
-        for url, kind in targets.items():
-            host = urlsplit(url).hostname
-            if unavailable[host] >= 3:
-                status = "deferred"
-            else:
-                time.sleep(.5)
-                status = probe(opener, url, kind)
-                if status in ("401", "403", "429", "TimeoutError", "URLError", "503"):
-                    unavailable[host] += 3 if status == "429" else 1
+        result = Counter()
+        for url, kind, status in check_links(targets):
             result[kind, status] += 1
             if status not in ("ok", "deferred"):
                 notes.append(f"Check {kind} ({status}) {url}")
@@ -141,8 +171,8 @@ def main():
             with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
                 out.writelines("- " + note + "\n" for note in notes)
     # An inaccessible URL is a review signal. Do not remove a valid record.
-    if args.links and any(s in ("404", "410", "check PDF", "check domain") for _, s in result):
-        raise SystemExit("Hearing documents require review. Recheck the original official records.")
+    if args.links and sum(count for (_, status), count in result.items() if status == "ok") != len(targets):
+        raise SystemExit("Incomplete document check. Review failures and deferred links before marking this run complete.")
 
 
 if __name__ == "__main__":
