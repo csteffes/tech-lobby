@@ -1,6 +1,7 @@
 """Committee testimony discovery, with direct source links and no inferred positions."""
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
@@ -13,6 +14,7 @@ else:
     from congress_sources import as_of, slug_for
 
 BASE = "https://api.congress.gov/v3/committee-meeting"
+MAX_DETAIL_REQUESTS = 3500
 PILOT = [(119, "house", "119623"), (119, "house", "119640")]
 TITLE = re.compile(r"artificial intelligence|\bAI\b|machine learning|advanced comput|semiconductor|deepfake|data center", re.I)
 
@@ -66,27 +68,39 @@ def collect_meetings(src, congresses, tracked, *, replay=None):
     key = os.getenv("CONGRESS_API_KEY") or os.getenv("DATA_GOV_API_KEY")
     # Without a registered key, the publicly documented demo key is limited to two fixed examples.
     headers = {"X-Api-Key": key or "DEMO_KEY"}
-    indexed = dict.fromkeys(PILOT)
     inventory = bool(key) if replay is None else any(name.startswith("meeting-list/") for name in replay)
+    # Pilot IDs are examples, never evidence that a live inventory is complete.
+    indexed = {} if inventory else dict.fromkeys(PILOT)
     if inventory:
         for congress in congresses:
-            offset, total = 0, 1
-            while offset < total:
+            offset, total = 0, None
+            while total is None or offset < total:
                 url = f"{BASE}/{congress}?offset={offset}&limit=250&format=json"
                 listing = src.json(f"meeting-list/{congress}/{offset}", url, headers=headers)
-                total = listing["pagination"]["count"]
+                reported = listing["pagination"]["count"]
+                if total is not None and total != reported:
+                    raise ValueError("Committee inventory changed during pagination")
+                total = reported
                 rows = listing["committeeMeetings"]
                 for r in rows:
-                    indexed[congress, r["chamber"].lower(), str(r["eventId"])] = r.get("updateDate")
+                    identity = congress, r["chamber"].lower(), str(r["eventId"])
+                    if (identity in indexed or int(r["congress"]) != congress
+                            or identity[1] not in ("house", "senate", "joint", "nochamber") or not identity[2].isdigit()):
+                        raise ValueError("Duplicate or invalid committee event in the listing")
+                    indexed[identity] = r.get("updateDate")
                 if not rows and offset < total:
                     raise ValueError("Congress committee pagination stalled")
                 offset += len(rows)
             if sum(1 for c, _, _ in indexed if c == congress) != total:
                 raise ValueError("Committee inventory changed during pagination")
+        if not indexed:
+            raise ValueError("Empty Congress.gov committee inventory")
     meetings = []
-    pending = fresh = 0
-    limit = int(os.getenv("CONGRESS_MEETING_BUDGET", "300"))
-    for (congress, chamber, event), updated in indexed.items():
+    pending = fresh = failed = 0
+    limit = min(MAX_DETAIL_REQUESTS, int(os.getenv("CONGRESS_MEETING_BUDGET", MAX_DETAIL_REQUESTS)))
+    if limit < 1:
+        raise ValueError("Expected a positive committee meeting request budget")
+    for i, ((congress, chamber, event), updated) in enumerate(indexed.items(), 1):
         name = f"meetings/{congress}/{chamber}/{event}"
         # A checked partial inventory can be replayed on a private host without
         # API credentials or extra cached pages from a later collection.
@@ -98,26 +112,38 @@ def collect_meetings(src, congresses, tracked, *, replay=None):
         old = None
         if previous:
             saved = src.cache / "raw" / previous["sha256"]
-            if saved.exists():
-                old = json.loads(saved.read_bytes())["committeeMeeting"]
+            if saved.exists() and hashlib.sha256(raw := saved.read_bytes()).hexdigest() == previous["sha256"]:
+                old = json.loads(raw)["committeeMeeting"]
         revisit = not key or not old or needs_check(old, updated, date.fromisoformat(previous["checkedAt"][:10]), as_of())
         if key and not src.offline and revisit and fresh >= limit:
             pending += 1
-            if not old:
-                continue
-            revisit = False
+            continue
         if revisit and not src.offline:
             if key:
                 time.sleep(0.85)  # Under Congress.gov's 5,000 calls/hour ceiling.
             fresh += 1
         url = f"{BASE}/{congress}/{chamber}/{event}?format=json"
-        item = normalize(src.json(name, url, headers=headers, reuse=not revisit)["committeeMeeting"])
+        try:
+            item = normalize(src.json(name, url, headers=headers, reuse=not revisit)["committeeMeeting"])
+        except ValueError as exc:
+            # Finish independent lookups after an isolated outage. A failed
+            # detail invalidates this release, but its peers can be reused.
+            if src.offline or not str(exc).startswith("Congress API check failed for ") or failed >= 5:
+                raise
+            failed += 1
+            print(f"Could not check {name}", flush=True)
+            continue
         if replay is not None and name in replay and replay[name]["sha256"] != src.used[name]["sha256"]:
             raise ValueError("Meeting details differ from the checked release")
         if item["id"] != f"{congress}-{chamber}-{event}":
             raise ValueError("Committee meeting returned an unexpected ID")
         if (congress, chamber, event) in PILOT or TITLE.search(item["title"]) or tracked.intersection(item["bills"]):
             meetings.append(item)
+        if i % 250 == 0 or i == len(indexed):
+            print(f"Committee meetings: {i}/{len(indexed)} indexed, {fresh} fetched, "
+                  f"{pending} pending, {len(meetings)} selected", flush=True)
+    if failed:
+        raise ValueError(f"Failed to verify {failed} committee details. Retry with the saved cache.")
     return dict(coverage=("backfill" if pending else "inventory") if inventory else "pilot", pending=pending,
                 indexed=len(indexed), checkedAt=src.checked("meeting-list/" if inventory else "meetings/"),
                 meetings=sorted(meetings, key=lambda m: (m["date"], m["id"]), reverse=True))

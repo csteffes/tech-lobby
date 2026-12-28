@@ -51,6 +51,8 @@ export default function HearingsPage(props: Props) {
       </Suspense>
       <p className="max-w-3xl border-t pt-4 text-xs leading-5 text-muted-foreground">
         {source.coverage === "pilot" ? "This pilot covers two House hearings. " :
+          source.pending === 0 ?
+          `We checked details for all ${source.indexed.toLocaleString("en-US")} indexed committee events. This selection includes hearings and other meetings with relevant titles or links to tracked bills. ` :
           `We indexed ${source.indexed.toLocaleString("en-US")} events. Details for ${source.pending.toLocaleString("en-US")} still need a check. `}
         Listings and documents come from <SourceLink href="https://www.congress.gov/committee-schedule">Congress.gov</SourceLink> and
         the <SourceLink href="https://docs.house.gov/Committee/Calendar/ByWeek.aspx">House Committee Repository</SourceLink>.
@@ -93,13 +95,14 @@ async function Meetings({ searchParams }: Props) {
         {matches.map(meeting => (
           <article key={meeting.id} id={meeting.id} className="scroll-mt-20 space-y-3 py-5">
             <p className="text-xs font-semibold text-muted-foreground">
-              {meeting.chamber} · {meeting.congress}th Congress · {formatDay(meeting.date)}
+              {meeting.chamber === "NoChamber" ? "Chamber unspecified" : meeting.chamber} · {meeting.congress}th Congress · {meeting.date ? formatDay(meeting.date) : "Date pending"}
+              {meeting.type ? " · " + meeting.type : ""}
               {meeting.status && /cancel|postpon/i.test(meeting.status) ? " · " + meeting.status : ""}
             </p>
             <h2 className="font-heading text-xl font-bold leading-snug">{meeting.title}</h2>
             <ul className="grid gap-3 sm:grid-cols-2">
-              {meeting.witnesses.map(w => (
-                <li key={w.name} className="text-sm">
+              {meeting.witnesses.map((w, index) => (
+                <li key={w.name + index} className="text-sm">
                   <strong className="font-medium">{w.name}</strong>
                   <p className="text-muted-foreground">{[w.position, w.organization].filter(Boolean).join(" · ")}</p>
                 </li>

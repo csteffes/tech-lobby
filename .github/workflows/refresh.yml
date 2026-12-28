@@ -70,7 +70,7 @@ jobs:
           npm ci
       - name: Reuse public congressional documents and hearing inventory
         if: steps.plan.outputs.work == 'true'
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .cache/congress
           key: congress-v1-${{ github.run_id }}-${{ github.run_attempt }}
@@ -150,6 +150,24 @@ jobs:
             .cache/sources/legiscan/usage.json
             .cache/sources/legiscan/screened
           key: state-usage-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Limit the runner cache to current public documents
+        id: prune
+        if: "!cancelled() && steps.stage.outcome == 'success'"
+        shell: python
+        run: |
+          import json
+          from pathlib import Path
+          cache = Path(".cache/congress")
+          active = {json.loads(ref.read_bytes())["sha256"] for ref in (cache / "refs").rglob("*.json")}
+          for blob in (cache / "raw").glob("*"):
+              if blob.name not in active and len(blob.name) == 64 and blob.is_file():
+                  blob.unlink()
+      - name: Save public congressional progress before site validation
+        if: "!cancelled() && steps.prune.outcome == 'success'"
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/congress
+          key: congress-v1-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Validate the staged site
         if: steps.plan.outputs.work == 'true'
         run: |
@@ -160,17 +178,6 @@ jobs:
           npm run lint
           npm run build
           python scripts/smoke.py --start
-      - name: Limit the runner cache to current public documents
-        if: steps.plan.outputs.work == 'true'
-        shell: python
-        run: |
-          import json
-          from pathlib import Path
-          cache = Path(".cache/congress")
-          active = {json.loads(ref.read_bytes())["sha256"] for ref in (cache / "refs").rglob("*.json")}
-          for blob in (cache / "raw").glob("*"):
-              if blob.name not in active and len(blob.name) == 64 and blob.is_file():
-                  blob.unlink()
       - name: Persist verified close checks only
         if: steps.plan.outputs.work == 'true' && env.REHEARSAL == 'false'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0

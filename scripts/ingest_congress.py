@@ -459,6 +459,11 @@ def build(src, only=None):
             prior = current("committee-meetings")
             if prior["coverage"] != "pilot" and meetings["coverage"] == "pilot":
                 raise ValueError("Cannot replace committee inventory with demo records")
+            if prior["coverage"] != "pilot" and (
+                    meetings["indexed"] < prior["indexed"] * 0.98 or
+                    (meetings["pending"] and (not prior["pending"] or
+                     meetings["indexed"] - meetings["pending"] < prior["indexed"] - prior["pending"]))):
+                raise ValueError("Committee coverage regressed. Rebuild the cache or check upstream changes.")
             if meetings["pending"] and {m["id"] for m in prior["meetings"]} - {m["id"] for m in meetings["meetings"]}:
                 raise ValueError("Incomplete committee backfill would drop published meetings")
         outputs["committee-meetings"] = meetings
