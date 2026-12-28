@@ -1,14 +1,15 @@
 {
  "counts": {
-  "found": 493,
-  "unreachable": 1
+  "found": 491,
+  "unreachable": 1,
+  "missing": 2
  },
  "claims": {
   "b9966e5b7024080d7a369fb0f6f19ef42310ad5dff131cbc87285868c3f03ae6/quote": {
    "status": "found",
    "url": "https://files.nitrd.gov/90-fr-9088/Cohere-AI-RFI-2025.pdf#page=1",
    "sha256": "76fe75d6e3ff60dd2a81ea7e6b79f625ea3c210b7f4c69652725a18ebc4802ba",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -23,7 +24,7 @@
    "status": "found",
    "url": "https://files.nitrd.gov/90-fr-9088/Hugging-Face-AI-RFI-2025.pdf#page=1",
    "sha256": "54aa694b7597ad6a2035534f931b63f199cc27d9b9cd051c674ddb6ca0cf3891",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -38,7 +39,7 @@
    "status": "found",
    "url": "https://files.nitrd.gov/90-fr-9088/Intel-AI-RFI-2025.pdf#page=1",
    "sha256": "04af375e60c779dec942990943f1faec0e3d4806e30e85d3148f93cfb740ffb0",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -52,8 +53,8 @@
   "dbfe587ec64eb838d34a643668a02355c9f263c581436ec6b0a95f3eb91d5fb3/quote": {
    "status": "found",
    "url": "https://www.itic.org/article/iti-new-export-controls-threaten-to-discourage-the-use-of-u-s-technology/",
-   "sha256": "5f521c3ca6f6b8829dc3776effd4a22781f278addb8f2b94c09fc6791542f15b",
-   "verifiedAt": "2026-12-27",
+   "sha256": "18206cb16b421e9b033b2855ff17bbff1b03f8731228f0dac6262eb5dcf28328",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -68,7 +69,7 @@
    "status": "found",
    "url": "https://blogs.nvidia.com/blog/ai-policy/",
    "sha256": "06688eebbe370af7115d77b9d4cc97a15687e0754a2c65ec87ff4db2881ac70e",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -82,8 +83,8 @@
   "5ef9776b0f6153cdc5931692200ada2e611f17073b1ad4f958b5adee6082c485/quote": {
    "status": "found",
    "url": "https://www.oracle.com/news/announcement/blog/export-control-diffusion-confusion-2025-01-05/",
-   "sha256": "ab4cc1c20cf6cbfd38dfc07dc6b4cbbaa341a306e8e9aec0348bd7505d49c6c1",
-   "verifiedAt": "2026-12-27",
+   "sha256": "16237674afab977404649fb974bfb4b3aac53b7439c29654488e1d19ef8751d7",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -98,7 +99,7 @@
    "status": "found",
    "url": "https://blogs.microsoft.com/on-the-issues/2025/02/27/trump-administration-ai-global-race/",
    "sha256": "6fae75130cc016cfd71b73ea5f83b6890e5f1230f9c1b620fe5d235798890bd6",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -113,7 +114,7 @@
    "status": "found",
    "url": "https://cdn.openai.com/global-affairs/ostp-rfi/ec680b75-d539-4653-b297-8bcf6e5f7686/openai-response-ostp-nsf-rfi-notice-request-for-information-on-the-development-of-an-artificial-intelligence-ai-action-plan.pdf",
    "sha256": "249bd2a2b99aa007d3de3636c2407d817983aa981941ff12510166ec339eadd9",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -128,7 +129,7 @@
    "status": "found",
    "url": "https://files.nitrd.gov/90-fr-9088/Google-RFI-2025.pdf#page=3",
    "sha256": "64f08b2df3851bb1c4c63c44b9f2e29e0e417863ea5c4656e602ae39f29db675",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -143,7 +144,7 @@
    "status": "found",
    "url": "https://www.palantir.com/ai-action-plan-recommendations.pdf",
    "sha256": "e5e4a2bd09906399da0e021473ddd78db313729d417b61c6e9351629b53bf0c2",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -158,7 +159,7 @@
    "status": "found",
    "url": "https://www.semiconductors.org/wp-content/uploads/2025/04/SIA-Comments-on-AI-Diffusion-IFR_April-15-2025.pdf",
    "sha256": "106e11072edec3734c994f5ed8dc7fd2160f493f57e0a9eeaf3f03fde4b90c3c",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -173,7 +174,7 @@
    "status": "found",
    "url": "https://www.anthropic.com/news/securing-america-s-compute-advantage-anthropic-s-position-on-the-diffusion-rule",
    "sha256": "a58b5f151b1290b71b41e0372c166f35c425f1f805724666c0ffbc9180928e14",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -187,8 +188,8 @@
   "b7ee43426b70c1f80850b58f31b391ba6edb57e853645136edad253cdd164be2/quote": {
    "status": "found",
    "url": "https://www.cnbc.com/2025/05/07/trump-chips-exports-nvidia.html",
-   "sha256": "6ce437d9beae95bfd81fe1cd145dbd2135f3d3c9811a6fbd20f6fbb9024f4fbf",
-   "verifiedAt": "2026-12-27",
+   "sha256": "91b402aee78d3842c5ec00bcdf7229c7db65ac88369c988e34022fab769b7157",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -203,7 +204,7 @@
    "status": "found",
    "url": "https://ir.amd.com/financial-information/sec-filings/content/0000002488-25-000039/amd-20250415.htm",
    "sha256": "969954317bbaf1ea5279d37b8ff605112622f927305564afeb95a6f12f2b6d6e",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -217,8 +218,8 @@
   "8696b046d5c91d722d881e5f11a9f8dc289a0fd025be7b4bae83370f7211497f/quote": {
    "status": "found",
    "url": "https://www.cnbc.com/2025/07/15/amd-mi308-ai-chip-china.html",
-   "sha256": "df7b5a5f441bf5c5a50d6aa4ea73cb7d897237425a4f56a1712981be72d54a5c",
-   "verifiedAt": "2026-12-27",
+   "sha256": "e7be3ef458ddaeb3594e9424ac0314ffb4fa488804001839d3ecc7cc1ca7e58e",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -232,8 +233,8 @@
   "1da9ec8da31105bf67d220e023aa7cad0ae680a9d47fad3cbf8ec91b3350b252/quote": {
    "status": "found",
    "url": "https://www.theregister.com/on-prem/2025/09/04/us-senator-wants-to-give-americans-first-dibs-on-ai-silicon/1311932",
-   "sha256": "e63ab3b6628bc254e2f7971e1168fb316119db70a54ae7ba50eababe7737dba3",
-   "verifiedAt": "2026-12-27",
+   "sha256": "0fa7dee079c5bda1ce103adcd2a05e27130cdfb7b4f53f2182d4999fa9796fd1",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -248,7 +249,7 @@
    "status": "found",
    "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-says-we-never-deprive-american-customers-in-order-to-serve-the-rest-of-the-world-company-says-gain-ai-act-addresses-a-problem-that-doesnt-exist",
    "sha256": "e332f793c1290d2c38e305ba648aea80ae468c2ac78f7371913cf0b61052cae8",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -262,13 +263,13 @@
   "8d9e9baea1ba22428bd849977da2fd11f42c2c75f1da5df2bb8bd30f2e53bf40/quote": {
    "status": "found",
    "url": "https://www.livemint.com/companies/amazon-and-microsoft-back-effort-that-would-restrict-nvidia-s-exports-to-china-11763135985728.html",
-   "sha256": "56743f9e900c5c0c3bb3c1595c4ee44f145959c83bc57987d89b1f008129d461",
-   "verifiedAt": "2026-12-27",
+   "sha256": "45013566940be716f21f03838fab86a22290f6b0e6915d3243316fff6542d8c0",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
-     2000,
-     2125
+     1999,
+     2124
     ]
    ],
    "normalization": "normalized",
@@ -277,13 +278,13 @@
   "51cc3cefd80b4c082c81cdd36a47f9444ef982f314a8a32076696258aa041325/quote": {
    "status": "found",
    "url": "https://www.livemint.com/companies/amazon-and-microsoft-back-effort-that-would-restrict-nvidia-s-exports-to-china-11763135985728.html",
-   "sha256": "56743f9e900c5c0c3bb3c1595c4ee44f145959c83bc57987d89b1f008129d461",
-   "verifiedAt": "2026-12-27",
+   "sha256": "45013566940be716f21f03838fab86a22290f6b0e6915d3243316fff6542d8c0",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
-     2000,
-     2125
+     1999,
+     2124
     ]
    ],
    "normalization": "normalized",
@@ -292,8 +293,8 @@
   "e05f0088249f02f3eaf02d560abc6c72a182026f135f1452819d0399eca258a8/quote": {
    "status": "found",
    "url": "https://www.cnbc.com/2026/01/14/trump-nvidia-h200-china-ai-chips.html",
-   "sha256": "785e142f31418de2117ea31579d75a445822a911218cd8fb30d12d503476ed29",
-   "verifiedAt": "2026-12-27",
+   "sha256": "34a668a70f6f1b6441dfaa84f2ee25ac21c1e009dd5906d1e93879df36095d31",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -308,7 +309,7 @@
    "status": "found",
    "url": "https://www.anthropic.com/news/donate-public-first-action",
    "sha256": "5621cb02ca5325e936b18f4780db7313e0760b5f2f90b853f94e5ccc467f3a2e",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -322,8 +323,8 @@
   "5ac1aa692788f1449096467f2cadac13cc6de9e3289fbe2c28272ce5b4f25965/quote": {
    "status": "found",
    "url": "https://www.itic.org/article/the-unintended-consequence-of-the-chip-security-act/",
-   "sha256": "e20838e45a4e7f57fb6afbe879eb9e23fde52070931c24541a6b55418a4a25b7",
-   "verifiedAt": "2026-12-27",
+   "sha256": "3ac610ae8eed4af9bac4570a6ff7f21ad1da0fc8ae6f8b22a9208fb35503ee27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -337,8 +338,8 @@
   "2b486473b1bb447f2fc4c820dbe90f93b3e14c3987f5cfbd0b2cbafecb74163b/quote": {
    "status": "found",
    "url": "https://www.oracle.com/news/announcement/blog/how-we-win-2026-06-03/",
-   "sha256": "984cc6ee4a7c6353eb1b2d7d93d047112ca670af733fdf5c7cba3da0c7143cce",
-   "verifiedAt": "2026-12-27",
+   "sha256": "305ed8bda17e72fa33524f04e959e4bf467045d57874b428e630ebc0c1328e85",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -353,7 +354,7 @@
    "status": "found",
    "url": "https://portal.itic.org/documents/NDAAExportControlsLetter.pdf",
    "sha256": "4ea575fba51e90052e9c02493111d7f82dbdb351340a864b8097f5c094f3d2f7",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -367,8 +368,8 @@
   "c2ac2ebd26ba7db98019bb7d383dc5e977bd32feee699f0a59bb943db5cf2785/quote": {
    "status": "found",
    "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
-   "sha256": "41ff1e01dd2b3c4f0c81d36dded831d07a250047ae2e84a685bf0bb203b29088",
-   "verifiedAt": "2026-12-27",
+   "sha256": "e287f9492b6815a088513da5e9543d299f4e59321d626fe38c2c9117cd569222",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -382,8 +383,8 @@
   "08889159650c6cc6feaedaed0a7b69d2572546ad36ba9ec164e1c2617b2fb760/quote": {
    "status": "found",
    "url": "https://www.siia.net/advanced-semiconductor-export-restrictions/",
-   "sha256": "0bda7a46259f78b21841e66c18bb212c8dc0941d4327cf5965eebe6e55b730d9",
-   "verifiedAt": "2026-12-27",
+   "sha256": "042d54425a84c3c97424afc9a67316a50aaee6f3d2ac01479302e3b8d1dd70ce",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -398,7 +399,7 @@
    "status": "found",
    "url": "https://ari.us/wp-content/uploads/2026/12/Letter-Calling-for-Immediate-Passage-of-Export-Control-Bills.pdf",
    "sha256": "ba4e886844abefc37735a4ea9442ffece13741920ec5a52503ba5cffb6b75a02",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -413,7 +414,7 @@
    "status": "found",
    "url": "https://www.anthropic.com/news/securing-america-s-compute-advantage-anthropic-s-position-on-the-diffusion-rule",
    "sha256": "a58b5f151b1290b71b41e0372c166f35c425f1f805724666c0ffbc9180928e14",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -427,8 +428,8 @@
   "ee13584d9c57822321777d712456f531cffbd44bbce66444bcd43e9b34f9c3aa/requestQuote": {
    "status": "found",
    "url": "https://www.theregister.com/on-prem/2025/09/04/us-senator-wants-to-give-americans-first-dibs-on-ai-silicon/1311932",
-   "sha256": "e63ab3b6628bc254e2f7971e1168fb316119db70a54ae7ba50eababe7737dba3",
-   "verifiedAt": "2026-12-27",
+   "sha256": "0fa7dee079c5bda1ce103adcd2a05e27130cdfb7b4f53f2182d4999fa9796fd1",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -443,7 +444,7 @@
    "status": "found",
    "url": "https://punchbowl.news/wp-content/uploads/NDAA-Export-Controls-Letter.pdf",
    "sha256": "4ea575fba51e90052e9c02493111d7f82dbdb351340a864b8097f5c094f3d2f7",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -458,7 +459,7 @@
    "status": "found",
    "url": "https://ari.us/wp-content/uploads/2026/12/Letter-Calling-for-Immediate-Passage-of-Export-Control-Bills.pdf",
    "sha256": "ba4e886844abefc37735a4ea9442ffece13741920ec5a52503ba5cffb6b75a02",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -472,8 +473,8 @@
   "2a4be0244cc58a895ae5db2613c4a6d4e98f9bd58819f7f5ebc4ce9daf7f5e6b/requestQuote": {
    "status": "found",
    "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
-   "sha256": "41ff1e01dd2b3c4f0c81d36dded831d07a250047ae2e84a685bf0bb203b29088",
-   "verifiedAt": "2026-12-27",
+   "sha256": "e287f9492b6815a088513da5e9543d299f4e59321d626fe38c2c9117cd569222",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -488,7 +489,7 @@
    "status": "found",
    "url": "https://www.semiconductors.org/wp-content/uploads/2025/04/SIA-Comments-on-AI-Diffusion-IFR_April-15-2025.pdf",
    "sha256": "106e11072edec3734c994f5ed8dc7fd2160f493f57e0a9eeaf3f03fde4b90c3c",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -503,7 +504,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr6875ih/html/BILLS-119hr6875ih.htm",
    "sha256": "f288032e60a4b83b4ce9a2a786fc377fcb0c6b55f1bff609c8563ae07d0d6c0f",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -518,7 +519,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
    "sha256": "730f9237e04d41411303a73fc331c3a4c6adda027e11cc9444d0f2fc602e2232",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -533,7 +534,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr6875ih/html/BILLS-119hr6875ih.htm",
    "sha256": "f288032e60a4b83b4ce9a2a786fc377fcb0c6b55f1bff609c8563ae07d0d6c0f",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -548,7 +549,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr6875ih/html/BILLS-119hr6875ih.htm",
    "sha256": "f288032e60a4b83b4ce9a2a786fc377fcb0c6b55f1bff609c8563ae07d0d6c0f",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -563,7 +564,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
    "sha256": "730f9237e04d41411303a73fc331c3a4c6adda027e11cc9444d0f2fc602e2232",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -578,7 +579,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr6875ih/html/BILLS-119hr6875ih.htm",
    "sha256": "f288032e60a4b83b4ce9a2a786fc377fcb0c6b55f1bff609c8563ae07d0d6c0f",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -593,7 +594,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr6875ih/html/BILLS-119hr6875ih.htm",
    "sha256": "f288032e60a4b83b4ce9a2a786fc377fcb0c6b55f1bff609c8563ae07d0d6c0f",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -608,7 +609,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
    "sha256": "730f9237e04d41411303a73fc331c3a4c6adda027e11cc9444d0f2fc602e2232",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -623,7 +624,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr6875ih/html/BILLS-119hr6875ih.htm",
    "sha256": "f288032e60a4b83b4ce9a2a786fc377fcb0c6b55f1bff609c8563ae07d0d6c0f",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -638,7 +639,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr5885ih/html/BILLS-119hr5885ih.htm",
    "sha256": "7f15a2432c08a58b773e8c373efa77063229331c9a8a6040c0f6ca285581e0bd",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -653,7 +654,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119s2296es/html/BILLS-119s2296es.htm",
    "sha256": "9ac50c23da683d68a70f1db1560e16a61bfdda32cb6a09b24ca364c2b2e9c617",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -668,7 +669,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr5885ih/html/BILLS-119hr5885ih.htm",
    "sha256": "7f15a2432c08a58b773e8c373efa77063229331c9a8a6040c0f6ca285581e0bd",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -683,7 +684,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr3447ih/html/BILLS-119hr3447ih.htm",
    "sha256": "2b38ef755d23d274ab3a1a8a58dad21dee53bc7c0cfc398a7877147f05f63ba7",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -698,7 +699,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
    "sha256": "730f9237e04d41411303a73fc331c3a4c6adda027e11cc9444d0f2fc602e2232",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -713,7 +714,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr3447ih/html/BILLS-119hr3447ih.htm",
    "sha256": "2b38ef755d23d274ab3a1a8a58dad21dee53bc7c0cfc398a7877147f05f63ba7",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -728,7 +729,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr6875ih/html/BILLS-119hr6875ih.htm",
    "sha256": "f288032e60a4b83b4ce9a2a786fc377fcb0c6b55f1bff609c8563ae07d0d6c0f",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -743,7 +744,7 @@
    "status": "found",
    "url": "https://docs.house.gov/meetings/FA/FA00/20260121/118876/BILLS-119-6875-M001199-Amdt-106-U5.pdf",
    "sha256": "6920de712519267fe1989447d7de873eb2d3c07a2e3af1eceb903b5675159c86",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -758,7 +759,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr6875ih/html/BILLS-119hr6875ih.htm",
    "sha256": "f288032e60a4b83b4ce9a2a786fc377fcb0c6b55f1bff609c8563ae07d0d6c0f",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -773,7 +774,7 @@
    "status": "found",
    "url": "https://www.anthropic.com/news/securing-america-s-compute-advantage-anthropic-s-position-on-the-diffusion-rule",
    "sha256": "a58b5f151b1290b71b41e0372c166f35c425f1f805724666c0ffbc9180928e14",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -788,7 +789,7 @@
    "status": "found",
    "url": "https://www.anthropic.com/news/donate-public-first-action",
    "sha256": "5621cb02ca5325e936b18f4780db7313e0760b5f2f90b853f94e5ccc467f3a2e",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -802,8 +803,8 @@
   "a13c7e4fdffc154113c54d0af4bd5e82925dcd2b70631ace99400c1bd1006cea/events[2].quote": {
    "status": "found",
    "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
-   "sha256": "41ff1e01dd2b3c4f0c81d36dded831d07a250047ae2e84a685bf0bb203b29088",
-   "verifiedAt": "2026-12-27",
+   "sha256": "e287f9492b6815a088513da5e9543d299f4e59321d626fe38c2c9117cd569222",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -817,8 +818,8 @@
   "94e558f03b4fb181f6e3c51182bf3ebfff2b50af3d39ebf4d178cd80a1636956/events[0].quote": {
    "status": "found",
    "url": "https://www.itic.org/article/iti-new-export-controls-threaten-to-discourage-the-use-of-u-s-technology/",
-   "sha256": "5f521c3ca6f6b8829dc3776effd4a22781f278addb8f2b94c09fc6791542f15b",
-   "verifiedAt": "2026-12-27",
+   "sha256": "18206cb16b421e9b033b2855ff17bbff1b03f8731228f0dac6262eb5dcf28328",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -832,8 +833,8 @@
   "94e558f03b4fb181f6e3c51182bf3ebfff2b50af3d39ebf4d178cd80a1636956/events[1].quote": {
    "status": "found",
    "url": "https://www.itic.org/article/the-unintended-consequence-of-the-chip-security-act/",
-   "sha256": "e20838e45a4e7f57fb6afbe879eb9e23fde52070931c24541a6b55418a4a25b7",
-   "verifiedAt": "2026-12-27",
+   "sha256": "3ac610ae8eed4af9bac4570a6ff7f21ad1da0fc8ae6f8b22a9208fb35503ee27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -848,7 +849,7 @@
    "status": "found",
    "url": "https://punchbowl.news/wp-content/uploads/NDAA-Export-Controls-Letter.pdf",
    "sha256": "4ea575fba51e90052e9c02493111d7f82dbdb351340a864b8097f5c094f3d2f7",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -863,7 +864,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr6875ih/html/BILLS-119hr6875ih.htm",
    "sha256": "f288032e60a4b83b4ce9a2a786fc377fcb0c6b55f1bff609c8563ae07d0d6c0f",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -878,7 +879,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr6875.xml",
    "sha256": "224b33f1f8d523cdb5b7efbf2c71502bef5fe9e3c2c0696a727cd1ca5b304490",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -893,7 +894,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119s4456is/html/BILLS-119s4456is.htm",
    "sha256": "a575e5a86f0d04dd78fa031065f1ade1da6a82f491646115307f58e2549bd54e",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -908,7 +909,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/CREC-2026-07-13/html/CREC-2026-07-13-pt1-PgS3772.htm",
    "sha256": "abe85dd94d0983ed3abb45b6440a74f84428fdc9050c96e335fe1d66f6ebc557",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -923,7 +924,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11244ih/html/BILLS-119hr11244ih.htm",
    "sha256": "0152092af2ab93d055c1fce7ee96d662d82b9eca40c3ea51597df6ff85ae88fd",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -938,7 +939,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s6088.xml",
    "sha256": "44f0e0720ed731e060c8575c436f5c4352b837257af060ac71ae9b1de899b383",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -953,7 +954,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr6875ih/html/BILLS-119hr6875ih.htm",
    "sha256": "f288032e60a4b83b4ce9a2a786fc377fcb0c6b55f1bff609c8563ae07d0d6c0f",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -968,7 +969,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr6875.xml",
    "sha256": "224b33f1f8d523cdb5b7efbf2c71502bef5fe9e3c2c0696a727cd1ca5b304490",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -983,7 +984,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119s4456is/html/BILLS-119s4456is.htm",
    "sha256": "a575e5a86f0d04dd78fa031065f1ade1da6a82f491646115307f58e2549bd54e",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -998,7 +999,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/CREC-2026-07-13/html/CREC-2026-07-13-pt1-PgS3772.htm",
    "sha256": "abe85dd94d0983ed3abb45b6440a74f84428fdc9050c96e335fe1d66f6ebc557",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1013,7 +1014,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119s4784rs/html/BILLS-119s4784rs.htm",
    "sha256": "fe00539fab78f4329cabba1ec5c3543a3a6bd7d6d2ce0304b738de9cef6b9723",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1028,7 +1029,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11244ih/html/BILLS-119hr11244ih.htm",
    "sha256": "0152092af2ab93d055c1fce7ee96d662d82b9eca40c3ea51597df6ff85ae88fd",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1043,7 +1044,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr11244.xml",
    "sha256": "7e57eb1b5043458fa38753dfd30813b262983d3915a2f74dbf506bf81aee4862",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1058,7 +1059,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s4784.xml",
    "sha256": "3b02ef1d2206f46fc74d38bce2c80b469a444a56b9fe3d4602f780a61ddff386",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1073,7 +1074,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
    "sha256": "730f9237e04d41411303a73fc331c3a4c6adda027e11cc9444d0f2fc602e2232",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1088,7 +1089,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119s2296es/html/BILLS-119s2296es.htm",
    "sha256": "9ac50c23da683d68a70f1db1560e16a61bfdda32cb6a09b24ca364c2b2e9c617",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1103,7 +1104,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr5885ih/html/BILLS-119hr5885ih.htm",
    "sha256": "7f15a2432c08a58b773e8c373efa77063229331c9a8a6040c0f6ca285581e0bd",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1118,7 +1119,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119s3150is/html/BILLS-119s3150is.htm",
    "sha256": "f811c1119069326c8a0245d75a916991348d5bb68ae8c1e2bb1d5a640e24e3f0",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1132,8 +1133,8 @@
   "a0844fda1d5236dc183e67ade3f17f6fde2dfcbdd6f2d96b72efc4d3d390a322/steps[4].excerpt": {
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-15/html/2026-00789.htm",
-   "sha256": "4351d94b03370d22642ab207fb8af0cf77de2a6a346d0c900b8b2f5a5397134f",
-   "verifiedAt": "2026-12-27",
+   "sha256": "a00d3c8c182bccd6634289a06e7968183be32c99d11ac707dee2693211548599",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1148,7 +1149,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119s1705is/html/BILLS-119s1705is.htm",
    "sha256": "f62aca80cde5df5ae7ec6b15b1a9fef51dbf39f3dc28f454a602c1255620219b",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1163,7 +1164,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr3447ih/html/BILLS-119hr3447ih.htm",
    "sha256": "2b38ef755d23d274ab3a1a8a58dad21dee53bc7c0cfc398a7877147f05f63ba7",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1178,7 +1179,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr3447.xml",
    "sha256": "5fa06cfe520f15edfe0ca28e57b95375233e53ddad5dbe932757ecb2b860bcd6",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1193,7 +1194,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11244ih/html/BILLS-119hr11244ih.htm",
    "sha256": "0152092af2ab93d055c1fce7ee96d662d82b9eca40c3ea51597df6ff85ae88fd",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1207,13 +1208,13 @@
   "80691a14305b20afdc5b62ad96b5cc9af0cc783f84d99e194312297257232bbc/steps[4].excerpt": {
    "status": "found",
    "url": "https://clerk.house.gov/Votes/2026366",
-   "sha256": "861fe04f1ce8f1fb62821f0e39e6242ae6c3e7ebe925e57891ecd6bfba1f4736",
-   "verifiedAt": "2026-12-27",
+   "sha256": "f98252a71b20c3a9e32d4b696c3336935f0455357c6a6680797c3a0d10a5f813",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
-     3774,
-     3782
+     3763,
+     3771
     ]
    ],
    "normalization": "normalized",
@@ -1223,7 +1224,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
    "sha256": "730f9237e04d41411303a73fc331c3a4c6adda027e11cc9444d0f2fc602e2232",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1238,7 +1239,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
    "sha256": "730f9237e04d41411303a73fc331c3a4c6adda027e11cc9444d0f2fc602e2232",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1253,7 +1254,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
    "sha256": "730f9237e04d41411303a73fc331c3a4c6adda027e11cc9444d0f2fc602e2232",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1268,7 +1269,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
    "sha256": "730f9237e04d41411303a73fc331c3a4c6adda027e11cc9444d0f2fc602e2232",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1283,7 +1284,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
    "sha256": "730f9237e04d41411303a73fc331c3a4c6adda027e11cc9444d0f2fc602e2232",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1298,7 +1299,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119s2296es/html/BILLS-119s2296es.htm",
    "sha256": "9ac50c23da683d68a70f1db1560e16a61bfdda32cb6a09b24ca364c2b2e9c617",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1313,7 +1314,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119s2296es/html/BILLS-119s2296es.htm",
    "sha256": "9ac50c23da683d68a70f1db1560e16a61bfdda32cb6a09b24ca364c2b2e9c617",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1328,7 +1329,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
    "sha256": "730f9237e04d41411303a73fc331c3a4c6adda027e11cc9444d0f2fc602e2232",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1343,7 +1344,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
    "sha256": "730f9237e04d41411303a73fc331c3a4c6adda027e11cc9444d0f2fc602e2232",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1358,7 +1359,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
    "sha256": "730f9237e04d41411303a73fc331c3a4c6adda027e11cc9444d0f2fc602e2232",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1373,7 +1374,7 @@
    "status": "found",
    "url": "https://www.law.berkeley.edu/wp-content/uploads/2023/11/OpenAI-COLC-2023-0006-8906_attachment_1.pdf",
    "sha256": "483c53540e48a676968fdaf6000210d1f3386a8c7508a1fa7833768e34f1e677",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1388,7 +1389,7 @@
    "status": "found",
    "url": "https://cdn.openai.com/global-affairs/ostp-rfi/ec680b75-d539-4653-b297-8bcf6e5f7686/openai-response-ostp-nsf-rfi-notice-request-for-information-on-the-development-of-an-artificial-intelligence-ai-action-plan.pdf",
    "sha256": "249bd2a2b99aa007d3de3636c2407d817983aa981941ff12510166ec339eadd9",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1403,7 +1404,7 @@
    "status": "found",
    "url": "https://cdn.openai.com/global-affairs/ostp-rfi/ec680b75-d539-4653-b297-8bcf6e5f7686/openai-response-ostp-nsf-rfi-notice-request-for-information-on-the-development-of-an-artificial-intelligence-ai-action-plan.pdf",
    "sha256": "249bd2a2b99aa007d3de3636c2407d817983aa981941ff12510166ec339eadd9",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1418,7 +1419,7 @@
    "status": "found",
    "url": "https://cdn.openai.com/global-affairs/ostp-rfi/ec680b75-d539-4653-b297-8bcf6e5f7686/openai-response-ostp-nsf-rfi-notice-request-for-information-on-the-development-of-an-artificial-intelligence-ai-action-plan.pdf",
    "sha256": "249bd2a2b99aa007d3de3636c2407d817983aa981941ff12510166ec339eadd9",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1432,8 +1433,8 @@
   "1b6927a51227b0b40d6feafd990335f2ce8f85ba011876405e20f4d1b610998b/quote": {
    "status": "found",
    "url": "https://openai.com/index/our-agreement-with-the-department-of-war/",
-   "sha256": "3bfe9f7b555f9905e49592d054e68c2a1eeec140ae41c3592bfd08c83266251c",
-   "verifiedAt": "2026-12-27",
+   "sha256": "56c39978add53f0a660f22341dc2b0883fc86279701771d98cc749068ec22c7d",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1448,7 +1449,7 @@
    "status": "found",
    "url": "https://www.judiciary.senate.gov/imo/media/doc/2023-05-16%20-%20Bio%20&%20Testimony%20-%20Altman.pdf",
    "sha256": "474ee639fd8d5c1bf458578378718cd5f2c59b254a3ed6b5f6be216188def794",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1463,7 +1464,7 @@
    "status": "found",
    "url": "https://cdn.openai.com/pdf/25752ecb-0e5c-47f9-b9e4-c0f4d76f8d3d/a-blueprint-for-a-federal-framework.pdf",
    "sha256": "c059c571315a0b23ac948e6eb8bb76072f53c2c55a9abd0b3d6c67951132f55c",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1477,8 +1478,8 @@
   "58dfa11d055611f9c5f4cad536d66356e7fb128d2a0613a9bb084e27971c5a3e/quote": {
    "status": "found",
    "url": "https://openai.com/index/ai-policy-window/",
-   "sha256": "37bde0d5a39237dddc0738981429c69eaf1f5957db0fb4ab02840361a048032e",
-   "verifiedAt": "2026-12-27",
+   "sha256": "881a5889e139692028dd795e5a56fca514686222fafb1bd33fd293e0e901a1eb",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1493,7 +1494,7 @@
    "status": "found",
    "url": "https://cdn.openai.com/pdf/25752ecb-0e5c-47f9-b9e4-c0f4d76f8d3d/a-blueprint-for-a-federal-framework.pdf",
    "sha256": "c059c571315a0b23ac948e6eb8bb76072f53c2c55a9abd0b3d6c67951132f55c",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1508,7 +1509,7 @@
    "status": "found",
    "url": "https://cdn.openai.com/pdf/openai-letter-to-governor-newsom-20261020.pdf#page=5",
    "sha256": "efa79cf613212c4901629ffa54b6ec79ff90b2fa0c6f20e4a812bd0e148f60b8",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1522,8 +1523,8 @@
   "ca599944826603baace495f2a4d83b820a8182ce715f2d07d3f1ed70319c5a83/quote": {
    "status": "found",
    "url": "https://www.blumenthal.senate.gov/newsroom/press/release/blumenthal-blackburn-announce-openai-endorsement-of-kids-online-safety-act-ahead-of-senate-hearing-on-landmark-social-media-verdicts",
-   "sha256": "b70d339cad149f25b2e3d24fd50f6ffc593aad0c37a68977a32cc4d782768cbd",
-   "verifiedAt": "2026-12-27",
+   "sha256": "106a2df32c02950e5a1fe4b4b3c5996df3af305741f3338aaf8ff5b34c778b73",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1537,8 +1538,8 @@
   "3cd1c92c017c50ee97825c697febf16c2432350879eb3ee148e34c28330e1b51/quote": {
    "status": "found",
    "url": "https://openai.com/index/supporting-california-bill-advance-ai-youth-safety/",
-   "sha256": "fe14698159f6dc1034a5081b696e3332ea9c755b0f97abdb7e360645b09142bc",
-   "verifiedAt": "2026-12-27",
+   "sha256": "c7cb1e97f0c35af2ea96442519224bb0c3436ebb3e2e2db0ae0d9d1708acf956",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1552,8 +1553,8 @@
   "d3ee18c00bbec9369cc8745640f8963375193342a743a5ab72c81a596a66c2de/quote": {
    "status": "found",
    "url": "https://openai.com/index/public-policy-agenda/",
-   "sha256": "ceab04cbda993804dd66a7d78a063d5938877506625af27fe1c6c36471b08660",
-   "verifiedAt": "2026-12-27",
+   "sha256": "07e5400d5e49cf4f89f337f9018a8a7fee5b776a9a3631f0d3839846bfe9b490",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1567,8 +1568,8 @@
   "ff6e7468eb47457f7f75b79244ffb8656dfb5d1627db6b07f50ce8b029420e38/quote": {
    "status": "found",
    "url": "https://www.whitehouse.gov/releases/2026/03/president-trump-secures-historic-commitment-to-keep-electricity-costs-down-amid-data-center-boom/",
-   "sha256": "7c56c9fe53dc63ccf46751dd981cb156d7020c2b1ccf35e44cf667515db9a2cf",
-   "verifiedAt": "2026-12-27",
+   "sha256": "811bc60ad6d98e507f2c17ba2b08df96a9867f1e0f0da2b0d5fd89ccb862d057",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1583,7 +1584,7 @@
    "status": "found",
    "url": "https://cdn.openai.com/pdf/561e7512-253e-424b-9734-ef4098440601/Industrial%20Policy%20for%20the%20Intelligence%20Age.pdf",
    "sha256": "be00a4eb0ac5f8c6c11017366ed16a0ad00d69e6041e5da470be43e8f0a8f3b1",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1597,8 +1598,8 @@
   "00c77e3b835a6d615252d09921dd0bc6a3099829f2a254775dda735c214c83cd/quote": {
    "status": "found",
    "url": "https://openai.com/global-affairs/openai-s-comment-to-the-ntia-on-open-model-weights/",
-   "sha256": "db084d38e6adba344227463c0198fdfdcc50bdefcd6d5b6c4167c2dab685a7ce",
-   "verifiedAt": "2026-12-27",
+   "sha256": "95baed0b161dd4ee8bf2a25cb6f7bfbf861ebd8d0d468d65a6fc9ab07d80f756",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1612,8 +1613,8 @@
   "0c34670761369adf7504e3b8586723c15c81729ab332aa6aa5dcaa0cf2921456/quote": {
    "status": "found",
    "url": "https://openai.com/index/advancing-ai-safety-through-state-and-federal-action/",
-   "sha256": "cc68b34e8c31376fece295dad8d6e71257efe52e6c8b366aafaa31a898a5e93e",
-   "verifiedAt": "2026-12-27",
+   "sha256": "562a497e6c1b4d0fa67a406dad9366ebf488493a4d09680af1be1eb409ca91d7",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1628,7 +1629,7 @@
    "status": "found",
    "url": "https://files.nitrd.gov/90-fr-9088/Anthropic-AI-RFI-2025.pdf",
    "sha256": "83c6b68a58bb91423aaba5737ab97aac185c061cef20cac478e5bd223af5be73",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1643,7 +1644,7 @@
    "status": "found",
    "url": "https://files.nitrd.gov/90-fr-9088/Anthropic-AI-RFI-2025.pdf",
    "sha256": "83c6b68a58bb91423aaba5737ab97aac185c061cef20cac478e5bd223af5be73",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1658,7 +1659,7 @@
    "status": "found",
    "url": "https://files.nitrd.gov/90-fr-9088/Anthropic-AI-RFI-2025.pdf",
    "sha256": "83c6b68a58bb91423aaba5737ab97aac185c061cef20cac478e5bd223af5be73",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1673,7 +1674,7 @@
    "status": "found",
    "url": "https://files.nitrd.gov/90-fr-9088/Anthropic-AI-RFI-2025.pdf",
    "sha256": "83c6b68a58bb91423aaba5737ab97aac185c061cef20cac478e5bd223af5be73",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1688,7 +1689,7 @@
    "status": "found",
    "url": "https://www.anthropic.com/news/statement-department-of-war",
    "sha256": "746fef2a0bc60bf34863f5bd2d988ebedac24bc8fcb1119274de879c27ec3283",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1702,8 +1703,8 @@
   "4b2a4532469c28a2fc6153441a29b143bd12660a7ee4a809d1a785dd4cf1f793/quote": {
    "status": "found",
    "url": "https://www.anthropic.com/news/statement-comments-secretary-war",
-   "sha256": "cb3d8d0cc254b1c2a137a6f0e6e33528ab9c9dc0775d068e96a4b748140c1eb5",
-   "verifiedAt": "2026-12-27",
+   "sha256": "206a208ea1a33c6c982fa5655d9449f79783d38fbba8b540e868a05b37338dac",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1718,7 +1719,7 @@
    "status": "found",
    "url": "https://www.anthropic.com/news/position-open-weights-models",
    "sha256": "6570d3d4ae840e769a9907718bba20e32f39d507cc5997eb936970e5cf8f2b1a",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1733,7 +1734,7 @@
    "status": "found",
    "url": "https://www.anthropic.com/news/position-open-weights-models",
    "sha256": "6570d3d4ae840e769a9907718bba20e32f39d507cc5997eb936970e5cf8f2b1a",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1747,8 +1748,8 @@
   "0932d6fd3eb1dc40f6a8bcc2b629bce297762b6d1a11e67c68f044e3501e1ac9/quote": {
    "status": "found",
    "url": "https://www.anthropic.com/news/anthropic-is-endorsing-sb-53",
-   "sha256": "50fd16203a960e9cf1fa148a668ad4ef64e3ab7152bf044c30b6581dde1da49d",
-   "verifiedAt": "2026-12-27",
+   "sha256": "41245a29b1ebab8200b6e8491d5ae3021bd2c6a8fe5bf30525a7de2499b6e1a9",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1763,7 +1764,7 @@
    "status": "found",
    "url": "https://assets.claude.com/0a58d567024a8b448ff15158ebc3625328dfcc1f.pdf",
    "sha256": "188237ed8efe9c08f5411d941965b0ec14a722c67a1f1d964395da218ca2c751",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1778,7 +1779,7 @@
    "status": "found",
    "url": "https://assets.claude.com/0a58d567024a8b448ff15158ebc3625328dfcc1f.pdf",
    "sha256": "188237ed8efe9c08f5411d941965b0ec14a722c67a1f1d964395da218ca2c751",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1792,8 +1793,8 @@
   "649178dd77fcfbc3aa82a60ba9280133240ba9f774e812ef9fdc4bb49497a8a9/quote": {
    "status": "found",
    "url": "https://www.anthropic.com/policy-on-the-ai-exponential",
-   "sha256": "0e111a2730b7d4ce0536c4aa30ded40c8a1a786adc647e311da434ed33b32720",
-   "verifiedAt": "2026-12-27",
+   "sha256": "871db289223e3a36472fbe55a6501ba0d9490e332089a976b98b0d949ee2c4d9",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1807,8 +1808,8 @@
   "88589e8ce8ada44d923d1b9285b045105e3445e797fccecfa72c631143f8b1e7/quote": {
    "status": "found",
    "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
-   "sha256": "41ff1e01dd2b3c4f0c81d36dded831d07a250047ae2e84a685bf0bb203b29088",
-   "verifiedAt": "2026-12-27",
+   "sha256": "e287f9492b6815a088513da5e9543d299f4e59321d626fe38c2c9117cd569222",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1823,7 +1824,7 @@
    "status": "found",
    "url": "https://www.anthropic.com/news/fable-mythos-access",
    "sha256": "6b75fb70eb0a3479b98110a176820d78f50d5f8086dc03b3ddcc814d3c74d231",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1838,7 +1839,7 @@
    "status": "found",
    "url": "https://www.anthropic.com/news/policy-principles-embedded-evaluators",
    "sha256": "79267c78cc98bb270c7dfd6f8ccdffc71b04fc3398e5fa1f1edfe97df3f12cf2",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1853,7 +1854,7 @@
    "status": "found",
    "url": "https://www.anthropic.com/policy",
    "sha256": "c73ea9d29c03ff63d59dea77254ecb77455ed7dbb051cf41892899b42694af7c",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1868,7 +1869,7 @@
    "status": "found",
    "url": "https://www.anthropic.com/news/covering-electricity-price-increases",
    "sha256": "92ddca704c35359342119d4465ceebbf416052f5056c3f58e7d3cc9cafa0e565",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1883,7 +1884,7 @@
    "status": "found",
    "url": "https://www.anthropic.com/policy",
    "sha256": "c73ea9d29c03ff63d59dea77254ecb77455ed7dbb051cf41892899b42694af7c",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1898,7 +1899,7 @@
    "status": "found",
    "url": "https://www.anthropic.com/news/expanding-partnership-gsa",
    "sha256": "d728533361b03f2201c54c0dcc9b351e577d2b00c463f42bb72ae34836b7cf65",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1912,8 +1913,8 @@
   "ee1bd0a72cafa75e813f97db12f8fc210e3d9e56919e3b2b4397e8d98a0e92a3/quote": {
    "status": "found",
    "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
-   "sha256": "0c03b744f1264460336057a077750f7728c29c04842ec1a37b68858c7704bad9",
-   "verifiedAt": "2026-12-27",
+   "sha256": "071da4d571e5e680c51a5a72d5c0be1fe1acf3949405d2a81635f626e7a517f0",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1927,8 +1928,8 @@
   "ffd3e4b53af53e1a75b783bdda966278941c54f0709d4db239f0b5f38dc3b0c3/quote": {
    "status": "found",
    "url": "https://darioamodei.com/post/we-must-pace-the-frontier",
-   "sha256": "346a14ea12a7eedc79251aac8fdfb131f912fe3000607698ab2ca58cdcff48eb",
-   "verifiedAt": "2026-12-27",
+   "sha256": "d70bd69f733cc4e0614ced80b828ee15500b4d0b4827d4041210f6c6335e3098",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1943,7 +1944,7 @@
    "status": "found",
    "url": "https://www.law.berkeley.edu/wp-content/uploads/2023/11/Google-COLC-2023-0006-9003_attachment_1.pdf",
    "sha256": "5b12c9f45f5ffc0dbbddcfdcff201dd912ab96c2fb51b17863ca51aac88af156",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1958,7 +1959,7 @@
    "status": "found",
    "url": "https://files.nitrd.gov/90-fr-9088/Google-RFI-2025.pdf",
    "sha256": "64f08b2df3851bb1c4c63c44b9f2e29e0e417863ea5c4656e602ae39f29db675",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1973,7 +1974,7 @@
    "status": "found",
    "url": "https://www.gstatic.com/marketing-cms/2f/c2/2f29fd1c44cfa0e7dd69fea9eec2/a-pragmatic-approach-to-ai-governance-in-america.pdf",
    "sha256": "10e4ffadfcf5487cf4b2a75857c3746df5c7f56e74c1a0a79e1f6e1ab9d47d03",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -1988,7 +1989,7 @@
    "status": "found",
    "url": "https://files.nitrd.gov/90-fr-9088/Google-RFI-2025.pdf#page=5",
    "sha256": "64f08b2df3851bb1c4c63c44b9f2e29e0e417863ea5c4656e602ae39f29db675",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2003,7 +2004,7 @@
    "status": "found",
    "url": "https://files.nitrd.gov/90-fr-9088/Google-RFI-2025.pdf",
    "sha256": "64f08b2df3851bb1c4c63c44b9f2e29e0e417863ea5c4656e602ae39f29db675",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2018,7 +2019,7 @@
    "status": "found",
    "url": "https://files.nitrd.gov/90-fr-9088/Google-RFI-2025.pdf",
    "sha256": "64f08b2df3851bb1c4c63c44b9f2e29e0e417863ea5c4656e602ae39f29db675",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2033,7 +2034,7 @@
    "status": "found",
    "url": "https://files.nitrd.gov/90-fr-9088/Google-RFI-2025.pdf",
    "sha256": "64f08b2df3851bb1c4c63c44b9f2e29e0e417863ea5c4656e602ae39f29db675",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2048,7 +2049,7 @@
    "status": "found",
    "url": "https://files.nitrd.gov/90-fr-9088/Google-RFI-2025.pdf",
    "sha256": "64f08b2df3851bb1c4c63c44b9f2e29e0e417863ea5c4656e602ae39f29db675",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2063,7 +2064,7 @@
    "status": "found",
    "url": "https://www.gstatic.com/marketing-cms/2f/c2/2f29fd1c44cfa0e7dd69fea9eec2/a-pragmatic-approach-to-ai-governance-in-america.pdf#page=11",
    "sha256": "10e4ffadfcf5487cf4b2a75857c3746df5c7f56e74c1a0a79e1f6e1ab9d47d03",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2078,7 +2079,7 @@
    "status": "found",
    "url": "https://www.gstatic.com/marketing-cms/2f/c2/2f29fd1c44cfa0e7dd69fea9eec2/a-pragmatic-approach-to-ai-governance-in-america.pdf",
    "sha256": "10e4ffadfcf5487cf4b2a75857c3746df5c7f56e74c1a0a79e1f6e1ab9d47d03",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2092,8 +2093,8 @@
   "3129562b81f84606a83135069c92d4372d2c21e287f90ce4a52e60426c1bc2f0/quote": {
    "status": "found",
    "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/affordability-pledge-responsible-energy-growth/",
-   "sha256": "3256418733793a8fa9686498c7af42278edf8dacb5547e13f0c0005920ed0ab2",
-   "verifiedAt": "2026-12-27",
+   "sha256": "1551e12115e120f4960dd2dc907401f496a56cd2b3d491bcf7d7427e127df58b",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2107,8 +2108,8 @@
   "28ec7aa5c2f3a506f61d3da86537f608a9a93bc705861722abdbefbd584210f6/quote": {
    "status": "found",
    "url": "https://about.fb.com/news/2024/07/open-source-ai-is-the-path-forward/",
-   "sha256": "329d33001b4264dce29650cb8b9ff7ef9253aac396b68281210363b76a85c65a",
-   "verifiedAt": "2026-12-27",
+   "sha256": "85a1a7fde2ba03ac4e71c317f5fa5488fb1e4425420a7a4d88bae95e91913130",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2123,7 +2124,7 @@
    "status": "found",
    "url": "https://files.nitrd.gov/90-fr-9088/Meta-AI-RFI-2025.pdf",
    "sha256": "750b014b7bc2a1de7c3dcfbccff93cde6e6b702391058d2eb76d111a7346e400",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2138,7 +2139,7 @@
    "status": "found",
    "url": "https://business.cch.com/ipld/Metacomments20231030.pdf",
    "sha256": "8d0570c9c3f850b10b44a1fe807058771d312551df3de47ae9c202bfb898cb87",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2153,7 +2154,7 @@
    "status": "found",
    "url": "https://files.nitrd.gov/90-fr-9088/Meta-AI-RFI-2025.pdf",
    "sha256": "750b014b7bc2a1de7c3dcfbccff93cde6e6b702391058d2eb76d111a7346e400",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2168,7 +2169,7 @@
    "status": "found",
    "url": "https://files.nitrd.gov/90-fr-9088/Meta-AI-RFI-2025.pdf",
    "sha256": "750b014b7bc2a1de7c3dcfbccff93cde6e6b702391058d2eb76d111a7346e400",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2183,7 +2184,7 @@
    "status": "found",
    "url": "https://files.nitrd.gov/90-fr-9088/Meta-AI-RFI-2025.pdf",
    "sha256": "750b014b7bc2a1de7c3dcfbccff93cde6e6b702391058d2eb76d111a7346e400",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2197,8 +2198,8 @@
   "d6e6522c6ec0d9e5396184e3bd771f7e9c6b670a1e7b001f70c2e4649ba26a64/quote": {
    "status": "found",
    "url": "https://www.whitehouse.gov/releases/2026/03/president-trump-secures-historic-commitment-to-keep-electricity-costs-down-amid-data-center-boom/",
-   "sha256": "7c56c9fe53dc63ccf46751dd981cb156d7020c2b1ccf35e44cf667515db9a2cf",
-   "verifiedAt": "2026-12-27",
+   "sha256": "811bc60ad6d98e507f2c17ba2b08df96a9867f1e0f0da2b0d5fd89ccb862d057",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2213,7 +2214,7 @@
    "status": "found",
    "url": "https://www.microsoft.com/en-us/corporate-responsibility/wp-content/uploads/2026/07/open-weight-models-letter_V6.pdf",
    "sha256": "12a888ac312e6c48840b404636d4d74ea6ea69376aef3eb0769989d02ddaf9c4",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2228,7 +2229,7 @@
    "status": "found",
    "url": "https://blogs.microsoft.com/on-the-issues/2023/05/25/how-do-we-best-govern-ai/",
    "sha256": "2dadbdf57982b895d68086601b6bacda5fc2f8b8232a0543ae0dfdbcbe73e978",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2243,7 +2244,7 @@
    "status": "found",
    "url": "https://files.nitrd.gov/90-fr-9088/Microsoft-AI-RFI-2025.pdf",
    "sha256": "d8a7a606c66693e61732e9876dab33b960df2dc666574cc9169cdb0b283e612f",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2258,7 +2259,7 @@
    "status": "found",
    "url": "https://files.nitrd.gov/90-fr-9088/Microsoft-AI-RFI-2025.pdf#page=8",
    "sha256": "d8a7a606c66693e61732e9876dab33b960df2dc666574cc9169cdb0b283e612f",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2273,7 +2274,7 @@
    "status": "found",
    "url": "https://files.nitrd.gov/90-fr-9088/Microsoft-AI-RFI-2025.pdf",
    "sha256": "d8a7a606c66693e61732e9876dab33b960df2dc666574cc9169cdb0b283e612f",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2291,8 +2292,8 @@
   "eb301259672fbc3ea647a5e077c3eb67ce966dbcb925ecfd3565a3c9195924e1/quote": {
    "status": "found",
    "url": "https://www.microsoft.com/en-us/corporate-responsibility/topics/open-weight/",
-   "sha256": "af5f17ba3b846ff3f4ecf3b6123f027253e559a0ba7f501083413bf3fc4eb8f3",
-   "verifiedAt": "2026-12-27",
+   "sha256": "c71fc81e37a504ebba1a62935afdd45193dd07afb6cb6cc9d663e9c1130d352d",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2306,8 +2307,8 @@
   "40ed770138ceca564b85eddbbe16df25a305c17008178e805531fd3a799ee836/quote": {
    "status": "found",
    "url": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/",
-   "sha256": "df269ac23a0eab21c0f745d6edc5b3d8aa03dc5e7c276d3fbbe303e1a9f474f0",
-   "verifiedAt": "2026-12-27",
+   "sha256": "05585e923ca1417e67387564b10e6a261179fa0a596702bd9011138bc716c20c",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2321,8 +2322,8 @@
   "8d56c5f2750fa972cf2ee6963765cca8fa290947564ae5cd0b4779c2f3fb0d20/quote": {
    "status": "found",
    "url": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/",
-   "sha256": "df269ac23a0eab21c0f745d6edc5b3d8aa03dc5e7c276d3fbbe303e1a9f474f0",
-   "verifiedAt": "2026-12-27",
+   "sha256": "05585e923ca1417e67387564b10e6a261179fa0a596702bd9011138bc716c20c",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2336,8 +2337,8 @@
   "449493a70268012de9e3a99b84e0a67c4326ac20245b78025648ccd105c87b16/quote": {
    "status": "found",
    "url": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/",
-   "sha256": "df269ac23a0eab21c0f745d6edc5b3d8aa03dc5e7c276d3fbbe303e1a9f474f0",
-   "verifiedAt": "2026-12-27",
+   "sha256": "05585e923ca1417e67387564b10e6a261179fa0a596702bd9011138bc716c20c",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2351,8 +2352,8 @@
   "ce0c3d27166f63259bbe810d4dcc7f43a86ca12771b5f830239ecc256e9242f4/quote": {
    "status": "found",
    "url": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/",
-   "sha256": "df269ac23a0eab21c0f745d6edc5b3d8aa03dc5e7c276d3fbbe303e1a9f474f0",
-   "verifiedAt": "2026-12-27",
+   "sha256": "05585e923ca1417e67387564b10e6a261179fa0a596702bd9011138bc716c20c",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2367,7 +2368,7 @@
    "status": "found",
    "url": "https://blogs.microsoft.com/on-the-issues/2026/01/13/community-first-ai-infrastructure/",
    "sha256": "5cba8ab5d34ca9c114a4056eb3dfd5d5e57e1f06084cdaaf45b7fdfc035971dc",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2382,7 +2383,7 @@
    "status": "found",
    "url": "https://blogs.microsoft.com/on-the-issues/2026/01/13/community-first-ai-infrastructure/",
    "sha256": "5cba8ab5d34ca9c114a4056eb3dfd5d5e57e1f06084cdaaf45b7fdfc035971dc",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2397,7 +2398,7 @@
    "status": "found",
    "url": "https://blogs.microsoft.com/on-the-issues/2026/05/05/advancing-ai-evaluation-with-the-center-for-ai-standards-us-and-innovation-and-the-ai-security-institute-uk/",
    "sha256": "eef64582a5eb45415e2cdb3940e6b90c153cf6f4fc0ac460e8b71baab682bc30",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2411,8 +2412,8 @@
   "5e3e44330970fe0cdc2ef92057e77d186108616f011d4e6373f45cd65665814a/quote": {
    "status": "found",
    "url": "https://www.whitehouse.gov/releases/2026/03/president-trump-secures-historic-commitment-to-keep-electricity-costs-down-amid-data-center-boom/",
-   "sha256": "7c56c9fe53dc63ccf46751dd981cb156d7020c2b1ccf35e44cf667515db9a2cf",
-   "verifiedAt": "2026-12-27",
+   "sha256": "811bc60ad6d98e507f2c17ba2b08df96a9867f1e0f0da2b0d5fd89ccb862d057",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2427,7 +2428,7 @@
    "status": "found",
    "url": "https://files.nitrd.gov/90-fr-9088/Amazon-AI-RFI-2025.pdf",
    "sha256": "cc2dada649f364dfe8f8e6fa12b13da8fbd7aea7fa23bb06cec44a20089812c5",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2442,7 +2443,7 @@
    "status": "found",
    "url": "https://files.nitrd.gov/90-fr-9088/Amazon-AI-RFI-2025.pdf",
    "sha256": "cc2dada649f364dfe8f8e6fa12b13da8fbd7aea7fa23bb06cec44a20089812c5",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2457,7 +2458,7 @@
    "status": "found",
    "url": "https://files.nitrd.gov/90-fr-9088/Amazon-AI-RFI-2025.pdf",
    "sha256": "cc2dada649f364dfe8f8e6fa12b13da8fbd7aea7fa23bb06cec44a20089812c5",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2472,7 +2473,7 @@
    "status": "found",
    "url": "https://www.aboutamazon.com/about-us/our-positions",
    "sha256": "d0eb0b7094a215142789efd2b7cbf3dc6b7c0b4f7df135afd0526883a26d4f62",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2487,7 +2488,7 @@
    "status": "found",
    "url": "https://www.aboutamazon.com/about-us/our-positions",
    "sha256": "d0eb0b7094a215142789efd2b7cbf3dc6b7c0b4f7df135afd0526883a26d4f62",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2501,8 +2502,8 @@
   "cd595891a2f9dff982bca2dada0738f0c506e26e35c65b9d33df75dccfb0ea10/quote": {
    "status": "found",
    "url": "https://aws.amazon.com/ai/responsible-ai/policy/",
-   "sha256": "41cdcfe2dfcb5b8b45c0f79b59e83999422b5416a16691cfb17a00236c8e5f87",
-   "verifiedAt": "2026-12-27",
+   "sha256": "68956fe25e782b0338fa98cecbcded11081700f5c871363e384cc48c977c5aa6",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2516,8 +2517,8 @@
   "484bca6553af00e8a7f2cddd9184bcd026602675d4b510a9f5ea933984e64cbe/quote": {
    "status": "found",
    "url": "https://www.whitehouse.gov/releases/2026/03/president-trump-secures-historic-commitment-to-keep-electricity-costs-down-amid-data-center-boom/",
-   "sha256": "7c56c9fe53dc63ccf46751dd981cb156d7020c2b1ccf35e44cf667515db9a2cf",
-   "verifiedAt": "2026-12-27",
+   "sha256": "811bc60ad6d98e507f2c17ba2b08df96a9867f1e0f0da2b0d5fd89ccb862d057",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2532,7 +2533,7 @@
    "status": "found",
    "url": "https://www.aboutamazon.com/news/policy-news-views/amazon-welcomes-the-white-houses-ai-action-plan",
    "sha256": "d625a3b2830a50ae6d5992536868155c6a4558c2de6cc6df419535bec071f9fc",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2547,7 +2548,7 @@
    "status": "found",
    "url": "https://www.microsoft.com/en-us/corporate-responsibility/wp-content/uploads/2026/07/open-weight-models-letter_V6.pdf",
    "sha256": "12a888ac312e6c48840b404636d4d74ea6ea69376aef3eb0769989d02ddaf9c4",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2562,7 +2563,7 @@
    "status": "found",
    "url": "https://images.nvidia.com/pdf/Open-Weights-and-American-AI-Leadership.pdf",
    "sha256": "12a888ac312e6c48840b404636d4d74ea6ea69376aef3eb0769989d02ddaf9c4",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2577,7 +2578,7 @@
    "status": "found",
    "url": "https://blogs.nvidia.com/blog/ai-future-open-and-proprietary/",
    "sha256": "8737ebbe7400915ad47f7a9f5724c047df84bdce8c1c9dedfd550dec3306c60f",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2601,13 +2602,14 @@
     ]
    ],
    "normalization": "normalized",
-   "startPage": 1
+   "startPage": 1,
+   "availability": "unreachable"
   },
   "583f40396a6eda392e7b0baf697900d0c574add70f607839560bd35574c07ec7/quote": {
    "status": "found",
    "url": "https://www.apple.com/legal/ai-regulations/training-data/",
    "sha256": "24bff2354e443ad67ee87daa12b3609202eace4d01591df7fea2a658ff733971",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2622,7 +2624,7 @@
    "status": "found",
    "url": "https://files.nitrd.gov/90-fr-9088/Palantir-AI-RFI-2025.pdf",
    "sha256": "d2b95e1538c6687cdb8001889eeab5554cfc59d1708ba3e156f34aa4028b1958",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2637,7 +2639,7 @@
    "status": "found",
    "url": "https://files.nitrd.gov/90-fr-9088/Palantir-AI-RFI-2025.pdf",
    "sha256": "d2b95e1538c6687cdb8001889eeab5554cfc59d1708ba3e156f34aa4028b1958",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2652,7 +2654,7 @@
    "status": "found",
    "url": "https://www.microsoft.com/en-us/corporate-responsibility/wp-content/uploads/2026/07/open-weight-models-letter_V6.pdf",
    "sha256": "12a888ac312e6c48840b404636d4d74ea6ea69376aef3eb0769989d02ddaf9c4",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2667,7 +2669,7 @@
    "status": "found",
    "url": "https://files.nitrd.gov/90-fr-9088/Ryan-Hagemann-IBM-AI-RFI-2025.pdf",
    "sha256": "b06c27b7d5a9ac0df73877b79f41fcdb3ec42019f1a5e47b91aa49049e223578",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2682,7 +2684,7 @@
    "status": "found",
    "url": "https://files.nitrd.gov/90-fr-9088/Ryan-Hagemann-IBM-AI-RFI-2025.pdf",
    "sha256": "b06c27b7d5a9ac0df73877b79f41fcdb3ec42019f1a5e47b91aa49049e223578",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2697,7 +2699,7 @@
    "status": "found",
    "url": "https://files.nitrd.gov/90-fr-9088/Ryan-Hagemann-IBM-AI-RFI-2025.pdf",
    "sha256": "b06c27b7d5a9ac0df73877b79f41fcdb3ec42019f1a5e47b91aa49049e223578",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2712,7 +2714,7 @@
    "status": "found",
    "url": "https://www.judiciary.senate.gov/imo/media/doc/2023-05-16%20-%20Testimony%20-%20Montgomery.pdf",
    "sha256": "956dbb7fda1f505342eb42a0c965d195735c985f98f7833887ea051654b16528",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2726,8 +2728,8 @@
   "2b98e72a13fcc67c3b11c96e23f69d496bfc157c475dd34aa87eb0e5519a4453/quote": {
    "status": "found",
    "url": "https://www.ibm.com/policy/blog/ai-precision-regulation",
-   "sha256": "ab2d104a7d0a4038a94b957eb74acc02118518d8c461b3fa8e47b293e004b342",
-   "verifiedAt": "2026-12-27",
+   "sha256": "0729b1df90cc1289c3d460aeb591a935f4533cc57d6a2a4a689a0486e78092bd",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2742,7 +2744,7 @@
    "status": "found",
    "url": "https://www.microsoft.com/en-us/corporate-responsibility/wp-content/uploads/2026/07/open-weight-models-letter_V6.pdf",
    "sha256": "12a888ac312e6c48840b404636d4d74ea6ea69376aef3eb0769989d02ddaf9c4",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2756,8 +2758,8 @@
   "f7d38275e68ac8e0858469a0215852dae8170d968ad06672ade9093870a15d74/quote": {
    "status": "found",
    "url": "https://www.whitehouse.gov/releases/2026/03/president-trump-secures-historic-commitment-to-keep-electricity-costs-down-amid-data-center-boom/",
-   "sha256": "7c56c9fe53dc63ccf46751dd981cb156d7020c2b1ccf35e44cf667515db9a2cf",
-   "verifiedAt": "2026-12-27",
+   "sha256": "811bc60ad6d98e507f2c17ba2b08df96a9867f1e0f0da2b0d5fd89ccb862d057",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2772,7 +2774,7 @@
    "status": "found",
    "url": "https://files.nitrd.gov/90-fr-9088/AHCapitalManagement-AI-RFI-2025.pdf",
    "sha256": "bdaafc64e1b6dca7a92faf810cf32008f718b9e1e01f6ee127e5a24efb12ac52",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2787,7 +2789,7 @@
    "status": "found",
    "url": "https://files.nitrd.gov/90-fr-9088/AHCapitalManagement-AI-RFI-2025.pdf",
    "sha256": "bdaafc64e1b6dca7a92faf810cf32008f718b9e1e01f6ee127e5a24efb12ac52",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2802,7 +2804,7 @@
    "status": "found",
    "url": "https://files.nitrd.gov/90-fr-9088/AHCapitalManagement-AI-RFI-2025.pdf",
    "sha256": "bdaafc64e1b6dca7a92faf810cf32008f718b9e1e01f6ee127e5a24efb12ac52",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2817,7 +2819,7 @@
    "status": "found",
    "url": "https://a16z.com/ai-will-save-the-world/",
    "sha256": "24b53ae1fa1a77a181eb1eb910fdf5a58acb667ed66676ba2152b6a352170f11",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2832,7 +2834,7 @@
    "status": "found",
    "url": "https://www.microsoft.com/en-us/corporate-responsibility/wp-content/uploads/2026/07/open-weight-models-letter_V6.pdf",
    "sha256": "12a888ac312e6c48840b404636d4d74ea6ea69376aef3eb0769989d02ddaf9c4",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2847,7 +2849,7 @@
    "status": "found",
    "url": "https://www.microsoft.com/en-us/corporate-responsibility/wp-content/uploads/2026/07/open-weight-models-letter_V6.pdf",
    "sha256": "12a888ac312e6c48840b404636d4d74ea6ea69376aef3eb0769989d02ddaf9c4",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2862,7 +2864,7 @@
    "status": "found",
    "url": "https://www.microsoft.com/en-us/corporate-responsibility/wp-content/uploads/2026/07/open-weight-models-letter_V6.pdf",
    "sha256": "12a888ac312e6c48840b404636d4d74ea6ea69376aef3eb0769989d02ddaf9c4",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2877,7 +2879,7 @@
    "status": "found",
    "url": "https://files.nitrd.gov/90-fr-9088/Microsoft-AI-RFI-2025.pdf",
    "sha256": "d8a7a606c66693e61732e9876dab33b960df2dc666574cc9169cdb0b283e612f",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2892,7 +2894,7 @@
    "status": "found",
    "url": "https://files.nitrd.gov/90-fr-9088/Meta-AI-RFI-2025.pdf",
    "sha256": "750b014b7bc2a1de7c3dcfbccff93cde6e6b702391058d2eb76d111a7346e400",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2907,7 +2909,7 @@
    "status": "found",
    "url": "https://cdn.openai.com/global-affairs/ostp-rfi/ec680b75-d539-4653-b297-8bcf6e5f7686/openai-response-ostp-nsf-rfi-notice-request-for-information-on-the-development-of-an-artificial-intelligence-ai-action-plan.pdf",
    "sha256": "249bd2a2b99aa007d3de3636c2407d817983aa981941ff12510166ec339eadd9",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2922,7 +2924,7 @@
    "status": "found",
    "url": "https://files.nitrd.gov/90-fr-9088/Anthropic-AI-RFI-2025.pdf",
    "sha256": "83c6b68a58bb91423aaba5737ab97aac185c061cef20cac478e5bd223af5be73",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2937,7 +2939,7 @@
    "status": "found",
    "url": "https://cdn.openai.com/global-affairs/ostp-rfi/ec680b75-d539-4653-b297-8bcf6e5f7686/openai-response-ostp-nsf-rfi-notice-request-for-information-on-the-development-of-an-artificial-intelligence-ai-action-plan.pdf",
    "sha256": "249bd2a2b99aa007d3de3636c2407d817983aa981941ff12510166ec339eadd9",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2952,7 +2954,7 @@
    "status": "found",
    "url": "https://files.nitrd.gov/90-fr-9088/Microsoft-AI-RFI-2025.pdf",
    "sha256": "d8a7a606c66693e61732e9876dab33b960df2dc666574cc9169cdb0b283e612f",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2967,7 +2969,7 @@
    "status": "found",
    "url": "https://cdn.openai.com/pdf/20261217-letter-to-cjs-approps-re-caissi.pdf",
    "sha256": "4364012fecfe8c2ebee0e6e62090c3a2a4229f39f88d65bcb0370058ed51cb5e",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2982,7 +2984,7 @@
    "status": "found",
    "url": "https://files.nitrd.gov/90-fr-9088/AHCapitalManagement-AI-RFI-2025.pdf",
    "sha256": "bdaafc64e1b6dca7a92faf810cf32008f718b9e1e01f6ee127e5a24efb12ac52",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -2997,7 +2999,7 @@
    "status": "found",
    "url": "https://files.nitrd.gov/90-fr-9088/Anthropic-AI-RFI-2025.pdf",
    "sha256": "83c6b68a58bb91423aaba5737ab97aac185c061cef20cac478e5bd223af5be73",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3012,7 +3014,7 @@
    "status": "found",
    "url": "https://www.law.berkeley.edu/wp-content/uploads/2023/11/OpenAI-COLC-2023-0006-8906_attachment_1.pdf",
    "sha256": "483c53540e48a676968fdaf6000210d1f3386a8c7508a1fa7833768e34f1e677",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3027,7 +3029,7 @@
    "status": "found",
    "url": "https://files.nitrd.gov/90-fr-9088/Meta-AI-RFI-2025.pdf",
    "sha256": "750b014b7bc2a1de7c3dcfbccff93cde6e6b702391058d2eb76d111a7346e400",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3042,7 +3044,7 @@
    "status": "found",
    "url": "https://www.whitehouse.gov/wp-content/uploads/2025/07/Americas-AI-Action-Plan.pdf",
    "sha256": "91d56ab3ddefe43f395bde31e1c3923fb37f47091275aaf2a0d7da500ff547f4",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3057,7 +3059,7 @@
    "status": "found",
    "url": "https://files.nitrd.gov/90-fr-9088/Anthropic-AI-RFI-2025.pdf",
    "sha256": "83c6b68a58bb91423aaba5737ab97aac185c061cef20cac478e5bd223af5be73",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3072,7 +3074,7 @@
    "status": "found",
    "url": "https://www.whitehouse.gov/wp-content/uploads/2025/07/Americas-AI-Action-Plan.pdf",
    "sha256": "91d56ab3ddefe43f395bde31e1c3923fb37f47091275aaf2a0d7da500ff547f4",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3087,7 +3089,7 @@
    "status": "found",
    "url": "https://files.nitrd.gov/90-fr-9088/Google-RFI-2025.pdf",
    "sha256": "64f08b2df3851bb1c4c63c44b9f2e29e0e417863ea5c4656e602ae39f29db675",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3102,7 +3104,7 @@
    "status": "found",
    "url": "https://www.whitehouse.gov/wp-content/uploads/2025/07/Americas-AI-Action-Plan.pdf",
    "sha256": "91d56ab3ddefe43f395bde31e1c3923fb37f47091275aaf2a0d7da500ff547f4",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3117,7 +3119,7 @@
    "status": "found",
    "url": "https://www.whitehouse.gov/releases/2026/03/ratepayer-protection-pledge/",
    "sha256": "d08e1905b2ef123c3a0aa093c7b9d7ffc1d2436d0eece188bdb0a23c48c598c5",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3131,8 +3133,8 @@
   "3e3a6f081cf808e81771dbffdce1ed7315d2dd5b3d8c895888a9758b1f488915/right.text": {
    "status": "found",
    "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/affordability-pledge-responsible-energy-growth/",
-   "sha256": "3256418733793a8fa9686498c7af42278edf8dacb5547e13f0c0005920ed0ab2",
-   "verifiedAt": "2026-12-27",
+   "sha256": "1551e12115e120f4960dd2dc907401f496a56cd2b3d491bcf7d7427e127df58b",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3147,7 +3149,7 @@
    "status": "found",
    "url": "https://www.judiciary.senate.gov/imo/media/doc/2023-05-16%20-%20Bio%20&%20Testimony%20-%20Altman.pdf",
    "sha256": "474ee639fd8d5c1bf458578378718cd5f2c59b254a3ed6b5f6be216188def794",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3162,7 +3164,7 @@
    "status": "found",
    "url": "https://cdn.openai.com/pdf/25752ecb-0e5c-47f9-b9e4-c0f4d76f8d3d/a-blueprint-for-a-federal-framework.pdf",
    "sha256": "c059c571315a0b23ac948e6eb8bb76072f53c2c55a9abd0b3d6c67951132f55c",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3177,7 +3179,7 @@
    "status": "found",
    "url": "https://blogs.microsoft.com/on-the-issues/2023/05/25/how-do-we-best-govern-ai/",
    "sha256": "2dadbdf57982b895d68086601b6bacda5fc2f8b8232a0543ae0dfdbcbe73e978",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3191,8 +3193,8 @@
   "62cff1494dda265a446bcdb93d5abb009cfdec78637ff6dc5407ed9eb40bafce/right.text": {
    "status": "found",
    "url": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/",
-   "sha256": "df269ac23a0eab21c0f745d6edc5b3d8aa03dc5e7c276d3fbbe303e1a9f474f0",
-   "verifiedAt": "2026-12-27",
+   "sha256": "05585e923ca1417e67387564b10e6a261179fa0a596702bd9011138bc716c20c",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3207,7 +3209,7 @@
    "status": "found",
    "url": "https://www.judiciary.senate.gov/imo/media/doc/2023-05-16%20-%20Bio%20&%20Testimony%20-%20Altman.pdf",
    "sha256": "474ee639fd8d5c1bf458578378718cd5f2c59b254a3ed6b5f6be216188def794",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3222,7 +3224,7 @@
    "status": "found",
    "url": "https://cdn.openai.com/pdf/25752ecb-0e5c-47f9-b9e4-c0f4d76f8d3d/a-blueprint-for-a-federal-framework.pdf",
    "sha256": "c059c571315a0b23ac948e6eb8bb76072f53c2c55a9abd0b3d6c67951132f55c",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3237,7 +3239,7 @@
    "status": "found",
    "url": "https://blogs.microsoft.com/on-the-issues/2023/05/25/how-do-we-best-govern-ai/",
    "sha256": "2dadbdf57982b895d68086601b6bacda5fc2f8b8232a0543ae0dfdbcbe73e978",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3251,8 +3253,8 @@
   "7bec9ecc1fa581764366767d88fc0c6d2ece54e285f7dcfa8c7ac1864e8e646f/events[1].quote": {
    "status": "found",
    "url": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/",
-   "sha256": "df269ac23a0eab21c0f745d6edc5b3d8aa03dc5e7c276d3fbbe303e1a9f474f0",
-   "verifiedAt": "2026-12-27",
+   "sha256": "05585e923ca1417e67387564b10e6a261179fa0a596702bd9011138bc716c20c",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3266,8 +3268,8 @@
   "c108488e80189e14826d892119947048ab8c481066590e61e16c6b914f184c01/events[0].quote": {
    "status": "found",
    "url": "https://about.fb.com/news/2024/07/open-source-ai-is-the-path-forward/",
-   "sha256": "329d33001b4264dce29650cb8b9ff7ef9253aac396b68281210363b76a85c65a",
-   "verifiedAt": "2026-12-27",
+   "sha256": "85a1a7fde2ba03ac4e71c317f5fa5488fb1e4425420a7a4d88bae95e91913130",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3282,7 +3284,7 @@
    "status": "found",
    "url": "https://files.nitrd.gov/90-fr-9088/Meta-AI-RFI-2025.pdf",
    "sha256": "750b014b7bc2a1de7c3dcfbccff93cde6e6b702391058d2eb76d111a7346e400",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3297,7 +3299,7 @@
    "status": "found",
    "url": "https://www.microsoft.com/en-us/corporate-responsibility/wp-content/uploads/2026/07/open-weight-models-letter_V6.pdf",
    "sha256": "12a888ac312e6c48840b404636d4d74ea6ea69376aef3eb0769989d02ddaf9c4",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3312,7 +3314,7 @@
    "status": "found",
    "url": "https://www.anthropic.com/news/statement-department-of-war",
    "sha256": "746fef2a0bc60bf34863f5bd2d988ebedac24bc8fcb1119274de879c27ec3283",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3327,7 +3329,7 @@
    "status": "found",
    "url": "https://www.anthropic.com/news/where-stand-department-war",
    "sha256": "bc4d46ece3002adb3e1c13612eb7ad56ef5bad8739d7bd8e574ea2f400e4e52b",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3342,7 +3344,7 @@
    "status": "found",
    "url": "https://storage.courtlistener.com/recap/gov.uscourts.cand.465515/gov.uscourts.cand.465515.251.0.pdf",
    "sha256": "ef279cc7d31143c530b3599c2516c180dbc1679c824757da7fea618e5dc5cde6",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3357,7 +3359,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/USCOURTS-caDC-26-01162/pdf/USCOURTS-caDC-26-01162-0.pdf",
    "sha256": "bd2fd87f7fa9950eb7b992076d17a9f537e585e87da99998dc0bb4102d09b794",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3371,8 +3373,8 @@
   "eaa6ebd2d7d8cadb506bd1ebedc97d3b6949a5b8c0b0d6893f53c4ae6206f359/events[0].quote": {
    "status": "found",
    "url": "https://openai.com/index/our-agreement-with-the-department-of-war/",
-   "sha256": "3bfe9f7b555f9905e49592d054e68c2a1eeec140ae41c3592bfd08c83266251c",
-   "verifiedAt": "2026-12-27",
+   "sha256": "56c39978add53f0a660f22341dc2b0883fc86279701771d98cc749068ec22c7d",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3387,7 +3389,7 @@
    "status": "found",
    "url": "https://files.nitrd.gov/90-fr-9088/Anthropic-AI-RFI-2025.pdf",
    "sha256": "83c6b68a58bb91423aaba5737ab97aac185c061cef20cac478e5bd223af5be73",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3402,7 +3404,7 @@
    "status": "found",
    "url": "https://www.anthropic.com/news/policy-principles-embedded-evaluators",
    "sha256": "79267c78cc98bb270c7dfd6f8ccdffc71b04fc3398e5fa1f1edfe97df3f12cf2",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3417,7 +3419,7 @@
    "status": "found",
    "url": "https://www.judiciary.senate.gov/imo/media/doc/2023-05-16%20-%20Bio%20&%20Testimony%20-%20Altman.pdf",
    "sha256": "474ee639fd8d5c1bf458578378718cd5f2c59b254a3ed6b5f6be216188def794",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3431,8 +3433,8 @@
   "ebc05e20478804b768fd60b680ad357dd38c58047abc8e6a60909c211c4defb5/events[1].quote": {
    "status": "found",
    "url": "https://openai.com/index/ai-policy-window/",
-   "sha256": "37bde0d5a39237dddc0738981429c69eaf1f5957db0fb4ab02840361a048032e",
-   "verifiedAt": "2026-12-27",
+   "sha256": "881a5889e139692028dd795e5a56fca514686222fafb1bd33fd293e0e901a1eb",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3446,8 +3448,8 @@
   "76125b1f7b2818fce83abe8a4c833a491337a622de1616330080922c100fbe0b/events[0].quote": {
    "status": "found",
    "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
-   "sha256": "41ff1e01dd2b3c4f0c81d36dded831d07a250047ae2e84a685bf0bb203b29088",
-   "verifiedAt": "2026-12-27",
+   "sha256": "e287f9492b6815a088513da5e9543d299f4e59321d626fe38c2c9117cd569222",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3461,8 +3463,8 @@
   "5d7ec00045f7520e74efadbe9327265c8595a444c6d98c4cd3fba8a848eaa90c/quote": {
    "status": "found",
    "url": "https://ari.us/our-priorities/",
-   "sha256": "5c8c7d72ff99b8b81345e6b89e1d4fcf13609459c6d4379870616204d9c6bb6f",
-   "verifiedAt": "2026-12-27",
+   "sha256": "d1e6f4b8018a1145cd7311c2747ea13c1b96c8470c59ce08dd7898a4ebe85c17",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3476,8 +3478,8 @@
   "592a5af13797ae46672452673fcaac275b3c81ed71b492dd9b5112d7e65b024d/quote": {
    "status": "found",
    "url": "https://ari.us/our-priorities/",
-   "sha256": "5c8c7d72ff99b8b81345e6b89e1d4fcf13609459c6d4379870616204d9c6bb6f",
-   "verifiedAt": "2026-12-27",
+   "sha256": "d1e6f4b8018a1145cd7311c2747ea13c1b96c8470c59ce08dd7898a4ebe85c17",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3491,8 +3493,8 @@
   "bae3130987fa358ff58409f28e4ee7e71ee07dca926da6f17236e16ee1c9fef0/quote": {
    "status": "found",
    "url": "https://ari.us/our-priorities/",
-   "sha256": "5c8c7d72ff99b8b81345e6b89e1d4fcf13609459c6d4379870616204d9c6bb6f",
-   "verifiedAt": "2026-12-27",
+   "sha256": "d1e6f4b8018a1145cd7311c2747ea13c1b96c8470c59ce08dd7898a4ebe85c17",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3506,8 +3508,8 @@
   "575a23e2fd9fc23b3e88c7c1b132caa525aa175261f83d50203e4894fd5a0632/quote": {
    "status": "found",
    "url": "https://ari.us/our-priorities/",
-   "sha256": "5c8c7d72ff99b8b81345e6b89e1d4fcf13609459c6d4379870616204d9c6bb6f",
-   "verifiedAt": "2026-12-27",
+   "sha256": "d1e6f4b8018a1145cd7311c2747ea13c1b96c8470c59ce08dd7898a4ebe85c17",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3521,8 +3523,8 @@
   "dbf7b38568f028cfad2a8a96aedcf4ab66c09b26609bd2e6197c5feed3090bd2/quote": {
    "status": "found",
    "url": "https://ari.us/our-priorities/",
-   "sha256": "5c8c7d72ff99b8b81345e6b89e1d4fcf13609459c6d4379870616204d9c6bb6f",
-   "verifiedAt": "2026-12-27",
+   "sha256": "d1e6f4b8018a1145cd7311c2747ea13c1b96c8470c59ce08dd7898a4ebe85c17",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3536,8 +3538,8 @@
   "b39d9c231a19be79cce455d1e8ceda732c78b3c04e22d29bc9b6aa2823e57000/quote": {
    "status": "found",
    "url": "https://ari.us/about/",
-   "sha256": "37032df817c2ced14d465bb96c046a087f555cf9cebb7032db4fbca325216e78",
-   "verifiedAt": "2026-12-27",
+   "sha256": "17d045c610c94a29490b437cb7983f3193b74e4bb4a288e90c56079374ef5bf7",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3552,7 +3554,7 @@
    "status": "found",
    "url": "https://web.archive.org/web/20260126181540/https://www.technet.org/wp-content/uploads/2026/01/2026-TechNet-Federal-Policy-Principles.pdf",
    "sha256": "3bca9a4deb555dfcfdca8d9653e13bf52ca5b31bfe777984ac23ff6f2dbc833f",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3567,7 +3569,7 @@
    "status": "found",
    "url": "https://web.archive.org/web/20260126181540/https://www.technet.org/wp-content/uploads/2026/01/2026-TechNet-Federal-Policy-Principles.pdf",
    "sha256": "3bca9a4deb555dfcfdca8d9653e13bf52ca5b31bfe777984ac23ff6f2dbc833f",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3582,7 +3584,7 @@
    "status": "found",
    "url": "https://web.archive.org/web/20260126181540/https://www.technet.org/wp-content/uploads/2026/01/2026-TechNet-Federal-Policy-Principles.pdf",
    "sha256": "3bca9a4deb555dfcfdca8d9653e13bf52ca5b31bfe777984ac23ff6f2dbc833f",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3597,7 +3599,7 @@
    "status": "found",
    "url": "https://web.archive.org/web/20260126181540/https://www.technet.org/wp-content/uploads/2026/01/2026-TechNet-Federal-Policy-Principles.pdf",
    "sha256": "3bca9a4deb555dfcfdca8d9653e13bf52ca5b31bfe777984ac23ff6f2dbc833f",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3612,7 +3614,7 @@
    "status": "found",
    "url": "https://web.archive.org/web/20260126181540/https://www.technet.org/wp-content/uploads/2026/01/2026-TechNet-Federal-Policy-Principles.pdf",
    "sha256": "3bca9a4deb555dfcfdca8d9653e13bf52ca5b31bfe777984ac23ff6f2dbc833f",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3626,8 +3628,8 @@
   "a39636b87e23ffced526c754c5a542db288161e06364c8a7f3f0303900e753c9/quote": {
    "status": "found",
    "url": "https://web.archive.org/web/20260216015415/https://www.uschamber.com/program/chamber-technology-engagement-center/priorities-2026",
-   "sha256": "1fb7793befa48b3ade3c948e07e5ab4983dd5840c9a2fa290e104b87ebd63aba",
-   "verifiedAt": "2026-12-27",
+   "sha256": "13b1cf6486662cca706eb0104a74e32d4cd699f18d70b3a72a2cb39c908f538a",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3641,8 +3643,8 @@
   "460f3f5d5a733b1904c8821ae24fd25c35f6ab36bde654300847cc17d936bdd0/quote": {
    "status": "found",
    "url": "https://web.archive.org/web/20260216015415/https://www.uschamber.com/program/chamber-technology-engagement-center/priorities-2026",
-   "sha256": "1fb7793befa48b3ade3c948e07e5ab4983dd5840c9a2fa290e104b87ebd63aba",
-   "verifiedAt": "2026-12-27",
+   "sha256": "13b1cf6486662cca706eb0104a74e32d4cd699f18d70b3a72a2cb39c908f538a",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3656,8 +3658,8 @@
   "398b664aeb3e2a508ade336415cad680e08461353d93da882af20d1816837214/quote": {
    "status": "found",
    "url": "https://web.archive.org/web/20260216015415/https://www.uschamber.com/program/chamber-technology-engagement-center/priorities-2026",
-   "sha256": "1fb7793befa48b3ade3c948e07e5ab4983dd5840c9a2fa290e104b87ebd63aba",
-   "verifiedAt": "2026-12-27",
+   "sha256": "13b1cf6486662cca706eb0104a74e32d4cd699f18d70b3a72a2cb39c908f538a",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3671,8 +3673,8 @@
   "569b18867ee7ba41b5b4d622e005e2218071338289149d81c55af8c0ed2e585b/quote": {
    "status": "found",
    "url": "https://web.archive.org/web/20260216015415/https://www.uschamber.com/program/chamber-technology-engagement-center/priorities-2026",
-   "sha256": "1fb7793befa48b3ade3c948e07e5ab4983dd5840c9a2fa290e104b87ebd63aba",
-   "verifiedAt": "2026-12-27",
+   "sha256": "13b1cf6486662cca706eb0104a74e32d4cd699f18d70b3a72a2cb39c908f538a",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3686,8 +3688,8 @@
   "e02c8e5418b342f2d255b06318a19775869b914993bf9054e42854294b2a413c/quote": {
    "status": "found",
    "url": "https://web.archive.org/web/20260216015415/https://www.uschamber.com/program/chamber-technology-engagement-center/priorities-2026",
-   "sha256": "1fb7793befa48b3ade3c948e07e5ab4983dd5840c9a2fa290e104b87ebd63aba",
-   "verifiedAt": "2026-12-27",
+   "sha256": "13b1cf6486662cca706eb0104a74e32d4cd699f18d70b3a72a2cb39c908f538a",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3701,8 +3703,8 @@
   "dfdf27e59ebdcc49e8abc558cd8ff6975f498cdfcd2b2ae4b55d5b9f45bf7e02/quote": {
    "status": "found",
    "url": "https://web.archive.org/web/20260216015415/https://www.uschamber.com/program/chamber-technology-engagement-center/priorities-2026",
-   "sha256": "1fb7793befa48b3ade3c948e07e5ab4983dd5840c9a2fa290e104b87ebd63aba",
-   "verifiedAt": "2026-12-27",
+   "sha256": "13b1cf6486662cca706eb0104a74e32d4cd699f18d70b3a72a2cb39c908f538a",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3717,7 +3719,7 @@
    "status": "found",
    "url": "https://www.siia.net/wp-content/uploads/2026/01/CHAT-SAFE.pdf",
    "sha256": "18f7d0b5d756506d0dc0aa159fe039fe79114aa0818803b579ddf06117d220ef",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3732,7 +3734,7 @@
    "status": "found",
    "url": "https://www.siia.net/wp-content/uploads/2026/08/SIIA-Letter-to-Senate-Commerce-on-CHATBOT-Act.pdf",
    "sha256": "53eb2054682090f610b40d87da8427703ad58c2144e45afa88ab4ee59eab34ce",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3747,7 +3749,7 @@
    "status": "found",
    "url": "https://www.siia.net/wp-content/uploads/2026/01/CHAT-SAFE.pdf",
    "sha256": "18f7d0b5d756506d0dc0aa159fe039fe79114aa0818803b579ddf06117d220ef",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3761,8 +3763,8 @@
   "1b8e295a718dafa9f728801c6cc9ed21484c8ae5befc53b35b04614c567461af/quote": {
    "status": "found",
    "url": "https://netchoice.org/responsible-ai-principles-to-maintain-americas-tech-dominance/",
-   "sha256": "c52ceba8c2405e14ab9b6124beab4bbce749dc7d1c812dce56d8190b084a2a83",
-   "verifiedAt": "2026-12-27",
+   "sha256": "9494d24d5bc46b91bf7e882aba532e55fdf54fae9729544557584f0e1db603b0",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3776,8 +3778,8 @@
   "22ff4dccda31abb0d1a6d9640ccfe9086a9717662d3272e56604c1a22aa6b70f/quote": {
    "status": "found",
    "url": "https://netchoice.org/responsible-ai-principles-to-maintain-americas-tech-dominance/",
-   "sha256": "c52ceba8c2405e14ab9b6124beab4bbce749dc7d1c812dce56d8190b084a2a83",
-   "verifiedAt": "2026-12-27",
+   "sha256": "9494d24d5bc46b91bf7e882aba532e55fdf54fae9729544557584f0e1db603b0",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3791,8 +3793,8 @@
   "368ce2e5dff80d8d07e697347b0a10b0934523f6b5f61cb3fb5e5e329dac0def/quote": {
    "status": "found",
    "url": "https://netchoice.org/responsible-ai-principles-to-maintain-americas-tech-dominance/",
-   "sha256": "c52ceba8c2405e14ab9b6124beab4bbce749dc7d1c812dce56d8190b084a2a83",
-   "verifiedAt": "2026-12-27",
+   "sha256": "9494d24d5bc46b91bf7e882aba532e55fdf54fae9729544557584f0e1db603b0",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3806,8 +3808,8 @@
   "4cc813f99032cc9164e4be0552a57023668a48d90a72d5342e1095616b2ffb8e/quote": {
    "status": "found",
    "url": "https://www.itic.org/news-events/news-releases/iti-outlines-new-federal-frontier-ai-safety-framework",
-   "sha256": "5c103d25a53863b6c10f8980b39155ad3d0d4d570792687c3a051285c1793e8d",
-   "verifiedAt": "2026-12-27",
+   "sha256": "7de1ff4e28149084e7c9343d726e75d718a0157a357d5d1e165a1c2550cc9e2e",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3821,8 +3823,8 @@
   "4eaf955bf65c904b9ac7a31f5f17bcf8d0d7c6cfe7bfa37e501fe0b4847e22d3/quote": {
    "status": "found",
    "url": "https://www.itic.org/news-events/news-releases/iti-outlines-new-federal-frontier-ai-safety-framework",
-   "sha256": "5c103d25a53863b6c10f8980b39155ad3d0d4d570792687c3a051285c1793e8d",
-   "verifiedAt": "2026-12-27",
+   "sha256": "7de1ff4e28149084e7c9343d726e75d718a0157a357d5d1e165a1c2550cc9e2e",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3836,8 +3838,8 @@
   "068a37b7eac2de55e55ec1c5be60eca9acb32ad5b1c908159a9744060197edeb/quote": {
    "status": "found",
    "url": "https://publicfirstaction.us/home",
-   "sha256": "ca5d05cd8bd6e5ac7f2537e34e8d9c121581e01f3cfe4a409f8e67980cb72b6b",
-   "verifiedAt": "2026-12-27",
+   "sha256": "1a512c99c9651e3c096e7c2798c169f6e23bab99816738a9f37685362bff7ca1",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3851,8 +3853,8 @@
   "a9eeab12e19e1f0eacfcf6d81bf4958cfbc29962fcf0bde66c6b29fd0cf8cbd8/quote": {
    "status": "found",
    "url": "https://publicfirstaction.us/home",
-   "sha256": "ca5d05cd8bd6e5ac7f2537e34e8d9c121581e01f3cfe4a409f8e67980cb72b6b",
-   "verifiedAt": "2026-12-27",
+   "sha256": "1a512c99c9651e3c096e7c2798c169f6e23bab99816738a9f37685362bff7ca1",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3866,8 +3868,8 @@
   "c856bc82a228f6ea877300a5acd582e32949352b86146c85bd84628053a77f27/quote": {
    "status": "found",
    "url": "https://publicfirstaction.us/home",
-   "sha256": "ca5d05cd8bd6e5ac7f2537e34e8d9c121581e01f3cfe4a409f8e67980cb72b6b",
-   "verifiedAt": "2026-12-27",
+   "sha256": "1a512c99c9651e3c096e7c2798c169f6e23bab99816738a9f37685362bff7ca1",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3881,8 +3883,8 @@
   "6e34145786c649ccbdaf2a297541e36fe8f1059ea2e9eee9941165fa405d0dc2/quote": {
    "status": "found",
    "url": "https://publicfirstaction.us/home",
-   "sha256": "ca5d05cd8bd6e5ac7f2537e34e8d9c121581e01f3cfe4a409f8e67980cb72b6b",
-   "verifiedAt": "2026-12-27",
+   "sha256": "1a512c99c9651e3c096e7c2798c169f6e23bab99816738a9f37685362bff7ca1",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3897,7 +3899,7 @@
    "status": "found",
    "url": "https://www.anthropic.com/news/donate-public-first-action",
    "sha256": "5621cb02ca5325e936b18f4780db7313e0760b5f2f90b853f94e5ccc467f3a2e",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3911,8 +3913,8 @@
   "6baf80a083c6f9fce0db567079fd667017704701f8f420390bb37e79a6ac8e97/quote": {
    "status": "found",
    "url": "https://www.anthropic.com/news/donation-public-first-action",
-   "sha256": "2a363d0559764755b028e830d9a9a80e39fcdea1a5eb17b0ef26eee111c8579c",
-   "verifiedAt": "2026-12-27",
+   "sha256": "e63aba264da43026f0478c71c6ef1a9140aa7e625e622c35903f5736c3b9906e",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3926,8 +3928,8 @@
   "b2fa97d6e3fd547efe3db287dcdae5b833c519b0a6da9569d3c0bfee4735eec4/quote": {
    "status": "found",
    "url": "https://www.anthropic.com/news/donation-public-first-action",
-   "sha256": "2a363d0559764755b028e830d9a9a80e39fcdea1a5eb17b0ef26eee111c8579c",
-   "verifiedAt": "2026-12-27",
+   "sha256": "e63aba264da43026f0478c71c6ef1a9140aa7e625e622c35903f5736c3b9906e",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3942,7 +3944,7 @@
    "status": "found",
    "url": "https://www.anthropic.com/news/donate-public-first-action",
    "sha256": "5621cb02ca5325e936b18f4780db7313e0760b5f2f90b853f94e5ccc467f3a2e",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3957,7 +3959,7 @@
    "status": "found",
    "url": "https://www.secureaiproject.org/about",
    "sha256": "ea0299a26861340d519ec6bdd3c131d38a53b043370bfe33098c8d74de3b697e",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3972,7 +3974,7 @@
    "status": "found",
    "url": "https://www.secureaiproject.org/about",
    "sha256": "ea0299a26861340d519ec6bdd3c131d38a53b043370bfe33098c8d74de3b697e",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -3987,7 +3989,7 @@
    "status": "found",
    "url": "https://controlai.org/about",
    "sha256": "967e97df7209c3b342b81f317df276e4c08b88dc541b7adecce244d9cbae6c64",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4002,7 +4004,7 @@
    "status": "found",
    "url": "https://controlai.org/about",
    "sha256": "967e97df7209c3b342b81f317df276e4c08b88dc541b7adecce244d9cbae6c64",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4017,7 +4019,7 @@
    "status": "found",
    "url": "https://www.buildamericanai.org/",
    "sha256": "8037de0127f248bf9c7e285d196563b29365c0a35c496aa6770e5b76409a1f55",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4032,7 +4034,7 @@
    "status": "found",
    "url": "https://leadingthefuture.com/",
    "sha256": "a742d1336619f8750fcb52f4fe234e53ae1444de3662eef3697a0202f9b2092b",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4047,7 +4049,7 @@
    "status": "found",
    "url": "https://safe.ai/about",
    "sha256": "4f4ccb48142de37f45d5a1387dc7a0336b4a2a9bcc273946d16518fc40b2e9cd",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4061,8 +4063,8 @@
   "ba4d1c96d87fd59d6cdb03e2c03fa246dbd7f8f6b695b08251d997fd05f89e8f/quote": {
    "status": "found",
    "url": "https://futureoflife.org/about-us/finances/",
-   "sha256": "973344c6e67200fe1889832748706f8804d195b9c281e23b8fcdbe55172212e1",
-   "verifiedAt": "2026-12-27",
+   "sha256": "c0fe5939328576a59767ca6e73eda1c8f149e2b7bc9e5b0b50577aa9b7e99487",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4076,8 +4078,8 @@
   "b13f9142fb9542dba8e5876b5b597e56b64a2fbf624c6413333287c14b7903cf/quote": {
    "status": "found",
    "url": "https://openai.com/index/our-views-on-ai-policy-and-political-advocacy/",
-   "sha256": "bc338b005c49b80a069174eb940fa14b7619b6e47ad3efd0d3d178bec9656245",
-   "verifiedAt": "2026-12-27",
+   "sha256": "3870e5e4c8a288562619b66abcd62d81bc5a742055338ec89e94a0a4db4f7676",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4091,8 +4093,8 @@
   "d53bd1075f43f878c2e60c90fecc6b554d53ede32eb5881bb759f427214cb37b/quote": {
    "status": "found",
    "url": "https://openai.com/index/our-views-on-ai-policy-and-political-advocacy/",
-   "sha256": "bc338b005c49b80a069174eb940fa14b7619b6e47ad3efd0d3d178bec9656245",
-   "verifiedAt": "2026-12-27",
+   "sha256": "3870e5e4c8a288562619b66abcd62d81bc5a742055338ec89e94a0a4db4f7676",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4106,8 +4108,8 @@
   "0c2a162b30a68f867001d05ce7dbec56b163f8a8348d2297b6d6f0ce9ef6fd95/quote": {
    "status": "found",
    "url": "https://encodeai.org/",
-   "sha256": "dba7f0cb0bb949234f2c8f794702c74af58aff7d86808ce2cbcca51a8a3aeebf",
-   "verifiedAt": "2026-12-27",
+   "sha256": "af04265e90dd1019aa4f81f41168ffa87c55ea646a6bb9032a66ea4721723816",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4121,8 +4123,8 @@
   "7df6b9ed7c03a048c3a8fc62d09dfe33cc8a2150e55628d51c3e934f00b1173d/quote": {
    "status": "found",
    "url": "https://www.citizen.org/topic/artificial-intelligence/",
-   "sha256": "c1577291ecf03aceb7914aa0b637a17d7a5c5a752533cb183d30b0b2904ff23c",
-   "verifiedAt": "2026-12-27",
+   "sha256": "d68e47b827fb3151e079749cfa161f1e7159e9afbf2c784be09f2e18df8920cc",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4136,8 +4138,8 @@
   "758fdd570f16d94c21c7501bdabf6f9750e39a82d14ba76fc04f8c2828c97f55/quote": {
    "status": "found",
    "url": "https://www.abundance.institute/about",
-   "sha256": "f1bf15c5e7a2ef24a4c416f7c9aeaf8de78e050fc2c00f419ace497a206e2f6b",
-   "verifiedAt": "2026-12-27",
+   "sha256": "0f386b2c0bcb912579f52b4cc450cef767be61d6af6f8eb704dbf229673543ba",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4152,7 +4154,7 @@
    "status": "found",
    "url": "https://ifp.org/about/",
    "sha256": "115f13749d2ec32b88aaf5073d8e9b3cf84a16ad0696e1035c068e8726edde6e",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4166,8 +4168,8 @@
   "6f6736cbd5d8c19f40e8eb6fd1c5ea4228c93ce0634df5253bcf7bbefbc9a11c/quote": {
    "status": "found",
    "url": "https://www.datacentercoalition.org/about",
-   "sha256": "14fa9aa0dde7921fa342c3f4247e4f45ed8775e7964b5dde6e4701f1b1cb4520",
-   "verifiedAt": "2026-12-27",
+   "sha256": "8045f8d5e2089dfab8370cdb84f57e4150b1cc12e3eadb789747226efe429ecd",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4181,8 +4183,8 @@
   "e82d45de9ac6e46954003d818dec1e8dc80315143634cea0d02268a29725c225/quote": {
    "status": "found",
    "url": "https://www.frontiermodelforum.org/membership/",
-   "sha256": "3a8e4a63368e5836acc2541e9e9a7e271fd8fcd24373eb40b689989c5208fc8b",
-   "verifiedAt": "2026-12-27",
+   "sha256": "0f9fa8d42003b2e911385be303a0f9932cb7734bb7018d4948710ad9059e6a39",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4196,8 +4198,8 @@
   "37f9e2b9620f58549aae070fda5e14bfd0f75fd4615c9054b56dada30e1dbaca/quote": {
    "status": "found",
    "url": "https://web.archive.org/web/20260824201051/https://americaninnovatorsnetwork.com/partners/",
-   "sha256": "68388c00bd23b4c8c81d3aecc22df581be16198542dfb6b5f4eea31b6b82b7d4",
-   "verifiedAt": "2026-12-27",
+   "sha256": "598854796c9460e38e9373d15e073f7123c7a886e5986e39312e8d2f2d6a6dab",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4212,7 +4214,7 @@
    "status": "found",
    "url": "https://action.safe.ai/work",
    "sha256": "cb064dc1045840969cb19cc1df63b1dd905893e3dcc64c634a5dbd6987d865c3",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4227,7 +4229,7 @@
    "status": "found",
    "url": "https://action.safe.ai/work",
    "sha256": "cb064dc1045840969cb19cc1df63b1dd905893e3dcc64c634a5dbd6987d865c3",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4241,8 +4243,8 @@
   "23f8e3939c833467c6018691d791259a1061191eaf4b40b7ccd12b230c3fb9ca/quote": {
    "status": "found",
    "url": "https://ari.us/frontier-act-improves-on-prior-proposal-but-requires-critical-changes/",
-   "sha256": "618815fae70e82dd7527ccee0bb77b94eb6839f491d1e9dcea95c5fcfa66ff95",
-   "verifiedAt": "2026-12-27",
+   "sha256": "eb5b644f70db9098decf71806aafd24a04b2e521c1694e0417aec38aaa484ffd",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4256,8 +4258,8 @@
   "dd875bee6bda55740b10858401626a1abdc30cb24cc7ed8f899b6cf7f88ee6fa/quote": {
    "status": "found",
    "url": "https://publicknowledge.org/it-is-time-to-tame-the-ai-frontier/",
-   "sha256": "0f57b0b77280791af34c658d452fb8822ea7913350243fe5844da68d4854288c",
-   "verifiedAt": "2026-12-27",
+   "sha256": "7cd38edca9be91a55e1d2e0e267201cdce553e19230ca2ce630c1dfd7536c9e6",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4272,7 +4274,7 @@
    "status": "found",
    "url": "https://www.siia.net/wp-content/uploads/2026/04/SIIA-Letter-GUARD-Act.pdf",
    "sha256": "97b10571c1cc14d26188e123bf856e0c6b4b7db50c2335bd33eeb30bc33aa394",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4287,7 +4289,7 @@
    "status": "found",
    "url": "https://www.buildamericanai.org/blog-posts/the-ai-data-center-moratorium-act-sets-america-up-for-failure",
    "sha256": "019d242d83cc922d6c411c26d5a911667c7fbdaff919d9fd09f9b4c718dbff20",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4301,8 +4303,8 @@
   "0f1ee0828a3704754b192368b36f75c55b787992f7e3a832bcee2f12dc9c4edf/quote": {
    "status": "found",
    "url": "https://www.foodandwaterwatch.org/press/2026/06/11/500-groups-from-47-states-call-for-nationwide-ai-data-center-moratorium/",
-   "sha256": "e93f115dcbc489ff1ebd3cb565607adedc9c0fabdb2a2841de3f9dbb397a36c6",
-   "verifiedAt": "2026-12-27",
+   "sha256": "1cb2d6756951d269d1084b02baa0129f7e0a0a26403b2040971f891f31bb1684",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4317,7 +4319,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr9925ih/html/BILLS-119hr9925ih.htm",
    "sha256": "1cb2203f39667e6d323d270503b49a17d49af9a5ab245a4c90646a7a29b3c9d1",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4332,7 +4334,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr9925ih/html/BILLS-119hr9925ih.htm",
    "sha256": "1cb2203f39667e6d323d270503b49a17d49af9a5ab245a4c90646a7a29b3c9d1",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4347,7 +4349,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr9925ih/html/BILLS-119hr9925ih.htm",
    "sha256": "1cb2203f39667e6d323d270503b49a17d49af9a5ab245a4c90646a7a29b3c9d1",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4362,7 +4364,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr9925ih/html/BILLS-119hr9925ih.htm",
    "sha256": "1cb2203f39667e6d323d270503b49a17d49af9a5ab245a4c90646a7a29b3c9d1",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4377,7 +4379,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr9925ih/html/BILLS-119hr9925ih.htm",
    "sha256": "1cb2203f39667e6d323d270503b49a17d49af9a5ab245a4c90646a7a29b3c9d1",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4391,8 +4393,8 @@
   "3f8a4f969ba573365ea7de8d9d63e8334d132758d76f589e98b9152b2cfed550/requirements[0].quote": {
    "status": "found",
    "url": "https://www.kelly.senate.gov/newsroom/press-releases/kelly-pushes-to-protect-americans-from-most-advanced-ai-models-with-new-legislation/",
-   "sha256": "a9509d0e1127e906fcc4adcef0ecc017004aaac7742b0dd6f7441e0308000947",
-   "verifiedAt": "2026-12-27",
+   "sha256": "0c4c9319922191cb33d37fa7bf7cb896308c9146241da01f3e49910345fbb48a",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4407,7 +4409,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119s5953is/html/BILLS-119s5953is.htm",
    "sha256": "279c12d3796b9c6961fcc348dda7ac0ff0d0d0617ff96fb73d632193441c6e75",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4422,7 +4424,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119s5953is/html/BILLS-119s5953is.htm",
    "sha256": "279c12d3796b9c6961fcc348dda7ac0ff0d0d0617ff96fb73d632193441c6e75",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4437,7 +4439,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119s5953is/html/BILLS-119s5953is.htm",
    "sha256": "279c12d3796b9c6961fcc348dda7ac0ff0d0d0617ff96fb73d632193441c6e75",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4451,8 +4453,8 @@
   "51b4ff6550e3644af2cca9d3c9e80373006176cf561a50bcb563914713abceb1/requirements[1].quote": {
    "status": "found",
    "url": "https://www.banks.senate.gov/news/press-releases/sen-banks-kim-introduce-bill-to-improve-visibility-into-frontier-models/",
-   "sha256": "069c71b20df647f89e2c083b5830417a8f99bd3e2de56175d9499bbd2d64579c",
-   "verifiedAt": "2026-12-27",
+   "sha256": "69f44adb2d129f6f44dbbb2bd43ab577d53dc66ea67aa3a9a4cc8f26e55543b7",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4467,7 +4469,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119s2937is/html/BILLS-119s2937is.htm",
    "sha256": "ce12a9f590528fb0afc8763d7a06a115087fc53c607fea79935a7f8cb3eaf4e3",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4482,7 +4484,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119s2937is/html/BILLS-119s2937is.htm",
    "sha256": "ce12a9f590528fb0afc8763d7a06a115087fc53c607fea79935a7f8cb3eaf4e3",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4497,7 +4499,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119s2938is/html/BILLS-119s2938is.htm",
    "sha256": "a6207c8e5e28ca077fa74728d6f606f5fa8347c2273b6ba2289e36ff43844ae9",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4512,7 +4514,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119s2938is/html/BILLS-119s2938is.htm",
    "sha256": "a6207c8e5e28ca077fa74728d6f606f5fa8347c2273b6ba2289e36ff43844ae9",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4527,7 +4529,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119s3062rs/html/BILLS-119s3062rs.htm",
    "sha256": "2c7725445768480f6a7ae3863c92639579e988a4818f035284ca33f4f67714dc",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4542,7 +4544,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119s3062rs/html/BILLS-119s3062rs.htm",
    "sha256": "2c7725445768480f6a7ae3863c92639579e988a4818f035284ca33f4f67714dc",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4557,7 +4559,7 @@
    "status": "found",
    "url": "https://auchincloss.house.gov/media/press-releases/auchincloss-maloy-introduce-bipartisan-bill-on-section-230-liability-shield",
    "sha256": "c6a61c4982644010d44c07d0e73feb674962ee477f0c115920ed1ae15167940c",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4572,7 +4574,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr7209ih/html/BILLS-119hr7209ih.htm",
    "sha256": "3c9ebfda22899e3d6ecee3317908ebad6853e2ba0597695442b856e1ec76792a",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4587,7 +4589,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr7209ih/html/BILLS-119hr7209ih.htm",
    "sha256": "3c9ebfda22899e3d6ecee3317908ebad6853e2ba0597695442b856e1ec76792a",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4602,7 +4604,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr9442ih/html/BILLS-119hr9442ih.htm",
    "sha256": "43500a0a6b34e0a17872a0e2ce09f7b48c95ab08010bd57def4697639b3eb0e2",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4617,7 +4619,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr9442ih/html/BILLS-119hr9442ih.htm",
    "sha256": "43500a0a6b34e0a17872a0e2ce09f7b48c95ab08010bd57def4697639b3eb0e2",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4632,7 +4634,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119s5889is/html/BILLS-119s5889is.htm",
    "sha256": "cedd75bd4c595930e61373d23f4ad22a2d5c32603f21e2aa6241f00f6b7c5127",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4647,7 +4649,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119s5889is/html/BILLS-119s5889is.htm",
    "sha256": "cedd75bd4c595930e61373d23f4ad22a2d5c32603f21e2aa6241f00f6b7c5127",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4662,7 +4664,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr8094ih/html/BILLS-119hr8094ih.htm",
    "sha256": "b1b81796df5d10d7a18b6fbcb323239a4ce4f888df30249347598cbaee5d7f60",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4677,7 +4679,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr8094ih/html/BILLS-119hr8094ih.htm",
    "sha256": "b1b81796df5d10d7a18b6fbcb323239a4ce4f888df30249347598cbaee5d7f60",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4692,7 +4694,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr8094ih/html/BILLS-119hr8094ih.htm",
    "sha256": "b1b81796df5d10d7a18b6fbcb323239a4ce4f888df30249347598cbaee5d7f60",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4707,7 +4709,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11453ih/html/BILLS-119hr11453ih.htm",
    "sha256": "538387d070e2a553a933a652e95372bd9eeab65a7437af6d3c2b0a8941677a07",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4722,7 +4724,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11453ih/html/BILLS-119hr11453ih.htm",
    "sha256": "538387d070e2a553a933a652e95372bd9eeab65a7437af6d3c2b0a8941677a07",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4737,7 +4739,7 @@
    "status": "found",
    "url": "https://cdn.openai.com/global-affairs/ostp-rfi/ec680b75-d539-4653-b297-8bcf6e5f7686/openai-response-ostp-nsf-rfi-notice-request-for-information-on-the-development-of-an-artificial-intelligence-ai-action-plan.pdf",
    "sha256": "249bd2a2b99aa007d3de3636c2407d817983aa981941ff12510166ec339eadd9",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4752,7 +4754,7 @@
    "status": "found",
    "url": "https://www.gstatic.com/marketing-cms/3d/c5/e0e75d1f413c9299a1a1cbd122e9/response-us-ai-action-plan.pdf",
    "sha256": "ec91cefd94e5707b3709e8542bc370e983e2d017466f7ca063b969a4e1fe966a",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4767,7 +4769,7 @@
    "status": "found",
    "url": "https://files.nitrd.gov/90-fr-9088/Meta-AI-RFI-2025.pdf",
    "sha256": "750b014b7bc2a1de7c3dcfbccff93cde6e6b702391058d2eb76d111a7346e400",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4782,7 +4784,7 @@
    "status": "found",
    "url": "https://files.nitrd.gov/90-fr-9088/Amazon-AI-RFI-2025.pdf",
    "sha256": "cc2dada649f364dfe8f8e6fa12b13da8fbd7aea7fa23bb06cec44a20089812c5",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4797,7 +4799,7 @@
    "status": "found",
    "url": "https://a16z.com/a16zs-recommendations-for-the-national-ai-action-plan/",
    "sha256": "6edd02656c0315920268dac1c3cb517746a9baed9a35808bbed2eae1c5abd2ab",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4811,8 +4813,8 @@
   "8f9506e0ced8116587daa72851b3e7098452e3a0dbf3cbe0bb04552baf684ec5/quote": {
    "status": "found",
    "url": "https://www.techpolicy.press/transcript-sam-altman-testifies-at-us-senate-hearing-on-ai-competitiveness/",
-   "sha256": "5f8d42296ee3113fbea676292c3c22ed6feaf742f4460dbdb3e19f5e88e59fad",
-   "verifiedAt": "2026-12-27",
+   "sha256": "9b9de5a1c8b0740f2606063ee6d1f84feb3bb28a67b59d83dccbd4c2fdddf278",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4827,7 +4829,7 @@
    "status": "found",
    "url": "https://www.anthropic.com/news/statement-dario-amodei-american-ai-leadership",
    "sha256": "f2e60e20ee2935e0cd67a322ce4517b08c28038128a2f4e5d946f5c52f000558",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4842,7 +4844,7 @@
    "status": "found",
    "url": "https://www.itic.org/documents/artificial-intelligence/ITIE%26CAIMoratoriumLetterfortheRecord.pdf",
    "sha256": "c3c5205b7281d9914e3c07518f505a1d569738a1a0ff5a4f2d75de2bd923090e",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4857,7 +4859,7 @@
    "status": "found",
    "url": "https://netchoice.org/wp-content/uploads/2025/06/NetChoice-Letter-of-Support-for-AI-Moratorium.pdf",
    "sha256": "2404dc7cdee8c56856430db7255ca522ee68bb06e4ad25eaa21b4c497a7f386d",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4871,8 +4873,8 @@
   "aabcd88d8bbce0bc234f617b9cc8a5b35c1a3b06f9001cb853b554b620f335a4/quote": {
    "status": "found",
    "url": "https://www.siia.net/policies/siia-statement-on-proposed-ai-state-moratorium/",
-   "sha256": "be7e208a1f982c2ffeeac21bb104b2fb100277d0d8f1eb085c71e85e7320c23e",
-   "verifiedAt": "2026-12-27",
+   "sha256": "9916b53be7eb23427dba232d55c98892abba4c692296f1915de5daea5c0a6fa9",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4887,7 +4889,7 @@
    "status": "found",
    "url": "https://usblackchambers.org/wp-content/uploads/2025/09/AI-Moratorium-Sign-on-Letter-v2.pdf",
    "sha256": "be2ead13898a284431b451145ae0b141765defe350ee826df0851293456967de",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4902,7 +4904,7 @@
    "status": "found",
    "url": "https://oag.ca.gov/system/files/attachments/press-docs/2025.05.15-Letter-to-Congress-re-Proposed-AI-Preemption-_FINAL.pdf",
    "sha256": "8a53c669fc761330d18a1445cd5e96810b1f0f09a2da918a93d0f2997a3ebd39",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4917,7 +4919,7 @@
    "status": "found",
    "url": "https://oag.ca.gov/system/files/attachments/press-docs/Letter%20to%20Congress%20AI%20Moratorium_FINAL%20%28corrected%29.pdf",
    "sha256": "645291b75e5b46d9c1a323781bcb236dd9e498d8f66ad5c6288e8a734af162c6",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4932,7 +4934,7 @@
    "status": "found",
    "url": "https://www.rga.org/wp-content/uploads/2025/06/FINAL-Joint-Governors-Letter-on-OBBB-AI-Protections-06.27.25.pdf",
    "sha256": "94c27a9c23b75eba388b9936befab044dd0ea1b92c4c9e642a57a00134ac06b6",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4946,8 +4948,8 @@
   "2f8cfd83f4920ac03bcf46cb4ae2d87350334f8aa6a3b203a382e271e25786c7/quote": {
    "status": "found",
    "url": "https://governor.arkansas.gov/news_post/sanders-leads-republican-governors-to-call-on-congress-to-remove-ai-regulatory-moratorium-from-one-b",
-   "sha256": "e298b3c5ce0b39525c431e5ff6d8716c7e153809253ee659ce7eedaa44b64f9e",
-   "verifiedAt": "2026-12-27",
+   "sha256": "de6b9bd0cb9ffcde10c19fc9e3526511648aea27fe58955eb99d80812fe8dc0c",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4962,7 +4964,7 @@
    "status": "found",
    "url": "https://encodeai.org/wp-content/uploads/2025/06/Coalition-Letter_-Oppose-the-Updated-AI-Moratorium.pdf",
    "sha256": "cd963a289a5587cbf109f5dde2ba868f237c62708049c82db642a85dc22cd90f",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4976,8 +4978,8 @@
   "bc7d53fb87b319fcf93ca957daa00bf4ad7d9b8feb937734cb7ba0f27ee39e71/quote": {
    "status": "found",
    "url": "https://ari.us/senate-votes-down-ai-law-moratorium-in-reconciliation-bill/",
-   "sha256": "442f3bb4d801fa7dfb45d71cac7ef48a33e7552f585fbe1d644ed3472428ac01",
-   "verifiedAt": "2026-12-27",
+   "sha256": "28426f680b192f769d2cb80a465b9f41c6e971b5aced6c0107b8b8dd0f446dca",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -4991,8 +4993,8 @@
   "b8111117ae90e65482154ba83ffe3cd9b8ebc7170c42665e83bd3f07f52f8353/quote": {
    "status": "found",
    "url": "https://www.blackburn.senate.gov/2025/7/technology/video-blackburn-leads-effort-to-remove-ai-moratorium-from-big-beautiful-bill-protecting-tennessee-creators-kids-from-harm",
-   "sha256": "1e846f7b5d4359ae018fbd6c1250c2a1b623f74c26668388406965228656f8f5",
-   "verifiedAt": "2026-12-27",
+   "sha256": "96aec3ca807c3d0b0c6bd820b4eab3cc8c29cde07250c1ba792dcb53f1d23988",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -5006,8 +5008,8 @@
   "8795d1d75333915af5ffd267f1de51e854242772da65e6eda5f1ffb93d35a677/quote": {
    "status": "found",
    "url": "https://www.blackburn.senate.gov/2025/7/technology/on-ai-congress-just-provided-a-huge-win-for-children-creators-and-conservatives",
-   "sha256": "92ba8beca22badeeaca0fddb4307bfc0a7c3e7961b64418b79bab56bb3b18135",
-   "verifiedAt": "2026-12-27",
+   "sha256": "0027dee061aafa41e0ae9f165bf04c1ff2ade030030dbb12978e3d899fe5009b",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -5021,8 +5023,8 @@
   "0df117114e7f940eff5ba00cbca0441bad406c7d7b9643910f29f016364579ad/quote": {
    "status": "found",
    "url": "https://arstechnica.com/tech-policy/2025/07/ted-cruz-gives-up-on-ai-law-moratorium-joins-99-1-vote-against-his-own-plan/",
-   "sha256": "f14223333dcf7a0c3cdbbe0512e8cd15d20efe5237381ab2987eb5076ac2a4ad",
-   "verifiedAt": "2026-12-27",
+   "sha256": "15c4b9b97883fc49439597965751d765a4c0f7023425c3a0e4e0946b6d1631cb",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -5036,8 +5038,8 @@
   "820ebd02ed7642545ed2941af93ebb64d878afceb5118e266f4928af9793d9ad/quote": {
    "status": "found",
    "url": "https://www.commerce.senate.gov/press/dem/release/senate-strikes-ai-moratorium-from-budget-reconciliation-bill-in-overwhelming-99-1-vote-202",
-   "sha256": "8d6ee2f7243fde9801b12bd8bbed38d493c86e28f91b4ff4889016b2cce7fedf",
-   "verifiedAt": "2026-12-27",
+   "sha256": "a149bd584b6e67edb45c0dbd45d119acf3c932668cae53d2a9baf4a4fa22ab91",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -5051,13 +5053,13 @@
   "2a61155ddb351834d3c02fb3ab0408f98ddb15aa04a831a61b3307498d39fcd5/quote": {
    "status": "found",
    "url": "https://www.foxnews.com/politics/marjorie-taylor-greene-sounds-alarm-over-ai-provision-one-big-beautiful-bill-act-i-would-have-voted-no-i-had-known",
-   "sha256": "dae993bec21225843904a05338fc63256b30dd404d8d9d6a93897e0eb58da08d",
-   "verifiedAt": "2026-12-27",
+   "sha256": "586d58e91b0cf03fe52e1d446659cc1c8e5f6a30418030a44e4b4c40fd6f7fab",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
-     8504,
-     8631
+     8466,
+     8593
     ]
    ],
    "normalization": "normalized",
@@ -5066,8 +5068,8 @@
   "f87133647b69135161bc1b8791ff9eaab5570b23523bf7ffb7b980fb61c75406/quote": {
    "status": "found",
    "url": "https://www.washingtonexaminer.com/policy/technology/3908559/desantis-ai-regulation-proposal-trump-warns-states-defer-authorities/",
-   "sha256": "ddc88e77f4c4809da0ed48daec6a56fdfccd0789a1dfa02804cc61d08d39ffd4",
-   "verifiedAt": "2026-12-27",
+   "sha256": "42013ed101eddbb35ec82e00c67fa905d846df5e6e78d4e8fd7cfb2a52854582",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -5081,8 +5083,8 @@
   "998d8c9054371b00f94157c409846a9631c20a814f9adc8fe08e5f3509f5ebeb/quote": {
    "status": "found",
    "url": "https://www.techpolicy.press/transcript-senate-judiciary-subcommittee-hearing-on-oversight-of-ai/",
-   "sha256": "49398232a212d222d65945ce20a407198d17e78946b0c77993ca61ad69d7092e",
-   "verifiedAt": "2026-12-27",
+   "sha256": "2e9e165123ef07bfba1e5c50d050f130e1303409722bc32f710b887bdc23e0db",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -5096,8 +5098,8 @@
   "eb7b7550ba5c4557e31fce711e2e121af3610ec7581d1732f16811bb39bdf242/quote": {
    "status": "found",
    "url": "https://www.techpolicy.press/transcript-sam-altman-testifies-at-us-senate-hearing-on-ai-competitiveness/",
-   "sha256": "5f8d42296ee3113fbea676292c3c22ed6feaf742f4460dbdb3e19f5e88e59fad",
-   "verifiedAt": "2026-12-27",
+   "sha256": "9b9de5a1c8b0740f2606063ee6d1f84feb3bb28a67b59d83dccbd4c2fdddf278",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -5112,7 +5114,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/FR-2025-12-16/html/2025-23092.htm",
    "sha256": "b887522af2246fad7907ac73bdc4b8126db5ed09b08e676dd4070ee6668cdf4d",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -5127,7 +5129,7 @@
    "status": "found",
    "url": "https://www.whitehouse.gov/wp-content/uploads/2026/03/03.20.26-National-Policy-Framework-for-Artificial-Intelligence-Legislative-Recommendations.pdf",
    "sha256": "d4f8973f19d7318137ebba973d03ea63af032123d3e629b5d1831cd24af1d6c0",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -5142,7 +5144,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-07/pdf/2026-13628.pdf#page=4",
    "sha256": "f9364f74523ac674ac376bb19697b47018fafeeaf6e29576bb359772b77ff2a0",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -5156,8 +5158,8 @@
   "2fbc5fc652080e1a038ff3f2c24f92570b6d47489464f0a215b76d5c49803633/quote": {
    "status": "found",
    "url": "https://www.justice.gov/opa/pr/justice-department-intervenes-xai-lawsuit-challenging-colorados-algorithmic-discrimination",
-   "sha256": "a43f72f1ff87d756d3093d2a8a68e6115b5781a279bc177dd1692c79ce037365",
-   "verifiedAt": "2026-12-27",
+   "sha256": "25720d30b9390da8d1981d965228db2a20da33be4301942f3800e00249e64243",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -5172,7 +5174,7 @@
    "status": "found",
    "url": "https://cdn.openai.com/global-affairs/ostp-rfi/ec680b75-d539-4653-b297-8bcf6e5f7686/openai-response-ostp-nsf-rfi-notice-request-for-information-on-the-development-of-an-artificial-intelligence-ai-action-plan.pdf",
    "sha256": "249bd2a2b99aa007d3de3636c2407d817983aa981941ff12510166ec339eadd9",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -5187,7 +5189,7 @@
    "status": "found",
    "url": "https://www.gstatic.com/marketing-cms/3d/c5/e0e75d1f413c9299a1a1cbd122e9/response-us-ai-action-plan.pdf",
    "sha256": "ec91cefd94e5707b3709e8542bc370e983e2d017466f7ca063b969a4e1fe966a",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -5202,7 +5204,7 @@
    "status": "found",
    "url": "https://files.nitrd.gov/90-fr-9088/Meta-AI-RFI-2025.pdf",
    "sha256": "750b014b7bc2a1de7c3dcfbccff93cde6e6b702391058d2eb76d111a7346e400",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -5217,7 +5219,7 @@
    "status": "found",
    "url": "https://a16z.com/a16zs-recommendations-for-the-national-ai-action-plan/",
    "sha256": "6edd02656c0315920268dac1c3cb517746a9baed9a35808bbed2eae1c5abd2ab",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -5232,7 +5234,7 @@
    "status": "found",
    "url": "https://netchoice.org/wp-content/uploads/2025/06/NetChoice-Letter-of-Support-for-AI-Moratorium.pdf",
    "sha256": "2404dc7cdee8c56856430db7255ca522ee68bb06e4ad25eaa21b4c497a7f386d",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -5247,7 +5249,7 @@
    "status": "found",
    "url": "https://www.itic.org/documents/artificial-intelligence/ITIE%26CAIMoratoriumLetterfortheRecord.pdf",
    "sha256": "c3c5205b7281d9914e3c07518f505a1d569738a1a0ff5a4f2d75de2bd923090e",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -5262,7 +5264,7 @@
    "status": "found",
    "url": "https://www.whitehouse.gov/wp-content/uploads/2026/03/03.20.26-National-Policy-Framework-for-Artificial-Intelligence-Legislative-Recommendations.pdf",
    "sha256": "d4f8973f19d7318137ebba973d03ea63af032123d3e629b5d1831cd24af1d6c0",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -5277,7 +5279,7 @@
    "status": "found",
    "url": "https://www.anthropic.com/news/statement-dario-amodei-american-ai-leadership",
    "sha256": "f2e60e20ee2935e0cd67a322ce4517b08c28038128a2f4e5d946f5c52f000558",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -5292,7 +5294,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr1rh/html/BILLS-119hr1rh.htm",
    "sha256": "23f1c8ffb744db5c8e2e7146ebb38b896ce732c05865058388e9344776208bc1",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -5307,7 +5309,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr1eh/html/BILLS-119hr1eh.htm",
    "sha256": "8c31f1ae49c9738d9bdf2086e25d48cf2330b85a65ac9b85f624486837a2ca91",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -5322,7 +5324,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr1eh/html/BILLS-119hr1eh.htm",
    "sha256": "8c31f1ae49c9738d9bdf2086e25d48cf2330b85a65ac9b85f624486837a2ca91",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -5337,7 +5339,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/CREC-2025-06-28/html/CREC-2025-06-28-pt1-PgS3687-2.htm",
    "sha256": "d6d17863324d78aea9c5707485c5e22d5f445d2ed28f3fb8809aa34476a8aaf4",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -5352,7 +5354,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/CREC-2025-06-28/html/CREC-2025-06-28-pt1-PgS3687-2.htm",
    "sha256": "d6d17863324d78aea9c5707485c5e22d5f445d2ed28f3fb8809aa34476a8aaf4",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -5367,7 +5369,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/CREC-2025-06-28/html/CREC-2025-06-28-pt1-PgS4022-4.htm",
    "sha256": "0c0aed32f2db7911b3cad6412298e35f17cdd20fc7175b5ae4eb0fc4fef6f9fe",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -5382,7 +5384,7 @@
    "status": "found",
    "url": "https://www.gstatic.com/marketing-cms/3d/c5/e0e75d1f413c9299a1a1cbd122e9/response-us-ai-action-plan.pdf",
    "sha256": "ec91cefd94e5707b3709e8542bc370e983e2d017466f7ca063b969a4e1fe966a",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -5397,7 +5399,7 @@
    "status": "found",
    "url": "https://www.whitehouse.gov/wp-content/uploads/2026/03/03.20.26-National-Policy-Framework-for-Artificial-Intelligence-Legislative-Recommendations.pdf",
    "sha256": "d4f8973f19d7318137ebba973d03ea63af032123d3e629b5d1831cd24af1d6c0",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -5412,7 +5414,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr1eh/html/BILLS-119hr1eh.htm",
    "sha256": "8c31f1ae49c9738d9bdf2086e25d48cf2330b85a65ac9b85f624486837a2ca91",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -5427,7 +5429,7 @@
    "status": "found",
    "url": "https://trahan.house.gov/uploadedfiles/the_great_american_ai_act_discussion_draft.pdf",
    "sha256": "f4be2618894223baa701e1ca5c3497134318435ac8370abb0013c3ea786b6ebc",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -5442,7 +5444,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr1rh/html/BILLS-119hr1rh.htm",
    "sha256": "23f1c8ffb744db5c8e2e7146ebb38b896ce732c05865058388e9344776208bc1",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -5457,7 +5459,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr9925ih/html/BILLS-119hr9925ih.htm",
    "sha256": "1cb2203f39667e6d323d270503b49a17d49af9a5ab245a4c90646a7a29b3c9d1",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -5472,7 +5474,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/CREC-2025-06-28/html/CREC-2025-06-28-pt1-PgS4022-4.htm",
    "sha256": "0c0aed32f2db7911b3cad6412298e35f17cdd20fc7175b5ae4eb0fc4fef6f9fe",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -5487,7 +5489,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/CREC-2025-06-30/html/CREC-2025-06-30-pt1-PgS4089.htm",
    "sha256": "ba458625ea47711bfe10c8946b5702248128b956b105c7d87e882e66d441d722",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -5501,8 +5503,8 @@
   "4b9cd425f512b24d3f6710e2b5b3c106bd145396fcfb9b341b41d92a0076c230/events[2].quote": {
    "status": "found",
    "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00363.htm",
-   "sha256": "079e54940677ebe522678171976f7f3089f6b7178f061f1ec86e4ac15686f4fa",
-   "verifiedAt": "2026-12-27",
+   "sha256": "995999e9f261854d8234695e136f5a878eb72424d90605da691b6fced9ce3bdf",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -5516,8 +5518,8 @@
   "4b9cd425f512b24d3f6710e2b5b3c106bd145396fcfb9b341b41d92a0076c230/events[3].quote": {
    "status": "found",
    "url": "https://www.blackburn.senate.gov/2025/7/technology/video-blackburn-leads-effort-to-remove-ai-moratorium-from-big-beautiful-bill-protecting-tennessee-creators-kids-from-harm",
-   "sha256": "1e846f7b5d4359ae018fbd6c1250c2a1b623f74c26668388406965228656f8f5",
-   "verifiedAt": "2026-12-27",
+   "sha256": "96aec3ca807c3d0b0c6bd820b4eab3cc8c29cde07250c1ba792dcb53f1d23988",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -5531,8 +5533,8 @@
   "b84bf85a0ec320e3754fe1da32a43d7f2f92b54fd9f37e86a65f2e1f426ac99d/events[0].quote": {
    "status": "found",
    "url": "https://arstechnica.com/tech-policy/2025/07/ted-cruz-gives-up-on-ai-law-moratorium-joins-99-1-vote-against-his-own-plan/",
-   "sha256": "f14223333dcf7a0c3cdbbe0512e8cd15d20efe5237381ab2987eb5076ac2a4ad",
-   "verifiedAt": "2026-12-27",
+   "sha256": "15c4b9b97883fc49439597965751d765a4c0f7023425c3a0e4e0946b6d1631cb",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -5547,7 +5549,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/CREC-2025-06-28/html/CREC-2025-06-28-pt1-PgS4022-4.htm",
    "sha256": "0c0aed32f2db7911b3cad6412298e35f17cdd20fc7175b5ae4eb0fc4fef6f9fe",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -5561,8 +5563,8 @@
   "b84bf85a0ec320e3754fe1da32a43d7f2f92b54fd9f37e86a65f2e1f426ac99d/events[2].quote": {
    "status": "found",
    "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00363.htm",
-   "sha256": "079e54940677ebe522678171976f7f3089f6b7178f061f1ec86e4ac15686f4fa",
-   "verifiedAt": "2026-12-27",
+   "sha256": "995999e9f261854d8234695e136f5a878eb72424d90605da691b6fced9ce3bdf",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -5576,13 +5578,13 @@
   "b102ad8dea19be0862b917e424c9abda3f5812aa61f8647426ffc714ce62ef21/events[0].quote": {
    "status": "found",
    "url": "https://clerk.house.gov/Votes/2025145",
-   "sha256": "50a332432580f8eeff20e6437d4f88bfa7b1f9b121e920cfc2e30dfca686bd3d",
-   "verifiedAt": "2026-12-27",
+   "sha256": "c89108b9672b16ca8d839d19e0e5fa6d18ea51e6e8c82de0f2815f6a4cc2cbcc",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
-     11132,
-     11181
+     11121,
+     11170
     ]
    ],
    "normalization": "normalized",
@@ -5591,13 +5593,13 @@
   "b102ad8dea19be0862b917e424c9abda3f5812aa61f8647426ffc714ce62ef21/events[1].quote": {
    "status": "found",
    "url": "https://www.foxnews.com/politics/marjorie-taylor-greene-sounds-alarm-over-ai-provision-one-big-beautiful-bill-act-i-would-have-voted-no-i-had-known",
-   "sha256": "dae993bec21225843904a05338fc63256b30dd404d8d9d6a93897e0eb58da08d",
-   "verifiedAt": "2026-12-27",
+   "sha256": "586d58e91b0cf03fe52e1d446659cc1c8e5f6a30418030a44e4b4c40fd6f7fab",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
-     8504,
-     8631
+     8466,
+     8593
     ]
    ],
    "normalization": "normalized",
@@ -5616,13 +5618,14 @@
     ]
    ],
    "normalization": "normalized",
-   "startPage": 1
+   "startPage": 1,
+   "availability": "unreachable"
   },
   "da109967279d55341fcabfe443d15c5282857da0013f48b9f5a44739461f0f7e/events[0].quote": {
    "status": "found",
    "url": "https://www.techpolicy.press/transcript-senate-judiciary-subcommittee-hearing-on-oversight-of-ai/",
-   "sha256": "49398232a212d222d65945ce20a407198d17e78946b0c77993ca61ad69d7092e",
-   "verifiedAt": "2026-12-27",
+   "sha256": "2e9e165123ef07bfba1e5c50d050f130e1303409722bc32f710b887bdc23e0db",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -5636,8 +5639,8 @@
   "da109967279d55341fcabfe443d15c5282857da0013f48b9f5a44739461f0f7e/events[1].quote": {
    "status": "found",
    "url": "https://www.techpolicy.press/transcript-sam-altman-testifies-at-us-senate-hearing-on-ai-competitiveness/",
-   "sha256": "5f8d42296ee3113fbea676292c3c22ed6feaf742f4460dbdb3e19f5e88e59fad",
-   "verifiedAt": "2026-12-27",
+   "sha256": "9b9de5a1c8b0740f2606063ee6d1f84feb3bb28a67b59d83dccbd4c2fdddf278",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -5652,7 +5655,7 @@
    "status": "found",
    "url": "https://www.anthropic.com/news/statement-dario-amodei-american-ai-leadership",
    "sha256": "f2e60e20ee2935e0cd67a322ce4517b08c28038128a2f4e5d946f5c52f000558",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -5667,7 +5670,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/FR-2025-12-16/html/2025-23092.htm",
    "sha256": "b887522af2246fad7907ac73bdc4b8126db5ed09b08e676dd4070ee6668cdf4d",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -5682,7 +5685,7 @@
    "status": "found",
    "url": "https://www.whitehouse.gov/wp-content/uploads/2026/03/03.20.26-National-Policy-Framework-for-Artificial-Intelligence-Legislative-Recommendations.pdf",
    "sha256": "d4f8973f19d7318137ebba973d03ea63af032123d3e629b5d1831cd24af1d6c0",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -5694,40 +5697,18 @@
    "startPage": 1
   },
   "b44d8005d6538d56733cee957f21f6da6a78ffffeb49a276cb83965d8985e80d/events[2].quote": {
-   "status": "found",
-   "url": "https://www.federalregister.gov/documents/full_text/text/2026/06/05/2026-11415.txt",
-   "sha256": "6ad66b8e9936e8a3fc1b8c2044f86264f0f590aa015f6bb74708e43cfbadc2e6",
-   "verifiedAt": "2026-12-27",
-   "layout": false,
-   "spans": [
-    [
-     2080,
-     2206
-    ]
-   ],
-   "normalization": "normalized",
-   "startPage": 1
+   "status": "missing",
+   "url": null
   },
   "b44d8005d6538d56733cee957f21f6da6a78ffffeb49a276cb83965d8985e80d/events[3].quote": {
-   "status": "found",
-   "url": "https://www.federalregister.gov/documents/full_text/text/2026/10/02/2026-20321.txt",
-   "sha256": "26c825f950be0e299f410416dda98689ab20e8d72bd80f70649d5216f098ea64",
-   "verifiedAt": "2026-12-27",
-   "layout": false,
-   "spans": [
-    [
-     2209,
-     2326
-    ]
-   ],
-   "normalization": "normalized",
-   "startPage": 1
+   "status": "missing",
+   "url": null
   },
   "8d082145e7804b96bc4fff1b96de8abd2591bfd37edde8c9d09cbe61ce144f52/steps[2].excerpt": {
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr1rh/html/BILLS-119hr1rh.htm",
    "sha256": "23f1c8ffb744db5c8e2e7146ebb38b896ce732c05865058388e9344776208bc1",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -5742,7 +5723,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr1eh/html/BILLS-119hr1eh.htm",
    "sha256": "8c31f1ae49c9738d9bdf2086e25d48cf2330b85a65ac9b85f624486837a2ca91",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -5757,7 +5738,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/CREC-2025-06-28/html/CREC-2025-06-28-pt1-PgS3687-2.htm",
    "sha256": "d6d17863324d78aea9c5707485c5e22d5f445d2ed28f3fb8809aa34476a8aaf4",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -5772,7 +5753,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/CREC-2025-06-28/html/CREC-2025-06-28-pt1-PgS4022-4.htm",
    "sha256": "0c0aed32f2db7911b3cad6412298e35f17cdd20fc7175b5ae4eb0fc4fef6f9fe",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -5787,7 +5768,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/CREC-2025-06-30/html/CREC-2025-06-30-pt1-PgS4089.htm",
    "sha256": "ba458625ea47711bfe10c8946b5702248128b956b105c7d87e882e66d441d722",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -5802,7 +5783,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr5388ih/html/BILLS-119hr5388ih.htm",
    "sha256": "4631e1e6cc930dda029f0d59e020430cf7cb9164f3ebbe02291515c1602c6544",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -5817,7 +5798,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/FR-2025-12-16/html/2025-23092.htm",
    "sha256": "b887522af2246fad7907ac73bdc4b8126db5ed09b08e676dd4070ee6668cdf4d",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -5832,7 +5813,7 @@
    "status": "found",
    "url": "https://www.whitehouse.gov/wp-content/uploads/2026/03/03.20.26-National-Policy-Framework-for-Artificial-Intelligence-Legislative-Recommendations.pdf",
    "sha256": "d4f8973f19d7318137ebba973d03ea63af032123d3e629b5d1831cd24af1d6c0",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -5847,7 +5828,7 @@
    "status": "found",
    "url": "https://trahan.house.gov/uploadedfiles/the_great_american_ai_act_discussion_draft.pdf",
    "sha256": "f4be2618894223baa701e1ca5c3497134318435ac8370abb0013c3ea786b6ebc",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -5862,7 +5843,7 @@
    "status": "found",
    "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr9925ih/html/BILLS-119hr9925ih.htm",
    "sha256": "1cb2203f39667e6d323d270503b49a17d49af9a5ab245a4c90646a7a29b3c9d1",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -5877,7 +5858,7 @@
    "status": "found",
    "url": "https://trahan.house.gov/uploadedfiles/frontier_2.0.pdf#page=138",
    "sha256": "37aa46c9a849a0d5161bf23b6ad3ee17ef9eaba09ffd6212132ef0bff26b6f03",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -5892,7 +5873,7 @@
    "status": "found",
    "url": "https://web.archive.org/web/20240727102007id_/https://s3.documentcloud.org/documents/25003075/sia-sb-1047-anthropic.pdf",
    "sha256": "51e63bc94b0112be991e95bb06fc68dad2abdfb25c78174aa4cd0e651fcccdae",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -5907,7 +5888,7 @@
    "status": "found",
    "url": "https://cdn.sanity.io/files/4zrzovbb/website/6a3b14a98a781a6b69b9a3c5b65da26a44ecddc6.pdf",
    "sha256": "52f1277021d18c15319acd4f2db8746c5bf8e200b248037b8fcd0f056098bacc",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -5922,7 +5903,7 @@
    "status": "found",
    "url": "https://web.archive.org/web/20240828202942id_/https://s3.documentcloud.org/documents/25064002/openai-opposition-letter-ca-sb-1047.pdf",
    "sha256": "d0c98854527f67013a4c140da8c0a14b5bf61c2c093ea90ac44496e5a7db8f73",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -5937,7 +5918,7 @@
    "status": "found",
    "url": "https://static.politico.com/e0/fd/e56dfaad40b39f29dd1dfa1164da/sb-1047-letter-6-25-24.pdf",
    "sha256": "6318bfa6e4f42246d3165c60f9cdf21aabcb9d6a195d25b4526375887e5fbf92",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -5952,7 +5933,7 @@
    "status": "found",
    "url": "https://static.politico.com/95/0a/a317efe44616af436ce6a4f32647/founder-led-statement-on-sb1047-june-20-2024-2.pdf",
    "sha256": "a8fcdd538f1a7d6df5dd4b4f712d95e8c2cf22a7e92e416474dfb420525a97d0",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -5967,7 +5948,7 @@
    "status": "found",
    "url": "https://sd11.senate.ca.gov/news/senator-wieners-groundbreaking-artificial-intelligence-bill-advances-assembly-floor-amendments",
    "sha256": "291822aa42b838bf753ede59c567e1e43be50b4ecdbaf052ca6810fb22453bef",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -5982,7 +5963,7 @@
    "status": "found",
    "url": "https://www.gov.ca.gov/wp-content/uploads/2024/09/SB-1047-Veto-Message.pdf",
    "sha256": "fe604e68446fc6db1ea1f4af6078d74d3feb184256147a4c83bcdbdfc77f83c2",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -5996,8 +5977,8 @@
   "6764c07ad0e11d9f2542b1f12fb20c3d34a7c2d0611ce85fd44b34b7b4b15ae8/quote": {
    "status": "found",
    "url": "https://www.anthropic.com/news/anthropic-is-endorsing-sb-53",
-   "sha256": "50fd16203a960e9cf1fa148a668ad4ef64e3ab7152bf044c30b6581dde1da49d",
-   "verifiedAt": "2026-12-27",
+   "sha256": "41245a29b1ebab8200b6e8491d5ae3021bd2c6a8fe5bf30525a7de2499b6e1a9",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6011,8 +5992,8 @@
   "2b7616facbc1f6cbc9d545e4d48162cb0f0f3cfe182de05a19c15c2bfbdf0a12/quote": {
    "status": "found",
    "url": "https://www.anthropic.com/news/anthropic-is-endorsing-sb-53",
-   "sha256": "50fd16203a960e9cf1fa148a668ad4ef64e3ab7152bf044c30b6581dde1da49d",
-   "verifiedAt": "2026-12-27",
+   "sha256": "41245a29b1ebab8200b6e8491d5ae3021bd2c6a8fe5bf30525a7de2499b6e1a9",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6026,8 +6007,8 @@
   "2d0a005af30f29db24ced35c66640851f3bdbe46b424ac3b6e9281bf521ea5c6/quote": {
    "status": "found",
    "url": "https://openai.com/global-affairs/letter-to-governor-newsom-on-harmonized-regulation/",
-   "sha256": "f43c6fc34e9c647822e6ce7fcbb37ccf702011e450cf4256d67ef0e6c1cfb2a2",
-   "verifiedAt": "2026-12-27",
+   "sha256": "49657537b2e1a4d4c50a9c7f3e59d3432914c353e0a274ac15c1de9764e1890c",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6042,7 +6023,7 @@
    "status": "found",
    "url": "https://cdn.openai.com/pdf/openai-letter-to-governor-newsom-20261020.pdf",
    "sha256": "efa79cf613212c4901629ffa54b6ec79ff90b2fa0c6f20e4a812bd0e148f60b8",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6057,7 +6038,7 @@
    "status": "found",
    "url": "https://cdn.openai.com/pdf/openai-letter-to-governor-newsom-20261020.pdf",
    "sha256": "efa79cf613212c4901629ffa54b6ec79ff90b2fa0c6f20e4a812bd0e148f60b8",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6072,7 +6053,7 @@
    "status": "found",
    "url": "https://apcp.assembly.ca.gov/system/files/2025-09/sb-53-wiener-apcp-analysis-9.11.pdf",
    "sha256": "17dc3b3a92f7cb661f1bbdce8f760586edfd26dce643c7187348966d0878760e",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6087,7 +6068,7 @@
    "status": "found",
    "url": "https://apcp.assembly.ca.gov/system/files/2025-09/sb-53-wiener-apcp-analysis-9.11.pdf",
    "sha256": "17dc3b3a92f7cb661f1bbdce8f760586edfd26dce643c7187348966d0878760e",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6102,7 +6083,7 @@
    "status": "found",
    "url": "https://apcp.assembly.ca.gov/system/files/2025-09/sb-53-wiener-apcp-analysis-9.11.pdf",
    "sha256": "17dc3b3a92f7cb661f1bbdce8f760586edfd26dce643c7187348966d0878760e",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6117,7 +6098,7 @@
    "status": "found",
    "url": "https://apcp.assembly.ca.gov/system/files/2025-09/sb-53-wiener-apcp-analysis-9.11.pdf",
    "sha256": "17dc3b3a92f7cb661f1bbdce8f760586edfd26dce643c7187348966d0878760e",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6132,7 +6113,7 @@
    "status": "found",
    "url": "https://apcp.assembly.ca.gov/system/files/2025-09/sb-53-wiener-apcp-analysis-9.11.pdf",
    "sha256": "17dc3b3a92f7cb661f1bbdce8f760586edfd26dce643c7187348966d0878760e",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6147,7 +6128,7 @@
    "status": "found",
    "url": "https://apcp.assembly.ca.gov/system/files/2025-09/sb-53-wiener-apcp-analysis-9.11.pdf",
    "sha256": "17dc3b3a92f7cb661f1bbdce8f760586edfd26dce643c7187348966d0878760e",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6162,7 +6143,7 @@
    "status": "found",
    "url": "https://apcp.assembly.ca.gov/system/files/2025-09/sb-53-wiener-apcp-analysis-9.11.pdf",
    "sha256": "17dc3b3a92f7cb661f1bbdce8f760586edfd26dce643c7187348966d0878760e",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6176,8 +6157,8 @@
   "a8a524617cc190a48da2e0dd579e10983fef87db4603e2a455c63a52ebe14579/quote": {
    "status": "found",
    "url": "https://www.gov.ca.gov/2025/09/29/governor-newsom-signs-sb-53-advancing-californias-world-leading-artificial-intelligence-industry/",
-   "sha256": "2b7a48d164a28f9d5e32d4d89fbebf9cacd7d0b662edd11130e3f1d52856d883",
-   "verifiedAt": "2026-12-27",
+   "sha256": "dd525f4f72a94b442e7228bc98e4fa52a432252d28a490058b73e4fb18d00395",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6192,7 +6173,7 @@
    "status": "found",
    "url": "https://web.archive.org/web/20251220120000id_/https://www.governor.ny.gov/news/governor-hochul-signs-nation-leading-legislation-require-ai-frameworks-ai-frontier-models",
    "sha256": "4f37c175d70cb3e92efb40e175ed9ea6b21e414d354b615a03271e226cd2e4a2",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6206,8 +6187,8 @@
   "5dfa2cff41b37f21ea0ce531fc14084ebce96e571db1d6d5f85d22ca0d60da11/quote": {
    "status": "found",
    "url": "https://capitolnewsillinois.com/news/illinois-lawmakers-pass-landmark-ai-accountability-bill/",
-   "sha256": "47fe195494b2ed4b79e0ddd218c79d60f7459294e5831ad76a186bf55f48f7cf",
-   "verifiedAt": "2026-12-27",
+   "sha256": "03abff142a955a458535580fb1b3d828cd33605b945dde2821b29b7e26fbd678",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6221,8 +6202,8 @@
   "2404b2ac32407f7c13a4540a7b52b09aa6e65302ca3c407c5d8ab2ae0a6c87ef/quote": {
    "status": "found",
    "url": "https://capitolnewsillinois.com/news/illinois-lawmakers-pass-landmark-ai-accountability-bill/",
-   "sha256": "47fe195494b2ed4b79e0ddd218c79d60f7459294e5831ad76a186bf55f48f7cf",
-   "verifiedAt": "2026-12-27",
+   "sha256": "03abff142a955a458535580fb1b3d828cd33605b945dde2821b29b7e26fbd678",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6236,8 +6217,8 @@
   "a186ea472f0a69730b0839e71fe69f3cc00d8682de6d7e43dbd910f66884fc13/quote": {
    "status": "found",
    "url": "https://capitolnewsillinois.com/news/illinois-lawmakers-pass-landmark-ai-accountability-bill/",
-   "sha256": "47fe195494b2ed4b79e0ddd218c79d60f7459294e5831ad76a186bf55f48f7cf",
-   "verifiedAt": "2026-12-27",
+   "sha256": "03abff142a955a458535580fb1b3d828cd33605b945dde2821b29b7e26fbd678",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6251,8 +6232,8 @@
   "49eae20d585eb4a3c39067a25be16d3d2393acdc19f4d5c7328f285e48455fd8/quote": {
    "status": "found",
    "url": "https://www.theverge.com/ai-artificial-intelligence/849293/ai-alliance-universities-colleges-funding-ad-campaign-against-raise-act",
-   "sha256": "82769c5de6c8c38d430e3e86c7d519fe62337585f7ee69b8811cf80129afd439",
-   "verifiedAt": "2026-12-27",
+   "sha256": "45436962e99783d80fbf878a385d13447fd70830f7c8fd5c4983883c414cfbee",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6267,7 +6248,7 @@
    "status": "found",
    "url": "https://web.archive.org/web/20240727102007id_/https://s3.documentcloud.org/documents/25003075/sia-sb-1047-anthropic.pdf",
    "sha256": "51e63bc94b0112be991e95bb06fc68dad2abdfb25c78174aa4cd0e651fcccdae",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6282,7 +6263,7 @@
    "status": "found",
    "url": "https://web.archive.org/web/20240727102007id_/https://s3.documentcloud.org/documents/25003075/sia-sb-1047-anthropic.pdf",
    "sha256": "51e63bc94b0112be991e95bb06fc68dad2abdfb25c78174aa4cd0e651fcccdae",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6297,7 +6278,7 @@
    "status": "found",
    "url": "https://web.archive.org/web/20240727102007id_/https://s3.documentcloud.org/documents/25003075/sia-sb-1047-anthropic.pdf",
    "sha256": "51e63bc94b0112be991e95bb06fc68dad2abdfb25c78174aa4cd0e651fcccdae",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6312,7 +6293,7 @@
    "status": "found",
    "url": "https://web.archive.org/web/20240727102007id_/https://s3.documentcloud.org/documents/25003075/sia-sb-1047-anthropic.pdf",
    "sha256": "51e63bc94b0112be991e95bb06fc68dad2abdfb25c78174aa4cd0e651fcccdae",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6327,7 +6308,7 @@
    "status": "found",
    "url": "https://web.archive.org/web/20240727102007id_/https://s3.documentcloud.org/documents/25003075/sia-sb-1047-anthropic.pdf",
    "sha256": "51e63bc94b0112be991e95bb06fc68dad2abdfb25c78174aa4cd0e651fcccdae",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6342,7 +6323,7 @@
    "status": "found",
    "url": "https://web.archive.org/web/20240727102007id_/https://s3.documentcloud.org/documents/25003075/sia-sb-1047-anthropic.pdf",
    "sha256": "51e63bc94b0112be991e95bb06fc68dad2abdfb25c78174aa4cd0e651fcccdae",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6357,7 +6338,7 @@
    "status": "found",
    "url": "https://web.archive.org/web/20240727102007id_/https://s3.documentcloud.org/documents/25003075/sia-sb-1047-anthropic.pdf",
    "sha256": "51e63bc94b0112be991e95bb06fc68dad2abdfb25c78174aa4cd0e651fcccdae",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6372,7 +6353,7 @@
    "status": "found",
    "url": "https://web.archive.org/web/20240727102007id_/https://s3.documentcloud.org/documents/25003075/sia-sb-1047-anthropic.pdf",
    "sha256": "51e63bc94b0112be991e95bb06fc68dad2abdfb25c78174aa4cd0e651fcccdae",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6387,7 +6368,7 @@
    "status": "found",
    "url": "https://web.archive.org/web/20240727102007id_/https://s3.documentcloud.org/documents/25003075/sia-sb-1047-anthropic.pdf",
    "sha256": "51e63bc94b0112be991e95bb06fc68dad2abdfb25c78174aa4cd0e651fcccdae",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6402,7 +6383,7 @@
    "status": "found",
    "url": "https://web.archive.org/web/20240727102007id_/https://s3.documentcloud.org/documents/25003075/sia-sb-1047-anthropic.pdf",
    "sha256": "51e63bc94b0112be991e95bb06fc68dad2abdfb25c78174aa4cd0e651fcccdae",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6417,7 +6398,7 @@
    "status": "found",
    "url": "https://web.archive.org/web/20240727102007id_/https://s3.documentcloud.org/documents/25003075/sia-sb-1047-anthropic.pdf",
    "sha256": "51e63bc94b0112be991e95bb06fc68dad2abdfb25c78174aa4cd0e651fcccdae",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6432,7 +6413,7 @@
    "status": "found",
    "url": "https://web.archive.org/web/20240727102007id_/https://s3.documentcloud.org/documents/25003075/sia-sb-1047-anthropic.pdf",
    "sha256": "51e63bc94b0112be991e95bb06fc68dad2abdfb25c78174aa4cd0e651fcccdae",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6447,7 +6428,7 @@
    "status": "found",
    "url": "https://web.archive.org/web/20240727102007id_/https://s3.documentcloud.org/documents/25003075/sia-sb-1047-anthropic.pdf",
    "sha256": "51e63bc94b0112be991e95bb06fc68dad2abdfb25c78174aa4cd0e651fcccdae",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6462,7 +6443,7 @@
    "status": "found",
    "url": "https://web.archive.org/web/20240727102007id_/https://s3.documentcloud.org/documents/25003075/sia-sb-1047-anthropic.pdf",
    "sha256": "51e63bc94b0112be991e95bb06fc68dad2abdfb25c78174aa4cd0e651fcccdae",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6477,7 +6458,7 @@
    "status": "found",
    "url": "https://web.archive.org/web/20240727102007id_/https://s3.documentcloud.org/documents/25003075/sia-sb-1047-anthropic.pdf",
    "sha256": "51e63bc94b0112be991e95bb06fc68dad2abdfb25c78174aa4cd0e651fcccdae",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6492,7 +6473,7 @@
    "status": "found",
    "url": "https://cdn.sanity.io/files/4zrzovbb/website/6a3b14a98a781a6b69b9a3c5b65da26a44ecddc6.pdf",
    "sha256": "52f1277021d18c15319acd4f2db8746c5bf8e200b248037b8fcd0f056098bacc",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6506,8 +6487,8 @@
   "07e3dc1c3ca1a0676f69def7c3f452898360d5bd0bcf1de22518c8bbf9ad66c2/requestQuote": {
    "status": "found",
    "url": "https://openai.com/global-affairs/letter-to-governor-newsom-on-harmonized-regulation/",
-   "sha256": "f43c6fc34e9c647822e6ce7fcbb37ccf702011e450cf4256d67ef0e6c1cfb2a2",
-   "verifiedAt": "2026-12-27",
+   "sha256": "49657537b2e1a4d4c50a9c7f3e59d3432914c353e0a274ac15c1de9764e1890c",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6522,7 +6503,7 @@
    "status": "found",
    "url": "https://cdn.openai.com/pdf/openai-letter-to-governor-newsom-20261020.pdf",
    "sha256": "efa79cf613212c4901629ffa54b6ec79ff90b2fa0c6f20e4a812bd0e148f60b8",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6537,7 +6518,7 @@
    "status": "found",
    "url": "https://cdn.openai.com/pdf/openai-letter-to-governor-newsom-20261020.pdf",
    "sha256": "efa79cf613212c4901629ffa54b6ec79ff90b2fa0c6f20e4a812bd0e148f60b8",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6551,8 +6532,8 @@
   "2d29796da343977c1c4ad8417f67dc2fa56f49cd98e5dcef21ad82c03e0ff8ae/requestQuote": {
    "status": "found",
    "url": "https://www.anthropic.com/news/anthropic-is-endorsing-sb-53",
-   "sha256": "50fd16203a960e9cf1fa148a668ad4ef64e3ab7152bf044c30b6581dde1da49d",
-   "verifiedAt": "2026-12-27",
+   "sha256": "41245a29b1ebab8200b6e8491d5ae3021bd2c6a8fe5bf30525a7de2499b6e1a9",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6567,7 +6548,7 @@
    "status": "found",
    "url": "https://web.archive.org/web/20240727102007id_/https://s3.documentcloud.org/documents/25003075/sia-sb-1047-anthropic.pdf",
    "sha256": "51e63bc94b0112be991e95bb06fc68dad2abdfb25c78174aa4cd0e651fcccdae",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6582,7 +6563,7 @@
    "status": "found",
    "url": "https://web.archive.org/web/20240905145313id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
    "sha256": "cc3abfc328985797d8f9cc55fc1ee3e18532d170721e0aa3de396c6052258d80",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6597,7 +6578,7 @@
    "status": "found",
    "url": "https://web.archive.org/web/20240722165529id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
    "sha256": "75ace5be4149e665b3f7029ebd8a29b3b1b7282b04c176f2fbe06e703f413313",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6612,7 +6593,7 @@
    "status": "found",
    "url": "https://web.archive.org/web/20240727102007id_/https://s3.documentcloud.org/documents/25003075/sia-sb-1047-anthropic.pdf",
    "sha256": "51e63bc94b0112be991e95bb06fc68dad2abdfb25c78174aa4cd0e651fcccdae",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6627,7 +6608,7 @@
    "status": "found",
    "url": "https://web.archive.org/web/20240905145313id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
    "sha256": "cc3abfc328985797d8f9cc55fc1ee3e18532d170721e0aa3de396c6052258d80",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6642,7 +6623,7 @@
    "status": "found",
    "url": "https://web.archive.org/web/20240722165529id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
    "sha256": "75ace5be4149e665b3f7029ebd8a29b3b1b7282b04c176f2fbe06e703f413313",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6657,7 +6638,7 @@
    "status": "found",
    "url": "https://web.archive.org/web/20240727102007id_/https://s3.documentcloud.org/documents/25003075/sia-sb-1047-anthropic.pdf",
    "sha256": "51e63bc94b0112be991e95bb06fc68dad2abdfb25c78174aa4cd0e651fcccdae",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6672,7 +6653,7 @@
    "status": "found",
    "url": "https://web.archive.org/web/20240905145313id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
    "sha256": "cc3abfc328985797d8f9cc55fc1ee3e18532d170721e0aa3de396c6052258d80",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6687,7 +6668,7 @@
    "status": "found",
    "url": "https://web.archive.org/web/20240722165529id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
    "sha256": "75ace5be4149e665b3f7029ebd8a29b3b1b7282b04c176f2fbe06e703f413313",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6702,7 +6683,7 @@
    "status": "found",
    "url": "https://web.archive.org/web/20240727102007id_/https://s3.documentcloud.org/documents/25003075/sia-sb-1047-anthropic.pdf",
    "sha256": "51e63bc94b0112be991e95bb06fc68dad2abdfb25c78174aa4cd0e651fcccdae",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6717,7 +6698,7 @@
    "status": "found",
    "url": "https://web.archive.org/web/20240905145313id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
    "sha256": "cc3abfc328985797d8f9cc55fc1ee3e18532d170721e0aa3de396c6052258d80",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6732,7 +6713,7 @@
    "status": "found",
    "url": "https://web.archive.org/web/20240722165529id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
    "sha256": "75ace5be4149e665b3f7029ebd8a29b3b1b7282b04c176f2fbe06e703f413313",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6747,7 +6728,7 @@
    "status": "found",
    "url": "https://web.archive.org/web/20240727102007id_/https://s3.documentcloud.org/documents/25003075/sia-sb-1047-anthropic.pdf",
    "sha256": "51e63bc94b0112be991e95bb06fc68dad2abdfb25c78174aa4cd0e651fcccdae",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6762,7 +6743,7 @@
    "status": "found",
    "url": "https://web.archive.org/web/20240905145313id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
    "sha256": "cc3abfc328985797d8f9cc55fc1ee3e18532d170721e0aa3de396c6052258d80",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6777,7 +6758,7 @@
    "status": "found",
    "url": "https://web.archive.org/web/20240722165529id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
    "sha256": "75ace5be4149e665b3f7029ebd8a29b3b1b7282b04c176f2fbe06e703f413313",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6792,7 +6773,7 @@
    "status": "found",
    "url": "https://web.archive.org/web/20240727102007id_/https://s3.documentcloud.org/documents/25003075/sia-sb-1047-anthropic.pdf",
    "sha256": "51e63bc94b0112be991e95bb06fc68dad2abdfb25c78174aa4cd0e651fcccdae",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6807,7 +6788,7 @@
    "status": "found",
    "url": "https://web.archive.org/web/20240905145313id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
    "sha256": "cc3abfc328985797d8f9cc55fc1ee3e18532d170721e0aa3de396c6052258d80",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6822,7 +6803,7 @@
    "status": "found",
    "url": "https://web.archive.org/web/20240722165529id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
    "sha256": "75ace5be4149e665b3f7029ebd8a29b3b1b7282b04c176f2fbe06e703f413313",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6837,7 +6818,7 @@
    "status": "found",
    "url": "https://apcp.assembly.ca.gov/system/files/2025-09/sb-53-wiener-apcp-analysis-9.11.pdf",
    "sha256": "17dc3b3a92f7cb661f1bbdce8f760586edfd26dce643c7187348966d0878760e",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6852,7 +6833,7 @@
    "status": "found",
    "url": "https://web.archive.org/web/20251001151145id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB53",
    "sha256": "42ba5c2c3a077bfb565f1f4fd29450aaa320ccdb019814a2765201ed19bbc725",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6867,7 +6848,7 @@
    "status": "found",
    "url": "https://web.archive.org/web/20250718133103id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB53",
    "sha256": "1a2f22ffb5175e5e0d52304c182385d15db262ea3fdaff9bf58f1b20d65d09ae",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6882,7 +6863,7 @@
    "status": "found",
    "url": "https://web.archive.org/web/20240722165529id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
    "sha256": "75ace5be4149e665b3f7029ebd8a29b3b1b7282b04c176f2fbe06e703f413313",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6897,7 +6878,7 @@
    "status": "found",
    "url": "https://web.archive.org/web/20240727102007id_/https://s3.documentcloud.org/documents/25003075/sia-sb-1047-anthropic.pdf",
    "sha256": "51e63bc94b0112be991e95bb06fc68dad2abdfb25c78174aa4cd0e651fcccdae",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6912,7 +6893,7 @@
    "status": "found",
    "url": "https://sd11.senate.ca.gov/news/senator-wieners-groundbreaking-artificial-intelligence-bill-advances-assembly-floor-amendments",
    "sha256": "291822aa42b838bf753ede59c567e1e43be50b4ecdbaf052ca6810fb22453bef",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6927,7 +6908,7 @@
    "status": "found",
    "url": "https://cdn.sanity.io/files/4zrzovbb/website/6a3b14a98a781a6b69b9a3c5b65da26a44ecddc6.pdf",
    "sha256": "52f1277021d18c15319acd4f2db8746c5bf8e200b248037b8fcd0f056098bacc",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6942,7 +6923,7 @@
    "status": "found",
    "url": "https://web.archive.org/web/20240905145313id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
    "sha256": "cc3abfc328985797d8f9cc55fc1ee3e18532d170721e0aa3de396c6052258d80",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6957,7 +6938,7 @@
    "status": "found",
    "url": "https://www.gov.ca.gov/wp-content/uploads/2024/09/SB-1047-Veto-Message.pdf",
    "sha256": "fe604e68446fc6db1ea1f4af6078d74d3feb184256147a4c83bcdbdfc77f83c2",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6972,7 +6953,7 @@
    "status": "found",
    "url": "https://web.archive.org/web/20250718133103id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB53",
    "sha256": "1a2f22ffb5175e5e0d52304c182385d15db262ea3fdaff9bf58f1b20d65d09ae",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -6986,8 +6967,8 @@
   "d63c7e58c1296a0ae133d4a50e59227dfcf62078037da77e14fe6574b93c93cf/events[1].quote": {
    "status": "found",
    "url": "https://openai.com/global-affairs/letter-to-governor-newsom-on-harmonized-regulation/",
-   "sha256": "f43c6fc34e9c647822e6ce7fcbb37ccf702011e450cf4256d67ef0e6c1cfb2a2",
-   "verifiedAt": "2026-12-27",
+   "sha256": "49657537b2e1a4d4c50a9c7f3e59d3432914c353e0a274ac15c1de9764e1890c",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -7001,8 +6982,8 @@
   "d63c7e58c1296a0ae133d4a50e59227dfcf62078037da77e14fe6574b93c93cf/events[2].quote": {
    "status": "found",
    "url": "https://www.anthropic.com/news/anthropic-is-endorsing-sb-53",
-   "sha256": "50fd16203a960e9cf1fa148a668ad4ef64e3ab7152bf044c30b6581dde1da49d",
-   "verifiedAt": "2026-12-27",
+   "sha256": "41245a29b1ebab8200b6e8491d5ae3021bd2c6a8fe5bf30525a7de2499b6e1a9",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -7017,7 +6998,7 @@
    "status": "found",
    "url": "https://apcp.assembly.ca.gov/system/files/2025-09/sb-53-wiener-apcp-analysis-9.11.pdf",
    "sha256": "17dc3b3a92f7cb661f1bbdce8f760586edfd26dce643c7187348966d0878760e",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -7031,8 +7012,8 @@
   "d63c7e58c1296a0ae133d4a50e59227dfcf62078037da77e14fe6574b93c93cf/events[4].quote": {
    "status": "found",
    "url": "https://www.gov.ca.gov/2025/09/29/governor-newsom-signs-sb-53-advancing-californias-world-leading-artificial-intelligence-industry/",
-   "sha256": "2b7a48d164a28f9d5e32d4d89fbebf9cacd7d0b662edd11130e3f1d52856d883",
-   "verifiedAt": "2026-12-27",
+   "sha256": "dd525f4f72a94b442e7228bc98e4fa52a432252d28a490058b73e4fb18d00395",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -7047,7 +7028,7 @@
    "status": "found",
    "url": "https://web.archive.org/web/20251220120000id_/https://www.governor.ny.gov/news/governor-hochul-signs-nation-leading-legislation-require-ai-frameworks-ai-frontier-models",
    "sha256": "4f37c175d70cb3e92efb40e175ed9ea6b21e414d354b615a03271e226cd2e4a2",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -7062,7 +7043,7 @@
    "status": "found",
    "url": "https://www.gov.ca.gov/wp-content/uploads/2026/09/FINAL-N-9-26-AI-EO-9.18.26-SIGNED.pdf",
    "sha256": "ea398613db19dd4e6479a04a93753d8efbcbfc91e5ecb8a42786721553da3fc5",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -7077,7 +7058,7 @@
    "status": "found",
    "url": "https://cdn.openai.com/pdf/openai-letter-to-governor-newsom-20261020.pdf",
    "sha256": "efa79cf613212c4901629ffa54b6ec79ff90b2fa0c6f20e4a812bd0e148f60b8",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -7092,7 +7073,7 @@
    "status": "found",
    "url": "https://web.archive.org/web/20240905145313id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
    "sha256": "cc3abfc328985797d8f9cc55fc1ee3e18532d170721e0aa3de396c6052258d80",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -7107,7 +7088,7 @@
    "status": "found",
    "url": "https://web.archive.org/web/20251001151145id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB53",
    "sha256": "42ba5c2c3a077bfb565f1f4fd29450aaa320ccdb019814a2765201ed19bbc725",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -7131,13 +7112,14 @@
     ]
    ],
    "normalization": "normalized",
-   "startPage": 1
+   "startPage": 1,
+   "availability": "unreachable"
   },
   "75056e3704e5f863c7d571d56785a87b0d64b65ed7727d35f1452922506339a7/steps[0].excerpt": {
    "status": "found",
    "url": "https://web.archive.org/web/20240905145313id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
    "sha256": "cc3abfc328985797d8f9cc55fc1ee3e18532d170721e0aa3de396c6052258d80",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -7152,7 +7134,7 @@
    "status": "found",
    "url": "https://web.archive.org/web/20251001151145id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB53",
    "sha256": "42ba5c2c3a077bfb565f1f4fd29450aaa320ccdb019814a2765201ed19bbc725",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -7167,7 +7149,7 @@
    "status": "found",
    "url": "https://web.archive.org/web/20251220120000id_/https://www.governor.ny.gov/news/governor-hochul-signs-nation-leading-legislation-require-ai-frameworks-ai-frontier-models",
    "sha256": "4f37c175d70cb3e92efb40e175ed9ea6b21e414d354b615a03271e226cd2e4a2",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -7191,13 +7173,14 @@
     ]
    ],
    "normalization": "normalized",
-   "startPage": 1
+   "startPage": 1,
+   "availability": "unreachable"
   },
   "210cded25bf7793b3368a2b83b3af93909841be6bcdcd4b5f303b59764978aae/thresholds[0].quote": {
    "status": "found",
    "url": "https://web.archive.org/web/20240905145313id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
    "sha256": "cc3abfc328985797d8f9cc55fc1ee3e18532d170721e0aa3de396c6052258d80",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -7212,7 +7195,7 @@
    "status": "found",
    "url": "https://web.archive.org/web/20240905145313id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
    "sha256": "cc3abfc328985797d8f9cc55fc1ee3e18532d170721e0aa3de396c6052258d80",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -7227,7 +7210,7 @@
    "status": "found",
    "url": "https://web.archive.org/web/20240905145313id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
    "sha256": "cc3abfc328985797d8f9cc55fc1ee3e18532d170721e0aa3de396c6052258d80",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -7242,7 +7225,7 @@
    "status": "found",
    "url": "https://web.archive.org/web/20240905145313id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047",
    "sha256": "cc3abfc328985797d8f9cc55fc1ee3e18532d170721e0aa3de396c6052258d80",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -7257,7 +7240,7 @@
    "status": "found",
    "url": "https://apcp.assembly.ca.gov/system/files/2025-09/sb-53-wiener-apcp-analysis-9.11.pdf",
    "sha256": "17dc3b3a92f7cb661f1bbdce8f760586edfd26dce643c7187348966d0878760e",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -7272,7 +7255,7 @@
    "status": "found",
    "url": "https://web.archive.org/web/20251001151145id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB53",
    "sha256": "42ba5c2c3a077bfb565f1f4fd29450aaa320ccdb019814a2765201ed19bbc725",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -7287,7 +7270,7 @@
    "status": "found",
    "url": "https://apcp.assembly.ca.gov/system/files/2025-09/sb-53-wiener-apcp-analysis-9.11.pdf",
    "sha256": "17dc3b3a92f7cb661f1bbdce8f760586edfd26dce643c7187348966d0878760e",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -7302,7 +7285,7 @@
    "status": "found",
    "url": "https://apcp.assembly.ca.gov/system/files/2025-09/sb-53-wiener-apcp-analysis-9.11.pdf",
    "sha256": "17dc3b3a92f7cb661f1bbdce8f760586edfd26dce643c7187348966d0878760e",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -7317,7 +7300,7 @@
    "status": "found",
    "url": "https://web.archive.org/web/20251220120000id_/https://www.governor.ny.gov/news/governor-hochul-signs-nation-leading-legislation-require-ai-frameworks-ai-frontier-models",
    "sha256": "4f37c175d70cb3e92efb40e175ed9ea6b21e414d354b615a03271e226cd2e4a2",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -7332,7 +7315,7 @@
    "status": "found",
    "url": "https://web.archive.org/web/20251220120000id_/https://www.governor.ny.gov/news/governor-hochul-signs-nation-leading-legislation-require-ai-frameworks-ai-frontier-models",
    "sha256": "4f37c175d70cb3e92efb40e175ed9ea6b21e414d354b615a03271e226cd2e4a2",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -7347,7 +7330,7 @@
    "status": "found",
    "url": "https://content.leg.colorado.gov/sites/default/files/2024a_205_signed.pdf",
    "sha256": "78e005452a2a05176618c4b84f2b772d14b47eb1b8e556414a40fe49fae98d77",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -7362,7 +7345,7 @@
    "status": "found",
    "url": "https://leg.colorado.gov/bill_files/116432/download",
    "sha256": "902740b73dcbaf0fc5bb967551325cd042fee8b508ae38e5c1e36e1873ff383a",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -7377,7 +7360,7 @@
    "status": "found",
    "url": "https://content.leg.colorado.gov/sites/default/files/2024a_205_signed.pdf",
    "sha256": "78e005452a2a05176618c4b84f2b772d14b47eb1b8e556414a40fe49fae98d77",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -7392,7 +7375,7 @@
    "status": "found",
    "url": "https://leg.colorado.gov/bill_files/116432/download",
    "sha256": "902740b73dcbaf0fc5bb967551325cd042fee8b508ae38e5c1e36e1873ff383a",
-   "verifiedAt": "2026-12-27",
+   "verifiedAt": "2026-12-28",
    "layout": false,
    "spans": [
     [
@@ -8618,12 +8601,12 @@
    "status": "found"
   },
   "It is the policy of the United States to promote AI innovation and security by working collaboratively with the private sector": {
-   "url": "https://www.federalregister.gov/documents/full_text/text/2026/06/05/2026-11415.txt",
-   "status": "found"
+   "url": null,
+   "status": "missing"
   },
   "the executive branch shall use the terms \"Super Intelligence\" and \"SI\" in place of \"Artificial Intelligence\" and \"AI\"": {
-   "url": "https://www.federalregister.gov/documents/full_text/text/2026/10/02/2026-20321.txt",
-   "status": "found"
+   "url": null,
+   "status": "missing"
   },
   "no eligible entity or political subdivision thereof to which funds made available under subsection (b)(5)(A) are obligated on or after the date of enactment of this subsection may enforce, during the 5-year period beginning on the date of enactment of this subsection, any law or regulation of that eligible entity or a political subdivision thereof limiting, restricting, or otherwise regulating artificial intelligence models, artificial intelligence systems, or automated decision systems entered into interstate commerce.": {
    "url": "https://www.govinfo.gov/content/pkg/CREC-2025-06-28/html/CREC-2025-06-28-pt1-PgS4022-4.htm",

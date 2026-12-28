@@ -6,8 +6,8 @@
    "bytes": 2360844,
    "etag": "\"24060c-63f0239e41f80-gzip\"",
    "modified": "Wed, 17 Sep 2025 17:04:14 GMT",
-   "checkedAt": "2026-12-27",
-   "retrievedAt": "2026-12-27",
+   "checkedAt": "2026-12-28",
+   "retrievedAt": "2026-12-28",
    "contentType": "text/plain; charset=UTF-8"
   },
   "examined": 10067,
@@ -17,28 +17,28 @@
     "sha256": "28df129d318c272cf4045389d83bdc86478391f8df45fc3d6e6d52d37f346596",
     "indexedName": "Pair Team",
     "indexedSector": "Private sector",
-    "checkedAt": "2026-12-27"
+    "checkedAt": "2026-12-28"
    },
    "Nathan-Favini-AI-RFI-2025": {
     "url": "https://files.nitrd.gov/90-fr-9088/Nathan-Favini-AI-RFI-2025.pdf",
     "sha256": "6bef64705fc4151fa79ff23244eb8c76468f1ad737a21fe5d9f4681de4d75f9e",
     "indexedName": "Pharmaceutical Research and Manufacturers of America",
     "indexedSector": "Industry/professional/scientific association",
-    "checkedAt": "2026-12-27"
+    "checkedAt": "2026-12-28"
    },
    "PhRMA-AI-RFI-2025": {
     "url": "https://files.nitrd.gov/90-fr-9088/PhRMA-AI-RFI-2025.pdf",
     "sha256": "e0b2f16df80ecebd3c6d589513a638478ee7e8f06e848c4e764bed599c0db528",
     "indexedName": "PhRMA",
     "indexedSector": "Individual",
-    "checkedAt": "2026-12-27"
+    "checkedAt": "2026-12-28"
    },
    "AI-RFI-2025-1344": {
     "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1344.pdf",
     "sha256": "216416c76bf4714364d36e79657e38136c3a31421e416ff48f0e9c14359c62e7",
     "indexedName": "Wiley",
     "indexedSector": "Individual",
-    "checkedAt": "2026-12-27"
+    "checkedAt": "2026-12-28"
    }
   },
   "matched": 178,
@@ -5340,12 +5340,12 @@
  "meetings": {
   "source": {
    "url": "https://www.reginfo.gov/public/do/eom12866SearchResults?pubId=&rin=0694-AJ90&viewRule=true",
-   "sha256": "2e2dad258464270ea99e0548072d573b71cd18c30cefcc1e97977682bb11b544",
+   "sha256": "f21f901c7c347eee32c21e1faf97d9d8e8b4985815ebf72e573075614aa9128c",
    "bytes": 55047,
    "etag": null,
    "modified": null,
-   "checkedAt": "2026-12-27",
-   "retrievedAt": "2026-12-27",
+   "checkedAt": "2026-12-28",
+   "retrievedAt": "2026-12-28",
    "contentType": "text/html;charset=UTF-8"
   },
   "rin": "0694-AJ90",
@@ -5361,7 +5361,7 @@
     "client": "",
     "materials": [],
     "url": "https://www.reginfo.gov/public/do/viewEO12866Meeting?viewRule=true&rin=0694-AJ90&meetingId=989323&acronym=0694-DOC/BIS",
-    "sha256": "6e9cffbd28ab1894fe44e51df0cdb471a635d755e9d3e91fdcc26ae66a39ee3f"
+    "sha256": "9f3d84ba350d5ff6eef55c03a386775654d26506f07a07efe4001f8f9d57de43"
    },
    {
     "id": "944023",
@@ -5374,7 +5374,7 @@
     "client": "",
     "materials": [],
     "url": "https://www.reginfo.gov/public/do/viewEO12866Meeting?viewRule=true&rin=0694-AJ90&meetingId=944023&acronym=0694-DOC/BIS",
-    "sha256": "c8a4461b8e8eeba8bb24ffe271db184208a19c3d4db16a4b8691d8d45be84e94"
+    "sha256": "81fb17ae4e47ba36b1318110143250cabc7fadf9d4705bbffc2b77ca090410af"
    },
    {
     "id": "813873",
@@ -5393,7 +5393,7 @@
      "https://www.reginfo.gov/public/do/eoDownloadDocument?pubId=&eodoc=true&documentID=778346"
     ],
     "url": "https://www.reginfo.gov/public/do/viewEO12866Meeting?viewRule=true&rin=0694-AJ90&meetingId=813873&acronym=0694-DOC/BIS",
-    "sha256": "842807ae3c5c07a48b1e5c31da129e54d857c12016e5ad2df9e9adbc47822669"
+    "sha256": "a7f8afca3b59bdfcc64a4927e7c70202bf317ceb6c1eaabae191188396c1bdc2"
    },
    {
     "id": "786373",
@@ -5406,13 +5406,13 @@
     "client": "",
     "materials": [],
     "url": "https://www.reginfo.gov/public/do/viewEO12866Meeting?viewRule=true&rin=0694-AJ90&meetingId=786373&acronym=0694-DOC/BIS",
-    "sha256": "0fc53a3d8561d21d32fe4f36d57b0e5b084bbd2299d050574446010ba84b3f9b"
+    "sha256": "d175369df527f3453cff29372c96e7d0ef762437471fad7556809339d1cb3656"
    }
   ]
  },
  "comments": {
   "status": "pilot",
-  "checkedAt": "2026-12-27",
+  "checkedAt": "2026-12-28",
   "dockets": {
    "FDA-2026-N-15491": [
     "2026-26039"
@@ -5450,15 +5450,15 @@
   "documentChecks": {
    "ED-2025-OS-0118-0001": {
     "sha256": "e04af7efe4750a7603dee80ee5f604fa4d3c6b4f85aee5aaf6e628249cc5c73b",
-    "detailsCheckedAt": "2026-12-27"
+    "detailsCheckedAt": "2026-12-28"
    },
    "FDA-2024-D-4488-0001": {
     "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-    "detailsCheckedAt": "2026-12-27"
+    "detailsCheckedAt": "2026-12-28"
    },
    "FDA-2024-D-4488-0002": {
     "sha256": "6649d221b65119bc4a9433118145025b544fd3fa113e9979be84798aa175cc9a",
-    "detailsCheckedAt": "2026-12-27"
+    "detailsCheckedAt": "2026-12-28"
    }
   },
   "documents": {
@@ -6594,8 +6594,8 @@
    "bytes": 13151951,
    "etag": null,
    "modified": "Tue, 15 Dec 2026 17:30:26 GMT",
-   "checkedAt": "2026-12-27",
-   "retrievedAt": "2026-12-27",
+   "checkedAt": "2026-12-28",
+   "retrievedAt": "2026-12-28",
    "contentType": "text/csv; charset=UTF-8"
   },
   "edition": "Updated 15 December, 2026",
@@ -6611,23 +6611,23 @@
  "california": {
   "source": {
    "url": "https://www.sos.ca.gov/campaign-lobbying/helpful-resources/raw-data-campaign-finance-and-lobbying-activity",
-   "sha256": "019daee6c27d731918088985338fdd6261934b6542ac0475a7d6a096281d29a4",
+   "sha256": "bbe64fb8d07992721b50bdc398c149b93b9b5d6a78f41c14eaff165a66bd8364",
    "bytes": 30936,
    "etag": null,
    "modified": null,
-   "checkedAt": "2026-12-27",
-   "retrievedAt": "2026-12-27",
+   "checkedAt": "2026-12-28",
+   "retrievedAt": "2026-12-28",
    "contentType": "text/html; charset=UTF-8"
   },
   "export": "https://campaignfinance.cdn.sos.ca.gov/dbwebexport.zip",
   "bills": {
    "url": "https://downloads.leginfo.legislature.ca.gov/",
-   "sha256": "9f21dee92dec244c39e9deedcb01b4627037530929a7206fd3eaa452b84ecfed",
+   "sha256": "4f863d8212035ba14d41abca9915a50fde5222dbee4f98ca37af3981c366406d",
    "bytes": 8735,
    "etag": null,
    "modified": null,
-   "checkedAt": "2026-12-27",
-   "retrievedAt": "2026-12-27",
+   "checkedAt": "2026-12-28",
+   "retrievedAt": "2026-12-28",
    "contentType": "text/html;charset=ISO-8859-1"
   },
   "sessions": [
@@ -6673,15 +6673,15 @@
    }
   ],
   "billDelta": {
-   "url": "https://downloads.leginfo.legislature.ca.gov/pubinfo_daily_Sat.zip",
-   "sha256": "4554e5b02997f795dbfd6b53afef6b3ddb34a071dcbcaea8ace609dfdadd49be",
+   "url": "https://downloads.leginfo.legislature.ca.gov/pubinfo_daily_Sun.zip",
+   "sha256": "9152f1912bc3fc16cacd514b8aed7d6e7d7704583f8aa680e7ab94e59c5b73ac",
    "bytes": 2575305,
-   "etag": "\"274bc9-663887632b280\"",
-   "modified": "Sat, 26 Dec 2026 12:20:10 GMT",
-   "checkedAt": "2026-12-27",
-   "retrievedAt": "2026-12-27",
+   "etag": "\"274bc9-6639c93fad040\"",
+   "modified": "Sun, 27 Dec 2026 12:20:09 GMT",
+   "checkedAt": "2026-12-28",
+   "retrievedAt": "2026-12-28",
    "contentType": "application/zip"
   },
-  "billPublished": "2026-12-26 04:20"
+  "billPublished": "2026-12-27 04:20"
  }
 }

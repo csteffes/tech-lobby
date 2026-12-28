@@ -1,18 +1,18 @@
 {
  "schema": 1,
- "id": "01f02a0fa52073c23cad",
- "previous": "15ad9b9ba36098839af6",
- "assembledAt": "2026-12-27T23:14:22+00:00",
+ "id": "359c01343e08fa4af998",
+ "previous": "01f02a0fa52073c23cad",
+ "assembledAt": "2026-12-28T01:06:31+00:00",
  "through": "2026-q3",
  "files": {
-  "bill-catalog.json": "5cbef318386fb3bfa739cb191f142b71d961c8e6c8abfa42927db3c6a957be8e",
-  "bill-text-sources.json": "ec71dba469b455d5228055efd49ea778f595735343d49935008e6badee038d69",
-  "bills.json": "b8d86876a3407742a295ff54e26b5e1ed37f7f3cfd902babf0b41eebba5b1d89",
-  "committee-meetings.json": "97af75fe6c0751d7c7cddad0e9f5d170174faccc7431c6521666260514d80d01",
+  "bill-catalog.json": "0e0ca99d82063760511ea1c67eaf602e391a1d40e03d72fff14af4527ce26dc4",
+  "bill-text-sources.json": "52348535929ee65a91c7997897e55e2903d1802e39fe8dab870b1048b77c1c36",
+  "bills.json": "1dca619f7cd2be9cdd4229a1b526eaa555849162b351983b9ee4dacf59b2a54b",
+  "committee-meetings.json": "a8def6570c8f328d8fa0f1d97ea5a1eae56181bdf2ec34c3941ae4dc509547f1",
   "company-display-names.json": "294f77c7300b661f18fdf683b08fb477e264ec8298e3062efc6ceeae37e3f66e",
   "company-logos.json": "b4d06d2d4bc9bef23ea6b0418bd6302b4f18227b110005dfc704650bbaf40f66",
   "congress-review.json": "a33f7b0188a73ec694dbd4ccfe6fdbaff13da54944fb53d86bc41872b1735360",
-  "congress-sources.json": "104619d3c04b0eb6d0f903d41cf3300c4f7e3bf94eec241eb53640db1d2fbe65",
+  "congress-sources.json": "ad35fbf1dc3f4fa228d7d16829d849864b287887edd6794c0f1afa5fde0b7970",
   "entities.json": "9f4f6346885b0e18dbf38208f291b83b0a69f1fb440d1f878135443ba44be593",
   "evidence/action-plan.json": "ca0c1f830b01ea06488f205d656ec4bcb0aab604e3db184054c4507d41ebbc3f",
   "evidence/chips.json": "6a9145d5794583c87c15550931791d534d4b2696d1ce9360c95657e80afbbc14",
@@ -21,37 +21,37 @@
   "evidence/people-and-federal-bills.json": "393ce2fbb4b616952b8e8e842205e65ef9ef27ab5497b3683898164e973402af",
   "evidence/preemption.json": "93402cec12e1a0e6cf1232cd56ff823c9ff6eff78d0f05ff108d6539197166b2",
   "evidence/state-bills.json": "1ff2b2cfe5d1970cac492c46479d7fcd0b7f48c3d6d068243615f91138051458",
-  "evidence-rejected.json": "a5bfce73a2ccd4e78586a63f2026862b9cd2e211922ade76e89831e4bb1f483e",
-  "evidence.json": "878cfc788692828d9be17101e0750e93981e8dacce0e19eb7baad89635334292",
+  "evidence-rejected.json": "83ffa5ea9d454c4236856995bd33be2693b22acea66b52423f612cb2d4a1a406",
+  "evidence.json": "8544f93837da07e5f42d69f1d3154ada128d8b4548a75202785e34f7bea6f988",
   "executives.json": "c301313a561272793a81037dfc45e9632ffdfddb739e13c30115fcbbccf8f5df",
-  "fec-coverage.json": "2f8d8f75b8ef3812bbcd24cb04eab456cf64e1cecd483f7bdea4c74512aa9042",
+  "fec-coverage.json": "1cf2dacbbf4f447c16a5ea9e4cbdfbfdac8c6b7e27f32db7fb2971cf6a90c31b",
   "fec-cycles.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
-  "fec-discovery.json": "22bbdf59f75ed30621a10ec796591f827b957004a4d6163aaf6654fb8b993b58",
+  "fec-discovery.json": "4cfcb2c70bd89de3f4807d55b5ef27bfe05a95715a6cff22986401295f7efc3c",
   "fec-sources.json": "eef73314d96e4b52c7a9af6e86ee15dfa7e84e4974d7ae4e6d6c20a8ec524c35",
-  "fec.json": "36adb8e70744a4a4e669445822b7d326020b2ee2412de29450b2aaa0054b69d9",
+  "fec.json": "c0979e06f28472662a28e79fd50090710518d8b1dd423be292658564af6d880e",
   "federal-register.json": "2fab17ea57cbb0fc86e6da0ce86ddf3c3fbcc254947ef34ad740dc1c5310a747",
   "filing-measures.json": "8c59d24aac3c68c919776eccf82c4ed830cfd3edb7973e2a1e6f8f5df57a0401",
-  "financial-network.json": "2a94b5d43ca401f016629d3b160ac68a5e46b2b6cab7e74f6baa2c71ea947d6d",
+  "financial-network.json": "f3085c7d672c5821de3a2ee0744d2c3129a4872e0b32d5eba1c4571ef751db01",
   "firm-filing-bills.json": "2b3be1f888e21a8b5ace881925f3429ce7f7888d8b648327db7d66e2b87b9478",
   "held-bill-references.json": "e5c2e69357283ce474a7a77978240926460bdeac9bbec5c9a5f9e8556a21a85b",
   "issues.json": "8abbb51f719cd3ab1e2abd473169d60f5d4078337fe7d168e89db14838caae96",
-  "ld203.json": "aa739b17f1154343151dc468b8e8f34e67cbd19c593db9daf659ac7faa9629b4",
-  "lda-coverage.json": "961a6501e8b7ef6ed9e0a2e35d5afbcade6b6b0b9d93bbd272c7056e941237a9",
-  "lda-registrations.json": "7d09d12b10eb363dd6f2fff146141b41586b205826b01520837f510e432ed231",
+  "ld203.json": "b957a6e72d6947b72e300ab33d30099fce8e3581ddee3aa4263e40a88370dfeb",
+  "lda-coverage.json": "9936e9582b57466db3c5552980bdcc96e7a5b7f4031ea93859f4f1a0dc234be4",
+  "lda-registrations.json": "fa7adfe372c58af662349ee8ca13164f47a3a98c4284b255e6f314837cd87d14",
   "lda-related.json": "adc178e0f85783500fba3c2c97010d7e60180e498fdf13229640d720f5dc1f61",
   "lda-retired-profiles.json": "00e8ed9e2515b49c17cae04f72d5f8da56353f250eed131136cf3ecab247ff85",
   "legislators.json": "bcd1e432fbad414471fbe543b4752b9e44f30d9cad83d74fe0d115a014af3a3f",
   "migrations.json": "259842886a45eaadc95bcefd2679bb4c5de034d1ccbc2bdf84b0ff70e416b52c",
   "network-evidence.json": "fe600b741f8a17a5d20ce75db521cc3fe094f8dca8b5eb60a0af1312ece176df",
-  "nonprofit-election.json": "7e6c5c26b15a0ecb14c320ad3794298c63cecfd6acb9869fb340294ef49ea469",
+  "nonprofit-election.json": "0680d6e7514c20e66b6e75e87260ba01d8c1096cf8d25f9c05c08ffea12ac5a8",
   "nonprofit-gifts.json": "4a5d42c377a5c0b87ac790ab1ecbf3cfc43595d4be7607c64a684d78fb4cb9c6",
-  "nonprofit-lobbying.json": "b9b87cfd802e514ecd74ba221718147c6430e2840f60d9ace87186503712eacc",
-  "public-records.json": "a7ac6bbbe2c8ba1682bbdd9b2bb65e7d8fd1e05c9b2b06302aef6b9dca6ffbed",
-  "quote-report.json": "0a0b306c14a0e0cd367344aef4cb7f6b7a0556c8c6f76fa72e4402c6cdc18af5",
+  "nonprofit-lobbying.json": "dbd1dd5c19c7da81a9b6ab77cf65890c6daeb931a2de2b610bce4b942ff63e4f",
+  "public-records.json": "e73e4810bb15e7dfc5aa640ab95e7cf776f6ca4510201df8be0903141eb67408",
+  "quote-report.json": "dac6fd9b4952634e186a5ab036e4276ee6cebff035f5451aec1498241580cfc3",
   "register-review.json": "ed7a88f70dbfc37a4ca3a91da6d7dc8d97ffd6665fd24669691cb69ba27250c5",
   "snapshot.json": "aeafb8fbf268ec276e282ab3cfac0f97236a1db71eb364e7103e8f2e7d3d79ae",
-  "state-bills.json": "7ed2b80f08f02756d5b20245da365808c64e4aa9980e7fa7530d020323df60a0",
-  "tax-returns.json": "a2141d22bfcc6820502d613e241d6e65eff1ffec6a56ad439157dc59f95a2b5b",
+  "state-bills.json": "c4ebd4adc98bb13abcc2a2d0acf85d63fbc665aacce0653f06df03aedf9d42f1",
+  "tax-returns.json": "17eea991dde73a8066a39a41a3220652819e05a1124eda7dae6fe82186fba611",
   "versions.json": "5e60b3d9c0696c2e594c9d6477df6161932f23f44e478733370c207ac8a44467",
   "votes.json": "e3130eedb1a12f3cde2925ecead3060cb9cd5d0206e4b10607fb0121916a0a8a"
  },
@@ -69,8 +69,8 @@
    "status": "checked"
   },
   "money": {
-   "status": "checked",
-   "success": "2026-12-27"
+   "success": "2026-12-27",
+   "status": "checked"
   },
   "quotes": {
    "success": "2026-12-27",
@@ -85,12 +85,12 @@
    "status": "checked"
   },
   "comments": {
-   "status": "checked",
-   "success": "2026-12-27"
+   "success": "2026-12-27",
+   "status": "checked"
   },
   "election": {
-   "status": "checked",
-   "success": "2026-12-27"
+   "success": "2026-12-27",
+   "status": "checked"
   },
   "ledger": {
    "success": "2026-12-27",
@@ -127,6 +127,10 @@
   "states": {
    "success": "2026-12-27",
    "status": "checked"
+  },
+  "complete": {
+   "status": "checked",
+   "success": "2026-12-27"
   }
  },
  "sources": [
@@ -147,77 +151,77 @@
   {
    "group": "lobbying",
    "name": "Registrations",
-   "checked": "2026-12-27",
+   "checked": "2026-12-28",
    "count": 514,
    "unit": "registration records"
   },
   {
    "group": "catalog",
    "name": "Legislation",
-   "checked": "2026-12-27",
+   "checked": "2026-12-28",
    "count": 421,
    "unit": "tracked measures"
   },
   {
    "group": "rules",
    "name": "Federal Register",
-   "checked": "2026-12-27",
+   "checked": "2026-12-28",
    "count": 57,
    "unit": "documents"
   },
   {
    "group": "votes",
    "name": "Roll calls",
-   "checked": "2026-12-27",
+   "checked": "2026-12-28",
    "count": 7,
    "unit": "tracked votes"
   },
   {
    "group": "rosters",
    "name": "Congressional rosters",
-   "checked": "2026-12-27",
+   "checked": "2026-12-28",
    "count": 538,
    "unit": "roster entries"
   },
   {
    "group": "states",
    "name": "LegiScan",
-   "checked": "2026-12-27",
+   "checked": "2026-12-28",
    "count": 1226,
    "unit": "matches · 51 jurisdictions screened"
   },
   {
    "group": "hearings",
    "name": "Committee meetings",
-   "checked": "2026-12-27",
+   "checked": "2026-12-28",
    "count": 43,
    "unit": "backfill entries"
   },
   {
    "group": "money",
    "name": "Campaign finance · 2026",
-   "checked": "2026-12-27",
+   "checked": "2026-12-28",
    "count": 6,
    "unit": "tracked super PACs"
   },
   {
    "group": "profiles",
    "name": "Nonprofit lobbying",
-   "checked": "2026-12-27",
+   "checked": "2026-12-28",
    "count": 45,
    "unit": "reports"
   },
   {
    "group": "election",
    "name": "Nonprofit elections",
-   "checked": "2026-12-27",
+   "checked": "2026-12-28",
    "count": 3,
    "unit": "reviewed PACs"
   },
   {
    "group": "contributions",
    "name": "Lobbyist contributions",
-   "checked": "2026-12-27",
+   "checked": "2026-12-28",
    "count": 18824,
    "unit": "LD-203 reports"
   },
@@ -225,73 +229,73 @@
    "group": "quotes",
    "name": "Quotation checks",
    "checked": "2026-12-27",
-   "count": 493,
+   "count": 491,
    "unit": "verified passages"
   },
   {
    "group": "records",
    "name": "AI Action Plan",
-   "checked": "2026-12-27",
+   "checked": "2026-12-28",
    "count": 756,
    "unit": "organization submissions"
   },
   {
    "group": "records",
    "name": "Regulatory meetings",
-   "checked": "2026-12-27",
+   "checked": "2026-12-28",
    "count": 4,
    "unit": "meeting records"
   },
   {
    "group": "comments",
    "name": "Regulations.gov",
-   "checked": "2026-12-27",
+   "checked": "2026-12-28",
    "count": 105,
    "unit": "organization comments"
   },
   {
    "group": "annual",
    "name": "IRS public XML",
-   "checked": "2026-12-27",
+   "checked": "2026-12-28",
    "count": 11,
    "unit": "returns"
   },
   {
    "group": "annual",
    "name": "Gates Foundation",
-   "checked": "2026-12-27",
+   "checked": "2026-12-28",
    "count": 4,
    "unit": "Code.org commitments"
   },
   {
    "group": "annual",
    "name": "California pilot",
-   "checked": "2026-12-27",
+   "checked": "2026-12-28",
    "count": 3,
    "unit": "disclosure tables"
   },
   {
    "group": "money",
    "name": "FEC report reconciliation",
-   "checked": "2026-12-27",
+   "checked": "2026-12-28",
    "count": 1,
    "unit": "other committees held"
   },
   {
    "group": "money",
    "name": "PAC discovery",
-   "checked": "2026-12-27",
+   "checked": "2026-12-28",
    "count": 198,
    "unit": "leads for review"
   },
   {
    "group": "legislation",
    "name": "Bill text",
-   "checked": "2026-12-27",
+   "checked": "2026-12-28",
    "count": 497,
    "unit": "matches for review"
   }
  ],
- "heldQuotes": 1,
- "unreachable": 0
+ "heldQuotes": 3,
+ "unreachable": 4
 }
