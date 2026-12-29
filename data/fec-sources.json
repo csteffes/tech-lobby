@@ -1175,6 +1175,12 @@
       "committee": "C00550970",
       "archive": "20261211",
       "sha256": "19018d5fd63ec93464854228973ddf4499194e3731baf5d36ec83a7be4ebbf20"
+    },
+    {
+      "file": "2062412",
+      "committee": "C00907584",
+      "archive": "20261228",
+      "sha256": "65710389a76e5d967b9560e7a4e0f8a276893a0b8532da9c6cebbf8eba7ac350"
     }
   ]
 }
