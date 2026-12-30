@@ -1,24 +1,24 @@
 {
   "cycle": 2026,
-  "asOf": "2026-12-29",
+  "asOf": "2026-12-30",
   "inputs": {
     "cm26.zip": {
       "url": "https://www.fec.gov/files/bulk-downloads/2026/cm26.zip",
-      "bytes": 889536,
-      "etag": "\"6936beea1a1347868453ed77a8591d87\"",
-      "sourceDate": "2026-12-29",
-      "lastModified": "Tue, 29 Dec 2026 06:40:17 GMT",
-      "sha256": "db82378bcfa7a78ee1f20a6243bc42d65e59b249a848f514a5ded8b831e17d10",
-      "checkedAt": "2026-12-29T18:15:25+00:00"
+      "bytes": 890000,
+      "etag": "\"37b0cb341d449d2cc1290b8655f4eebe\"",
+      "sourceDate": "2026-12-30",
+      "lastModified": "Wed, 30 Dec 2026 06:39:59 GMT",
+      "sha256": "3fd593ac0767d229790c018a94e0d01c811c4ef75eaf5c90c8e342df14a89252",
+      "checkedAt": "2026-12-30T17:50:46+00:00"
     },
     "cn26.zip": {
       "url": "https://www.fec.gov/files/bulk-downloads/2026/cn26.zip",
-      "bytes": 318450,
-      "etag": "\"3a9823c183d8007b6680da83fb762cfb\"",
-      "sourceDate": "2026-12-29",
-      "lastModified": "Tue, 29 Dec 2026 06:40:12 GMT",
-      "sha256": "b92e058c6114c9ba0fbbcd61a0e5871652011ad247f955d64f9331f7a743f01c",
-      "checkedAt": "2026-12-29T18:15:25+00:00"
+      "bytes": 318552,
+      "etag": "\"08077eda9f537b92f1ba105f473baf47\"",
+      "sourceDate": "2026-12-30",
+      "lastModified": "Wed, 30 Dec 2026 06:39:54 GMT",
+      "sha256": "b714943d0d0ee6e8037ab7660248a020508ebad0da360b24c333a97f5bd1bf10",
+      "checkedAt": "2026-12-30T17:50:46+00:00"
     },
     "ccl26.zip": {
       "url": "https://www.fec.gov/files/bulk-downloads/2026/ccl26.zip",
@@ -31,12 +31,12 @@
     },
     "webk26.zip": {
       "url": "https://www.fec.gov/files/bulk-downloads/2026/webk26.zip",
-      "bytes": 496013,
-      "etag": "\"7d28cddbe960072011985c2c9e1a43ce\"",
-      "sourceDate": "2026-12-29",
-      "lastModified": "Tue, 29 Dec 2026 06:40:08 GMT",
-      "sha256": "1b491ab598a01844b90c652b3be2edeecd529d223f4256c043f859f4e1e54f17",
-      "checkedAt": "2026-12-29T18:15:25+00:00"
+      "bytes": 496024,
+      "etag": "\"229e78f591d23613951be7451c9c0b77\"",
+      "sourceDate": "2026-12-30",
+      "lastModified": "Wed, 30 Dec 2026 06:39:50 GMT",
+      "sha256": "2e283f3236afa38da007b6df46da4dce27c6571ef327b68cad937e5e3cab2ef4",
+      "checkedAt": "2026-12-30T17:50:46+00:00"
     },
     "pas226.zip": {
       "url": "https://www.fec.gov/files/bulk-downloads/2026/pas226.zip",
@@ -67,12 +67,12 @@
     },
     "independent_expenditure_2026.csv": {
       "url": "https://www.fec.gov/files/bulk-downloads/2026/independent_expenditure_2026.csv",
-      "bytes": 13902956,
-      "etag": "\"a77d0cd49fa75cf029d35c5630f6fb1c-2\"",
-      "sourceDate": "2026-12-29",
-      "lastModified": "Tue, 29 Dec 2026 10:14:08 GMT",
-      "sha256": "49ec13c37507bef7f893bd8b070b22dd68a8feb862a60a712a02be293e9b55e1",
-      "checkedAt": "2026-12-29T18:15:26+00:00"
+      "bytes": 13904056,
+      "etag": "\"09a346fb1f881e85f4883fc1ccb9905d-2\"",
+      "sourceDate": "2026-12-30",
+      "lastModified": "Wed, 30 Dec 2026 10:13:36 GMT",
+      "sha256": "afd762f9765c4d68b93e216f9c1d5dbf4970b6dd631518d8405a3985e9121de5",
+      "checkedAt": "2026-12-30T17:50:46+00:00"
     }
   },
   "periodicSource": "OpenFEC reports",
