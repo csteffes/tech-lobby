@@ -6,8 +6,8 @@
    "bytes": 2360844,
    "etag": "\"24060c-63f0239e41f80-gzip\"",
    "modified": "Wed, 17 Sep 2025 17:04:14 GMT",
-   "checkedAt": "2026-12-31",
-   "retrievedAt": "2026-12-31",
+   "checkedAt": "2027-01-01",
+   "retrievedAt": "2027-01-01",
    "contentType": "text/plain; charset=UTF-8"
   },
   "examined": 10067,
@@ -17,28 +17,28 @@
     "sha256": "28df129d318c272cf4045389d83bdc86478391f8df45fc3d6e6d52d37f346596",
     "indexedName": "Pair Team",
     "indexedSector": "Private sector",
-    "checkedAt": "2026-12-31"
+    "checkedAt": "2027-01-01"
    },
    "Nathan-Favini-AI-RFI-2025": {
     "url": "https://files.nitrd.gov/90-fr-9088/Nathan-Favini-AI-RFI-2025.pdf",
     "sha256": "6bef64705fc4151fa79ff23244eb8c76468f1ad737a21fe5d9f4681de4d75f9e",
     "indexedName": "Pharmaceutical Research and Manufacturers of America",
     "indexedSector": "Industry/professional/scientific association",
-    "checkedAt": "2026-12-31"
+    "checkedAt": "2027-01-01"
    },
    "PhRMA-AI-RFI-2025": {
     "url": "https://files.nitrd.gov/90-fr-9088/PhRMA-AI-RFI-2025.pdf",
     "sha256": "e0b2f16df80ecebd3c6d589513a638478ee7e8f06e848c4e764bed599c0db528",
     "indexedName": "PhRMA",
     "indexedSector": "Individual",
-    "checkedAt": "2026-12-31"
+    "checkedAt": "2027-01-01"
    },
    "AI-RFI-2025-1344": {
     "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1344.pdf",
     "sha256": "216416c76bf4714364d36e79657e38136c3a31421e416ff48f0e9c14359c62e7",
     "indexedName": "Wiley",
     "indexedSector": "Individual",
-    "checkedAt": "2026-12-31"
+    "checkedAt": "2027-01-01"
    }
   },
   "matched": 177,
@@ -5340,12 +5340,12 @@
  "meetings": {
   "source": {
    "url": "https://www.reginfo.gov/public/do/eom12866SearchResults?pubId=&rin=0694-AJ90&viewRule=true",
-   "sha256": "cc08759189d99830546db433a7e8e2f36aae49a7460cd583d34f3f9351a80858",
+   "sha256": "ac4419c960789b818ba0a1c56964a74fc3fb86b762399f33f3e12775ccc02bb6",
    "bytes": 55047,
    "etag": null,
    "modified": null,
-   "checkedAt": "2026-12-31",
-   "retrievedAt": "2026-12-31",
+   "checkedAt": "2027-01-01",
+   "retrievedAt": "2027-01-01",
    "contentType": "text/html;charset=UTF-8"
   },
   "rin": "0694-AJ90",
@@ -5361,7 +5361,7 @@
     "client": "",
     "materials": [],
     "url": "https://www.reginfo.gov/public/do/viewEO12866Meeting?viewRule=true&rin=0694-AJ90&meetingId=989323&acronym=0694-DOC/BIS",
-    "sha256": "a393664052655b07c0964e8ce6998cb6adc9bc76f46e036b4d4c3ff6228ceae5"
+    "sha256": "efcb6b2d5a76f02d478b5174355b058582ef5d27bad62ce3476934582bd1b1b8"
    },
    {
     "id": "944023",
@@ -5374,7 +5374,7 @@
     "client": "",
     "materials": [],
     "url": "https://www.reginfo.gov/public/do/viewEO12866Meeting?viewRule=true&rin=0694-AJ90&meetingId=944023&acronym=0694-DOC/BIS",
-    "sha256": "e35dd2df74439fccfae43a55f132b0d1ed76a53330b82ef768c2c962cc9aab93"
+    "sha256": "13efe5d0cee6dd2ec83b0c7442e96c49d10295d33c609351c8f4bc9fd02f7746"
    },
    {
     "id": "813873",
@@ -5393,7 +5393,7 @@
      "https://www.reginfo.gov/public/do/eoDownloadDocument?pubId=&eodoc=true&documentID=778346"
     ],
     "url": "https://www.reginfo.gov/public/do/viewEO12866Meeting?viewRule=true&rin=0694-AJ90&meetingId=813873&acronym=0694-DOC/BIS",
-    "sha256": "1809ec660dd54a2289b8f1032e4a6a7be5552f860f2e4b6ee51267ba6f07381d"
+    "sha256": "b669fa2baa276972968f9cf6360382a117da9bbae3acda9320f123d7bf07d68f"
    },
    {
     "id": "786373",
@@ -5406,13 +5406,13 @@
     "client": "",
     "materials": [],
     "url": "https://www.reginfo.gov/public/do/viewEO12866Meeting?viewRule=true&rin=0694-AJ90&meetingId=786373&acronym=0694-DOC/BIS",
-    "sha256": "b512833e3f351149f99a302c432a3e5ed17cdb99795169440a08f0984909fcaa"
+    "sha256": "1cba8ed5581b0e4ff4925f5b57788ddda495d7b610217bfe37f48bec9a92d6ee"
    }
   ]
  },
  "comments": {
   "status": "pilot",
-  "checkedAt": "2026-12-31",
+  "checkedAt": "2027-01-01",
   "dockets": {
    "FDA-2026-N-15491": [
     "2026-26039"

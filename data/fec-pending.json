@@ -1,0 +1,6 @@
+{
+  "2028": {
+    "asOf": "2027-01-01",
+    "reason": "A complete weekly ingestion is required before a daily update"
+  }
+}
