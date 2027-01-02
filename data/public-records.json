@@ -6,8 +6,8 @@
    "bytes": 2360844,
    "etag": "\"24060c-63f0239e41f80-gzip\"",
    "modified": "Wed, 17 Sep 2025 17:04:14 GMT",
-   "checkedAt": "2027-01-01",
-   "retrievedAt": "2027-01-01",
+   "checkedAt": "2027-01-02",
+   "retrievedAt": "2027-01-02",
    "contentType": "text/plain; charset=UTF-8"
   },
   "examined": 10067,
@@ -17,28 +17,28 @@
     "sha256": "28df129d318c272cf4045389d83bdc86478391f8df45fc3d6e6d52d37f346596",
     "indexedName": "Pair Team",
     "indexedSector": "Private sector",
-    "checkedAt": "2027-01-01"
+    "checkedAt": "2027-01-02"
    },
    "Nathan-Favini-AI-RFI-2025": {
     "url": "https://files.nitrd.gov/90-fr-9088/Nathan-Favini-AI-RFI-2025.pdf",
     "sha256": "6bef64705fc4151fa79ff23244eb8c76468f1ad737a21fe5d9f4681de4d75f9e",
     "indexedName": "Pharmaceutical Research and Manufacturers of America",
     "indexedSector": "Industry/professional/scientific association",
-    "checkedAt": "2027-01-01"
+    "checkedAt": "2027-01-02"
    },
    "PhRMA-AI-RFI-2025": {
     "url": "https://files.nitrd.gov/90-fr-9088/PhRMA-AI-RFI-2025.pdf",
     "sha256": "e0b2f16df80ecebd3c6d589513a638478ee7e8f06e848c4e764bed599c0db528",
     "indexedName": "PhRMA",
     "indexedSector": "Individual",
-    "checkedAt": "2027-01-01"
+    "checkedAt": "2027-01-02"
    },
    "AI-RFI-2025-1344": {
     "url": "https://files.nitrd.gov/90-fr-9088/AI-RFI-2025-1344.pdf",
     "sha256": "216416c76bf4714364d36e79657e38136c3a31421e416ff48f0e9c14359c62e7",
     "indexedName": "Wiley",
     "indexedSector": "Individual",
-    "checkedAt": "2027-01-01"
+    "checkedAt": "2027-01-02"
    }
   },
   "matched": 177,
@@ -5340,12 +5340,12 @@
  "meetings": {
   "source": {
    "url": "https://www.reginfo.gov/public/do/eom12866SearchResults?pubId=&rin=0694-AJ90&viewRule=true",
-   "sha256": "ac4419c960789b818ba0a1c56964a74fc3fb86b762399f33f3e12775ccc02bb6",
+   "sha256": "df7dd0e4f2fb2f9906223da8dbc7987e35f38b0eb0bdd649f62c02dc14b63207",
    "bytes": 55047,
    "etag": null,
    "modified": null,
-   "checkedAt": "2027-01-01",
-   "retrievedAt": "2027-01-01",
+   "checkedAt": "2027-01-02",
+   "retrievedAt": "2027-01-02",
    "contentType": "text/html;charset=UTF-8"
   },
   "rin": "0694-AJ90",
@@ -5361,7 +5361,7 @@
     "client": "",
     "materials": [],
     "url": "https://www.reginfo.gov/public/do/viewEO12866Meeting?viewRule=true&rin=0694-AJ90&meetingId=989323&acronym=0694-DOC/BIS",
-    "sha256": "efcb6b2d5a76f02d478b5174355b058582ef5d27bad62ce3476934582bd1b1b8"
+    "sha256": "439102d060f27a3595502f9c0532bd33dcc63e04d01633709d34e2eaac9e38ed"
    },
    {
     "id": "944023",
@@ -5374,7 +5374,7 @@
     "client": "",
     "materials": [],
     "url": "https://www.reginfo.gov/public/do/viewEO12866Meeting?viewRule=true&rin=0694-AJ90&meetingId=944023&acronym=0694-DOC/BIS",
-    "sha256": "13efe5d0cee6dd2ec83b0c7442e96c49d10295d33c609351c8f4bc9fd02f7746"
+    "sha256": "f4c061acf6b4aba03f0ef30bb41b0419120a92b79500671a5e8cf153b05b1619"
    },
    {
     "id": "813873",
@@ -5393,7 +5393,7 @@
      "https://www.reginfo.gov/public/do/eoDownloadDocument?pubId=&eodoc=true&documentID=778346"
     ],
     "url": "https://www.reginfo.gov/public/do/viewEO12866Meeting?viewRule=true&rin=0694-AJ90&meetingId=813873&acronym=0694-DOC/BIS",
-    "sha256": "b669fa2baa276972968f9cf6360382a117da9bbae3acda9320f123d7bf07d68f"
+    "sha256": "8146edd6baa68839d5d0baa887d6102f9a430cb24fa89f38d34c0d23003b4ee6"
    },
    {
     "id": "786373",
@@ -5406,13 +5406,13 @@
     "client": "",
     "materials": [],
     "url": "https://www.reginfo.gov/public/do/viewEO12866Meeting?viewRule=true&rin=0694-AJ90&meetingId=786373&acronym=0694-DOC/BIS",
-    "sha256": "1cba8ed5581b0e4ff4925f5b57788ddda495d7b610217bfe37f48bec9a92d6ee"
+    "sha256": "8078cad9cdf5fe2e922da67b02d4ca925cd5deac824815fa889e20deb892562f"
    }
   ]
  },
  "comments": {
   "status": "pilot",
-  "checkedAt": "2027-01-01",
+  "checkedAt": "2027-01-02",
   "dockets": {
    "FDA-2026-N-15491": [
     "2026-26039"
@@ -5453,15 +5453,15 @@
   "documentChecks": {
    "ED-2025-OS-0118-0001": {
     "sha256": "e04af7efe4750a7603dee80ee5f604fa4d3c6b4f85aee5aaf6e628249cc5c73b",
-    "detailsCheckedAt": "2026-12-28"
+    "detailsCheckedAt": "2027-01-02"
    },
    "FDA-2024-D-4488-0001": {
     "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-    "detailsCheckedAt": "2026-12-28"
+    "detailsCheckedAt": "2027-01-02"
    },
    "FDA-2024-D-4488-0002": {
     "sha256": "6649d221b65119bc4a9433118145025b544fd3fa113e9979be84798aa175cc9a",
-    "detailsCheckedAt": "2026-12-28"
+    "detailsCheckedAt": "2027-01-02"
    }
   },
   "documents": {
@@ -6593,16 +6593,16 @@
  "grants": {
   "source": {
    "url": "https://www.gatesfoundation.org/wp-json/gfo/v1/grants-report",
-   "sha256": "5fc4ada8e8f1b258c7ce444c9db9ec2d05953672541eb523f4b6c94ddb7403ff",
-   "bytes": 13151951,
+   "sha256": "08f7fe29294a70c03cd5cc39b3eab1f64c1f9519a5d3fdad3d616af8ce104044",
+   "bytes": 13161724,
    "etag": null,
-   "modified": "Tue, 15 Dec 2026 17:30:26 GMT",
-   "checkedAt": "2026-12-28",
-   "retrievedAt": "2026-12-28",
+   "modified": "Fri, 01 Jan 2027 17:26:47 GMT",
+   "checkedAt": "2027-01-02",
+   "retrievedAt": "2027-01-02",
    "contentType": "text/csv; charset=UTF-8"
   },
-  "edition": "Updated 15 December, 2026",
-  "examined": 42864,
+  "edition": "Updated 1 January, 2027",
+  "examined": 42889,
   "pending": 0,
   "records": [
    "INV-093914",
@@ -6614,23 +6614,23 @@
  "california": {
   "source": {
    "url": "https://www.sos.ca.gov/campaign-lobbying/helpful-resources/raw-data-campaign-finance-and-lobbying-activity",
-   "sha256": "bbe64fb8d07992721b50bdc398c149b93b9b5d6a78f41c14eaff165a66bd8364",
+   "sha256": "6d07542690f7301d9c8f7e5358386eaa830f0294a90001f97e494a0b07d68878",
    "bytes": 30936,
    "etag": null,
    "modified": null,
-   "checkedAt": "2026-12-28",
-   "retrievedAt": "2026-12-28",
+   "checkedAt": "2027-01-02",
+   "retrievedAt": "2027-01-02",
    "contentType": "text/html; charset=UTF-8"
   },
   "export": "https://campaignfinance.cdn.sos.ca.gov/dbwebexport.zip",
   "bills": {
    "url": "https://downloads.leginfo.legislature.ca.gov/",
-   "sha256": "4f863d8212035ba14d41abca9915a50fde5222dbee4f98ca37af3981c366406d",
+   "sha256": "3852eba506b6e222888320fb032dd5e1a3f565956aa33d042fdd407feddd07e9",
    "bytes": 8735,
    "etag": null,
    "modified": null,
-   "checkedAt": "2026-12-28",
-   "retrievedAt": "2026-12-28",
+   "checkedAt": "2027-01-02",
+   "retrievedAt": "2027-01-02",
    "contentType": "text/html;charset=ISO-8859-1"
   },
   "sessions": [
@@ -6658,33 +6658,33 @@
   "tables": [
    {
     "table": "CVR2_LOBBY_DISCLOSURE",
-    "sha256": "69540d4dec8672c8426ff49ef2c09b000de5c9fbb4017cedb1c010e9c419f874",
+    "sha256": "9a8de95a9cff4d07ec8883045d604a3542ac0a49f6d28c5f30c6eed0dc8c641e",
     "columns": "073debfa0583d26d88958634c45c6ba163e3c2b243512efa513caadb2660ea76",
-    "lines": 209928
+    "lines": 209935
    },
    {
     "table": "LOBBYING_CHG_LOG",
-    "sha256": "75df7bbae9107d4d744770b7c545010e7b91e5d32b2be3f103b97c4df96c9456",
+    "sha256": "0f88a8d7f283709e11a4c162cc03b711bfe9c00c961337d2a18378e90e734a08",
     "columns": "37c2f595c37b3e0bd3577d0a15fd514123b3724d2fdf1c9f10c7fa23b27adfaf",
-    "lines": 86430
+    "lines": 86501
    },
    {
     "table": "LOBBY_AMENDMENTS",
-    "sha256": "bdd5a11528f556433e442ef269a86ef9f8d6a52c81b99b6572c1263244775a8b",
+    "sha256": "d6c8b47239496a0d2480355dadcad3e43604b51f14b5714b9a870f36457f4f4e",
     "columns": "a2872a37ceab8a1d7b32781aa14424d6cd3be6793b40daa33f32057d99d1b31f",
-    "lines": 25659
+    "lines": 25684
    }
   ],
   "billDelta": {
-   "url": "https://downloads.leginfo.legislature.ca.gov/pubinfo_daily_Sun.zip",
-   "sha256": "9152f1912bc3fc16cacd514b8aed7d6e7d7704583f8aa680e7ab94e59c5b73ac",
-   "bytes": 2575305,
-   "etag": "\"274bc9-6639c93fad040\"",
-   "modified": "Sun, 27 Dec 2026 12:20:09 GMT",
-   "checkedAt": "2026-12-28",
-   "retrievedAt": "2026-12-28",
+   "url": "https://downloads.leginfo.legislature.ca.gov/pubinfo_daily_Fri.zip",
+   "sha256": "47c75f29ebcf724fc335d6d387edfe0f5c4163717328cd903f9adf1a2256248a",
+   "bytes": 2577160,
+   "etag": "\"275308-6640f693a9d40\"",
+   "modified": "Sat, 02 Jan 2027 05:20:13 GMT",
+   "checkedAt": "2027-01-02",
+   "retrievedAt": "2027-01-02",
    "contentType": "application/zip"
   },
-  "billPublished": "2026-12-27 04:20"
+  "billPublished": "2027-01-01 21:20"
  }
 }

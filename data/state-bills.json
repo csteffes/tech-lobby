@@ -1,6 +1,6 @@
 {
  "mode": "api",
- "checkedAt": "2026-12-28",
+ "checkedAt": "2027-01-02",
  "source": "https://legiscan.com/legiscan",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "attribution": "LegiScan LLC, CC BY 4.0. Filtered by title and description, with excerpts and status labels.",
@@ -80,7 +80,8 @@
    "yearStart": 2025,
    "yearEnd": 2025,
    "name": "2025 Regular Session",
-   "examined": 1449
+   "examined": 1449,
+   "archivedCheckedAt": "2026-12-28"
   },
   {
    "id": "2218",
@@ -112,7 +113,8 @@
    "yearStart": 2025,
    "yearEnd": 2025,
    "name": "2025 Regular Session",
-   "examined": 1928
+   "examined": 1928,
+   "archivedCheckedAt": "2026-12-28"
   },
   {
    "id": "2242",
@@ -136,7 +138,7 @@
    "yearStart": 2027,
    "yearEnd": 2027,
    "name": "2027 Regular Session",
-   "examined": 52
+   "examined": 53
   },
   {
    "id": "2155",
@@ -144,7 +146,8 @@
    "yearStart": 2025,
    "yearEnd": 2025,
    "name": "2025 Regular Session",
-   "examined": 1854
+   "examined": 1854,
+   "archivedCheckedAt": "2026-12-28"
   },
   {
    "id": "2235",
@@ -160,7 +163,7 @@
    "yearStart": 2027,
    "yearEnd": 2027,
    "name": "2027 Regular Session",
-   "examined": 116
+   "examined": 133
   },
   {
    "id": "2172",
@@ -176,7 +179,7 @@
    "yearStart": 2027,
    "yearEnd": 2028,
    "name": "2027-2028 Regular Session",
-   "examined": 304
+   "examined": 305
   },
   {
    "id": "2173",
@@ -184,7 +187,8 @@
    "yearStart": 2025,
    "yearEnd": 2025,
    "name": "2025 Regular Session",
-   "examined": 733
+   "examined": 733,
+   "archivedCheckedAt": "2026-12-28"
   },
   {
    "id": "2224",
@@ -192,7 +196,8 @@
    "yearStart": 2025,
    "yearEnd": 2025,
    "name": "2025 1st Special Session",
-   "examined": 35
+   "examined": 35,
+   "archivedCheckedAt": "2026-12-28"
   },
   {
    "id": "2243",
@@ -216,7 +221,8 @@
    "yearStart": 2025,
    "yearEnd": 2025,
    "name": "2025 Regular Session",
-   "examined": 4073
+   "examined": 4073,
+   "archivedCheckedAt": "2026-12-28"
   },
   {
    "id": "2244",
@@ -272,7 +278,8 @@
    "yearStart": 2025,
    "yearEnd": 2025,
    "name": "2025 Regular Session",
-   "examined": 1960
+   "examined": 1960,
+   "archivedCheckedAt": "2026-12-28"
   },
   {
    "id": "2203",
@@ -280,7 +287,8 @@
    "yearStart": 2025,
    "yearEnd": 2025,
    "name": "2025 1st Special Session",
-   "examined": 22
+   "examined": 22,
+   "archivedCheckedAt": "2026-12-28"
   },
   {
    "id": "2204",
@@ -288,7 +296,8 @@
    "yearStart": 2025,
    "yearEnd": 2025,
    "name": "2025 2nd Special Session",
-   "examined": 2
+   "examined": 2,
+   "archivedCheckedAt": "2026-12-28"
   },
   {
    "id": "2212",
@@ -296,7 +305,8 @@
    "yearStart": 2025,
    "yearEnd": 2025,
    "name": "2025 3rd Special Session",
-   "examined": 7
+   "examined": 7,
+   "archivedCheckedAt": "2026-12-28"
   },
   {
    "id": "2220",
@@ -336,7 +346,7 @@
    "yearStart": 2027,
    "yearEnd": 2027,
    "name": "2027 Regular Session",
-   "examined": 95
+   "examined": 107
   },
   {
    "id": "2167",
@@ -368,7 +378,8 @@
    "yearStart": 2025,
    "yearEnd": 2025,
    "name": "2025 Regular Session",
-   "examined": 4058
+   "examined": 4058,
+   "archivedCheckedAt": "2026-12-28"
   },
   {
    "id": "2245",
@@ -408,7 +419,8 @@
    "yearStart": 2025,
    "yearEnd": 2025,
    "name": "2025 Regular Session",
-   "examined": 790
+   "examined": 790,
+   "archivedCheckedAt": "2026-12-28"
   },
   {
    "id": "2246",
@@ -448,7 +460,8 @@
    "yearStart": 2025,
    "yearEnd": 2025,
    "name": "2025 Regular Session",
-   "examined": 1489
+   "examined": 1489,
+   "archivedCheckedAt": "2026-12-28"
   },
   {
    "id": "2234",
@@ -464,7 +477,7 @@
    "yearStart": 2027,
    "yearEnd": 2027,
    "name": "2027 Regular Session",
-   "examined": 174
+   "examined": 220
   },
   {
    "id": "2178",
@@ -488,7 +501,8 @@
    "yearStart": 2025,
    "yearEnd": 2025,
    "name": "2025 Regular Session",
-   "examined": 1441
+   "examined": 1441,
+   "archivedCheckedAt": "2026-12-28"
   },
   {
    "id": "2247",
@@ -512,7 +526,8 @@
    "yearStart": 2025,
    "yearEnd": 2025,
    "name": "2025 Regular Session",
-   "examined": 1695
+   "examined": 1695,
+   "archivedCheckedAt": "2026-12-28"
   },
   {
    "id": "2230",
@@ -520,7 +535,8 @@
    "yearStart": 2025,
    "yearEnd": 2025,
    "name": "2025 1st Special Session",
-   "examined": 12
+   "examined": 12,
+   "archivedCheckedAt": "2026-12-28"
   },
   {
    "id": "2248",
@@ -544,7 +560,7 @@
    "yearStart": 2025,
    "yearEnd": 2026,
    "name": "2025-2026 Regular Session",
-   "examined": 9071
+   "examined": 9094
   },
   {
    "id": "2302",
@@ -560,7 +576,8 @@
    "yearStart": 2025,
    "yearEnd": 2025,
    "name": "2025 Regular Session",
-   "examined": 2617
+   "examined": 2617,
+   "archivedCheckedAt": "2026-12-28"
   },
   {
    "id": "2240",
@@ -592,7 +609,7 @@
    "yearStart": 2027,
    "yearEnd": 2028,
    "name": "2027-2028 Regular Session",
-   "examined": 12
+   "examined": 47
   },
   {
    "id": "2183",
@@ -624,7 +641,8 @@
    "yearStart": 2025,
    "yearEnd": 2025,
    "name": "2025 1st Special Session",
-   "examined": 48
+   "examined": 48,
+   "archivedCheckedAt": "2026-12-28"
   },
   {
    "id": "2272",
@@ -640,7 +658,8 @@
    "yearStart": 2025,
    "yearEnd": 2025,
    "name": "2025 Regular Session",
-   "examined": 2673
+   "examined": 2673,
+   "archivedCheckedAt": "2026-12-28"
   },
   {
    "id": "2216",
@@ -648,7 +667,8 @@
    "yearStart": 2025,
    "yearEnd": 2025,
    "name": "2025 1st Special Session",
-   "examined": 40
+   "examined": 40,
+   "archivedCheckedAt": "2026-12-28"
   },
   {
    "id": "2226",
@@ -656,7 +676,8 @@
    "yearStart": 2025,
    "yearEnd": 2025,
    "name": "2025 2nd Special Session",
-   "examined": 13
+   "examined": 13,
+   "archivedCheckedAt": "2026-12-28"
   },
   {
    "id": "2239",
@@ -672,7 +693,7 @@
    "yearStart": 2027,
    "yearEnd": 2027,
    "name": "2027 Regular Session",
-   "examined": 1359
+   "examined": 1478
   },
   {
    "id": "2184",
@@ -680,7 +701,8 @@
    "yearStart": 2025,
    "yearEnd": 2025,
    "name": "2025 Regular Session",
-   "examined": 3706
+   "examined": 3706,
+   "archivedCheckedAt": "2026-12-28"
   },
   {
    "id": "2215",
@@ -688,7 +710,8 @@
    "yearStart": 2025,
    "yearEnd": 2025,
    "name": "2025 1st Special Session",
-   "examined": 106
+   "examined": 106,
+   "archivedCheckedAt": "2026-12-28"
   },
   {
    "id": "2249",
@@ -736,7 +759,8 @@
    "yearStart": 2025,
    "yearEnd": 2025,
    "name": "2025 Regular Session",
-   "examined": 1761
+   "examined": 1761,
+   "archivedCheckedAt": "2026-12-28"
   },
   {
    "id": "2285",
@@ -744,7 +768,7 @@
    "yearStart": 2027,
    "yearEnd": 2027,
    "name": "2027 Regular Session",
-   "examined": 360
+   "examined": 401
   },
   {
    "id": "2189",
@@ -800,7 +824,7 @@
    "yearStart": 2027,
    "yearEnd": 2028,
    "name": "2027-2028 Regular Session",
-   "examined": 153
+   "examined": 242
   },
   {
    "id": "2185",
@@ -824,7 +848,8 @@
    "yearStart": 2025,
    "yearEnd": 2025,
    "name": "2025 Regular Session",
-   "examined": 1078
+   "examined": 1078,
+   "archivedCheckedAt": "2026-12-28"
   },
   {
    "id": "2236",
@@ -840,7 +865,7 @@
    "yearStart": 2027,
    "yearEnd": 2027,
    "name": "2027 Regular Session",
-   "examined": 356
+   "examined": 529
   },
   {
    "id": "2125",
@@ -848,7 +873,8 @@
    "yearStart": 2024,
    "yearEnd": 2025,
    "name": "2024-2025 Regular Session",
-   "examined": 12136
+   "examined": 12136,
+   "archivedCheckedAt": "2026-12-28"
   },
   {
    "id": "2250",
@@ -864,7 +890,8 @@
    "yearStart": 2025,
    "yearEnd": 2025,
    "name": "2025 Regular Session",
-   "examined": 1328
+   "examined": 1328,
+   "archivedCheckedAt": "2026-12-28"
   },
   {
    "id": "2227",
@@ -872,7 +899,8 @@
    "yearStart": 2025,
    "yearEnd": 2025,
    "name": "2025 1st Special Session",
-   "examined": 11
+   "examined": 11,
+   "archivedCheckedAt": "2026-12-28"
   },
   {
    "id": "2232",
@@ -880,7 +908,8 @@
    "yearStart": 2025,
    "yearEnd": 2025,
    "name": "2025 2nd Special Session",
-   "examined": 2
+   "examined": 2,
+   "archivedCheckedAt": "2026-12-28"
   },
   {
    "id": "2251",
@@ -904,7 +933,8 @@
    "yearStart": 2025,
    "yearEnd": 2025,
    "name": "2025 Regular Session",
-   "examined": 1210
+   "examined": 1210,
+   "archivedCheckedAt": "2026-12-28"
   },
   {
    "id": "2233",
@@ -912,7 +942,8 @@
    "yearStart": 2025,
    "yearEnd": 2025,
    "name": "2025 1st Special Session",
-   "examined": 27
+   "examined": 27,
+   "archivedCheckedAt": "2026-12-28"
   },
   {
    "id": "2265",
@@ -920,7 +951,7 @@
    "yearStart": 2027,
    "yearEnd": 2027,
    "name": "2027 Regular Session",
-   "examined": 226
+   "examined": 234
   },
   {
    "id": "2188",
@@ -936,7 +967,7 @@
    "yearStart": 2027,
    "yearEnd": 2028,
    "name": "2027-2028 Regular Session",
-   "examined": 316
+   "examined": 740
   },
   {
    "id": "2190",
@@ -944,7 +975,7 @@
    "yearStart": 2025,
    "yearEnd": 2026,
    "name": "2025-2026 Regular Session",
-   "examined": 2738
+   "examined": 2739
   },
   {
    "id": "2310",
@@ -960,7 +991,8 @@
    "yearStart": 2025,
    "yearEnd": 2025,
    "name": "2025 Regular Session",
-   "examined": 3253
+   "examined": 3253,
+   "archivedCheckedAt": "2026-12-28"
   },
   {
    "id": "2219",
@@ -976,7 +1008,7 @@
    "yearStart": 2027,
    "yearEnd": 2027,
    "name": "2027 Regular Session",
-   "examined": 142
+   "examined": 335
   },
   {
    "id": "2191",
@@ -984,7 +1016,8 @@
    "yearStart": 2025,
    "yearEnd": 2025,
    "name": "2025 Regular Session",
-   "examined": 3466
+   "examined": 3466,
+   "archivedCheckedAt": "2026-12-28"
   },
   {
    "id": "2225",
@@ -992,7 +1025,8 @@
    "yearStart": 2025,
    "yearEnd": 2025,
    "name": "2025 1st Special Session",
-   "examined": 4
+   "examined": 4,
+   "archivedCheckedAt": "2026-12-28"
   },
   {
    "id": "2252",
@@ -1032,7 +1066,8 @@
    "yearStart": 2025,
    "yearEnd": 2025,
    "name": "2025 Regular Session",
-   "examined": 2597
+   "examined": 2597,
+   "archivedCheckedAt": "2026-12-28"
   },
   {
    "id": "2253",
@@ -1072,7 +1107,8 @@
    "yearStart": 2025,
    "yearEnd": 2025,
    "name": "2025 Regular Session",
-   "examined": 571
+   "examined": 571,
+   "archivedCheckedAt": "2026-12-28"
   },
   {
    "id": "2222",
@@ -1080,7 +1116,8 @@
    "yearStart": 2025,
    "yearEnd": 2025,
    "name": "2025 1st Special Session",
-   "examined": 2
+   "examined": 2,
+   "archivedCheckedAt": "2026-12-28"
   },
   {
    "id": "2231",
@@ -1096,7 +1133,7 @@
    "yearStart": 2027,
    "yearEnd": 2027,
    "name": "2027 Regular Session",
-   "examined": 22
+   "examined": 52
   },
   {
    "id": "2161",
@@ -1128,7 +1165,8 @@
    "yearStart": 2025,
    "yearEnd": 2025,
    "name": "2025 1st Special Session",
-   "examined": 593
+   "examined": 593,
+   "archivedCheckedAt": "2026-12-28"
   },
   {
    "id": "2223",
@@ -1136,7 +1174,8 @@
    "yearStart": 2025,
    "yearEnd": 2025,
    "name": "2025 2nd Special Session",
-   "examined": 692
+   "examined": 692,
+   "archivedCheckedAt": "2026-12-28"
   },
   {
    "id": "2278",
@@ -1144,7 +1183,7 @@
    "yearStart": 2027,
    "yearEnd": 2028,
    "name": "2027 Regular Session",
-   "examined": 2243
+   "examined": 2293
   },
   {
    "id": "2137",
@@ -1152,7 +1191,8 @@
    "yearStart": 2025,
    "yearEnd": 2025,
    "name": "2025 Regular Session",
-   "examined": 959
+   "examined": 959,
+   "archivedCheckedAt": "2026-12-28"
   },
   {
    "id": "2228",
@@ -1160,7 +1200,8 @@
    "yearStart": 2025,
    "yearEnd": 2025,
    "name": "2025 1st Special Session",
-   "examined": 18
+   "examined": 18,
+   "archivedCheckedAt": "2026-12-28"
   },
   {
    "id": "2238",
@@ -1168,7 +1209,8 @@
    "yearStart": 2025,
    "yearEnd": 2025,
    "name": "2025 2nd Special Session",
-   "examined": 5
+   "examined": 5,
+   "archivedCheckedAt": "2026-12-28"
   },
   {
    "id": "2214",
@@ -1184,7 +1226,7 @@
    "yearStart": 2027,
    "yearEnd": 2027,
    "name": "2027 Regular Session",
-   "examined": 232
+   "examined": 242
   },
   {
    "id": "2149",
@@ -1192,7 +1234,8 @@
    "yearStart": 2025,
    "yearEnd": 2025,
    "name": "2025 Regular Session",
-   "examined": 3512
+   "examined": 3512,
+   "archivedCheckedAt": "2026-12-28"
   },
   {
    "id": "2237",
@@ -1216,7 +1259,7 @@
    "yearStart": 2027,
    "yearEnd": 2027,
    "name": "2027 Regular Session",
-   "examined": 539
+   "examined": 587
   },
   {
    "id": "2195",
@@ -1248,7 +1291,7 @@
    "yearStart": 2027,
    "yearEnd": 2028,
    "name": "2027-2028 Regular Session",
-   "examined": 334
+   "examined": 396
   },
   {
    "id": "2197",
@@ -1280,7 +1323,8 @@
    "yearStart": 2025,
    "yearEnd": 2025,
    "name": "2025 Regular Session",
-   "examined": 2711
+   "examined": 2711,
+   "archivedCheckedAt": "2026-12-28"
   },
   {
    "id": "2254",
@@ -1304,7 +1348,8 @@
    "yearStart": 2025,
    "yearEnd": 2025,
    "name": "2025 Regular Session",
-   "examined": 556
+   "examined": 556,
+   "archivedCheckedAt": "2026-12-28"
   },
   {
    "id": "2213",
@@ -1320,7 +1365,7 @@
    "yearStart": 2027,
    "yearEnd": 2027,
    "name": "2027 Regular Session",
-   "examined": 82
+   "examined": 118
   }
  ],
  "records": [
@@ -1361,6 +1406,18 @@
    "lastAction": "First reading: referred to Committee on Commerce and Technology"
   },
   {
+   "id": "2171534",
+   "state": "ND",
+   "sessionId": "2229",
+   "number": "HB1026",
+   "title": "The powers and duties of the information technology department; and to provide for a report.",
+   "description": "AN ACT to create and enact chapter 51-40, a new chapter to title 54, and three new sections to chapter 54-59 of the North Dakota Century Code, relating to the regulation of artificial intelligence and the creation of a regulatory sandbox program and an artificial intelligence council; to amend and reenact sections 54-59-01 and 54-59-05 of the North Dakota Century Code, relating to the powers and duties of the information technology department; and to provide for a report.",
+   "url": "https://legiscan.com/ND/bill/HB1026/2027",
+   "status": "Pre-introduction",
+   "lastActionDate": "2027-01-08",
+   "lastAction": "Committee Hearing 09:00 (Government and Veterans Affairs)"
+  },
+  {
    "id": "2170923",
    "state": "NY",
    "sessionId": "2308",
@@ -1371,6 +1428,126 @@
    "status": "Introduced",
    "lastActionDate": "2027-01-06",
    "lastAction": "referred to science and technology"
+  },
+  {
+   "id": "2172027",
+   "state": "NY",
+   "sessionId": "2308",
+   "number": "A00208",
+   "title": "Directs the commissioner of education to make recommendations to the board of regents regarding the incorporation of instruction in artificial intelligence system literacy into the school curriculum at the elementary, junior high and senior high levels; directs the board of regents to adopt guidelines if the curriculum…",
+   "description": "Directs the commissioner of education to make recommendations to the board of regents regarding the incorporation of instruction in artificial intelligence system literacy into the school curriculum at the elementary, junior high and senior high levels; directs the board of regents to adopt guidelines if the curriculum is adopted.",
+   "url": "https://legiscan.com/NY/bill/A00208/2027",
+   "status": "Introduced",
+   "lastActionDate": "2027-01-06",
+   "lastAction": "referred to education"
+  },
+  {
+   "id": "2172087",
+   "state": "NY",
+   "sessionId": "2308",
+   "number": "A00211",
+   "title": "Enacts the \"advanced artificial intelligence licensing act\"; providing for regulation of advanced artificial intelligence systems (Part A); requires registration and licensing of high-risk advanced artificial intelligence systems and related provisions regarding the operation of such systems (Part B); establishes the a…",
+   "description": "Enacts the \"advanced artificial intelligence licensing act\"; providing for regulation of advanced artificial intelligence systems (Part A); requires registration and licensing of high-risk advanced artificial intelligence systems and related provisions regarding the operation of such systems (Part B); establishes the advanced artificial intelligence ethical code of conduct (Part C); prohibits the development and operation of certain artificial intelligence systems (Part D).",
+   "url": "https://legiscan.com/NY/bill/A00211/2027",
+   "status": "Introduced",
+   "lastActionDate": "2027-01-06",
+   "lastAction": "referred to science and technology"
+  },
+  {
+   "id": "2172716",
+   "state": "NY",
+   "sessionId": "2308",
+   "number": "A00355",
+   "title": "Prohibits the use of most artificial intelligence in classrooms prior to high school except for AI used for diagnostic purposes or explicit instruction interventions for students with disabilities.",
+   "description": "Prohibits the use of most artificial intelligence in classrooms prior to high school except for AI used for diagnostic purposes or explicit instruction interventions for students with disabilities.",
+   "url": "https://legiscan.com/NY/bill/A00355/2027",
+   "status": "Introduced",
+   "lastActionDate": "2027-01-06",
+   "lastAction": "referred to education"
+  },
+  {
+   "id": "2173008",
+   "state": "NY",
+   "sessionId": "2308",
+   "number": "A00383",
+   "title": "Establishes the Artificial Intelligence Literacy Act which establishes an artificial intelligence literacy in the digital equity competitive grant program.",
+   "description": "Establishes the Artificial Intelligence Literacy Act which establishes an artificial intelligence literacy in the digital equity competitive grant program.",
+   "url": "https://legiscan.com/NY/bill/A00383/2027",
+   "status": "Introduced",
+   "lastActionDate": "2027-01-06",
+   "lastAction": "referred to education"
+  },
+  {
+   "id": "2173261",
+   "state": "WA",
+   "sessionId": "2316",
+   "number": "HB1185",
+   "title": "Adding statements on artificial intelligence and machine learning impacts to the notice requirements for mass layoffs and business closings.",
+   "description": "Adding statements on artificial intelligence and machine learning impacts to the notice requirements for mass layoffs and business closings.",
+   "url": "https://legiscan.com/WA/bill/HB1185/2027",
+   "status": "Pre-introduction",
+   "lastActionDate": "2026-12-31",
+   "lastAction": "Prefiled for introduction."
+  },
+  {
+   "id": "2173245",
+   "state": "WA",
+   "sessionId": "2316",
+   "number": "HB1195",
+   "title": "Concerning responsible procurement and use of artificial intelligence in public schools.",
+   "description": "Concerning responsible procurement and use of artificial intelligence in public schools.",
+   "url": "https://legiscan.com/WA/bill/HB1195/2027",
+   "status": "Pre-introduction",
+   "lastActionDate": "2026-12-31",
+   "lastAction": "Prefiled for introduction."
+  },
+  {
+   "id": "2172915",
+   "state": "MO",
+   "sessionId": "2287",
+   "number": "HB774",
+   "title": "Regulates the use of AI in public schools",
+   "description": "Regulates the use of AI in public schools",
+   "url": "https://legiscan.com/MO/bill/HB774/2027",
+   "status": "Pre-introduction",
+   "lastActionDate": "2026-12-30",
+   "lastAction": "Prefiled (H)"
+  },
+  {
+   "id": "2172503",
+   "state": "NH",
+   "sessionId": "2306",
+   "number": "HB265",
+   "title": "Creating an exception to the restricted uses of artificial intelligence by state agencies.",
+   "description": "Creating an exception to the restricted uses of artificial intelligence by state agencies.",
+   "url": "https://legiscan.com/NH/bill/HB265/2027",
+   "status": "Introduced",
+   "lastActionDate": "2026-12-30",
+   "lastAction": "To Be Introduced 01/06/2027 and referred to Executive Departments and Administration"
+  },
+  {
+   "id": "2173049",
+   "state": "NH",
+   "sessionId": "2306",
+   "number": "SB268",
+   "title": "Relative to the use of artificial intelligence in schools.",
+   "description": "Relative to the use of artificial intelligence in schools.",
+   "url": "https://legiscan.com/NH/bill/SB268/2027",
+   "status": "Introduced",
+   "lastActionDate": "2026-12-30",
+   "lastAction": "To Be Introduced 01/06/2027 and Referred to Education; Senate Journal 2"
+  },
+  {
+   "id": "2172791",
+   "state": "VA",
+   "sessionId": "2270",
+   "number": "HB1581",
+   "title": "Consumer Data Protection Act; artificial intelligence systems; training data; data retention.",
+   "description": "Consumer Data Protection Act; artificial intelligence systems; training data; data retention. Allows a consumer, as defined in the Consumer Data Protection Act, to exercise the right to opt out of the processing of the consumer's personal data for purposes of use as training data for an artificial intelligence system, as those terms are defined in the bill. The bill also requires a controller to not process personal data for longer than is reasonably necessary for a controller to provide an online service, product, or feature to any consumer. Existing law only applies this requirement to any k…",
+   "url": "https://legiscan.com/VA/bill/HB1581/2027",
+   "status": "Introduced",
+   "lastActionDate": "2026-12-29",
+   "lastAction": "Committee Referral Pending"
   },
   {
    "id": "2171371",
@@ -1401,7 +1578,7 @@
    "state": "VA",
    "sessionId": "2270",
    "number": "HB1566",
-   "title": "Artificial Intelligence Workforce Impact Act established; workforce planning; report.",
+   "title": "Artificial Intelligence Workforce Impact Act; established, workforce planning, report.",
    "description": "Artificial Intelligence Workforce Impact Act established; workforce planning; report. Establishes reporting requirements for each state agency in the Commonwealth relating to the impact of artificial intelligence on the workforce. The bill requires each agency to determine anticipated artificial intelligence-related workforce impacts prior to deployment of any artificial intelligence system and, beginning on September 1, 2028, submit annual reports to the Department of Human Resource Management detailing workforce impacts that occurred during the preceding fiscal year. If an agency reasonably …",
    "url": "https://legiscan.com/VA/bill/HB1566/2027",
    "status": "Introduced",
@@ -1490,7 +1667,7 @@
    "url": "https://legiscan.com/MT/bill/SB24/2027",
    "status": "Introduced",
    "lastActionDate": "2026-12-18",
-   "lastAction": "(S) Hearing (S) Energy and Telecommunications"
+   "lastAction": "(S) Hearing (S) Energy, Technology and Federal Relations"
   },
   {
    "id": "2170518",
@@ -15953,13 +16130,13 @@
    "lastAction": "Introduced in the Senate, Referred to Senate Judiciary Committee"
   },
   {
-   "id": "2171534",
-   "state": "ND",
-   "sessionId": "2229",
-   "number": "HB1026",
-   "title": "The powers and duties of the information technology department; and to provide for a report.",
-   "description": "AN ACT to create and enact chapter 51-40, a new chapter to title 54, and three new sections to chapter 54-59 of the North Dakota Century Code, relating to the regulation of artificial intelligence and the creation of a regulatory sandbox program and an artificial intelligence council; and to amend and reenact sections 54-59-01 and 54-59-05 of the North Dakota Century Code, relating to the powers and duties of the information technology department; and to provide for a report.",
-   "url": "https://legiscan.com/ND/bill/HB1026/2027",
+   "id": "2172607",
+   "state": "ME",
+   "sessionId": "2301",
+   "number": "LD27",
+   "title": "An Act Regarding the Use of Artificial Intelligence by Health Plans in Prior Authorization Determinations",
+   "description": "An Act Regarding the Use of Artificial Intelligence by Health Plans in Prior Authorization Determinations",
+   "url": "https://legiscan.com/ME/bill/LD27/2027",
    "status": "Pre-introduction",
    "lastActionDate": null,
    "lastAction": ""

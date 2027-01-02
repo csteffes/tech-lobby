@@ -1,21 +1,24 @@
 {
-  "checkedAt": "2026-12-28",
+  "checkedAt": "2027-01-02",
   "coverage": {
     "public-knowledge": {
       "searchedYears": [
         2025,
-        2026
+        2026,
+        2027
       ],
       "searchUrls": [
         "https://lda.gov/api/v1/filings/?client_name=Public+Knowledge&filing_year=2025",
-        "https://lda.gov/api/v1/filings/?client_name=Public+Knowledge&filing_year=2026"
+        "https://lda.gov/api/v1/filings/?client_name=Public+Knowledge&filing_year=2026",
+        "https://lda.gov/api/v1/filings/?client_name=Public+Knowledge&filing_year=2027"
       ],
       "gaps": []
     },
     "code-org": {
       "searchedYears": [
         2025,
-        2026
+        2026,
+        2027
       ],
       "searchUrls": [
         "https://lda.gov/api/v1/filings/?client_name=Code.org&filing_year=2025",
@@ -23,46 +26,55 @@
         "https://lda.gov/api/v1/filings/?client_name=Code+AI&filing_year=2025",
         "https://lda.gov/api/v1/filings/?client_name=Code.org&filing_year=2026",
         "https://lda.gov/api/v1/filings/?client_name=CodeAI&filing_year=2026",
-        "https://lda.gov/api/v1/filings/?client_name=Code+AI&filing_year=2026"
+        "https://lda.gov/api/v1/filings/?client_name=Code+AI&filing_year=2026",
+        "https://lda.gov/api/v1/filings/?client_name=Code.org&filing_year=2027",
+        "https://lda.gov/api/v1/filings/?client_name=CodeAI&filing_year=2027",
+        "https://lda.gov/api/v1/filings/?client_name=Code+AI&filing_year=2027"
       ],
       "gaps": []
     },
     "future-of-life-institute": {
       "searchedYears": [
         2025,
-        2026
+        2026,
+        2027
       ],
       "searchUrls": [
         "https://lda.gov/api/v1/filings/?client_name=Future+of+Life+Institute&filing_year=2025",
-        "https://lda.gov/api/v1/filings/?client_name=Future+of+Life+Institute&filing_year=2026"
+        "https://lda.gov/api/v1/filings/?client_name=Future+of+Life+Institute&filing_year=2026",
+        "https://lda.gov/api/v1/filings/?client_name=Future+of+Life+Institute&filing_year=2027"
       ],
       "gaps": []
     },
     "americans-for-responsible-innovation": {
       "searchedYears": [
         2025,
-        2026
+        2026,
+        2027
       ],
       "searchUrls": [
         "https://lda.gov/api/v1/filings/?client_name=Americans+for+Responsible+Innovation&filing_year=2025",
-        "https://lda.gov/api/v1/filings/?client_name=Americans+for+Responsible+Innovation&filing_year=2026"
+        "https://lda.gov/api/v1/filings/?client_name=Americans+for+Responsible+Innovation&filing_year=2026",
+        "https://lda.gov/api/v1/filings/?client_name=Americans+for+Responsible+Innovation&filing_year=2027"
       ],
       "gaps": []
     },
     "public-first-action": {
       "searchedYears": [
         2025,
-        2026
+        2026,
+        2027
       ],
       "searchUrls": [
         "https://lda.gov/api/v1/filings/?client_name=Public+First+Action&filing_year=2025",
-        "https://lda.gov/api/v1/filings/?client_name=Public+First+Action&filing_year=2026"
+        "https://lda.gov/api/v1/filings/?client_name=Public+First+Action&filing_year=2026",
+        "https://lda.gov/api/v1/filings/?client_name=Public+First+Action&filing_year=2027"
       ],
       "gaps": []
     }
   },
   "throughPeriod": "2026-q3",
-  "partialPeriod": "2026-q4",
+  "partialPeriod": "2027-q1",
   "filings": [
     {
       "slug": "public-knowledge",
